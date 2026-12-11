@@ -1,0 +1,1599 @@
+{
+  "nodeId": "POW-9.05",
+  "seed": 755667088,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "POW-9.05/s1",
+    "POW-9.05/s2",
+    "POW-9.05/s3"
+  ],
+  "mistakes": [
+    {
+      "id": "POW-9.05/m1",
+      "did": "added the indices (used the multiply law)",
+      "step": "POW-9.05/s2",
+      "reveals": [
+        "POW-9.04"
+      ],
+      "feedback": "Dividing cancels p's. Should there be more p's than the p⁷ you started with?"
+    },
+    {
+      "id": "POW-9.05/m2",
+      "did": "divided the indices",
+      "step": "POW-9.05/s2",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "Cancel three p's from seven p's. How many are left?"
+    },
+    {
+      "id": "POW-9.05/m3",
+      "did": "subtracted the other way round (3 − 7)",
+      "step": "POW-9.05/s2",
+      "reveals": [
+        "INT-9.01"
+      ],
+      "feedback": "There are more p's on top than on the bottom. Top index minus bottom index."
+    },
+    {
+      "id": "POW-9.05/m4",
+      "did": "subtracted correctly but dropped the base",
+      "step": "POW-9.05/s3",
+      "reveals": [
+        "POW-9.05"
+      ],
+      "feedback": "The 4 counts how many p's are left. Write the p with the 4 above it."
+    }
+  ],
+  "questions": [
+    {
+      "id": "POW-9.05/q01",
+      "nodeId": "POW-9.05",
+      "band": "easy",
+      "templateId": "POW-9.05/t-easy-single-power",
+      "kind": "plain",
+      "wording": "Write as a single power",
+      "context": null,
+      "params": {
+        "base": 3,
+        "m": 6,
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 3^6 ÷ 3^3 as a single power of 3.",
+          "why": {
+            "POW-9.05/s1": "Both powers are powers of 3, so the law applies.",
+            "POW-9.05/s2": "Subtract the indices, top minus bottom: 6 − 3 = 3.",
+            "POW-9.05/s3": "The base stays 3, so the answer is 3^3."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "3": 3
+              }
+            },
+            "display": "3^3",
+            "display_sup": "3³"
+          },
+          "accepted": [
+            "3^3",
+            "3³"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 9
+                }
+              },
+              "display": "3^9",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 2
+                }
+              },
+              "display": "3^2",
+              "mistakeId": "POW-9.05/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.05/q02",
+      "nodeId": "POW-9.05",
+      "band": "easy",
+      "templateId": "POW-9.05/t-easy-letters",
+      "kind": "plain",
+      "wording": "Simplify",
+      "context": null,
+      "params": {
+        "v": "m",
+        "m": 7,
+        "n": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify m^7 ÷ m^2.",
+          "why": {
+            "POW-9.05/s1": "Both powers are powers of m, so the law applies.",
+            "POW-9.05/s2": "Subtract the indices: 7 − 2 = 5.",
+            "POW-9.05/s3": "The base stays m, so 7 m's take away 2 leaves m^5."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "v": {
+                "m": 5
+              }
+            },
+            "display": "m^5",
+            "display_sup": "m⁵"
+          },
+          "accepted": [
+            "m^5",
+            "m⁵"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "m": 9
+                }
+              },
+              "display": "m^9",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "m": -5
+                }
+              },
+              "display": "m^-5",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 1
+                },
+                "v": {}
+              },
+              "display": "5",
+              "mistakeId": "POW-9.05/m4",
+              "reveals": [
+                "POW-9.05"
+              ],
+              "failingStep": "POW-9.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.05/q03",
+      "nodeId": "POW-9.05",
+      "band": "easy",
+      "templateId": "POW-9.05/t-easy-index-one",
+      "kind": "plain",
+      "wording": "Simplify a lone letter",
+      "context": null,
+      "params": {
+        "v": "m",
+        "m": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify m^5 ÷ m.",
+          "why": {
+            "POW-9.05/s1": "m on its own is the same base, so the law applies.",
+            "POW-9.05/s2": "A letter on its own has index 1, so 5 − 1 = 4.",
+            "POW-9.05/s3": "The base stays m, so the answer is m^4."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "v": {
+                "m": 4
+              }
+            },
+            "display": "m^4",
+            "display_sup": "m⁴"
+          },
+          "accepted": [
+            "m^4",
+            "m⁴"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "m": 5
+                }
+              },
+              "display": "m^5",
+              "mistakeId": "POW-9.05/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "m": 6
+                }
+              },
+              "display": "m^6",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                },
+                "v": {}
+              },
+              "display": "4",
+              "mistakeId": "POW-9.05/m4",
+              "reveals": [
+                "POW-9.05"
+              ],
+              "failingStep": "POW-9.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.05/q04",
+      "nodeId": "POW-9.05",
+      "band": "easy",
+      "templateId": "POW-9.05/t-easy-evaluate",
+      "kind": "plain",
+      "wording": "Evaluate",
+      "context": null,
+      "params": {
+        "base": 2,
+        "m": 6,
+        "n": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate 2^6 ÷ 2^2.",
+          "why": {
+            "POW-9.05/s1": "Both powers are powers of 2, so the law applies.",
+            "POW-9.05/s2": "Subtract the indices: 6 − 2 = 4, so the answer is 2^4.",
+            "POW-9.05/s3": "2^6 = 64 and 2^2 = 4, and 64 ÷ 4 = 16."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 16,
+              "d": 1
+            },
+            "display": "16",
+            "display_sup": "16"
+          },
+          "accepted": [
+            "16",
+            "16.0",
+            "+16",
+            "16.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 256,
+                "d": 1
+              },
+              "display": "256",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 16
+              },
+              "display": "1/16",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-9.05/m4",
+              "reveals": [
+                "POW-9.05"
+              ],
+              "failingStep": "POW-9.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.05/q05",
+      "nodeId": "POW-9.05",
+      "band": "standard",
+      "templateId": "POW-9.05/t-std-coefficients",
+      "kind": "plain",
+      "wording": "Simplify with a number in front",
+      "context": null,
+      "params": {
+        "v": "p",
+        "c1": 12,
+        "c2": 6,
+        "k": 2,
+        "m": 4,
+        "n": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify 12p^4 ÷ 6p^2.",
+          "why": {
+            "POW-9.05/s1": "Both terms carry p, so the law applies to the letters.",
+            "POW-9.05/s2": "Letters: 4 − 2 = 2. Numbers: 12 ÷ 6 = 2.",
+            "POW-9.05/s3": "Keep the base and the new number in front: 2p^2."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "v": {
+                "p": 2
+              }
+            },
+            "display": "2p^2",
+            "display_sup": "2p²"
+          },
+          "accepted": [
+            "2p^2",
+            "2p²"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                },
+                "v": {
+                  "p": 6
+                }
+              },
+              "display": "2p^6",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                },
+                "v": {
+                  "p": -2
+                }
+              },
+              "display": "2p^-2",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                },
+                "v": {}
+              },
+              "display": "2",
+              "mistakeId": "POW-9.05/m4",
+              "reveals": [
+                "POW-9.05"
+              ],
+              "failingStep": "POW-9.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.05/q06",
+      "nodeId": "POW-9.05",
+      "band": "standard",
+      "templateId": "POW-9.05/t-std-different-bases",
+      "kind": "plain",
+      "wording": "Work out powers with different bases",
+      "context": null,
+      "params": {
+        "b1": 2,
+        "b2": 5,
+        "m": 3,
+        "n": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 2^3 ÷ 5^2. Careful: the bases are different.",
+          "why": {
+            "POW-9.05/s1": "The bases are different, so the index law does not apply. Work out each power on its own.",
+            "POW-9.05/s2": "2^3 = 8 and 5^2 = 25, so the division is 8 ÷ 25.",
+            "POW-9.05/s3": "8 ÷ 25 = 8/25. Leave it as a fraction if it does not divide exactly."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 25
+            },
+            "display": "8/25",
+            "display_sup": "8/25"
+          },
+          "accepted": [
+            "8/25",
+            "0.32",
+            "0.320"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 1
+              },
+              "display": "32",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 8
+              },
+              "display": "25/8",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "POW-9.05/m4",
+              "reveals": [
+                "POW-9.05"
+              ],
+              "failingStep": "POW-9.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.05/q07",
+      "nodeId": "POW-9.05",
+      "band": "standard",
+      "templateId": "POW-9.05/t-std-fraction-form",
+      "kind": "plain",
+      "wording": "Simplify a fraction of powers",
+      "context": null,
+      "params": {
+        "v": "y",
+        "c1": 6,
+        "c2": 2,
+        "k": 3,
+        "m": 5,
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify the fraction 6y^5 / 2y^3. (Leave the answer as a single term.)",
+          "why": {
+            "POW-9.05/s1": "The fraction has the same base, y, on the top and the bottom.",
+            "POW-9.05/s2": "Top index minus bottom index: 5 − 3 = 2.",
+            "POW-9.05/s3": "The numbers in front divide as well: 6 ÷ 2 = 3, so the answer is 3y^2."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "v": {
+                "y": 2
+              }
+            },
+            "display": "3y^2",
+            "display_sup": "3y²"
+          },
+          "accepted": [
+            "3y^2",
+            "3y²"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                "v": {
+                  "y": 8
+                }
+              },
+              "display": "3y^8",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                "v": {
+                  "y": -2
+                }
+              },
+              "display": "3y^-2",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                "v": {}
+              },
+              "display": "3",
+              "mistakeId": "POW-9.05/m4",
+              "reveals": [
+                "POW-9.05"
+              ],
+              "failingStep": "POW-9.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.05/q08",
+      "nodeId": "POW-9.05",
+      "band": "standard",
+      "templateId": "POW-9.05/t-std-find-index",
+      "kind": "plain",
+      "wording": "Find a missing index",
+      "context": null,
+      "params": {
+        "v": "a",
+        "m": 10,
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Given that a^10 ÷ a^n = a^7, find the value of n.",
+          "why": {
+            "POW-9.05/s1": "The bases are both a, so the indices were subtracted to give 7.",
+            "POW-9.05/s2": "Work backwards: 10 − n = 7, so n = 10 − 7 = 3.",
+            "POW-9.05/s3": "Check: 10 − 3 = 7. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 1
+              },
+              "display": "17",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.05/q09",
+      "nodeId": "POW-9.05",
+      "band": "standard",
+      "templateId": "POW-9.05/t-std-file-word",
+      "kind": "word",
+      "wording": "Share a file between phones",
+      "context": "file-share",
+      "params": {
+        "m": 11,
+        "n": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a computer file is 2^11 KB. It is shared equally between 2^2 phones. Work out how many KB each phone gets.",
+          "why": {
+            "POW-9.05/s1": "Both amounts are powers of 2, so the same-base law can be used.",
+            "POW-9.05/s2": "Subtract the indices: 11 − 2 = 9, so each phone gets 2^9 KB.",
+            "POW-9.05/s3": "2^9 = 512 KB. Check: 512 × 4 = 2048."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 512,
+              "d": 1
+            },
+            "display": "512",
+            "display_sup": "512"
+          },
+          "accepted": [
+            "512",
+            "512.0",
+            "+512",
+            "512.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8192,
+                "d": 1
+              },
+              "display": "8192",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 512
+              },
+              "display": "1/512",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "POW-9.05/m4",
+              "reveals": [
+                "POW-9.05"
+              ],
+              "failingStep": "POW-9.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.05/q10",
+      "nodeId": "POW-9.05",
+      "band": "exam",
+      "templateId": "POW-9.05/t-exam-simplify-value",
+      "kind": "plain",
+      "wording": "Simplify, then evaluate",
+      "context": null,
+      "params": {
+        "v": "y",
+        "c1": 8,
+        "c2": 2,
+        "k": 4,
+        "m": 6,
+        "n": 1,
+        "at": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Simplify 8y^6 ÷ 2y.",
+          "marks": 2,
+          "why": {
+            "POW-9.05/s1": "Both terms carry y, so the law applies to the letters.",
+            "POW-9.05/s2": "Letters: 6 − 1 = 5. Numbers: 8 ÷ 2 = 4.",
+            "POW-9.05/s3": "Keep the base and the number in front: 4y^5."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "v": {
+                "y": 5
+              }
+            },
+            "display": "4y^5",
+            "display_sup": "4y⁵"
+          },
+          "accepted": [
+            "4y^5",
+            "4y⁵"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                },
+                "v": {
+                  "y": 7
+                }
+              },
+              "display": "4y^7",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                },
+                "v": {
+                  "y": -5
+                }
+              },
+              "display": "4y^-5",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                },
+                "v": {}
+              },
+              "display": "4",
+              "mistakeId": "POW-9.05/m4",
+              "reveals": [
+                "POW-9.05"
+              ],
+              "failingStep": "POW-9.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the value of your answer to (a) when y = 3.",
+          "marks": 1,
+          "why": {
+            "POW-9.05/s1": "Put 3 in place of y in your answer to (a).",
+            "POW-9.05/s2": "First the power: 3^5 = 243.",
+            "POW-9.05/s3": "Then the number in front: 4 × 243 = 972."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 972,
+              "d": 1
+            },
+            "display": "972",
+            "display_sup": "972"
+          },
+          "accepted": [
+            "972",
+            "972.0",
+            "+972",
+            "972.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8748,
+                "d": 1
+              },
+              "display": "8748",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 243
+              },
+              "display": "4/243",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Work out 3^5.",
+          "marks": 1,
+          "why": {
+            "POW-9.05/s1": "The index counts copies of 3, and the base is 3.",
+            "POW-9.05/s2": "3^6 ÷ 3^1 = 3^5, because the indices are subtracted.",
+            "POW-9.05/s3": "729 ÷ 3 = 243."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 243,
+              "d": 1
+            },
+            "display": "243",
+            "display_sup": "243"
+          },
+          "accepted": [
+            "243",
+            "243.0",
+            "+243",
+            "243.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2187,
+                "d": 1
+              },
+              "display": "2187",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 243
+              },
+              "display": "1/243",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "POW-9.05/m4",
+              "reveals": [
+                "POW-9.05"
+              ],
+              "failingStep": "POW-9.05/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-9.05/q11",
+      "nodeId": "POW-9.05",
+      "band": "exam",
+      "templateId": "POW-9.05/t-exam-power-then-value",
+      "kind": "plain",
+      "wording": "Write as a power, then work it out",
+      "context": null,
+      "params": {
+        "base": 3,
+        "m": 6,
+        "n": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write 3^6 ÷ 3^2 as a single power of 3.",
+          "marks": 1,
+          "why": {
+            "POW-9.05/s1": "Both powers are powers of 3, so the law applies.",
+            "POW-9.05/s2": "Subtract the indices: 6 − 2 = 4.",
+            "POW-9.05/s3": "The base stays 3, so the answer is 3^4."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "3": 4
+              }
+            },
+            "display": "3^4",
+            "display_sup": "3⁴"
+          },
+          "accepted": [
+            "3^4",
+            "3⁴"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 8
+                }
+              },
+              "display": "3^8",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 3
+                }
+              },
+              "display": "3^3",
+              "mistakeId": "POW-9.05/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.05/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Work out the value of your answer to (a).",
+          "marks": 1,
+          "why": {
+            "POW-9.05/s1": "Your answer to (a) is a power of 3.",
+            "POW-9.05/s2": "3^6 = 729 and 3^2 = 9.",
+            "POW-9.05/s3": "729 ÷ 9 = 81."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 81,
+              "d": 1
+            },
+            "display": "81",
+            "display_sup": "81"
+          },
+          "accepted": [
+            "81",
+            "81.0",
+            "+81",
+            "81.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6561,
+                "d": 1
+              },
+              "display": "6561",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 81
+              },
+              "display": "1/81",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-9.05/m4",
+              "reveals": [
+                "POW-9.05"
+              ],
+              "failingStep": "POW-9.05/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    },
+    {
+      "id": "POW-9.05/q12",
+      "nodeId": "POW-9.05",
+      "band": "exam",
+      "templateId": "POW-9.05/t-exam-three-jobs",
+      "kind": "plain",
+      "wording": "Three jobs on one base",
+      "context": null,
+      "params": {
+        "v": "y",
+        "c1": 12,
+        "c2": 4,
+        "k": 3,
+        "m": 12,
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Simplify y^12 ÷ y.",
+          "marks": 1,
+          "why": {
+            "POW-9.05/s1": "y on its own is a power of y, so the law applies.",
+            "POW-9.05/s2": "A letter on its own has index 1: 12 − 1 = 11.",
+            "POW-9.05/s3": "The base stays y: the answer is y^11."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "v": {
+                "y": 11
+              }
+            },
+            "display": "y^11",
+            "display_sup": "y¹¹"
+          },
+          "accepted": [
+            "y^11",
+            "y¹¹"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "y": 12
+                }
+              },
+              "display": "y^12",
+              "mistakeId": "POW-9.05/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "y": 13
+                }
+              },
+              "display": "y^13",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 11,
+                  "d": 1
+                },
+                "v": {}
+              },
+              "display": "11",
+              "mistakeId": "POW-9.05/m4",
+              "reveals": [
+                "POW-9.05"
+              ],
+              "failingStep": "POW-9.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Simplify 12y^12 ÷ 4y^3.",
+          "marks": 2,
+          "why": {
+            "POW-9.05/s1": "Both terms carry y, so the law applies to the letters.",
+            "POW-9.05/s2": "Letters: 12 − 3 = 9. Numbers: 12 ÷ 4 = 3.",
+            "POW-9.05/s3": "The base stays y, so the answer is 3y^9."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "v": {
+                "y": 9
+              }
+            },
+            "display": "3y^9",
+            "display_sup": "3y⁹"
+          },
+          "accepted": [
+            "3y^9",
+            "3y⁹"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                "v": {
+                  "y": 15
+                }
+              },
+              "display": "3y^15",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                "v": {
+                  "y": -9
+                }
+              },
+              "display": "3y^-9",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                "v": {}
+              },
+              "display": "3",
+              "mistakeId": "POW-9.05/m4",
+              "reveals": [
+                "POW-9.05"
+              ],
+              "failingStep": "POW-9.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Given that y^12 ÷ y^n = y^9, find the value of n.",
+          "marks": 1,
+          "why": {
+            "POW-9.05/s1": "The bases are the same, so the indices were subtracted.",
+            "POW-9.05/s2": "12 − n = 9, so n = 12 − 9 = 3.",
+            "POW-9.05/s3": "Check: 12 − 3 = 9. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 1
+              },
+              "display": "21",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-9.05/q13",
+      "nodeId": "POW-9.05",
+      "band": "exam",
+      "templateId": "POW-9.05/t-exam-bacteria-word",
+      "kind": "word",
+      "wording": "Bacteria in a drop of milk",
+      "context": "milk-bacteria",
+      "params": {
+        "m": 9,
+        "n": 3
+      },
+      "stem": "Imagine a drop of milk holds 2^9 bacteria. A drop of medicine is added, and every minute the number of bacteria is divided by 2^3.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out the number of bacteria left after one minute.",
+          "marks": 1,
+          "why": {
+            "POW-9.05/s1": "Both amounts are powers of 2, so the same-base law applies.",
+            "POW-9.05/s2": "Subtract the indices: 9 − 3 = 6, so 2^6 are left.",
+            "POW-9.05/s3": "2^6 = 64 bacteria."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 64,
+              "d": 1
+            },
+            "display": "64",
+            "display_sup": "64"
+          },
+          "accepted": [
+            "64",
+            "64.0",
+            "+64",
+            "64.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4096,
+                "d": 1
+              },
+              "display": "4096",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 64
+              },
+              "display": "1/64",
+              "mistakeId": "POW-9.05/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "POW-9.05/m4",
+              "reveals": [
+                "POW-9.05"
+              ],
+              "failingStep": "POW-9.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the number of bacteria left after one minute as a power of 2.",
+          "marks": 1,
+          "why": {
+            "POW-9.05/s1": "Both amounts are powers of 2, so the same-base law applies.",
+            "POW-9.05/s2": "The indices are subtracted: 9 − 3 = 6.",
+            "POW-9.05/s3": "The base stays 2, so the answer is 2^6."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 6
+              }
+            },
+            "display": "2^6",
+            "display_sup": "2⁶"
+          },
+          "accepted": [
+            "2^6",
+            "2⁶"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 12
+                }
+              },
+              "display": "2^12",
+              "mistakeId": "POW-9.05/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.05/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 3
+                }
+              },
+              "display": "2^3",
+              "mistakeId": "POW-9.05/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.05/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    }
+  ]
+}

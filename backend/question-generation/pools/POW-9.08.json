@@ -1,0 +1,1470 @@
+{
+  "nodeId": "POW-9.08",
+  "seed": 973776135,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "POW-9.08/s1",
+    "POW-9.08/s2",
+    "POW-9.08/s3",
+    "POW-9.08/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "POW-9.08/m1",
+      "did": "worked out 2⁴ and ignored the minus (no flip)",
+      "step": "POW-9.08/s2",
+      "reveals": [
+        "FRAC-8.01"
+      ],
+      "feedback": "Multiply your answer by 2⁴. Do you get 1? A negative index means flip."
+    },
+    {
+      "id": "POW-9.08/m2",
+      "did": "put the minus on the answer",
+      "step": "POW-9.08/s2",
+      "reveals": [
+        "POW-9.08"
+      ],
+      "feedback": "The minus belongs to the index, and it says flip. Is 2⁻⁴ below zero, or a small share of 1?"
+    },
+    {
+      "id": "POW-9.08/m3",
+      "did": "worked out 2 × 4 = 8 for the bottom instead of 2⁴",
+      "step": "POW-9.08/s3",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "2⁴ means four 2s multiplied: 2 × 2 × 2 × 2."
+    },
+    {
+      "id": "POW-9.08/m4",
+      "did": "multiplied the base by the negative index (2 × −4)",
+      "step": "POW-9.08/s3",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "The index counts copies of 2. It is not a number to multiply by."
+    },
+    {
+      "id": "POW-9.08/m5",
+      "did": "flipped, but kept the minus on the fraction",
+      "step": "POW-9.08/s2",
+      "reveals": [
+        "POW-9.08"
+      ],
+      "feedback": "After the flip, the index is positive and so is the fraction. 1/16 is above 0."
+    }
+  ],
+  "questions": [
+    {
+      "id": "POW-9.08/q01",
+      "nodeId": "POW-9.08",
+      "band": "easy",
+      "templateId": "POW-9.08/t-easy-plain-flip",
+      "kind": "plain",
+      "wording": "Work out a negative power",
+      "context": null,
+      "params": {
+        "b": 2,
+        "n": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 2^-2.",
+          "why": {
+            "POW-9.08/s1": "The minus index belongs to the 2.",
+            "POW-9.08/s2": "A negative index means flip: 2^-2 = 1/2^2.",
+            "POW-9.08/s3": "2^2 = 4, so the answer is 1/4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 4
+            },
+            "display": "1/4",
+            "display_sup": "1/4"
+          },
+          "accepted": [
+            "1/4",
+            "0.25",
+            "0.250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -4,
+                "d": 1
+              },
+              "display": "-4",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 4
+              },
+              "display": "-1/4",
+              "mistakeId": "POW-9.08/m5",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.08/q02",
+      "nodeId": "POW-9.08",
+      "band": "easy",
+      "templateId": "POW-9.08/t-easy-power-minus-one",
+      "kind": "plain",
+      "wording": "Work out the power minus one",
+      "context": null,
+      "params": {
+        "b": 8
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 8^-1.",
+          "why": {
+            "POW-9.08/s1": "The minus index belongs to the 8.",
+            "POW-9.08/s2": "Flip it: 8^-1 = 1/8^1 = 1/8.",
+            "POW-9.08/s3": "There is only one copy of 8 on the bottom, so the answer is 1/8."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 8
+            },
+            "display": "1/8",
+            "display_sup": "1/8"
+          },
+          "accepted": [
+            "1/8",
+            "0.125",
+            "0.1250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -8,
+                "d": 1
+              },
+              "display": "-8",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 1
+              },
+              "display": "-1",
+              "mistakeId": "POW-9.08/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.08/q03",
+      "nodeId": "POW-9.08",
+      "band": "easy",
+      "templateId": "POW-9.08/t-easy-number-in-front",
+      "kind": "plain",
+      "wording": "Work out a negative power with a number in front",
+      "context": null,
+      "params": {
+        "c": 2,
+        "b": 4,
+        "n": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 2 × 4^-2.",
+          "why": {
+            "POW-9.08/s2": "First flip: 4^-2 = 1/4^2 = 1/16.",
+            "POW-9.08/s3": "4^2 = 16.",
+            "POW-9.08/s4": "Then multiply: 2 × 1/16 = 1/8."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 8
+            },
+            "display": "1/8",
+            "display_sup": "1/8"
+          },
+          "accepted": [
+            "1/8",
+            "0.125",
+            "0.1250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 1
+              },
+              "display": "32",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 8
+              },
+              "display": "-1/8",
+              "mistakeId": "POW-9.08/m5",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "POW-9.08/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.08/q04",
+      "nodeId": "POW-9.08",
+      "band": "easy",
+      "templateId": "POW-9.08/t-easy-check-multiply",
+      "kind": "plain",
+      "wording": "Multiply back to one",
+      "context": null,
+      "params": {
+        "b": 7,
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 7^-3 × 7^3.",
+          "why": {
+            "POW-9.08/s1": "The minus index belongs to the first 7.",
+            "POW-9.08/s2": "7^-3 = 1/7^3, and multiplying by 7^3 gives 1.",
+            "POW-9.08/s3": "7^-3 × 7^3 = 7^0 = 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 117649,
+                "d": 1
+              },
+              "display": "117649",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 1
+              },
+              "display": "-1",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.08/q05",
+      "nodeId": "POW-9.08",
+      "band": "standard",
+      "templateId": "POW-9.08/t-std-fraction-power",
+      "kind": "plain",
+      "wording": "Work out a negative power of a fraction",
+      "context": null,
+      "params": {
+        "b": 2,
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out (1/2)^-3.",
+          "why": {
+            "POW-9.08/s1": "The base is the fraction 1/2, and the minus index belongs to it.",
+            "POW-9.08/s2": "Flipping 1/2 gives 2, so (1/2)^-3 = 2^3.",
+            "POW-9.08/s3": "2^3 = 8."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 8
+              },
+              "display": "1/8",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -8,
+                "d": 1
+              },
+              "display": "-8",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "POW-9.08/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.08/q06",
+      "nodeId": "POW-9.08",
+      "band": "standard",
+      "templateId": "POW-9.08/t-std-divide-law",
+      "kind": "plain",
+      "wording": "Use the divide law below one",
+      "context": null,
+      "params": {
+        "b": 5,
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 5^2 ÷ 5^5.",
+          "why": {
+            "POW-9.08/s1": "The bases are the same, so subtract the indices.",
+            "POW-9.08/s2": "2 − 5 = −3, so the answer is 5^-3 = 1/5^3.",
+            "POW-9.08/s3": "5^3 = 125, so the value is 1/125."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 125
+            },
+            "display": "1/125",
+            "display_sup": "1/125"
+          },
+          "accepted": [
+            "1/125",
+            "0.008",
+            "0.0080"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 125,
+                "d": 1
+              },
+              "display": "125",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -125,
+                "d": 1
+              },
+              "display": "-125",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 15
+              },
+              "display": "1/15",
+              "mistakeId": "POW-9.08/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.08/q07",
+      "nodeId": "POW-9.08",
+      "band": "standard",
+      "templateId": "POW-9.08/t-std-number-in-front",
+      "kind": "plain",
+      "wording": "Multiply by a negative power",
+      "context": null,
+      "params": {
+        "c": 6,
+        "b": 4,
+        "n": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 6 × 4^-2 and simplify your answer.",
+          "why": {
+            "POW-9.08/s2": "Flip the power: 4^-2 = 1/4^2 = 1/16.",
+            "POW-9.08/s3": "4^2 = 16.",
+            "POW-9.08/s4": "6 × 1/16 = 3/8 in its simplest form."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 8
+            },
+            "display": "3/8",
+            "display_sup": "3/8"
+          },
+          "accepted": [
+            "3/8",
+            "0.375",
+            "0.3750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 96,
+                "d": 1
+              },
+              "display": "96",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 8
+              },
+              "display": "-3/8",
+              "mistakeId": "POW-9.08/m5",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "POW-9.08/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.08/q08",
+      "nodeId": "POW-9.08",
+      "band": "standard",
+      "templateId": "POW-9.08/t-std-letters",
+      "kind": "plain",
+      "wording": "Simplify letters with a minus index",
+      "context": null,
+      "params": {
+        "v": "x",
+        "m": 2,
+        "n": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify x^2 × x^-4.",
+          "why": {
+            "POW-9.08/s1": "Both powers have the base x, so the indices are added.",
+            "POW-9.08/s2": "The minus index still counts as a power: 2 + (−4) = -2.",
+            "POW-9.08/s3": "Keep the base: x^-2."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "v": {
+                "x": -2
+              }
+            },
+            "display": "x^-2",
+            "display_sup": "x⁻²"
+          },
+          "accepted": [
+            "x^-2",
+            "x⁻²"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "x": 6
+                }
+              },
+              "display": "x^6",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": -1,
+                  "d": 1
+                },
+                "v": {
+                  "x": 2
+                }
+              },
+              "display": "-x^2",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.08/q09",
+      "nodeId": "POW-9.08",
+      "band": "standard",
+      "templateId": "POW-9.08/t-std-mm-word",
+      "kind": "word",
+      "wording": "A millimetre as a power of ten",
+      "context": "millimetre",
+      "params": {
+        "n": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a length is written as 10^-2 m, which is a fraction of a metre. Write that length as a fraction of a metre.",
+          "why": {
+            "POW-9.08/s1": "The minus index belongs to the 10.",
+            "POW-9.08/s2": "Flip it: 10^-2 = 1/10^2.",
+            "POW-9.08/s3": "10^2 = 100, so the length is 1/100 m."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 100
+            },
+            "display": "1/100",
+            "display_sup": "1/100"
+          },
+          "accepted": [
+            "1/100",
+            "0.01",
+            "0.010"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 100,
+                "d": 1
+              },
+              "display": "100",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -100,
+                "d": 1
+              },
+              "display": "-100",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 20
+              },
+              "display": "1/20",
+              "mistakeId": "POW-9.08/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.08/q10",
+      "nodeId": "POW-9.08",
+      "band": "exam",
+      "templateId": "POW-9.08/t-exam-power-of-ten",
+      "kind": "plain",
+      "wording": "Powers of ten below one",
+      "context": null,
+      "params": {
+        "n": 3,
+        "c": 4500
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write 10^-3 as a fraction.",
+          "marks": 1,
+          "why": {
+            "POW-9.08/s1": "The minus index belongs to the 10.",
+            "POW-9.08/s2": "Flip it: 10^-3 = 1/10^3.",
+            "POW-9.08/s3": "10^3 = 1000, so the fraction is 1/1000."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1000
+            },
+            "display": "1/1000",
+            "display_sup": "1/1000"
+          },
+          "accepted": [
+            "1/1000",
+            "0.001",
+            "0.0010"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1000,
+                "d": 1
+              },
+              "display": "1000",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1000,
+                "d": 1
+              },
+              "display": "-1000",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 30
+              },
+              "display": "1/30",
+              "mistakeId": "POW-9.08/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.08/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to work out 4500 × 10^-3.",
+          "marks": 1,
+          "why": {
+            "POW-9.08/s2": "10^-3 = 1/1000.",
+            "POW-9.08/s3": "So the sum is 4500 × 1/1000.",
+            "POW-9.08/s4": "4500 ÷ 1000 = 9/2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 2
+            },
+            "display": "9/2",
+            "display_sup": "9/2"
+          },
+          "accepted": [
+            "9/2",
+            "4 1/2",
+            "4.5",
+            "4.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4500000,
+                "d": 1
+              },
+              "display": "4500000",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 150,
+                "d": 1
+              },
+              "display": "150",
+              "mistakeId": "POW-9.08/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -9,
+                "d": 2
+              },
+              "display": "-9/2",
+              "mistakeId": "POW-9.08/m5",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Work out 10^-3 × 10^3.",
+          "marks": 1,
+          "why": {
+            "POW-9.08/s2": "10^-3 = 1/1000.",
+            "POW-9.08/s3": "Multiplying by 10^3 = 1000 gives 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1000000,
+                "d": 1
+              },
+              "display": "1000000",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 1
+              },
+              "display": "-1",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "POW-9.08/q11",
+      "nodeId": "POW-9.08",
+      "band": "exam",
+      "templateId": "POW-9.08/t-exam-letters",
+      "kind": "plain",
+      "wording": "Letters with negative indices",
+      "context": null,
+      "params": {
+        "v": "x",
+        "m": 5,
+        "n": 3,
+        "k": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Simplify x^5 × x^-3.",
+          "marks": 1,
+          "why": {
+            "POW-9.08/s1": "Both powers have the base x, so the indices are added.",
+            "POW-9.08/s2": "5 + (−3) = 2.",
+            "POW-9.08/s3": "Keep the base: x^2."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "v": {
+                "x": 2
+              }
+            },
+            "display": "x^2",
+            "display_sup": "x²"
+          },
+          "accepted": [
+            "x^2",
+            "x²"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "x": 8
+                }
+              },
+              "display": "x^8",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": -1,
+                  "d": 1
+                },
+                "v": {
+                  "x": 2
+                }
+              },
+              "display": "-x^2",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write x^-3 × x^-3 as a single power of x.",
+          "marks": 1,
+          "why": {
+            "POW-9.08/s1": "Both powers have the base x, so the indices are added.",
+            "POW-9.08/s2": "−3 + (−3) = −6.",
+            "POW-9.08/s3": "Keep the base: x^-6. Both flips together make a smaller share, so the index stays negative."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "v": {
+                "x": -6
+              }
+            },
+            "display": "x^-6",
+            "display_sup": "x⁻⁶"
+          },
+          "accepted": [
+            "x^-6",
+            "x⁻⁶"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "x": 6
+                }
+              },
+              "display": "x^6",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": -1,
+                  "d": 1
+                },
+                "v": {
+                  "x": 6
+                }
+              },
+              "display": "-x^6",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    },
+    {
+      "id": "POW-9.08/q12",
+      "nodeId": "POW-9.08",
+      "band": "exam",
+      "templateId": "POW-9.08/t-exam-value-chain",
+      "kind": "plain",
+      "wording": "Three steps with a negative power",
+      "context": null,
+      "params": {
+        "b": 4,
+        "c": 3,
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out 4^-3 as a fraction.",
+          "marks": 1,
+          "why": {
+            "POW-9.08/s1": "The minus index belongs to the 4.",
+            "POW-9.08/s2": "Flip it: 4^-3 = 1/4^3.",
+            "POW-9.08/s3": "4^3 = 64, so the fraction is 1/64."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 64
+            },
+            "display": "1/64",
+            "display_sup": "1/64"
+          },
+          "accepted": [
+            "1/64",
+            "0.015625",
+            "0.0156250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 64,
+                "d": 1
+              },
+              "display": "64",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -64,
+                "d": 1
+              },
+              "display": "-64",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 12
+              },
+              "display": "1/12",
+              "mistakeId": "POW-9.08/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.08/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Work out 3 × 4^-3 and simplify your answer.",
+          "marks": 2,
+          "why": {
+            "POW-9.08/s2": "4^-3 = 1/64.",
+            "POW-9.08/s3": "4^3 = 64.",
+            "POW-9.08/s4": "3 × 1/64 = 3/64."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 64
+            },
+            "display": "3/64",
+            "display_sup": "3/64"
+          },
+          "accepted": [
+            "3/64",
+            "0.046875",
+            "0.0468750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 192,
+                "d": 1
+              },
+              "display": "192",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 64
+              },
+              "display": "-3/64",
+              "mistakeId": "POW-9.08/m5",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "POW-9.08/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.08/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Work out 4^-3 × 4^3.",
+          "marks": 1,
+          "why": {
+            "POW-9.08/s2": "4^-3 = 1/4^3.",
+            "POW-9.08/s3": "Multiplying by 4^3 = 64 gives 1, which is 4^0."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4096,
+                "d": 1
+              },
+              "display": "4096",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 1
+              },
+              "display": "-1",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-9.08/q13",
+      "nodeId": "POW-9.08",
+      "band": "exam",
+      "templateId": "POW-9.08/t-exam-grain-word",
+      "kind": "word",
+      "wording": "Mass of a grain of rice",
+      "context": "grain-mass",
+      "params": {
+        "n": 2,
+        "count": 500
+      },
+      "stem": "Imagine one grain of rice has a mass of about 10^-2 g.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the mass of one grain as a fraction of a gram.",
+          "marks": 1,
+          "why": {
+            "POW-9.08/s1": "The minus index belongs to the 10.",
+            "POW-9.08/s2": "Flip it: 10^-2 = 1/10^2.",
+            "POW-9.08/s3": "10^2 = 100, so one grain is 1/100 g."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 100
+            },
+            "display": "1/100",
+            "display_sup": "1/100"
+          },
+          "accepted": [
+            "1/100",
+            "0.01",
+            "0.010"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 100,
+                "d": 1
+              },
+              "display": "100",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -100,
+                "d": 1
+              },
+              "display": "-100",
+              "mistakeId": "POW-9.08/m2",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 20
+              },
+              "display": "1/20",
+              "mistakeId": "POW-9.08/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.08/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the mass of 500 grains of rice, in g.",
+          "marks": 1,
+          "why": {
+            "POW-9.08/s2": "Each grain is 1/100 g.",
+            "POW-9.08/s3": "Multiply: 500 × 1/100.",
+            "POW-9.08/s4": "500 ÷ 100 = 5 g."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 50000,
+                "d": 1
+              },
+              "display": "50000",
+              "mistakeId": "POW-9.08/m1",
+              "reveals": [
+                "FRAC-8.01"
+              ],
+              "failingStep": "POW-9.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "POW-9.08/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.08/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    }
+  ]
+}

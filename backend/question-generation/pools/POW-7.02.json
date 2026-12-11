@@ -1,0 +1,1652 @@
+{
+  "nodeId": "POW-7.02",
+  "seed": 1752146331,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "POW-7.02/s1",
+    "POW-7.02/s2",
+    "POW-7.02/s3",
+    "POW-7.02/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "POW-7.02/m1",
+      "did": "squared the top and left the bottom as it was",
+      "step": "POW-7.02/s3",
+      "reveals": [
+        "FRAC-7.05"
+      ],
+      "feedback": "Is the answer smaller than the fraction you started with? Multiplying by a fraction below 1 gives less, so the bottom is squared too."
+    },
+    {
+      "id": "POW-7.02/m2",
+      "did": "left the top and squared only the bottom",
+      "step": "POW-7.02/s2",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "Two copies are multiplied, so the top has a copy of itself too: top × top."
+    },
+    {
+      "id": "POW-7.02/m3",
+      "did": "squared the top but doubled the bottom",
+      "step": "POW-7.02/s3",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "The small 2 means bottom × bottom, not bottom × 2."
+    },
+    {
+      "id": "POW-7.02/m4",
+      "did": "multiplied the top and the bottom by the bottom, which leaves the value alone",
+      "step": "POW-7.02/s2",
+      "reveals": [
+        "FRAC-7.05"
+      ],
+      "feedback": "Multiply the fraction by itself: top times top, and bottom times bottom."
+    },
+    {
+      "id": "POW-7.02/m5",
+      "did": "found the perimeter of the square instead of its area",
+      "step": "POW-7.02/s1",
+      "reveals": [
+        "POW-7.02"
+      ],
+      "feedback": "Area multiplies two sides of the square. Adding the four sides gives the distance round it."
+    },
+    {
+      "id": "POW-7.02/m6",
+      "did": "squared only the whole part of a mixed number",
+      "step": "POW-7.02/s1",
+      "reveals": [
+        "POW-7.02"
+      ],
+      "feedback": "The whole mixed number is squared. Turn it into one improper fraction first."
+    },
+    {
+      "id": "POW-7.02/m7",
+      "did": "doubled the number instead of squaring it",
+      "step": "POW-7.02/s1",
+      "reveals": [
+        "POW-7.02"
+      ],
+      "feedback": "The small 2 means two copies multiplied, not the number added to itself."
+    },
+    {
+      "id": "POW-7.02/m8",
+      "did": "added the number of pieces instead of multiplying by it",
+      "step": "POW-7.02/s3",
+      "reveals": [
+        "POW-7.02"
+      ],
+      "feedback": "Every piece has the same area, so multiply one area by the number of pieces."
+    },
+    {
+      "id": "POW-7.02/m9",
+      "did": "added the tops and added the bottoms",
+      "step": "POW-7.02/s3",
+      "reveals": [
+        "POW-7.02"
+      ],
+      "feedback": "Thirds and quarters are different sized pieces. Find a common bottom before adding."
+    },
+    {
+      "id": "POW-7.02/m10",
+      "did": "added the two sides and squared the total",
+      "step": "POW-7.02/s2",
+      "reveals": [
+        "POW-7.02"
+      ],
+      "feedback": "Each area is squared on its own. Add the two areas after squaring."
+    },
+    {
+      "id": "POW-7.02/m11",
+      "did": "subtracted instead of adding the two areas",
+      "step": "POW-7.02/s3",
+      "reveals": [
+        "POW-7.02"
+      ],
+      "feedback": "The total means both pieces together, so add the two areas."
+    },
+    {
+      "id": "POW-7.02/m12",
+      "did": "left the area as it was when the sides changed",
+      "step": "POW-7.02/s3",
+      "reveals": [
+        "POW-7.02"
+      ],
+      "feedback": "A longer side means a bigger square, so the area has to change too."
+    },
+    {
+      "id": "POW-7.02/m13",
+      "did": "doubled the area when every side doubled",
+      "step": "POW-7.02/s3",
+      "reveals": [
+        "POW-7.02"
+      ],
+      "feedback": "Both the length and the width double, so the area is multiplied by 4, not by 2."
+    },
+    {
+      "id": "POW-7.02/m14",
+      "did": "worked out the cost of one piece instead of all of them",
+      "step": "POW-7.02/s3",
+      "reveals": [
+        "POW-7.02"
+      ],
+      "feedback": "The cost is for every square metre in the job, so use the total area, not one piece."
+    }
+  ],
+  "questions": [
+    {
+      "id": "POW-7.02/q01",
+      "nodeId": "POW-7.02",
+      "band": "easy",
+      "templateId": "POW-7.02/t-easy-unit-square",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "o": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out (1/2)^2.",
+          "why": {
+            "POW-7.02/s1": "1/2 is already one fraction: 1 on top and 2 on the bottom.",
+            "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
+            "POW-7.02/s3": "You squared the bottom too: 2 × 2 = 4, so the answer is 1/4.",
+            "POW-7.02/s4": "The top 1 and the bottom 4 share no factor, so 1/4 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 4
+            },
+            "display": "1/4",
+            "display_sup": "1/4"
+          },
+          "accepted": [
+            "1/4",
+            "0.25",
+            "0.250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "POW-7.02/m7",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.02/q02",
+      "nodeId": "POW-7.02",
+      "band": "easy",
+      "templateId": "POW-7.02/t-easy-find-square",
+      "kind": "plain",
+      "wording": "Find the square",
+      "context": null,
+      "params": {
+        "o": {
+          "w": 0,
+          "n": 9,
+          "d": 10
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the square of 9/10.",
+          "why": {
+            "POW-7.02/s1": "9/10 is already one fraction: 9 on top and 10 on the bottom.",
+            "POW-7.02/s2": "You squared the top: 9 × 9 = 81.",
+            "POW-7.02/s3": "You squared the bottom too: 10 × 10 = 100, so the answer is 81/100.",
+            "POW-7.02/s4": "The top 81 and the bottom 100 share no factor, so 81/100 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 81,
+              "d": 100
+            },
+            "display": "81/100",
+            "display_sup": "81/100"
+          },
+          "accepted": [
+            "81/100",
+            "0.81",
+            "0.810"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 81,
+                "d": 10
+              },
+              "display": "8 1/10",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 100
+              },
+              "display": "9/100",
+              "mistakeId": "POW-7.02/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 81,
+                "d": 20
+              },
+              "display": "4 1/20",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.02/q03",
+      "nodeId": "POW-7.02",
+      "band": "easy",
+      "templateId": "POW-7.02/t-easy-sheet-area",
+      "kind": "word",
+      "wording": "Find the area",
+      "context": "paper-sheet",
+      "params": {
+        "o": {
+          "w": 0,
+          "n": 1,
+          "d": 6
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a square sheet of paper has sides of 1/6 m. Find its area in m^2. (Leave out the units when you type.)",
+          "why": {
+            "POW-7.02/s1": "1/6 is already one fraction: 1 on top and 6 on the bottom.",
+            "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
+            "POW-7.02/s3": "You squared the bottom too: 6 × 6 = 36, so the answer is 1/36.",
+            "POW-7.02/s4": "The top 1 and the bottom 36 share no factor, so 1/36 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 36
+            },
+            "display": "1/36",
+            "display_sup": "1/36"
+          },
+          "accepted": [
+            "1/36"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "POW-7.02/m5",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 12
+              },
+              "display": "1/12",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.02/q04",
+      "nodeId": "POW-7.02",
+      "band": "easy",
+      "templateId": "POW-7.02/t-easy-repeat-to-power",
+      "kind": "plain",
+      "wording": "Write as a square",
+      "context": null,
+      "params": {
+        "o": {
+          "w": 0,
+          "n": 1,
+          "d": 6
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 1/6 × 1/6 as a square, then work it out.",
+          "why": {
+            "POW-7.02/s1": "1/6 is already one fraction: 1 on top and 6 on the bottom.",
+            "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
+            "POW-7.02/s3": "You squared the bottom too: 6 × 6 = 36, so the answer is 1/36.",
+            "POW-7.02/s4": "The top 1 and the bottom 36 share no factor, so 1/36 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 36
+            },
+            "display": "1/36",
+            "display_sup": "1/36"
+          },
+          "accepted": [
+            "1/36"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 12
+              },
+              "display": "1/12",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "POW-7.02/m7",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.02/q05",
+      "nodeId": "POW-7.02",
+      "band": "standard",
+      "templateId": "POW-7.02/t-std-proper",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "o": {
+          "w": 0,
+          "n": 3,
+          "d": 7
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out (3/7)^2.",
+          "why": {
+            "POW-7.02/s1": "3/7 is already one fraction: 3 on top and 7 on the bottom.",
+            "POW-7.02/s2": "You squared the top: 3 × 3 = 9.",
+            "POW-7.02/s3": "You squared the bottom too: 7 × 7 = 49, so the answer is 9/49.",
+            "POW-7.02/s4": "The top 9 and the bottom 49 share no factor, so 9/49 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 49
+            },
+            "display": "9/49",
+            "display_sup": "9/49"
+          },
+          "accepted": [
+            "9/49"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 7
+              },
+              "display": "1 2/7",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 49
+              },
+              "display": "3/49",
+              "mistakeId": "POW-7.02/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 14
+              },
+              "display": "9/14",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.02/q06",
+      "nodeId": "POW-7.02",
+      "band": "standard",
+      "templateId": "POW-7.02/t-std-simplify",
+      "kind": "plain",
+      "wording": "Square and simplify",
+      "context": null,
+      "params": {
+        "n": 8,
+        "d": 10
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out (8/10)^2. Write your answer in simplest form.",
+          "why": {
+            "POW-7.02/s1": "8/10 is already one fraction: 8 on top and 10 on the bottom.",
+            "POW-7.02/s2": "You squared the top: 8 × 8 = 64.",
+            "POW-7.02/s3": "You squared the bottom too: 10 × 10 = 100, so the answer is 64/100.",
+            "POW-7.02/s4": "You divided top and bottom by 4: 64/100 = 16/25."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 16,
+              "d": 25
+            },
+            "display": "16/25",
+            "display_sup": "16/25"
+          },
+          "accepted": [
+            "16/25",
+            "0.64",
+            "0.640"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 5
+              },
+              "display": "6 2/5",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 25
+              },
+              "display": "2/25",
+              "mistakeId": "POW-7.02/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 5
+              },
+              "display": "3 1/5",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.02/q07",
+      "nodeId": "POW-7.02",
+      "band": "standard",
+      "templateId": "POW-7.02/t-std-mixed",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "o": {
+          "w": 2,
+          "n": 2,
+          "d": 3
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out (2 2/3)^2.",
+          "why": {
+            "POW-7.02/s1": "You turned 2 2/3 into 8/3 before squaring.",
+            "POW-7.02/s2": "You squared the top: 8 × 8 = 64.",
+            "POW-7.02/s3": "You squared the bottom too: 3 × 3 = 9, so the answer is 64/9.",
+            "POW-7.02/s4": "The top 64 and the bottom 9 share no factor, so 64/9 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 64,
+              "d": 9
+            },
+            "display": "7 1/9",
+            "display_sup": "7 1/9"
+          },
+          "accepted": [
+            "64/9",
+            "7 1/9"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 64,
+                "d": 3
+              },
+              "display": "21 1/3",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 9
+              },
+              "display": "8/9",
+              "mistakeId": "POW-7.02/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 3
+              },
+              "display": "10 2/3",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.02/q08",
+      "nodeId": "POW-7.02",
+      "band": "standard",
+      "templateId": "POW-7.02/t-std-veg-area",
+      "kind": "word",
+      "wording": "Find the area",
+      "context": "vegetable-bed",
+      "params": {
+        "o": {
+          "w": 0,
+          "n": 5,
+          "d": 8
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a square vegetable bed has sides of 5/8 m. Find its area in m^2. (Leave out the units when you type.)",
+          "why": {
+            "POW-7.02/s1": "5/8 is already one fraction: 5 on top and 8 on the bottom.",
+            "POW-7.02/s2": "You squared the top: 5 × 5 = 25.",
+            "POW-7.02/s3": "You squared the bottom too: 8 × 8 = 64, so the answer is 25/64.",
+            "POW-7.02/s4": "The top 25 and the bottom 64 share no factor, so 25/64 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 64
+            },
+            "display": "25/64",
+            "display_sup": "25/64"
+          },
+          "accepted": [
+            "25/64",
+            "0.390625",
+            "0.3906250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 2
+              },
+              "display": "2 1/2",
+              "mistakeId": "POW-7.02/m5",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 8
+              },
+              "display": "3 1/8",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 16
+              },
+              "display": "1 9/16",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.02/q09",
+      "nodeId": "POW-7.02",
+      "band": "standard",
+      "templateId": "POW-7.02/t-std-mixed-answer",
+      "kind": "plain",
+      "wording": "Give a mixed number",
+      "context": null,
+      "params": {
+        "o": {
+          "w": 2,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Express (2 1/4)^2 as a mixed number.",
+          "form": "mixed",
+          "why": {
+            "POW-7.02/s1": "You turned 2 1/4 into 9/4 before squaring.",
+            "POW-7.02/s2": "You squared the top: 9 × 9 = 81.",
+            "POW-7.02/s3": "You squared the bottom too: 4 × 4 = 16, so the answer is 81/16.",
+            "POW-7.02/s4": "The top 81 and the bottom 16 share no factor, so 81/16 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 81,
+              "d": 16
+            },
+            "display": "5 1/16",
+            "display_sup": "5 1/16"
+          },
+          "accepted": [
+            "81/16",
+            "5 1/16",
+            "5.0625",
+            "5.06250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 81,
+                "d": 4
+              },
+              "display": "20 1/4",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 16
+              },
+              "display": "9/16",
+              "mistakeId": "POW-7.02/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 81,
+                "d": 8
+              },
+              "display": "10 1/8",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.02/q10",
+      "nodeId": "POW-7.02",
+      "band": "exam",
+      "templateId": "POW-7.02/t-exam-cloths",
+      "kind": "word",
+      "wording": "Area of many cloths",
+      "context": "cloth-stack",
+      "params": {
+        "o": {
+          "w": 0,
+          "n": 4,
+          "d": 5
+        },
+        "k": 25
+      },
+      "stem": "Imagine 25 identical square cloths, each with sides of 4/5 m.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out (4/5)^2.",
+          "marks": 1,
+          "why": {
+            "POW-7.02/s1": "4/5 is already one fraction: 4 on top and 5 on the bottom.",
+            "POW-7.02/s2": "You squared the top: 4 × 4 = 16.",
+            "POW-7.02/s3": "You squared the bottom too: 5 × 5 = 25, so the answer is 16/25.",
+            "POW-7.02/s4": "The top 16 and the bottom 25 share no factor, so 16/25 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 16,
+              "d": 25
+            },
+            "display": "16/25",
+            "display_sup": "16/25"
+          },
+          "accepted": [
+            "16/25",
+            "0.64",
+            "0.640"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 5
+              },
+              "display": "3 1/5",
+              "mistakeId": "POW-7.02/m5",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 5
+              },
+              "display": "1 3/5",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 25
+              },
+              "display": "4/25",
+              "mistakeId": "POW-7.02/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to find the total area of the 25 cloths in m^2. (Leave out the units when you type.)",
+          "marks": 2,
+          "why": {
+            "POW-7.02/s3": "Each cloth is 16/25 m^2, and there are 25 of them: 25 × 16/25 = 16."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 16,
+              "d": 1
+            },
+            "display": "16",
+            "display_sup": "16"
+          },
+          "accepted": [
+            "16",
+            "16.0",
+            "+16",
+            "16.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 80,
+                "d": 1
+              },
+              "display": "80",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 641,
+                "d": 25
+              },
+              "display": "25 16/25",
+              "mistakeId": "POW-7.02/m8",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "POW-7.02/q11",
+      "nodeId": "POW-7.02",
+      "band": "exam",
+      "templateId": "POW-7.02/t-exam-two-tiles",
+      "kind": "word",
+      "wording": "Two tiles and their total",
+      "context": "two-tiles",
+      "params": {
+        "a": 5,
+        "b": 6
+      },
+      "stem": "Imagine two square tiles: one has sides of 1/5 m and the other has sides of 1/6 m.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the area of the first tile in m^2. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.02/s1": "1/5 is already one fraction: 1 on top and 5 on the bottom.",
+            "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
+            "POW-7.02/s3": "You squared the bottom too: 5 × 5 = 25, so the answer is 1/25.",
+            "POW-7.02/s4": "The top 1 and the bottom 25 share no factor, so 1/25 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 25
+            },
+            "display": "1/25",
+            "display_sup": "1/25"
+          },
+          "accepted": [
+            "1/25",
+            "0.04",
+            "0.040"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "1/5",
+              "mistakeId": "POW-7.02/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "2/5",
+              "mistakeId": "POW-7.02/m7",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 10
+              },
+              "display": "1/10",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the area of the second tile in m^2. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.02/s1": "1/6 is already one fraction: 1 on top and 6 on the bottom.",
+            "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
+            "POW-7.02/s3": "You squared the bottom too: 6 × 6 = 36, so the answer is 1/36.",
+            "POW-7.02/s4": "The top 1 and the bottom 36 share no factor, so 1/36 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 36
+            },
+            "display": "1/36",
+            "display_sup": "1/36"
+          },
+          "accepted": [
+            "1/36"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "POW-7.02/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "POW-7.02/m7",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 12
+              },
+              "display": "1/12",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.02/s3": "1/25 + 1/36 = 61/900."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 61,
+              "d": 900
+            },
+            "display": "61/900",
+            "display_sup": "61/900"
+          },
+          "accepted": [
+            "61/900"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 61
+              },
+              "display": "2/61",
+              "mistakeId": "POW-7.02/m9",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 900
+              },
+              "display": "11/900",
+              "mistakeId": "POW-7.02/m11",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 121,
+                "d": 900
+              },
+              "display": "121/900",
+              "mistakeId": "POW-7.02/m10",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "POW-7.02/q12",
+      "nodeId": "POW-7.02",
+      "band": "exam",
+      "templateId": "POW-7.02/t-exam-rug-mixed",
+      "kind": "word",
+      "wording": "Mixed number sides, area and twice the sides",
+      "context": "rug-doubled",
+      "params": {
+        "o": {
+          "w": 1,
+          "n": 2,
+          "d": 3
+        }
+      },
+      "stem": "Imagine a square rug has sides of 1 2/3 m.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write 1 2/3 as an improper fraction.",
+          "form": "improper",
+          "marks": 1,
+          "why": {
+            "POW-7.02/s1": "1 × 3 = 3, then 3 + 2 = 5, so it is 5/3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 3
+            },
+            "display": "5/3",
+            "display_sup": "5/3"
+          },
+          "accepted": [
+            "5/3",
+            "1 2/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "POW-7.02/m6",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "POW-7.02/m6",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Work out (1 2/3)^2.",
+          "marks": 2,
+          "why": {
+            "POW-7.02/s1": "You turned 1 2/3 into 5/3 before squaring.",
+            "POW-7.02/s2": "You squared the top: 5 × 5 = 25.",
+            "POW-7.02/s3": "You squared the bottom too: 3 × 3 = 9, so the answer is 25/9.",
+            "POW-7.02/s4": "The top 25 and the bottom 9 share no factor, so 25/9 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 9
+            },
+            "display": "2 7/9",
+            "display_sup": "2 7/9"
+          },
+          "accepted": [
+            "25/9",
+            "2 7/9"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 9
+              },
+              "display": "5/9",
+              "mistakeId": "POW-7.02/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 6
+              },
+              "display": "4 1/6",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 3
+              },
+              "display": "1 2/3",
+              "mistakeId": "POW-7.02/m6",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "A second rug is square too, but every side is twice as long as this one. Find its area in m^2. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.02/s3": "Doubling every side gives four squares the size of this one, so the area is 4 × 2 7/9 = 11 1/9."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 100,
+              "d": 9
+            },
+            "display": "11 1/9",
+            "display_sup": "11 1/9"
+          },
+          "accepted": [
+            "100/9",
+            "11 1/9"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 50,
+                "d": 9
+              },
+              "display": "5 5/9",
+              "mistakeId": "POW-7.02/m13",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 9
+              },
+              "display": "2 7/9",
+              "mistakeId": "POW-7.02/m12",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 100,
+                "d": 3
+              },
+              "display": "33 1/3",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-7.02/q13",
+      "nodeId": "POW-7.02",
+      "band": "exam",
+      "templateId": "POW-7.02/t-exam-tile-floor",
+      "kind": "word",
+      "wording": "Tiles and polish cost",
+      "context": "tile-floor",
+      "params": {
+        "o": {
+          "w": 0,
+          "n": 1,
+          "d": 5
+        },
+        "k": 25,
+        "c": 60
+      },
+      "stem": "Imagine a square tile has sides of 1/5 m, and 25 of these tiles cover a floor.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the area of one tile in m^2. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.02/s1": "1/5 is already one fraction: 1 on top and 5 on the bottom.",
+            "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
+            "POW-7.02/s3": "You squared the bottom too: 5 × 5 = 25, so the answer is 1/25.",
+            "POW-7.02/s4": "The top 1 and the bottom 25 share no factor, so 1/25 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 25
+            },
+            "display": "1/25",
+            "display_sup": "1/25"
+          },
+          "accepted": [
+            "1/25",
+            "0.04",
+            "0.040"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 5
+              },
+              "display": "4/5",
+              "mistakeId": "POW-7.02/m5",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "1/5",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 10
+              },
+              "display": "1/10",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the area of the floor in m^2. (Leave out the units when you type.)",
+          "marks": 2,
+          "why": {
+            "POW-7.02/s3": "Each tile is 1/25 m^2, and there are 25 of them: 25 × 1/25 = 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 626,
+                "d": 25
+              },
+              "display": "25 1/25",
+              "mistakeId": "POW-7.02/m8",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 2
+              },
+              "display": "2 1/2",
+              "mistakeId": "POW-7.02/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Floor polish costs KSh 60 for each square metre. Find the cost of polishing the whole floor.",
+          "marks": 2,
+          "why": {
+            "POW-7.02/s3": "The floor is 1 m^2, and each square metre costs KSh 60: 1 × 60 = 60."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 60,
+              "d": 1
+            },
+            "display": "60",
+            "display_sup": "60"
+          },
+          "accepted": [
+            "60",
+            "60.0",
+            "+60",
+            "60.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 61,
+                "d": 1
+              },
+              "display": "61",
+              "mistakeId": "POW-7.02/m8",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 5
+              },
+              "display": "2 2/5",
+              "mistakeId": "POW-7.02/m14",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 300,
+                "d": 1
+              },
+              "display": "300",
+              "mistakeId": "POW-7.02/m1",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "POW-7.02/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    }
+  ]
+}

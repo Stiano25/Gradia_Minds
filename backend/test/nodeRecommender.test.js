@@ -9,7 +9,8 @@ const PLAYABLE_GRADE_7 = [
   'WHL-7.01', 'WHL-7.02', 'WHL-7.03', 'WHL-7.04', 'WHL-7.05', 'WHL-7.06', 'WHL-7.15',
   'FRAC-7.01', 'FRAC-7.02', 'FRAC-7.03', 'FRAC-7.04', 'FRAC-7.05', 'FRAC-7.06',
   'FRAC-7.07', 'FRAC-7.08', 'FRAC-7.09', 'FRAC-7.10', 'FRAC-7.11', 'FRAC-7.12',
-  'DEC-7.01', 'DEC-7.02', 'DEC-7.03', 'DEC-7.04', 'DEC-7.05'
+  'DEC-7.01', 'DEC-7.02', 'DEC-7.03', 'DEC-7.04', 'DEC-7.05',
+  'POW-7.01', 'POW-7.02', 'POW-7.03', 'POW-7.04', 'POW-7.05'
 ];
 
 const noLevels = async () => ({});
@@ -72,8 +73,10 @@ test('returns none when every playable node of the grade is Learned', async () =
     'INT-8.01', 'INT-8.02', 'INT-8.03', 'INT-8.04',
     'FRAC-8.01', 'FRAC-8.02', 'FRAC-8.03',
     'DEC-8.01', 'DEC-8.02', 'DEC-8.03', 'DEC-8.04', 'DEC-8.05', 'DEC-8.06', 'DEC-8.07',
-    'RATIO-8.05',
-    'INT-9.01', 'INT-9.02', 'INT-9.03', 'INT-9.04', 'POW-9.01', 'POW-9.02', 'POW-9.03', 'POW-9.04'
+    'RATIO-8.05', 'POW-8.01', 'POW-8.02',
+    'INT-9.01', 'INT-9.02', 'INT-9.03', 'INT-9.04',
+    'POW-9.01', 'POW-9.02', 'POW-9.03', 'POW-9.04', 'POW-9.05', 'POW-9.06', 'POW-9.07',
+    'POW-9.08', 'POW-9.09', 'POW-9.10'
   ];
   const levels = async () => Object.fromEntries(ids.map((id) => [id, { level: 5 }]));
   const result = await recommendNodeTask('learner-1', 7, { getLevels: levels });

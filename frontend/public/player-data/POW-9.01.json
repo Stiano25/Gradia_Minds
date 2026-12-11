@@ -2634,7 +2634,7 @@
       },
       {
         "id": "POW-9.01/f3-01",
-        "prompt": "A cube puzzle is built from small cubes, 7 along each edge: 7 by 7 by 7. How many small cubes are there in all?",
+        "prompt": "Imagine a cube puzzle built from small cubes, 7 along each edge: 7 by 7 by 7. How many small cubes are there in all?",
         "context": "cube-puzzle",
         "answer": "343",
         "accepted": [
@@ -2806,7 +2806,7 @@
       },
       {
         "id": "POW-9.01/f6-01",
-        "prompt": "A cube puzzle is built from small cubes, 4 along each edge: 4 by 4 by 4. How many small cubes are there in all?",
+        "prompt": "Imagine a cube puzzle built from small cubes, 4 along each edge: 4 by 4 by 4. How many small cubes are there in all?",
         "context": "cube-puzzle",
         "answer": "64",
         "accepted": [
@@ -3417,7 +3417,7 @@
       },
       {
         "id": "POW-9.01/f23-01",
-        "prompt": "A cube puzzle is built from small cubes, 6 along each edge: 6 by 6 by 6. How many small cubes are there in all?",
+        "prompt": "Imagine a cube puzzle built from small cubes, 6 along each edge: 6 by 6 by 6. How many small cubes are there in all?",
         "context": "cube-puzzle",
         "answer": "216",
         "accepted": [
@@ -3516,7 +3516,7 @@
       },
       {
         "id": "POW-9.01/f26-01",
-        "prompt": "A cube puzzle is built from small cubes, 5 along each edge: 5 by 5 by 5. How many small cubes are there in all?",
+        "prompt": "Imagine a cube puzzle built from small cubes, 5 along each edge: 5 by 5 by 5. How many small cubes are there in all?",
         "context": "cube-puzzle",
         "answer": "125",
         "accepted": [
@@ -3632,7 +3632,7 @@
       },
       {
         "id": "POW-9.01/f30-01",
-        "prompt": "A cube puzzle is built from small cubes, 3 along each edge: 3 by 3 by 3. How many small cubes are there in all?",
+        "prompt": "Imagine a cube puzzle built from small cubes, 3 along each edge: 3 by 3 by 3. How many small cubes are there in all?",
         "context": "cube-puzzle",
         "answer": "27",
         "accepted": [

@@ -1,0 +1,1847 @@
+{
+  "nodeId": "POW-7.05",
+  "seed": 1836034426,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "POW-7.05/s1",
+    "POW-7.05/s2",
+    "POW-7.05/s3",
+    "POW-7.05/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "POW-7.05/m1",
+      "did": "squared the top and bottom instead of rooting",
+      "step": "POW-7.05/s1",
+      "reveals": [
+        "POW-7.02"
+      ],
+      "feedback": "√ goes the opposite way from squaring. A root of a fraction below 1 is bigger than the fraction, not smaller."
+    },
+    {
+      "id": "POW-7.05/m2",
+      "did": "took the root of the top and left the bottom",
+      "step": "POW-7.05/s2",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "The bottom is a perfect square too. What is √49?"
+    },
+    {
+      "id": "POW-7.05/m3",
+      "did": "left the top and took the root of the bottom",
+      "step": "POW-7.05/s2",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "The top is a perfect square too. What is √16?"
+    },
+    {
+      "id": "POW-7.05/m4",
+      "did": "put the roots the wrong way up",
+      "step": "POW-7.05/s3",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "The top of the answer comes from the top of the question."
+    },
+    {
+      "id": "POW-7.05/m5",
+      "did": "kept as many decimal places as the question",
+      "step": "POW-7.05/s3",
+      "reveals": [
+        "POW-7.03"
+      ],
+      "feedback": "The digits 9 have root 3, and 0.09 has 2 places, so the answer has 1 place: 0.3."
+    },
+    {
+      "id": "POW-7.05/m6",
+      "did": "dropped the point and wrote the digits only",
+      "step": "POW-7.05/s3",
+      "reveals": [
+        "POW-7.03"
+      ],
+      "feedback": "The root of 0.09 is close to 0.3, not to 3. Keep a point in the answer."
+    },
+    {
+      "id": "POW-7.05/m7",
+      "did": "put the point one place too far left",
+      "step": "POW-7.05/s3",
+      "reveals": [
+        "POW-7.03"
+      ],
+      "feedback": "Half of 2 places is 1 place, so √0.09 = 0.3: one place, not two."
+    },
+    {
+      "id": "POW-7.05/m8",
+      "did": "halved the decimal instead of taking its root",
+      "step": "POW-7.05/s1",
+      "reveals": [
+        "POW-7.03"
+      ],
+      "feedback": "√ asks what multiplies by itself. 0.045 × 0.045 is not 0.09."
+    },
+    {
+      "id": "POW-7.05/m9",
+      "did": "found the distance round the square instead of one side",
+      "step": "POW-7.05/s1",
+      "reveals": [
+        "POW-7.05"
+      ],
+      "feedback": "The root gives one side. The distance round is four of those sides."
+    },
+    {
+      "id": "POW-7.05/m10",
+      "did": "used the area where a length was asked for",
+      "step": "POW-7.05/s4",
+      "reveals": [
+        "POW-7.05"
+      ],
+      "feedback": "The area is the number under the root. The side is its root, so the side is smaller."
+    },
+    {
+      "id": "POW-7.05/m11",
+      "did": "costed one side instead of the whole edging",
+      "step": "POW-7.05/s3",
+      "reveals": [
+        "POW-7.05"
+      ],
+      "feedback": "Edging goes all the way round, so it uses four sides."
+    },
+    {
+      "id": "POW-7.05/m12",
+      "did": "stopped at the distance round and forgot the cost",
+      "step": "POW-7.05/s3",
+      "reveals": [
+        "POW-7.05"
+      ],
+      "feedback": "The distance round is in metres. Every metre costs money, so multiply by the cost."
+    },
+    {
+      "id": "POW-7.05/m13",
+      "did": "counted the tiles along one side only",
+      "step": "POW-7.05/s4",
+      "reveals": [
+        "POW-7.05"
+      ],
+      "feedback": "One row is only one side of the square. The whole square takes row × row tiles."
+    },
+    {
+      "id": "POW-7.05/m14",
+      "did": "multiplied the two numbers where the question needed a division",
+      "step": "POW-7.05/s3",
+      "reveals": [
+        "POW-7.05"
+      ],
+      "feedback": "To see how many fit, divide the big length by the small one."
+    },
+    {
+      "id": "POW-7.05/m15",
+      "did": "added the two lengths instead of subtracting them",
+      "step": "POW-7.05/s4",
+      "reveals": [
+        "POW-7.05"
+      ],
+      "feedback": "\"How much longer\" is a difference: take the smaller length away from the bigger one."
+    },
+    {
+      "id": "POW-7.05/m16",
+      "did": "added the two sides instead of multiplying them",
+      "step": "POW-7.05/s4",
+      "reveals": [
+        "POW-7.05"
+      ],
+      "feedback": "A square bed of n rows of n tiles takes n × n tiles, not n + n."
+    }
+  ],
+  "questions": [
+    {
+      "id": "POW-7.05/q01",
+      "nodeId": "POW-7.05",
+      "band": "easy",
+      "templateId": "POW-7.05/t-easy-frac-plain",
+      "kind": "plain",
+      "wording": "Find the root",
+      "context": null,
+      "params": {
+        "a": 4,
+        "b": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find √(16/25).",
+          "why": {
+            "POW-7.05/s1": "√ asks for the number that multiplies by itself to give 16/25.",
+            "POW-7.05/s2": "Root of the top: √16 = 4. Root of the bottom: √25 = 5.",
+            "POW-7.05/s3": "So √(16/25) = 4/5.",
+            "POW-7.05/s4": "Check: 4/5 × 4/5 = 16/25. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 5
+            },
+            "display": "0.8",
+            "display_sup": "0.8"
+          },
+          "accepted": [
+            "4/5",
+            "0.8",
+            "0.80"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 256,
+                "d": 625
+              },
+              "display": "0.4096",
+              "mistakeId": "POW-7.05/m1",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 25
+              },
+              "display": "0.16",
+              "mistakeId": "POW-7.05/m2",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 4
+              },
+              "display": "1.25",
+              "mistakeId": "POW-7.05/m4",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.05/q02",
+      "nodeId": "POW-7.05",
+      "band": "easy",
+      "templateId": "POW-7.05/t-easy-frac-word",
+      "kind": "word",
+      "wording": "Side of a square bed",
+      "context": "square-bed",
+      "params": {
+        "a": 5,
+        "b": 9
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a square vegetable bed has an area of 25/81 m^2. Find the length of one side in m. (Leave out the units when you type.)",
+          "why": {
+            "POW-7.05/s1": "The side of a square multiplies by itself to give the area 25/81.",
+            "POW-7.05/s2": "Root of the top: √25 = 5. Root of the bottom: √81 = 9.",
+            "POW-7.05/s3": "One side is 5/9 m, because √(25/81) = 5/9.",
+            "POW-7.05/s4": "Check: 5/9 m × 5/9 m = 25/81 m^2. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 9
+            },
+            "display": "5/9",
+            "display_sup": "5/9"
+          },
+          "accepted": [
+            "5/9"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 5
+              },
+              "display": "1.8",
+              "mistakeId": "POW-7.05/m4",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 81
+              },
+              "display": "5/81",
+              "mistakeId": "POW-7.05/m2",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 625,
+                "d": 6561
+              },
+              "display": "625/6561",
+              "mistakeId": "POW-7.05/m1",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.05/q03",
+      "nodeId": "POW-7.05",
+      "band": "easy",
+      "templateId": "POW-7.05/t-easy-dec-plain",
+      "kind": "plain",
+      "wording": "Evaluate the root",
+      "context": null,
+      "params": {
+        "d": 3,
+        "k": 1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate √0.09.",
+          "why": {
+            "POW-7.05/s1": "√ asks for the number that multiplies by itself to give 0.09.",
+            "POW-7.05/s2": "Root of the digits: √9 = 3.",
+            "POW-7.05/s3": "0.09 has 2 decimal places, so the answer has 1 decimal place: 0.3.",
+            "POW-7.05/s4": "Check: 0.3 × 0.3 = 0.09. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 10
+            },
+            "display": "0.3",
+            "display_sup": "0.3"
+          },
+          "accepted": [
+            "3/10",
+            "0.3",
+            "0.30"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 100
+              },
+              "display": "0.03",
+              "mistakeId": "POW-7.05/m5",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 200
+              },
+              "display": "0.045",
+              "mistakeId": "POW-7.05/m8",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "POW-7.05/m6",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.05/q04",
+      "nodeId": "POW-7.05",
+      "band": "easy",
+      "templateId": "POW-7.05/t-easy-dec-write",
+      "kind": "plain",
+      "wording": "Write as a decimal",
+      "context": null,
+      "params": {
+        "d": 4,
+        "k": 1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write √0.16 as a decimal.",
+          "why": {
+            "POW-7.05/s1": "√ asks for the number that multiplies by itself to give 0.16.",
+            "POW-7.05/s2": "Root of the digits: √16 = 4.",
+            "POW-7.05/s3": "0.16 has 2 decimal places, so the answer has 1 decimal place: 0.4.",
+            "POW-7.05/s4": "Check: 0.4 × 0.4 = 0.16. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 5
+            },
+            "display": "0.4",
+            "display_sup": "0.4"
+          },
+          "accepted": [
+            "2/5",
+            "0.4",
+            "0.40"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 25
+              },
+              "display": "0.04",
+              "mistakeId": "POW-7.05/m5",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 250
+              },
+              "display": "0.004",
+              "mistakeId": "POW-7.05/m7",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-7.05/m6",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.05/q05",
+      "nodeId": "POW-7.05",
+      "band": "standard",
+      "templateId": "POW-7.05/t-std-frac-bigger",
+      "kind": "plain",
+      "wording": "Root of a fraction",
+      "context": null,
+      "params": {
+        "a": 7,
+        "b": 9
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find √(49/81).",
+          "why": {
+            "POW-7.05/s1": "√ undoes squaring, so I need the number whose square is 49/81.",
+            "POW-7.05/s2": "Root of the top: √49 = 7. Root of the bottom: √81 = 9.",
+            "POW-7.05/s3": "The roots stay top over bottom: √(49/81) = 7/9.",
+            "POW-7.05/s4": "Check: 7/9 × 7/9 = 49/81. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 9
+            },
+            "display": "7/9",
+            "display_sup": "7/9"
+          },
+          "accepted": [
+            "7/9"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 9
+              },
+              "display": "49/9",
+              "mistakeId": "POW-7.05/m3",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 7
+              },
+              "display": "9/7",
+              "mistakeId": "POW-7.05/m4",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2401,
+                "d": 6561
+              },
+              "display": "2401/6561",
+              "mistakeId": "POW-7.05/m1",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.05/q06",
+      "nodeId": "POW-7.05",
+      "band": "standard",
+      "templateId": "POW-7.05/t-std-dec-places",
+      "kind": "plain",
+      "wording": "Without a calculator",
+      "context": null,
+      "params": {
+        "d": 14,
+        "k": 1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Without a calculator, find √1.96.",
+          "why": {
+            "POW-7.05/s1": "√ asks for the number that multiplies by itself to give 1.96.",
+            "POW-7.05/s2": "Root of the digits: √196 = 14.",
+            "POW-7.05/s3": "1.96 has 2 decimal places, so the answer has 1 decimal place: 1.4.",
+            "POW-7.05/s4": "Check: 1.4 × 1.4 = 1.96. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 5
+            },
+            "display": "1.4",
+            "display_sup": "1.4"
+          },
+          "accepted": [
+            "7/5",
+            "1 2/5",
+            "1.4",
+            "1.40"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 50
+              },
+              "display": "0.14",
+              "mistakeId": "POW-7.05/m5",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 500
+              },
+              "display": "0.014",
+              "mistakeId": "POW-7.05/m7",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 50
+              },
+              "display": "0.98",
+              "mistakeId": "POW-7.05/m8",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.05/q07",
+      "nodeId": "POW-7.05",
+      "band": "standard",
+      "templateId": "POW-7.05/t-std-frac-to-dec",
+      "kind": "plain",
+      "wording": "Fraction under the root",
+      "context": null,
+      "params": {
+        "c": 8
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write √(64/100) as a decimal.",
+          "why": {
+            "POW-7.05/s1": "√ undoes squaring, and 64/100 is below 1, so its root is below 1 as well.",
+            "POW-7.05/s2": "Root of the top: √64 = 8. Root of the bottom: √100 = 10.",
+            "POW-7.05/s3": "√(64/100) = 8/10, which is 0.8 as a decimal.",
+            "POW-7.05/s4": "Check: 0.8 × 0.8 = 0.64 = 64/100. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 5
+            },
+            "display": "0.8",
+            "display_sup": "0.8"
+          },
+          "accepted": [
+            "4/5",
+            "0.8",
+            "0.80"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 25
+              },
+              "display": "0.08",
+              "mistakeId": "POW-7.05/m5",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "POW-7.05/m6",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 625
+              },
+              "display": "0.0064",
+              "mistakeId": "POW-7.05/m1",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.05/q08",
+      "nodeId": "POW-7.05",
+      "band": "standard",
+      "templateId": "POW-7.05/t-std-tile-side",
+      "kind": "word",
+      "wording": "Side of a square tile",
+      "context": "square-tile",
+      "params": {
+        "d": 7,
+        "k": 1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a square floor tile has an area of 0.49 m^2. Find the length of one side in m. (Leave out the units when you type.)",
+          "why": {
+            "POW-7.05/s1": "The side multiplies by itself to give the area 0.49 m^2.",
+            "POW-7.05/s2": "Root of the digits: √49 = 7.",
+            "POW-7.05/s3": "0.49 has 2 decimal places, so the side has 1: 0.7 m.",
+            "POW-7.05/s4": "Check: 0.7 m × 0.7 m = 0.49 m^2. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 10
+            },
+            "display": "0.7",
+            "display_sup": "0.7"
+          },
+          "accepted": [
+            "7/10",
+            "0.7",
+            "0.70"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 5
+              },
+              "display": "2.8",
+              "mistakeId": "POW-7.05/m9",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 100
+              },
+              "display": "0.49",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 100
+              },
+              "display": "0.07",
+              "mistakeId": "POW-7.05/m5",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.05/q09",
+      "nodeId": "POW-7.05",
+      "band": "standard",
+      "templateId": "POW-7.05/t-std-two-parts",
+      "kind": "word",
+      "wording": "Mat: side then edge",
+      "context": "square-mat",
+      "params": {
+        "d": 3,
+        "k": 1
+      },
+      "stem": "Imagine a square mat has an area of 0.09 m^2.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the length of one side in m. (Leave out the units when you type.)",
+          "why": {
+            "POW-7.05/s1": "The side multiplies by itself to give 0.09.",
+            "POW-7.05/s2": "Root of the digits: √9 = 3.",
+            "POW-7.05/s3": "0.09 has 2 decimal places, so the side has 1: 0.3 m.",
+            "POW-7.05/s4": "Check: 0.3 × 0.3 = 0.09. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 10
+            },
+            "display": "0.3",
+            "display_sup": "0.3"
+          },
+          "accepted": [
+            "3/10",
+            "0.3",
+            "0.30"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 100
+              },
+              "display": "0.09",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 100
+              },
+              "display": "0.03",
+              "mistakeId": "POW-7.05/m5",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1000
+              },
+              "display": "0.003",
+              "mistakeId": "POW-7.05/m7",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
+          "why": {
+            "POW-7.05/s1": "The distance round a square is four equal sides.",
+            "POW-7.05/s2": "One side is 0.3 m, so the distance round is 4 × 0.3.",
+            "POW-7.05/s3": "4 × 0.3 = 1.2 m.",
+            "POW-7.05/s4": "Check: 1.2 ÷ 4 = 0.3 m, the side. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 5
+            },
+            "display": "1.2",
+            "display_sup": "1.2"
+          },
+          "accepted": [
+            "6/5",
+            "1 1/5",
+            "1.2",
+            "1.20"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 10
+              },
+              "display": "0.3",
+              "mistakeId": "POW-7.05/m9",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 100
+              },
+              "display": "0.09",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 5
+              },
+              "display": "0.6",
+              "mistakeId": "POW-7.05/m14",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.05/q10",
+      "nodeId": "POW-7.05",
+      "band": "exam",
+      "templateId": "POW-7.05/t-exam-carpet",
+      "kind": "word",
+      "wording": "Carpet: side and edging cost",
+      "context": "carpet-cost",
+      "params": {
+        "d": 17,
+        "c": 300
+      },
+      "stem": "Imagine a square carpet has an area of 2.89 m^2. Edging costs KSh 300 for each metre.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the length of one side of the carpet in m. (Leave out the units when you type.)",
+          "marks": 2,
+          "why": {
+            "POW-7.05/s1": "The side multiplies by itself to give the area 2.89.",
+            "POW-7.05/s2": "Root of the digits: √289 = 17.",
+            "POW-7.05/s3": "2.89 has 2 decimal places, so the side has 1: 1.7 m.",
+            "POW-7.05/s4": "Check: 1.7 × 1.7 = 2.89. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 17,
+              "d": 10
+            },
+            "display": "1.7",
+            "display_sup": "1.7"
+          },
+          "accepted": [
+            "17/10",
+            "1 7/10",
+            "1.7",
+            "1.70"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 289,
+                "d": 100
+              },
+              "display": "2.89",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 100
+              },
+              "display": "0.17",
+              "mistakeId": "POW-7.05/m5",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 1000
+              },
+              "display": "0.017",
+              "mistakeId": "POW-7.05/m7",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the distance once round the carpet in m. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.05/s1": "The distance round a square is four equal sides.",
+            "POW-7.05/s2": "One side is 1.7 m, so the distance round is 4 × 1.7.",
+            "POW-7.05/s3": "4 × 1.7 = 6.8 m.",
+            "POW-7.05/s4": "Check: 6.8 ÷ 4 = 1.7 m, the side. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 34,
+              "d": 5
+            },
+            "display": "6.8",
+            "display_sup": "6.8"
+          },
+          "accepted": [
+            "34/5",
+            "6 4/5",
+            "6.8",
+            "6.80"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 10
+              },
+              "display": "1.7",
+              "mistakeId": "POW-7.05/m9",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 289,
+                "d": 100
+              },
+              "display": "2.89",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 5
+              },
+              "display": "3.4",
+              "mistakeId": "POW-7.05/m14",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find the cost of edging right round the carpet, in KSh.",
+          "marks": 1,
+          "why": {
+            "POW-7.05/s1": "The edging goes all the way round, so it needs the distance round.",
+            "POW-7.05/s2": "The distance round is 6.8 m.",
+            "POW-7.05/s3": "6.8 m at KSh 300 a metre: 6.8 × 300 = 2040.",
+            "POW-7.05/s4": "Check: 2040 ÷ 300 = 6.8 m, the distance round. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2040,
+              "d": 1
+            },
+            "display": "2040",
+            "display_sup": "2040"
+          },
+          "accepted": [
+            "2040",
+            "2040.0",
+            "+2040",
+            "2040.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 510,
+                "d": 1
+              },
+              "display": "510",
+              "mistakeId": "POW-7.05/m11",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 34,
+                "d": 5
+              },
+              "display": "6.8",
+              "mistakeId": "POW-7.05/m12",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 867,
+                "d": 1
+              },
+              "display": "867",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-7.05/q11",
+      "nodeId": "POW-7.05",
+      "band": "exam",
+      "templateId": "POW-7.05/t-exam-tiles-bed",
+      "kind": "word",
+      "wording": "Tiles on a square bed",
+      "context": "tiles-bed",
+      "params": {
+        "a": 3,
+        "m": 5
+      },
+      "stem": "Imagine a square vegetable bed has an area of 2.25 m^2. It is covered, with no gaps, by square tiles of area 0.09 m^2.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the length of one side of the bed in m. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.05/s1": "The side of the bed multiplies by itself to give 2.25.",
+            "POW-7.05/s2": "Root of the digits: √225 = 15.",
+            "POW-7.05/s3": "2.25 has 2 decimal places, so the side has 1: 1.5 m.",
+            "POW-7.05/s4": "Check: 1.5 × 1.5 = 2.25. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 2
+            },
+            "display": "1.5",
+            "display_sup": "1.5"
+          },
+          "accepted": [
+            "3/2",
+            "1 1/2",
+            "1.5",
+            "1.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 4
+              },
+              "display": "2.25",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 20
+              },
+              "display": "0.15",
+              "mistakeId": "POW-7.05/m5",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 200
+              },
+              "display": "0.015",
+              "mistakeId": "POW-7.05/m7",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the length of one side of a tile in m. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.05/s1": "The side of a tile multiplies by itself to give 0.09.",
+            "POW-7.05/s2": "Root of the digits: √9 = 3.",
+            "POW-7.05/s3": "0.09 has 2 decimal places, so the side has 1: 0.3 m.",
+            "POW-7.05/s4": "Check: 0.3 × 0.3 = 0.09. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 10
+            },
+            "display": "0.3",
+            "display_sup": "0.3"
+          },
+          "accepted": [
+            "3/10",
+            "0.3",
+            "0.30"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 100
+              },
+              "display": "0.09",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 100
+              },
+              "display": "0.03",
+              "mistakeId": "POW-7.05/m5",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1000
+              },
+              "display": "0.003",
+              "mistakeId": "POW-7.05/m7",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many tiles fit along one side of the bed?",
+          "marks": 1,
+          "why": {
+            "POW-7.05/s1": "The tiles are square, so they line up along the side.",
+            "POW-7.05/s2": "I divide one side of the bed by one side of a tile: 1.5 ÷ 0.3.",
+            "POW-7.05/s3": "1.5 ÷ 0.3 = 5 tiles.",
+            "POW-7.05/s4": "Check: 5 tiles × 0.3 m = 1.5 m, the whole side. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "POW-7.05/m13",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1.5",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "How many tiles cover the bed?",
+          "marks": 2,
+          "why": {
+            "POW-7.05/s1": "One row of tiles along a side holds 5 tiles.",
+            "POW-7.05/s2": "The bed is a square, so it has 5 rows of 5 tiles.",
+            "POW-7.05/s3": "5 rows of 5 is 5 × 5 = 25 tiles.",
+            "POW-7.05/s4": "Check: 25 tiles of 0.09 m^2 each cover 25 × 0.09 = 2.25 m^2. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 1
+            },
+            "display": "25",
+            "display_sup": "25"
+          },
+          "accepted": [
+            "25",
+            "25.0",
+            "+25",
+            "25.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "POW-7.05/m13",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 81,
+                "d": 400
+              },
+              "display": "0.2025",
+              "mistakeId": "POW-7.05/m14",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    },
+    {
+      "id": "POW-7.05/q12",
+      "nodeId": "POW-7.05",
+      "band": "exam",
+      "templateId": "POW-7.05/t-exam-two-mats",
+      "kind": "word",
+      "wording": "Two square mats",
+      "context": "two-mats",
+      "params": {
+        "a1": 6,
+        "a2": 11
+      },
+      "stem": "Imagine two square mats: the first has an area of 0.36 m^2 and the second has an area of 1.21 m^2.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the length of one side of the first mat in m. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.05/s1": "The side multiplies by itself to give 0.36.",
+            "POW-7.05/s2": "Root of the digits: √36 = 6.",
+            "POW-7.05/s3": "0.36 has 2 decimal places, so the side has 1: 0.6 m.",
+            "POW-7.05/s4": "Check: 0.6 × 0.6 = 0.36. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 5
+            },
+            "display": "0.6",
+            "display_sup": "0.6"
+          },
+          "accepted": [
+            "3/5",
+            "0.6",
+            "0.60"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 25
+              },
+              "display": "0.36",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 50
+              },
+              "display": "0.06",
+              "mistakeId": "POW-7.05/m5",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the length of one side of the second mat in m. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.05/s1": "The side multiplies by itself to give 1.21.",
+            "POW-7.05/s2": "Root of the digits: √121 = 11.",
+            "POW-7.05/s3": "1.21 has 2 decimal places, so the side has 1: 1.1 m.",
+            "POW-7.05/s4": "Check: 1.1 × 1.1 = 1.21. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 11,
+              "d": 10
+            },
+            "display": "1.1",
+            "display_sup": "1.1"
+          },
+          "accepted": [
+            "11/10",
+            "1 1/10",
+            "1.1",
+            "1.10"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 121,
+                "d": 100
+              },
+              "display": "1.21",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1000
+              },
+              "display": "0.011",
+              "mistakeId": "POW-7.05/m7",
+              "reveals": [
+                "POW-7.03"
+              ],
+              "failingStep": "POW-7.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How much longer is a side of the second mat than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+          "marks": 2,
+          "why": {
+            "POW-7.05/s1": "The two sides are 0.6 m and 1.1 m.",
+            "POW-7.05/s2": "\"How much longer\" asks for the difference of the two sides.",
+            "POW-7.05/s3": "1.1 − 0.6 = 0.5 m.",
+            "POW-7.05/s4": "Check: 0.5 + 0.6 = 1.1 m, the longer side. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 2
+            },
+            "display": "0.5",
+            "display_sup": "0.5"
+          },
+          "accepted": [
+            "1/2",
+            "0.5",
+            "0.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 10
+              },
+              "display": "1.7",
+              "mistakeId": "POW-7.05/m15",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 20
+              },
+              "display": "0.85",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-7.05/q13",
+      "nodeId": "POW-7.05",
+      "band": "exam",
+      "templateId": "POW-7.05/t-exam-frac-bed",
+      "kind": "word",
+      "wording": "Fraction bed and tiles",
+      "context": "frac-bed",
+      "params": {
+        "a": 3,
+        "b": 7
+      },
+      "stem": "Imagine a square vegetable bed has an area of 9/49 m^2. It is covered, with no gaps, by square tiles of area 1/49 m^2.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the length of one side of the bed in m. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.05/s1": "√ asks for the number that multiplies by itself to give 9/49.",
+            "POW-7.05/s2": "Root of the top: √9 = 3. Root of the bottom: √49 = 7.",
+            "POW-7.05/s3": "So √(9/49) = 3/7.",
+            "POW-7.05/s4": "Check: 3/7 × 3/7 = 9/49. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 7
+            },
+            "display": "3/7",
+            "display_sup": "3/7"
+          },
+          "accepted": [
+            "3/7"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 3
+              },
+              "display": "7/3",
+              "mistakeId": "POW-7.05/m4",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 7
+              },
+              "display": "9/7",
+              "mistakeId": "POW-7.05/m3",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 81,
+                "d": 2401
+              },
+              "display": "81/2401",
+              "mistakeId": "POW-7.05/m1",
+              "reveals": [
+                "POW-7.02"
+              ],
+              "failingStep": "POW-7.05/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the length of one side of a tile in m. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.05/s1": "The side of a tile multiplies by itself to give 1/49.",
+            "POW-7.05/s2": "Root of the top: √1 = 1. Root of the bottom: √49 = 7.",
+            "POW-7.05/s3": "One side of a tile is 1/7 m.",
+            "POW-7.05/s4": "Check: 1/7 × 1/7 = 1/49. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 7
+            },
+            "display": "1/7",
+            "display_sup": "1/7"
+          },
+          "accepted": [
+            "1/7"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "POW-7.05/m4",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 49
+              },
+              "display": "1/49",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many tiles fit along one side of the bed?",
+          "marks": 1,
+          "why": {
+            "POW-7.05/s1": "The tiles are square, so they line up along the side of the bed.",
+            "POW-7.05/s2": "One side of the bed is 3/7 m and one side of a tile is 1/7 m.",
+            "POW-7.05/s3": "3/7 ÷ 1/7 = 3 tiles, because 3/7 × 7 = 3.",
+            "POW-7.05/s4": "Check: 3 tiles of 1/7 m each give 3/7 m, the whole side. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "POW-7.05/m13",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 7
+              },
+              "display": "3/7",
+              "mistakeId": "POW-7.05/m10",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "How many tiles cover the bed?",
+          "marks": 2,
+          "why": {
+            "POW-7.05/s1": "One row of tiles along a side holds 3 tiles.",
+            "POW-7.05/s2": "The bed is a square, so it has 3 rows of 3 tiles.",
+            "POW-7.05/s3": "3 rows of 3 is 3 × 3 = 9 tiles.",
+            "POW-7.05/s4": "Check: 9 tiles of 1/49 m^2 each cover 9/49 m^2, the whole bed. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "POW-7.05/m13",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "POW-7.05/m16",
+              "reveals": [
+                "POW-7.05"
+              ],
+              "failingStep": "POW-7.05/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    }
+  ]
+}

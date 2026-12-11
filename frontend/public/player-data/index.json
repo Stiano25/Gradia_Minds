@@ -216,6 +216,48 @@
     "prereqTitle": "Add and subtract integers without a number line"
   },
   {
+    "nodeId": "POW-7.01",
+    "title": "Square a whole number",
+    "prereqNodeId": "ROOT-multiplication-facts",
+    "prereqTitle": "multiplication facts"
+  },
+  {
+    "nodeId": "POW-7.02",
+    "title": "Square a fraction",
+    "prereqNodeId": "FRAC-7.05",
+    "prereqTitle": "Multiply a fraction by a fraction"
+  },
+  {
+    "nodeId": "POW-7.03",
+    "title": "Square a decimal",
+    "prereqNodeId": "DEC-7.03",
+    "prereqTitle": "Multiply a decimal by a decimal"
+  },
+  {
+    "nodeId": "POW-7.04",
+    "title": "Square root of a perfect square (whole)",
+    "prereqNodeId": "POW-7.01",
+    "prereqTitle": "Square a whole number"
+  },
+  {
+    "nodeId": "POW-7.05",
+    "title": "Square root of a fraction or decimal perfect square",
+    "prereqNodeId": "POW-7.02",
+    "prereqTitle": "Square a fraction"
+  },
+  {
+    "nodeId": "POW-8.01",
+    "title": "Squares and square roots from tables",
+    "prereqNodeId": "POW-7.04",
+    "prereqTitle": "Square root of a perfect square (whole)"
+  },
+  {
+    "nodeId": "POW-8.02",
+    "title": "Squares and square roots by calculator",
+    "prereqNodeId": "POW-7.04",
+    "prereqTitle": "Square root of a perfect square (whole)"
+  },
+  {
     "nodeId": "POW-9.01",
     "title": "Cubes",
     "prereqNodeId": "POW-7.01",
@@ -236,6 +278,42 @@
   {
     "nodeId": "POW-9.04",
     "title": "Law: multiply same base, add indices",
+    "prereqNodeId": "POW-9.03",
+    "prereqTitle": "Write repeated multiplication as a power"
+  },
+  {
+    "nodeId": "POW-9.05",
+    "title": "Law: divide same base, subtract indices",
+    "prereqNodeId": "POW-9.03",
+    "prereqTitle": "Write repeated multiplication as a power"
+  },
+  {
+    "nodeId": "POW-9.06",
+    "title": "Law: power of a power",
+    "prereqNodeId": "POW-9.04",
+    "prereqTitle": "Law: multiply same base, add indices"
+  },
+  {
+    "nodeId": "POW-9.07",
+    "title": "Zero index (a⁰ = 1)",
+    "prereqNodeId": "POW-9.05",
+    "prereqTitle": "Law: divide same base, subtract indices"
+  },
+  {
+    "nodeId": "POW-9.08",
+    "title": "Negative indices (a⁻ⁿ = 1/aⁿ)",
+    "prereqNodeId": "FRAC-8.01",
+    "prereqTitle": "Reciprocals of whole numbers and mixed numbers; product with reciprocal is 1"
+  },
+  {
+    "nodeId": "POW-9.09",
+    "title": "Fractional indices (a^(1/2), a^(1/3), a^(m/n))",
+    "prereqNodeId": "POW-7.04",
+    "prereqTitle": "Square root of a perfect square (whole)"
+  },
+  {
+    "nodeId": "POW-9.10",
+    "title": "Powers of 10 and common logarithms (log of 10ⁿ)",
     "prereqNodeId": "POW-9.03",
     "prereqTitle": "Write repeated multiplication as a power"
   },

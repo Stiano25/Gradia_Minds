@@ -1,0 +1,1625 @@
+{
+  "nodeId": "POW-9.06",
+  "seed": 805999945,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "POW-9.06/s1",
+    "POW-9.06/s2",
+    "POW-9.06/s3"
+  ],
+  "mistakes": [
+    {
+      "id": "POW-9.06/m1",
+      "did": "added the indices (2 + 5)",
+      "step": "POW-9.06/s2",
+      "reveals": [
+        "POW-9.04"
+      ],
+      "feedback": "(p²)⁵ is p² written five times. How many p's is that in total?"
+    },
+    {
+      "id": "POW-9.06/m2",
+      "did": "worked out 2⁵ instead of 2 × 5",
+      "step": "POW-9.06/s2",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "The indices are multiplied: 2 × 5. They are not a power of each other."
+    },
+    {
+      "id": "POW-9.06/m3",
+      "did": "worked out 5² instead of 2 × 5",
+      "step": "POW-9.06/s2",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "Do not raise one index to the other. Two groups of five is 2 × 5."
+    },
+    {
+      "id": "POW-9.06/m4",
+      "did": "multiplied the indices but wrote the answer as a coefficient",
+      "step": "POW-9.06/s2",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "The 10 counts how many p's, so it is a small number above p."
+    }
+  ],
+  "questions": [
+    {
+      "id": "POW-9.06/q01",
+      "nodeId": "POW-9.06",
+      "band": "easy",
+      "templateId": "POW-9.06/t-easy-single-power",
+      "kind": "plain",
+      "wording": "Write as a single power",
+      "context": null,
+      "params": {
+        "base": 5,
+        "inside": 4,
+        "outside": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write (5^4)^4 as a single power of 5.",
+          "why": {
+            "POW-9.06/s1": "The outside index repeats the whole bracket, so the base stays 5.",
+            "POW-9.06/s2": "Multiply the indices: 4 × 4 = 16.",
+            "POW-9.06/s3": "So the answer is 5^16."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "5": 16
+              }
+            },
+            "display": "5^16",
+            "display_sup": "5¹⁶"
+          },
+          "accepted": [
+            "5^16",
+            "5¹⁶"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "5": 8
+                }
+              },
+              "display": "5^8",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "5": 256
+                }
+              },
+              "display": "5^256",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.06/q02",
+      "nodeId": "POW-9.06",
+      "band": "easy",
+      "templateId": "POW-9.06/t-easy-letters",
+      "kind": "plain",
+      "wording": "Simplify a power of a power",
+      "context": null,
+      "params": {
+        "v": "y",
+        "inside": 2,
+        "outside": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify (y^2)^5.",
+          "why": {
+            "POW-9.06/s1": "The outside index repeats the whole bracket, and the bracket holds 2 y's.",
+            "POW-9.06/s2": "Multiply the indices: 2 × 5 = 10.",
+            "POW-9.06/s3": "The base stays y, so the answer is y^10."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "v": {
+                "y": 10
+              }
+            },
+            "display": "y^10",
+            "display_sup": "y¹⁰"
+          },
+          "accepted": [
+            "y^10",
+            "y¹⁰"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "y": 7
+                }
+              },
+              "display": "y^7",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "y": 32
+                }
+              },
+              "display": "y^32",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "y": 25
+                }
+              },
+              "display": "y^25",
+              "mistakeId": "POW-9.06/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.06/q03",
+      "nodeId": "POW-9.06",
+      "band": "easy",
+      "templateId": "POW-9.06/t-easy-express-one-index",
+      "kind": "plain",
+      "wording": "Express with one index",
+      "context": null,
+      "params": {
+        "v": "x",
+        "inside": 12,
+        "outside": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Express (x^12)^2 with one index.",
+          "why": {
+            "POW-9.06/s1": "The 2 outside means the bracket is written twice.",
+            "POW-9.06/s2": "Multiply the indices: 12 × 2 = 24.",
+            "POW-9.06/s3": "The base stays x, so the answer is x^24."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "v": {
+                "x": 24
+              }
+            },
+            "display": "x^24",
+            "display_sup": "x²⁴"
+          },
+          "accepted": [
+            "x^24",
+            "x²⁴"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "x": 14
+                }
+              },
+              "display": "x^14",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "x": 144
+                }
+              },
+              "display": "x^144",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 24,
+                  "d": 1
+                },
+                "v": {}
+              },
+              "display": "24",
+              "mistakeId": "POW-9.06/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.06/q04",
+      "nodeId": "POW-9.06",
+      "band": "easy",
+      "templateId": "POW-9.06/t-easy-evaluate",
+      "kind": "plain",
+      "wording": "Evaluate a power of a power",
+      "context": null,
+      "params": {
+        "base": 3,
+        "inside": 3,
+        "outside": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out (3^3)^2.",
+          "why": {
+            "POW-9.06/s1": "Work out the bracket first, then raise that answer to the outside index.",
+            "POW-9.06/s2": "3^3 = 27, and the indices give 3 × 2 = 6.",
+            "POW-9.06/s3": "3^6 = 729."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 729,
+              "d": 1
+            },
+            "display": "729",
+            "display_sup": "729"
+          },
+          "accepted": [
+            "729",
+            "729.0",
+            "+729",
+            "729.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 243,
+                "d": 1
+              },
+              "display": "243",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19683,
+                "d": 1
+              },
+              "display": "19683",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "POW-9.06/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.06/q05",
+      "nodeId": "POW-9.06",
+      "band": "standard",
+      "templateId": "POW-9.06/t-std-number-and-letter",
+      "kind": "plain",
+      "wording": "Expand and simplify",
+      "context": null,
+      "params": {
+        "v": "y",
+        "c": 3,
+        "inside": 3,
+        "outside": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Expand and simplify (3y^3)^2.",
+          "why": {
+            "POW-9.06/s1": "The outside index goes to every part of the bracket, the number and the letter.",
+            "POW-9.06/s2": "The letter: 3 × 2 = 6, so it gives y^6.",
+            "POW-9.06/s3": "The number: 3^2 = 9, so the answer is 9y^6."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "v": {
+                "y": 6
+              }
+            },
+            "display": "9y^6",
+            "display_sup": "9y⁶"
+          },
+          "accepted": [
+            "9y^6",
+            "9y⁶"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                "v": {
+                  "y": 5
+                }
+              },
+              "display": "3y^5",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                "v": {
+                  "y": 9
+                }
+              },
+              "display": "3y^9",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                "v": {
+                  "y": 8
+                }
+              },
+              "display": "3y^8",
+              "mistakeId": "POW-9.06/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.06/q06",
+      "nodeId": "POW-9.06",
+      "band": "standard",
+      "templateId": "POW-9.06/t-std-bracket-times-letter",
+      "kind": "plain",
+      "wording": "Simplify a mixed product",
+      "context": null,
+      "params": {
+        "v": "p",
+        "inside": 6,
+        "outside": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify (p^6)^4 × p.",
+          "why": {
+            "POW-9.06/s1": "Do the bracket first, then multiply the two results together.",
+            "POW-9.06/s2": "The bracket: 6 × 4 = 24, so it is p^24.",
+            "POW-9.06/s3": "Then the multiply law: 24 + 1 = 25, so the answer is p^25."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "v": {
+                "p": 25
+              }
+            },
+            "display": "p^25",
+            "display_sup": "p²⁵"
+          },
+          "accepted": [
+            "p^25",
+            "p²⁵"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "p": 11
+                }
+              },
+              "display": "p^11",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "p": 24
+                }
+              },
+              "display": "p^24",
+              "mistakeId": "POW-9.06/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "p": 1297
+                }
+              },
+              "display": "p^1297",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.06/q07",
+      "nodeId": "POW-9.06",
+      "band": "standard",
+      "templateId": "POW-9.06/t-std-find-n",
+      "kind": "plain",
+      "wording": "Find n in a power of a power",
+      "context": null,
+      "params": {
+        "v": "p",
+        "inside": 4,
+        "outside": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Given that (p^4)^n = p^8, find the value of n.",
+          "why": {
+            "POW-9.06/s1": "The outside index is the one we are looking for, and the indices are multiplied.",
+            "POW-9.06/s2": "4 × n = 8, so n = 8 ÷ 4 = 2.",
+            "POW-9.06/s3": "Check: (p^4)^2 = p^8. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4096,
+                "d": 1
+              },
+              "display": "4096",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.06/q08",
+      "nodeId": "POW-9.06",
+      "band": "standard",
+      "templateId": "POW-9.06/t-std-two-brackets",
+      "kind": "plain",
+      "wording": "Simplify two brackets",
+      "context": null,
+      "params": {
+        "v": "x",
+        "i1": 2,
+        "o1": 4,
+        "i2": 3,
+        "o2": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify (x^2)^4 × (x^3)^2.",
+          "why": {
+            "POW-9.06/s1": "Each bracket gets the multiply-the-indices rule on its own.",
+            "POW-9.06/s2": "First bracket: 2 × 4 = 8. Second bracket: 3 × 2 = 6.",
+            "POW-9.06/s3": "Then the multiply law adds them: 8 + 6 = 14, so the answer is x^14."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "v": {
+                "x": 14
+              }
+            },
+            "display": "x^14",
+            "display_sup": "x¹⁴"
+          },
+          "accepted": [
+            "x^14",
+            "x¹⁴"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "x": 11
+                }
+              },
+              "display": "x^11",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "x": 25
+                }
+              },
+              "display": "x^25",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 14,
+                  "d": 1
+                },
+                "v": {}
+              },
+              "display": "14",
+              "mistakeId": "POW-9.06/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.06/q09",
+      "nodeId": "POW-9.06",
+      "band": "standard",
+      "templateId": "POW-9.06/t-std-dish-word",
+      "kind": "word",
+      "wording": "Bacteria that square every hour",
+      "context": "bacteria-dish",
+      "params": {
+        "base": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a dish starts with 3 bacteria, and the number of bacteria is squared every hour. Write the number of bacteria after 3 hours as a power of 3.",
+          "why": {
+            "POW-9.06/s1": "Squaring is a power of a power, so the outside index is 2 every hour.",
+            "POW-9.06/s2": "The index doubles each hour: 2, then 4, then 8, so it is 3^8.",
+            "POW-9.06/s3": "Write it as a power: 3^8. Squaring 3 once already gives 3^2, and squaring that gives 3^4."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "3": 8
+              }
+            },
+            "display": "3^8",
+            "display_sup": "3⁸"
+          },
+          "accepted": [
+            "3^8",
+            "3⁸"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 5
+                }
+              },
+              "display": "3^5",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 9
+                }
+              },
+              "display": "3^9",
+              "mistakeId": "POW-9.06/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.06/q10",
+      "nodeId": "POW-9.06",
+      "band": "exam",
+      "templateId": "POW-9.06/t-exam-expand-value",
+      "kind": "plain",
+      "wording": "Expand, then evaluate",
+      "context": null,
+      "params": {
+        "v": "x",
+        "c": 5,
+        "inside": 3,
+        "outside": 2,
+        "at": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Expand and simplify (5x^3)^2.",
+          "marks": 2,
+          "why": {
+            "POW-9.06/s1": "The outside index goes to the number and to the letter.",
+            "POW-9.06/s2": "The letter: 3 × 2 = 6, so it gives x^6.",
+            "POW-9.06/s3": "The number: 5^2 = 25, so the answer is 25x^6."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "v": {
+                "x": 6
+              }
+            },
+            "display": "25x^6",
+            "display_sup": "25x⁶"
+          },
+          "accepted": [
+            "25x^6",
+            "25x⁶"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 1
+                },
+                "v": {
+                  "x": 5
+                }
+              },
+              "display": "5x^5",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 1
+                },
+                "v": {
+                  "x": 9
+                }
+              },
+              "display": "5x^9",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 1
+                },
+                "v": {
+                  "x": 8
+                }
+              },
+              "display": "5x^8",
+              "mistakeId": "POW-9.06/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the value of your answer to (a) when x = 3.",
+          "marks": 1,
+          "why": {
+            "POW-9.06/s1": "Put 3 in place of x in your answer to (a).",
+            "POW-9.06/s2": "First the power: 3^6 = 729.",
+            "POW-9.06/s3": "Then the number in front: 25 × 729 = 18225."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18225,
+              "d": 1
+            },
+            "display": "18225",
+            "display_sup": "18225"
+          },
+          "accepted": [
+            "18225",
+            "18225.0",
+            "+18225",
+            "18225.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6075,
+                "d": 1
+              },
+              "display": "6075",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 492075,
+                "d": 1
+              },
+              "display": "492075",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 164025,
+                "d": 1
+              },
+              "display": "164025",
+              "mistakeId": "POW-9.06/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Work out 3^6.",
+          "marks": 1,
+          "why": {
+            "POW-9.06/s1": "The index 6 counts copies of 3.",
+            "POW-9.06/s2": "6 came from multiplying 3 by 2.",
+            "POW-9.06/s3": "3^6 = 729."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 729,
+              "d": 1
+            },
+            "display": "729",
+            "display_sup": "729"
+          },
+          "accepted": [
+            "729",
+            "729.0",
+            "+729",
+            "729.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 243,
+                "d": 1
+              },
+              "display": "243",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19683,
+                "d": 1
+              },
+              "display": "19683",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "POW-9.06/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-9.06/q11",
+      "nodeId": "POW-9.06",
+      "band": "exam",
+      "templateId": "POW-9.06/t-exam-numbers",
+      "kind": "plain",
+      "wording": "Powers of a number, then find n",
+      "context": null,
+      "params": {
+        "base": 2,
+        "inside": 2,
+        "outside": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write (2^2)^4 as a single power of 2.",
+          "marks": 1,
+          "why": {
+            "POW-9.06/s1": "The bracket is a power of 2, so the base stays 2.",
+            "POW-9.06/s2": "Multiply the indices: 2 × 4 = 8.",
+            "POW-9.06/s3": "The answer is 2^8."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 8
+              }
+            },
+            "display": "2^8",
+            "display_sup": "2⁸"
+          },
+          "accepted": [
+            "2^8",
+            "2⁸"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 6
+                }
+              },
+              "display": "2^6",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 16
+                }
+              },
+              "display": "2^16",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Work out the value of your answer to (a).",
+          "marks": 1,
+          "why": {
+            "POW-9.06/s1": "Your answer to (a) is a power of 2.",
+            "POW-9.06/s2": "2^8 means 8 copies of 2 multiplied together.",
+            "POW-9.06/s3": "2^8 = 256, and the bracket agrees: 4 raised to 4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 256,
+              "d": 1
+            },
+            "display": "256",
+            "display_sup": "256"
+          },
+          "accepted": [
+            "256",
+            "256.0",
+            "+256",
+            "256.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 64,
+                "d": 1
+              },
+              "display": "64",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 65536,
+                "d": 1
+              },
+              "display": "65536",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "POW-9.06/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Given that (2^n)^4 = 2^12, find the value of n.",
+          "marks": 1,
+          "why": {
+            "POW-9.06/s1": "The indices are multiplied, so n × the outside index gives the total index.",
+            "POW-9.06/s2": "n × 4 = 12, so n = 12 ÷ 4 = 3.",
+            "POW-9.06/s3": "Check: 3 × 4 = 12. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20736,
+                "d": 1
+              },
+              "display": "20736",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "POW-9.06/q12",
+      "nodeId": "POW-9.06",
+      "band": "exam",
+      "templateId": "POW-9.06/t-exam-two-jobs",
+      "kind": "plain",
+      "wording": "Two brackets to simplify",
+      "context": null,
+      "params": {
+        "v": "y",
+        "c": 3,
+        "i1": 5,
+        "o1": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Expand and simplify (3y^5)^2.",
+          "marks": 2,
+          "why": {
+            "POW-9.06/s1": "The outside index goes to the number as well as to the letter.",
+            "POW-9.06/s2": "The letter: 5 × 2 = 10, so it gives y^10.",
+            "POW-9.06/s3": "The number: 3^2 = 9, so the answer is 9y^10."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "v": {
+                "y": 10
+              }
+            },
+            "display": "9y^10",
+            "display_sup": "9y¹⁰"
+          },
+          "accepted": [
+            "9y^10",
+            "9y¹⁰"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                "v": {
+                  "y": 7
+                }
+              },
+              "display": "3y^7",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                "v": {
+                  "y": 25
+                }
+              },
+              "display": "3y^25",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                "v": {
+                  "y": 32
+                }
+              },
+              "display": "3y^32",
+              "mistakeId": "POW-9.06/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Simplify (y^3)^2 × y^4.",
+          "marks": 2,
+          "why": {
+            "POW-9.06/s1": "Do the bracket first, then combine the two powers of y.",
+            "POW-9.06/s2": "The bracket: 3 × 2 = 6.",
+            "POW-9.06/s3": "Then the multiply law: 6 + 4 = 10, so the answer is y^10."
+          },
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "v": {
+                "y": 10
+              }
+            },
+            "display": "y^10",
+            "display_sup": "y¹⁰"
+          },
+          "accepted": [
+            "y^10",
+            "y¹⁰"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "y": 9
+                }
+              },
+              "display": "y^9",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "y": 13
+                }
+              },
+              "display": "y^13",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 10,
+                  "d": 1
+                },
+                "v": {}
+              },
+              "display": "10",
+              "mistakeId": "POW-9.06/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-9.06/q13",
+      "nodeId": "POW-9.06",
+      "band": "exam",
+      "templateId": "POW-9.06/t-exam-tile-word",
+      "kind": "word",
+      "wording": "Two square tiles",
+      "context": "two-tiles",
+      "params": {
+        "base": 3,
+        "inside": 4
+      },
+      "stem": "Imagine a square tile has sides of 3^4 cm. A second square tile has sides as long as the area of the first tile.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the area of the first tile as a power of 3.",
+          "marks": 1,
+          "why": {
+            "POW-9.06/s1": "The area of a square is side × side, so the bracket is (3^4)^2.",
+            "POW-9.06/s2": "Multiply the indices: 4 × 2 = 8.",
+            "POW-9.06/s3": "The base stays 3, so the area is 3^8 cm^2."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "3": 8
+              }
+            },
+            "display": "3^8",
+            "display_sup": "3⁸"
+          },
+          "accepted": [
+            "3^8",
+            "3⁸"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 6
+                }
+              },
+              "display": "3^6",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 16
+                }
+              },
+              "display": "3^16",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the area of the second tile as a power of 3.",
+          "marks": 2,
+          "why": {
+            "POW-9.06/s1": "The side of the second tile is 3^8, so its area is (3^8)^2.",
+            "POW-9.06/s2": "Multiply the indices: 8 × 2 = 16.",
+            "POW-9.06/s3": "The area of the second tile is 3^16 cm^2."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "3": 16
+              }
+            },
+            "display": "3^16",
+            "display_sup": "3¹⁶"
+          },
+          "accepted": [
+            "3^16",
+            "3¹⁶"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 10
+                }
+              },
+              "display": "3^10",
+              "mistakeId": "POW-9.06/m1",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 64
+                }
+              },
+              "display": "3^64",
+              "mistakeId": "POW-9.06/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 12
+                }
+              },
+              "display": "3^12",
+              "mistakeId": "POW-9.06/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.06/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

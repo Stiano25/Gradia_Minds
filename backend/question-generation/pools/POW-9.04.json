@@ -906,7 +906,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "A rectangle has length 6x^4 cm and width 5x^4 cm. Find its area in terms of x. (Area = length × width. Leave out the units when you type.)",
+          "prompt": "Imagine a rectangle has length 6x^4 cm and width 5x^4 cm. Find its area in terms of x. (Area = length × width. Leave out the units when you type.)",
           "why": {
             "POW-9.04/s2": "You added the indices: 4 + 4 = 8."
           },
@@ -1334,7 +1334,7 @@
         "a": 2,
         "b": 4
       },
-      "stem": "A photo on a phone takes up 2^2 KB of memory. A folder holds 2^4 photos of this size.",
+      "stem": "Imagine a photo on a phone takes up 2^2 KB of memory. A folder holds 2^4 photos of this size.",
       "parts": [
         {
           "label": "(a)",

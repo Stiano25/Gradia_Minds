@@ -1,0 +1,1850 @@
+{
+  "nodeId": "POW-7.04",
+  "seed": 1852812045,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "POW-7.04/s1",
+    "POW-7.04/s2",
+    "POW-7.04/s3",
+    "POW-7.04/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "POW-7.04/m1",
+      "did": "halved the number instead of taking its root",
+      "step": "POW-7.04/s1",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "Square your answer. Do you get the number back? The root is the number that multiplies by itself."
+    },
+    {
+      "id": "POW-7.04/m2",
+      "did": "squared the number instead of taking its root",
+      "step": "POW-7.04/s1",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "√ goes the other way from squaring. The root of a number above 1 is smaller than the number."
+    },
+    {
+      "id": "POW-7.04/m3",
+      "did": "took one number from the pairs and stopped",
+      "step": "POW-7.04/s3",
+      "reveals": [
+        "WHL-7.13"
+      ],
+      "feedback": "There is more than one pair. Take one number from every pair, then multiply them."
+    },
+    {
+      "id": "POW-7.04/m4",
+      "did": "picked a square next door and did not check",
+      "step": "POW-7.04/s4",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "Square your answer. Is that the number under the root?"
+    },
+    {
+      "id": "POW-7.04/m5",
+      "did": "found the distance round the square instead of its side",
+      "step": "POW-7.04/s1",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "The area gives the side. Adding the four sides is the distance round the square."
+    },
+    {
+      "id": "POW-7.04/m6",
+      "did": "used the area where a length was asked for",
+      "step": "POW-7.04/s4",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "An area is a side squared. Find the root to get the side, and add four sides for the distance round."
+    },
+    {
+      "id": "POW-7.04/m7",
+      "did": "added the two sides instead of subtracting them",
+      "step": "POW-7.04/s4",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "How much longer asks for a difference, so subtract the shorter side from the longer one."
+    },
+    {
+      "id": "POW-7.04/m8",
+      "did": "multiplied the two side lengths instead of dividing them",
+      "step": "POW-7.04/s3",
+      "reveals": [
+        "ROOT-multiplication-facts"
+      ],
+      "feedback": "How many fit along one side is a division: the long side shared into the short ones."
+    },
+    {
+      "id": "POW-7.04/m9",
+      "did": "divided the two areas instead of the two sides",
+      "step": "POW-7.04/s2",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "The areas are squared lengths. Compare the sides with each other, then square that."
+    },
+    {
+      "id": "POW-7.04/m10",
+      "did": "counted the tiles along one side only",
+      "step": "POW-7.04/s4",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "The floor is a square of tiles, so square the number along one side."
+    },
+    {
+      "id": "POW-7.04/m11",
+      "did": "worked out the cost of one side instead of the whole fence",
+      "step": "POW-7.04/s3",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "The fence goes right round, so use the perimeter, not one side."
+    },
+    {
+      "id": "POW-7.04/m12",
+      "did": "left a prime out of the factorisation",
+      "step": "POW-7.04/s2",
+      "reveals": [
+        "WHL-7.13"
+      ],
+      "feedback": "Every prime of the number has to appear. Divide again and check nothing is left over."
+    },
+    {
+      "id": "POW-7.04/m13",
+      "did": "added the numbers along the two sides instead of multiplying them",
+      "step": "POW-7.04/s4",
+      "reveals": [
+        "ROOT-multiplication-facts"
+      ],
+      "feedback": "A square of tiles has as many rows as columns, so the count is multiplied, not added."
+    },
+    {
+      "id": "POW-7.04/m14",
+      "did": "stopped at the distance round and forgot the cost of each metre",
+      "step": "POW-7.04/s3",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "The distance round is only the number of metres. Multiply it by the cost of one metre."
+    }
+  ],
+  "questions": [
+    {
+      "id": "POW-7.04/q01",
+      "nodeId": "POW-7.04",
+      "band": "easy",
+      "templateId": "POW-7.04/t-easy-root-plain",
+      "kind": "plain",
+      "wording": "Find the square root",
+      "context": null,
+      "params": {
+        "r": 8
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find √64.",
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 64.",
+            "POW-7.04/s2": "Split 64 into prime factors: 2 × 2 × 2 × 2 × 2 × 2.",
+            "POW-7.04/s3": "Took one number from each pair: 2 × 2 × 2 = 8.",
+            "POW-7.04/s4": "Squared it back: 8 × 8 = 64. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 1
+              },
+              "display": "32",
+              "mistakeId": "POW-7.04/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-7.04/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4096,
+                "d": 1
+              },
+              "display": "4096",
+              "mistakeId": "POW-7.04/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.04/q02",
+      "nodeId": "POW-7.04",
+      "band": "easy",
+      "templateId": "POW-7.04/t-easy-what-number",
+      "kind": "plain",
+      "wording": "What number multiplied by itself",
+      "context": null,
+      "params": {
+        "r": 10
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What number multiplied by itself gives 100?",
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 100.",
+            "POW-7.04/s2": "Split 100 into prime factors: 2 × 2 × 5 × 5.",
+            "POW-7.04/s3": "Took one number from each pair: 2 × 5 = 10.",
+            "POW-7.04/s4": "Squared it back: 10 × 10 = 100. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "mistakeId": "POW-7.04/m4",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "POW-7.04/m4",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 50,
+                "d": 1
+              },
+              "display": "50",
+              "mistakeId": "POW-7.04/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.04/q03",
+      "nodeId": "POW-7.04",
+      "band": "easy",
+      "templateId": "POW-7.04/t-easy-plot-side",
+      "kind": "word",
+      "wording": "Find the side of the square",
+      "context": "square-plot",
+      "params": {
+        "r": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a square plot has an area of 16 m^2. Find the length of one side in m. (Leave out the units when you type.)",
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 16.",
+            "POW-7.04/s2": "Split 16 into prime factors: 2 × 2 × 2 × 2.",
+            "POW-7.04/s3": "Took one number from each pair: 2 × 2 = 4.",
+            "POW-7.04/s4": "Squared it back: 4 × 4 = 16. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "POW-7.04/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 256,
+                "d": 1
+              },
+              "display": "256",
+              "mistakeId": "POW-7.04/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.04/q04",
+      "nodeId": "POW-7.04",
+      "band": "easy",
+      "templateId": "POW-7.04/t-easy-evaluate",
+      "kind": "plain",
+      "wording": "Evaluate",
+      "context": null,
+      "params": {
+        "r": 10
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate √100.",
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 100.",
+            "POW-7.04/s2": "Split 100 into prime factors: 2 × 2 × 5 × 5.",
+            "POW-7.04/s3": "Took one number from each pair: 2 × 5 = 10.",
+            "POW-7.04/s4": "Squared it back: 10 × 10 = 100. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 50,
+                "d": 1
+              },
+              "display": "50",
+              "mistakeId": "POW-7.04/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10000,
+                "d": 1
+              },
+              "display": "10000",
+              "mistakeId": "POW-7.04/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 100,
+                "d": 1
+              },
+              "display": "100",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.04/q05",
+      "nodeId": "POW-7.04",
+      "band": "standard",
+      "templateId": "POW-7.04/t-std-bigger",
+      "kind": "plain",
+      "wording": "Find the square root",
+      "context": null,
+      "params": {
+        "r": 17
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find √289.",
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 289.",
+            "POW-7.04/s2": "Split 289 into prime factors: 17 × 17.",
+            "POW-7.04/s3": "Took one 17 from the only pair, so the root is 17.",
+            "POW-7.04/s4": "Squared it back: 17 × 17 = 289. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 17,
+              "d": 1
+            },
+            "display": "17",
+            "display_sup": "17"
+          },
+          "accepted": [
+            "17",
+            "17.0",
+            "+17",
+            "17.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 83521,
+                "d": 1
+              },
+              "display": "83521",
+              "mistakeId": "POW-7.04/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 289,
+                "d": 1
+              },
+              "display": "289",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 68,
+                "d": 1
+              },
+              "display": "68",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.04/q06",
+      "nodeId": "POW-7.04",
+      "band": "standard",
+      "templateId": "POW-7.04/t-std-index-form",
+      "kind": "plain",
+      "wording": "Index form first, then root",
+      "context": null,
+      "params": {
+        "r": 36
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write 1296 as a product of prime factors, in index form.",
+          "why": {
+            "POW-7.04/s2": "Repeated division into primes gives 2 × 2 × 2 × 2 × 3 × 3 × 3 × 3, which is 2^4 × 3^4 in index form."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 4,
+                "3": 4
+              }
+            },
+            "display": "2^4 × 3^4",
+            "display_sup": "2⁴ × 3⁴"
+          },
+          "accepted": [
+            "2^4 × 3^4",
+            "2⁴ × 3⁴",
+            "2^4 x 3^4"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 2,
+                  "3": 2
+                }
+              },
+              "display": "2^2 × 3^2",
+              "mistakeId": "POW-7.04/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 4
+                }
+              },
+              "display": "2^4",
+              "mistakeId": "POW-7.04/m12",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "3": 1
+                }
+              },
+              "display": "2 × 3",
+              "mistakeId": "POW-7.04/m12",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-7.04/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find √1296.",
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 1296.",
+            "POW-7.04/s2": "Split 1296 into prime factors: 2 × 2 × 2 × 2 × 3 × 3 × 3 × 3.",
+            "POW-7.04/s3": "Took one number from each pair: 2 × 2 × 3 × 3 = 36.",
+            "POW-7.04/s4": "Squared it back: 36 × 36 = 1296. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 36,
+              "d": 1
+            },
+            "display": "36",
+            "display_sup": "36"
+          },
+          "accepted": [
+            "36",
+            "36.0",
+            "+36",
+            "36.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 648,
+                "d": 1
+              },
+              "display": "648",
+              "mistakeId": "POW-7.04/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "POW-7.04/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1679616,
+                "d": 1
+              },
+              "display": "1679616",
+              "mistakeId": "POW-7.04/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.04/q07",
+      "nodeId": "POW-7.04",
+      "band": "standard",
+      "templateId": "POW-7.04/t-std-tile-area",
+      "kind": "word",
+      "wording": "Find the side of the square",
+      "context": "square-tile-area",
+      "params": {
+        "r": 19
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a square tile has an area of 361 cm^2. Find the length of one side in cm. (Leave out the units when you type.)",
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 361.",
+            "POW-7.04/s2": "Split 361 into prime factors: 19 × 19.",
+            "POW-7.04/s3": "Took one 19 from the only pair, so the root is 19.",
+            "POW-7.04/s4": "Squared it back: 19 × 19 = 361. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 19,
+              "d": 1
+            },
+            "display": "19",
+            "display_sup": "19"
+          },
+          "accepted": [
+            "19",
+            "19.0",
+            "+19",
+            "19.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 76,
+                "d": 1
+              },
+              "display": "76",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 361,
+                "d": 1
+              },
+              "display": "361",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 130321,
+                "d": 1
+              },
+              "display": "130321",
+              "mistakeId": "POW-7.04/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.04/q08",
+      "nodeId": "POW-7.04",
+      "band": "standard",
+      "templateId": "POW-7.04/t-std-evaluate",
+      "kind": "plain",
+      "wording": "Evaluate",
+      "context": null,
+      "params": {
+        "r": 41
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate √1681.",
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 1681.",
+            "POW-7.04/s2": "Split 1681 into prime factors: 41 × 41.",
+            "POW-7.04/s3": "Took one 41 from the only pair, so the root is 41.",
+            "POW-7.04/s4": "Squared it back: 41 × 41 = 1681. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 41,
+              "d": 1
+            },
+            "display": "41",
+            "display_sup": "41"
+          },
+          "accepted": [
+            "41",
+            "41.0",
+            "+41",
+            "41.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2825761,
+                "d": 1
+              },
+              "display": "2825761",
+              "mistakeId": "POW-7.04/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1681,
+                "d": 1
+              },
+              "display": "1681",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 164,
+                "d": 1
+              },
+              "display": "164",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.04/q09",
+      "nodeId": "POW-7.04",
+      "band": "standard",
+      "templateId": "POW-7.04/t-std-side-perimeter",
+      "kind": "word",
+      "wording": "Side, then the distance round",
+      "context": "square-garden",
+      "params": {
+        "r": 15
+      },
+      "stem": "Imagine a square vegetable garden has an area of 225 m^2.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the length of one side of the garden in m. (Leave out the units when you type.)",
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 225.",
+            "POW-7.04/s2": "Split 225 into prime factors: 3 × 3 × 5 × 5.",
+            "POW-7.04/s3": "Took one number from each pair: 3 × 5 = 15.",
+            "POW-7.04/s4": "Squared it back: 15 × 15 = 225. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 225,
+                "d": 1
+              },
+              "display": "225",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 50625,
+                "d": 1
+              },
+              "display": "50625",
+              "mistakeId": "POW-7.04/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the distance once round the garden in m. (Leave out the units when you type.)",
+          "why": {
+            "POW-7.04/s4": "Four sides of 15 m: 15 + 15 + 15 + 15 = 60."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 60,
+              "d": 1
+            },
+            "display": "60",
+            "display_sup": "60"
+          },
+          "accepted": [
+            "60",
+            "60.0",
+            "+60",
+            "60.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 225,
+                "d": 1
+              },
+              "display": "225",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 900,
+                "d": 1
+              },
+              "display": "900",
+              "mistakeId": "POW-7.04/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.04/q10",
+      "nodeId": "POW-7.04",
+      "band": "exam",
+      "templateId": "POW-7.04/t-exam-factors-root-fence",
+      "kind": "word",
+      "wording": "Factors, root, then the fence",
+      "context": "field-fenced",
+      "params": {
+        "r": 18
+      },
+      "stem": "Imagine a square field has an area of 324 m^2.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write 324 as a product of prime factors, in index form.",
+          "marks": 1,
+          "why": {
+            "POW-7.04/s2": "Repeated division into primes gives 2 × 2 × 3 × 3 × 3 × 3, which is 2^2 × 3^4 in index form."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 2,
+                "3": 4
+              }
+            },
+            "display": "2^2 × 3^4",
+            "display_sup": "2² × 3⁴"
+          },
+          "accepted": [
+            "2^2 × 3^4",
+            "2² × 3⁴",
+            "2^2 x 3^4"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "3": 2
+                }
+              },
+              "display": "2 × 3^2",
+              "mistakeId": "POW-7.04/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 2
+                }
+              },
+              "display": "2^2",
+              "mistakeId": "POW-7.04/m12",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-7.04/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find the length of one side of the field in m. (Leave out the units when you type.)",
+          "marks": 2,
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 324.",
+            "POW-7.04/s2": "Split 324 into prime factors: 2 × 2 × 3 × 3 × 3 × 3.",
+            "POW-7.04/s3": "Took one number from each pair: 2 × 3 × 3 = 18.",
+            "POW-7.04/s4": "Squared it back: 18 × 18 = 324. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 1
+            },
+            "display": "18",
+            "display_sup": "18"
+          },
+          "accepted": [
+            "18",
+            "18.0",
+            "+18",
+            "18.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 72,
+                "d": 1
+              },
+              "display": "72",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 324,
+                "d": 1
+              },
+              "display": "324",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 162,
+                "d": 1
+              },
+              "display": "162",
+              "mistakeId": "POW-7.04/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find the length of fence needed to go once round the field, in m. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.04/s4": "Four sides of 18 m: 18 + 18 + 18 + 18 = 72."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 72,
+              "d": 1
+            },
+            "display": "72",
+            "display_sup": "72"
+          },
+          "accepted": [
+            "72",
+            "72.0",
+            "+72",
+            "72.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 324,
+                "d": 1
+              },
+              "display": "324",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1296,
+                "d": 1
+              },
+              "display": "1296",
+              "mistakeId": "POW-7.04/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-7.04/q11",
+      "nodeId": "POW-7.04",
+      "band": "exam",
+      "templateId": "POW-7.04/t-exam-two-plots",
+      "kind": "word",
+      "wording": "Two square plots",
+      "context": "two-plots",
+      "params": {
+        "r1": 9,
+        "r2": 18
+      },
+      "stem": "Imagine two square plots: the first has an area of 81 m^2 and the second has an area of 324 m^2.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the length of one side of the first plot in m. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 81.",
+            "POW-7.04/s2": "Split 81 into prime factors: 3 × 3 × 3 × 3.",
+            "POW-7.04/s3": "Took one number from each pair: 3 × 3 = 9.",
+            "POW-7.04/s4": "Squared it back: 9 × 9 = 81. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 81,
+                "d": 1
+              },
+              "display": "81",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6561,
+                "d": 1
+              },
+              "display": "6561",
+              "mistakeId": "POW-7.04/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 324.",
+            "POW-7.04/s2": "Split 324 into prime factors: 2 × 2 × 3 × 3 × 3 × 3.",
+            "POW-7.04/s3": "Took one number from each pair: 2 × 3 × 3 = 18.",
+            "POW-7.04/s4": "Squared it back: 18 × 18 = 324. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 1
+            },
+            "display": "18",
+            "display_sup": "18"
+          },
+          "accepted": [
+            "18",
+            "18.0",
+            "+18",
+            "18.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 72,
+                "d": 1
+              },
+              "display": "72",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 324,
+                "d": 1
+              },
+              "display": "324",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 162,
+                "d": 1
+              },
+              "display": "162",
+              "mistakeId": "POW-7.04/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+          "marks": 2,
+          "why": {
+            "POW-7.04/s4": "The sides are 18 m and 9 m, so 18 − 9 = 9."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 1
+              },
+              "display": "27",
+              "mistakeId": "POW-7.04/m7",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 243,
+                "d": 1
+              },
+              "display": "243",
+              "mistakeId": "POW-7.04/m9",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 324,
+                "d": 1
+              },
+              "display": "324",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-7.04/q12",
+      "nodeId": "POW-7.04",
+      "band": "exam",
+      "templateId": "POW-7.04/t-exam-square-tiles",
+      "kind": "word",
+      "wording": "Tiles on a square floor",
+      "context": "tiles-floor",
+      "params": {
+        "a": 6,
+        "k": 10
+      },
+      "stem": "Imagine square tiles of area 36 cm^2 are used to cover a square floor of area 3600 cm^2, with no gaps.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the length of one side of a tile in cm. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 36.",
+            "POW-7.04/s2": "Split 36 into prime factors: 2 × 2 × 3 × 3.",
+            "POW-7.04/s3": "Took one number from each pair: 2 × 3 = 6.",
+            "POW-7.04/s4": "Squared it back: 6 × 6 = 36. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "POW-7.04/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the length of one side of the floor in cm. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 3600.",
+            "POW-7.04/s2": "Split 3600 into prime factors: 2 × 2 × 2 × 2 × 3 × 3 × 5 × 5.",
+            "POW-7.04/s3": "Took one number from each pair: 2 × 2 × 3 × 5 = 60.",
+            "POW-7.04/s4": "Squared it back: 60 × 60 = 3600. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 60,
+              "d": 1
+            },
+            "display": "60",
+            "display_sup": "60"
+          },
+          "accepted": [
+            "60",
+            "60.0",
+            "+60",
+            "60.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 240,
+                "d": 1
+              },
+              "display": "240",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3600,
+                "d": 1
+              },
+              "display": "3600",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1800,
+                "d": 1
+              },
+              "display": "1800",
+              "mistakeId": "POW-7.04/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many tiles cover the floor?",
+          "marks": 2,
+          "why": {
+            "POW-7.04/s4": "Each side of the floor takes 60 ÷ 6 = 10 tiles, so the floor takes 10 × 10 = 100."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 100,
+              "d": 1
+            },
+            "display": "100",
+            "display_sup": "100"
+          },
+          "accepted": [
+            "100",
+            "100.0",
+            "+100",
+            "100.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "POW-7.04/m10",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 360,
+                "d": 1
+              },
+              "display": "360",
+              "mistakeId": "POW-7.04/m8",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "POW-7.04/m13",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-7.04/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-7.04/q13",
+      "nodeId": "POW-7.04",
+      "band": "exam",
+      "templateId": "POW-7.04/t-exam-fence-cost",
+      "kind": "word",
+      "wording": "Fence round a square plot",
+      "context": "fence-cost",
+      "params": {
+        "r": 13,
+        "c": 60
+      },
+      "stem": "Imagine a square plot has an area of 169 m^2. A fence costs KSh 60 for each metre.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the length of one side of the plot in m. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.04/s1": "The root is the number that multiplies by itself to give 169.",
+            "POW-7.04/s2": "Split 169 into prime factors: 13 × 13.",
+            "POW-7.04/s3": "Took one 13 from the only pair, so the root is 13.",
+            "POW-7.04/s4": "Squared it back: 13 × 13 = 169. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 13,
+              "d": 1
+            },
+            "display": "13",
+            "display_sup": "13"
+          },
+          "accepted": [
+            "13",
+            "13.0",
+            "+13",
+            "13.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 52,
+                "d": 1
+              },
+              "display": "52",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 169,
+                "d": 1
+              },
+              "display": "169",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 28561,
+                "d": 1
+              },
+              "display": "28561",
+              "mistakeId": "POW-7.04/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the distance once round the plot in m. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.04/s4": "Four sides of 13 m: 13 + 13 + 13 + 13 = 52."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 52,
+              "d": 1
+            },
+            "display": "52",
+            "display_sup": "52"
+          },
+          "accepted": [
+            "52",
+            "52.0",
+            "+52",
+            "52.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 1
+              },
+              "display": "13",
+              "mistakeId": "POW-7.04/m5",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 169,
+                "d": 1
+              },
+              "display": "169",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 676,
+                "d": 1
+              },
+              "display": "676",
+              "mistakeId": "POW-7.04/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find the cost of fencing right round the plot, in KSh.",
+          "marks": 2,
+          "why": {
+            "POW-7.04/s3": "52 m of fence at KSh 60 a metre: 52 × 60 = 3120."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3120,
+              "d": 1
+            },
+            "display": "3120",
+            "display_sup": "3120"
+          },
+          "accepted": [
+            "3120",
+            "3120.0",
+            "+3120",
+            "3120.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 780,
+                "d": 1
+              },
+              "display": "780",
+              "mistakeId": "POW-7.04/m11",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10140,
+                "d": 1
+              },
+              "display": "10140",
+              "mistakeId": "POW-7.04/m6",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 52,
+                "d": 1
+              },
+              "display": "52",
+              "mistakeId": "POW-7.04/m14",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-7.04/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

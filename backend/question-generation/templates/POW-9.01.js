@@ -187,7 +187,7 @@ export default {
           wording: 'How many small cubes',
           context: 'cube-puzzle',
           parts: [{
-            prompt: `A cube puzzle is built from small cubes, ${n} along each edge: ${n} by ${n} by ${n}. How many small cubes are there in all?`,
+            prompt: `Imagine a cube puzzle built from small cubes, ${n} along each edge: ${n} by ${n} by ${n}. How many small cubes are there in all?`,
             answer, check: rat(layers(n)), why: cubeWhy(n, n * n, n ** 3),
             distractors: wrongs(answer, [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n + 3), M(4)], [rat(n ** 4), M(3)]]),
           }],

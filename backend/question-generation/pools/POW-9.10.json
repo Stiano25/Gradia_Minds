@@ -1,0 +1,1547 @@
+{
+  "nodeId": "POW-9.10",
+  "seed": 2886174438,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "POW-9.10/s1",
+    "POW-9.10/s2",
+    "POW-9.10/s3"
+  ],
+  "mistakes": [
+    {
+      "id": "POW-9.10/m1",
+      "did": "wrote 0.001 as 10³ (lost the minus)",
+      "step": "POW-9.10/s1",
+      "reveals": [
+        "POW-9.08"
+      ],
+      "feedback": "10³ is 1000. 0.001 is a thousandth, below 1. Which index flips it to 1/1000?"
+    },
+    {
+      "id": "POW-9.10/m2",
+      "did": "counted the zeros after the point (two)",
+      "step": "POW-9.10/s1",
+      "reveals": [
+        "DEC-7.01"
+      ],
+      "feedback": "0.001 = 1/1000. How many 10s are in 1000?"
+    },
+    {
+      "id": "POW-9.10/m3",
+      "did": "counted every digit instead of the number of tens",
+      "step": "POW-9.10/s1",
+      "reveals": [
+        "DEC-7.01"
+      ],
+      "feedback": "10⁻⁴ is 0.0001, one place too small. Which power gives this number?"
+    },
+    {
+      "id": "POW-9.10/m4",
+      "did": "took the reciprocal of the log instead of a negative index",
+      "step": "POW-9.10/s2",
+      "reveals": [
+        "POW-9.08"
+      ],
+      "feedback": "The index of 1/10³ is −3, not 1/3. The log is the index."
+    }
+  ],
+  "questions": [
+    {
+      "id": "POW-9.10/q01",
+      "nodeId": "POW-9.10",
+      "band": "easy",
+      "templateId": "POW-9.10/t-easy-log-power",
+      "kind": "plain",
+      "wording": "Find the log of a power of ten",
+      "context": null,
+      "params": {
+        "n": 7
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find log 10000000.",
+          "why": {
+            "POW-9.10/s1": "10000000 is 7 tens multiplied together, so it is 10^7.",
+            "POW-9.10/s2": "The log asks \"10 to what power gives this number?\", and that power is the index: 7.",
+            "POW-9.10/s3": "Check: 10^7 = 10000000. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 1
+            },
+            "display": "7",
+            "display_sup": "7"
+          },
+          "accepted": [
+            "7",
+            "7.0",
+            "+7",
+            "7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 7
+              },
+              "display": "1/7",
+              "mistakeId": "POW-9.10/m4",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.10/q02",
+      "nodeId": "POW-9.10",
+      "band": "easy",
+      "templateId": "POW-9.10/t-easy-log-small",
+      "kind": "plain",
+      "wording": "Evaluate a log below one",
+      "context": null,
+      "params": {
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate log 0.001.",
+          "why": {
+            "POW-9.10/s1": "0.001 is below 1, so it is 1/1000 = 10^-3.",
+            "POW-9.10/s2": "The log is the index, so log 0.001 = −3.",
+            "POW-9.10/s3": "Check by raising back: 10^-3 = 0.001. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -3,
+              "d": 1
+            },
+            "display": "-3",
+            "display_sup": "-3"
+          },
+          "accepted": [
+            "-3",
+            "-3.0",
+            "-3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -2,
+                "d": 1
+              },
+              "display": "-2",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -4,
+                "d": 1
+              },
+              "display": "-4",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.10/q03",
+      "nodeId": "POW-9.10",
+      "band": "easy",
+      "templateId": "POW-9.10/t-easy-find-x",
+      "kind": "plain",
+      "wording": "Find x from a power of ten",
+      "context": null,
+      "params": {
+        "n": 9
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find x if 10^x = 1000000000.",
+          "why": {
+            "POW-9.10/s1": "Write 1000000000 as a power of ten: it is 10^9.",
+            "POW-9.10/s2": "The powers match, so the indices match: x = 9.",
+            "POW-9.10/s3": "Check: 10^9 = 1000000000. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 9
+              },
+              "display": "1/9",
+              "mistakeId": "POW-9.10/m4",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.10/q04",
+      "nodeId": "POW-9.10",
+      "band": "easy",
+      "templateId": "POW-9.10/t-easy-small-as-power",
+      "kind": "plain",
+      "wording": "Write a small number as a power of ten",
+      "context": null,
+      "params": {
+        "n": 7
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 0.0000001 in the form 10^k, and state the value of k.",
+          "why": {
+            "POW-9.10/s1": "0.0000001 is below 1: it is 1/10000000, so k is negative.",
+            "POW-9.10/s2": "1/10000000 = 10^-7, so k = −7.",
+            "POW-9.10/s3": "Check: 10^-7 = 0.0000001. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -7,
+              "d": 1
+            },
+            "display": "-7",
+            "display_sup": "-7"
+          },
+          "accepted": [
+            "-7",
+            "-7.0",
+            "-7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -6,
+                "d": 1
+              },
+              "display": "-6",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -8,
+                "d": 1
+              },
+              "display": "-8",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.10/q05",
+      "nodeId": "POW-9.10",
+      "band": "standard",
+      "templateId": "POW-9.10/t-std-mixed-signs",
+      "kind": "plain",
+      "wording": "Add a positive and a negative log",
+      "context": null,
+      "params": {
+        "a": 4,
+        "b": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out log 10000 + log 0.001.",
+          "why": {
+            "POW-9.10/s1": "log 10000 = 4 and log 0.001 = −3, because 0.001 is below 1.",
+            "POW-9.10/s2": "The logs are the indices: 4 + (−3) = 1.",
+            "POW-9.10/s3": "4 − 3 = 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.10/q06",
+      "nodeId": "POW-9.10",
+      "band": "standard",
+      "templateId": "POW-9.10/t-std-two-small",
+      "kind": "plain",
+      "wording": "Add two logs below one",
+      "context": null,
+      "params": {
+        "b": 5,
+        "c": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out log 0.00001 + log 0.01.",
+          "why": {
+            "POW-9.10/s1": "Both numbers are below 1, so both logs are negative: log 0.00001 = −5 and log 0.01 = −2.",
+            "POW-9.10/s2": "Add the indices: (−5) + (−2) = −7.",
+            "POW-9.10/s3": "The answer is −7."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -7,
+              "d": 1
+            },
+            "display": "-7",
+            "display_sup": "-7"
+          },
+          "accepted": [
+            "-7",
+            "-7.0",
+            "-7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -5,
+                "d": 1
+              },
+              "display": "-5",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -9,
+                "d": 1
+              },
+              "display": "-9",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.10/q07",
+      "nodeId": "POW-9.10",
+      "band": "standard",
+      "templateId": "POW-9.10/t-std-minus-small",
+      "kind": "plain",
+      "wording": "Subtract a log below one",
+      "context": null,
+      "params": {
+        "a": 7,
+        "b": 1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out log 10000000 − log 0.1.",
+          "why": {
+            "POW-9.10/s1": "log 10000000 = 7 and log 0.1 = −1.",
+            "POW-9.10/s2": "Subtracting a negative adds: 7 − (−1) = 8.",
+            "POW-9.10/s3": "The answer is 8."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.10/q08",
+      "nodeId": "POW-9.10",
+      "band": "standard",
+      "templateId": "POW-9.10/t-std-find-x-small",
+      "kind": "plain",
+      "wording": "Find x below one",
+      "context": null,
+      "params": {
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find x if 10^x = 0.001.",
+          "why": {
+            "POW-9.10/s1": "0.001 = 1/1000 = 10^-3, so the index is negative.",
+            "POW-9.10/s2": "The indices must match: x = −3.",
+            "POW-9.10/s3": "Check by raising back: 10^-3 = 0.001. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -3,
+              "d": 1
+            },
+            "display": "-3",
+            "display_sup": "-3"
+          },
+          "accepted": [
+            "-3",
+            "-3.0",
+            "-3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -2,
+                "d": 1
+              },
+              "display": "-2",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 3
+              },
+              "display": "-1/3",
+              "mistakeId": "POW-9.10/m4",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.10/q09",
+      "nodeId": "POW-9.10",
+      "band": "standard",
+      "templateId": "POW-9.10/t-std-chip-word",
+      "kind": "word",
+      "wording": "The width of a computer chip",
+      "context": "chip-width",
+      "params": {
+        "n": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a computer chip is 0.01 m wide. Find the common logarithm of that width in metres.",
+          "why": {
+            "POW-9.10/s1": "0.01 is below 1, so write it as a power of 10: 0.01 = 10^-2.",
+            "POW-9.10/s2": "The log is the index: log 0.01 = −2.",
+            "POW-9.10/s3": "Check: 10^-2 = 0.01. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -2,
+              "d": 1
+            },
+            "display": "-2",
+            "display_sup": "-2"
+          },
+          "accepted": [
+            "-2",
+            "-2.0",
+            "-2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 1
+              },
+              "display": "-1",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.10/q10",
+      "nodeId": "POW-9.10",
+      "band": "exam",
+      "templateId": "POW-9.10/t-exam-four-steps",
+      "kind": "plain",
+      "wording": "Logs above and below one",
+      "context": null,
+      "params": {
+        "n": 4,
+        "a": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find log 0.0001.",
+          "marks": 1,
+          "why": {
+            "POW-9.10/s1": "0.0001 is below 1: 0.0001 = 1/10000 = 10^-4.",
+            "POW-9.10/s2": "The log is the index: −4.",
+            "POW-9.10/s3": "Check: 10^-4 = 0.0001. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -4,
+              "d": 1
+            },
+            "display": "-4",
+            "display_sup": "-4"
+          },
+          "accepted": [
+            "-4",
+            "-4.0",
+            "-4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -5,
+                "d": 1
+              },
+              "display": "-5",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find log 1000.",
+          "marks": 1,
+          "why": {
+            "POW-9.10/s1": "1000 = 10^3.",
+            "POW-9.10/s2": "The log is the index: 3.",
+            "POW-9.10/s3": "Check: 10^3 = 1000. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "POW-9.10/m4",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Work out log 1000 + log 0.0001.",
+          "marks": 2,
+          "why": {
+            "POW-9.10/s1": "log 1000 = 3 and log 0.0001 = −4.",
+            "POW-9.10/s2": "Add the logs: 3 + (−4) = -1.",
+            "POW-9.10/s3": "The answer is -1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -1,
+              "d": 1
+            },
+            "display": "-1",
+            "display_sup": "-1"
+          },
+          "accepted": [
+            "-1",
+            "-1.0",
+            "-1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -2,
+                "d": 1
+              },
+              "display": "-2",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-9.10/q11",
+      "nodeId": "POW-9.10",
+      "band": "exam",
+      "templateId": "POW-9.10/t-exam-two-directions",
+      "kind": "plain",
+      "wording": "Two directions with a small log",
+      "context": null,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "c": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out log 100 − log 0.1.",
+          "marks": 1,
+          "why": {
+            "POW-9.10/s1": "log 100 = 2 and log 0.1 = −1.",
+            "POW-9.10/s2": "Subtracting a negative adds: 2 + 1.",
+            "POW-9.10/s3": "The answer is 3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Now work out log 0.1 − log 100.",
+          "marks": 1,
+          "why": {
+            "POW-9.10/s1": "Now the small log comes first: −1 − 2.",
+            "POW-9.10/s2": "Both parts are negative, so the answer is negative: −3.",
+            "POW-9.10/s3": "The answer is −3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -3,
+              "d": 1
+            },
+            "display": "-3",
+            "display_sup": "-3"
+          },
+          "accepted": [
+            "-3",
+            "-3.0",
+            "-3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -2,
+                "d": 1
+              },
+              "display": "-2",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -4,
+                "d": 1
+              },
+              "display": "-4",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find x if 10^x = 0.0001.",
+          "marks": 2,
+          "why": {
+            "POW-9.10/s1": "0.0001 = 1/10000 = 10^-4.",
+            "POW-9.10/s2": "The indices match, so x = −4.",
+            "POW-9.10/s3": "Check: 10^-4 = 0.0001. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -4,
+              "d": 1
+            },
+            "display": "-4",
+            "display_sup": "-4"
+          },
+          "accepted": [
+            "-4",
+            "-4.0",
+            "-4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 4
+              },
+              "display": "-1/4",
+              "mistakeId": "POW-9.10/m4",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-9.10/q12",
+      "nodeId": "POW-9.10",
+      "band": "exam",
+      "templateId": "POW-9.10/t-exam-steady-chain",
+      "kind": "plain",
+      "wording": "Find each log, then combine",
+      "context": null,
+      "params": {
+        "a": 4,
+        "b": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find log 10000.",
+          "marks": 1,
+          "why": {
+            "POW-9.10/s1": "10000 = 10^4.",
+            "POW-9.10/s2": "The log is the index: 4.",
+            "POW-9.10/s3": "Check: 10^4 = 10000. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "POW-9.10/m4",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find log 0.001.",
+          "marks": 1,
+          "why": {
+            "POW-9.10/s1": "0.001 is below 1: it is 10^-3.",
+            "POW-9.10/s2": "The log is the index: −3.",
+            "POW-9.10/s3": "Check: 10^-3 = 0.001. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -3,
+              "d": 1
+            },
+            "display": "-3",
+            "display_sup": "-3"
+          },
+          "accepted": [
+            "-3",
+            "-3.0",
+            "-3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -2,
+                "d": 1
+              },
+              "display": "-2",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Hence work out log 10000 + log 0.001.",
+          "marks": 2,
+          "why": {
+            "POW-9.10/s1": "Use the two logs you just found: 4 and −3.",
+            "POW-9.10/s2": "4 + (−3) = 1.",
+            "POW-9.10/s3": "The answer is 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-9.10/q13",
+      "nodeId": "POW-9.10",
+      "band": "exam",
+      "templateId": "POW-9.10/t-exam-prize-word",
+      "kind": "word",
+      "wording": "A prize draw in powers of ten",
+      "context": "prize-draw",
+      "params": {
+        "a": 6
+      },
+      "stem": "Imagine a prize draw is worth KSh 1000000. A second prize is 1/100 of the first prize.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the first prize in the form 10^k, and state the value of k.",
+          "marks": 1,
+          "why": {
+            "POW-9.10/s1": "KSh 1000000 is 6 tens multiplied together: 10^6.",
+            "POW-9.10/s2": "The log is the index, so log 1000000 = 6.",
+            "POW-9.10/s3": "k = 6."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "POW-9.10/m4",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find log 0.01, the fraction of the first prize that the second prize is worth.",
+          "marks": 1,
+          "why": {
+            "POW-9.10/s1": "0.01 is below 1: it is 1/100 = 10^-2.",
+            "POW-9.10/s2": "The log is the index: −2.",
+            "POW-9.10/s3": "Check: 10^-2 = 0.01. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -2,
+              "d": 1
+            },
+            "display": "-2",
+            "display_sup": "-2"
+          },
+          "accepted": [
+            "-2",
+            "-2.0",
+            "-2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 1
+              },
+              "display": "-1",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Use your two answers to work out log 0.01 + log 100.",
+          "marks": 2,
+          "why": {
+            "POW-9.10/s1": "log 0.01 = −2 and log 100 = 2.",
+            "POW-9.10/s2": "−2 + 2 = 0, which is the log of 1.",
+            "POW-9.10/s3": "The answer is 0."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 0,
+              "d": 1
+            },
+            "display": "0",
+            "display_sup": "0"
+          },
+          "accepted": [
+            "0",
+            "0.0",
+            "0.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -4,
+                "d": 1
+              },
+              "display": "-4",
+              "mistakeId": "POW-9.10/m1",
+              "reveals": [
+                "POW-9.08"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 1
+              },
+              "display": "-1",
+              "mistakeId": "POW-9.10/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-9.10/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "POW-9.10/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

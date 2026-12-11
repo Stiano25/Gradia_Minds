@@ -827,7 +827,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "A cube puzzle is built from small cubes, 3 along each edge: 3 by 3 by 3. How many small cubes are there in all?",
+          "prompt": "Imagine a cube puzzle built from small cubes, 3 along each edge: 3 by 3 by 3. How many small cubes are there in all?",
           "why": {
             "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
             "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",

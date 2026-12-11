@@ -1,0 +1,1690 @@
+{
+  "nodeId": "POW-7.01",
+  "seed": 1768923950,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "POW-7.01/s1",
+    "POW-7.01/s2",
+    "POW-7.01/s3"
+  ],
+  "mistakes": [
+    {
+      "id": "POW-7.01/m1",
+      "did": "multiplied the number by the index (7 × 2)",
+      "step": "POW-7.01/s1",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "The small 2 says how many 7s to multiply. 7 × 7 is a square of 7 rows of 7."
+    },
+    {
+      "id": "POW-7.01/m2",
+      "did": "added the number and the index (7 + 2)",
+      "step": "POW-7.01/s1",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "The small 2 is not added. It means two copies of 7 are multiplied."
+    },
+    {
+      "id": "POW-7.01/m3",
+      "did": "wrote the index next to the number",
+      "step": "POW-7.01/s2",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "7^2 is not 7 and 2 side by side. Write 7 × 7 first."
+    },
+    {
+      "id": "POW-7.01/m4",
+      "did": "used the multiplication fact one row down (7 × 6)",
+      "step": "POW-7.01/s3",
+      "reveals": [
+        "ROOT-multiplication-facts"
+      ],
+      "feedback": "Check 7 × 7 on the table. 7 × 6 is the one before."
+    },
+    {
+      "id": "POW-7.01/m5",
+      "did": "added the two numbers before squaring",
+      "step": "POW-7.01/s2",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "Each number is squared on its own: work out a^2 and b^2, then add the two squares."
+    },
+    {
+      "id": "POW-7.01/m6",
+      "did": "added the squares when the question asked how many more",
+      "step": "POW-7.01/s3",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "How many more means the difference. Take the smaller square away from the bigger one."
+    },
+    {
+      "id": "POW-7.01/m7",
+      "did": "added the cost of one square metre instead of multiplying by it",
+      "step": "POW-7.01/s3",
+      "reveals": [
+        "ROOT-multiplication-facts"
+      ],
+      "feedback": "Every square metre costs money, so multiply the area by the cost of one square metre."
+    },
+    {
+      "id": "POW-7.01/m8",
+      "did": "squared only the first number and left the second as it was",
+      "step": "POW-7.01/s2",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "Both numbers carry a small 2. Square each one before adding."
+    },
+    {
+      "id": "POW-7.01/m9",
+      "did": "squared the difference instead of subtracting the squares",
+      "step": "POW-7.01/s3",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "Square each number first, then subtract one square from the other."
+    },
+    {
+      "id": "POW-7.01/m10",
+      "did": "subtracted the sides instead of the squares",
+      "step": "POW-7.01/s3",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "Both answers are areas. Subtract the two areas, not the two sides."
+    },
+    {
+      "id": "POW-7.01/m11",
+      "did": "subtracted the areas instead of dividing them",
+      "step": "POW-7.01/s3",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "How many fit on means how many times the small area goes into the big one. Divide."
+    },
+    {
+      "id": "POW-7.01/m12",
+      "did": "thought doubling the side doubles the area",
+      "step": "POW-7.01/s3",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "Double the side gives four times the area, because the length and the width both double."
+    },
+    {
+      "id": "POW-7.01/m13",
+      "did": "subtracted the smaller square instead of adding the two squares",
+      "step": "POW-7.01/s3",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "The question asks for the sum, so add the two squares after working them out."
+    }
+  ],
+  "questions": [
+    {
+      "id": "POW-7.01/q01",
+      "nodeId": "POW-7.01",
+      "band": "easy",
+      "templateId": "POW-7.01/t-easy-work-out",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "n": 10
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 10^2.",
+          "why": {
+            "POW-7.01/s1": "The small 2 means two copies of 10: 10 × 10, not 10 × 2.",
+            "POW-7.01/s3": "10 × 10 = 100."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 100,
+              "d": 1
+            },
+            "display": "100",
+            "display_sup": "100"
+          },
+          "accepted": [
+            "100",
+            "100.0",
+            "+100",
+            "100.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 102,
+                "d": 1
+              },
+              "display": "102",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.01/q02",
+      "nodeId": "POW-7.01",
+      "band": "easy",
+      "templateId": "POW-7.01/t-easy-square-of",
+      "kind": "plain",
+      "wording": "Find the square",
+      "context": null,
+      "params": {
+        "n": 10
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the square of 10.",
+          "why": {
+            "POW-7.01/s1": "The small 2 means two copies of 10: 10 × 10, not 10 × 2.",
+            "POW-7.01/s3": "10 × 10 = 100."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 100,
+              "d": 1
+            },
+            "display": "100",
+            "display_sup": "100"
+          },
+          "accepted": [
+            "100",
+            "100.0",
+            "+100",
+            "100.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 102,
+                "d": 1
+              },
+              "display": "102",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.01/q03",
+      "nodeId": "POW-7.01",
+      "band": "easy",
+      "templateId": "POW-7.01/t-easy-dots-word",
+      "kind": "word",
+      "wording": "Count the dots",
+      "context": "dot-card",
+      "params": {
+        "n": 7
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a card of dots is a square with 7 rows and 7 dots in every row. How many dots are on the card?",
+          "why": {
+            "POW-7.01/s1": "7 rows of 7 is 7 × 7, not 7 + 7.",
+            "POW-7.01/s3": "7 × 7 = 49."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 49,
+              "d": 1
+            },
+            "display": "49",
+            "display_sup": "49"
+          },
+          "accepted": [
+            "49",
+            "49.0",
+            "+49",
+            "49.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 72,
+                "d": 1
+              },
+              "display": "72",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.01/q04",
+      "nodeId": "POW-7.01",
+      "band": "easy",
+      "templateId": "POW-7.01/t-easy-area-word",
+      "kind": "word",
+      "wording": "Find the area",
+      "context": "plot-area",
+      "params": {
+        "n": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a square plot has sides of 6 m. Find its area in m^2. (Leave out the units when you type.)",
+          "why": {
+            "POW-7.01/s1": "A square has the same length and width, so the area is 6 × 6.",
+            "POW-7.01/s3": "6 × 6 = 36."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 36,
+              "d": 1
+            },
+            "display": "36",
+            "display_sup": "36"
+          },
+          "accepted": [
+            "36",
+            "36.0",
+            "+36",
+            "36.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 62,
+                "d": 1
+              },
+              "display": "62",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.01/q05",
+      "nodeId": "POW-7.01",
+      "band": "standard",
+      "templateId": "POW-7.01/t-std-two-digit",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "n": 15
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 15^2.",
+          "why": {
+            "POW-7.01/s1": "The small 2 means two copies of 15: 15 × 15, not 15 × 2.",
+            "POW-7.01/s3": "15 × 15 = 225."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 225,
+              "d": 1
+            },
+            "display": "225",
+            "display_sup": "225"
+          },
+          "accepted": [
+            "225",
+            "225.0",
+            "+225",
+            "225.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 1
+              },
+              "display": "17",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 152,
+                "d": 1
+              },
+              "display": "152",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.01/q06",
+      "nodeId": "POW-7.01",
+      "band": "standard",
+      "templateId": "POW-7.01/t-std-power-form",
+      "kind": "plain",
+      "wording": "Write then work out",
+      "context": null,
+      "params": {
+        "n": 14
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 14^2 as a repeated multiplication, then work it out.",
+          "why": {
+            "POW-7.01/s1": "The small 2 means two copies of 14: 14 × 14, not 14 × 2.",
+            "POW-7.01/s3": "14 × 14 = 196."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 196,
+              "d": 1
+            },
+            "display": "196",
+            "display_sup": "196"
+          },
+          "accepted": [
+            "196",
+            "196.0",
+            "+196",
+            "196.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 28,
+                "d": 1
+              },
+              "display": "28",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 142,
+                "d": 1
+              },
+              "display": "142",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.01/q07",
+      "nodeId": "POW-7.01",
+      "band": "standard",
+      "templateId": "POW-7.01/t-std-panel-word",
+      "kind": "word",
+      "wording": "How many panels",
+      "context": "panel-farm",
+      "params": {
+        "n": 19
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a solar farm has 19 rows of panels with 19 panels in every row. How many panels are there?",
+          "why": {
+            "POW-7.01/s1": "19 rows of 19 is 19 × 19, not 19 + 19.",
+            "POW-7.01/s3": "19 × 19 = 361."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 361,
+              "d": 1
+            },
+            "display": "361",
+            "display_sup": "361"
+          },
+          "accepted": [
+            "361",
+            "361.0",
+            "+361",
+            "361.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 38,
+                "d": 1
+              },
+              "display": "38",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 1
+              },
+              "display": "21",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 192,
+                "d": 1
+              },
+              "display": "192",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.01/q08",
+      "nodeId": "POW-7.01",
+      "band": "standard",
+      "templateId": "POW-7.01/t-std-tens",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "n": 90
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 90^2.",
+          "why": {
+            "POW-7.01/s1": "The small 2 means two copies of 90: 90 × 90, not 90 × 2.",
+            "POW-7.01/s3": "90 × 90 = 8100."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8100,
+              "d": 1
+            },
+            "display": "8100",
+            "display_sup": "8100"
+          },
+          "accepted": [
+            "8100",
+            "8100.0",
+            "+8100",
+            "8100.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 180,
+                "d": 1
+              },
+              "display": "180",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 92,
+                "d": 1
+              },
+              "display": "92",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 902,
+                "d": 1
+              },
+              "display": "902",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.01/q09",
+      "nodeId": "POW-7.01",
+      "band": "standard",
+      "templateId": "POW-7.01/t-std-sum-of-squares",
+      "kind": "plain",
+      "wording": "Add two squares",
+      "context": null,
+      "params": {
+        "a": 4,
+        "b": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 4^2 + 6^2.",
+          "why": {
+            "POW-7.01/s2": "You squared 4 on its own and 6 on its own: 16 + 36.",
+            "POW-7.01/s3": "4 × 4 = 16 and 6 × 6 = 36, so the total is 52."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 52,
+              "d": 1
+            },
+            "display": "52",
+            "display_sup": "52"
+          },
+          "accepted": [
+            "52",
+            "52.0",
+            "+52",
+            "52.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 100,
+                "d": 1
+              },
+              "display": "100",
+              "mistakeId": "POW-7.01/m5",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "POW-7.01/m13",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 22,
+                "d": 1
+              },
+              "display": "22",
+              "mistakeId": "POW-7.01/m8",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-7.01/q10",
+      "nodeId": "POW-7.01",
+      "band": "exam",
+      "templateId": "POW-7.01/t-exam-floor-cost",
+      "kind": "word",
+      "wording": "Area and cost of a floor",
+      "context": "floor-polish",
+      "params": {
+        "n": 14,
+        "c": 20
+      },
+      "stem": "Imagine a square floor has sides of 14 m.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out 14^2.",
+          "marks": 1,
+          "why": {
+            "POW-7.01/s1": "The small 2 means two copies of 14: 14 × 14, not 14 × 2.",
+            "POW-7.01/s3": "14 × 14 = 196."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 196,
+              "d": 1
+            },
+            "display": "196",
+            "display_sup": "196"
+          },
+          "accepted": [
+            "196",
+            "196.0",
+            "+196",
+            "196.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 28,
+                "d": 1
+              },
+              "display": "28",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 142,
+                "d": 1
+              },
+              "display": "142",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the area of the floor in m^2. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.01/s3": "The floor is a square, so the area is 14 × 14 = 196."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 196,
+              "d": 1
+            },
+            "display": "196",
+            "display_sup": "196"
+          },
+          "accepted": [
+            "196",
+            "196.0",
+            "+196",
+            "196.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 28,
+                "d": 1
+              },
+              "display": "28",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 142,
+                "d": 1
+              },
+              "display": "142",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
+          "marks": 1,
+          "why": {
+            "POW-7.01/s3": "Every square metre costs KSh 20, so 196 × 20 = 3920."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3920,
+              "d": 1
+            },
+            "display": "3920",
+            "display_sup": "3920"
+          },
+          "accepted": [
+            "3920",
+            "3920.0",
+            "+3920",
+            "3920.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 560,
+                "d": 1
+              },
+              "display": "560",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3640,
+                "d": 1
+              },
+              "display": "3640",
+              "mistakeId": "POW-7.01/m4",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 216,
+                "d": 1
+              },
+              "display": "216",
+              "mistakeId": "POW-7.01/m7",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-7.01/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "POW-7.01/q11",
+      "nodeId": "POW-7.01",
+      "band": "exam",
+      "templateId": "POW-7.01/t-exam-compare",
+      "kind": "plain",
+      "wording": "Two squares and how many more",
+      "context": null,
+      "params": {
+        "a": 6,
+        "b": 10
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out 6^2.",
+          "marks": 1,
+          "why": {
+            "POW-7.01/s1": "The small 2 means two copies of 6: 6 × 6, not 6 × 2.",
+            "POW-7.01/s3": "6 × 6 = 36."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 36,
+              "d": 1
+            },
+            "display": "36",
+            "display_sup": "36"
+          },
+          "accepted": [
+            "36",
+            "36.0",
+            "+36",
+            "36.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 62,
+                "d": 1
+              },
+              "display": "62",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Work out 10^2.",
+          "marks": 1,
+          "why": {
+            "POW-7.01/s1": "The small 2 means two copies of 10: 10 × 10, not 10 × 2.",
+            "POW-7.01/s3": "10 × 10 = 100."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 100,
+              "d": 1
+            },
+            "display": "100",
+            "display_sup": "100"
+          },
+          "accepted": [
+            "100",
+            "100.0",
+            "+100",
+            "100.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 102,
+                "d": 1
+              },
+              "display": "102",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many more is 10^2 than 6^2?",
+          "marks": 1,
+          "why": {
+            "POW-7.01/s3": "100 − 36 = 64."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 64,
+              "d": 1
+            },
+            "display": "64",
+            "display_sup": "64"
+          },
+          "accepted": [
+            "64",
+            "64.0",
+            "+64",
+            "64.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 136,
+                "d": 1
+              },
+              "display": "136",
+              "mistakeId": "POW-7.01/m6",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "POW-7.01/m9",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-7.01/m10",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "POW-7.01/q12",
+      "nodeId": "POW-7.01",
+      "band": "exam",
+      "templateId": "POW-7.01/t-exam-estimate-area",
+      "kind": "word",
+      "wording": "Estimate then work out the area",
+      "context": "maize-plot",
+      "params": {
+        "n": 32,
+        "r": 30
+      },
+      "stem": "Imagine a square maize plot has sides of 32 m.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Estimate the area by working out 30^2, where 30 is 32 rounded to the nearest 10. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.01/s1": "The small 2 means two copies of 30: 30 × 30, not 30 × 2.",
+            "POW-7.01/s3": "30 × 30 = 900."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 900,
+              "d": 1
+            },
+            "display": "900",
+            "display_sup": "900"
+          },
+          "accepted": [
+            "900",
+            "900.0",
+            "+900",
+            "900.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 1
+              },
+              "display": "32",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 302,
+                "d": 1
+              },
+              "display": "302",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Now work out the exact area in m^2. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.01/s1": "The small 2 means two copies of 32: 32 × 32, not 32 × 2.",
+            "POW-7.01/s3": "32 × 32 = 1024."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1024,
+              "d": 1
+            },
+            "display": "1024",
+            "display_sup": "1024"
+          },
+          "accepted": [
+            "1024",
+            "1024.0",
+            "+1024",
+            "1024.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 64,
+                "d": 1
+              },
+              "display": "64",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 34,
+                "d": 1
+              },
+              "display": "34",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 322,
+                "d": 1
+              },
+              "display": "322",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How much bigger is the exact area than your estimate?",
+          "marks": 1,
+          "why": {
+            "POW-7.01/s3": "1024 − 900 = 124."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 124,
+              "d": 1
+            },
+            "display": "124",
+            "display_sup": "124"
+          },
+          "accepted": [
+            "124",
+            "124.0",
+            "+124",
+            "124.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1924,
+                "d": 1
+              },
+              "display": "1924",
+              "mistakeId": "POW-7.01/m6",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-7.01/m9",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-7.01/m10",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "POW-7.01/q13",
+      "nodeId": "POW-7.01",
+      "band": "exam",
+      "templateId": "POW-7.01/t-exam-two-boards",
+      "kind": "word",
+      "wording": "How many small boards fit",
+      "context": "board-cut",
+      "params": {
+        "n": 9,
+        "k": 18
+      },
+      "stem": "Imagine a square board 9 cm by 9 cm is cut from a square board 18 cm by 18 cm.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out the area of the small board in cm^2. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.01/s1": "A square has the same length and width, so the area is 9 × 9.",
+            "POW-7.01/s3": "9 × 9 = 81."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 81,
+              "d": 1
+            },
+            "display": "81",
+            "display_sup": "81"
+          },
+          "accepted": [
+            "81",
+            "81.0",
+            "+81",
+            "81.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 92,
+                "d": 1
+              },
+              "display": "92",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Work out the area of the big board in cm^2. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-7.01/s1": "A square has the same length and width, so the area is 18 × 18.",
+            "POW-7.01/s3": "18 × 18 = 324."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 324,
+              "d": 1
+            },
+            "display": "324",
+            "display_sup": "324"
+          },
+          "accepted": [
+            "324",
+            "324.0",
+            "+324",
+            "324.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "POW-7.01/m1",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "POW-7.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 182,
+                "d": 1
+              },
+              "display": "182",
+              "mistakeId": "POW-7.01/m3",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many small boards of this size fit on the big board?",
+          "marks": 1,
+          "why": {
+            "POW-7.01/s3": "324 ÷ 81 = 4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 243,
+                "d": 1
+              },
+              "display": "243",
+              "mistakeId": "POW-7.01/m11",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-7.01/m12",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "POW-7.01/m12",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-7.01/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}
