@@ -6564,7 +6564,7 @@
     "standard": [
       {
         "id": "INT-8.02/f1-01",
-        "prompt": "Imagine a hotel in Mombasa has these floors in use: 3, 4, 5, −4, −5. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
+        "prompt": "A hotel in Mombasa has these floors in use: 3, 4, 5, −4, −5. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
         "context": "hotel",
         "answer": "-5",
         "accepted": [
@@ -6796,7 +6796,7 @@
       },
       {
         "id": "INT-8.02/f4-01",
-        "prompt": "Imagine a hotel in Mombasa has these floors in use: −6, 4, −3, 3, −2. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
+        "prompt": "A hotel in Mombasa has these floors in use: −6, 4, −3, 3, −2. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
         "context": "hotel",
         "answer": "-6",
         "accepted": [
@@ -7008,7 +7008,7 @@
       },
       {
         "id": "INT-8.02/f9-01",
-        "prompt": "Imagine a hotel in Mombasa has these floors in use: 7, −3, 5, −5, 6. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
+        "prompt": "A hotel in Mombasa has these floors in use: 7, −3, 5, −5, 6. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
         "context": "hotel",
         "answer": "-5",
         "accepted": [
@@ -7058,7 +7058,7 @@
       },
       {
         "id": "INT-8.02/f10-01",
-        "prompt": "Imagine a hotel in Mombasa has these floors in use: −4, −1, −5, 4, 7. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
+        "prompt": "A hotel in Mombasa has these floors in use: −4, −1, −5, 4, 7. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
         "context": "hotel",
         "answer": "-5",
         "accepted": [
@@ -7555,7 +7555,7 @@
       },
       {
         "id": "INT-8.02/f15-01",
-        "prompt": "Imagine a hotel in Mombasa has these floors in use: 6, −1, 2, 7, −2. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
+        "prompt": "A hotel in Mombasa has these floors in use: 6, −1, 2, 7, −2. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
         "context": "hotel",
         "answer": "-2",
         "accepted": [
@@ -9235,7 +9235,7 @@
       },
       {
         "id": "INT-8.02/f29-01",
-        "prompt": "Imagine a hotel in Mombasa has these floors in use: 3, −3, 1, −5, 2. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
+        "prompt": "A hotel in Mombasa has these floors in use: 3, −3, 1, −5, 2. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
         "context": "hotel",
         "answer": "-5",
         "accepted": [
@@ -9323,7 +9323,7 @@
       },
       {
         "id": "INT-8.02/f31-01",
-        "prompt": "Imagine a hotel in Mombasa has these floors in use: 3, −2, 4, −6, 6. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
+        "prompt": "A hotel in Mombasa has these floors in use: 3, −2, 4, −6, 6. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
         "context": "hotel",
         "answer": "-6",
         "accepted": [
@@ -9365,7 +9365,7 @@
       },
       {
         "id": "INT-8.02/f32-01",
-        "prompt": "Imagine a hotel in Mombasa has these floors in use: −3, 8, 1, −2, 3. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
+        "prompt": "A hotel in Mombasa has these floors in use: −3, 8, 1, −2, 3. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
         "context": "hotel",
         "answer": "-3",
         "accepted": [
@@ -10822,7 +10822,7 @@
       },
       {
         "id": "INT-8.02/f48-01",
-        "prompt": "Imagine a hotel in Mombasa has these floors in use: 7, 3, −5, 8, −4. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
+        "prompt": "A hotel in Mombasa has these floors in use: 7, 3, −5, 8, −4. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
         "context": "hotel",
         "answer": "-5",
         "accepted": [
@@ -11099,7 +11099,7 @@
       },
       {
         "id": "INT-8.02/f50-01",
-        "prompt": "Imagine a hotel in Mombasa has these floors in use: 6, −2, 3, 7, −1. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
+        "prompt": "A hotel in Mombasa has these floors in use: 6, −2, 3, 7, −1. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
         "context": "hotel",
         "answer": "-2",
         "accepted": [
@@ -11149,7 +11149,7 @@
       },
       {
         "id": "INT-8.02/f52-01",
-        "prompt": "Imagine a hotel in Mombasa has these floors in use: −2, −6, 5, 8, 1. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
+        "prompt": "A hotel in Mombasa has these floors in use: −2, −6, 5, 8, 1. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
         "context": "hotel",
         "answer": "-6",
         "accepted": [
@@ -12433,7 +12433,7 @@
     "exam": [
       {
         "id": "INT-8.02/f1-01.1",
-        "prompt": "Imagine sea level is 0 m. A diver is at −11 m, a bird is at 12 m, a fish is at −2 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
+        "prompt": "Sea level is 0 m. A diver is at −11 m, a bird is at 12 m, a fish is at −2 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
         "context": "sea",
         "answer": "12 and 0 and -2 and -11",
         "accepted": [
@@ -12572,7 +12572,7 @@
       },
       {
         "id": "INT-8.02/f1-01.2",
-        "prompt": "Imagine sea level is 0 m. A diver is at −11 m, a bird is at 12 m, a fish is at −2 m and a boat is at 0 m.\n(a) Answer: 12 and 0 and -2 and -11\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
+        "prompt": "Sea level is 0 m. A diver is at −11 m, a bird is at 12 m, a fish is at −2 m and a boat is at 0 m.\n(a) Answer: 12 and 0 and -2 and -11\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
         "context": "sea",
         "answer": "23",
         "accepted": [
@@ -12623,7 +12623,7 @@
       },
       {
         "id": "INT-8.02/f2-01.1",
-        "prompt": "Imagine sea level is 0 m. A diver is at −9 m, a bird is at 6 m, a fish is at −4 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
+        "prompt": "Sea level is 0 m. A diver is at −9 m, a bird is at 6 m, a fish is at −4 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
         "context": "sea",
         "answer": "6 and 0 and -4 and -9",
         "accepted": [
@@ -12762,7 +12762,7 @@
       },
       {
         "id": "INT-8.02/f2-01.2",
-        "prompt": "Imagine sea level is 0 m. A diver is at −9 m, a bird is at 6 m, a fish is at −4 m and a boat is at 0 m.\n(a) Answer: 6 and 0 and -4 and -9\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
+        "prompt": "Sea level is 0 m. A diver is at −9 m, a bird is at 6 m, a fish is at −4 m and a boat is at 0 m.\n(a) Answer: 6 and 0 and -4 and -9\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
         "context": "sea",
         "answer": "15",
         "accepted": [
@@ -13055,7 +13055,7 @@
       },
       {
         "id": "INT-8.02/f4-01.1",
-        "prompt": "Imagine sea level is 0 m. A diver is at −12 m, a bird is at 12 m, a fish is at −3 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
+        "prompt": "Sea level is 0 m. A diver is at −12 m, a bird is at 12 m, a fish is at −3 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
         "context": "sea",
         "answer": "12 and 0 and -3 and -12",
         "accepted": [
@@ -13194,7 +13194,7 @@
       },
       {
         "id": "INT-8.02/f4-01.2",
-        "prompt": "Imagine sea level is 0 m. A diver is at −12 m, a bird is at 12 m, a fish is at −3 m and a boat is at 0 m.\n(a) Answer: 12 and 0 and -3 and -12\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
+        "prompt": "Sea level is 0 m. A diver is at −12 m, a bird is at 12 m, a fish is at −3 m and a boat is at 0 m.\n(a) Answer: 12 and 0 and -3 and -12\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
         "context": "sea",
         "answer": "24",
         "accepted": [
@@ -13721,7 +13721,7 @@
       },
       {
         "id": "INT-8.02/f7-01.1",
-        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Mary −50, David 50, Grace −10. A minus sign means the shopkeeper owes money.\n(a) Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.",
+        "prompt": "The money positions of three shopkeepers, in KSh, are: Mary −50, David 50, Grace −10. A minus sign means the shopkeeper owes money.\n(a) Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.",
         "context": "shopkeepers",
         "answer": "-50 and -10 and 50",
         "accepted": [
@@ -13970,7 +13970,7 @@
       },
       {
         "id": "INT-8.02/f7-01.2",
-        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Mary −50, David 50, Grace −10. A minus sign means the shopkeeper owes money.\n(a) Answer: -50 and -10 and 50\n(b) How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).",
+        "prompt": "The money positions of three shopkeepers, in KSh, are: Mary −50, David 50, Grace −10. A minus sign means the shopkeeper owes money.\n(a) Answer: -50 and -10 and 50\n(b) How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).",
         "context": "shopkeepers",
         "answer": "100",
         "accepted": [
@@ -14252,7 +14252,7 @@
       },
       {
         "id": "INT-8.02/f9-01.1",
-        "prompt": "Imagine sea level is 0 m. A diver is at −15 m, a bird is at 11 m, a fish is at −2 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
+        "prompt": "Sea level is 0 m. A diver is at −15 m, a bird is at 11 m, a fish is at −2 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
         "context": "sea",
         "answer": "11 and 0 and -2 and -15",
         "accepted": [
@@ -14391,7 +14391,7 @@
       },
       {
         "id": "INT-8.02/f9-01.2",
-        "prompt": "Imagine sea level is 0 m. A diver is at −15 m, a bird is at 11 m, a fish is at −2 m and a boat is at 0 m.\n(a) Answer: 11 and 0 and -2 and -15\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
+        "prompt": "Sea level is 0 m. A diver is at −15 m, a bird is at 11 m, a fish is at −2 m and a boat is at 0 m.\n(a) Answer: 11 and 0 and -2 and -15\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
         "context": "sea",
         "answer": "26",
         "accepted": [
@@ -14684,7 +14684,7 @@
       },
       {
         "id": "INT-8.02/f11-01.1",
-        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Mary −70, David 20, Grace −10. A minus sign means the shopkeeper owes money.\n(a) Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.",
+        "prompt": "The money positions of three shopkeepers, in KSh, are: Mary −70, David 20, Grace −10. A minus sign means the shopkeeper owes money.\n(a) Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.",
         "context": "shopkeepers",
         "answer": "-70 and -10 and 20",
         "accepted": [
@@ -14941,7 +14941,7 @@
       },
       {
         "id": "INT-8.02/f11-01.2",
-        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Mary −70, David 20, Grace −10. A minus sign means the shopkeeper owes money.\n(a) Answer: -70 and -10 and 20\n(b) How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).",
+        "prompt": "The money positions of three shopkeepers, in KSh, are: Mary −70, David 20, Grace −10. A minus sign means the shopkeeper owes money.\n(a) Answer: -70 and -10 and 20\n(b) How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).",
         "context": "shopkeepers",
         "answer": "90",
         "accepted": [
@@ -15465,7 +15465,7 @@
       },
       {
         "id": "INT-8.02/f14-01.1",
-        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Mary −60, David 20, Grace −80. A minus sign means the shopkeeper owes money.\n(a) Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.",
+        "prompt": "The money positions of three shopkeepers, in KSh, are: Mary −60, David 20, Grace −80. A minus sign means the shopkeeper owes money.\n(a) Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.",
         "context": "shopkeepers",
         "answer": "-80 and -60 and 20",
         "accepted": [
@@ -15714,7 +15714,7 @@
       },
       {
         "id": "INT-8.02/f14-01.2",
-        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Mary −60, David 20, Grace −80. A minus sign means the shopkeeper owes money.\n(a) Answer: -80 and -60 and 20\n(b) How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).",
+        "prompt": "The money positions of three shopkeepers, in KSh, are: Mary −60, David 20, Grace −80. A minus sign means the shopkeeper owes money.\n(a) Answer: -80 and -60 and 20\n(b) How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).",
         "context": "shopkeepers",
         "answer": "100",
         "accepted": [
@@ -16238,7 +16238,7 @@
       },
       {
         "id": "INT-8.02/f17-01.1",
-        "prompt": "Imagine sea level is 0 m. A diver is at −10 m, a bird is at 11 m, a fish is at −2 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
+        "prompt": "Sea level is 0 m. A diver is at −10 m, a bird is at 11 m, a fish is at −2 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
         "context": "sea",
         "answer": "11 and 0 and -2 and -10",
         "accepted": [
@@ -16377,7 +16377,7 @@
       },
       {
         "id": "INT-8.02/f17-01.2",
-        "prompt": "Imagine sea level is 0 m. A diver is at −10 m, a bird is at 11 m, a fish is at −2 m and a boat is at 0 m.\n(a) Answer: 11 and 0 and -2 and -10\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
+        "prompt": "Sea level is 0 m. A diver is at −10 m, a bird is at 11 m, a fish is at −2 m and a boat is at 0 m.\n(a) Answer: 11 and 0 and -2 and -10\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
         "context": "sea",
         "answer": "21",
         "accepted": [
@@ -16899,7 +16899,7 @@
       },
       {
         "id": "INT-8.02/f19-01.1",
-        "prompt": "Imagine sea level is 0 m. A diver is at −11 m, a bird is at 7 m, a fish is at −6 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
+        "prompt": "Sea level is 0 m. A diver is at −11 m, a bird is at 7 m, a fish is at −6 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
         "context": "sea",
         "answer": "7 and 0 and -6 and -11",
         "accepted": [
@@ -17038,7 +17038,7 @@
       },
       {
         "id": "INT-8.02/f19-01.2",
-        "prompt": "Imagine sea level is 0 m. A diver is at −11 m, a bird is at 7 m, a fish is at −6 m and a boat is at 0 m.\n(a) Answer: 7 and 0 and -6 and -11\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
+        "prompt": "Sea level is 0 m. A diver is at −11 m, a bird is at 7 m, a fish is at −6 m and a boat is at 0 m.\n(a) Answer: 7 and 0 and -6 and -11\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
         "context": "sea",
         "answer": "18",
         "accepted": [
@@ -18286,7 +18286,7 @@
       },
       {
         "id": "INT-8.02/f24-01.1",
-        "prompt": "Imagine sea level is 0 m. A diver is at −9 m, a bird is at 5 m, a fish is at −6 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
+        "prompt": "Sea level is 0 m. A diver is at −9 m, a bird is at 5 m, a fish is at −6 m and a boat is at 0 m.\n(a) Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
         "context": "sea",
         "answer": "5 and 0 and -6 and -9",
         "accepted": [
@@ -18425,7 +18425,7 @@
       },
       {
         "id": "INT-8.02/f24-01.2",
-        "prompt": "Imagine sea level is 0 m. A diver is at −9 m, a bird is at 5 m, a fish is at −6 m and a boat is at 0 m.\n(a) Answer: 5 and 0 and -6 and -9\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
+        "prompt": "Sea level is 0 m. A diver is at −9 m, a bird is at 5 m, a fish is at −6 m and a boat is at 0 m.\n(a) Answer: 5 and 0 and -6 and -9\n(b) How many metres is it from the lowest of them to the highest? Use your list in (a).",
         "context": "sea",
         "answer": "14",
         "accepted": [

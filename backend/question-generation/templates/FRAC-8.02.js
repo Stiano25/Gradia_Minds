@@ -297,7 +297,7 @@ export default {
         return {
           wording: 'How much flour',
           context: 'scones',
-          stem: `Imagine ${name} has ${milk} cups of milk. One batch of scones needs ${per.n}/${per.d} cup of milk and ${show(f)} kg of flour. ${name} also needs ${show(a)} kg of flour for a cake. (Leave out the units when you type.)`,
+          stem: `${name} has ${milk} cups of milk. One batch of scones needs ${per.n}/${per.d} cup of milk and ${show(f)} kg of flour. ${name} also needs ${show(a)} kg of flour for a cake. (Leave out the units when you type.)`,
           parts: [
             pairPart(whole(milk), '÷', { w: 0, n: per.n, d: per.d }, `How many batches of scones can ${name} make with the milk?`, { label: '(a)', marks: 2 }),
             exprPart([a, whole(nBatches), f], ['+', '×'], `Use your answer to (a) to find how many kg of flour ${name} needs for all the batches and the cake.`, { label: '(b)', marks: 3 }),
@@ -322,7 +322,7 @@ export default {
         return {
           wording: 'How many are left',
           context: 'bracelets',
-          stem: `Imagine ${name} has ${metres} m of string. One bracelet needs ${per.n}/${per.d} m of string and ${show(f)} kg of beads. ${name} has ${show(a)} kg of beads. (Leave out the units when you type.)`,
+          stem: `${name} has ${metres} m of string. One bracelet needs ${per.n}/${per.d} m of string and ${show(f)} kg of beads. ${name} has ${show(a)} kg of beads. (Leave out the units when you type.)`,
           parts: [
             pairPart(whole(metres), '÷', { w: 0, n: per.n, d: per.d }, `How many bracelets can ${name} make with the string?`, { label: '(a)', marks: 2 }),
             exprPart([a, whole(nB), f], ['-', '×'], `Use your answer to (a) to find how many kg of beads are left after making all the bracelets.`, { label: '(b)', marks: 3 }),

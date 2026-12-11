@@ -519,7 +519,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Faith owes KSh 8, so her money position is −8. A friend gives her KSh 6. Write her money position now as an integer. Leave out the units when you type.",
+          "prompt": "Faith owes KSh 8, so her money position is −8. A friend gives her KSh 6. Write her money position now as an integer. Leave out the units when you type.",
           "answer": {
             "value": {
               "t": "rat",
@@ -594,7 +594,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a submarine is at −25 m, which is 25 m below sea level. It rises 26 m. Find its new position as an integer. Leave out the units when you type.",
+          "prompt": "A submarine is at −25 m, which is 25 m below sea level. It rises 26 m. Find its new position as an integer. Leave out the units when you type.",
           "answer": {
             "value": {
               "t": "rat",
@@ -743,7 +743,7 @@
         "u": 9,
         "d": 2
       },
-      "stem": "Imagine James's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.",
+      "stem": "James's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.",
       "parts": [
         {
           "label": "(a)",
@@ -870,7 +870,7 @@
         "r": 12,
         "f": 3
       },
-      "stem": "Imagine the temperature at night is −8 °C. By midday it rises by 12 degrees. In the evening it falls by 3 degrees.",
+      "stem": "The temperature at night is −8 °C. By midday it rises by 12 degrees. In the evening it falls by 3 degrees.",
       "parts": [
         {
           "label": "(a)",
@@ -1046,7 +1046,7 @@
         "b": 150,
         "c": 90
       },
-      "stem": "Imagine Mary sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 70. On Tuesday she makes a profit of KSh 150.",
+      "stem": "Mary sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 70. On Tuesday she makes a profit of KSh 150.",
       "parts": [
         {
           "label": "(a)",
@@ -1185,7 +1185,7 @@
         "r": 10,
         "s": 10
       },
-      "stem": "Imagine a diver is at −30 m, which is 30 m below sea level.",
+      "stem": "A diver is at −30 m, which is 30 m below sea level.",
       "parts": [
         {
           "label": "(a)",

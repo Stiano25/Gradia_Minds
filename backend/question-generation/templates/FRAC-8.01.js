@@ -215,7 +215,7 @@ export default {
         return {
           wording: 'How long does it take',
           context: 'printer',
-          stem: `Imagine ${name}'s printer prints ${show(x)} pages every second. (Leave out the units when you type.)`,
+          stem: `${name}'s printer prints ${show(x)} pages every second. (Leave out the units when you type.)`,
           parts: [
             recipPart(x, 'How many seconds does it take to print 1 page?', { label: '(a)', marks: 2 }),
             divPart(whole(k), x, `Use your answer to (a) to find how many seconds it takes to print ${k} pages.`, { label: '(b)', marks: 2 }),
@@ -233,7 +233,7 @@ export default {
         return {
           wording: 'How many can be made',
           context: 'cloth',
-          stem: `Imagine ${name} has ${k} metres of cloth. One dress needs ${show(x)} metres of cloth. (Leave out the units when you type.)`,
+          stem: `${name} has ${k} metres of cloth. One dress needs ${show(x)} metres of cloth. (Leave out the units when you type.)`,
           parts: [
             recipPart(x, `Write down the reciprocal of ${show(x)}.`, { label: '(a)', marks: 2 }),
             divPart(whole(k), x, `Use your answer to (a) to find how many dresses ${name} can make.`, { label: '(b)', marks: 2 }),

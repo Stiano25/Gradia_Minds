@@ -2971,7 +2971,7 @@
       },
       {
         "id": "INT-8.04/f2-01",
-        "prompt": "Imagine a freezer is at 4 °C. The temperature drops by 9 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
+        "prompt": "A freezer is at 4 °C. The temperature drops by 9 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
         "context": "freezer",
         "answer": "-5",
         "accepted": [
@@ -3009,7 +3009,7 @@
       },
       {
         "id": "INT-8.04/f3-01",
-        "prompt": "Imagine the top of a hill is 13 m above sea level and the bottom of a pit is −2 m. How many metres higher is the hill than the pit? Work out 13 − (−2). Leave out the units when you type.",
+        "prompt": "The top of a hill is 13 m above sea level and the bottom of a pit is −2 m. How many metres higher is the hill than the pit? Work out 13 − (−2). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "15",
         "accepted": [
@@ -3047,7 +3047,7 @@
       },
       {
         "id": "INT-8.04/f4-01",
-        "prompt": "Imagine the top of a hill is 3 m above sea level and the bottom of a pit is −9 m. How many metres higher is the hill than the pit? Work out 3 − (−9). Leave out the units when you type.",
+        "prompt": "The top of a hill is 3 m above sea level and the bottom of a pit is −9 m. How many metres higher is the hill than the pit? Work out 3 − (−9). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "12",
         "accepted": [
@@ -3359,7 +3359,7 @@
       },
       {
         "id": "INT-8.04/f11-01",
-        "prompt": "Imagine the top of a hill is 15 m above sea level and the bottom of a pit is −6 m. How many metres higher is the hill than the pit? Work out 15 − (−6). Leave out the units when you type.",
+        "prompt": "The top of a hill is 15 m above sea level and the bottom of a pit is −6 m. How many metres higher is the hill than the pit? Work out 15 − (−6). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "21",
         "accepted": [
@@ -3535,7 +3535,7 @@
       },
       {
         "id": "INT-8.04/f15-01",
-        "prompt": "Imagine a freezer is at 4 °C. The temperature drops by 7 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
+        "prompt": "A freezer is at 4 °C. The temperature drops by 7 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
         "context": "freezer",
         "answer": "-3",
         "accepted": [
@@ -3663,7 +3663,7 @@
       },
       {
         "id": "INT-8.04/f18-01",
-        "prompt": "Imagine the top of a hill is 5 m above sea level and the bottom of a pit is −6 m. How many metres higher is the hill than the pit? Work out 5 − (−6). Leave out the units when you type.",
+        "prompt": "The top of a hill is 5 m above sea level and the bottom of a pit is −6 m. How many metres higher is the hill than the pit? Work out 5 − (−6). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "11",
         "accepted": [
@@ -3701,7 +3701,7 @@
       },
       {
         "id": "INT-8.04/f19-01",
-        "prompt": "Imagine a freezer is at 3 °C. The temperature drops by 10 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
+        "prompt": "A freezer is at 3 °C. The temperature drops by 10 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
         "context": "freezer",
         "answer": "-7",
         "accepted": [
@@ -3739,7 +3739,7 @@
       },
       {
         "id": "INT-8.04/f20-01",
-        "prompt": "Imagine the top of a hill is 14 m above sea level and the bottom of a pit is −9 m. How many metres higher is the hill than the pit? Work out 14 − (−9). Leave out the units when you type.",
+        "prompt": "The top of a hill is 14 m above sea level and the bottom of a pit is −9 m. How many metres higher is the hill than the pit? Work out 14 − (−9). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "23",
         "accepted": [
@@ -3777,7 +3777,7 @@
       },
       {
         "id": "INT-8.04/f21-01",
-        "prompt": "Imagine the top of a hill is 9 m above sea level and the bottom of a pit is −6 m. How many metres higher is the hill than the pit? Work out 9 − (−6). Leave out the units when you type.",
+        "prompt": "The top of a hill is 9 m above sea level and the bottom of a pit is −6 m. How many metres higher is the hill than the pit? Work out 9 − (−6). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "15",
         "accepted": [
@@ -3861,7 +3861,7 @@
       },
       {
         "id": "INT-8.04/f23-01",
-        "prompt": "Imagine a freezer is at 3 °C. The temperature drops by 7 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
+        "prompt": "A freezer is at 3 °C. The temperature drops by 7 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
         "context": "freezer",
         "answer": "-4",
         "accepted": [
@@ -4033,7 +4033,7 @@
       },
       {
         "id": "INT-8.04/f27-01",
-        "prompt": "Imagine the top of a hill is 13 m above sea level and the bottom of a pit is −9 m. How many metres higher is the hill than the pit? Work out 13 − (−9). Leave out the units when you type.",
+        "prompt": "The top of a hill is 13 m above sea level and the bottom of a pit is −9 m. How many metres higher is the hill than the pit? Work out 13 − (−9). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "22",
         "accepted": [
@@ -4071,7 +4071,7 @@
       },
       {
         "id": "INT-8.04/f28-01",
-        "prompt": "Imagine the top of a hill is 11 m above sea level and the bottom of a pit is −7 m. How many metres higher is the hill than the pit? Work out 11 − (−7). Leave out the units when you type.",
+        "prompt": "The top of a hill is 11 m above sea level and the bottom of a pit is −7 m. How many metres higher is the hill than the pit? Work out 11 − (−7). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "18",
         "accepted": [
@@ -4201,7 +4201,7 @@
       },
       {
         "id": "INT-8.04/f31-01",
-        "prompt": "Imagine the top of a hill is 4 m above sea level and the bottom of a pit is −4 m. How many metres higher is the hill than the pit? Work out 4 − (−4). Leave out the units when you type.",
+        "prompt": "The top of a hill is 4 m above sea level and the bottom of a pit is −4 m. How many metres higher is the hill than the pit? Work out 4 − (−4). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "8",
         "accepted": [
@@ -4283,7 +4283,7 @@
       },
       {
         "id": "INT-8.04/f33-01",
-        "prompt": "Imagine a freezer is at 3 °C. The temperature drops by 6 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
+        "prompt": "A freezer is at 3 °C. The temperature drops by 6 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
         "context": "freezer",
         "answer": "-3",
         "accepted": [
@@ -4459,7 +4459,7 @@
       },
       {
         "id": "INT-8.04/f37-01",
-        "prompt": "Imagine the top of a hill is 12 m above sea level and the bottom of a pit is −9 m. How many metres higher is the hill than the pit? Work out 12 − (−9). Leave out the units when you type.",
+        "prompt": "The top of a hill is 12 m above sea level and the bottom of a pit is −9 m. How many metres higher is the hill than the pit? Work out 12 − (−9). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "21",
         "accepted": [
@@ -4587,7 +4587,7 @@
       },
       {
         "id": "INT-8.04/f41-01",
-        "prompt": "Imagine a freezer is at 3 °C. The temperature drops by 9 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
+        "prompt": "A freezer is at 3 °C. The temperature drops by 9 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
         "context": "freezer",
         "answer": "-6",
         "accepted": [
@@ -4759,7 +4759,7 @@
       },
       {
         "id": "INT-8.04/f46-01",
-        "prompt": "Imagine the top of a hill is 5 m above sea level and the bottom of a pit is −4 m. How many metres higher is the hill than the pit? Work out 5 − (−4). Leave out the units when you type.",
+        "prompt": "The top of a hill is 5 m above sea level and the bottom of a pit is −4 m. How many metres higher is the hill than the pit? Work out 5 − (−4). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "9",
         "accepted": [
@@ -4887,7 +4887,7 @@
       },
       {
         "id": "INT-8.04/f49-01",
-        "prompt": "Imagine the top of a hill is 8 m above sea level and the bottom of a pit is −8 m. How many metres higher is the hill than the pit? Work out 8 − (−8). Leave out the units when you type.",
+        "prompt": "The top of a hill is 8 m above sea level and the bottom of a pit is −8 m. How many metres higher is the hill than the pit? Work out 8 − (−8). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "16",
         "accepted": [
@@ -4925,7 +4925,7 @@
       },
       {
         "id": "INT-8.04/f50-01",
-        "prompt": "Imagine the top of a hill is 3 m above sea level and the bottom of a pit is −8 m. How many metres higher is the hill than the pit? Work out 3 − (−8). Leave out the units when you type.",
+        "prompt": "The top of a hill is 3 m above sea level and the bottom of a pit is −8 m. How many metres higher is the hill than the pit? Work out 3 − (−8). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "11",
         "accepted": [
@@ -4963,7 +4963,7 @@
       },
       {
         "id": "INT-8.04/f52-01",
-        "prompt": "Imagine the top of a hill is 6 m above sea level and the bottom of a pit is −8 m. How many metres higher is the hill than the pit? Work out 6 − (−8). Leave out the units when you type.",
+        "prompt": "The top of a hill is 6 m above sea level and the bottom of a pit is −8 m. How many metres higher is the hill than the pit? Work out 6 − (−8). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "14",
         "accepted": [
@@ -5091,7 +5091,7 @@
       },
       {
         "id": "INT-8.04/f57-01",
-        "prompt": "Imagine a freezer is at 6 °C. The temperature drops by 12 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
+        "prompt": "A freezer is at 6 °C. The temperature drops by 12 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
         "context": "freezer",
         "answer": "-6",
         "accepted": [
@@ -5129,7 +5129,7 @@
       },
       {
         "id": "INT-8.04/f59-01",
-        "prompt": "Imagine the top of a hill is 10 m above sea level and the bottom of a pit is −6 m. How many metres higher is the hill than the pit? Work out 10 − (−6). Leave out the units when you type.",
+        "prompt": "The top of a hill is 10 m above sea level and the bottom of a pit is −6 m. How many metres higher is the hill than the pit? Work out 10 − (−6). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "16",
         "accepted": [
@@ -5167,7 +5167,7 @@
       },
       {
         "id": "INT-8.04/f61-01",
-        "prompt": "Imagine a freezer is at 4 °C. The temperature drops by 11 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
+        "prompt": "A freezer is at 4 °C. The temperature drops by 11 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
         "context": "freezer",
         "answer": "-7",
         "accepted": [
@@ -5205,7 +5205,7 @@
       },
       {
         "id": "INT-8.04/f62-01",
-        "prompt": "Imagine the top of a hill is 15 m above sea level and the bottom of a pit is −3 m. How many metres higher is the hill than the pit? Work out 15 − (−3). Leave out the units when you type.",
+        "prompt": "The top of a hill is 15 m above sea level and the bottom of a pit is −3 m. How many metres higher is the hill than the pit? Work out 15 − (−3). Leave out the units when you type.",
         "context": "hill-and-pit",
         "answer": "18",
         "accepted": [
@@ -5243,7 +5243,7 @@
       },
       {
         "id": "INT-8.04/f64-01",
-        "prompt": "Imagine a freezer is at 4 °C. The temperature drops by 12 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
+        "prompt": "A freezer is at 4 °C. The temperature drops by 12 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
         "context": "freezer",
         "answer": "-8",
         "accepted": [
@@ -5417,7 +5417,7 @@
       },
       {
         "id": "INT-8.04/f68-01",
-        "prompt": "Imagine a freezer is at 6 °C. The temperature drops by 8 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
+        "prompt": "A freezer is at 6 °C. The temperature drops by 8 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
         "context": "freezer",
         "answer": "-2",
         "accepted": [
@@ -5707,7 +5707,7 @@
       },
       {
         "id": "INT-8.04/f4-01.1",
-        "prompt": "Imagine Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−50) − (−10) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−50) − (−10) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-40",
         "accepted": [
@@ -5756,7 +5756,7 @@
       },
       {
         "id": "INT-8.04/f4-01.2",
-        "prompt": "Imagine Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -40\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -40\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "10",
         "accepted": [
@@ -5802,7 +5802,7 @@
       },
       {
         "id": "INT-8.04/f5-01.1",
-        "prompt": "Imagine Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−80) − (−40) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−80) − (−40) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-40",
         "accepted": [
@@ -5851,7 +5851,7 @@
       },
       {
         "id": "INT-8.04/f5-01.2",
-        "prompt": "Imagine Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -40\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -40\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "0",
         "accepted": [
@@ -5983,7 +5983,7 @@
       },
       {
         "id": "INT-8.04/f7-01.1",
-        "prompt": "Imagine Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−60) − (−40) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−60) − (−40) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-20",
         "accepted": [
@@ -6032,7 +6032,7 @@
       },
       {
         "id": "INT-8.04/f7-01.2",
-        "prompt": "Imagine Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "40",
         "accepted": [
@@ -6078,7 +6078,7 @@
       },
       {
         "id": "INT-8.04/f8-01.1",
-        "prompt": "Imagine Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−50) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−50) − (−30) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-20",
         "accepted": [
@@ -6127,7 +6127,7 @@
       },
       {
         "id": "INT-8.04/f8-01.2",
-        "prompt": "Imagine Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "0",
         "accepted": [
@@ -6635,7 +6635,7 @@
       },
       {
         "id": "INT-8.04/f15-01.1",
-        "prompt": "Imagine Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−70) − (−20) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−70) − (−20) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-50",
         "accepted": [
@@ -6684,7 +6684,7 @@
       },
       {
         "id": "INT-8.04/f15-01.2",
-        "prompt": "Imagine Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -50\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -50\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "10",
         "accepted": [
@@ -6730,7 +6730,7 @@
       },
       {
         "id": "INT-8.04/f16-01.1",
-        "prompt": "Imagine Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 80 from her. Work out (−50) − (−80) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 80 from her. Work out (−50) − (−80) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "30",
         "accepted": [
@@ -6777,7 +6777,7 @@
       },
       {
         "id": "INT-8.04/f16-01.2",
-        "prompt": "Imagine Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: 30\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: 30\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "90",
         "accepted": [
@@ -6815,7 +6815,7 @@
       },
       {
         "id": "INT-8.04/f17-01.1",
-        "prompt": "Imagine Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−60) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−60) − (−30) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-30",
         "accepted": [
@@ -6864,7 +6864,7 @@
       },
       {
         "id": "INT-8.04/f17-01.2",
-        "prompt": "Imagine Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -30\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -30\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "30",
         "accepted": [
@@ -7205,7 +7205,7 @@
       },
       {
         "id": "INT-8.04/f22-01.1",
-        "prompt": "Imagine Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-20",
         "accepted": [
@@ -7254,7 +7254,7 @@
       },
       {
         "id": "INT-8.04/f22-01.2",
-        "prompt": "Imagine Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "0",
         "accepted": [
@@ -7299,7 +7299,7 @@
       },
       {
         "id": "INT-8.04/f23-01.1",
-        "prompt": "Imagine Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−80) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−80) − (−30) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-50",
         "accepted": [
@@ -7348,7 +7348,7 @@
       },
       {
         "id": "INT-8.04/f23-01.2",
-        "prompt": "Imagine Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -50\n(b) Then a friend takes away another debt of KSh 10. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -50\n(b) Then a friend takes away another debt of KSh 10. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "-40",
         "accepted": [
@@ -7396,7 +7396,7 @@
       },
       {
         "id": "INT-8.04/f24-01.2",
-        "prompt": "Imagine Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "30",
         "accepted": [
@@ -7693,7 +7693,7 @@
       },
       {
         "id": "INT-8.04/f29-01.1",
-        "prompt": "Imagine Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−60) − (−10) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−60) − (−10) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-50",
         "accepted": [
@@ -7742,7 +7742,7 @@
       },
       {
         "id": "INT-8.04/f29-01.2",
-        "prompt": "Imagine Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -50\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -50\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "-30",
         "accepted": [
@@ -7872,7 +7872,7 @@
       },
       {
         "id": "INT-8.04/f31-01.1",
-        "prompt": "Imagine Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−70) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−70) − (−30) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-40",
         "accepted": [
@@ -7921,7 +7921,7 @@
       },
       {
         "id": "INT-8.04/f31-01.2",
-        "prompt": "Imagine Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -40\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -40\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "0",
         "accepted": [
@@ -7966,7 +7966,7 @@
       },
       {
         "id": "INT-8.04/f32-01.1",
-        "prompt": "Imagine Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−50) − (−20) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−50) − (−20) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-30",
         "accepted": [
@@ -8015,7 +8015,7 @@
       },
       {
         "id": "INT-8.04/f32-01.2",
-        "prompt": "Imagine Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -30\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -30\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "-10",
         "accepted": [

@@ -43,7 +43,7 @@ Known limit: the "independent check" is a second formula written by the same aut
 4. Prompts are stored with `^` and plain fractions. Why: the player decides how to draw superscripts and fractions; the strict `^` notation is what learners type.
 5. Distractors only when the mistake gives a different value. Why: a mistake that lands on the right value (e.g. 3 19/12) cannot be detected from a typed value; it needs the step boxes instead.
 6. The mistake map is per node and generated in the template module with every row tied to a step in the gold lesson. Why: the feedback and step-down point to a step.
-7. Word stories that mention a price or a measure start with "Imagine". Why: the context rule (real numbers need a checked fact table).
+7. Word stories use English names, and "Imagine" opens a story only where it has a job: a made-up population, budget, price or measure that could be taken for a real fact, or a scene that needs imagining (space probe, Mars, bacteria). Personal and everyday stories just start. Why: Stiano's call; "Imagine" on every question adds nothing, but a made-up fact must not read as real.
 8. Pool size is 13 for every node (4/5/4). Why: that is the band target in the concept brain; it sits inside the 12-15 rule.
 9. Seeded by node ID, so a rebuild is byte-identical. Why: reviewable diffs.
 

@@ -345,7 +345,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Mary and Peter share KSh 350 in the ratio 5 : 2. How much does each get? Type Mary's share first. Leave out the units when you type.",
+          "prompt": "Mary and Peter share KSh 350 in the ratio 5 : 2. How much does each get? Type Mary's share first. Leave out the units when you type.",
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 5 + 2 = 7 parts.",
             "RATIO-8.05/s2": "You divided 350 by 7: one part is 50.",
@@ -477,7 +477,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a garden where for every 4 maize plants there are 3 bean plants. There are 56 plants altogether. How many plants of each kind are there? Type the maize first.",
+          "prompt": "A garden where for every 4 maize plants there are 3 bean plants. There are 56 plants altogether. How many plants of each kind are there? Type the maize first.",
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 4 + 3 = 7 parts.",
             "RATIO-8.05/s2": "You divided 56 by 7: one part is 8.",
@@ -770,7 +770,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine David and Sarah share a prize of KSh 780 in the ratio 1 : 5. Find the larger share. Leave out the units when you type.",
+          "prompt": "David and Sarah share a prize of KSh 780 in the ratio 1 : 5. Find the larger share. Leave out the units when you type.",
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 1 + 5 = 6 parts.",
             "RATIO-8.05/s2": "You divided 780 by 6: one part is 130."
@@ -855,7 +855,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Grace and Peter share a profit of KSh 3,300 in the ratio 7 : 4. How much more does Grace get than Peter? Leave out the units when you type.",
+          "prompt": "Grace and Peter share a profit of KSh 3,300 in the ratio 7 : 4. How much more does Grace get than Peter? Leave out the units when you type.",
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 7 + 4 = 11 parts.",
             "RATIO-8.05/s2": "You divided 3300 by 11: one part is 300."
@@ -938,7 +938,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine red and white paint are mixed in the ratio 1 : 6. The mixture is 168 litres. How many litres of white paint are there? Leave out the units when you type.",
+          "prompt": "Red and white paint are mixed in the ratio 1 : 6. The mixture is 168 litres. How many litres of white paint are there? Leave out the units when you type.",
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 1 + 6 = 7 parts.",
             "RATIO-8.05/s2": "You divided 168 by 7: one part is 24."
@@ -1022,7 +1022,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a farmer plants maize, beans and sukuma wiki on 900 m² in the ratio 4 : 3 : 2. Find the area for each crop. Type the areas in that order. Leave out the units when you type.",
+          "prompt": "A farmer plants maize, beans and sukuma wiki on 900 m² in the ratio 4 : 3 : 2. Find the area for each crop. Type the areas in that order. Leave out the units when you type.",
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 4 + 3 + 2 = 9 parts.",
             "RATIO-8.05/s2": "You divided 900 by 9: one part is 100.",
@@ -1177,7 +1177,7 @@
         ],
         "T": 1500
       },
-      "stem": "Imagine KSh 1,500 is shared among A, B and C in the ratio 3 : 5 : 2.",
+      "stem": "KSh 1,500 is shared among A, B and C in the ratio 3 : 5 : 2.",
       "parts": [
         {
           "label": null,
@@ -1338,7 +1338,7 @@
         "pct": 20,
         "T": 350
       },
-      "stem": "Imagine a school has 350 learners. The ratio of boys to girls is 1 : 4.",
+      "stem": "A school has 350 learners. The ratio of boys to girls is 1 : 4.",
       "parts": [
         {
           "label": "(a)",
@@ -1473,7 +1473,7 @@
         "n2": "David",
         "T": 180
       },
-      "stem": "Imagine Grace and David share 180 kg of maize in the ratio 2 : 1.",
+      "stem": "Grace and David share 180 kg of maize in the ratio 2 : 1.",
       "parts": [
         {
           "label": "(a)",
@@ -1669,7 +1669,7 @@
         "name": "Mary",
         "T": 176
       },
-      "stem": "Imagine Mary keeps goats and sheep. For every 5 goats there are 6 sheep. There are 176 animals altogether.",
+      "stem": "Mary keeps goats and sheep. For every 5 goats there are 6 sheep. There are 176 animals altogether.",
       "parts": [
         {
           "label": "(a)",

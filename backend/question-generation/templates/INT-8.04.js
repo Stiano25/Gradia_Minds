@@ -101,7 +101,7 @@ export default {
       build({ s, d }) {
         return {
           wording: 'Find the new temperature', context: 'freezer',
-          parts: [part(s, d, `Imagine a freezer is at ${s} °C. The temperature drops by ${d} degrees. Write the subtraction and find the new temperature. Leave out the units when you type.`, [1, 4, 3])],
+          parts: [part(s, d, `A freezer is at ${s} °C. The temperature drops by ${d} degrees. Write the subtraction and find the new temperature. Leave out the units when you type.`, [1, 4, 3])],
         };
       },
     },
@@ -111,7 +111,7 @@ export default {
       build({ h, p }) {
         return {
           wording: 'How many metres higher?', context: 'hill-and-pit',
-          parts: [part(h, -p, `Imagine the top of a hill is ${h} m above sea level and the bottom of a pit is ${mn(-p)} m. How many metres higher is the hill than the pit? Work out ${h} − ${br(-p)}. Leave out the units when you type.`, [1, 4, 3])],
+          parts: [part(h, -p, `The top of a hill is ${h} m above sea level and the bottom of a pit is ${mn(-p)} m. How many metres higher is the hill than the pit? Work out ${h} − ${br(-p)}. Leave out the units when you type.`, [1, 4, 3])],
         };
       },
     },
@@ -172,7 +172,7 @@ export default {
         return {
           wording: 'Take away a debt, then take away another',
           context: 'cancelled-debt',
-          stem: `Imagine ${name}'s money position is ${mn(-a)} (she owes KSh ${a}). A debt is a negative amount. When a debt is taken away, you subtract a negative number.`,
+          stem: `${name}'s money position is ${mn(-a)} (she owes KSh ${a}). A debt is a negative amount. When a debt is taken away, you subtract a negative number.`,
           parts: [
             part(-a, -b, `The shop takes away a debt of KSh ${b} from her. Work out ${br(-a)} − ${br(-b)} to find her new money position. Type it as an integer, without the units.`, [1, 2, 4, 3], { label: '(a)', marks: 2 }),
             part(r1, -c, `Then a friend takes away another debt of KSh ${c}. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.`, [1, 4, 3, 2], { label: '(b)', marks: 2 }),

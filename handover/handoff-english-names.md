@@ -9,4 +9,6 @@ Changed (shared code, logged per project rules):
 - pools/*.json and frontend/public/player-data/*.json regenerated with questions:build and player:export.
 Check: questions:validate 0 errors; node --test test/questionGeneration.test.js 6/6 pass.
 
-NOT changed (needs a decision or is another system): the "Imagine" openings (waiting on Stiano: every story, or only where it has a job); question-generation README rule 7; samples/ lessons; backend/engine/planner.js and frontend storyContent.ts (older story engine, still says Kenyan names); handover/ docs and mockups.
+NOT changed: samples/ lessons; backend/engine/planner.js and frontend storyContent.ts (older story engine, still says Kenyan names); handover/ docs and mockups.
+
+Imagine rule (Stiano chose 'only where it has a job'): 80 openings removed, 37 kept (populations, budgets, attendances, prices, real-place temperatures, space and science scenes). README rule 7 updated.

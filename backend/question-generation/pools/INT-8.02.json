@@ -851,7 +851,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a hotel in Mombasa has these floors in use: 7, −5, 8, 4, −2. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
+          "prompt": "A hotel in Mombasa has these floors in use: 7, −5, 8, 4, −2. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
           "answer": {
             "value": {
               "t": "rat",
@@ -1286,7 +1286,7 @@
         "y": 60,
         "z": 10
       },
-      "stem": "Imagine the money positions of three shopkeepers, in KSh, are: Mary −80, David 60, Grace −10. A minus sign means the shopkeeper owes money.",
+      "stem": "The money positions of three shopkeepers, in KSh, are: Mary −80, David 60, Grace −10. A minus sign means the shopkeeper owes money.",
       "parts": [
         {
           "label": "(a)",
@@ -1498,7 +1498,7 @@
         "b": 10,
         "f": 4
       },
-      "stem": "Imagine sea level is 0 m. A diver is at −9 m, a bird is at 10 m, a fish is at −4 m and a boat is at 0 m.",
+      "stem": "Sea level is 0 m. A diver is at −9 m, a bird is at 10 m, a fish is at −4 m and a boat is at 0 m.",
       "parts": [
         {
           "label": "(a)",

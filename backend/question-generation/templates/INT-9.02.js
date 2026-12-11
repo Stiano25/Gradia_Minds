@@ -195,7 +195,7 @@ export default {
           wording: 'Find the total change',
           context: 'temperature',
           parts: [{
-            prompt: `Imagine the temperature falls by ${a} °C every hour for ${b} hours. Find the total change in temperature as a number (a fall is negative). Leave out the units when you type.`,
+            prompt: `The temperature falls by ${a} °C every hour for ${b} hours. Find the total change in temperature as a number (a fall is negative). Leave out the units when you type.`,
             answer: rat(prod(xs)), check: rat(times(xs[0], xs[1])),
             why: intWhy(xs),
             distractors: wrongs(xs, [4, 2, 3]),
@@ -212,7 +212,7 @@ export default {
           wording: 'Work out the total',
           context: 'debts',
           parts: [{
-            prompt: `Imagine ${name} owes KSh ${a} to each of ${b} friends. A debt counts as a negative amount, so each debt is (-${a}). Work out ${b} × (-${a}) to find her total in debts. Leave out the units when you type.`,
+            prompt: `${name} owes KSh ${a} to each of ${b} friends. A debt counts as a negative amount, so each debt is (-${a}). Work out ${b} × (-${a}) to find her total in debts. Leave out the units when you type.`,
             answer: rat(prod(xs)), check: rat(times(xs[0], xs[1])),
             why: intWhy(xs),
             distractors: wrongs(xs, [4, 2, 3]),
@@ -233,7 +233,7 @@ export default {
         return {
           wording: 'Write down the total change, then find the final depth',
           context: 'diver',
-          stem: `Imagine ${name} is a diver at -${s} m, which is ${s} m below the surface. She descends ${r} m each minute for ${t} minutes.`,
+          stem: `${name} is a diver at -${s} m, which is ${s} m below the surface. She descends ${r} m each minute for ${t} minutes.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -303,7 +303,7 @@ export default {
         return {
           wording: 'Find the total change in her balance',
           context: 'fees',
-          stem: `Imagine each mobile-money transfer costs ${name} KSh ${f} in fees. She makes ${w} transfers this week.`,
+          stem: `Each mobile-money transfer costs ${name} KSh ${f} in fees. She makes ${w} transfers this week.`,
           parts: [
             {
               label: '(a)', marks: 1,

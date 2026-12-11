@@ -145,7 +145,7 @@ export default {
       id: `${N}/t-easy-tickets`, band: 'easy', kind: 'word', wording: 'Write the next even number',
       sample: (rng) => ({ n: sampleOdd(rng, 101, 999) }),
       build({ n }) {
-        return { wording: 'Write the next even number', context: 'tickets', parts: [nextEvenPart(n, `Imagine Grace numbers ${n} match tickets. Write the next even ticket number.`)] };
+        return { wording: 'Write the next even number', context: 'tickets', parts: [nextEvenPart(n, `Grace numbers ${n} match tickets. Write the next even ticket number.`)] };
       },
     },
     {
@@ -180,7 +180,7 @@ export default {
       id: `${N}/t-std-crates`, band: 'standard', kind: 'word', wording: 'How many of these sums are even',
       sample: (rng) => ({ pairs: samplePairs(rng) }),
       build({ pairs }) {
-        return { wording: 'How many of these sums are even', context: 'crates', parts: [countSumsPart(pairs, `Imagine a robot sorts crates. Without adding, how many of these sums are even: ${sumList(pairs)}?`)] };
+        return { wording: 'How many of these sums are even', context: 'crates', parts: [countSumsPart(pairs, `A robot sorts crates. Without adding, how many of these sums are even: ${sumList(pairs)}?`)] };
       },
     },
     {
@@ -226,7 +226,7 @@ export default {
       build({ n }) {
         return {
           wording: 'Write the largest even number smaller than', context: 'match',
-          stem: `Imagine a match sells ${n} tickets.`,
+          stem: `A match sells ${n} tickets.`,
           parts: [
             largestEvenBelowPart(n, 'Write the largest even number smaller than the number of tickets.', { label: '(a)', marks: 1 }),
             {
@@ -248,7 +248,7 @@ export default {
       build({ a, b }) {
         return {
           wording: 'Write the next even number', context: 'pairs',
-          stem: `Imagine ${a} learners line up in twos and ${b} more are waiting.`,
+          stem: `${a} learners line up in twos and ${b} more are waiting.`,
           parts: [
             nextEvenPart(a, `Write the next even number after ${a}.`, { label: '(a)', marks: 1 }),
             largestEvenBelowPart(b, `Write the largest even number smaller than ${b}.`, { label: '(b)', marks: 2 }),

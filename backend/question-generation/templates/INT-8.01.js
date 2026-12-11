@@ -61,7 +61,7 @@ export default {
       build({ name, other, has, owes }) {
         return {
           wording: 'Write it as an integer', context: 'money',
-          parts: [part(has, owes, `Imagine ${name} has KSh ${has} and owes ${other} KSh ${owes}. Her money position is the money she has minus the money she owes. Write it as an integer. Leave out the units when you type.`, [1, 2, 3, 4, 5])],
+          parts: [part(has, owes, `${name} has KSh ${has} and owes ${other} KSh ${owes}. Her money position is the money she has minus the money she owes. Write it as an integer. Leave out the units when you type.`, [1, 2, 3, 4, 5])],
         };
       },
     },
@@ -91,7 +91,7 @@ export default {
       build({ name, other, has, owes }) {
         return {
           wording: 'What number shows ...', context: 'purse',
-          parts: [part(has, owes, `Imagine ${name} has KSh ${has} in her purse and owes ${other} KSh ${owes}. What number shows her money position? Leave out the units when you type.`, [4, 2, 3, 5])],
+          parts: [part(has, owes, `${name} has KSh ${has} in her purse and owes ${other} KSh ${owes}. What number shows her money position? Leave out the units when you type.`, [4, 2, 3, 5])],
         };
       },
     },
@@ -112,7 +112,7 @@ export default {
       build({ name, t, o }) {
         return {
           wording: 'Write her position as an integer', context: 'hawker',
-          parts: [part(t, o, `Imagine ${name}, a hawker, sold goods worth KSh ${t} today. She owes her supplier KSh ${o}. Her position is what she has minus what she owes. Write her position as an integer. Leave out the units when you type.`, [2, 4, 1, 3, 5])],
+          parts: [part(t, o, `${name}, a hawker, sold goods worth KSh ${t} today. She owes her supplier KSh ${o}. Her position is what she has minus what she owes. Write her position as an integer. Leave out the units when you type.`, [2, 4, 1, 3, 5])],
         };
       },
     },
@@ -122,7 +122,7 @@ export default {
       build({ name, s, d }) {
         return {
           wording: 'Represent using a positive or negative number', context: 'diver',
-          parts: [part(s, d, `Imagine ${name} is on a boat ${s} m above sea level. She then dives down ${d} m. Represent her new position, compared with sea level, using a positive or negative number. Leave out the units when you type.`, [1, 5, 2, 3, 4])],
+          parts: [part(s, d, `${name} is on a boat ${s} m above sea level. She then dives down ${d} m. Represent her new position, compared with sea level, using a positive or negative number. Leave out the units when you type.`, [1, 5, 2, 3, 4])],
         };
       },
     },
@@ -142,7 +142,7 @@ export default {
       build({ name, bal, send }) {
         return {
           wording: 'Write the balance as an integer', context: 'overdrawn',
-          parts: [part(bal, send, `Imagine ${name}'s mobile-money account shows KSh ${bal}. She sends KSh ${send}, so the account is overdrawn. The balance is what she had minus what she sent. Write the balance as an integer. Leave out the units when you type.`, [2, 1, 3, 5, 4])],
+          parts: [part(bal, send, `${name}'s mobile-money account shows KSh ${bal}. She sends KSh ${send}, so the account is overdrawn. The balance is what she had minus what she sent. Write the balance as an integer. Leave out the units when you type.`, [2, 1, 3, 5, 4])],
         };
       },
     },
@@ -161,10 +161,10 @@ export default {
         return {
           wording: 'Write her money position, then compare',
           context: 'debts',
-          stem: `Imagine ${a} has KSh ${has} and owes KSh ${owes}. A money position is the money a person has minus the money they owe.`,
+          stem: `${a} has KSh ${has} and owes KSh ${owes}. A money position is the money a person has minus the money they owe.`,
           parts: [
             part(has, owes, `Write ${a}'s money position as an integer. Leave out the units when you type.`, [1, 2, 3, 4, 5], { label: '(a)', marks: 2 }),
-            part(0, P, `Imagine ${b} owes KSh ${P} and has no money. Write his money position as an integer.`, [1, 5, 2], { label: '(b)', marks: 1 }),
+            part(0, P, `${b} owes KSh ${P} and has no money. Write his money position as an integer.`, [1, 5, 2], { label: '(b)', marks: 1 }),
             {
               label: '(c)', marks: 1,
               prompt: `By how many shillings is ${a}'s position lower than ${b}'s? Use your answers to (a) and (b).`,
@@ -191,7 +191,7 @@ export default {
         return {
           wording: 'Find her money position, then use it',
           context: 'kiosk',
-          stem: `Imagine ${name} runs a kiosk. She has KSh ${has} in the till and owes her supplier KSh ${owes}.`,
+          stem: `${name} runs a kiosk. She has KSh ${has} in the till and owes her supplier KSh ${owes}.`,
           parts: [
             part(has, owes, 'Write her money position as an integer. Leave out the units when you type.', [1, 2, 4, 3, 5], { label: '(a)', marks: 2 }),
             part(G, debt, `The next day customers pay her KSh ${G}. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).`, [1, 2, 4, 3, 5], { label: '(b)', marks: 2 }),

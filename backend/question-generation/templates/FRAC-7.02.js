@@ -194,7 +194,7 @@ export default {
         return {
           wording: 'How much altogether',
           context: 'walk',
-          parts: [sumPart([x, y], `Imagine ${name} walks ${show(x)} km to school, then ${show(y)} km to the shop. How far does ${name} walk altogether? (Leave out the units when you type.)`, { marks: 2 })],
+          parts: [sumPart([x, y], `${name} walks ${show(x)} km to school, then ${show(y)} km to the shop. How far does ${name} walk altogether? (Leave out the units when you type.)`, { marks: 2 })],
         };
       },
     },

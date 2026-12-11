@@ -3760,7 +3760,7 @@
       },
       {
         "id": "INT-9.04/f2-01",
-        "prompt": "Imagine a quiz game gives 3 points for each right answer and takes away 3 points for each wrong answer. Ruth gets 8 right and 2 wrong.\nWrite a calculation and work out Ruth's total points. Leave out the units when you type.",
+        "prompt": "A quiz game gives 3 points for each right answer and takes away 3 points for each wrong answer. Ruth gets 8 right and 2 wrong.\nWrite a calculation and work out Ruth's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "18",
         "accepted": [
@@ -3905,7 +3905,7 @@
       },
       {
         "id": "INT-9.04/f5-01",
-        "prompt": "Imagine 4 friends share a bill of KSh 20 equally. Peter had KSh 12 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "4 friends share a bill of KSh 20 equally. Peter had KSh 12 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "7",
         "accepted": [
@@ -3956,7 +3956,7 @@
       },
       {
         "id": "INT-9.04/f6-01",
-        "prompt": "Imagine a quiz game gives 3 points for each right answer and takes away 3 points for each wrong answer. Ruth gets 7 right and 3 wrong.\nWrite a calculation and work out Ruth's total points. Leave out the units when you type.",
+        "prompt": "A quiz game gives 3 points for each right answer and takes away 3 points for each wrong answer. Ruth gets 7 right and 3 wrong.\nWrite a calculation and work out Ruth's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "12",
         "accepted": [
@@ -4060,7 +4060,7 @@
       },
       {
         "id": "INT-9.04/f8-01",
-        "prompt": "Imagine 3 friends share a bill of KSh 21 equally. James had KSh 15 in his mobile-money account before paying his share.\nWrite a calculation and work out James's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "3 friends share a bill of KSh 21 equally. James had KSh 15 in his mobile-money account before paying his share.\nWrite a calculation and work out James's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "8",
         "accepted": [
@@ -4111,7 +4111,7 @@
       },
       {
         "id": "INT-9.04/f9-01",
-        "prompt": "Imagine 4 friends share a bill of KSh 28 equally. Peter had KSh 4 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "4 friends share a bill of KSh 28 equally. Peter had KSh 4 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "-3",
         "accepted": [
@@ -4521,7 +4521,7 @@
       },
       {
         "id": "INT-9.04/f17-01",
-        "prompt": "Imagine a quiz game gives 3 points for each right answer and takes away 2 points for each wrong answer. Ruth gets 4 right and 4 wrong.\nWrite a calculation and work out Ruth's total points. Leave out the units when you type.",
+        "prompt": "A quiz game gives 3 points for each right answer and takes away 2 points for each wrong answer. Ruth gets 4 right and 4 wrong.\nWrite a calculation and work out Ruth's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "4",
         "accepted": [
@@ -4573,7 +4573,7 @@
       },
       {
         "id": "INT-9.04/f18-01",
-        "prompt": "Imagine 4 friends share a bill of KSh 12 equally. Peter had KSh 16 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "4 friends share a bill of KSh 12 equally. Peter had KSh 16 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "13",
         "accepted": [
@@ -4829,7 +4829,7 @@
       },
       {
         "id": "INT-9.04/f24-01",
-        "prompt": "Imagine 3 friends share a bill of KSh 15 equally. David had KSh 12 in his mobile-money account before paying his share.\nWrite a calculation and work out David's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "3 friends share a bill of KSh 15 equally. David had KSh 12 in his mobile-money account before paying his share.\nWrite a calculation and work out David's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "7",
         "accepted": [
@@ -4975,7 +4975,7 @@
       },
       {
         "id": "INT-9.04/f27-01",
-        "prompt": "Imagine 4 friends share a bill of KSh 32 equally. Daniel had KSh 4 in his mobile-money account before paying his share.\nWrite a calculation and work out Daniel's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "4 friends share a bill of KSh 32 equally. Daniel had KSh 4 in his mobile-money account before paying his share.\nWrite a calculation and work out Daniel's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "-4",
         "accepted": [
@@ -5028,7 +5028,7 @@
       },
       {
         "id": "INT-9.04/f28-01",
-        "prompt": "Imagine a quiz game gives 4 points for each right answer and takes away 4 points for each wrong answer. Ruth gets 5 right and 4 wrong.\nWrite a calculation and work out Ruth's total points. Leave out the units when you type.",
+        "prompt": "A quiz game gives 4 points for each right answer and takes away 4 points for each wrong answer. Ruth gets 5 right and 4 wrong.\nWrite a calculation and work out Ruth's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "4",
         "accepted": [
@@ -5238,7 +5238,7 @@
       },
       {
         "id": "INT-9.04/f32-01",
-        "prompt": "Imagine 3 friends share a bill of KSh 9 equally. Daniel had KSh 18 in his mobile-money account before paying his share.\nWrite a calculation and work out Daniel's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "3 friends share a bill of KSh 9 equally. Daniel had KSh 18 in his mobile-money account before paying his share.\nWrite a calculation and work out Daniel's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "15",
         "accepted": [
@@ -5752,7 +5752,7 @@
       },
       {
         "id": "INT-9.04/f42-01",
-        "prompt": "Imagine a quiz game gives 5 points for each right answer and takes away 3 points for each wrong answer. Mary gets 8 right and 4 wrong.\nWrite a calculation and work out Mary's total points. Leave out the units when you type.",
+        "prompt": "A quiz game gives 5 points for each right answer and takes away 3 points for each wrong answer. Mary gets 8 right and 4 wrong.\nWrite a calculation and work out Mary's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "28",
         "accepted": [
@@ -5845,7 +5845,7 @@
       },
       {
         "id": "INT-9.04/f44-01",
-        "prompt": "Imagine 4 friends share a bill of KSh 32 equally. James had KSh 16 in his mobile-money account before paying his share.\nWrite a calculation and work out James's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "4 friends share a bill of KSh 32 equally. James had KSh 16 in his mobile-money account before paying his share.\nWrite a calculation and work out James's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "8",
         "accepted": [
@@ -5896,7 +5896,7 @@
       },
       {
         "id": "INT-9.04/f45-01",
-        "prompt": "Imagine 2 friends share a bill of KSh 12 equally. Peter had KSh 10 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "2 friends share a bill of KSh 12 equally. Peter had KSh 10 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "4",
         "accepted": [
@@ -6085,7 +6085,7 @@
       },
       {
         "id": "INT-9.04/f50-01",
-        "prompt": "Imagine a quiz game gives 4 points for each right answer and takes away 2 points for each wrong answer. Grace gets 7 right and 5 wrong.\nWrite a calculation and work out Grace's total points. Leave out the units when you type.",
+        "prompt": "A quiz game gives 4 points for each right answer and takes away 2 points for each wrong answer. Grace gets 7 right and 5 wrong.\nWrite a calculation and work out Grace's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "18",
         "accepted": [
@@ -6189,7 +6189,7 @@
       },
       {
         "id": "INT-9.04/f53-01",
-        "prompt": "Imagine a quiz game gives 5 points for each right answer and takes away 3 points for each wrong answer. Mary gets 7 right and 3 wrong.\nWrite a calculation and work out Mary's total points. Leave out the units when you type.",
+        "prompt": "A quiz game gives 5 points for each right answer and takes away 3 points for each wrong answer. Mary gets 7 right and 3 wrong.\nWrite a calculation and work out Mary's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "26",
         "accepted": [
@@ -6241,7 +6241,7 @@
       },
       {
         "id": "INT-9.04/f54-01",
-        "prompt": "Imagine a quiz game gives 4 points for each right answer and takes away 2 points for each wrong answer. Grace gets 7 right and 2 wrong.\nWrite a calculation and work out Grace's total points. Leave out the units when you type.",
+        "prompt": "A quiz game gives 4 points for each right answer and takes away 2 points for each wrong answer. Grace gets 7 right and 2 wrong.\nWrite a calculation and work out Grace's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "24",
         "accepted": [
@@ -6336,7 +6336,7 @@
       },
       {
         "id": "INT-9.04/f56-01",
-        "prompt": "Imagine a quiz game gives 5 points for each right answer and takes away 3 points for each wrong answer. Mary gets 5 right and 2 wrong.\nWrite a calculation and work out Mary's total points. Leave out the units when you type.",
+        "prompt": "A quiz game gives 5 points for each right answer and takes away 3 points for each wrong answer. Mary gets 5 right and 2 wrong.\nWrite a calculation and work out Mary's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "19",
         "accepted": [
@@ -6388,7 +6388,7 @@
       },
       {
         "id": "INT-9.04/f57-01",
-        "prompt": "Imagine a quiz game gives 4 points for each right answer and takes away 2 points for each wrong answer. Grace gets 3 right and 5 wrong.\nWrite a calculation and work out Grace's total points. Leave out the units when you type.",
+        "prompt": "A quiz game gives 4 points for each right answer and takes away 2 points for each wrong answer. Grace gets 3 right and 5 wrong.\nWrite a calculation and work out Grace's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "2",
         "accepted": [
@@ -6641,7 +6641,7 @@
       },
       {
         "id": "INT-9.04/f63-01",
-        "prompt": "Imagine 3 friends share a bill of KSh 18 equally. Peter had KSh 18 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "3 friends share a bill of KSh 18 equally. Peter had KSh 18 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "12",
         "accepted": [
@@ -6834,7 +6834,7 @@
       },
       {
         "id": "INT-9.04/f2-01.1",
-        "prompt": "Imagine Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-2",
         "accepted": [
@@ -6888,7 +6888,7 @@
       },
       {
         "id": "INT-9.04/f2-01.2",
-        "prompt": "Imagine Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Answer: -2\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Answer: -2\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-8",
         "accepted": [
@@ -6943,7 +6943,7 @@
       },
       {
         "id": "INT-9.04/f3-01.1",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-20",
         "accepted": [
@@ -6998,7 +6998,7 @@
       },
       {
         "id": "INT-9.04/f3-01.2",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.\n(a) Answer: -20\n(b) After that, the temperature falls a further 10 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.\n(a) Answer: -20\n(b) After that, the temperature falls a further 10 °C. Find the new temperature. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-30",
         "accepted": [
@@ -7053,7 +7053,7 @@
       },
       {
         "id": "INT-9.04/f3-01.3",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.\n(a) Answer: -20\n(b) Answer: -30\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.\n(a) Answer: -20\n(b) Answer: -30\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "35",
         "accepted": [
@@ -7107,7 +7107,7 @@
       },
       {
         "id": "INT-9.04/f4-01.1",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.\n(a) Write a calculation and work out the temperature at 9 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.\n(a) Write a calculation and work out the temperature at 9 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-10",
         "accepted": [
@@ -7162,7 +7162,7 @@
       },
       {
         "id": "INT-9.04/f4-01.2",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.\n(a) Answer: -10\n(b) After that, the temperature falls a further 8 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.\n(a) Answer: -10\n(b) After that, the temperature falls a further 8 °C. Find the new temperature. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-18",
         "accepted": [
@@ -7217,7 +7217,7 @@
       },
       {
         "id": "INT-9.04/f4-01.3",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.\n(a) Answer: -10\n(b) Answer: -18\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.\n(a) Answer: -10\n(b) Answer: -18\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "26",
         "accepted": [
@@ -7271,7 +7271,7 @@
       },
       {
         "id": "INT-9.04/f5-01.1",
-        "prompt": "Imagine Mary's mobile-money account holds KSh 480. She pays 3 bills of KSh 120 each. The bank also charges KSh 135 in total, split equally over 3 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
+        "prompt": "Mary's mobile-money account holds KSh 480. She pays 3 bills of KSh 120 each. The bank also charges KSh 135 in total, split equally over 3 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
         "context": "account",
         "answer": "-405",
         "accepted": [
@@ -7318,7 +7318,7 @@
       },
       {
         "id": "INT-9.04/f5-01.2",
-        "prompt": "Imagine Mary's mobile-money account holds KSh 480. She pays 3 bills of KSh 120 each. The bank also charges KSh 135 in total, split equally over 3 months, and takes one part now.\n(a) Answer: -405\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "prompt": "Mary's mobile-money account holds KSh 480. She pays 3 bills of KSh 120 each. The bank also charges KSh 135 in total, split equally over 3 months, and takes one part now.\n(a) Answer: -405\n(b) Find her balance after these payments. Leave out the units when you type.",
         "context": "account",
         "answer": "75",
         "accepted": [
@@ -7363,7 +7363,7 @@
       },
       {
         "id": "INT-9.04/f6-01.1",
-        "prompt": "Imagine Ruth's mobile-money account holds KSh 425. She pays 4 bills of KSh 80 each. The bank also charges KSh 160 in total, split equally over 4 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
+        "prompt": "Ruth's mobile-money account holds KSh 425. She pays 4 bills of KSh 80 each. The bank also charges KSh 160 in total, split equally over 4 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
         "context": "account",
         "answer": "-360",
         "accepted": [
@@ -7410,7 +7410,7 @@
       },
       {
         "id": "INT-9.04/f6-01.2",
-        "prompt": "Imagine Ruth's mobile-money account holds KSh 425. She pays 4 bills of KSh 80 each. The bank also charges KSh 160 in total, split equally over 4 months, and takes one part now.\n(a) Answer: -360\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "prompt": "Ruth's mobile-money account holds KSh 425. She pays 4 bills of KSh 80 each. The bank also charges KSh 160 in total, split equally over 4 months, and takes one part now.\n(a) Answer: -360\n(b) Find her balance after these payments. Leave out the units when you type.",
         "context": "account",
         "answer": "65",
         "accepted": [
@@ -7455,7 +7455,7 @@
       },
       {
         "id": "INT-9.04/f7-01.1",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.\n(a) Write a calculation and work out the temperature at 7 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.\n(a) Write a calculation and work out the temperature at 7 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-3",
         "accepted": [
@@ -7510,7 +7510,7 @@
       },
       {
         "id": "INT-9.04/f7-01.2",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.\n(a) Answer: -3\n(b) After that, the temperature falls a further 12 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.\n(a) Answer: -3\n(b) After that, the temperature falls a further 12 °C. Find the new temperature. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-15",
         "accepted": [
@@ -7565,7 +7565,7 @@
       },
       {
         "id": "INT-9.04/f7-01.3",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.\n(a) Answer: -3\n(b) Answer: -15\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.\n(a) Answer: -3\n(b) Answer: -15\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "24",
         "accepted": [
@@ -7619,7 +7619,7 @@
       },
       {
         "id": "INT-9.04/f8-01.1",
-        "prompt": "Imagine James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-6",
         "accepted": [
@@ -7665,7 +7665,7 @@
       },
       {
         "id": "INT-9.04/f8-01.2",
-        "prompt": "Imagine James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Answer: -6\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
+        "prompt": "James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Answer: -6\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-12",
         "accepted": [
@@ -7798,7 +7798,7 @@
       },
       {
         "id": "INT-9.04/f10-01.1",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.\n(a) Write a calculation and work out the temperature at 9 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.\n(a) Write a calculation and work out the temperature at 9 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-21",
         "accepted": [
@@ -7853,7 +7853,7 @@
       },
       {
         "id": "INT-9.04/f10-01.2",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.\n(a) Answer: -21\n(b) After that, the temperature falls a further 11 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.\n(a) Answer: -21\n(b) After that, the temperature falls a further 11 °C. Find the new temperature. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-32",
         "accepted": [
@@ -7908,7 +7908,7 @@
       },
       {
         "id": "INT-9.04/f10-01.3",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.\n(a) Answer: -21\n(b) Answer: -32\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.\n(a) Answer: -21\n(b) Answer: -32\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "41",
         "accepted": [
@@ -8048,7 +8048,7 @@
       },
       {
         "id": "INT-9.04/f12-01.1",
-        "prompt": "Imagine Mary's mobile-money account holds KSh 215. She pays 2 bills of KSh 70 each. The bank also charges KSh 50 in total, split equally over 2 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
+        "prompt": "Mary's mobile-money account holds KSh 215. She pays 2 bills of KSh 70 each. The bank also charges KSh 50 in total, split equally over 2 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
         "context": "account",
         "answer": "-165",
         "accepted": [
@@ -8095,7 +8095,7 @@
       },
       {
         "id": "INT-9.04/f12-01.2",
-        "prompt": "Imagine Mary's mobile-money account holds KSh 215. She pays 2 bills of KSh 70 each. The bank also charges KSh 50 in total, split equally over 2 months, and takes one part now.\n(a) Answer: -165\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "prompt": "Mary's mobile-money account holds KSh 215. She pays 2 bills of KSh 70 each. The bank also charges KSh 50 in total, split equally over 2 months, and takes one part now.\n(a) Answer: -165\n(b) Find her balance after these payments. Leave out the units when you type.",
         "context": "account",
         "answer": "50",
         "accepted": [
@@ -8140,7 +8140,7 @@
       },
       {
         "id": "INT-9.04/f13-01.1",
-        "prompt": "Imagine Ruth's mobile-money account holds KSh 283. She pays 4 bills of KSh 60 each. The bank also charges KSh 80 in total, split equally over 4 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
+        "prompt": "Ruth's mobile-money account holds KSh 283. She pays 4 bills of KSh 60 each. The bank also charges KSh 80 in total, split equally over 4 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
         "context": "account",
         "answer": "-260",
         "accepted": [
@@ -8187,7 +8187,7 @@
       },
       {
         "id": "INT-9.04/f13-01.2",
-        "prompt": "Imagine Ruth's mobile-money account holds KSh 283. She pays 4 bills of KSh 60 each. The bank also charges KSh 80 in total, split equally over 4 months, and takes one part now.\n(a) Answer: -260\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "prompt": "Ruth's mobile-money account holds KSh 283. She pays 4 bills of KSh 60 each. The bank also charges KSh 80 in total, split equally over 4 months, and takes one part now.\n(a) Answer: -260\n(b) Find her balance after these payments. Leave out the units when you type.",
         "context": "account",
         "answer": "23",
         "accepted": [
@@ -8232,7 +8232,7 @@
       },
       {
         "id": "INT-9.04/f14-01.1",
-        "prompt": "Imagine James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-1",
         "accepted": [
@@ -8286,7 +8286,7 @@
       },
       {
         "id": "INT-9.04/f14-01.2",
-        "prompt": "Imagine James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Answer: -1\n(b) Then he dives 4 m. Find his depth. Leave out the units when you type.",
+        "prompt": "James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Answer: -1\n(b) Then he dives 4 m. Find his depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-5",
         "accepted": [
@@ -8427,7 +8427,7 @@
       },
       {
         "id": "INT-9.04/f16-01.1",
-        "prompt": "Imagine David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-3",
         "accepted": [
@@ -8481,7 +8481,7 @@
       },
       {
         "id": "INT-9.04/f16-01.2",
-        "prompt": "Imagine David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Answer: -3\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
+        "prompt": "David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Answer: -3\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-8",
         "accepted": [
@@ -8536,7 +8536,7 @@
       },
       {
         "id": "INT-9.04/f17-01.1",
-        "prompt": "Imagine Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-3",
         "accepted": [
@@ -8590,7 +8590,7 @@
       },
       {
         "id": "INT-9.04/f17-01.2",
-        "prompt": "Imagine Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Answer: -3\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Answer: -3\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-8",
         "accepted": [
@@ -8645,7 +8645,7 @@
       },
       {
         "id": "INT-9.04/f18-01.1",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-12",
         "accepted": [
@@ -8700,7 +8700,7 @@
       },
       {
         "id": "INT-9.04/f18-01.2",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.\n(a) Answer: -12\n(b) After that, the temperature falls a further 19 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.\n(a) Answer: -12\n(b) After that, the temperature falls a further 19 °C. Find the new temperature. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-31",
         "accepted": [
@@ -8755,7 +8755,7 @@
       },
       {
         "id": "INT-9.04/f18-01.3",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.\n(a) Answer: -12\n(b) Answer: -31\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.\n(a) Answer: -12\n(b) Answer: -31\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "39",
         "accepted": [
@@ -8809,7 +8809,7 @@
       },
       {
         "id": "INT-9.04/f19-01.1",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.\n(a) Write a calculation and work out the temperature at 6 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.\n(a) Write a calculation and work out the temperature at 6 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-11",
         "accepted": [
@@ -8864,7 +8864,7 @@
       },
       {
         "id": "INT-9.04/f19-01.2",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.\n(a) Answer: -11\n(b) After that, the temperature falls a further 14 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.\n(a) Answer: -11\n(b) After that, the temperature falls a further 14 °C. Find the new temperature. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-25",
         "accepted": [
@@ -8919,7 +8919,7 @@
       },
       {
         "id": "INT-9.04/f19-01.3",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.\n(a) Answer: -11\n(b) Answer: -25\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.\n(a) Answer: -11\n(b) Answer: -25\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "29",
         "accepted": [
@@ -9145,7 +9145,7 @@
       },
       {
         "id": "INT-9.04/f22-01.1",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-10",
         "accepted": [
@@ -9200,7 +9200,7 @@
       },
       {
         "id": "INT-9.04/f22-01.2",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.\n(a) Answer: -10\n(b) After that, the temperature falls a further 13 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.\n(a) Answer: -10\n(b) After that, the temperature falls a further 13 °C. Find the new temperature. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-23",
         "accepted": [
@@ -9255,7 +9255,7 @@
       },
       {
         "id": "INT-9.04/f22-01.3",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.\n(a) Answer: -10\n(b) Answer: -23\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.\n(a) Answer: -10\n(b) Answer: -23\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "28",
         "accepted": [
@@ -9395,7 +9395,7 @@
       },
       {
         "id": "INT-9.04/f24-01.2",
-        "prompt": "Imagine Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Answer: -3\n(b) Then he dives 3 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Answer: -3\n(b) Then he dives 3 m. Find his depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-6",
         "accepted": [
@@ -9536,7 +9536,7 @@
       },
       {
         "id": "INT-9.04/f26-01.1",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.\n(a) Write a calculation and work out the temperature at 7 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.\n(a) Write a calculation and work out the temperature at 7 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-4",
         "accepted": [
@@ -9591,7 +9591,7 @@
       },
       {
         "id": "INT-9.04/f26-01.2",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.\n(a) Answer: -4\n(b) After that, the temperature falls a further 13 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.\n(a) Answer: -4\n(b) After that, the temperature falls a further 13 °C. Find the new temperature. Leave out the units when you type.",
         "context": "mountain",
         "answer": "-17",
         "accepted": [
@@ -9646,7 +9646,7 @@
       },
       {
         "id": "INT-9.04/f26-01.3",
-        "prompt": "Imagine the temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.\n(a) Answer: -4\n(b) Answer: -17\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.\n(a) Answer: -4\n(b) Answer: -17\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
         "context": "mountain",
         "answer": "25",
         "accepted": [

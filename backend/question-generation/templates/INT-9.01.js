@@ -163,7 +163,7 @@ export default {
         return {
           wording: 'Find the floor',
           context: 'lift',
-          stem: `Imagine a lift is on floor ${f} of a building with basement floors below the ground. It goes down ${down} floors, then up ${up} floors.`,
+          stem: `A lift is on floor ${f} of a building with basement floors below the ground. It goes down ${down} floors, then up ${up} floors.`,
           parts: [{
             prompt: 'Find the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.',
             answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why,
@@ -179,7 +179,7 @@ export default {
         return {
           wording: 'Work out the balance',
           context: 'cancelled-debt',
-          stem: `Imagine ${name}'s account owes KSh ${a}, so her balance is -${a}. A shop cancels a debt of KSh ${b}, which takes away -${b}. She then pays out KSh ${c}.`,
+          stem: `${name}'s account owes KSh ${a}, so her balance is -${a}. A shop cancels a debt of KSh ${b}, which takes away -${b}. She then pays out KSh ${c}.`,
           parts: [{
             prompt: `Work out ${p.text} to find her balance. Leave out the units when you type.`,
             answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why,
@@ -201,7 +201,7 @@ export default {
         return {
           wording: 'Find the temperature, then compare',
           context: 'temperature',
-          stem: `Imagine the temperature in a town at midnight is -${m} °C.`,
+          stem: `The temperature in a town at midnight is -${m} °C.`,
           parts: [
             { label: '(a)', marks: 1, prompt: `By 6 a.m. it has fallen by ${f} °C. Find the temperature at 6 a.m. Leave out the units when you type.`, answer: rat(a.ans), check: rat(a.check), distractors: a.distractors, why: a.why },
             { label: '(b)', marks: 1, prompt: `By noon it has risen by ${r} °C. Find the temperature at noon. Leave out the units when you type.`, answer: rat(b.ans), check: rat(b.check), distractors: b.distractors, why: b.why },
@@ -220,7 +220,7 @@ export default {
         return {
           wording: 'Find the depth, then the distance',
           context: 'robot',
-          stem: `Imagine a diving robot is at -${d} m. The sea bed is at -${s} m.`,
+          stem: `A diving robot is at -${d} m. The sea bed is at -${s} m.`,
           parts: [
             { label: '(a)', marks: 1, prompt: `The robot rises ${u} m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.`, answer: rat(a.ans), check: rat(a.check), distractors: a.distractors, why: a.why },
             { label: '(b)', marks: 2, prompt: 'Find how far the robot is above the sea bed now. Leave out the units when you type.', answer: rat(b.ans), check: rat(b.check), distractors: b.distractors, why: b.why },

@@ -336,7 +336,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Grace numbers 993 match tickets. Write the next even ticket number.",
+          "prompt": "Grace numbers 993 match tickets. Write the next even ticket number.",
           "answer": {
             "value": {
               "t": "rat",
@@ -728,7 +728,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 67 + 38, 42 + 70, 58 + 45?",
+          "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 67 + 38, 42 + 70, 58 + 45?",
           "answer": {
             "value": {
               "t": "rat",
@@ -1171,7 +1171,7 @@
       "params": {
         "n": 4325
       },
-      "stem": "Imagine a match sells 4325 tickets.",
+      "stem": "A match sells 4325 tickets.",
       "parts": [
         {
           "label": "(a)",
@@ -1311,7 +1311,7 @@
         "a": 607,
         "b": 6043
       },
-      "stem": "Imagine 607 learners line up in twos and 6043 more are waiting.",
+      "stem": "607 learners line up in twos and 6043 more are waiting.",
       "parts": [
         {
           "label": "(a)",

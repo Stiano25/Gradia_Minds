@@ -6193,7 +6193,7 @@
     "exam": [
       {
         "id": "FRAC-8.02/f1-01.1",
-        "prompt": "Imagine Sarah has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 2/5 kg of flour. Sarah also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Sarah make with the milk?",
+        "prompt": "Sarah has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 2/5 kg of flour. Sarah also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Sarah make with the milk?",
         "context": "scones",
         "answer": "12",
         "accepted": [
@@ -6235,7 +6235,7 @@
       },
       {
         "id": "FRAC-8.02/f1-01.2",
-        "prompt": "Imagine Sarah has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 2/5 kg of flour. Sarah also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of flour Sarah needs for all the batches and the cake.",
+        "prompt": "Sarah has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 2/5 kg of flour. Sarah also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of flour Sarah needs for all the batches and the cake.",
         "context": "scones",
         "answer": "8 1/20",
         "accepted": [
@@ -6460,7 +6460,7 @@
       },
       {
         "id": "FRAC-8.02/f4-01.1",
-        "prompt": "Imagine Daniel has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/3 kg of flour. Daniel also needs 2 3/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Daniel make with the milk?",
+        "prompt": "Daniel has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/3 kg of flour. Daniel also needs 2 3/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Daniel make with the milk?",
         "context": "scones",
         "answer": "15",
         "accepted": [
@@ -6502,7 +6502,7 @@
       },
       {
         "id": "FRAC-8.02/f4-01.2",
-        "prompt": "Imagine Daniel has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/3 kg of flour. Daniel also needs 2 3/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 15\n(b) Use your answer to (a) to find how many kg of flour Daniel needs for all the batches and the cake.",
+        "prompt": "Daniel has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/3 kg of flour. Daniel also needs 2 3/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 15\n(b) Use your answer to (a) to find how many kg of flour Daniel needs for all the batches and the cake.",
         "context": "scones",
         "answer": "7 3/4",
         "accepted": [
@@ -6553,7 +6553,7 @@
       },
       {
         "id": "FRAC-8.02/f5-01.1",
-        "prompt": "Imagine Ruth has 2 m of string. One bracelet needs 2/5 m of string and 1/2 kg of beads. Ruth has 7 3/4 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Ruth make with the string?",
+        "prompt": "Ruth has 2 m of string. One bracelet needs 2/5 m of string and 1/2 kg of beads. Ruth has 7 3/4 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Ruth make with the string?",
         "context": "bracelets",
         "answer": "5",
         "accepted": [
@@ -6595,7 +6595,7 @@
       },
       {
         "id": "FRAC-8.02/f5-01.2",
-        "prompt": "Imagine Ruth has 2 m of string. One bracelet needs 2/5 m of string and 1/2 kg of beads. Ruth has 7 3/4 kg of beads. (Leave out the units when you type.)\n(a) Answer: 5\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "prompt": "Ruth has 2 m of string. One bracelet needs 2/5 m of string and 1/2 kg of beads. Ruth has 7 3/4 kg of beads. (Leave out the units when you type.)\n(a) Answer: 5\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
         "context": "bracelets",
         "answer": "5 1/4",
         "accepted": [
@@ -6646,7 +6646,7 @@
       },
       {
         "id": "FRAC-8.02/f6-01.1",
-        "prompt": "Imagine Grace has 10 m of string. One bracelet needs 5/6 m of string and 1/3 kg of beads. Grace has 5 1/3 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Grace make with the string?",
+        "prompt": "Grace has 10 m of string. One bracelet needs 5/6 m of string and 1/3 kg of beads. Grace has 5 1/3 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Grace make with the string?",
         "context": "bracelets",
         "answer": "12",
         "accepted": [
@@ -6688,7 +6688,7 @@
       },
       {
         "id": "FRAC-8.02/f6-01.2",
-        "prompt": "Imagine Grace has 10 m of string. One bracelet needs 5/6 m of string and 1/3 kg of beads. Grace has 5 1/3 kg of beads. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "prompt": "Grace has 10 m of string. One bracelet needs 5/6 m of string and 1/3 kg of beads. Grace has 5 1/3 kg of beads. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
         "context": "bracelets",
         "answer": "1 1/3",
         "accepted": [
@@ -6729,7 +6729,7 @@
       },
       {
         "id": "FRAC-8.02/f7-01.1",
-        "prompt": "Imagine Peter has 5 m of string. One bracelet needs 5/6 m of string and 1/4 kg of beads. Peter has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Peter make with the string?",
+        "prompt": "Peter has 5 m of string. One bracelet needs 5/6 m of string and 1/4 kg of beads. Peter has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Peter make with the string?",
         "context": "bracelets",
         "answer": "6",
         "accepted": [
@@ -6771,7 +6771,7 @@
       },
       {
         "id": "FRAC-8.02/f7-01.2",
-        "prompt": "Imagine Peter has 5 m of string. One bracelet needs 5/6 m of string and 1/4 kg of beads. Peter has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) Answer: 6\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "prompt": "Peter has 5 m of string. One bracelet needs 5/6 m of string and 1/4 kg of beads. Peter has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) Answer: 6\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
         "context": "bracelets",
         "answer": "8",
         "accepted": [
@@ -6822,7 +6822,7 @@
       },
       {
         "id": "FRAC-8.02/f8-01.1",
-        "prompt": "Imagine James has 3 m of string. One bracelet needs 3/4 m of string and 1/3 kg of beads. James has 6 3/4 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can James make with the string?",
+        "prompt": "James has 3 m of string. One bracelet needs 3/4 m of string and 1/3 kg of beads. James has 6 3/4 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can James make with the string?",
         "context": "bracelets",
         "answer": "4",
         "accepted": [
@@ -6864,7 +6864,7 @@
       },
       {
         "id": "FRAC-8.02/f8-01.2",
-        "prompt": "Imagine James has 3 m of string. One bracelet needs 3/4 m of string and 1/3 kg of beads. James has 6 3/4 kg of beads. (Leave out the units when you type.)\n(a) Answer: 4\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "prompt": "James has 3 m of string. One bracelet needs 3/4 m of string and 1/3 kg of beads. James has 6 3/4 kg of beads. (Leave out the units when you type.)\n(a) Answer: 4\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
         "context": "bracelets",
         "answer": "5 5/12",
         "accepted": [
@@ -6995,7 +6995,7 @@
       },
       {
         "id": "FRAC-8.02/f10-01.1",
-        "prompt": "Imagine Daniel has 9 cups of milk. One batch of scones needs 3/8 cup of milk and 1/4 kg of flour. Daniel also needs 3 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Daniel make with the milk?",
+        "prompt": "Daniel has 9 cups of milk. One batch of scones needs 3/8 cup of milk and 1/4 kg of flour. Daniel also needs 3 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Daniel make with the milk?",
         "context": "scones",
         "answer": "24",
         "accepted": [
@@ -7037,7 +7037,7 @@
       },
       {
         "id": "FRAC-8.02/f10-01.2",
-        "prompt": "Imagine Daniel has 9 cups of milk. One batch of scones needs 3/8 cup of milk and 1/4 kg of flour. Daniel also needs 3 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 24\n(b) Use your answer to (a) to find how many kg of flour Daniel needs for all the batches and the cake.",
+        "prompt": "Daniel has 9 cups of milk. One batch of scones needs 3/8 cup of milk and 1/4 kg of flour. Daniel also needs 3 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 24\n(b) Use your answer to (a) to find how many kg of flour Daniel needs for all the batches and the cake.",
         "context": "scones",
         "answer": "9 1/2",
         "accepted": [
@@ -7088,7 +7088,7 @@
       },
       {
         "id": "FRAC-8.02/f11-01.1",
-        "prompt": "Imagine James has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 1/4 kg of flour. James also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can James make with the milk?",
+        "prompt": "James has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 1/4 kg of flour. James also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can James make with the milk?",
         "context": "scones",
         "answer": "12",
         "accepted": [
@@ -7130,7 +7130,7 @@
       },
       {
         "id": "FRAC-8.02/f11-01.2",
-        "prompt": "Imagine James has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 1/4 kg of flour. James also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of flour James needs for all the batches and the cake.",
+        "prompt": "James has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 1/4 kg of flour. James also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of flour James needs for all the batches and the cake.",
         "context": "scones",
         "answer": "4 1/2",
         "accepted": [
@@ -7270,7 +7270,7 @@
       },
       {
         "id": "FRAC-8.02/f13-01.1",
-        "prompt": "Imagine Sarah has 2 cups of milk. One batch of scones needs 2/3 cup of milk and 2/5 kg of flour. Sarah also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Sarah make with the milk?",
+        "prompt": "Sarah has 2 cups of milk. One batch of scones needs 2/3 cup of milk and 2/5 kg of flour. Sarah also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Sarah make with the milk?",
         "context": "scones",
         "answer": "3",
         "accepted": [
@@ -7312,7 +7312,7 @@
       },
       {
         "id": "FRAC-8.02/f13-01.2",
-        "prompt": "Imagine Sarah has 2 cups of milk. One batch of scones needs 2/3 cup of milk and 2/5 kg of flour. Sarah also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 3\n(b) Use your answer to (a) to find how many kg of flour Sarah needs for all the batches and the cake.",
+        "prompt": "Sarah has 2 cups of milk. One batch of scones needs 2/3 cup of milk and 2/5 kg of flour. Sarah also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 3\n(b) Use your answer to (a) to find how many kg of flour Sarah needs for all the batches and the cake.",
         "context": "scones",
         "answer": "2 9/20",
         "accepted": [
@@ -7453,7 +7453,7 @@
       },
       {
         "id": "FRAC-8.02/f16-01.1",
-        "prompt": "Imagine Grace has 3 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Grace has 9 1/3 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Grace make with the string?",
+        "prompt": "Grace has 3 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Grace has 9 1/3 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Grace make with the string?",
         "context": "bracelets",
         "answer": "8",
         "accepted": [
@@ -7495,7 +7495,7 @@
       },
       {
         "id": "FRAC-8.02/f16-01.2",
-        "prompt": "Imagine Grace has 3 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Grace has 9 1/3 kg of beads. (Leave out the units when you type.)\n(a) Answer: 8\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "prompt": "Grace has 3 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Grace has 9 1/3 kg of beads. (Leave out the units when you type.)\n(a) Answer: 8\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
         "context": "bracelets",
         "answer": "6 2/15",
         "accepted": [
@@ -7544,7 +7544,7 @@
       },
       {
         "id": "FRAC-8.02/f17-01.1",
-        "prompt": "Imagine Mary has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 1/4 kg of flour. Mary also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Mary make with the milk?",
+        "prompt": "Mary has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 1/4 kg of flour. Mary also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Mary make with the milk?",
         "context": "scones",
         "answer": "18",
         "accepted": [
@@ -7586,7 +7586,7 @@
       },
       {
         "id": "FRAC-8.02/f17-01.2",
-        "prompt": "Imagine Mary has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 1/4 kg of flour. Mary also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 18\n(b) Use your answer to (a) to find how many kg of flour Mary needs for all the batches and the cake.",
+        "prompt": "Mary has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 1/4 kg of flour. Mary also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 18\n(b) Use your answer to (a) to find how many kg of flour Mary needs for all the batches and the cake.",
         "context": "scones",
         "answer": "7 3/4",
         "accepted": [
@@ -7719,7 +7719,7 @@
       },
       {
         "id": "FRAC-8.02/f19-01.1",
-        "prompt": "Imagine Grace has 6 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Grace has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Grace make with the string?",
+        "prompt": "Grace has 6 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Grace has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Grace make with the string?",
         "context": "bracelets",
         "answer": "16",
         "accepted": [
@@ -7761,7 +7761,7 @@
       },
       {
         "id": "FRAC-8.02/f19-01.2",
-        "prompt": "Imagine Grace has 6 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Grace has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) Answer: 16\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "prompt": "Grace has 6 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Grace has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) Answer: 16\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
         "context": "bracelets",
         "answer": "3 1/10",
         "accepted": [
@@ -7892,7 +7892,7 @@
       },
       {
         "id": "FRAC-8.02/f21-01.1",
-        "prompt": "Imagine David has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 2/5 kg of flour. David also needs 2 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can David make with the milk?",
+        "prompt": "David has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 2/5 kg of flour. David also needs 2 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can David make with the milk?",
         "context": "scones",
         "answer": "18",
         "accepted": [
@@ -7934,7 +7934,7 @@
       },
       {
         "id": "FRAC-8.02/f21-01.2",
-        "prompt": "Imagine David has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 2/5 kg of flour. David also needs 2 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 18\n(b) Use your answer to (a) to find how many kg of flour David needs for all the batches and the cake.",
+        "prompt": "David has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 2/5 kg of flour. David also needs 2 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 18\n(b) Use your answer to (a) to find how many kg of flour David needs for all the batches and the cake.",
         "context": "scones",
         "answer": "9 7/10",
         "accepted": [
@@ -7985,7 +7985,7 @@
       },
       {
         "id": "FRAC-8.02/f22-01.1",
-        "prompt": "Imagine Mary has 10 m of string. One bracelet needs 5/6 m of string and 2/5 kg of beads. Mary has 8 3/4 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Mary make with the string?",
+        "prompt": "Mary has 10 m of string. One bracelet needs 5/6 m of string and 2/5 kg of beads. Mary has 8 3/4 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Mary make with the string?",
         "context": "bracelets",
         "answer": "12",
         "accepted": [
@@ -8027,7 +8027,7 @@
       },
       {
         "id": "FRAC-8.02/f22-01.2",
-        "prompt": "Imagine Mary has 10 m of string. One bracelet needs 5/6 m of string and 2/5 kg of beads. Mary has 8 3/4 kg of beads. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "prompt": "Mary has 10 m of string. One bracelet needs 5/6 m of string and 2/5 kg of beads. Mary has 8 3/4 kg of beads. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
         "context": "bracelets",
         "answer": "3 19/20",
         "accepted": [
@@ -8558,7 +8558,7 @@
       },
       {
         "id": "FRAC-8.02/f29-01.1",
-        "prompt": "Imagine Grace has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/4 kg of flour. Grace also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Grace make with the milk?",
+        "prompt": "Grace has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/4 kg of flour. Grace also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Grace make with the milk?",
         "context": "scones",
         "answer": "15",
         "accepted": [
@@ -8600,7 +8600,7 @@
       },
       {
         "id": "FRAC-8.02/f29-01.2",
-        "prompt": "Imagine Grace has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/4 kg of flour. Grace also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 15\n(b) Use your answer to (a) to find how many kg of flour Grace needs for all the batches and the cake.",
+        "prompt": "Grace has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/4 kg of flour. Grace also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 15\n(b) Use your answer to (a) to find how many kg of flour Grace needs for all the batches and the cake.",
         "context": "scones",
         "answer": "5",
         "accepted": [
@@ -8787,7 +8787,7 @@
       },
       {
         "id": "FRAC-8.02/f32-01.1",
-        "prompt": "Imagine James has 3 cups of milk. One batch of scones needs 3/8 cup of milk and 1/3 kg of flour. James also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can James make with the milk?",
+        "prompt": "James has 3 cups of milk. One batch of scones needs 3/8 cup of milk and 1/3 kg of flour. James also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can James make with the milk?",
         "context": "scones",
         "answer": "8",
         "accepted": [
@@ -8829,7 +8829,7 @@
       },
       {
         "id": "FRAC-8.02/f32-01.2",
-        "prompt": "Imagine James has 3 cups of milk. One batch of scones needs 3/8 cup of milk and 1/3 kg of flour. James also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 8\n(b) Use your answer to (a) to find how many kg of flour James needs for all the batches and the cake.",
+        "prompt": "James has 3 cups of milk. One batch of scones needs 3/8 cup of milk and 1/3 kg of flour. James also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 8\n(b) Use your answer to (a) to find how many kg of flour James needs for all the batches and the cake.",
         "context": "scones",
         "answer": "4 1/6",
         "accepted": [

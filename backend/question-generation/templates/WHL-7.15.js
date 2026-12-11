@@ -237,7 +237,7 @@ export default {
         return {
           wording: 'Find the lowest common multiple',
           context: 'matatus',
-          parts: [lcmPart([a, b], `Imagine two matatus leave a stage together at 8:00 am. One leaves every ${a} minutes and the other every ${b} minutes. After how many minutes do they next leave together? (Leave out the units when you type.)`, {}, [1, 2, 3])],
+          parts: [lcmPart([a, b], `Two matatus leave a stage together at 8:00 am. One leaves every ${a} minutes and the other every ${b} minutes. After how many minutes do they next leave together? (Leave out the units when you type.)`, {}, [1, 2, 3])],
         };
       },
     },

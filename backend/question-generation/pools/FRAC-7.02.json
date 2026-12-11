@@ -903,7 +903,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Grace walks 3/4 km to school, then 2/3 km to the shop. How far does Grace walk altogether? (Leave out the units when you type.)",
+          "prompt": "Grace walks 3/4 km to school, then 2/3 km to the shop. How far does Grace walk altogether? (Leave out the units when you type.)",
           "marks": 2,
           "why": {
             "FRAC-7.02/s1": "The common denominator of 4 and 3 is 12."

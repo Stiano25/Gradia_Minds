@@ -136,7 +136,7 @@ const node = {
           wording: 'How much does each get',
           context: 'money-share',
           parts: [{
-            prompt: `Imagine ${n1} and ${n2} share KSh ${money(T)} in the ratio ${rs[0]} : ${rs[1]}. How much does each get? Type ${n1}'s share first. Leave out the units when you type.`,
+            prompt: `${n1} and ${n2} share KSh ${money(T)} in the ratio ${rs[0]} : ${rs[1]}. How much does each get? Type ${n1}'s share first. Leave out the units when you type.`,
             answer: sharesAnswer(T, rs), check: sharesCheck(T, rs),
             distractors: wrongLists(T, rs, [5, 1, 2, 4, 6]),
           }],
@@ -151,7 +151,7 @@ const node = {
           wording: 'For every ... there are ...',
           context: 'garden',
           parts: [{
-            prompt: `Imagine a garden where for every ${rs[0]} maize plants there are ${rs[1]} bean plants. There are ${T} plants altogether. How many plants of each kind are there? Type the maize first.`,
+            prompt: `A garden where for every ${rs[0]} maize plants there are ${rs[1]} bean plants. There are ${T} plants altogether. How many plants of each kind are there? Type the maize first.`,
             answer: sharesAnswer(T, rs), check: sharesCheck(T, rs),
             distractors: wrongLists(T, rs, [1, 2, 6, 4, 5]),
           }],
@@ -182,7 +182,7 @@ const node = {
           wording: 'Find the larger share',
           context: 'prize',
           parts: [{
-            prompt: `Imagine ${n1} and ${n2} share a prize of KSh ${money(T)} in the ratio ${rs[0]} : ${rs[1]}. Find the larger share. Leave out the units when you type.`,
+            prompt: `${n1} and ${n2} share a prize of KSh ${money(T)} in the ratio ${rs[0]} : ${rs[1]}. Find the larger share. Leave out the units when you type.`,
             answer: numAnswer(T, rs, k), check: numCheck(T, rs, k),
             distractors: wrongNumbers(T, rs, k, [3, 4, 1, 2, 5]),
           }],
@@ -199,7 +199,7 @@ const node = {
           wording: 'How much more',
           context: 'profit',
           parts: [{
-            prompt: `Imagine ${n1} and ${n2} share a profit of KSh ${money(T)} in the ratio ${rs[0]} : ${rs[1]}. How much more does ${big} get than ${small}? Leave out the units when you type.`,
+            prompt: `${n1} and ${n2} share a profit of KSh ${money(T)} in the ratio ${rs[0]} : ${rs[1]}. How much more does ${big} get than ${small}? Leave out the units when you type.`,
             answer: rat(Math.abs(rs[0] * (T / sum(rs)) - rs[1] * (T / sum(rs)))),
             check: rat(Math.abs((T * rs[0]) / sum(rs) - (T * rs[1]) / sum(rs))),
             distractors: wrongNumbers(T, rs, d, [3, 5, 2, 1], [rs[0], rs[1]]),
@@ -216,7 +216,7 @@ const node = {
           wording: 'How many litres',
           context: 'paint',
           parts: [{
-            prompt: `Imagine red and white paint are mixed in the ratio ${rs[0]} : ${rs[1]}. The mixture is ${T} litres. How many litres of white paint are there? Leave out the units when you type.`,
+            prompt: `Red and white paint are mixed in the ratio ${rs[0]} : ${rs[1]}. The mixture is ${T} litres. How many litres of white paint are there? Leave out the units when you type.`,
             answer: numAnswer(T, rs, k), check: numCheck(T, rs, k),
             distractors: wrongNumbers(T, rs, k, [3, 1, 4, 5, 2]),
           }],
@@ -231,7 +231,7 @@ const node = {
           wording: 'Find the area for each crop',
           context: 'farm',
           parts: [{
-            prompt: `Imagine a farmer plants maize, beans and sukuma wiki on ${T} m² in the ratio ${rs.join(' : ')}. Find the area for each crop. Type the areas in that order. Leave out the units when you type.`,
+            prompt: `A farmer plants maize, beans and sukuma wiki on ${T} m² in the ratio ${rs.join(' : ')}. Find the area for each crop. Type the areas in that order. Leave out the units when you type.`,
             answer: sharesAnswer(T, rs), check: sharesCheck(T, rs),
             distractors: wrongLists(T, rs, [5, 2, 1, 4, 6]),
           }],
@@ -246,7 +246,7 @@ const node = {
         return {
           wording: 'Share among three people',
           context: 'abc-share',
-          stem: `Imagine KSh ${money(T)} is shared among A, B and C in the ratio ${rs.join(' : ')}.`,
+          stem: `KSh ${money(T)} is shared among A, B and C in the ratio ${rs.join(' : ')}.`,
           parts: [{
             marks: 3,
             prompt: 'Find the share of each person. Type the shares for A, B and C in order, one in each box. Leave out the units when you type.',
@@ -280,7 +280,7 @@ const node = {
         return {
           wording: 'How many girls',
           context: 'school',
-          stem: `Imagine a school has ${T} learners. The ratio of boys to girls is ${rs[0]} : ${rs[1]}.`,
+          stem: `A school has ${T} learners. The ratio of boys to girls is ${rs[0]} : ${rs[1]}.`,
           parts: [
             {
               label: '(a)', marks: 2,
@@ -308,7 +308,7 @@ const node = {
         return {
           wording: 'Find each share, then how much more',
           context: 'harvest',
-          stem: `Imagine ${n1} and ${n2} share ${T} kg of maize in the ratio ${rs[0]} : ${rs[1]}.`,
+          stem: `${n1} and ${n2} share ${T} kg of maize in the ratio ${rs[0]} : ${rs[1]}.`,
           parts: [
             {
               label: '(a)', marks: 2,
@@ -335,7 +335,7 @@ const node = {
         return {
           wording: 'For every ... there are ..., how many more',
           context: 'livestock',
-          stem: `Imagine ${name} keeps goats and sheep. For every ${rs[0]} goats there are ${rs[1]} sheep. There are ${T} animals altogether.`,
+          stem: `${name} keeps goats and sheep. For every ${rs[0]} goats there are ${rs[1]} sheep. There are ${T} animals altogether.`,
           parts: [
             {
               label: '(a)', marks: 1,

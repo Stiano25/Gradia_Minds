@@ -458,7 +458,7 @@
     "easy": [
       {
         "id": "WHL-7.04/f1-01",
-        "prompt": "Imagine KSh 160,000 is shared equally among 4 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 160,000 is shared equally among 4 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "40000",
         "accepted": [
@@ -503,7 +503,7 @@
       },
       {
         "id": "WHL-7.04/f2-01",
-        "prompt": "Imagine KSh 245,000 is shared equally among 7 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 245,000 is shared equally among 7 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "35000",
         "accepted": [
@@ -548,7 +548,7 @@
       },
       {
         "id": "WHL-7.04/f3-01",
-        "prompt": "Imagine a hall has 8,000 seats and every seat is used in each of 19 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 8,000 seats and every seat is used in each of 19 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "152000",
         "accepted": [
@@ -593,7 +593,7 @@
       },
       {
         "id": "WHL-7.04/f4-01",
-        "prompt": "Imagine a hall has 5,000 seats and every seat is used in each of 11 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 5,000 seats and every seat is used in each of 11 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "55000",
         "accepted": [
@@ -728,7 +728,7 @@
       },
       {
         "id": "WHL-7.04/f7-01",
-        "prompt": "Imagine a hall has 8,000 seats and every seat is used in each of 14 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 8,000 seats and every seat is used in each of 14 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "112000",
         "accepted": [
@@ -773,7 +773,7 @@
       },
       {
         "id": "WHL-7.04/f8-01",
-        "prompt": "Imagine KSh 90,000 is shared equally among 6 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 90,000 is shared equally among 6 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "15000",
         "accepted": [
@@ -998,7 +998,7 @@
       },
       {
         "id": "WHL-7.04/f14-01",
-        "prompt": "Imagine KSh 210,000 is shared equally among 6 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 210,000 is shared equally among 6 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "35000",
         "accepted": [
@@ -1043,7 +1043,7 @@
       },
       {
         "id": "WHL-7.04/f15-01",
-        "prompt": "Imagine KSh 72,000 is shared equally among 3 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 72,000 is shared equally among 3 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "24000",
         "accepted": [
@@ -1133,7 +1133,7 @@
       },
       {
         "id": "WHL-7.04/f17-01",
-        "prompt": "Imagine a hall has 2,000 seats and every seat is used in each of 12 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 2,000 seats and every seat is used in each of 12 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "24000",
         "accepted": [
@@ -1178,7 +1178,7 @@
       },
       {
         "id": "WHL-7.04/f18-01",
-        "prompt": "Imagine KSh 330,000 is shared equally among 6 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 330,000 is shared equally among 6 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "55000",
         "accepted": [
@@ -1268,7 +1268,7 @@
       },
       {
         "id": "WHL-7.04/f20-01",
-        "prompt": "Imagine KSh 45,000 is shared equally among 3 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 45,000 is shared equally among 3 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "15000",
         "accepted": [
@@ -1313,7 +1313,7 @@
       },
       {
         "id": "WHL-7.04/f21-01",
-        "prompt": "Imagine KSh 72,000 is shared equally among 6 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 72,000 is shared equally among 6 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "12000",
         "accepted": [
@@ -1403,7 +1403,7 @@
       },
       {
         "id": "WHL-7.04/f23-01",
-        "prompt": "Imagine a hall has 8,000 seats and every seat is used in each of 6 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 8,000 seats and every seat is used in each of 6 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "48000",
         "accepted": [
@@ -1448,7 +1448,7 @@
       },
       {
         "id": "WHL-7.04/f24-01",
-        "prompt": "Imagine KSh 140,000 is shared equally among 4 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 140,000 is shared equally among 4 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "35000",
         "accepted": [
@@ -1493,7 +1493,7 @@
       },
       {
         "id": "WHL-7.04/f25-01",
-        "prompt": "Imagine a hall has 6,000 seats and every seat is used in each of 7 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats and every seat is used in each of 7 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "42000",
         "accepted": [
@@ -1538,7 +1538,7 @@
       },
       {
         "id": "WHL-7.04/f26-01",
-        "prompt": "Imagine a hall has 4,000 seats and every seat is used in each of 8 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 4,000 seats and every seat is used in each of 8 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "32000",
         "accepted": [
@@ -1718,7 +1718,7 @@
       },
       {
         "id": "WHL-7.04/f34-01",
-        "prompt": "Imagine a hall has 2,000 seats and every seat is used in each of 6 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 2,000 seats and every seat is used in each of 6 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "12000",
         "accepted": [
@@ -1763,7 +1763,7 @@
       },
       {
         "id": "WHL-7.04/f36-01",
-        "prompt": "Imagine KSh 120,000 is shared equally among 8 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 120,000 is shared equally among 8 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "15000",
         "accepted": [
@@ -1808,7 +1808,7 @@
       },
       {
         "id": "WHL-7.04/f37-01",
-        "prompt": "Imagine KSh 84,000 is shared equally among 7 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 84,000 is shared equally among 7 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "12000",
         "accepted": [
@@ -1898,7 +1898,7 @@
       },
       {
         "id": "WHL-7.04/f39-01",
-        "prompt": "Imagine KSh 135,000 is shared equally among 9 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 135,000 is shared equally among 9 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "15000",
         "accepted": [
@@ -2033,7 +2033,7 @@
       },
       {
         "id": "WHL-7.04/f43-01",
-        "prompt": "Imagine a hall has 5,000 seats and every seat is used in each of 20 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 5,000 seats and every seat is used in each of 20 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "100000",
         "accepted": [
@@ -2123,7 +2123,7 @@
       },
       {
         "id": "WHL-7.04/f45-01",
-        "prompt": "Imagine a hall has 2,000 seats and every seat is used in each of 17 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 2,000 seats and every seat is used in each of 17 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "34000",
         "accepted": [
@@ -2168,7 +2168,7 @@
       },
       {
         "id": "WHL-7.04/f46-01",
-        "prompt": "Imagine KSh 48,000 is shared equally among 4 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 48,000 is shared equally among 4 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "12000",
         "accepted": [
@@ -2213,7 +2213,7 @@
       },
       {
         "id": "WHL-7.04/f47-01",
-        "prompt": "Imagine KSh 144,000 is shared equally among 6 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 144,000 is shared equally among 6 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "24000",
         "accepted": [
@@ -2258,7 +2258,7 @@
       },
       {
         "id": "WHL-7.04/f49-01",
-        "prompt": "Imagine a hall has 6,000 seats and every seat is used in each of 19 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats and every seat is used in each of 19 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "114000",
         "accepted": [
@@ -2303,7 +2303,7 @@
       },
       {
         "id": "WHL-7.04/f50-01",
-        "prompt": "Imagine a hall has 6,000 seats and every seat is used in each of 14 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats and every seat is used in each of 14 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "84000",
         "accepted": [
@@ -2348,7 +2348,7 @@
       },
       {
         "id": "WHL-7.04/f52-01",
-        "prompt": "Imagine a hall has 3,000 seats and every seat is used in each of 7 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 3,000 seats and every seat is used in each of 7 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "21000",
         "accepted": [
@@ -2393,7 +2393,7 @@
       },
       {
         "id": "WHL-7.04/f54-01",
-        "prompt": "Imagine a hall has 6,000 seats and every seat is used in each of 16 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats and every seat is used in each of 16 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "96000",
         "accepted": [
@@ -2573,7 +2573,7 @@
       },
       {
         "id": "WHL-7.04/f59-01",
-        "prompt": "Imagine a hall has 4,000 seats and every seat is used in each of 7 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 4,000 seats and every seat is used in each of 7 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "28000",
         "accepted": [
@@ -2618,7 +2618,7 @@
       },
       {
         "id": "WHL-7.04/f60-01",
-        "prompt": "Imagine KSh 360,000 is shared equally among 9 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 360,000 is shared equally among 9 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "40000",
         "accepted": [
@@ -2753,7 +2753,7 @@
       },
       {
         "id": "WHL-7.04/f65-01",
-        "prompt": "Imagine a hall has 4,000 seats and every seat is used in each of 11 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 4,000 seats and every seat is used in each of 11 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "44000",
         "accepted": [
@@ -2888,7 +2888,7 @@
       },
       {
         "id": "WHL-7.04/f69-01",
-        "prompt": "Imagine a hall has 6,000 seats and every seat is used in each of 6 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats and every seat is used in each of 6 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "36000",
         "accepted": [
@@ -3023,7 +3023,7 @@
       },
       {
         "id": "WHL-7.04/f74-01",
-        "prompt": "Imagine a hall has 6,000 seats and every seat is used in each of 11 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats and every seat is used in each of 11 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "66000",
         "accepted": [
@@ -3113,7 +3113,7 @@
       },
       {
         "id": "WHL-7.04/f77-01",
-        "prompt": "Imagine KSh 200,000 is shared equally among 5 groups. How much does each group get? (Leave out the commas and units when you type.)",
+        "prompt": "KSh 200,000 is shared equally among 5 groups. How much does each group get? (Leave out the commas and units when you type.)",
         "context": "prize",
         "answer": "40000",
         "accepted": [
@@ -3160,7 +3160,7 @@
     "standard": [
       {
         "id": "WHL-7.04/f1-01",
-        "prompt": "Imagine a matatu earns KSh 18,000 a day for 21 days and then spends KSh 150,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+        "prompt": "A matatu earns KSh 18,000 a day for 21 days and then spends KSh 150,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
         "context": "matatu",
         "answer": "228000",
         "accepted": [
@@ -3207,7 +3207,7 @@
       },
       {
         "id": "WHL-7.04/f2-01",
-        "prompt": "Imagine a matatu earns KSh 16,000 a day for 30 days and then spends KSh 80,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+        "prompt": "A matatu earns KSh 16,000 a day for 30 days and then spends KSh 80,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
         "context": "matatu",
         "answer": "400000",
         "accepted": [
@@ -3254,7 +3254,7 @@
       },
       {
         "id": "WHL-7.04/f3-01",
-        "prompt": "Imagine a matatu earns KSh 16,000 a day for 27 days and then spends KSh 150,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+        "prompt": "A matatu earns KSh 16,000 a day for 27 days and then spends KSh 150,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
         "context": "matatu",
         "answer": "282000",
         "accepted": [
@@ -3301,7 +3301,7 @@
       },
       {
         "id": "WHL-7.04/f4-01",
-        "prompt": "Imagine a matatu earns KSh 21,000 a day for 23 days and then spends KSh 100,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+        "prompt": "A matatu earns KSh 21,000 a day for 23 days and then spends KSh 100,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
         "context": "matatu",
         "answer": "383000",
         "accepted": [
@@ -3348,7 +3348,7 @@
       },
       {
         "id": "WHL-7.04/f5-01",
-        "prompt": "Imagine a cooperative collects 800 kg of maize each day for 23 days. It then packs all of it into bags of 40 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
+        "prompt": "A cooperative collects 800 kg of maize each day for 23 days. It then packs all of it into bags of 40 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
         "context": "maize",
         "answer": "460",
         "accepted": [
@@ -3439,7 +3439,7 @@
       },
       {
         "id": "WHL-7.04/f7-01",
-        "prompt": "Imagine a school has 1,400 learners and each needs 12 exercise books. The store already has 13,560 books. The rest come in cartons of 120. How many cartons must be ordered?",
+        "prompt": "A school has 1,400 learners and each needs 12 exercise books. The store already has 13,560 books. The rest come in cartons of 120. How many cartons must be ordered?",
         "context": "books",
         "answer": "27",
         "accepted": [
@@ -3487,7 +3487,7 @@
       },
       {
         "id": "WHL-7.04/f8-01",
-        "prompt": "Imagine 32,000 litres of water is shared equally among 8 villages. Each village fills tanks of 1,000 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
+        "prompt": "32,000 litres of water is shared equally among 8 villages. Each village fills tanks of 1,000 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
         "context": "tanks",
         "answer": "4",
         "accepted": [
@@ -3534,7 +3534,7 @@
       },
       {
         "id": "WHL-7.04/f9-01",
-        "prompt": "Imagine a school has 950 learners and each needs 8 exercise books. The store already has 5,550 books. The rest come in cartons of 50. How many cartons must be ordered?",
+        "prompt": "A school has 950 learners and each needs 8 exercise books. The store already has 5,550 books. The rest come in cartons of 50. How many cartons must be ordered?",
         "context": "books",
         "answer": "41",
         "accepted": [
@@ -3581,7 +3581,7 @@
       },
       {
         "id": "WHL-7.04/f10-01",
-        "prompt": "Imagine 52,800 litres of water is shared equally among 4 villages. Each village fills tanks of 1,200 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
+        "prompt": "52,800 litres of water is shared equally among 4 villages. Each village fills tanks of 1,200 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
         "context": "tanks",
         "answer": "11",
         "accepted": [
@@ -3628,7 +3628,7 @@
       },
       {
         "id": "WHL-7.04/f11-01",
-        "prompt": "Imagine a matatu earns KSh 14,500 a day for 20 days and then spends KSh 80,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+        "prompt": "A matatu earns KSh 14,500 a day for 20 days and then spends KSh 80,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
         "context": "matatu",
         "answer": "210000",
         "accepted": [
@@ -3812,7 +3812,7 @@
       },
       {
         "id": "WHL-7.04/f15-01",
-        "prompt": "Imagine a cooperative collects 1,200 kg of maize each day for 20 days. It then packs all of it into bags of 40 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
+        "prompt": "A cooperative collects 1,200 kg of maize each day for 20 days. It then packs all of it into bags of 40 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
         "context": "maize",
         "answer": "600",
         "accepted": [
@@ -3858,7 +3858,7 @@
       },
       {
         "id": "WHL-7.04/f16-01",
-        "prompt": "Imagine a school has 1,600 learners and each needs 6 exercise books. The store already has 6,720 books. The rest come in cartons of 120. How many cartons must be ordered?",
+        "prompt": "A school has 1,600 learners and each needs 6 exercise books. The store already has 6,720 books. The rest come in cartons of 120. How many cartons must be ordered?",
         "context": "books",
         "answer": "24",
         "accepted": [
@@ -3906,7 +3906,7 @@
       },
       {
         "id": "WHL-7.04/f17-01",
-        "prompt": "Imagine a school has 800 learners and each needs 6 exercise books. The store already has 1,920 books. The rest come in cartons of 120. How many cartons must be ordered?",
+        "prompt": "A school has 800 learners and each needs 6 exercise books. The store already has 1,920 books. The rest come in cartons of 120. How many cartons must be ordered?",
         "context": "books",
         "answer": "24",
         "accepted": [
@@ -4043,7 +4043,7 @@
       },
       {
         "id": "WHL-7.04/f20-01",
-        "prompt": "Imagine a matatu earns KSh 21,000 a day for 25 days and then spends KSh 150,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+        "prompt": "A matatu earns KSh 21,000 a day for 25 days and then spends KSh 150,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
         "context": "matatu",
         "answer": "375000",
         "accepted": [
@@ -4090,7 +4090,7 @@
       },
       {
         "id": "WHL-7.04/f21-01",
-        "prompt": "Imagine a matatu earns KSh 16,000 a day for 28 days and then spends KSh 100,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+        "prompt": "A matatu earns KSh 16,000 a day for 28 days and then spends KSh 100,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
         "context": "matatu",
         "answer": "348000",
         "accepted": [
@@ -4137,7 +4137,7 @@
       },
       {
         "id": "WHL-7.04/f22-01",
-        "prompt": "Imagine a school has 1,600 learners and each needs 9 exercise books. The store already has 10,560 books. The rest come in cartons of 120. How many cartons must be ordered?",
+        "prompt": "A school has 1,600 learners and each needs 9 exercise books. The store already has 10,560 books. The rest come in cartons of 120. How many cartons must be ordered?",
         "context": "books",
         "answer": "32",
         "accepted": [
@@ -4185,7 +4185,7 @@
       },
       {
         "id": "WHL-7.04/f23-01",
-        "prompt": "Imagine 40,000 litres of water is shared equally among 8 villages. Each village fills tanks of 500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
+        "prompt": "40,000 litres of water is shared equally among 8 villages. Each village fills tanks of 500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
         "context": "tanks",
         "answer": "10",
         "accepted": [
@@ -4276,7 +4276,7 @@
       },
       {
         "id": "WHL-7.04/f25-01",
-        "prompt": "Imagine 48,000 litres of water is shared equally among 8 villages. Each village fills tanks of 1,500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
+        "prompt": "48,000 litres of water is shared equally among 8 villages. Each village fills tanks of 1,500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
         "context": "tanks",
         "answer": "4",
         "accepted": [
@@ -4323,7 +4323,7 @@
       },
       {
         "id": "WHL-7.04/f26-01",
-        "prompt": "Imagine a matatu earns KSh 16,000 a day for 24 days and then spends KSh 150,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+        "prompt": "A matatu earns KSh 16,000 a day for 24 days and then spends KSh 150,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
         "context": "matatu",
         "answer": "234000",
         "accepted": [
@@ -4416,7 +4416,7 @@
       },
       {
         "id": "WHL-7.04/f28-01",
-        "prompt": "Imagine a matatu earns KSh 14,500 a day for 22 days and then spends KSh 60,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+        "prompt": "A matatu earns KSh 14,500 a day for 22 days and then spends KSh 60,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
         "context": "matatu",
         "answer": "259000",
         "accepted": [
@@ -4463,7 +4463,7 @@
       },
       {
         "id": "WHL-7.04/f29-01",
-        "prompt": "Imagine a cooperative collects 2,700 kg of maize each day for 14 days. It then packs all of it into bags of 90 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
+        "prompt": "A cooperative collects 2,700 kg of maize each day for 14 days. It then packs all of it into bags of 90 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
         "context": "maize",
         "answer": "420",
         "accepted": [
@@ -4509,7 +4509,7 @@
       },
       {
         "id": "WHL-7.04/f30-01",
-        "prompt": "Imagine a school has 1,400 learners and each needs 9 exercise books. The store already has 11,050 books. The rest come in cartons of 50. How many cartons must be ordered?",
+        "prompt": "A school has 1,400 learners and each needs 9 exercise books. The store already has 11,050 books. The rest come in cartons of 50. How many cartons must be ordered?",
         "context": "books",
         "answer": "31",
         "accepted": [
@@ -4557,7 +4557,7 @@
       },
       {
         "id": "WHL-7.04/f31-01",
-        "prompt": "Imagine a cooperative collects 500 kg of maize each day for 12 days. It then packs all of it into bags of 25 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
+        "prompt": "A cooperative collects 500 kg of maize each day for 12 days. It then packs all of it into bags of 25 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
         "context": "maize",
         "answer": "240",
         "accepted": [
@@ -4648,7 +4648,7 @@
       },
       {
         "id": "WHL-7.04/f33-01",
-        "prompt": "Imagine a matatu earns KSh 14,500 a day for 28 days and then spends KSh 60,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+        "prompt": "A matatu earns KSh 14,500 a day for 28 days and then spends KSh 60,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
         "context": "matatu",
         "answer": "346000",
         "accepted": [
@@ -4695,7 +4695,7 @@
       },
       {
         "id": "WHL-7.04/f34-01",
-        "prompt": "Imagine a cooperative collects 1,000 kg of maize each day for 16 days. It then packs all of it into bags of 25 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
+        "prompt": "A cooperative collects 1,000 kg of maize each day for 16 days. It then packs all of it into bags of 25 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
         "context": "maize",
         "answer": "640",
         "accepted": [
@@ -4741,7 +4741,7 @@
       },
       {
         "id": "WHL-7.04/f35-01",
-        "prompt": "Imagine a school has 1,400 learners and each needs 6 exercise books. The store already has 4,000 books. The rest come in cartons of 100. How many cartons must be ordered?",
+        "prompt": "A school has 1,400 learners and each needs 6 exercise books. The store already has 4,000 books. The rest come in cartons of 100. How many cartons must be ordered?",
         "context": "books",
         "answer": "44",
         "accepted": [
@@ -4789,7 +4789,7 @@
       },
       {
         "id": "WHL-7.04/f36-01",
-        "prompt": "Imagine 20,000 litres of water is shared equally among 4 villages. Each village fills tanks of 500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
+        "prompt": "20,000 litres of water is shared equally among 4 villages. Each village fills tanks of 500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
         "context": "tanks",
         "answer": "10",
         "accepted": [
@@ -4835,7 +4835,7 @@
       },
       {
         "id": "WHL-7.04/f37-01",
-        "prompt": "Imagine a school has 950 learners and each needs 9 exercise books. The store already has 1,950 books. The rest come in cartons of 120. How many cartons must be ordered?",
+        "prompt": "A school has 950 learners and each needs 9 exercise books. The store already has 1,950 books. The rest come in cartons of 120. How many cartons must be ordered?",
         "context": "books",
         "answer": "55",
         "accepted": [
@@ -4874,7 +4874,7 @@
       },
       {
         "id": "WHL-7.04/f38-01",
-        "prompt": "Imagine a matatu earns KSh 16,000 a day for 22 days and then spends KSh 120,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+        "prompt": "A matatu earns KSh 16,000 a day for 22 days and then spends KSh 120,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
         "context": "matatu",
         "answer": "232000",
         "accepted": [
@@ -4921,7 +4921,7 @@
       },
       {
         "id": "WHL-7.04/f39-01",
-        "prompt": "Imagine a cooperative collects 1,500 kg of maize each day for 17 days. It then packs all of it into bags of 50 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
+        "prompt": "A cooperative collects 1,500 kg of maize each day for 17 days. It then packs all of it into bags of 50 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
         "context": "maize",
         "answer": "510",
         "accepted": [
@@ -4967,7 +4967,7 @@
       },
       {
         "id": "WHL-7.04/f41-01",
-        "prompt": "Imagine 17,500 litres of water is shared equally among 5 villages. Each village fills tanks of 500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
+        "prompt": "17,500 litres of water is shared equally among 5 villages. Each village fills tanks of 500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
         "context": "tanks",
         "answer": "7",
         "accepted": [
@@ -5013,7 +5013,7 @@
       },
       {
         "id": "WHL-7.04/f42-01",
-        "prompt": "Imagine a cooperative collects 1,200 kg of maize each day for 18 days. It then packs all of it into bags of 20 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
+        "prompt": "A cooperative collects 1,200 kg of maize each day for 18 days. It then packs all of it into bags of 20 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
         "context": "maize",
         "answer": "1080",
         "accepted": [
@@ -5059,7 +5059,7 @@
       },
       {
         "id": "WHL-7.04/f43-01",
-        "prompt": "Imagine a matatu earns KSh 12,500 a day for 21 days and then spends KSh 100,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+        "prompt": "A matatu earns KSh 12,500 a day for 21 days and then spends KSh 100,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
         "context": "matatu",
         "answer": "162500",
         "accepted": [
@@ -5106,7 +5106,7 @@
       },
       {
         "id": "WHL-7.04/f44-01",
-        "prompt": "Imagine a school has 1,600 learners and each needs 9 exercise books. The store already has 11,000 books. The rest come in cartons of 100. How many cartons must be ordered?",
+        "prompt": "A school has 1,600 learners and each needs 9 exercise books. The store already has 11,000 books. The rest come in cartons of 100. How many cartons must be ordered?",
         "context": "books",
         "answer": "34",
         "accepted": [
@@ -5200,7 +5200,7 @@
       },
       {
         "id": "WHL-7.04/f46-01",
-        "prompt": "Imagine a cooperative collects 2,000 kg of maize each day for 15 days. It then packs all of it into bags of 40 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
+        "prompt": "A cooperative collects 2,000 kg of maize each day for 15 days. It then packs all of it into bags of 40 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
         "context": "maize",
         "answer": "750",
         "accepted": [
@@ -5246,7 +5246,7 @@
       },
       {
         "id": "WHL-7.04/f47-01",
-        "prompt": "Imagine a school has 1,600 learners and each needs 12 exercise books. The store already has 15,700 books. The rest come in cartons of 100. How many cartons must be ordered?",
+        "prompt": "A school has 1,600 learners and each needs 12 exercise books. The store already has 15,700 books. The rest come in cartons of 100. How many cartons must be ordered?",
         "context": "books",
         "answer": "35",
         "accepted": [
@@ -5294,7 +5294,7 @@
       },
       {
         "id": "WHL-7.04/f48-01",
-        "prompt": "Imagine 86,400 litres of water is shared equally among 6 villages. Each village fills tanks of 1,200 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
+        "prompt": "86,400 litres of water is shared equally among 6 villages. Each village fills tanks of 1,200 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
         "context": "tanks",
         "answer": "12",
         "accepted": [
@@ -5341,7 +5341,7 @@
       },
       {
         "id": "WHL-7.04/f49-01",
-        "prompt": "Imagine a matatu earns KSh 18,000 a day for 22 days and then spends KSh 60,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+        "prompt": "A matatu earns KSh 18,000 a day for 22 days and then spends KSh 60,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
         "context": "matatu",
         "answer": "336000",
         "accepted": [
@@ -5480,7 +5480,7 @@
       },
       {
         "id": "WHL-7.04/f52-01",
-        "prompt": "Imagine 51,200 litres of water is shared equally among 8 villages. Each village fills tanks of 800 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
+        "prompt": "51,200 litres of water is shared equally among 8 villages. Each village fills tanks of 800 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
         "context": "tanks",
         "answer": "8",
         "accepted": [
@@ -5526,7 +5526,7 @@
       },
       {
         "id": "WHL-7.04/f53-01",
-        "prompt": "Imagine a cooperative collects 2,500 kg of maize each day for 12 days. It then packs all of it into bags of 50 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
+        "prompt": "A cooperative collects 2,500 kg of maize each day for 12 days. It then packs all of it into bags of 50 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
         "context": "maize",
         "answer": "600",
         "accepted": [
@@ -5572,7 +5572,7 @@
       },
       {
         "id": "WHL-7.04/f54-01",
-        "prompt": "Imagine a school has 1,600 learners and each needs 12 exercise books. The store already has 12,840 books. The rest come in cartons of 120. How many cartons must be ordered?",
+        "prompt": "A school has 1,600 learners and each needs 12 exercise books. The store already has 12,840 books. The rest come in cartons of 120. How many cartons must be ordered?",
         "context": "books",
         "answer": "53",
         "accepted": [
@@ -5620,7 +5620,7 @@
       },
       {
         "id": "WHL-7.04/f55-01",
-        "prompt": "Imagine a cooperative collects 1,500 kg of maize each day for 13 days. It then packs all of it into bags of 50 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
+        "prompt": "A cooperative collects 1,500 kg of maize each day for 13 days. It then packs all of it into bags of 50 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
         "context": "maize",
         "answer": "390",
         "accepted": [
@@ -5666,7 +5666,7 @@
       },
       {
         "id": "WHL-7.04/f56-01",
-        "prompt": "Imagine 35,000 litres of water is shared equally among 5 villages. Each village fills tanks of 1,000 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
+        "prompt": "35,000 litres of water is shared equally among 5 villages. Each village fills tanks of 1,000 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
         "context": "tanks",
         "answer": "7",
         "accepted": [
@@ -5713,7 +5713,7 @@
       },
       {
         "id": "WHL-7.04/f57-01",
-        "prompt": "Imagine 60,000 litres of water is shared equally among 6 villages. Each village fills tanks of 2,000 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
+        "prompt": "60,000 litres of water is shared equally among 6 villages. Each village fills tanks of 2,000 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
         "context": "tanks",
         "answer": "5",
         "accepted": [
@@ -5805,7 +5805,7 @@
       },
       {
         "id": "WHL-7.04/f59-01",
-        "prompt": "Imagine a cooperative collects 2,500 kg of maize each day for 24 days. It then packs all of it into bags of 50 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
+        "prompt": "A cooperative collects 2,500 kg of maize each day for 24 days. It then packs all of it into bags of 50 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
         "context": "maize",
         "answer": "1200",
         "accepted": [
@@ -5896,7 +5896,7 @@
       },
       {
         "id": "WHL-7.04/f61-01",
-        "prompt": "Imagine 18,000 litres of water is shared equally among 4 villages. Each village fills tanks of 1,500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
+        "prompt": "18,000 litres of water is shared equally among 4 villages. Each village fills tanks of 1,500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
         "context": "tanks",
         "answer": "3",
         "accepted": [
@@ -5945,7 +5945,7 @@
     "exam": [
       {
         "id": "WHL-7.04/f1-01.1",
-        "prompt": "Imagine a solar farm makes 2,400 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) How much energy is left for storage in 22 days? (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 2,400 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) How much energy is left for storage in 22 days? (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "46200",
         "accepted": [
@@ -5991,7 +5991,7 @@
       },
       {
         "id": "WHL-7.04/f1-01.2",
-        "prompt": "Imagine a solar farm makes 2,400 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) Answer: 46200\n(b) Hence find how many batteries of 200 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 2,400 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) Answer: 46200\n(b) Hence find how many batteries of 200 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "231",
         "accepted": [
@@ -6179,7 +6179,7 @@
       },
       {
         "id": "WHL-7.04/f3-01.1",
-        "prompt": "Imagine a solar farm makes 1,800 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) How much energy is left for storage in 12 days? (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) How much energy is left for storage in 12 days? (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "18000",
         "accepted": [
@@ -6225,7 +6225,7 @@
       },
       {
         "id": "WHL-7.04/f3-01.2",
-        "prompt": "Imagine a solar farm makes 1,800 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) Answer: 18000\n(b) Hence find how many batteries of 200 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) Answer: 18000\n(b) Hence find how many batteries of 200 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "90",
         "accepted": [
@@ -6413,7 +6413,7 @@
       },
       {
         "id": "WHL-7.04/f5-01.1",
-        "prompt": "Imagine a solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) How much energy is left for storage in 18 days? (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) How much energy is left for storage in 18 days? (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "25200",
         "accepted": [
@@ -6459,7 +6459,7 @@
       },
       {
         "id": "WHL-7.04/f5-01.2",
-        "prompt": "Imagine a solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) Answer: 25200\n(b) Hence find how many batteries of 100 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) Answer: 25200\n(b) Hence find how many batteries of 100 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "252",
         "accepted": [
@@ -6788,7 +6788,7 @@
       },
       {
         "id": "WHL-7.04/f8-01.1",
-        "prompt": "Imagine a nursery has 25 trays with 800 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "prompt": "A nursery has 25 trays with 800 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
         "context": "nursery",
         "answer": "20000",
         "accepted": [
@@ -6832,7 +6832,7 @@
       },
       {
         "id": "WHL-7.04/f8-01.2",
-        "prompt": "Imagine a nursery has 25 trays with 800 seedlings in each tray.\n(a) Answer: 20000\n(b) Hence find how many are left after 6,000 die.",
+        "prompt": "A nursery has 25 trays with 800 seedlings in each tray.\n(a) Answer: 20000\n(b) Hence find how many are left after 6,000 die.",
         "context": "nursery",
         "answer": "14000",
         "accepted": [
@@ -6879,7 +6879,7 @@
       },
       {
         "id": "WHL-7.04/f8-01.3",
-        "prompt": "Imagine a nursery has 25 trays with 800 seedlings in each tray.\n(a) Answer: 20000\n(b) Answer: 14000\n(c) The seedlings left are planted in rows of 50. How many rows are there?",
+        "prompt": "A nursery has 25 trays with 800 seedlings in each tray.\n(a) Answer: 20000\n(b) Answer: 14000\n(c) The seedlings left are planted in rows of 50. How many rows are there?",
         "context": "nursery",
         "answer": "280",
         "accepted": [
@@ -6926,7 +6926,7 @@
       },
       {
         "id": "WHL-7.04/f9-01.1",
-        "prompt": "Imagine a nursery has 17 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "prompt": "A nursery has 17 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
         "context": "nursery",
         "answer": "25500",
         "accepted": [
@@ -6971,7 +6971,7 @@
       },
       {
         "id": "WHL-7.04/f9-01.2",
-        "prompt": "Imagine a nursery has 17 trays with 1,500 seedlings in each tray.\n(a) Answer: 25500\n(b) Hence find how many are left after 6,120 die.",
+        "prompt": "A nursery has 17 trays with 1,500 seedlings in each tray.\n(a) Answer: 25500\n(b) Hence find how many are left after 6,120 die.",
         "context": "nursery",
         "answer": "19380",
         "accepted": [
@@ -7019,7 +7019,7 @@
       },
       {
         "id": "WHL-7.04/f9-01.3",
-        "prompt": "Imagine a nursery has 17 trays with 1,500 seedlings in each tray.\n(a) Answer: 25500\n(b) Answer: 19380\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
+        "prompt": "A nursery has 17 trays with 1,500 seedlings in each tray.\n(a) Answer: 25500\n(b) Answer: 19380\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
         "context": "nursery",
         "answer": "323",
         "accepted": [
@@ -7067,7 +7067,7 @@
       },
       {
         "id": "WHL-7.04/f10-01.2",
-        "prompt": "Imagine a solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) Answer: 25200\n(b) Hence find how many batteries of 150 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) Answer: 25200\n(b) Hence find how many batteries of 150 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "168",
         "accepted": [
@@ -7247,7 +7247,7 @@
       },
       {
         "id": "WHL-7.04/f12-01.1",
-        "prompt": "Imagine a solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) How much energy is left for storage in 11 days? (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) How much energy is left for storage in 11 days? (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "30800",
         "accepted": [
@@ -7293,7 +7293,7 @@
       },
       {
         "id": "WHL-7.04/f12-01.2",
-        "prompt": "Imagine a solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) Answer: 30800\n(b) Hence find how many batteries of 100 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) Answer: 30800\n(b) Hence find how many batteries of 100 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "308",
         "accepted": [
@@ -7340,7 +7340,7 @@
       },
       {
         "id": "WHL-7.04/f13-01.1",
-        "prompt": "Imagine a nursery has 13 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "prompt": "A nursery has 13 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
         "context": "nursery",
         "answer": "19500",
         "accepted": [
@@ -7385,7 +7385,7 @@
       },
       {
         "id": "WHL-7.04/f13-01.2",
-        "prompt": "Imagine a nursery has 13 trays with 1,500 seedlings in each tray.\n(a) Answer: 19500\n(b) Hence find how many are left after 8,650 die.",
+        "prompt": "A nursery has 13 trays with 1,500 seedlings in each tray.\n(a) Answer: 19500\n(b) Hence find how many are left after 8,650 die.",
         "context": "nursery",
         "answer": "10850",
         "accepted": [
@@ -7433,7 +7433,7 @@
       },
       {
         "id": "WHL-7.04/f13-01.3",
-        "prompt": "Imagine a nursery has 13 trays with 1,500 seedlings in each tray.\n(a) Answer: 19500\n(b) Answer: 10850\n(c) The seedlings left are planted in rows of 50. How many rows are there?",
+        "prompt": "A nursery has 13 trays with 1,500 seedlings in each tray.\n(a) Answer: 19500\n(b) Answer: 10850\n(c) The seedlings left are planted in rows of 50. How many rows are there?",
         "context": "nursery",
         "answer": "217",
         "accepted": [
@@ -7481,7 +7481,7 @@
       },
       {
         "id": "WHL-7.04/f14-01.1",
-        "prompt": "Imagine a solar farm makes 3,000 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) How much energy is left for storage in 24 days? (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) How much energy is left for storage in 24 days? (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "62400",
         "accepted": [
@@ -7527,7 +7527,7 @@
       },
       {
         "id": "WHL-7.04/f14-01.2",
-        "prompt": "Imagine a solar farm makes 3,000 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) Answer: 62400\n(b) Hence find how many batteries of 100 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) Answer: 62400\n(b) Hence find how many batteries of 100 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "624",
         "accepted": [
@@ -7574,7 +7574,7 @@
       },
       {
         "id": "WHL-7.04/f15-01.1",
-        "prompt": "Imagine a nursery has 22 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "prompt": "A nursery has 22 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
         "context": "nursery",
         "answer": "33000",
         "accepted": [
@@ -7619,7 +7619,7 @@
       },
       {
         "id": "WHL-7.04/f15-01.2",
-        "prompt": "Imagine a nursery has 22 trays with 1,500 seedlings in each tray.\n(a) Answer: 33000\n(b) Hence find how many are left after 2,880 die.",
+        "prompt": "A nursery has 22 trays with 1,500 seedlings in each tray.\n(a) Answer: 33000\n(b) Hence find how many are left after 2,880 die.",
         "context": "nursery",
         "answer": "30120",
         "accepted": [
@@ -7667,7 +7667,7 @@
       },
       {
         "id": "WHL-7.04/f15-01.3",
-        "prompt": "Imagine a nursery has 22 trays with 1,500 seedlings in each tray.\n(a) Answer: 33000\n(b) Answer: 30120\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
+        "prompt": "A nursery has 22 trays with 1,500 seedlings in each tray.\n(a) Answer: 33000\n(b) Answer: 30120\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
         "context": "nursery",
         "answer": "502",
         "accepted": [
@@ -7715,7 +7715,7 @@
       },
       {
         "id": "WHL-7.04/f16-01.1",
-        "prompt": "Imagine a solar farm makes 1,200 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) How much energy is left for storage in 19 days? (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 1,200 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) How much energy is left for storage in 19 days? (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "19000",
         "accepted": [
@@ -7761,7 +7761,7 @@
       },
       {
         "id": "WHL-7.04/f16-01.2",
-        "prompt": "Imagine a solar farm makes 1,200 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) Answer: 19000\n(b) Hence find how many batteries of 200 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 1,200 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) Answer: 19000\n(b) Hence find how many batteries of 200 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "95",
         "accepted": [
@@ -7808,7 +7808,7 @@
       },
       {
         "id": "WHL-7.04/f17-01.1",
-        "prompt": "Imagine a nursery has 24 trays with 1,250 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "prompt": "A nursery has 24 trays with 1,250 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
         "context": "nursery",
         "answer": "30000",
         "accepted": [
@@ -7853,7 +7853,7 @@
       },
       {
         "id": "WHL-7.04/f17-01.2",
-        "prompt": "Imagine a nursery has 24 trays with 1,250 seedlings in each tray.\n(a) Answer: 30000\n(b) Hence find how many are left after 4,500 die.",
+        "prompt": "A nursery has 24 trays with 1,250 seedlings in each tray.\n(a) Answer: 30000\n(b) Hence find how many are left after 4,500 die.",
         "context": "nursery",
         "answer": "25500",
         "accepted": [
@@ -7901,7 +7901,7 @@
       },
       {
         "id": "WHL-7.04/f17-01.3",
-        "prompt": "Imagine a nursery has 24 trays with 1,250 seedlings in each tray.\n(a) Answer: 30000\n(b) Answer: 25500\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
+        "prompt": "A nursery has 24 trays with 1,250 seedlings in each tray.\n(a) Answer: 30000\n(b) Answer: 25500\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
         "context": "nursery",
         "answer": "425",
         "accepted": [
@@ -7949,7 +7949,7 @@
       },
       {
         "id": "WHL-7.04/f18-01.1",
-        "prompt": "Imagine 9 ships arrive at a port and each carries 200 containers.\n(a) How many containers arrive altogether?",
+        "prompt": "9 ships arrive at a port and each carries 200 containers.\n(a) How many containers arrive altogether?",
         "context": "port",
         "answer": "1800",
         "accepted": [
@@ -7993,7 +7993,7 @@
       },
       {
         "id": "WHL-7.04/f18-01.2",
-        "prompt": "Imagine 9 ships arrive at a port and each carries 200 containers.\n(a) Answer: 1800\n(b) Hence find the number of trucks needed to carry them all if each truck carries 6 containers.",
+        "prompt": "9 ships arrive at a port and each carries 200 containers.\n(a) Answer: 1800\n(b) Hence find the number of trucks needed to carry them all if each truck carries 6 containers.",
         "context": "port",
         "answer": "300",
         "accepted": [
@@ -8180,7 +8180,7 @@
       },
       {
         "id": "WHL-7.04/f20-01.1",
-        "prompt": "Imagine 14 ships arrive at a port and each carries 150 containers.\n(a) How many containers arrive altogether?",
+        "prompt": "14 ships arrive at a port and each carries 150 containers.\n(a) How many containers arrive altogether?",
         "context": "port",
         "answer": "2100",
         "accepted": [
@@ -8224,7 +8224,7 @@
       },
       {
         "id": "WHL-7.04/f20-01.2",
-        "prompt": "Imagine 14 ships arrive at a port and each carries 150 containers.\n(a) Answer: 2100\n(b) Hence find the number of trucks needed to carry them all if each truck carries 4 containers.",
+        "prompt": "14 ships arrive at a port and each carries 150 containers.\n(a) Answer: 2100\n(b) Hence find the number of trucks needed to carry them all if each truck carries 4 containers.",
         "context": "port",
         "answer": "525",
         "accepted": [
@@ -8270,7 +8270,7 @@
       },
       {
         "id": "WHL-7.04/f21-01.1",
-        "prompt": "Imagine a solar farm makes 3,000 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) How much energy is left for storage in 22 days? (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) How much energy is left for storage in 22 days? (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "59400",
         "accepted": [
@@ -8316,7 +8316,7 @@
       },
       {
         "id": "WHL-7.04/f21-01.2",
-        "prompt": "Imagine a solar farm makes 3,000 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) Answer: 59400\n(b) Hence find how many batteries of 120 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) Answer: 59400\n(b) Hence find how many batteries of 120 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "495",
         "accepted": [
@@ -8363,7 +8363,7 @@
       },
       {
         "id": "WHL-7.04/f22-01.1",
-        "prompt": "Imagine a nursery has 20 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "prompt": "A nursery has 20 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
         "context": "nursery",
         "answer": "30000",
         "accepted": [
@@ -8408,7 +8408,7 @@
       },
       {
         "id": "WHL-7.04/f22-01.2",
-        "prompt": "Imagine a nursery has 20 trays with 1,500 seedlings in each tray.\n(a) Answer: 30000\n(b) Hence find how many are left after 11,280 die.",
+        "prompt": "A nursery has 20 trays with 1,500 seedlings in each tray.\n(a) Answer: 30000\n(b) Hence find how many are left after 11,280 die.",
         "context": "nursery",
         "answer": "18720",
         "accepted": [
@@ -8456,7 +8456,7 @@
       },
       {
         "id": "WHL-7.04/f22-01.3",
-        "prompt": "Imagine a nursery has 20 trays with 1,500 seedlings in each tray.\n(a) Answer: 30000\n(b) Answer: 18720\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
+        "prompt": "A nursery has 20 trays with 1,500 seedlings in each tray.\n(a) Answer: 30000\n(b) Answer: 18720\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
         "context": "nursery",
         "answer": "312",
         "accepted": [
@@ -8504,7 +8504,7 @@
       },
       {
         "id": "WHL-7.04/f23-01.1",
-        "prompt": "Imagine a solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) How much energy is left for storage in 21 days? (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) How much energy is left for storage in 21 days? (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "58800",
         "accepted": [
@@ -8550,7 +8550,7 @@
       },
       {
         "id": "WHL-7.04/f23-01.2",
-        "prompt": "Imagine a solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) Answer: 58800\n(b) Hence find how many batteries of 60 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) Answer: 58800\n(b) Hence find how many batteries of 60 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
         "context": "solar-farm",
         "answer": "980",
         "accepted": [
@@ -8597,7 +8597,7 @@
       },
       {
         "id": "WHL-7.04/f25-01.1",
-        "prompt": "Imagine a nursery has 34 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "prompt": "A nursery has 34 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
         "context": "nursery",
         "answer": "51000",
         "accepted": [
@@ -8642,7 +8642,7 @@
       },
       {
         "id": "WHL-7.04/f25-01.2",
-        "prompt": "Imagine a nursery has 34 trays with 1,500 seedlings in each tray.\n(a) Answer: 51000\n(b) Hence find how many are left after 17,050 die.",
+        "prompt": "A nursery has 34 trays with 1,500 seedlings in each tray.\n(a) Answer: 51000\n(b) Hence find how many are left after 17,050 die.",
         "context": "nursery",
         "answer": "33950",
         "accepted": [
@@ -8690,7 +8690,7 @@
       },
       {
         "id": "WHL-7.04/f25-01.3",
-        "prompt": "Imagine a nursery has 34 trays with 1,500 seedlings in each tray.\n(a) Answer: 51000\n(b) Answer: 33950\n(c) The seedlings left are planted in rows of 50. How many rows are there?",
+        "prompt": "A nursery has 34 trays with 1,500 seedlings in each tray.\n(a) Answer: 51000\n(b) Answer: 33950\n(c) The seedlings left are planted in rows of 50. How many rows are there?",
         "context": "nursery",
         "answer": "679",
         "accepted": [

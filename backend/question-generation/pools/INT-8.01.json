@@ -77,7 +77,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Faith has KSh 60 and owes James KSh 70. Her money position is the money she has minus the money she owes. Write it as an integer. Leave out the units when you type.",
+          "prompt": "Faith has KSh 60 and owes James KSh 70. Her money position is the money she has minus the money she owes. Write it as an integer. Leave out the units when you type.",
           "answer": {
             "value": {
               "t": "rat",
@@ -304,7 +304,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Faith has KSh 90 in her purse and owes John KSh 60. What number shows her money position? Leave out the units when you type.",
+          "prompt": "Faith has KSh 90 in her purse and owes John KSh 60. What number shows her money position? Leave out the units when you type.",
           "answer": {
             "value": {
               "t": "rat",
@@ -456,7 +456,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Grace, a hawker, sold goods worth KSh 280 today. She owes her supplier KSh 380. Her position is what she has minus what she owes. Write her position as an integer. Leave out the units when you type.",
+          "prompt": "Grace, a hawker, sold goods worth KSh 280 today. She owes her supplier KSh 380. Her position is what she has minus what she owes. Write her position as an integer. Leave out the units when you type.",
           "answer": {
             "value": {
               "t": "rat",
@@ -532,7 +532,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Mary is on a boat 3 m above sea level. She then dives down 13 m. Represent her new position, compared with sea level, using a positive or negative number. Leave out the units when you type.",
+          "prompt": "Mary is on a boat 3 m above sea level. She then dives down 13 m. Represent her new position, compared with sea level, using a positive or negative number. Leave out the units when you type.",
           "answer": {
             "value": {
               "t": "rat",
@@ -683,7 +683,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Faith's mobile-money account shows KSh 50. She sends KSh 90, so the account is overdrawn. The balance is what she had minus what she sent. Write the balance as an integer. Leave out the units when you type.",
+          "prompt": "Faith's mobile-money account shows KSh 50. She sends KSh 90, so the account is overdrawn. The balance is what she had minus what she sent. Write the balance as an integer. Leave out the units when you type.",
           "answer": {
             "value": {
               "t": "rat",
@@ -757,7 +757,7 @@
         "owes": 140,
         "P": 60
       },
-      "stem": "Imagine Grace has KSh 70 and owes KSh 140. A money position is the money a person has minus the money they owe.",
+      "stem": "Grace has KSh 70 and owes KSh 140. A money position is the money a person has minus the money they owe.",
       "parts": [
         {
           "label": "(a)",
@@ -821,7 +821,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Imagine David owes KSh 60 and has no money. Write his money position as an integer.",
+          "prompt": "David owes KSh 60 and has no money. Write his money position as an integer.",
           "marks": 1,
           "answer": {
             "value": {
@@ -944,7 +944,7 @@
         "owes": 170,
         "G": 90
       },
-      "stem": "Imagine Faith runs a kiosk. She has KSh 90 in the till and owes her supplier KSh 170.",
+      "stem": "Faith runs a kiosk. She has KSh 90 in the till and owes her supplier KSh 170.",
       "parts": [
         {
           "label": "(a)",
