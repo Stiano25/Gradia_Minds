@@ -1,0 +1,1587 @@
+{
+  "nodeId": "FRAC-7.08",
+  "seed": 3218933821,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "FRAC-7.08/s1",
+    "FRAC-7.08/s2",
+    "FRAC-7.08/s3",
+    "FRAC-7.08/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "FRAC-7.08/m1",
+      "did": "flipped the wrong fraction (flipped the first one, then multiplied by the whole number)",
+      "step": "FRAC-7.08/s2",
+      "reveals": [
+        "FRAC-7.07"
+      ],
+      "feedback": "Sharing into parts gives a smaller answer. Flip the whole number you divide by, not the fraction you start with."
+    },
+    {
+      "id": "FRAC-7.08/m2",
+      "did": "flipped both numbers before multiplying",
+      "step": "FRAC-7.08/s2",
+      "reveals": [
+        "FRAC-7.07"
+      ],
+      "feedback": "Keep the first fraction exactly as it is. Only the number you divide by gets flipped."
+    },
+    {
+      "id": "FRAC-7.08/m3",
+      "did": "did not flip (multiplied by the whole number)",
+      "step": "FRAC-7.08/s2",
+      "reveals": [
+        "FRAC-7.08"
+      ],
+      "feedback": "Your answer is bigger than where you started. Dividing shares it out, so the answer must be smaller."
+    },
+    {
+      "id": "FRAC-7.08/m4",
+      "did": "divided the top by the whole number and forgot the bottom",
+      "step": "FRAC-7.08/s3",
+      "reveals": [
+        "FRAC-7.05"
+      ],
+      "feedback": "Every piece gets cut into more parts too. What happens to the bottom number when you divide?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "FRAC-7.08/q01",
+      "nodeId": "FRAC-7.08",
+      "band": "easy",
+      "templateId": "FRAC-7.08/t-easy-plain",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        },
+        "k": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 1/2 ÷ 2. Type the answer.",
+          "why": {
+            "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
+            "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 1/2 × 1/2 = 1/4.",
+            "FRAC-7.08/s4": "The top 1 and the bottom 4 share no factor, so 1/4 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 4
+            },
+            "display": "1/4",
+            "display_sup": "1/4"
+          },
+          "accepted": [
+            "1/4",
+            "0.25",
+            "0.250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.08/q02",
+      "nodeId": "FRAC-7.08",
+      "band": "easy",
+      "templateId": "FRAC-7.08/t-easy-unit",
+      "kind": "plain",
+      "wording": "Divide",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 5
+        },
+        "k": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Divide 1/5 by 2. Type the answer.",
+          "why": {
+            "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
+            "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 1/5 × 1/2 = 1/10.",
+            "FRAC-7.08/s4": "The top 1 and the bottom 10 share no factor, so 1/10 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 10
+            },
+            "display": "1/10",
+            "display_sup": "1/10"
+          },
+          "accepted": [
+            "1/10",
+            "0.1",
+            "0.10"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 2
+              },
+              "display": "5/2",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "2/5",
+              "mistakeId": "FRAC-7.08/m3",
+              "reveals": [
+                "FRAC-7.08"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.08/q03",
+      "nodeId": "FRAC-7.08",
+      "band": "easy",
+      "templateId": "FRAC-7.08/t-easy-share-word",
+      "kind": "word",
+      "wording": "Share equally",
+      "context": "cake-1-2-2",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        },
+        "k": 2
+      },
+      "stem": "Imagine a plate holds 1/2 of a cake. 2 friends share it equally.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How much cake does each friend get? Type the answer.",
+          "why": {
+            "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
+            "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 1/2 × 1/2 = 1/4.",
+            "FRAC-7.08/s4": "The top 1 and the bottom 4 share no factor, so 1/4 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 4
+            },
+            "display": "1/4",
+            "display_sup": "1/4"
+          },
+          "accepted": [
+            "1/4",
+            "0.25",
+            "0.250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.08/q04",
+      "nodeId": "FRAC-7.08",
+      "band": "easy",
+      "templateId": "FRAC-7.08/t-easy-simplest",
+      "kind": "plain",
+      "wording": "Give the simplest form",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        },
+        "k": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find 1/2 divided by 2. Give your answer in its simplest form.",
+          "why": {
+            "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
+            "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 1/2 × 1/2 = 1/4.",
+            "FRAC-7.08/s4": "The top 1 and the bottom 4 share no factor, so 1/4 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 4
+            },
+            "display": "1/4",
+            "display_sup": "1/4"
+          },
+          "accepted": [
+            "1/4",
+            "0.25",
+            "0.250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.08/q05",
+      "nodeId": "FRAC-7.08",
+      "band": "standard",
+      "templateId": "FRAC-7.08/t-std-plain",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 2,
+          "d": 7
+        },
+        "k": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 2/7 ÷ 4. Type the answer.",
+          "why": {
+            "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
+            "FRAC-7.08/s2": "You kept 2/7 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 2/7 × 1/4 = 2/28.",
+            "FRAC-7.08/s4": "The top 2 and the bottom 28 share no factor, so 1/14 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 14
+            },
+            "display": "1/14",
+            "display_sup": "1/14"
+          },
+          "accepted": [
+            "1/14"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 8
+              },
+              "display": "7/8",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 7
+              },
+              "display": "8/7",
+              "mistakeId": "FRAC-7.08/m3",
+              "reveals": [
+                "FRAC-7.08"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.08/q06",
+      "nodeId": "FRAC-7.08",
+      "band": "standard",
+      "templateId": "FRAC-7.08/t-std-mixed",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 1,
+          "n": 1,
+          "d": 4
+        },
+        "k": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 1 1/4 ÷ 4. Type the answer.",
+          "why": {
+            "FRAC-7.08/s1": "You turned 1 1/4 into 5/4, then wrote 4 as 4/1.",
+            "FRAC-7.08/s2": "You kept 5/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 5/4 × 1/4 = 5/16.",
+            "FRAC-7.08/s4": "The top 5 and the bottom 16 share no factor, so 5/16 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 16
+            },
+            "display": "5/16",
+            "display_sup": "5/16"
+          },
+          "accepted": [
+            "5/16",
+            "0.3125",
+            "0.31250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 5
+              },
+              "display": "16/5",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "1/5",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "FRAC-7.08/m3",
+              "reveals": [
+                "FRAC-7.08"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 4
+              },
+              "display": "5/4",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.08/q07",
+      "nodeId": "FRAC-7.08",
+      "band": "standard",
+      "templateId": "FRAC-7.08/t-std-simplify",
+      "kind": "plain",
+      "wording": "Give the simplest form",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 5,
+          "d": 8
+        },
+        "k": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Share 5/8 equally among 5. Give your answer in its simplest form.",
+          "why": {
+            "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
+            "FRAC-7.08/s2": "You kept 5/8 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 5/8 × 1/5 = 5/40.",
+            "FRAC-7.08/s4": "The top 5 and the bottom 40 share no factor, so 1/8 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 8
+            },
+            "display": "1/8",
+            "display_sup": "1/8"
+          },
+          "accepted": [
+            "1/8",
+            "0.125",
+            "0.1250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 25
+              },
+              "display": "8/25",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 8
+              },
+              "display": "25/8",
+              "mistakeId": "FRAC-7.08/m3",
+              "reveals": [
+                "FRAC-7.08"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.08/q08",
+      "nodeId": "FRAC-7.08",
+      "band": "standard",
+      "templateId": "FRAC-7.08/t-std-method-word",
+      "kind": "plain",
+      "wording": "Use the quick method",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 2,
+          "d": 5
+        },
+        "k": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Quick method: multiply the bottom of 2/5 by 6. Work out 2/5 ÷ 6 that way and type the answer.",
+          "why": {
+            "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
+            "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 2/5 × 1/6 = 2/30.",
+            "FRAC-7.08/s4": "The top 2 and the bottom 30 share no factor, so 1/15 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 15
+            },
+            "display": "1/15",
+            "display_sup": "1/15"
+          },
+          "accepted": [
+            "1/15"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 12
+              },
+              "display": "5/12",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 5
+              },
+              "display": "12/5",
+              "mistakeId": "FRAC-7.08/m3",
+              "reveals": [
+                "FRAC-7.08"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.08/q09",
+      "nodeId": "FRAC-7.08",
+      "band": "standard",
+      "templateId": "FRAC-7.08/t-std-mixed-word",
+      "kind": "word",
+      "wording": "Share a bottle",
+      "context": "juice-1-3-4-3",
+      "params": {
+        "a": {
+          "w": 1,
+          "n": 3,
+          "d": 4
+        },
+        "k": 3
+      },
+      "stem": "Imagine a bottle holds 1 3/4 litres of juice. 3 children share it equally.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many litres of juice does each child get? Type the answer.",
+          "why": {
+            "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 3 as 3/1.",
+            "FRAC-7.08/s2": "You kept 7/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 7/4 × 1/3 = 7/12.",
+            "FRAC-7.08/s4": "The top 7 and the bottom 12 share no factor, so 7/12 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 12
+            },
+            "display": "7/12",
+            "display_sup": "7/12"
+          },
+          "accepted": [
+            "7/12"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 7
+              },
+              "display": "12/7",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 21
+              },
+              "display": "4/21",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 4
+              },
+              "display": "21/4",
+              "mistakeId": "FRAC-7.08/m3",
+              "reveals": [
+                "FRAC-7.08"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 3
+              },
+              "display": "7/3",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.08/q10",
+      "nodeId": "FRAC-7.08",
+      "band": "exam",
+      "templateId": "FRAC-7.08/t-exam-milk",
+      "kind": "word",
+      "wording": "Milk into cups",
+      "context": "milk-1-4-6-11",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        },
+        "k": 6,
+        "k2": 11
+      },
+      "stem": "Imagine Wanjiru has 1/4 of a litre of milk and shares it equally into 6 cups.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How much milk is in each cup? Type the answer in litres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
+            "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 1/4 × 1/6 = 1/24.",
+            "FRAC-7.08/s4": "The top 1 and the bottom 24 share no factor, so 1/24 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 24
+            },
+            "display": "1/24",
+            "display_sup": "1/24"
+          },
+          "accepted": [
+            "1/24"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "3/2",
+              "mistakeId": "FRAC-7.08/m3",
+              "reveals": [
+                "FRAC-7.08"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "If she used 11 cups instead, how much would be in each cup? Type the answer in litres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.08/s1": "You wrote the whole number 11 as 11/1, so both numbers were fractions.",
+            "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 1/4 × 1/11 = 1/44.",
+            "FRAC-7.08/s4": "The top 1 and the bottom 44 share no factor, so 1/44 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 44
+            },
+            "display": "1/44",
+            "display_sup": "1/44"
+          },
+          "accepted": [
+            "1/44"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 44,
+                "d": 1
+              },
+              "display": "44",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 11
+              },
+              "display": "4/11",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 4
+              },
+              "display": "11/4",
+              "mistakeId": "FRAC-7.08/m3",
+              "reveals": [
+                "FRAC-7.08"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 11
+              },
+              "display": "1/11",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.08/q11",
+      "nodeId": "FRAC-7.08",
+      "band": "exam",
+      "templateId": "FRAC-7.08/t-exam-ribbon",
+      "kind": "word",
+      "wording": "Ribbon pieces",
+      "context": "ribbon-1-3-3-12",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 3
+        },
+        "k": 3,
+        "k2": 12
+      },
+      "stem": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How long is each piece? Type the answer in metres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
+            "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 1/3 × 1/3 = 1/9.",
+            "FRAC-7.08/s4": "The top 1 and the bottom 9 share no factor, so 1/9 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 9
+            },
+            "display": "1/9",
+            "display_sup": "1/9"
+          },
+          "accepted": [
+            "1/9"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "If the same ribbon were cut into 12 equal pieces, how long would each piece be?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.08/s1": "You wrote the whole number 12 as 12/1, so both numbers were fractions.",
+            "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 12/1 to 1/12, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 1/3 × 1/12 = 1/36.",
+            "FRAC-7.08/s4": "The top 1 and the bottom 36 share no factor, so 1/36 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 36
+            },
+            "display": "1/36",
+            "display_sup": "1/36"
+          },
+          "accepted": [
+            "1/36"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "FRAC-7.08/m3",
+              "reveals": [
+                "FRAC-7.08"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 12
+              },
+              "display": "1/12",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.08/q12",
+      "nodeId": "FRAC-7.08",
+      "band": "exam",
+      "templateId": "FRAC-7.08/t-exam-jerrycan",
+      "kind": "word",
+      "wording": "Water into bottles",
+      "context": "water-3-2-4-5",
+      "params": {
+        "a": {
+          "w": 1,
+          "n": 1,
+          "d": 2
+        },
+        "k": 4,
+        "k2": 5
+      },
+      "stem": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 4 bottles.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How much water is in each bottle? Type the answer in litres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 4 as 4/1.",
+            "FRAC-7.08/s2": "You kept 3/2 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 3/2 × 1/4 = 3/8.",
+            "FRAC-7.08/s4": "The top 3 and the bottom 8 share no factor, so 3/8 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 8
+            },
+            "display": "3/8",
+            "display_sup": "3/8"
+          },
+          "accepted": [
+            "3/8",
+            "0.375",
+            "0.3750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 3
+              },
+              "display": "8/3",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "FRAC-7.08/m3",
+              "reveals": [
+                "FRAC-7.08"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "The same water is poured equally into 5 bottles instead. How much is in each bottle now?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 5 as 5/1.",
+            "FRAC-7.08/s2": "You kept 3/2 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 3/2 × 1/5 = 3/10.",
+            "FRAC-7.08/s4": "The top 3 and the bottom 10 share no factor, so 3/10 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 10
+            },
+            "display": "3/10",
+            "display_sup": "3/10"
+          },
+          "accepted": [
+            "3/10",
+            "0.3",
+            "0.30"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 3
+              },
+              "display": "10/3",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 15
+              },
+              "display": "2/15",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 2
+              },
+              "display": "15/2",
+              "mistakeId": "FRAC-7.08/m3",
+              "reveals": [
+                "FRAC-7.08"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 5
+              },
+              "display": "3/5",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.08/q13",
+      "nodeId": "FRAC-7.08",
+      "band": "exam",
+      "templateId": "FRAC-7.08/t-exam-battery",
+      "kind": "word",
+      "wording": "Charge across tools",
+      "context": "charge-1-6-4-10",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 6
+        },
+        "k": 4,
+        "k2": 10
+      },
+      "stem": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 4 tools.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How much of a charge does each tool get? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
+            "FRAC-7.08/s2": "You kept 1/6 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 1/6 × 1/4 = 1/24.",
+            "FRAC-7.08/s4": "The top 1 and the bottom 24 share no factor, so 1/24 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 24
+            },
+            "display": "1/24",
+            "display_sup": "1/24"
+          },
+          "accepted": [
+            "1/24"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "3/2",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.08/m3",
+              "reveals": [
+                "FRAC-7.08"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "If the charge were shared among 10 tools instead, how much would each get?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.08/s1": "You wrote the whole number 10 as 10/1, so both numbers were fractions.",
+            "FRAC-7.08/s2": "You kept 1/6 as it was and flipped 10/1 to 1/10, and ÷ became ×.",
+            "FRAC-7.08/s3": "You multiplied: 1/6 × 1/10 = 1/60.",
+            "FRAC-7.08/s4": "The top 1 and the bottom 60 share no factor, so 1/60 is already simplest."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 60
+            },
+            "display": "1/60",
+            "display_sup": "1/60"
+          },
+          "accepted": [
+            "1/60"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "FRAC-7.08/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 5
+              },
+              "display": "3/5",
+              "mistakeId": "FRAC-7.08/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 3
+              },
+              "display": "5/3",
+              "mistakeId": "FRAC-7.08/m3",
+              "reveals": [
+                "FRAC-7.08"
+              ],
+              "failingStep": "FRAC-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 10
+              },
+              "display": "1/10",
+              "mistakeId": "FRAC-7.08/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.08/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

@@ -1,0 +1,1647 @@
+{
+  "nodeId": "FRAC-7.09",
+  "seed": 3202156202,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "FRAC-7.09/s1",
+    "FRAC-7.09/s2",
+    "FRAC-7.09/s3",
+    "FRAC-7.09/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "FRAC-7.09/m1",
+      "did": "did not flip (multiplied by the fraction)",
+      "step": "FRAC-7.09/s2",
+      "reveals": [
+        "FRAC-7.09"
+      ],
+      "feedback": "Your answer came out smaller than the whole number. Pieces smaller than 1 fit in more times, so flip the fraction."
+    },
+    {
+      "id": "FRAC-7.09/m2",
+      "did": "flipped the whole number instead of the fraction",
+      "step": "FRAC-7.09/s2",
+      "reveals": [
+        "FRAC-7.07"
+      ],
+      "feedback": "The whole number stays as it is. Only the fraction you divide by gets flipped."
+    },
+    {
+      "id": "FRAC-7.09/m3",
+      "did": "flipped both numbers before multiplying",
+      "step": "FRAC-7.09/s2",
+      "reveals": [
+        "FRAC-7.07"
+      ],
+      "feedback": "Flip only the second number. If you flip the whole number as well, the answer turns tiny."
+    },
+    {
+      "id": "FRAC-7.09/m4",
+      "did": "divided by the top number and ignored the bottom",
+      "step": "FRAC-7.09/s3",
+      "reveals": [
+        "FRAC-7.04"
+      ],
+      "feedback": "The bottom tells you how many pieces are in one whole. Did you count them before dividing by the top?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "FRAC-7.09/q01",
+      "nodeId": "FRAC-7.09",
+      "band": "easy",
+      "templateId": "FRAC-7.09/t-easy-plain",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "w": 2,
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 2 ÷ 1/2. Type the answer.",
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 1/2 fit into 2, so you expected more than 2.",
+            "FRAC-7.09/s2": "You flipped 1/2 to 2/1 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 2 by 2 to get 4, then divided by 1.",
+            "FRAC-7.09/s4": "Your answer 4 is bigger than 2, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.09/q02",
+      "nodeId": "FRAC-7.09",
+      "band": "easy",
+      "templateId": "FRAC-7.09/t-easy-halves",
+      "kind": "plain",
+      "wording": "How many fit",
+      "context": null,
+      "params": {
+        "w": 6,
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many halves fit into 6 wholes? Type the answer.",
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 1/2 fit into 6, so you expected more than 6.",
+            "FRAC-7.09/s2": "You flipped 1/2 to 2/1 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 6 by 2 to get 12, then divided by 1.",
+            "FRAC-7.09/s4": "Your answer 12 is bigger than 6, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 1
+            },
+            "display": "12",
+            "display_sup": "12"
+          },
+          "accepted": [
+            "12",
+            "12.0",
+            "+12",
+            "12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 12
+              },
+              "display": "1/12",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.09/q03",
+      "nodeId": "FRAC-7.09",
+      "band": "easy",
+      "templateId": "FRAC-7.09/t-easy-chapati-word",
+      "kind": "word",
+      "wording": "Cut into pieces",
+      "context": "chapati-5-2",
+      "params": {
+        "w": 5,
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": "Imagine each chapati is cut into 2 equal pieces.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many pieces come from 5 chapatis? Type the answer.",
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 1/2 fit into 5, so you expected more than 5.",
+            "FRAC-7.09/s2": "You flipped 1/2 to 2/1 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 5 by 2 to get 10, then divided by 1.",
+            "FRAC-7.09/s4": "Your answer 10 is bigger than 5, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 2
+              },
+              "display": "5/2",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 10
+              },
+              "display": "1/10",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "2/5",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.09/q04",
+      "nodeId": "FRAC-7.09",
+      "band": "easy",
+      "templateId": "FRAC-7.09/t-easy-simplest",
+      "kind": "plain",
+      "wording": "Give the simplest form",
+      "context": null,
+      "params": {
+        "w": 2,
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Divide 2 by 1/2. Give your answer in its simplest form.",
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 1/2 fit into 2, so you expected more than 2.",
+            "FRAC-7.09/s2": "You flipped 1/2 to 2/1 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 2 by 2 to get 4, then divided by 1.",
+            "FRAC-7.09/s4": "Your answer 4 is bigger than 2, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.09/q05",
+      "nodeId": "FRAC-7.09",
+      "band": "standard",
+      "templateId": "FRAC-7.09/t-std-plain",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "w": 8,
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 8 ÷ 1/4. Type the answer.",
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 1/4 fit into 8, so you expected more than 8.",
+            "FRAC-7.09/s2": "You flipped 1/4 to 4/1 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 8 by 4 to get 32, then divided by 1.",
+            "FRAC-7.09/s4": "Your answer 32 is bigger than 8, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 32,
+              "d": 1
+            },
+            "display": "32",
+            "display_sup": "32"
+          },
+          "accepted": [
+            "32",
+            "32.0",
+            "+32",
+            "32.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 32
+              },
+              "display": "1/32",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.09/q06",
+      "nodeId": "FRAC-7.09",
+      "band": "standard",
+      "templateId": "FRAC-7.09/t-std-cups-word",
+      "kind": "word",
+      "wording": "How many cups",
+      "context": "cups-12-1-2",
+      "params": {
+        "w": 12,
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": "Imagine a jerrycan holds 12 litres of water. A cup holds 1/2 of a litre.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many cups can be filled from the jerrycan? Type the answer.",
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 1/2 fit into 12, so you expected more than 12.",
+            "FRAC-7.09/s2": "You flipped 1/2 to 2/1 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 12 by 2 to get 24, then divided by 1.",
+            "FRAC-7.09/s4": "Your answer 24 is bigger than 12, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 24,
+              "d": 1
+            },
+            "display": "24",
+            "display_sup": "24"
+          },
+          "accepted": [
+            "24",
+            "24.0",
+            "+24",
+            "24.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 24
+              },
+              "display": "1/24",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.09/q07",
+      "nodeId": "FRAC-7.09",
+      "band": "standard",
+      "templateId": "FRAC-7.09/t-std-rope-word",
+      "kind": "word",
+      "wording": "How many pieces",
+      "context": "rope-9-3-5",
+      "params": {
+        "w": 9,
+        "b": {
+          "w": 0,
+          "n": 3,
+          "d": 5
+        }
+      },
+      "stem": "Imagine a rope 9 metres long is cut into pieces 3/5 of a metre long.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many pieces can be cut from the rope? Type the answer.",
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 3/5 fit into 9, so you expected more than 9.",
+            "FRAC-7.09/s2": "You flipped 3/5 to 5/3 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 9 by 5 to get 45, then divided by 3.",
+            "FRAC-7.09/s4": "Your answer 15 is bigger than 9, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 5
+              },
+              "display": "27/5",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 15
+              },
+              "display": "1/15",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 27
+              },
+              "display": "5/27",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.09/q08",
+      "nodeId": "FRAC-7.09",
+      "band": "standard",
+      "templateId": "FRAC-7.09/t-std-fraction-answer",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "w": 7,
+        "b": {
+          "w": 0,
+          "n": 5,
+          "d": 6
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 7 ÷ 5/6. Type the answer.",
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 5/6 fit into 7, so you expected more than 7.",
+            "FRAC-7.09/s2": "You flipped 5/6 to 6/5 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 7 by 6 to get 42, then divided by 5.",
+            "FRAC-7.09/s4": "Your answer 8 2/5 is bigger than 7, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 42,
+              "d": 5
+            },
+            "display": "42/5",
+            "display_sup": "42/5"
+          },
+          "accepted": [
+            "42/5",
+            "8 2/5",
+            "8.4",
+            "8.40"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 35,
+                "d": 6
+              },
+              "display": "35/6",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 42
+              },
+              "display": "5/42",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 35
+              },
+              "display": "6/35",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 5
+              },
+              "display": "7/5",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.09/q09",
+      "nodeId": "FRAC-7.09",
+      "band": "standard",
+      "templateId": "FRAC-7.09/t-std-goes-into",
+      "kind": "plain",
+      "wording": "How many times",
+      "context": null,
+      "params": {
+        "w": 3,
+        "b": {
+          "w": 0,
+          "n": 7,
+          "d": 8
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many times does 7/8 go into 3? Your answer is bigger than 3. Type it.",
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 7/8 fit into 3, so you expected more than 3.",
+            "FRAC-7.09/s2": "You flipped 7/8 to 8/7 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 3 by 8 to get 24, then divided by 7.",
+            "FRAC-7.09/s4": "Your answer 3 3/7 is bigger than 3, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 24,
+              "d": 7
+            },
+            "display": "24/7",
+            "display_sup": "24/7"
+          },
+          "accepted": [
+            "24/7",
+            "3 3/7"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 8
+              },
+              "display": "21/8",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 24
+              },
+              "display": "7/24",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 21
+              },
+              "display": "8/21",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 7
+              },
+              "display": "3/7",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.09/q10",
+      "nodeId": "FRAC-7.09",
+      "band": "exam",
+      "templateId": "FRAC-7.09/t-exam-tailor",
+      "kind": "word",
+      "wording": "Cloth into pieces",
+      "context": "cloth-9-1-4-1-5",
+      "params": {
+        "w": 9,
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        },
+        "b2": {
+          "w": 0,
+          "n": 1,
+          "d": 5
+        }
+      },
+      "stem": "Imagine a tailor has 9 metres of cloth and cuts pieces 1/4 of a metre long.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How many pieces can the tailor cut? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 1/4 fit into 9, so you expected more than 9.",
+            "FRAC-7.09/s2": "You flipped 1/4 to 4/1 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 9 by 4 to get 36, then divided by 1.",
+            "FRAC-7.09/s4": "Your answer 36 is bigger than 9, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 36,
+              "d": 1
+            },
+            "display": "36",
+            "display_sup": "36"
+          },
+          "accepted": [
+            "36",
+            "36.0",
+            "+36",
+            "36.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 4
+              },
+              "display": "9/4",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 36
+              },
+              "display": "1/36",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 9
+              },
+              "display": "4/9",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "If each piece must be 1/5 of a metre long, how many pieces can be cut?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 1/5 fit into 9, so you expected more than 9.",
+            "FRAC-7.09/s2": "You flipped 1/5 to 5/1 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 9 by 5 to get 45, then divided by 1.",
+            "FRAC-7.09/s4": "Your answer 45 is bigger than 9, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 45,
+              "d": 1
+            },
+            "display": "45",
+            "display_sup": "45"
+          },
+          "accepted": [
+            "45",
+            "45.0",
+            "+45",
+            "45.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 5
+              },
+              "display": "9/5",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 45
+              },
+              "display": "1/45",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 9
+              },
+              "display": "5/9",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.09/q11",
+      "nodeId": "FRAC-7.09",
+      "band": "exam",
+      "templateId": "FRAC-7.09/t-exam-jerrycan",
+      "kind": "word",
+      "wording": "Water into cups",
+      "context": "jerrycan-11-2-3-5-8",
+      "params": {
+        "w": 11,
+        "b": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        },
+        "b2": {
+          "w": 0,
+          "n": 5,
+          "d": 8
+        }
+      },
+      "stem": "Imagine a jerrycan holds 11 litres of water and a cup holds 2/3 of a litre.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How many cups can be filled from the jerrycan? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 2/3 fit into 11, so you expected more than 11.",
+            "FRAC-7.09/s2": "You flipped 2/3 to 3/2 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 11 by 3 to get 33, then divided by 2.",
+            "FRAC-7.09/s4": "Your answer 16 1/2 is bigger than 11, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 33,
+              "d": 2
+            },
+            "display": "33/2",
+            "display_sup": "33/2"
+          },
+          "accepted": [
+            "33/2",
+            "16 1/2",
+            "16.5",
+            "16.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 22,
+                "d": 3
+              },
+              "display": "22/3",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 33
+              },
+              "display": "2/33",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 22
+              },
+              "display": "3/22",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 2
+              },
+              "display": "11/2",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "How many cups could be filled if each cup held 5/8 of a litre?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 5/8 fit into 11, so you expected more than 11.",
+            "FRAC-7.09/s2": "You flipped 5/8 to 8/5 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 11 by 8 to get 88, then divided by 5.",
+            "FRAC-7.09/s4": "Your answer 17 3/5 is bigger than 11, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 88,
+              "d": 5
+            },
+            "display": "88/5",
+            "display_sup": "88/5"
+          },
+          "accepted": [
+            "88/5",
+            "17 3/5",
+            "17.6",
+            "17.60"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 55,
+                "d": 8
+              },
+              "display": "55/8",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 88
+              },
+              "display": "5/88",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 55
+              },
+              "display": "8/55",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 5
+              },
+              "display": "11/5",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.09/q12",
+      "nodeId": "FRAC-7.09",
+      "band": "exam",
+      "templateId": "FRAC-7.09/t-exam-battery",
+      "kind": "word",
+      "wording": "Battery packs",
+      "context": "packs-3-2-3-1-4",
+      "params": {
+        "w": 3,
+        "b": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        },
+        "b2": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": "Imagine a workshop has 3 charge units in store. Each battery pack uses 2/3 of a unit.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How many battery packs can be made? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 2/3 fit into 3, so you expected more than 3.",
+            "FRAC-7.09/s2": "You flipped 2/3 to 3/2 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 3 by 3 to get 9, then divided by 2.",
+            "FRAC-7.09/s4": "Your answer 4 1/2 is bigger than 3, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 2
+            },
+            "display": "9/2",
+            "display_sup": "9/2"
+          },
+          "accepted": [
+            "9/2",
+            "4 1/2",
+            "4.5",
+            "4.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 9
+              },
+              "display": "2/9",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "3/2",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "How many packs could be made if each pack used 1/4 of a unit?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 1/4 fit into 3, so you expected more than 3.",
+            "FRAC-7.09/s2": "You flipped 1/4 to 4/1 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 3 by 4 to get 12, then divided by 1.",
+            "FRAC-7.09/s4": "Your answer 12 is bigger than 3, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 1
+            },
+            "display": "12",
+            "display_sup": "12"
+          },
+          "accepted": [
+            "12",
+            "12.0",
+            "+12",
+            "12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 12
+              },
+              "display": "1/12",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 3
+              },
+              "display": "4/3",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.09/q13",
+      "nodeId": "FRAC-7.09",
+      "band": "exam",
+      "templateId": "FRAC-7.09/t-exam-pizza",
+      "kind": "word",
+      "wording": "Pizza slices",
+      "context": "pizza-2-3-4-5-6",
+      "params": {
+        "w": 2,
+        "b": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        },
+        "b2": {
+          "w": 0,
+          "n": 5,
+          "d": 6
+        }
+      },
+      "stem": "Imagine there are 2 pizzas and each slice is 3/4 of a pizza.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How many slices are there? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 3/4 fit into 2, so you expected more than 2.",
+            "FRAC-7.09/s2": "You flipped 3/4 to 4/3 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 2 by 4 to get 8, then divided by 3.",
+            "FRAC-7.09/s4": "Your answer 2 2/3 is bigger than 2, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 3
+            },
+            "display": "8/3",
+            "display_sup": "8/3"
+          },
+          "accepted": [
+            "8/3",
+            "2 2/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "3/2",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 8
+              },
+              "display": "3/8",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "How many slices would there be if each slice were 5/6 of a pizza?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.09/s1": "You asked how many pieces of 5/6 fit into 2, so you expected more than 2.",
+            "FRAC-7.09/s2": "You flipped 5/6 to 6/5 and changed ÷ to ×.",
+            "FRAC-7.09/s3": "You multiplied 2 by 6 to get 12, then divided by 5.",
+            "FRAC-7.09/s4": "Your answer 2 2/5 is bigger than 2, as it must be when you divide by a piece smaller than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 5
+            },
+            "display": "12/5",
+            "display_sup": "12/5"
+          },
+          "accepted": [
+            "12/5",
+            "2 2/5",
+            "2.4",
+            "2.40"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 3
+              },
+              "display": "5/3",
+              "mistakeId": "FRAC-7.09/m1",
+              "reveals": [
+                "FRAC-7.09"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 12
+              },
+              "display": "5/12",
+              "mistakeId": "FRAC-7.09/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 5
+              },
+              "display": "3/5",
+              "mistakeId": "FRAC-7.09/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "2/5",
+              "mistakeId": "FRAC-7.09/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.09/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

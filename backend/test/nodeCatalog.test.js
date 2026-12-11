@@ -47,7 +47,8 @@ test('family grouping and order: Grade 7 playable nodes grouped by family in sch
 
   assert.deepEqual(grade7.map((lesson) => lesson.nodeId), [
     'WHL-7.01', 'WHL-7.02', 'WHL-7.03', 'WHL-7.04', 'WHL-7.05', 'WHL-7.06', 'WHL-7.15',
-    'FRAC-7.02',
+    'FRAC-7.01', 'FRAC-7.02', 'FRAC-7.03', 'FRAC-7.04', 'FRAC-7.05', 'FRAC-7.06',
+    'FRAC-7.07', 'FRAC-7.08', 'FRAC-7.09', 'FRAC-7.10', 'FRAC-7.11', 'FRAC-7.12',
     'DEC-7.01', 'DEC-7.02', 'DEC-7.03', 'DEC-7.04', 'DEC-7.05'
   ]);
   assert.deepEqual(grade7.map((lesson) => lesson.familyName), [
@@ -58,6 +59,17 @@ test('family grouping and order: Grade 7 playable nodes grouped by family in sch
     'Whole numbers and factors',
     'Whole numbers and factors',
     'Whole numbers and factors',
+    'Fractions',
+    'Fractions',
+    'Fractions',
+    'Fractions',
+    'Fractions',
+    'Fractions',
+    'Fractions',
+    'Fractions',
+    'Fractions',
+    'Fractions',
+    'Fractions',
     'Fractions',
     'Decimals',
     'Decimals',
@@ -72,7 +84,7 @@ test('playable-only: grades 8 and 9 list only nodes with a lesson', async () => 
 
   assert.deepEqual(catalog.lessons.filter((lesson) => lesson.grade === '8').map((lesson) => lesson.nodeId), [
     'INT-8.01', 'INT-8.02', 'INT-8.03', 'INT-8.04',
-    'FRAC-8.01', 'FRAC-8.02',
+    'FRAC-8.01', 'FRAC-8.02', 'FRAC-8.03',
     'DEC-8.01', 'DEC-8.02', 'DEC-8.03', 'DEC-8.04', 'DEC-8.05', 'DEC-8.06', 'DEC-8.07',
     'RATIO-8.05'
   ]);
@@ -85,10 +97,10 @@ test('playable-only: grades 8 and 9 list only nodes with a lesson', async () => 
 });
 
 test('hard-vs-soft warning: only playable hard prerequisites warn; soft links never do', () => {
-  // FRAC-7.02's hard prereqs are FRAC-7.01 (no lesson yet) and WHL-7.15 (playable).
-  // Only the playable one is returned.
+  // FRAC-7.02's hard prereqs are FRAC-7.01 and WHL-7.15, both playable today,
+  // so both are returned when neither is Learned.
   const hard = unlearnedHardPrerequisites('FRAC-7.02', {});
-  assert.deepEqual(hard.map((prereq) => prereq.nodeId), ['WHL-7.15']);
+  assert.deepEqual(hard.map((prereq) => prereq.nodeId), ['FRAC-7.01', 'WHL-7.15']);
 
   // FRAC-7.01 has a hard root prerequisite (not playable) and a soft link from
   // WHL-7.15 (playable). Neither warns: roots are not playable, soft is not hard.
@@ -97,7 +109,7 @@ test('hard-vs-soft warning: only playable hard prerequisites warn; soft links ne
 });
 
 test('a learned hard prerequisite does not warn', () => {
-  const levels = { 'WHL-7.15': { level: 1 } };
+  const levels = { 'FRAC-7.01': { level: 1 }, 'WHL-7.15': { level: 1 } };
   assert.deepEqual(unlearnedHardPrerequisites('FRAC-7.02', levels), []);
 });
 

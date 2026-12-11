@@ -1,0 +1,282 @@
+===== FRAC-7.01
+-- I do
+**Example A (plain): Which is bigger, 2/3 or 5/8?**
+1. Thirds and eighths are different-sized pieces. Cut both into 24ths (LCM of 3 and 8 is 24).
+2. 2/3 = 16/24 and 5/8 = 15/24.
+3. 16 is more than 15, so 2/3 is the bigger fraction. Answer: **2/3**.
+4. ~~5/8 is bigger because 5 is more than 2 and 8 is more than 3~~ (margin note: "Eighths are smaller pieces than thirds, so 5 eighths can lose to 2 thirds. Never compare tops and bottoms of different fractions. Rewrite with the same bottom first.")
+
+**Example B (three fractions): Put 3/4, 5/6 and 7/10 in order, smallest first.**
+1. LCM of 4, 6 and 10 is 60.
+2. 3/4 = 45/60, 5/6 = 50/60, 7/10 = 42/60.
+3. Order of the tops: 42, 45, 50.
+4. So the order is **7/10, 3/4, 5/6**. Write the original fractions in the answer.
+-- check
+**Which is bigger, 2/3 or 3/5? Type the bigger fraction.** Answer: **2/3** (the code accepts any equal form, such as 10/15 or 4/6).
+- Right with no help → skip to rounds.
+- Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
+-- rounds
+- Easy: 1/2 or 3/8? (4/8 against 3/8, so 1/2). Then 2/5 or 7/10? (4/10 against 7/10, so 7/10).
+- Standard: Which is bigger, 5/6 or 7/8? (20/24 against 21/24, so 7/8). Order 2/3, 3/4, 5/8, smallest first (5/8, 2/3, 3/4).
+- Exam-style: "Imagine Wanjiru ate 3/5 of a loaf and Otieno ate 5/8 of an identical loaf. (a) Write both fractions with denominator 40. [1 mark] (b) Hence say who ate more bread. [1 mark] (c) What fraction of a loaf more did that person eat? [1 mark]" (24/40 and 25/40; Otieno; 1/40). [3 marks]
+-- contexts
+Kenya-ambitious (shares of a chapati or a loaf, portions of a farm plot, who ran more of a race), world (pizza slices, fractions of a battery charge), future/imagination (Imagine two rovers: one has used 2/3 of its battery and one has used 3/5; which needs charging first?).
+-- wordings
+"Which is bigger", "Which is smaller", "Arrange in ascending order", "Arrange in descending order", "Put in order, smallest first", "Compare using <, > or =", "Who has more", "Which is greater, 2/3 or 3/5?" (wanted: the bigger one, unwanted: the gap or the rewritten form).
+===== FRAC-7.04
+-- I do
+**Example A (plain): 3 × 1/4**
+1. Read it as 3 lots of a quarter: 1/4 + 1/4 + 1/4.
+2. Three quarters. Multiply the top: 3 × 1 = 3. The bottom stays 4.
+3. **3/4**
+4. ~~3 × 1/4 = 3/12~~ (margin note: "3/12 is the same as 1/4. Three lots of a quarter must be more than one quarter. The pieces are still quarters, so the bottom does not change.")
+
+**Example B (word question): Imagine a jug holds 3/4 of a litre. How many litres are in 6 jugs?**
+1. 6 jugs means 6 × 3/4.
+2. Top: 6 × 3 = 18. Bottom stays 4. That gives 18/4.
+3. Simplify: 18/4 = 9/2 = 4 1/2.
+4. Answer: **4 1/2 litres**.
+5. Sense-check: 3/4 is a bit less than 1, so 6 jugs hold a bit less than 6 litres.
+-- check
+**4 × 3/8** Answer: **3/2 or 1 1/2** (the code accepts any equal form, such as 12/8).
+- Right with no help → skip to rounds.
+- Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
+-- rounds
+- Easy: 3 × 1/5 (3/5), then 2 × 3/8 (3/4).
+- Standard: 5 × 3/10 (1 1/2), 7 × 2/3 (4 2/3).
+- Exam-style: "Imagine Achieng's water bottle holds 3/8 of a litre. (a) She fills it 4 times on a hike. How many litres is that? [2 marks] (b) On a 3-day trip she needs three times the amount in (a). How many litres is that? [2 marks]" (1 1/2 litres; 4 1/2 litres). [4 marks]
+-- contexts
+Kenya-ambitious (litres of milk in several jugs, metres of cloth for several uniforms, bags of maize flour), world (cups of flour for several cakes, laps of a track), future/imagination (Imagine a rover that travels 3/8 of a kilometre each hour for 4 hours).
+-- wordings
+"Multiply", "Find the product of", "Work out 4 times 3/8", "Find 3/8 of 4", "How many litres in 4 bottles of 3/8 litre", "Give the answer as a mixed number". Wanted vs unwanted: "3/8 of 4" and "4 × 3/8" mean the same; "3/8 more than 4" does not.
+===== FRAC-7.05
+-- I do
+**Example A (plain): 1/2 × 3/4**
+1. Read it as "half of 3/4". Draw a square cut into 4 columns, shade 3. Cut the square into 2 rows and keep one row.
+2. Tops: 1 × 3 = 3. Bottoms: 2 × 4 = 8.
+3. **3/8**
+4. ~~1/2 × 3/4 = 3/6~~ (margin note: "3/6 is 1/2. Half of a number less than 1 must be less than 1/2. The bottoms are multiplied, not added.")
+
+**Example B (word question): Imagine 3/5 of a class are girls and 2/3 of the girls walk to school. What fraction of the whole class is girls who walk?**
+1. "2/3 of 3/5" means 3/5 × 2/3.
+2. Cancel first: the 3 on the bottom of 2/3 and the 3 on the top of 3/5. That leaves 1/5 × 2/1.
+3. Tops: 1 × 2 = 2. Bottoms: 5 × 1 = 5.
+4. Answer: **2/5**. Check without cancelling: 6/15 = 2/5.
+-- check
+**3/4 × 2/5** Answer: **3/10** (the code accepts any equal form, such as 6/20).
+- Right with no help → skip to rounds.
+- Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
+-- rounds
+- Easy: 1/2 × 1/5 (1/10), then 2/3 × 1/4 (1/6).
+- Standard: 5/6 × 3/10 (1/4), 4/9 × 3/10 (2/15).
+- Exam-style: "Imagine 3/4 of Kamau's farm is planted with maize. By Friday, 2/3 of the maize part is harvested. (a) What fraction of the whole farm is harvested? [2 marks] (b) 4/5 of the harvested maize is sold. What fraction of the whole farm is that? [2 marks]" (1/2; 2/5). [4 marks]
+-- contexts
+Kenya-ambitious (part of a maize field harvested, a fraction of a class that walks to school, a share of a family plot), world (a fraction of a pizza that is vegetarian, a fraction of a playlist), future/imagination (Imagine 2/5 of a space station is lab space and 3/4 of the labs are in use).
+-- wordings
+"Multiply", "Work out", "Find the product of", "Find 2/5 of 3/4", "What fraction of the plot is ...", "Calculate 3/4 × 2/5, giving your answer in its simplest form", "Evaluate". Wanted vs unwanted: "2/5 of 3/4" (multiply) against "2/5 more than 3/4" (add).
+===== FRAC-7.06
+-- I do
+**Example A (plain): 1 1/2 × 2 1/3**
+1. 1 1/2 = 3/2 and 2 1/3 = 7/3.
+2. 3/2 × 7/3: cancel the 3s, leaving 1/2 × 7/1 = 7/2. (Without cancelling: 21/6 = 7/2.)
+3. 7/2 = **3 1/2**
+4. ~~1 1/2 × 2 1/3 = 2 1/6~~ (margin note: "You have more than 1 lot of 2 1/3, so the answer must be bigger than 2 1/3. 2 1/6 is smaller. Multiplying wholes and fractions separately misses the cross parts.")
+
+**Example B (word question): Imagine a plot is 2 1/4 m long and 1 2/3 m wide. What is its area?**
+1. Area = length × width = 2 1/4 × 1 2/3.
+2. 2 1/4 = 9/4 and 1 2/3 = 5/3.
+3. 9/4 × 5/3: cancel 9 and 3 to get 3/4 × 5/1 = 15/4.
+4. 15/4 = 3 3/4. Answer: **3 3/4 m²**.
+5. Sense-check: about 2 × 2 = 4, a little less. 3 3/4 fits.
+-- check
+**2 1/2 × 1 1/3** Answer: **10/3 or 3 1/3** (the code accepts any equal form, such as 20/6).
+- Right with no help → skip to rounds.
+- Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
+-- rounds
+- Easy: 1 1/2 × 2 (3), then 1 1/2 × 1 1/2 (2 1/4).
+- Standard: 2 1/3 × 1 1/4 (2 11/12), 3 1/2 × 2 2/7 (8).
+- Exam-style: "Imagine a rectangular garden is 3 1/3 m long and 2 1/4 m wide. (a) Work out its area. [2 marks] (b) Each square metre needs 1 1/2 kg of fertiliser. How many kilograms are needed for the whole garden? [2 marks]" (7 1/2 m²; 11 1/4 kg). [4 marks]
+-- contexts
+Kenya-ambitious (area of a garden or plot, cloth for several uniforms, kilograms of fertiliser for a field), world (cups of flour in a scaled-up recipe), future/imagination (Imagine a solar panel 2 1/2 m by 1 1/3 m on a rover).
+-- wordings
+"Multiply", "Find the product of", "Work out", "Find the area of a rectangle 2 1/2 m by 1 1/3 m", "Calculate, giving your answer as a mixed number", "Find 1 1/3 of 2 1/2". Wanted vs unwanted: "1 1/3 of 2 1/2" (multiply) against "1 1/3 more than 2 1/2" (add).
+===== FRAC-7.07
+-- I do
+**Example A (plain): Find the reciprocal of 2/3.**
+1. Swap the top and the bottom: 3/2.
+2. Check by multiplying: 2/3 × 3/2 = 6/6 = **1**. So the reciprocal of 2/3 is **3/2**.
+3. ~~reciprocal of 2/3 = 2/3~~ (margin note: "2/3 × 2/3 = 4/9, and 4/9 is not 1. A reciprocal must multiply with the number to give exactly 1.")
+
+**Example B (whole number and unit fraction): Find the reciprocal of 5, then of 1/4.**
+1. Write 5 as 5/1. Swap: **1/5**. Check: 5 × 1/5 = 1.
+2. Swap 1/4: 4/1, which is just **4**. Check: 1/4 × 4 = 1.
+3. Notice: a whole number's reciprocal is a small fraction, and a small unit fraction's reciprocal is a big whole number.
+-- check
+**Write the reciprocal of 3/8.** Answer: **8/3** (code accepts any equal form, for example 2 2/3). Fractions are typed as a/b.
+- Right with no help → skip to You do rounds.
+- Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
+-- rounds
+Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
+- Easy: reciprocal of 1/2 (2), reciprocal of 3/4 (4/3).
+- Standard: reciprocal of 5/8 (8/5), of 12 (1/12), of 1/7 (7).
+- Exam-style: "(a) Write down the reciprocal of 3/5. [1 mark] (b) Work out 3/5 multiplied by your answer to (a). [1 mark] (c) Hence write down the reciprocal of 5/3. [1 mark]" (5/3; 1; 3/5). [3 marks]
+-- contexts
+Kenya-ambitious (one mandazi shared into 4, so each share is 1/4 and four shares make 1), world (a gear that turns 3 times for every 8 turns of another), future/imagination (a rover scaling a map by 3/8 and then needing the scale that undoes it).
+-- wordings
+"Find the reciprocal of", "Write down the multiplicative inverse of", "What do you multiply 3/8 by to get 1?", "Invert the fraction", "Write 5 as a fraction, then give its reciprocal".
+===== FRAC-7.08
+-- I do
+**Example A (plain): 3/4 ÷ 2**
+1. Picture a bar showing 3/4. Share it into 2 equal parts. Each part is smaller than 3/4.
+2. Write 2 as 2/1. Flip the second number: 1/2. Change ÷ to ×.
+3. 3/4 × 1/2 = 3/8. So 3/4 ÷ 2 = **3/8**.
+4. ~~3/4 ÷ 2 = 4/3 × 2 = 8/3~~ (margin note: "8/3 is more than 2, but sharing 3/4 into 2 parts must give less than 3/4. Flip the number you divide by, not the first one.")
+
+**Example B (mixed number): 2 1/4 ÷ 3**
+1. Turn the mixed number into an improper fraction: 2 1/4 = 9/4.
+2. 9/4 ÷ 3 = 9/4 × 1/3 = 9/12.
+3. Simplify: 9/12 = **3/4**.
+4. Check by multiplying back: 3/4 × 3 = 9/4 = 2 1/4. It matches.
+-- check
+**5/6 ÷ 4** Answer: **5/24** (code accepts any equal form). Fractions are typed as a/b.
+- Right with no help → skip to You do rounds.
+- Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
+-- rounds
+Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
+- Easy: 1/2 ÷ 2 (1/4), then 3/4 ÷ 3 (1/4).
+- Standard: 5/6 ÷ 5 (1/6), 3/8 ÷ 6 (1/16), 1 1/2 ÷ 4 (3/8).
+- Exam-style: "Wanjiru has 3/4 of a litre of milk. (a) She shares it equally into 6 cups. How much milk is in each cup? [2 marks] (b) She drinks 2 cups. How much milk does she drink? [1 mark] (c) How much milk is left? [1 mark]" (1/8 litre; 1/4 litre; 1/2 litre). [4 marks]
+-- contexts
+Kenya-ambitious (sharing 3/4 of a litre of milk into cups, cutting a 2/3 m ribbon into equal pieces), world (pizza left over, split between friends), future/imagination (a rover battery charge shared equally across 5 tools).
+-- wordings
+"Divide", "Share 5/6 equally among 4", "Find 5/6 divided by 4", "Each of 4 people gets an equal part of 5/6, how much is that?", "Work out one quarter of 5/6", "Give your answer in its simplest form".
+===== FRAC-7.09
+-- I do
+**Example A (plain): 3 ÷ 1/2**
+1. Ask: how many halves fit into 3 wholes? Each whole holds 2 halves, so 3 wholes hold 6.
+2. As a rule: flip the 1/2 to 2/1 and multiply: 3 × 2 = **6**.
+3. Sense-check: the answer is bigger than 3, as it should be.
+4. ~~3 ÷ 1/2 = 3 × 1/2 = 1 1/2~~ (margin note: "Each whole has 2 halves, so 3 wholes must give more than 3. 1 1/2 is smaller than 3. Flip the 1/2 before multiplying.")
+
+**Example B (word question): Imagine 4 litres of juice are poured into cups that each hold 2/3 litre. How many cups can be filled?**
+1. The question asks: how many 2/3 fit into 4? That is 4 ÷ 2/3.
+2. Flip 2/3 to 3/2: 4 × 3/2 = 12/2.
+3. 12/2 = **6 cups**.
+4. Check: 6 cups × 2/3 litre = 4 litres. It matches.
+-- check
+**6 ÷ 2/3** Answer: **9** (code accepts any equal form, for example 9/1). Fractions are typed as a/b.
+- Right with no help → skip to You do rounds.
+- Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
+-- rounds
+Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
+- Easy: 2 ÷ 1/3 (6), 4 ÷ 1/2 (8).
+- Standard: 6 ÷ 3/4 (8), 10 ÷ 2/5 (25), 5 ÷ 3/4 (6 2/3).
+- Exam-style: "A tailor has 6 m of cloth. (a) How many pieces, each 3/4 m long, can be cut from it? [2 marks] (b) Imagine each piece is sold for KSh 30. How much money is that for all the pieces in (a)? [1 mark] (c) The tailor needs 10 pieces in all. How many metres of cloth are still needed? [2 marks]" (8 pieces; KSh 240; 2 more pieces, so 1 1/2 m). [5 marks]
+-- contexts
+Kenya-ambitious (cutting rope or cloth into equal lengths, filling cups from a jerrycan), world (slices of pizza from whole pizzas), future/imagination (battery packs that each use 2/3 of a charge unit).
+-- wordings
+"Divide", "How many pieces of ... can be cut from ...", "How many times does 2/3 go into 6?", "How many cups of 2/3 litre fill 6 litres?", "Share 6 into portions of 2/3", "Find the number of ... that can be made".
+===== FRAC-7.10
+-- I do
+**Example A (plain): 2/3 ÷ 1/4**
+1. Ask: how many quarters fit into 2/3? Quarters are small, so many fit. The answer should be more than 1.
+2. Keep 2/3. Flip 1/4 to 4/1. Change ÷ to ×: 2/3 × 4 = 8/3.
+3. 8/3 = **2 2/3**.
+4. ~~2/3 ÷ 1/4 = 2/3 × 1/4 = 2/12 = 1/6~~ (margin note: "1/6 is smaller than 2/3, but quarters are small pieces, so lots of them fit into 2/3. The answer must be bigger than 1. Flip the second fraction.")
+
+**Example B (cancel first): 5/6 ÷ 10/21**
+1. Keep 5/6. Flip 10/21 to 21/10. Multiply: 5/6 × 21/10.
+2. Cancel before multiplying: 5 and 10 share 5 (1 and 2). 21 and 6 share 3 (7 and 2).
+3. 1/2 × 7/2 = 7/4 = **1 3/4**.
+4. Check: 7/4 × 10/21 = 5/6. It matches the start.
+-- check
+**3/4 ÷ 2/5** Answer: **15/8 or 1 7/8** (code accepts any equal form). Fractions are typed as a/b, mixed numbers like 1 7/8.
+- Right with no help → skip to You do rounds.
+- Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
+-- rounds
+Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
+- Easy: 1/2 ÷ 1/4 (2), 3/4 ÷ 1/4 (3).
+- Standard: 2/3 ÷ 4/9 (1 1/2), 5/8 ÷ 3/4 (5/6).
+- Exam-style: "Imagine Wafula has 5/6 kg of sugar. (a) He packs it into small bags that each hold 1/12 kg. How many bags does he fill? [2 marks] (b) Imagine he sells each bag for KSh 15. How much does he get for all the bags in (a)? [1 mark] (c) He gives 3 of the bags to a neighbour. What fraction of his sugar is that? [2 marks]" (10 bags; KSh 150; 3 bags = 1/4 kg, and 1/4 ÷ 5/6 = 3/10). [5 marks]
+-- contexts
+Kenya-ambitious (small bags from a sack of sugar or rice, cups from a jug), world (portions from a leftover cake), future/imagination (a rover that uses 2/5 of a charge for each task, starting with 3/4 of a charge).
+-- wordings
+"Divide", "Work out", "How many 2/5 are in 3/4?", "Share 3/4 into portions of 2/5", "Find the number of ... of size 2/5 that can be taken from 3/4", "Simplify", "Give your answer as a mixed number".
+===== FRAC-7.11
+-- I do
+**Example A (plain): 1 1/2 ÷ 3/4**
+1. Turn the mixed number into a fraction: 1 1/2 = 3/2.
+2. Keep 3/2, flip 3/4 to 4/3, change ÷ to ×: 3/2 × 4/3 = 12/6.
+3. 12/6 = **2**.
+4. ~~1 1/2 ÷ 3/4 = 3/2 × 3/4 = 9/8 = 1 1/8~~ (margin note: "Two lots of 3/4 make 3/4 + 3/4 = 1 1/2, so 3/4 fits into 1 1/2 twice. The answer must be 2, not 1 1/8. Flip the second fraction.")
+
+**Example B (two mixed numbers): 2 1/4 ÷ 1 1/2**
+1. 2 1/4 = 9/4 and 1 1/2 = 3/2.
+2. 9/4 ÷ 3/2 = 9/4 × 2/3 = 18/12.
+3. 18/12 = 3/2 = **1 1/2**.
+4. Check: 1 1/2 × 1 1/2 = 3/2 × 3/2 = 9/4 = 2 1/4. It matches.
+-- check
+**2 1/3 ÷ 1 3/4** Answer: **4/3 or 1 1/3** (code accepts any equal form). Mixed numbers are typed like 1 1/3, fractions as a/b.
+- Right with no help → skip to You do rounds.
+- Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
+-- rounds
+Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
+- Easy: 1 1/2 ÷ 1/2 (3), 1 1/2 ÷ 3 (1/2).
+- Standard: 2 1/2 ÷ 3/4 (3 1/3), 5 1/4 ÷ 1 1/2 (3 1/2).
+- Exam-style: "A jug holds 4 1/2 litres of juice. Each cup holds 3/4 litre. (a) Write 4 1/2 as an improper fraction. [1 mark] (b) Use your answer to (a) to work out how many cups can be filled. [2 marks] (c) Imagine each cup is sold for KSh 20. How much money is that for all the cups in (b)? [1 mark]" (9/2; 6 cups; KSh 120). [4 marks]
+-- contexts
+Kenya-ambitious (cups from a jug of juice, lengths of fencing wire cut from a roll), world (bus trips needed to cover a distance), future/imagination (hours of rover power divided into equal work shifts).
+-- wordings
+"Divide", "Work out", "How many pieces of 1 3/4 are in 2 1/3?", "Share 4 1/2 litres into cups of 3/4 litre", "Find the number of ... that can be filled", "Give your answer as a mixed number", "Simplify".
+===== FRAC-7.12
+-- I do
+**Example A (plain): Find the common difference and the next term of 1/3, 5/6, 4/3, ...**
+1. A sequence goes up (or down) by the same amount each time. Find it: 5/6 - 1/3. Common bottom 6: 5/6 - 2/6 = 3/6 = 1/2.
+2. Check the next pair: 4/3 - 5/6 = 8/6 - 5/6 = 3/6 = 1/2. Same, so the difference is **1/2**.
+3. Next term = 4/3 + 1/2 = 8/6 + 3/6 = 11/6 = **1 5/6**.
+4. ~~5/6 - 1/3 = (5 - 1)/(6 - 3) = 4/3~~ (margin note: "The terms only grow a little, from 1/3 to 5/6. A difference of 4/3 would give 1/3 + 4/3 = 5/3, not 5/6. Rewrite with the same bottom first.")
+
+**Example B (mixed numbers): Find the 6th term of 3/4, 1 1/6, 1 7/12, ...**
+1. Difference: 1 1/6 - 3/4. Common bottom 12: 1 1/6 = 1 2/12 = 14/12, and 3/4 = 9/12. 14/12 - 9/12 = **5/12**.
+2. Check: 1 7/12 - 1 1/6 = 7/12 - 2/12 = 5/12. Same.
+3. Keep adding 5/12: 4th term 1 7/12 + 5/12 = 2. 5th term 2 + 5/12 = 2 5/12. 6th term 2 5/12 + 5/12 = 2 10/12 = **2 5/6**.
+4. Shortcut check: 6th term = first term + 5 steps of 5/12 = 3/4 + 25/12 = 9/12 + 25/12 = 34/12 = 2 5/6.
+-- check
+**Find the 4th term of the sequence 1/2, 5/6, 7/6, ...** Answer: **3/2 or 1 1/2** (difference 1/3; 7/6 + 1/3 = 7/6 + 2/6 = 9/6). The code accepts any equal form.
+- Right with no help → skip to You do rounds.
+- Wrong → show the step table, highlight the failing step from the mistake map, go to We do.
+-- rounds
+Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
+- Easy: write the next term of 1/4, 1/2, 3/4, ... (1), then of 3/5, 4/5, 1, ... (1 1/5). Same bottom throughout.
+- Standard: find the next term of 1/3, 3/4, 1 1/6, ... (1 7/12), and of 3 1/2, 2 7/8, 2 1/4, ... (1 5/8).
+- Exam-style: "The first three terms of a sequence are 1/2, 5/4, 2. (a) Work out the common difference. [2 marks] (b) Use your answer to (a) to find the 4th term and the 5th term. [2 marks] (c) Work out the sum of the 4th term and the 5th term. [2 marks]" (3/4; 2 3/4 and 3 1/2; 6 1/4). [6 marks]
+-- contexts
+Kenya-ambitious (Imagine a maize shoot growing the same fraction of a metre each week, or a water tank filling in equal fractions), world (stacking shelves, a bus climbing a hill in equal stages), future (Imagine a rover battery dropping by the same fraction every hour).
+-- wordings
+"Find the next term", "Write down the 4th term", "Find the common difference", "The terms increase by the same amount; find ...", "Continue the sequence", "Hence find the sum of the 4th and 5th terms".
+===== FRAC-8.03
+-- I do
+**Example A (plain): Work out 2/3 × (1/2 + 1/4).**
+1. Brackets first. Common bottom 4: 1/2 + 1/4 = 2/4 + 1/4 = 3/4.
+2. Now the sum is 2/3 × 3/4 = 6/12 = **1/2**.
+3. Sense-check: 2/3 of something smaller than 1 must be smaller than 2/3. 1/2 is.
+4. ~~2/3 × 1/2 + 1/4 = 1/3 + 1/4 = 7/12~~ (margin note: "The brackets say add first. 1/2 + 1/4 is 3/4, and 2/3 of 3/4 is 1/2. Your 7/12 is too big, so the brackets were ignored.")
+
+**Example B (word question, mixed numbers): Imagine Wanjiru has 5 1/2 m of ribbon. She uses 1 1/4 m for one gift and 3/4 m for another. She cuts the rest into pieces of 1/2 m. How many pieces?**
+1. Write the story as a sum, with brackets for what is used: (5 1/2 - (1 1/4 + 3/4)) ÷ 1/2.
+2. Inner bracket: 1 1/4 + 3/4 = 2. Outer bracket: 5 1/2 - 2 = 3 1/2.
+3. Divide: 3 1/2 ÷ 1/2 = 7/2 × 2/1 = **7 pieces**.
+4. Check: 7 pieces of 1/2 m is 3 1/2 m. Add the 2 m used: 5 1/2 m. It matches.
+-- check
+**Work out (3 1/2 - 1 1/4) ÷ 3/4.** Answer: **3** (3 1/2 - 1 1/4 = 2 1/4 = 9/4; 9/4 ÷ 3/4 = 3). The code accepts "3" only.
+- Right with no help → skip to You do rounds.
+- Wrong → show the step table, highlight the failing step from the mistake map, go to We do.
+-- rounds
+Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
+- Easy: (1/2 + 1/4) × 2 (1 1/2), then 3 × (1/2 - 1/3) (1/2).
+- Standard: (2 1/2 + 1 1/4) ÷ 5/8 (6), then 1 1/2 × (3 1/3 - 2/3) (4).
+- Exam-style: "Imagine a farmer has 8 1/2 hectares. He plants maize on 3 1/4 hectares and beans on 1 3/4 hectares. (a) Find the total area planted. [2 marks] (b) Find the area left. [2 marks] (c) The rest is divided into plots of 1 3/4 hectares. How many plots? [2 marks]" (5 hectares; 3 1/2 hectares; 2 plots). [6 marks]
+-- contexts
+Kenya-ambitious (Imagine a farmer with plots, ribbon cut for gifts, a water tank shared into buckets), world (a recipe scaled up or down, a fuel tank used on two trips), future (Imagine a rover with a battery used in two missions, then shared among tools).
+-- wordings
+"Work out", "Evaluate", "Find the value of", "Calculate, giving your answer as a mixed number", "How many ... can be made", "How much is left", "Hence, or otherwise, find ...".

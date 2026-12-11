@@ -1,0 +1,1699 @@
+{
+  "nodeId": "FRAC-7.05",
+  "seed": 3000824774,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "FRAC-7.05/s1",
+    "FRAC-7.05/s2",
+    "FRAC-7.05/s3",
+    "FRAC-7.05/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "FRAC-7.05/m1",
+      "did": "found a common bottom and added instead of multiplying",
+      "step": "FRAC-7.05/s1",
+      "reveals": [
+        "FRAC-7.04"
+      ],
+      "feedback": "A part of a fraction must be smaller than the fraction you started with. Did you add or multiply? Times does not need a common bottom."
+    },
+    {
+      "id": "FRAC-7.05/m2",
+      "did": "multiplied the tops but kept one bottom",
+      "step": "FRAC-7.05/s2",
+      "reveals": [
+        "FRAC-7.05"
+      ],
+      "feedback": "Quarters and fifths together make smaller pieces, not quarters. What do you do with both bottoms?"
+    },
+    {
+      "id": "FRAC-7.05/m3",
+      "did": "multiplied the tops but added the bottoms",
+      "step": "FRAC-7.05/s2",
+      "reveals": [
+        "FRAC-7.05"
+      ],
+      "feedback": "Picture the grid: 4 columns and 5 rows make how many small boxes? Adding the bottoms gives the wrong count."
+    },
+    {
+      "id": "FRAC-7.05/m4",
+      "did": "flipped the second fraction and multiplied, as if dividing",
+      "step": "FRAC-7.05/s1",
+      "reveals": [
+        "FRAC-7.05"
+      ],
+      "feedback": "Flipping is for dividing. The sign here is times, so the second fraction stays as it is."
+    }
+  ],
+  "questions": [
+    {
+      "id": "FRAC-7.05/q01",
+      "nodeId": "FRAC-7.05",
+      "band": "easy",
+      "templateId": "FRAC-7.05/t-easy-half-of-unit",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 5
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 1/2 × 1/5. Type the answer.",
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 1 × 1 = 1.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 2 × 5 = 10, so the new pieces are 10ths of a whole.",
+            "FRAC-7.05/s3": "The top 1 and the bottom 10 share no factor, so 1/10 is already simplest.",
+            "FRAC-7.05/s4": "The answer 1/10 is smaller than both 1/2 and 1/5, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 10
+            },
+            "display": "1/10",
+            "display_sup": "1/10"
+          },
+          "accepted": [
+            "1/10",
+            "0.1",
+            "0.10"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 10
+              },
+              "display": "7/10",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 7
+              },
+              "display": "1/7",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 2
+              },
+              "display": "5/2",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.05/q02",
+      "nodeId": "FRAC-7.05",
+      "band": "easy",
+      "templateId": "FRAC-7.05/t-easy-unit-times",
+      "kind": "plain",
+      "wording": "Multiply",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Multiply 2/3 by 1/4. Type the answer.",
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 2 × 1 = 2.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 4 = 12, so the new pieces are 12ths of a whole.",
+            "FRAC-7.05/s3": "You cancelled 2: 2/12 = 1/6.",
+            "FRAC-7.05/s4": "The answer 1/6 is smaller than both 2/3 and 1/4, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 6
+            },
+            "display": "1/6",
+            "display_sup": "1/6"
+          },
+          "accepted": [
+            "1/6"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 12
+              },
+              "display": "11/12",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 7
+              },
+              "display": "2/7",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 3
+              },
+              "display": "8/3",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.05/q03",
+      "nodeId": "FRAC-7.05",
+      "band": "easy",
+      "templateId": "FRAC-7.05/t-easy-of-simple",
+      "kind": "plain",
+      "wording": "Find the fraction of the fraction",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 3
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 5
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find 1/3 of 1/5. Type the answer.",
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 1 × 1 = 1.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 5 = 15, so the new pieces are 15ths of a whole.",
+            "FRAC-7.05/s3": "The top 1 and the bottom 15 share no factor, so 1/15 is already simplest.",
+            "FRAC-7.05/s4": "The answer 1/15 is smaller than both 1/3 and 1/5, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 15
+            },
+            "display": "1/15",
+            "display_sup": "1/15"
+          },
+          "accepted": [
+            "1/15"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 15
+              },
+              "display": "8/15",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 8
+              },
+              "display": "1/8",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 3
+              },
+              "display": "5/3",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.05/q04",
+      "nodeId": "FRAC-7.05",
+      "band": "easy",
+      "templateId": "FRAC-7.05/t-easy-class-word",
+      "kind": "word",
+      "wording": "What fraction of the class",
+      "context": "class-12-13",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 3
+        }
+      },
+      "stem": "Imagine 1/2 of a class walks to school and 1/3 of those walkers are in Form 1.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What fraction of the whole class are Form 1 learners who walk? Type the answer.",
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 1 × 1 = 1.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 2 × 3 = 6, so the new pieces are 6ths of a whole.",
+            "FRAC-7.05/s3": "The top 1 and the bottom 6 share no factor, so 1/6 is already simplest.",
+            "FRAC-7.05/s4": "The answer 1/6 is smaller than both 1/2 and 1/3, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 6
+            },
+            "display": "1/6",
+            "display_sup": "1/6"
+          },
+          "accepted": [
+            "1/6"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 6
+              },
+              "display": "5/6",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "1/5",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "3/2",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.05/q05",
+      "nodeId": "FRAC-7.05",
+      "band": "standard",
+      "templateId": "FRAC-7.05/t-std-cancel-first",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 6
+        },
+        "b": {
+          "w": 0,
+          "n": 8,
+          "d": 9
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 1/6 × 8/9. Cancel a common factor first, then type the answer.",
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 1 × 8 = 8.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 6 × 9 = 54, so the new pieces are 54ths of a whole.",
+            "FRAC-7.05/s3": "You cancelled 2: 8/54 = 4/27.",
+            "FRAC-7.05/s4": "The answer 4/27 is smaller than both 1/6 and 8/9, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 27
+            },
+            "display": "4/27",
+            "display_sup": "4/27"
+          },
+          "accepted": [
+            "4/27"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 18
+              },
+              "display": "19/18",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 3
+              },
+              "display": "4/3",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 15
+              },
+              "display": "8/15",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 16
+              },
+              "display": "3/16",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.05/q06",
+      "nodeId": "FRAC-7.05",
+      "band": "standard",
+      "templateId": "FRAC-7.05/t-std-plain",
+      "kind": "plain",
+      "wording": "Multiply",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 5
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Multiply 3/4 by 1/5. Give your answer in its simplest form.",
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 3 × 1 = 3.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 4 × 5 = 20, so the new pieces are 20ths of a whole.",
+            "FRAC-7.05/s3": "The top 3 and the bottom 20 share no factor, so 3/20 is already simplest.",
+            "FRAC-7.05/s4": "The answer 3/20 is smaller than both 3/4 and 1/5, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 20
+            },
+            "display": "3/20",
+            "display_sup": "3/20"
+          },
+          "accepted": [
+            "3/20",
+            "0.15",
+            "0.150"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 20
+              },
+              "display": "19/20",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 4
+              },
+              "display": "15/4",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.05/q07",
+      "nodeId": "FRAC-7.05",
+      "band": "standard",
+      "templateId": "FRAC-7.05/t-std-maize-word",
+      "kind": "word",
+      "wording": "What fraction of the farm",
+      "context": "maize-710-512",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 7,
+          "d": 10
+        },
+        "b": {
+          "w": 0,
+          "n": 5,
+          "d": 12
+        }
+      },
+      "stem": "Imagine 7/10 of Kamau's farm is planted with maize. By Friday, 5/12 of the maize part has been harvested.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What fraction of the whole farm has been harvested? Type the answer.",
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 7 × 5 = 35.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 10 × 12 = 120, so the new pieces are 120ths of a whole.",
+            "FRAC-7.05/s3": "You cancelled 5: 35/120 = 7/24.",
+            "FRAC-7.05/s4": "The answer 7/24 is smaller than both 7/10 and 5/12, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 24
+            },
+            "display": "7/24",
+            "display_sup": "7/24"
+          },
+          "accepted": [
+            "7/24"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 67,
+                "d": 60
+              },
+              "display": "67/60",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 2
+              },
+              "display": "7/2",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 35,
+                "d": 22
+              },
+              "display": "35/22",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 42,
+                "d": 25
+              },
+              "display": "42/25",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.05/q08",
+      "nodeId": "FRAC-7.05",
+      "band": "standard",
+      "templateId": "FRAC-7.05/t-std-area-word",
+      "kind": "word",
+      "wording": "Find the area",
+      "context": "mat-45-34",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 4,
+          "d": 5
+        },
+        "b": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        }
+      },
+      "stem": "Imagine a small mat is 4/5 of a metre long and 3/4 of a metre wide.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is the area of the mat? Type the answer in square metres as a fraction.",
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 4 × 3 = 12.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 5 × 4 = 20, so the new pieces are 20ths of a whole.",
+            "FRAC-7.05/s3": "You cancelled 4: 12/20 = 3/5.",
+            "FRAC-7.05/s4": "The answer 3/5 is smaller than both 4/5 and 3/4, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 5
+            },
+            "display": "3/5",
+            "display_sup": "3/5"
+          },
+          "accepted": [
+            "3/5",
+            "0.6",
+            "0.60"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 31,
+                "d": 20
+              },
+              "display": "31/20",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 5
+              },
+              "display": "12/5",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 3
+              },
+              "display": "4/3",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 15
+              },
+              "display": "16/15",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.05/q09",
+      "nodeId": "FRAC-7.05",
+      "band": "standard",
+      "templateId": "FRAC-7.05/t-std-part-of-part",
+      "kind": "plain",
+      "wording": "What fraction of the field",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 5,
+          "d": 12
+        },
+        "b": {
+          "w": 0,
+          "n": 4,
+          "d": 5
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is 5/12 of 4/5 of a field? Type the answer as a fraction.",
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 5 × 4 = 20.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 12 × 5 = 60, so the new pieces are 60ths of a whole.",
+            "FRAC-7.05/s3": "You cancelled 20: 20/60 = 1/3.",
+            "FRAC-7.05/s4": "The answer 1/3 is smaller than both 5/12 and 4/5, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 3
+            },
+            "display": "1/3",
+            "display_sup": "1/3"
+          },
+          "accepted": [
+            "1/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 73,
+                "d": 60
+              },
+              "display": "73/60",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 3
+              },
+              "display": "5/3",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 17
+              },
+              "display": "20/17",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 48
+              },
+              "display": "25/48",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.05/q10",
+      "nodeId": "FRAC-7.05",
+      "band": "exam",
+      "templateId": "FRAC-7.05/t-exam-farm-word",
+      "kind": "word",
+      "wording": "What fraction of the farm",
+      "context": "farm-34-23",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        },
+        "b": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        },
+        "c": {
+          "w": 0,
+          "n": 5,
+          "d": 12
+        }
+      },
+      "stem": "Imagine 3/4 of a farm is planted with maize and 2/3 of the maize part is harvested.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What fraction of the whole farm is harvested? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 3 × 2 = 6.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 4 × 3 = 12, so the new pieces are 12ths of a whole.",
+            "FRAC-7.05/s3": "You cancelled 6: 6/12 = 1/2.",
+            "FRAC-7.05/s4": "The answer 1/2 is smaller than both 3/4 and 2/3, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 2
+            },
+            "display": "1/2",
+            "display_sup": "1/2"
+          },
+          "accepted": [
+            "1/2",
+            "0.5",
+            "0.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 12
+              },
+              "display": "17/12",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "3/2",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 7
+              },
+              "display": "6/7",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 8
+              },
+              "display": "9/8",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Then 5/12 of the harvested maize is sold. What fraction of the whole farm is sold?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 1 × 5 = 5.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 2 × 12 = 24, so the new pieces are 24ths of a whole.",
+            "FRAC-7.05/s3": "The top 5 and the bottom 24 share no factor, so 5/24 is already simplest.",
+            "FRAC-7.05/s4": "The answer 5/24 is smaller than both 1/2 and 5/12, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 24
+            },
+            "display": "5/24",
+            "display_sup": "5/24"
+          },
+          "accepted": [
+            "5/24"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 12
+              },
+              "display": "11/12",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 2
+              },
+              "display": "5/2",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 14
+              },
+              "display": "5/14",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 5
+              },
+              "display": "6/5",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.05/q11",
+      "nodeId": "FRAC-7.05",
+      "band": "exam",
+      "templateId": "FRAC-7.05/t-exam-station-word",
+      "kind": "word",
+      "wording": "What fraction of the station",
+      "context": "station-23-12",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        },
+        "c": {
+          "w": 0,
+          "n": 2,
+          "d": 5
+        }
+      },
+      "stem": "Imagine 2/3 of a space station is lab space and 1/2 of the labs are in use.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What fraction of the whole station is lab space that is in use? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 2 × 1 = 2.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 2 = 6, so the new pieces are 6ths of a whole.",
+            "FRAC-7.05/s3": "You cancelled 2: 2/6 = 1/3.",
+            "FRAC-7.05/s4": "The answer 1/3 is smaller than both 2/3 and 1/2, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 3
+            },
+            "display": "1/3",
+            "display_sup": "1/3"
+          },
+          "accepted": [
+            "1/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 6
+              },
+              "display": "7/6",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "2/5",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 3
+              },
+              "display": "4/3",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Then 2/5 of the labs in use are biology labs. What fraction of the whole station is that?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 1 × 2 = 2.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 5 = 15, so the new pieces are 15ths of a whole.",
+            "FRAC-7.05/s3": "The top 2 and the bottom 15 share no factor, so 2/15 is already simplest.",
+            "FRAC-7.05/s4": "The answer 2/15 is smaller than both 1/3 and 2/5, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 15
+            },
+            "display": "2/15",
+            "display_sup": "2/15"
+          },
+          "accepted": [
+            "2/15"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 15
+              },
+              "display": "11/15",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 6
+              },
+              "display": "5/6",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.05/q12",
+      "nodeId": "FRAC-7.05",
+      "band": "exam",
+      "templateId": "FRAC-7.05/t-exam-plot-word",
+      "kind": "word",
+      "wording": "What fraction of the plot",
+      "context": "plot-23-710",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        },
+        "b": {
+          "w": 0,
+          "n": 7,
+          "d": 10
+        },
+        "c": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        }
+      },
+      "stem": "Imagine 2/3 of a family plot is farmland and 7/10 of the farmland is under maize.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What fraction of the whole plot is under maize? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 2 × 7 = 14.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 10 = 30, so the new pieces are 30ths of a whole.",
+            "FRAC-7.05/s3": "You cancelled 2: 14/30 = 7/15.",
+            "FRAC-7.05/s4": "The answer 7/15 is smaller than both 2/3 and 7/10, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 15
+            },
+            "display": "7/15",
+            "display_sup": "7/15"
+          },
+          "accepted": [
+            "7/15"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 41,
+                "d": 30
+              },
+              "display": "41/30",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 3
+              },
+              "display": "14/3",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 13
+              },
+              "display": "14/13",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 21
+              },
+              "display": "20/21",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "2/3 of the maize is sold at the market. What fraction of the whole plot is sold?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 7 × 2 = 14.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 15 × 3 = 45, so the new pieces are 45ths of a whole.",
+            "FRAC-7.05/s3": "The top 14 and the bottom 45 share no factor, so 14/45 is already simplest.",
+            "FRAC-7.05/s4": "The answer 14/45 is smaller than both 7/15 and 2/3, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 14,
+              "d": 45
+            },
+            "display": "14/45",
+            "display_sup": "14/45"
+          },
+          "accepted": [
+            "14/45"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 15
+              },
+              "display": "17/15",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 15
+              },
+              "display": "14/15",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 9
+              },
+              "display": "7/9",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 10
+              },
+              "display": "7/10",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.05/q13",
+      "nodeId": "FRAC-7.05",
+      "band": "exam",
+      "templateId": "FRAC-7.05/t-exam-cloth-word",
+      "kind": "word",
+      "wording": "What fraction of the cloth",
+      "context": "cloth-piece-512-45",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 5,
+          "d": 12
+        },
+        "b": {
+          "w": 0,
+          "n": 4,
+          "d": 5
+        },
+        "c": {
+          "w": 0,
+          "n": 2,
+          "d": 5
+        }
+      },
+      "stem": "Imagine a tailor keeps 5/12 of a roll of cloth and uses 4/5 of that piece for a uniform.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What fraction of the whole roll does the uniform use? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 5 × 4 = 20.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 12 × 5 = 60, so the new pieces are 60ths of a whole.",
+            "FRAC-7.05/s3": "You cancelled 20: 20/60 = 1/3.",
+            "FRAC-7.05/s4": "The answer 1/3 is smaller than both 5/12 and 4/5, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 3
+            },
+            "display": "1/3",
+            "display_sup": "1/3"
+          },
+          "accepted": [
+            "1/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 73,
+                "d": 60
+              },
+              "display": "73/60",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 3
+              },
+              "display": "5/3",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 17
+              },
+              "display": "20/17",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 48
+              },
+              "display": "25/48",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "2/5 of the cloth in the uniform is red. What fraction of the whole roll is red?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.05/s1": "You multiplied the tops: 1 × 2 = 2.",
+            "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 5 = 15, so the new pieces are 15ths of a whole.",
+            "FRAC-7.05/s3": "The top 2 and the bottom 15 share no factor, so 2/15 is already simplest.",
+            "FRAC-7.05/s4": "The answer 2/15 is smaller than both 1/3 and 2/5, which is what a part of a part must be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 15
+            },
+            "display": "2/15",
+            "display_sup": "2/15"
+          },
+          "accepted": [
+            "2/15"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 15
+              },
+              "display": "11/15",
+              "mistakeId": "FRAC-7.05/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.05/m2",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.05/m3",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 6
+              },
+              "display": "5/6",
+              "mistakeId": "FRAC-7.05/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.05/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

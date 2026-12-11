@@ -78,10 +78,76 @@
     "prereqTitle": null
   },
   {
+    "nodeId": "FRAC-7.01",
+    "title": "Compare fractions (unlike denominators)",
+    "prereqNodeId": "ROOT-equivalent-fractions",
+    "prereqTitle": "equivalent fractions"
+  },
+  {
     "nodeId": "FRAC-7.02",
     "title": "Add fractions and mixed numbers",
     "prereqNodeId": "FRAC-7.01",
     "prereqTitle": "Compare fractions (unlike denominators)"
+  },
+  {
+    "nodeId": "FRAC-7.03",
+    "title": "Subtract fractions and mixed numbers",
+    "prereqNodeId": "FRAC-7.02",
+    "prereqTitle": "Add fractions and mixed numbers"
+  },
+  {
+    "nodeId": "FRAC-7.04",
+    "title": "Multiply a fraction by a whole number",
+    "prereqNodeId": "ROOT-fraction-of-a-quantity",
+    "prereqTitle": "fraction of a quantity"
+  },
+  {
+    "nodeId": "FRAC-7.05",
+    "title": "Multiply a fraction by a fraction",
+    "prereqNodeId": "FRAC-7.04",
+    "prereqTitle": "Multiply a fraction by a whole number"
+  },
+  {
+    "nodeId": "FRAC-7.06",
+    "title": "Multiply mixed numbers",
+    "prereqNodeId": "FRAC-7.05",
+    "prereqTitle": "Multiply a fraction by a fraction"
+  },
+  {
+    "nodeId": "FRAC-7.07",
+    "title": "Reciprocal of a fraction",
+    "prereqNodeId": "FRAC-7.05",
+    "prereqTitle": "Multiply a fraction by a fraction"
+  },
+  {
+    "nodeId": "FRAC-7.08",
+    "title": "Divide a fraction by a whole number",
+    "prereqNodeId": "FRAC-7.07",
+    "prereqTitle": "Reciprocal of a fraction"
+  },
+  {
+    "nodeId": "FRAC-7.09",
+    "title": "Divide a whole number by a fraction",
+    "prereqNodeId": "FRAC-7.07",
+    "prereqTitle": "Reciprocal of a fraction"
+  },
+  {
+    "nodeId": "FRAC-7.10",
+    "title": "Divide a fraction by a fraction",
+    "prereqNodeId": "FRAC-7.05",
+    "prereqTitle": "Multiply a fraction by a fraction"
+  },
+  {
+    "nodeId": "FRAC-7.11",
+    "title": "Divide mixed numbers",
+    "prereqNodeId": "FRAC-7.06",
+    "prereqTitle": "Multiply mixed numbers"
+  },
+  {
+    "nodeId": "FRAC-7.12",
+    "title": "Fraction sequences",
+    "prereqNodeId": "FRAC-7.02",
+    "prereqTitle": "Add fractions and mixed numbers"
   },
   {
     "nodeId": "FRAC-8.01",
@@ -94,6 +160,12 @@
     "title": "Combined operations on fractions without brackets (order of operations)",
     "prereqNodeId": "FRAC-7.02",
     "prereqTitle": "Add fractions and mixed numbers"
+  },
+  {
+    "nodeId": "FRAC-8.03",
+    "title": "Combined operations on fractions with brackets and mixed numbers, in real life",
+    "prereqNodeId": "FRAC-7.11",
+    "prereqTitle": "Divide mixed numbers"
   },
   {
     "nodeId": "INT-8.01",

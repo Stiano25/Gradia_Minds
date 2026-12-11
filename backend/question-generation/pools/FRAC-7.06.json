@@ -1,0 +1,1466 @@
+{
+  "nodeId": "FRAC-7.06",
+  "seed": 2984047155,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "FRAC-7.06/s1",
+    "FRAC-7.06/s2",
+    "FRAC-7.06/s3",
+    "FRAC-7.06/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "FRAC-7.06/m1",
+      "did": "multiplied the whole parts and left the fractions out",
+      "step": "FRAC-7.06/s1",
+      "reveals": [
+        "FRAC-7.06"
+      ],
+      "feedback": "The answer must be bigger than either number you started with. Did yours grow? Change both to improper fractions first."
+    },
+    {
+      "id": "FRAC-7.06/m2",
+      "did": "added the whole number to the top when converting",
+      "step": "FRAC-7.06/s1",
+      "reveals": [
+        "ROOT-mixed-numbers-to-improper-fractions"
+      ],
+      "feedback": "A mixed number counts pieces of the same size. How many halves are in 2 wholes? Whole × bottom + top gives the count."
+    },
+    {
+      "id": "FRAC-7.06/m3",
+      "did": "dropped the whole part of the second number",
+      "step": "FRAC-7.06/s1",
+      "reveals": [
+        "FRAC-7.06"
+      ],
+      "feedback": "Both numbers must be changed, not just the first. How many thirds are in the second number?"
+    },
+    {
+      "id": "FRAC-7.06/m4",
+      "did": "multiplied the tops but kept one bottom",
+      "step": "FRAC-7.06/s2",
+      "reveals": [
+        "FRAC-7.05"
+      ],
+      "feedback": "That answer is far too big. Multiply the bottoms as well as the tops."
+    }
+  ],
+  "questions": [
+    {
+      "id": "FRAC-7.06/q01",
+      "nodeId": "FRAC-7.06",
+      "band": "easy",
+      "templateId": "FRAC-7.06/t-easy-mixed-times-whole",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 1,
+          "n": 1,
+          "d": 3
+        },
+        "b": {
+          "w": 4,
+          "n": 0,
+          "d": 1
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 1 1/3 × 4. Type the answer.",
+          "why": {
+            "FRAC-7.06/s1": "You changed 1 1/3 to 4/3 and 4 to 4/1.",
+            "FRAC-7.06/s2": "You multiplied the tops (4 × 4 = 16) and the bottoms (3 × 1 = 3).",
+            "FRAC-7.06/s3": "16 and 3 share no common factor, so 16/3 is already simplest.",
+            "FRAC-7.06/s4": "You wrote 16/3 as the mixed number 5 1/3 and checked it is bigger than 4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 16,
+              "d": 3
+            },
+            "display": "5 1/3",
+            "display_sup": "5 1/3"
+          },
+          "accepted": [
+            "16/3",
+            "5 1/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 3
+              },
+              "display": "2 2/3",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.06/q02",
+      "nodeId": "FRAC-7.06",
+      "band": "easy",
+      "templateId": "FRAC-7.06/t-easy-one-and-a-half",
+      "kind": "plain",
+      "wording": "Multiply",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 1,
+          "n": 1,
+          "d": 2
+        },
+        "b": {
+          "w": 1,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Multiply 1 1/2 by 1 1/4. Type the answer.",
+          "why": {
+            "FRAC-7.06/s1": "You changed 1 1/2 to 3/2 and 1 1/4 to 5/4.",
+            "FRAC-7.06/s2": "You multiplied the tops (3 × 5 = 15) and the bottoms (2 × 4 = 8).",
+            "FRAC-7.06/s3": "15 and 8 share no common factor, so 15/8 is already simplest.",
+            "FRAC-7.06/s4": "You wrote 15/8 as the mixed number 1 7/8 and checked it is bigger than 1 1/4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 8
+            },
+            "display": "1 7/8",
+            "display_sup": "1 7/8"
+          },
+          "accepted": [
+            "15/8",
+            "1 7/8",
+            "1.875",
+            "1.8750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 8
+              },
+              "display": "1 1/8",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 8
+              },
+              "display": "3/8",
+              "mistakeId": "FRAC-7.06/m3",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.06/q03",
+      "nodeId": "FRAC-7.06",
+      "band": "easy",
+      "templateId": "FRAC-7.06/t-easy-mixed-times-unit",
+      "kind": "plain",
+      "wording": "Find the product",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 1,
+          "n": 1,
+          "d": 4
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the product of 1 1/4 and 1/2. Type the answer.",
+          "why": {
+            "FRAC-7.06/s1": "You changed 1 1/4 to 5/4 and 1/2 to 1/2.",
+            "FRAC-7.06/s2": "You multiplied the tops (5 × 1 = 5) and the bottoms (4 × 2 = 8).",
+            "FRAC-7.06/s3": "5 and 8 share no common factor, so 5/8 is already simplest.",
+            "FRAC-7.06/s4": "Your answer 5/8 is less than 1 whole, so it stays a fraction, and it is smaller than both numbers you started with."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 8
+            },
+            "display": "5/8",
+            "display_sup": "5/8"
+          },
+          "accepted": [
+            "5/8",
+            "0.625",
+            "0.6250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 8
+              },
+              "display": "1/8",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 4
+              },
+              "display": "1 1/4",
+              "mistakeId": "FRAC-7.06/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.06/q04",
+      "nodeId": "FRAC-7.06",
+      "band": "easy",
+      "templateId": "FRAC-7.06/t-easy-jug-word",
+      "kind": "word",
+      "wording": "How many litres",
+      "context": "jug-2-12-3",
+      "params": {
+        "a": {
+          "w": 2,
+          "n": 1,
+          "d": 2
+        },
+        "b": {
+          "w": 3,
+          "n": 0,
+          "d": 1
+        }
+      },
+      "stem": "Imagine a jug holds 2 1/2 litres of milk.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many litres are in 3 jugs? Type the answer in litres.",
+          "why": {
+            "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 3 to 3/1.",
+            "FRAC-7.06/s2": "You multiplied the tops (5 × 3 = 15) and the bottoms (2 × 1 = 2).",
+            "FRAC-7.06/s3": "15 and 2 share no common factor, so 15/2 is already simplest.",
+            "FRAC-7.06/s4": "You wrote 15/2 as the mixed number 7 1/2 and checked it is bigger than 3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 2
+            },
+            "display": "7 1/2",
+            "display_sup": "7 1/2"
+          },
+          "accepted": [
+            "15/2",
+            "7 1/2",
+            "7.5",
+            "7.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 2
+              },
+              "display": "4 1/2",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.06/q05",
+      "nodeId": "FRAC-7.06",
+      "band": "standard",
+      "templateId": "FRAC-7.06/t-std-plain",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 1,
+          "n": 2,
+          "d": 3
+        },
+        "b": {
+          "w": 1,
+          "n": 1,
+          "d": 3
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 1 2/3 × 1 1/3. Give the answer in its simplest form.",
+          "why": {
+            "FRAC-7.06/s1": "You changed 1 2/3 to 5/3 and 1 1/3 to 4/3.",
+            "FRAC-7.06/s2": "You multiplied the tops (5 × 4 = 20) and the bottoms (3 × 3 = 9).",
+            "FRAC-7.06/s3": "20 and 9 share no common factor, so 20/9 is already simplest.",
+            "FRAC-7.06/s4": "You wrote 20/9 as the mixed number 2 2/9 and checked it is bigger than 1 1/3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 9
+            },
+            "display": "2 2/9",
+            "display_sup": "2 2/9"
+          },
+          "accepted": [
+            "20/9",
+            "2 2/9"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 9
+              },
+              "display": "1 2/9",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 9
+              },
+              "display": "5/9",
+              "mistakeId": "FRAC-7.06/m3",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.06/q06",
+      "nodeId": "FRAC-7.06",
+      "band": "standard",
+      "templateId": "FRAC-7.06/t-std-area-word",
+      "kind": "word",
+      "wording": "What is the area",
+      "context": "mat-214-113",
+      "params": {
+        "a": {
+          "w": 2,
+          "n": 1,
+          "d": 4
+        },
+        "b": {
+          "w": 1,
+          "n": 1,
+          "d": 3
+        }
+      },
+      "stem": "Imagine a mat is 2 1/4 metres long and 1 1/3 metres wide.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is the area of the mat? Type the answer in square metres.",
+          "why": {
+            "FRAC-7.06/s1": "You changed 2 1/4 to 9/4 and 1 1/3 to 4/3.",
+            "FRAC-7.06/s2": "You multiplied the tops (9 × 4 = 36) and the bottoms (4 × 3 = 12).",
+            "FRAC-7.06/s3": "You cancelled 12: 36/12 = 3/1.",
+            "FRAC-7.06/s4": "The answer came to the whole number 3, which is bigger than 1 1/3 — multiplying by more than 1 must grow."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 12
+              },
+              "display": "2 1/12",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "FRAC-7.06/m3",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.06/q07",
+      "nodeId": "FRAC-7.06",
+      "band": "standard",
+      "templateId": "FRAC-7.06/t-std-whole-times-mixed",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 6,
+          "n": 0,
+          "d": 1
+        },
+        "b": {
+          "w": 3,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 6 × 3 1/4. Type the answer.",
+          "why": {
+            "FRAC-7.06/s1": "You changed 6 to 6/1 and 3 1/4 to 13/4.",
+            "FRAC-7.06/s2": "You multiplied the tops (6 × 13 = 78) and the bottoms (1 × 4 = 4).",
+            "FRAC-7.06/s3": "You cancelled 2: 78/4 = 39/2.",
+            "FRAC-7.06/s4": "You wrote 39/2 as the mixed number 19 1/2 and checked it is bigger than 3 1/4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 39,
+              "d": 2
+            },
+            "display": "19 1/2",
+            "display_sup": "19 1/2"
+          },
+          "accepted": [
+            "39/2",
+            "19 1/2",
+            "19.5",
+            "19.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1 1/2",
+              "mistakeId": "FRAC-7.06/m3",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.06/q08",
+      "nodeId": "FRAC-7.06",
+      "band": "standard",
+      "templateId": "FRAC-7.06/t-std-vegetable-word",
+      "kind": "word",
+      "wording": "How many square metres",
+      "context": "vegetable-213-35",
+      "params": {
+        "a": {
+          "w": 2,
+          "n": 1,
+          "d": 3
+        },
+        "b": {
+          "w": 0,
+          "n": 3,
+          "d": 5
+        }
+      },
+      "stem": "Imagine a garden bed is 2 1/3 metres long and 1 metre wide, and 3/5 of it is planted with vegetables.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many square metres of the bed have vegetables? Type the answer.",
+          "why": {
+            "FRAC-7.06/s1": "You changed 2 1/3 to 7/3 and 3/5 to 3/5.",
+            "FRAC-7.06/s2": "You multiplied the tops (7 × 3 = 21) and the bottoms (3 × 5 = 15).",
+            "FRAC-7.06/s3": "You cancelled 3: 21/15 = 7/5.",
+            "FRAC-7.06/s4": "You wrote 7/5 as the mixed number 1 2/5 and checked it is bigger than 3/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 5
+            },
+            "display": "1 2/5",
+            "display_sup": "1 2/5"
+          },
+          "accepted": [
+            "7/5",
+            "1 2/5",
+            "1.4",
+            "1.40"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "1/5",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 5
+              },
+              "display": "3/5",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "FRAC-7.06/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.06/q09",
+      "nodeId": "FRAC-7.06",
+      "band": "standard",
+      "templateId": "FRAC-7.06/t-std-recipe-word",
+      "kind": "word",
+      "wording": "How many cups",
+      "context": "recipe-134-213",
+      "params": {
+        "a": {
+          "w": 1,
+          "n": 3,
+          "d": 4
+        },
+        "b": {
+          "w": 2,
+          "n": 1,
+          "d": 3
+        }
+      },
+      "stem": "Imagine a recipe uses 1 3/4 cups of flour for one cake.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many cups of flour are needed for 2 1/3 cakes? Type the answer.",
+          "why": {
+            "FRAC-7.06/s1": "You changed 1 3/4 to 7/4 and 2 1/3 to 7/3.",
+            "FRAC-7.06/s2": "You multiplied the tops (7 × 7 = 49) and the bottoms (4 × 3 = 12).",
+            "FRAC-7.06/s3": "49 and 12 share no common factor, so 49/12 is already simplest.",
+            "FRAC-7.06/s4": "You wrote 49/12 as the mixed number 4 1/12 and checked it is bigger than 2 1/3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 49,
+              "d": 12
+            },
+            "display": "4 1/12",
+            "display_sup": "4 1/12"
+          },
+          "accepted": [
+            "49/12",
+            "4 1/12"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 4
+              },
+              "display": "2 1/4",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 12
+              },
+              "display": "7/12",
+              "mistakeId": "FRAC-7.06/m3",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.06/q10",
+      "nodeId": "FRAC-7.06",
+      "band": "exam",
+      "templateId": "FRAC-7.06/t-exam-garden-word",
+      "kind": "word",
+      "wording": "How much fertiliser",
+      "context": "garden-212-134",
+      "params": {
+        "a": {
+          "w": 2,
+          "n": 1,
+          "d": 2
+        },
+        "b": {
+          "w": 1,
+          "n": 3,
+          "d": 4
+        },
+        "c": {
+          "w": 1,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": "Imagine a garden bed is 2 1/2 metres long and 1 3/4 metres wide. Each square metre needs 1 1/2 kg of fertiliser.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What is the area of the bed? Type the answer in square metres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 1 3/4 to 7/4.",
+            "FRAC-7.06/s2": "You multiplied the tops (5 × 7 = 35) and the bottoms (2 × 4 = 8).",
+            "FRAC-7.06/s3": "35 and 8 share no common factor, so 35/8 is already simplest.",
+            "FRAC-7.06/s4": "You wrote 35/8 as the mixed number 4 3/8 and checked it is bigger than 1 3/4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 35,
+              "d": 8
+            },
+            "display": "4 3/8",
+            "display_sup": "4 3/8"
+          },
+          "accepted": [
+            "35/8",
+            "4 3/8",
+            "4.375",
+            "4.3750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 8
+              },
+              "display": "2 3/8",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1 1/2",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 8
+              },
+              "display": "1 7/8",
+              "mistakeId": "FRAC-7.06/m3",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How much fertiliser is needed for the whole bed? Type the answer in kg.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.06/s1": "You changed 4 3/8 to 35/8 and 1 1/2 to 3/2.",
+            "FRAC-7.06/s2": "You multiplied the tops (35 × 3 = 105) and the bottoms (8 × 2 = 16).",
+            "FRAC-7.06/s3": "105 and 16 share no common factor, so 105/16 is already simplest.",
+            "FRAC-7.06/s4": "You wrote 105/16 as the mixed number 6 9/16 and checked it is bigger than 1 1/2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 105,
+              "d": 16
+            },
+            "display": "6 9/16",
+            "display_sup": "6 9/16"
+          },
+          "accepted": [
+            "105/16",
+            "6 9/16",
+            "6.5625",
+            "6.56250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 67,
+                "d": 16
+              },
+              "display": "4 3/16",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 8
+              },
+              "display": "7/8",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 35,
+                "d": 16
+              },
+              "display": "2 3/16",
+              "mistakeId": "FRAC-7.06/m3",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.06/q11",
+      "nodeId": "FRAC-7.06",
+      "band": "exam",
+      "templateId": "FRAC-7.06/t-exam-flour-word",
+      "kind": "word",
+      "wording": "What is the total mass",
+      "context": "flour-313-4-213",
+      "params": {
+        "a": {
+          "w": 3,
+          "n": 1,
+          "d": 3
+        },
+        "b": {
+          "w": 4,
+          "n": 0,
+          "d": 1
+        },
+        "c": {
+          "w": 2,
+          "n": 1,
+          "d": 3
+        }
+      },
+      "stem": "Imagine each bag of maize flour has a mass of 3 1/3 kg.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What is the mass of 4 bags? Type the answer in kg.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.06/s1": "You changed 3 1/3 to 10/3 and 4 to 4/1.",
+            "FRAC-7.06/s2": "You multiplied the tops (10 × 4 = 40) and the bottoms (3 × 1 = 3).",
+            "FRAC-7.06/s3": "40 and 3 share no common factor, so 40/3 is already simplest.",
+            "FRAC-7.06/s4": "You wrote 40/3 as the mixed number 13 1/3 and checked it is bigger than 4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 40,
+              "d": 3
+            },
+            "display": "13 1/3",
+            "display_sup": "13 1/3"
+          },
+          "accepted": [
+            "40/3",
+            "13 1/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 3
+              },
+              "display": "5 1/3",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "A shop instead buys 2 1/3 times the mass of those 4 bags. What mass is that? Type the answer in kg.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.06/s1": "You changed 13 1/3 to 40/3 and 2 1/3 to 7/3.",
+            "FRAC-7.06/s2": "You multiplied the tops (40 × 7 = 280) and the bottoms (3 × 3 = 9).",
+            "FRAC-7.06/s3": "280 and 9 share no common factor, so 280/9 is already simplest.",
+            "FRAC-7.06/s4": "You wrote 280/9 as the mixed number 31 1/9 and checked it is bigger than 2 1/3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 280,
+              "d": 9
+            },
+            "display": "31 1/9",
+            "display_sup": "31 1/9"
+          },
+          "accepted": [
+            "280/9",
+            "31 1/9"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 235,
+                "d": 9
+              },
+              "display": "26 1/9",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 3
+              },
+              "display": "4 2/3",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 9
+              },
+              "display": "4 4/9",
+              "mistakeId": "FRAC-7.06/m3",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.06/q12",
+      "nodeId": "FRAC-7.06",
+      "band": "exam",
+      "templateId": "FRAC-7.06/t-exam-wall-word",
+      "kind": "word",
+      "wording": "How many litres of paint",
+      "context": "wall-214-212",
+      "params": {
+        "a": {
+          "w": 2,
+          "n": 1,
+          "d": 4
+        },
+        "b": {
+          "w": 2,
+          "n": 1,
+          "d": 2
+        },
+        "c": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": "Imagine a wall is 2 1/4 metres high and 2 1/2 metres wide. Each square metre needs 1/4 litre of paint.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What is the area of the wall? Type the answer in square metres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.06/s1": "You changed 2 1/4 to 9/4 and 2 1/2 to 5/2.",
+            "FRAC-7.06/s2": "You multiplied the tops (9 × 5 = 45) and the bottoms (4 × 2 = 8).",
+            "FRAC-7.06/s3": "45 and 8 share no common factor, so 45/8 is already simplest.",
+            "FRAC-7.06/s4": "You wrote 45/8 as the mixed number 5 5/8 and checked it is bigger than 2 1/2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 45,
+              "d": 8
+            },
+            "display": "5 5/8",
+            "display_sup": "5 5/8"
+          },
+          "accepted": [
+            "45/8",
+            "5 5/8",
+            "5.625",
+            "5.6250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 33,
+                "d": 8
+              },
+              "display": "4 1/8",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 8
+              },
+              "display": "1 1/8",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 45,
+                "d": 4
+              },
+              "display": "11 1/4",
+              "mistakeId": "FRAC-7.06/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.06/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many litres of paint are needed for the wall? Type the answer in litres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.06/s1": "You changed 5 5/8 to 45/8 and 1/4 to 1/4.",
+            "FRAC-7.06/s2": "You multiplied the tops (45 × 1 = 45) and the bottoms (8 × 4 = 32).",
+            "FRAC-7.06/s3": "45 and 32 share no common factor, so 45/32 is already simplest.",
+            "FRAC-7.06/s4": "You wrote 45/32 as the mixed number 1 13/32 and checked it is bigger than 1/4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 45,
+              "d": 32
+            },
+            "display": "1 13/32",
+            "display_sup": "1 13/32"
+          },
+          "accepted": [
+            "45/32",
+            "1 13/32",
+            "1.40625",
+            "1.406250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 32
+              },
+              "display": "5/32",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 16
+              },
+              "display": "5/16",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 45,
+                "d": 8
+              },
+              "display": "5 5/8",
+              "mistakeId": "FRAC-7.06/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.06/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.06/q13",
+      "nodeId": "FRAC-7.06",
+      "band": "exam",
+      "templateId": "FRAC-7.06/t-exam-bean-word",
+      "kind": "word",
+      "wording": "How many acres",
+      "context": "bean-123-23-23",
+      "params": {
+        "a": {
+          "w": 1,
+          "n": 2,
+          "d": 3
+        },
+        "b": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        },
+        "c": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        }
+      },
+      "stem": "Imagine a farmer has 1 2/3 acres of land and plants 2/3 of it with beans.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many acres are planted with beans? Type the answer in acres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.06/s1": "You changed 1 2/3 to 5/3 and 2/3 to 2/3.",
+            "FRAC-7.06/s2": "You multiplied the tops (5 × 2 = 10) and the bottoms (3 × 3 = 9).",
+            "FRAC-7.06/s3": "10 and 9 share no common factor, so 10/9 is already simplest.",
+            "FRAC-7.06/s4": "You wrote 10/9 as the mixed number 1 1/9 and checked it is bigger than 2/3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 9
+            },
+            "display": "1 1/9",
+            "display_sup": "1 1/9"
+          },
+          "accepted": [
+            "10/9",
+            "1 1/9"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 9
+              },
+              "display": "4/9",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 3
+              },
+              "display": "3 1/3",
+              "mistakeId": "FRAC-7.06/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.06/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "The farmer also plants 2/3 of the bean land with maize. How many acres is that? Type the answer in acres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.06/s1": "You changed 1 1/9 to 10/9 and 2/3 to 2/3.",
+            "FRAC-7.06/s2": "You multiplied the tops (10 × 2 = 20) and the bottoms (9 × 3 = 27).",
+            "FRAC-7.06/s3": "20 and 27 share no common factor, so 20/27 is already simplest.",
+            "FRAC-7.06/s4": "Your answer 20/27 is less than 1 whole, so it stays a fraction, and it is smaller than both numbers you started with."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 27
+            },
+            "display": "20/27",
+            "display_sup": "20/27"
+          },
+          "accepted": [
+            "20/27"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 27
+              },
+              "display": "2/27",
+              "mistakeId": "FRAC-7.06/m1",
+              "reveals": [
+                "FRAC-7.06"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 27
+              },
+              "display": "4/27",
+              "mistakeId": "FRAC-7.06/m2",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 9
+              },
+              "display": "2 2/9",
+              "mistakeId": "FRAC-7.06/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.06/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

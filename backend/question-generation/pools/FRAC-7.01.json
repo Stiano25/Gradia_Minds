@@ -1,0 +1,1560 @@
+{
+  "nodeId": "FRAC-7.01",
+  "seed": 3067935250,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "FRAC-7.01/s1",
+    "FRAC-7.01/s2",
+    "FRAC-7.01/s3",
+    "FRAC-7.01/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "FRAC-7.01/m1",
+      "did": "compared the tops and the bottoms (3 is more than 2, 5 is more than 3) without a common bottom",
+      "step": "FRAC-7.01/s1",
+      "reveals": [
+        "ROOT-equivalent-fractions"
+      ],
+      "feedback": "Fifths and thirds are different-sized pieces. Cut both into the same size first. What do 3 and 5 both go into?"
+    },
+    {
+      "id": "FRAC-7.01/m2",
+      "did": "rewrote both correctly but picked the smaller top",
+      "step": "FRAC-7.01/s3",
+      "reveals": [
+        "FRAC-7.01"
+      ],
+      "feedback": "10/15 and 9/15: which has more pieces of the same size?"
+    },
+    {
+      "id": "FRAC-7.01/m3",
+      "did": "worked out how much bigger instead of which is bigger",
+      "step": "FRAC-7.01/s4",
+      "reveals": [
+        "FRAC-7.01"
+      ],
+      "feedback": "1/15 is the gap between them. The question asks for the bigger fraction itself."
+    },
+    {
+      "id": "FRAC-7.01/m4",
+      "did": "cross-multiplied (2 × 5) and typed the product",
+      "step": "FRAC-7.01/s4",
+      "reveals": [
+        "FRAC-7.01"
+      ],
+      "feedback": "10 is a whole number. Which fraction does the 10 belong to? Type that fraction."
+    }
+  ],
+  "questions": [
+    {
+      "id": "FRAC-7.01/q01",
+      "nodeId": "FRAC-7.01",
+      "band": "easy",
+      "templateId": "FRAC-7.01/t-easy-multiple",
+      "kind": "plain",
+      "wording": "Which is bigger",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 7,
+          "d": 10
+        },
+        "y": {
+          "w": 0,
+          "n": 1,
+          "d": 5
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which is bigger, 7/10 or 1/5? Type the bigger fraction.",
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 10 and 5 is 10.",
+            "FRAC-7.01/s3": "You compared 7/10 with 2/10: 7 is the bigger top.",
+            "FRAC-7.01/s4": "You gave the original fraction 7/10, not the rewritten 7/10."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 10
+            },
+            "display": "7/10",
+            "display_sup": "7/10"
+          },
+          "accepted": [
+            "7/10",
+            "0.7",
+            "0.70"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "1/5",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.01/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 35,
+                "d": 1
+              },
+              "display": "35",
+              "mistakeId": "FRAC-7.01/m4",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.01/q02",
+      "nodeId": "FRAC-7.01",
+      "band": "easy",
+      "templateId": "FRAC-7.01/t-easy-unit",
+      "kind": "plain",
+      "wording": "Which is smaller",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        },
+        "y": {
+          "w": 0,
+          "n": 1,
+          "d": 6
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which is smaller, 1/4 or 1/6? Type the smaller fraction.",
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 4 and 6 is 12.",
+            "FRAC-7.01/s3": "You compared 3/12 with 2/12: 2 is the smaller top.",
+            "FRAC-7.01/s4": "You gave the original fraction 1/6, not the rewritten 2/12."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 6
+            },
+            "display": "1/6",
+            "display_sup": "1/6"
+          },
+          "accepted": [
+            "1/6"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 12
+              },
+              "display": "1/12",
+              "mistakeId": "FRAC-7.01/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "FRAC-7.01/m4",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.01/q03",
+      "nodeId": "FRAC-7.01",
+      "band": "easy",
+      "templateId": "FRAC-7.01/t-easy-coprime",
+      "kind": "plain",
+      "wording": "Which is greater",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 2,
+          "d": 5
+        },
+        "y": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which is greater, 2/5 or 1/2? Type the greater fraction.",
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 5 and 2 is 10.",
+            "FRAC-7.01/s3": "You compared 4/10 with 5/10: 5 is the bigger top.",
+            "FRAC-7.01/s4": "You gave the original fraction 1/2, not the rewritten 5/10."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 2
+            },
+            "display": "1/2",
+            "display_sup": "1/2"
+          },
+          "accepted": [
+            "1/2",
+            "0.5",
+            "0.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "2/5",
+              "mistakeId": "FRAC-7.01/m1",
+              "reveals": [
+                "ROOT-equivalent-fractions"
+              ],
+              "failingStep": "FRAC-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 10
+              },
+              "display": "1/10",
+              "mistakeId": "FRAC-7.01/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "FRAC-7.01/m4",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.01/q04",
+      "nodeId": "FRAC-7.01",
+      "band": "easy",
+      "templateId": "FRAC-7.01/t-easy-loaf-word",
+      "kind": "word",
+      "wording": "Who ate more",
+      "context": "loaf-Chebet-Wekesa",
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        },
+        "y": {
+          "w": 0,
+          "n": 5,
+          "d": 12
+        },
+        "p": "Chebet",
+        "q": "Wekesa"
+      },
+      "stem": "Imagine Chebet ate 1/4 of a loaf and Wekesa ate 5/12 of an identical loaf.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Who ate more, Chebet or Wekesa? Type the bigger fraction.",
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 4 and 12 is 12.",
+            "FRAC-7.01/s3": "You compared 3/12 with 5/12: 5 is the bigger top.",
+            "FRAC-7.01/s4": "You gave the original fraction 5/12, not the rewritten 5/12."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 12
+            },
+            "display": "5/12",
+            "display_sup": "5/12"
+          },
+          "accepted": [
+            "5/12"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "FRAC-7.01/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "FRAC-7.01/m4",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.01/q05",
+      "nodeId": "FRAC-7.01",
+      "band": "standard",
+      "templateId": "FRAC-7.01/t-std-bigger",
+      "kind": "plain",
+      "wording": "Which is bigger",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 1,
+          "d": 10
+        },
+        "z": {
+          "w": 0,
+          "n": 5,
+          "d": 8
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which is bigger, 1/10 or 5/8? Type the bigger fraction.",
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 10 and 8 is 40.",
+            "FRAC-7.01/s3": "You compared 4/40 with 25/40: 25 is the bigger top.",
+            "FRAC-7.01/s4": "You gave the original fraction 5/8, not the rewritten 25/40."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 8
+            },
+            "display": "5/8",
+            "display_sup": "5/8"
+          },
+          "accepted": [
+            "5/8",
+            "0.625",
+            "0.6250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 10
+              },
+              "display": "1/10",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 40
+              },
+              "display": "21/40",
+              "mistakeId": "FRAC-7.01/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 50,
+                "d": 1
+              },
+              "display": "50",
+              "mistakeId": "FRAC-7.01/m4",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.01/q06",
+      "nodeId": "FRAC-7.01",
+      "band": "standard",
+      "templateId": "FRAC-7.01/t-std-ascending",
+      "kind": "plain",
+      "wording": "Arrange in ascending order",
+      "context": null,
+      "params": {
+        "items": [
+          {
+            "w": 0,
+            "n": 3,
+            "d": 5
+          },
+          {
+            "w": 0,
+            "n": 3,
+            "d": 4
+          },
+          {
+            "w": 0,
+            "n": 5,
+            "d": 8
+          }
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Arrange these fractions in ascending order, smallest first: 3/5, 3/4, 5/8. Type them with a comma between each.",
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 5, 4 and 8 is 40.",
+            "FRAC-7.01/s3": "You put the tops 24, 25 and 30 in order on 40ths.",
+            "FRAC-7.01/s4": "You wrote the fractions themselves, not the 40ths tops 24, 25 and 30."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 5
+                },
+                {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 8
+                },
+                {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 4
+                }
+              ]
+            },
+            "display": "3/5 and 5/8 and 3/4",
+            "display_sup": "3/5 and 5/8 and 3/4"
+          },
+          "accepted": [
+            [
+              "3/5",
+              "0.6",
+              "0.60"
+            ],
+            [
+              "5/8",
+              "0.625",
+              "0.6250"
+            ],
+            [
+              "3/4",
+              "0.75",
+              "0.750"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 4
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 8
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 5
+                  }
+                ]
+              },
+              "display": "3/4 and 5/8 and 3/5",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 8
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 5
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 4
+                  }
+                ]
+              },
+              "display": "5/8 and 3/5 and 3/4",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.01/q07",
+      "nodeId": "FRAC-7.01",
+      "band": "standard",
+      "templateId": "FRAC-7.01/t-std-descending",
+      "kind": "plain",
+      "wording": "Put in order, largest first",
+      "context": null,
+      "params": {
+        "items": [
+          {
+            "w": 0,
+            "n": 1,
+            "d": 3
+          },
+          {
+            "w": 0,
+            "n": 5,
+            "d": 6
+          },
+          {
+            "w": 0,
+            "n": 1,
+            "d": 2
+          }
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Put these fractions in order, largest first: 1/3, 5/6, 1/2. Type them with a comma between each.",
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 3, 6 and 2 is 6.",
+            "FRAC-7.01/s3": "You put the tops 5, 3 and 2 in order on 6ths.",
+            "FRAC-7.01/s4": "You wrote the fractions themselves, not the 6ths tops 5, 3 and 2."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 6
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 2
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 3
+                }
+              ]
+            },
+            "display": "5/6 and 1/2 and 1/3",
+            "display_sup": "5/6 and 1/2 and 1/3"
+          },
+          "accepted": [
+            [
+              "5/6"
+            ],
+            [
+              "1/2",
+              "0.5",
+              "0.50"
+            ],
+            [
+              "1/3"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 3
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 2
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 6
+                  }
+                ]
+              },
+              "display": "1/3 and 1/2 and 5/6",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 2
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 6
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 3
+                  }
+                ]
+              },
+              "display": "1/2 and 5/6 and 1/3",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.01/q08",
+      "nodeId": "FRAC-7.01",
+      "band": "standard",
+      "templateId": "FRAC-7.01/t-std-mixed",
+      "kind": "plain",
+      "wording": "Which is greater",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 2,
+          "n": 1,
+          "d": 2
+        },
+        "y": {
+          "w": 3,
+          "n": 3,
+          "d": 5
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which is greater, 2 1/2 or 3 3/5? Type the greater fraction.",
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 2 and 5 is 10.",
+            "FRAC-7.01/s3": "You compared 25/10 with 36/10: 36 is the bigger top.",
+            "FRAC-7.01/s4": "You gave the original fraction 3 3/5, not the rewritten 36/10."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 5
+            },
+            "display": "3 3/5",
+            "display_sup": "3 3/5"
+          },
+          "accepted": [
+            "18/5",
+            "3 3/5",
+            "3.6",
+            "3.60"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 2
+              },
+              "display": "2 1/2",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 10
+              },
+              "display": "1 1/10",
+              "mistakeId": "FRAC-7.01/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "FRAC-7.01/m4",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.01/q09",
+      "nodeId": "FRAC-7.01",
+      "band": "standard",
+      "templateId": "FRAC-7.01/t-std-share-word",
+      "kind": "word",
+      "wording": "Who has more",
+      "context": "plot-Otieno-Njoroge",
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        },
+        "y": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        },
+        "p": "Otieno",
+        "q": "Njoroge"
+      },
+      "stem": "Imagine Otieno has planted 1/4 of a plot and Njoroge has planted 2/3 of another plot, and the two plots are the same size.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Who has more planted, Otieno or Njoroge? Type the bigger fraction.",
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 4 and 3 is 12.",
+            "FRAC-7.01/s3": "You compared 3/12 with 8/12: 8 is the bigger top.",
+            "FRAC-7.01/s4": "You gave the original fraction 2/3, not the rewritten 8/12."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 3
+            },
+            "display": "2/3",
+            "display_sup": "2/3"
+          },
+          "accepted": [
+            "2/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 12
+              },
+              "display": "5/12",
+              "mistakeId": "FRAC-7.01/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "FRAC-7.01/m4",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.01/q10",
+      "nodeId": "FRAC-7.01",
+      "band": "exam",
+      "templateId": "FRAC-7.01/t-exam-loaf-three",
+      "kind": "word",
+      "wording": "Which is bigger",
+      "context": "loaf-wanjiru-otieno",
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 3,
+          "d": 5
+        },
+        "y": {
+          "w": 0,
+          "n": 5,
+          "d": 8
+        }
+      },
+      "stem": "Imagine Wanjiru ate 3/5 of a loaf and Otieno ate 5/8 of an identical loaf.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Which fraction of a loaf is bigger, 3/5 or 5/8? Type the bigger fraction.",
+          "marks": 1,
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 5 and 8 is 40.",
+            "FRAC-7.01/s3": "You compared 24/40 with 25/40: 25 is the bigger top.",
+            "FRAC-7.01/s4": "You gave the original fraction 5/8, not the rewritten 25/40."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 8
+            },
+            "display": "5/8",
+            "display_sup": "5/8"
+          },
+          "accepted": [
+            "5/8",
+            "0.625",
+            "0.6250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 5
+              },
+              "display": "3/5",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 40
+              },
+              "display": "1/40",
+              "mistakeId": "FRAC-7.01/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "FRAC-7.01/m4",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "What fraction of a loaf more did the person with the bigger share eat?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 5 and 8 is 40.",
+            "FRAC-7.01/s2": "You rewrote both over 40ths: 25/40 take away 24/40.",
+            "FRAC-7.01/s4": "You gave the gap itself, 1/40 ."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 40
+            },
+            "display": "1/40",
+            "display_sup": "1/40"
+          },
+          "accepted": [
+            "1/40",
+            "0.025",
+            "0.0250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 8
+              },
+              "display": "5/8",
+              "mistakeId": "FRAC-7.01/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.01/m4",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many fortieths is 5/8? Type the number.",
+          "marks": 1,
+          "why": {
+            "FRAC-7.01/s2": "5/8 = 25/40: multiply the top and the bottom by 5.",
+            "FRAC-7.01/s4": "The question asked for a number of 40ths, so type 25."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 1
+            },
+            "display": "25",
+            "display_sup": "25"
+          },
+          "accepted": [
+            "25",
+            "25.0",
+            "+25",
+            "25.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 1
+              },
+              "display": "13",
+              "mistakeId": "FRAC-7.01/m1",
+              "reveals": [
+                "ROOT-equivalent-fractions"
+              ],
+              "failingStep": "FRAC-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.01/q11",
+      "nodeId": "FRAC-7.01",
+      "band": "exam",
+      "templateId": "FRAC-7.01/t-exam-order-three",
+      "kind": "plain",
+      "wording": "Arrange in descending order",
+      "context": null,
+      "params": {
+        "items": [
+          {
+            "w": 0,
+            "n": 3,
+            "d": 4
+          },
+          {
+            "w": 0,
+            "n": 2,
+            "d": 3
+          },
+          {
+            "w": 0,
+            "n": 2,
+            "d": 5
+          }
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Arrange these fractions in descending order, largest first: 3/4, 2/3, 2/5. Type them with a comma between each.",
+          "marks": 3,
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 4, 3 and 5 is 60.",
+            "FRAC-7.01/s3": "You put the tops 45, 40 and 24 in order on 60ths.",
+            "FRAC-7.01/s4": "You wrote the fractions themselves, not the 60ths tops 45, 40 and 24."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 4
+                },
+                {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 3
+                },
+                {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 5
+                }
+              ]
+            },
+            "display": "3/4 and 2/3 and 2/5",
+            "display_sup": "3/4 and 2/3 and 2/5"
+          },
+          "accepted": [
+            [
+              "3/4",
+              "0.75",
+              "0.750"
+            ],
+            [
+              "2/3"
+            ],
+            [
+              "2/5",
+              "0.4",
+              "0.40"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 5
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 3
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 4
+                  }
+                ]
+              },
+              "display": "2/5 and 2/3 and 3/4",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 3
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 4
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 5
+                  }
+                ]
+              },
+              "display": "2/3 and 3/4 and 2/5",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "FRAC-7.01/q12",
+      "nodeId": "FRAC-7.01",
+      "band": "exam",
+      "templateId": "FRAC-7.01/t-exam-rover-word",
+      "kind": "word",
+      "wording": "Compare using <, > or =",
+      "context": "rover-battery-1/4-3/8",
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        },
+        "y": {
+          "w": 0,
+          "n": 3,
+          "d": 8
+        }
+      },
+      "stem": "Imagine two rovers: one has used 1/4 of its battery and the other has used 3/8 of its battery.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Which rover used more of its battery? Type the bigger fraction.",
+          "marks": 1,
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 4 and 8 is 8.",
+            "FRAC-7.01/s3": "You compared 2/8 with 3/8: 3 is the bigger top.",
+            "FRAC-7.01/s4": "You gave the original fraction 3/8, not the rewritten 3/8."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 8
+            },
+            "display": "3/8",
+            "display_sup": "3/8"
+          },
+          "accepted": [
+            "3/8",
+            "0.375",
+            "0.3750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 8
+              },
+              "display": "1/8",
+              "mistakeId": "FRAC-7.01/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "FRAC-7.01/m4",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How much more of its battery did that rover use? Give your answer as a fraction.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 4 and 8 is 8.",
+            "FRAC-7.01/s2": "You rewrote both over 8ths: 3/8 take away 2/8.",
+            "FRAC-7.01/s4": "You gave the gap itself, 1/8 ."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 8
+            },
+            "display": "1/8",
+            "display_sup": "1/8"
+          },
+          "accepted": [
+            "1/8",
+            "0.125",
+            "0.1250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 8
+              },
+              "display": "3/8",
+              "mistakeId": "FRAC-7.01/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.01/m4",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "FRAC-7.01/q13",
+      "nodeId": "FRAC-7.01",
+      "band": "exam",
+      "templateId": "FRAC-7.01/t-exam-mixed-more",
+      "kind": "plain",
+      "wording": "How much more",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 1,
+          "n": 2,
+          "d": 3
+        },
+        "y": {
+          "w": 1,
+          "n": 3,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Which is bigger, 1 2/3 or 1 3/4? Type the bigger fraction.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 3 and 4 is 12.",
+            "FRAC-7.01/s3": "You compared 20/12 with 21/12: 21 is the bigger top.",
+            "FRAC-7.01/s4": "You gave the original fraction 1 3/4, not the rewritten 21/12."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 4
+            },
+            "display": "1 3/4",
+            "display_sup": "1 3/4"
+          },
+          "accepted": [
+            "7/4",
+            "1 3/4",
+            "1.75",
+            "1.750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 3
+              },
+              "display": "1 2/3",
+              "mistakeId": "FRAC-7.01/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 12
+              },
+              "display": "1/12",
+              "mistakeId": "FRAC-7.01/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 1
+              },
+              "display": "21",
+              "mistakeId": "FRAC-7.01/m4",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How much more is the bigger one than 1 2/3? Give your answer as a fraction.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.01/s1": "The common denominator of 3 and 4 is 12.",
+            "FRAC-7.01/s2": "You rewrote both over 12ths: 21/12 take away 20/12.",
+            "FRAC-7.01/s4": "You gave the gap itself, 1/12 ."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 12
+            },
+            "display": "1/12",
+            "display_sup": "1/12"
+          },
+          "accepted": [
+            "1/12"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 4
+              },
+              "display": "1 3/4",
+              "mistakeId": "FRAC-7.01/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.01/m4",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.01/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

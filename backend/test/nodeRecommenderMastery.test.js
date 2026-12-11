@@ -35,8 +35,10 @@ test('the gap node started and not stuck is picked by Continue', async () => {
 });
 
 test('once the target is Learned the learner returns to the stuck node (continue)', async () => {
+  // FRAC-7.02's hard prereqs are FRAC-7.01 and WHL-7.15; both are Learned here.
   const summaries = {
     'FRAC-7.02': summary(0, { stuck: true }),
+    'FRAC-7.01': summary(1),
     'WHL-7.15': summary(1)
   };
   const result = await recommendNodeTask('learner-1', 7, { getSummaries: async () => summaries });
