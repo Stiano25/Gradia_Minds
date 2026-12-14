@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
-import { LgBack, LgBrand, LgPhone, useSignedInRedirect } from './LoginParts'
+import { useSignedInRedirect } from './LoginParts'
+import { AuthFrame, AxError, AxField, AxPassword } from '../auth-ui/AuthFrame'
 
 /** Screen 4: parent email + password (same login call as before). */
 export const LoginParent = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const holding = useRef(false)
@@ -50,16 +50,24 @@ export const LoginParent = () => {
   }
 
   return (
-    <LgPhone>
-      <LgBack onClick={() => navigate('/login')} />
-      <LgBrand />
-      <h1 className="lg-h1" style={{ marginTop: 14 }}>Welcome back</h1>
-      <p className="lg-sub">Sign in to see how your children are doing.</p>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <label className="lg-label" htmlFor="lg-email">Email</label>
-        <input
+    <AuthFrame
+      title="Welcome back"
+      lead="Log in to see how your learners are doing."
+      icon={5}
+      cluster={[5, 4, 6]}
+      back={{ label: 'Back', onClick: () => navigate('/login') }}
+      side={{
+        head: 'Log in as a',
+        green: 'parent',
+        text: 'See how each learner is doing, add learners and manage settings.',
+        pile: [4, 6, 5, 8, 12],
+        note: 'good to see you',
+      }}
+    >
+      <form onSubmit={handleSubmit} className="ax-form">
+        <AxField
           id="lg-email"
-          className="lg-in"
+          label="Email"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -67,31 +75,27 @@ export const LoginParent = () => {
           autoComplete="email"
           required
         />
-        <label className="lg-label" htmlFor="lg-password">Password</label>
-        <div className="lg-in-wrap">
-          <input
-            id="lg-password"
-            className="lg-in"
-            type={showPassword ? 'text' : 'password'}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter your password"
-            autoComplete="current-password"
-            required
-          />
-          <button type="button" className="lg-show" onClick={() => setShowPassword(!showPassword)}>
-            {showPassword ? 'Hide' : 'Show'}
+        <AxPassword
+          id="lg-password"
+          label="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Enter your password"
+          autoComplete="current-password"
+          required
+        />
+        <AxError message={error} />
+        <div className="ax-btns">
+          <button type="submit" className="ax-btn" disabled={loading}>
+            {loading ? 'Signing you in...' : 'Log in'}
           </button>
         </div>
-        {error && <div role="alert" className="lg-err">{error}</div>}
-        <div className="lg-sp" />
-        <button type="submit" className="lg-btn" disabled={loading} style={{ marginTop: 20 }}>
-          {loading ? 'Signing you in...' : 'Sign in'}
-        </button>
+        <div className="ax-links">
+          <span>
+            New to Gradia? <Link to="/signup" className="ax-link">Create an account</Link>
+          </span>
+        </div>
       </form>
-      <Link to="/signup" className="lg-ghost mut" style={{ marginTop: 4 }}>
-        New to Gradia? <b>Create an account</b>
-      </Link>
-    </LgPhone>
+    </AuthFrame>
   )
 }

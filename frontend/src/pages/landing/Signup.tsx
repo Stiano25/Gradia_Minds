@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
-import { Lock, Mail, Phone, User } from 'lucide-react'
-import { AuthShell, AuthField, AuthEye, AuthTick, AuthError, AuthSubmit, AuthLinks } from './ui/AuthShell'
+import { AuthFrame, AxError, AxField, AxPassword, AxTick } from '../auth-ui/AuthFrame'
 
 export const Signup = () => {
   const navigate = useNavigate()
@@ -61,106 +60,94 @@ export const Signup = () => {
     }
   }
 
-  const eye = <AuthEye shown={showPasswords} onToggle={() => setShowPasswords(!showPasswords)} />
-  const passwordType = showPasswords ? 'text' : 'password'
-
   return (
-    <AuthShell line="Let's set up your family." note="it takes two minutes" title="Create your account" wide>
-      <form onSubmit={handleSubmit} className="au-form">
-        <div className="au-grid">
-          <AuthField
-            id="name"
-            label="Full name"
-            icon={User}
-            index={1}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Mary Wanjiku"
-            autoComplete="name"
-            required
-          />
-          <AuthField
-            id="email"
-            label="Email"
-            icon={Mail}
-            index={2}
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="e.g. mary@example.com"
-            autoComplete="email"
-            required
-          />
-          <AuthField
-            id="phone"
-            label="M-Pesa phone number"
-            icon={Phone}
-            index={3}
-            type="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="e.g. 0712 345 678"
-            autoComplete="tel"
-            required
-          />
-          <AuthField
-            id="password"
-            label="Password"
-            icon={Lock}
-            index={4}
-            type={passwordType}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Create a password"
-            autoComplete="new-password"
-            trailing={eye}
-            required
-          />
-          <AuthField
-            id="confirm"
-            label="Confirm password"
-            icon={Lock}
-            index={5}
-            wide
-            type={passwordType}
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            placeholder="Repeat password"
-            autoComplete="new-password"
-            required
-          />
-        </div>
-
-        <div className="au-ticks">
-          <AuthTick checked={isAdult} onChange={setIsAdult} index={6}>
-            I am 18 or older, and I am the parent or guardian of the learners.
-          </AuthTick>
-          <AuthTick checked={acceptedPrivacy} onChange={setAcceptedPrivacy} index={7}>
-            I accept the{' '}
-            <Link to="/privacy" target="_blank" rel="noreferrer">
-              Privacy &amp; Child Data Notice
-            </Link>
-            .
-          </AuthTick>
-        </div>
-
-        <AuthError message={error} />
-
-        <AuthSubmit
-          loading={loading}
-          done={done}
-          index={8}
-          label="Create account"
-          loadingLabel="Creating your account..."
-          doneLabel="Account ready"
+    <AuthFrame
+      title="Create your account"
+      lead="You set up Gradia for your family."
+      icon={13}
+      cluster={[13, 3, 5]}
+      back={{ label: 'Log in', to: '/login' }}
+      side={{
+        head: 'Set up Gradia for',
+        green: 'your family',
+        text: 'You make the account, then set your PIN and add your learner. You choose the learner’s Gradia ID and PIN.',
+        steps: [
+          { label: 'Create your account', state: 'now' },
+          { label: 'Set your PIN', state: 'next' },
+          { label: 'Add your first learner', state: 'next' },
+        ],
+        pile: [13, 3, 2, 5, 9],
+      }}
+    >
+      <form onSubmit={handleSubmit} className="ax-form">
+        <AxField
+          id="name"
+          label="Full name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="e.g. Mary Wanjiku"
+          autoComplete="name"
+          required
         />
+        <AxField
+          id="email"
+          label="Email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="e.g. mary@example.com"
+          autoComplete="email"
+          required
+        />
+        <AxField
+          id="phone"
+          label="M-Pesa phone number"
+          type="tel"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          placeholder="e.g. 0712 345 678"
+          autoComplete="tel"
+          required
+        />
+        <AxPassword
+          id="password"
+          label="Password"
+          shown={showPasswords}
+          onToggle={() => setShowPasswords(!showPasswords)}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Create a password"
+          autoComplete="new-password"
+          required
+        />
+        <AxField
+          id="confirm"
+          label="Confirm password"
+          type={showPasswords ? 'text' : 'password'}
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          placeholder="Repeat password"
+          autoComplete="new-password"
+          required
+        />
+        <AxTick checked={isAdult} onChange={setIsAdult}>
+          I am 18 or older, and I am the parent or guardian of the learners.
+        </AxTick>
+        <AxTick checked={acceptedPrivacy} onChange={setAcceptedPrivacy}>
+          I accept the{' '}
+          <Link to="/privacy" target="_blank" rel="noreferrer">
+            Privacy &amp; Child Data Notice
+          </Link>
+          .
+        </AxTick>
+        <AxError message={error} />
+        <div className="ax-btns">
+          <button type="submit" className="ax-btn" disabled={loading || done}>
+            {done ? 'Account ready' : loading ? 'Creating your account...' : 'Create account'}
+          </button>
+        </div>
       </form>
-
-      <AuthLinks index={9}>
-        Already have an account?{' '}
-        <Link to="/login">Back to log in</Link>
-      </AuthLinks>
-    </AuthShell>
+    </AuthFrame>
   )
 }
 

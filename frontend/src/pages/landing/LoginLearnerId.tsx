@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api } from '@/lib/api'
-import { LgBack, LgBrand, LgPhone, useSignedInRedirect } from './LoginParts'
+import { useSignedInRedirect } from './LoginParts'
+import { AuthFrame, AxError, AxField } from '../auth-ui/AuthFrame'
 
 /** Screen 2: the child types their Gradia ID; we look it up and go to the PIN. */
 export const LoginLearnerId = () => {
@@ -31,16 +32,25 @@ export const LoginLearnerId = () => {
   }
 
   return (
-    <LgPhone>
-      <LgBack onClick={() => navigate('/login')} />
-      <LgBrand />
-      <h1 className="lg-h1" style={{ marginTop: 14 }}>Your Gradia ID</h1>
-      <p className="lg-sub">It's the short name your parent made for you.</p>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <label className="lg-label" htmlFor="lg-gid">Type it here</label>
-        <input
+    <AuthFrame
+      title="Your Gradia ID"
+      lead="Your parent chose it when they added you."
+      icon={7}
+      cluster={[7, 1, 11]}
+      back={{ label: 'Back', onClick: () => navigate('/login') }}
+      side={{
+        head: 'Log in as a',
+        green: 'learner',
+        text: 'Your parent sets your Gradia ID and your PIN. If you forgot either, ask them.',
+        pile: [7, 11, 1, 3, 9],
+        note: 'ID first, then PIN',
+      }}
+    >
+      <form onSubmit={handleSubmit} className="ax-form">
+        <AxField
           id="lg-gid"
-          className="lg-in"
+          label="Gradia ID"
+          size="txt"
           value={gradiaId}
           onChange={(e) => {
             setGradiaId(e.target.value.replace(/\s/g, '').toLowerCase())
@@ -53,21 +63,18 @@ export const LoginLearnerId = () => {
           spellCheck={false}
           autoFocus
         />
-        {error ? (
-          <div role="alert" className="lg-err">{error}</div>
-        ) : (
-          <div className="lg-hand" style={{ marginTop: 12, textAlign: 'left', transform: 'rotate(-1.5deg)' }}>
-            like amani7, no spaces
-          </div>
-        )}
-        <div className="lg-sp" />
-        <button type="submit" className="lg-btn" disabled={loading || !gradiaId.trim()}>
-          {loading ? 'Looking...' : 'Next'}
-        </button>
+        {error ? <AxError message={error} /> : <p className="ax-note">like amani7, no spaces</p>}
+        <div className="ax-btns">
+          <button type="submit" className="ax-btn" disabled={loading || !gradiaId.trim()}>
+            {loading ? 'Looking...' : 'Next'}
+          </button>
+        </div>
+        <div className="ax-links">
+          <button type="button" className="ax-link" onClick={() => setGhost(true)}>
+            {ghost ? 'Your parent can see your ID in their app.' : 'Forgot my ID? Ask your parent'}
+          </button>
+        </div>
       </form>
-      <button type="button" className="lg-ghost" style={{ marginTop: 4 }} onClick={() => setGhost(true)}>
-        {ghost ? 'Your parent can see your ID in their app.' : 'Forgot my ID? Ask your parent'}
-      </button>
-    </LgPhone>
+    </AuthFrame>
   )
 }
