@@ -107,6 +107,9 @@ export function FeedbackBox({ f, cta, answer }: { f: Feedback | null; cta: Cta |
             <path pathLength={1} d="M14 14 L23 5 L32 14" />
           </g>
         </svg>
+        {f.wrote?.trim() && !(L.saw ?? '').includes(f.wrote.trim()) && (
+          <p className="tl-note tl-w-lead">You wrote <MathText text={f.wrote.trim().replace(/\.+$/, '')} />.</p>
+        )}
         {L.saw && (
           <p className="tl-note tl-w-lead">
             <MathText text={L.saw} />

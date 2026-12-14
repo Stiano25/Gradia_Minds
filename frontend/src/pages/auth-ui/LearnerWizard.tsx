@@ -47,7 +47,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   const [month, setMonth] = useState(1)
   const [year, setYear] = useState(2012)
   const [avatar, setAvatar] = useState<string>(DEFAULT_AVATAR_ID)
-  const [consent, setConsent] = useState(true)
+  const [consent, setConsent] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [relock, setRelock] = useState(false)
@@ -65,8 +65,8 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   const side: Parameters<typeof AuthFrame>[0]['side'] =
     mode === 'onboard'
       ? {
-          head: step === 'pin' ? 'Set your' : 'Add your first',
-          green: step === 'pin' ? 'PIN' : 'learner',
+          head: step === 'pin' ? 'Your PIN keeps' : 'Add your first',
+          green: step === 'pin' ? 'settings yours' : 'learner',
           text:
             step === 'pin'
               ? 'Your PIN stops learners changing settings or payments. You use it to add learners.'
@@ -83,7 +83,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           green: 'learner',
           text: 'You choose the learner’s Gradia ID and PIN. They type both to log in.',
           pile: [3, 7, 1, 11, 9],
-          note: 'one step at a time',
+          note: 'takes about a minute',
         }
 
   const prev: Partial<Record<Step, Step>> = { gid: 'name', lpin: 'gid', grade: 'lpin', confirm: 'grade' }

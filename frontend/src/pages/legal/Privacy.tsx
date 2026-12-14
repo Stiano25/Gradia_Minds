@@ -12,7 +12,7 @@ export const Privacy = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link to="/" className="text-xl font-black text-indigo-600 tracking-tight" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-              EduVibe
+              Gradia Minds
             </Link>
             <span className="text-xs bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full font-semibold border border-indigo-100">
               Privacy & Data Notice
@@ -46,7 +46,7 @@ export const Privacy = () => {
               Privacy & Child Data Protection Notice
             </h1>
             <p className="text-sm text-slate-500 mt-2">
-              Notice Version: <span className="font-mono font-semibold text-slate-700">2026-11-27</span> • Effective for the EduVibe Pilot Program
+              Notice Version: <span className="font-mono font-semibold text-slate-700">2026-11-27</span> • Effective for the Gradia Minds Pilot Program
             </p>
           </div>
 
@@ -57,7 +57,7 @@ export const Privacy = () => {
               1. What Information We Collect (Data Minimization)
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              In accordance with Section 30 of the Kenya Data Protection Act 2019, EduVibe strictly follows the principle of data minimization. We only collect the minimal information necessary to deliver adaptive mathematics instruction and progress reports to parents:
+              In accordance with Section 30 of the Kenya Data Protection Act 2019, Gradia Minds strictly follows the principle of data minimization. We only collect the minimal information necessary to deliver adaptive learning and progress reports to parents:
             </p>
             <div className="grid sm:grid-cols-2 gap-4 pt-2">
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200">
@@ -126,7 +126,7 @@ export const Privacy = () => {
             </p>
             <ul className="text-sm text-slate-600 space-y-1.5 list-disc list-inside ml-2">
               <li>Your family members using their authorized PINs.</li>
-              <li>The EduVibe engineering and pedagogical support team, strictly for debugging technical issues during the pilot.</li>
+              <li>The Gradia Minds engineering and pedagogical support team, strictly for debugging technical issues during the pilot.</li>
             </ul>
             <p className="text-sm font-semibold text-slate-800">
               We do not sell, rent, or monetize your or your child's data to third parties, advertisers, or data brokers.

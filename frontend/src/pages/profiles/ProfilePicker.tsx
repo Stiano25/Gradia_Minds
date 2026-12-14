@@ -273,7 +273,7 @@ export const ProfilePicker = () => {
   }
 
   return (
-    <div className="lg-root">
+    <div className={`lg-root${learnerPinProfile ? '' : ' lg-pick'}`}>
       <main className="lg-ph">
       {learnerPinProfile ? (
         <>
@@ -301,7 +301,7 @@ export const ProfilePicker = () => {
           <h1 className="lg-h1" style={{ marginTop: 28 }}>
             {noLearners ? 'Welcome! Add your first learner.' : "Who's learning?"}
           </h1>
-          <p className="lg-sub">{noLearners ? 'Add a child to get started.' : 'Tap your face.'}</p>
+          <p className="lg-sub">{noLearners ? 'Add a child to get started.' : 'Choose your face.'}</p>
 
           {error && (
             <div className="lg-err flex items-center gap-2" role="alert">
@@ -336,7 +336,7 @@ export const ProfilePicker = () => {
           )}
 
           <div className="lg-sp" />
-          <div className="lg-hand">the app remembers you on this phone</div>
+          <div className="lg-hand">Gradia remembers you on this device</div>
           <button
             type="button"
             className="lg-ghost mut"
@@ -346,7 +346,7 @@ export const ProfilePicker = () => {
               navigate('/login')
             }}
           >
-            Not your phone? Sign out
+            Not your device? Sign out
           </button>
         </>
       )}
