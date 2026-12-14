@@ -43,6 +43,8 @@ export const ParentSettings = () => {
   const [editName, setEditName] = useState('')
   const [editAvatar, setEditAvatar] = useState('')
   const [editGrade, setEditGrade] = useState<number>(7)
+  const [editGradiaId, setEditGradiaId] = useState('')
+  const [editError, setEditError] = useState('')
   const [savingEdit, setSavingEdit] = useState(false)
 
   // Reset PIN State
@@ -101,6 +103,7 @@ export const ParentSettings = () => {
     e.preventDefault()
     if (!editingChild) return
     setSavingEdit(true)
+    setEditError('')
     setStatusMessage(null)
 
     try {
@@ -108,13 +111,14 @@ export const ParentSettings = () => {
         name: editName.trim(),
         avatar: editAvatar,
         grade: editGrade,
+        ...(editGradiaId.trim() ? { gradiaId: editGradiaId.trim().toLowerCase() } : {}),
       })
 
       setStatusMessage({ type: 'success', text: 'Child profile updated successfully' })
       setEditingChild(null)
       await loadFamilyData()
     } catch (err: any) {
-      setStatusMessage({ type: 'error', text: err.message || 'Failed to update child profile' })
+      setEditError(err.message || 'Failed to update child profile')
     } finally {
       setSavingEdit(false)
     }
@@ -266,11 +270,14 @@ export const ParentSettings = () => {
                       <div className="min-w-0 flex-1">
                         <p className="gp-h truncate text-lg leading-tight">{child.name}</p>
                         <p className="gp-pill mt-1">Grade {child.grade || 7}</p>
-                        {child.gradiaId && (
-                          <p className="mt-1 text-xs text-[#4A465C]">
-                            Gradia ID: <b className="font-brand text-sm text-[#14111F]">{child.gradiaId}</b>
-                          </p>
-                        )}
+                        <p className="mt-1 text-xs text-[#4A465C]">
+                          Gradia ID:{' '}
+                          {child.gradiaId ? (
+                            <b className="font-brand text-sm text-[#14111F]">{child.gradiaId}</b>
+                          ) : (
+                            <span>none yet. Tap edit to add one.</span>
+                          )}
+                        </p>
                       </div>
                       <div className="flex shrink-0 items-center">
                         <button
@@ -280,6 +287,8 @@ export const ParentSettings = () => {
                             setEditName(child.name)
                             setEditAvatar(child.avatar || '')
                             setEditGrade(Number(child.grade) || 7)
+                            setEditGradiaId(child.gradiaId || '')
+                            setEditError('')
                           }}
                           className="gp-tilebtn"
                           title="Edit profile"
@@ -471,7 +480,29 @@ export const ParentSettings = () => {
                 </div>
               </div>
 
+              <div>
+                <label htmlFor="edit-gradia-id" className="gp-label">
+                  {editingChild.gradiaId ? 'Change Gradia ID' : 'Add Gradia ID'}
+                </label>
+                <input
+                  id="edit-gradia-id"
+                  type="text"
+                  value={editGradiaId}
+                  onChange={(e) => setEditGradiaId(e.target.value.replace(/\s/g, '').toLowerCase())}
+                  className="gp-input"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  placeholder={editingChild.gradiaId ? undefined : 'Leave empty and we will make one'}
+                />
+                <p className="mt-1 text-xs text-[#4A465C]">
+                  3 to 20 characters. Start with a letter, then letters or numbers only. {editingChild.name} types it to sign in.
+                </p>
+              </div>
+
               <AvatarPicker selectedAvatar={editAvatar} onSelect={setEditAvatar} />
+
+              {editError && <p role="alert" className="text-[15px] text-[#A8232F]">{editError}</p>}
 
               <div className="gp-modal-actions">
                 <button type="button" onClick={() => setEditingChild(null)} className="gp-btn gp-btn-quiet">

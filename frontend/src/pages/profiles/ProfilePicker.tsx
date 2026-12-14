@@ -218,7 +218,8 @@ export const ProfilePicker = () => {
   const wizardCreate = async (data: NewLearner) => {
     if (!parentUnlockToken) throw Object.assign(new Error('PIN needed'), { status: 401 })
     try {
-      await api.profiles.createChild(data, parentUnlockToken)
+      const res = await api.profiles.createChild(data, parentUnlockToken)
+      return { gradiaId: res.child?.gradiaId ?? null }
     } catch (err: any) {
       if (err.status === 401 || err.status === 403) setParentUnlockToken(null)
       throw err

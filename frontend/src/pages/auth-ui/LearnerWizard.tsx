@@ -26,7 +26,7 @@ interface Props {
   /** Same calls the old screens used: setupParentPin, enterProfile, createChild. Each throws on failure. */
   onSetPin: (pin: string) => Promise<void>
   onUnlock: (pin: string) => Promise<{ success: boolean; message?: string }>
-  onCreate: (data: NewLearner) => Promise<void>
+  onCreate: (data: NewLearner) => Promise<{ gradiaId?: string | null } | void>
   /** Called with the new learner's profile name after the done screen, or on cancel. */
   onFinish: () => void
   onBack: () => void
@@ -51,6 +51,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [relock, setRelock] = useState(false)
+  const [createdId, setCreatedId] = useState('')
 
   const first = name.trim()
   const go = (s: Step) => {
@@ -138,7 +139,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     if (!consent) return setError('Parental consent is required to create a profile')
     setBusy(true)
     try {
-      await onCreate({
+      const created = await onCreate({
         name: first,
         grade,
         birthMonth: month,
@@ -148,8 +149,8 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
         consent: true,
         ...(gid.trim() ? { gradiaId: gid.trim().toLowerCase() } : {}),
       })
-      if (mode === 'onboard') go('done')
-      else onFinish()
+      setCreatedId((created && created.gradiaId) || '')
+      go('done')
     } catch (err: any) {
       if (err?.status === 401 || err?.status === 403) {
         // Parent unlock expired or was rejected: ask for the PIN again
@@ -387,7 +388,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
             <dt>Name</dt>
             <dd>{first}</dd>
             <dt>Gradia ID</dt>
-            <dd>{gid.trim() || 'Not set'}</dd>
+            <dd>{gid.trim() || 'We will make one for you'}</dd>
             <dt>PIN</dt>
             <dd>You set it</dd>
             <dt>Grade</dt>
@@ -428,28 +429,32 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     <AuthFrame
       title={`${first} is added`}
       lead={
-        gid.trim()
-          ? `${first} logs in with the Gradia ID ${gid.trim().toLowerCase()} and the PIN you set.`
+        createdId
+          ? `Gradia ID: ${createdId}. This is how ${first} signs in, with the PIN you set. Write it down.`
           : `You'll see ${first} on the next screen. Tap their picture to start.`
       }
       icon={9}
       cluster={[9, 3, 7]}
-      side={{
-        head: 'You are',
-        green: 'set',
-        text: 'You can add up to 6 learners from the profile screen.',
-        steps: [
-          { label: 'Create your account', state: 'done' },
-          { label: needsPin ? 'Set your PIN' : 'Enter your PIN', state: 'done' },
-          { label: 'Add your first learner', state: 'done' },
-        ],
-        pile: [3, 7, 1, 11, 9],
-      }}
+      side={
+        mode === 'onboard'
+          ? {
+            head: 'You are',
+            green: 'set',
+            text: 'You can add up to 6 learners from the profile screen.',
+            steps: [
+              { label: 'Create your account', state: 'done' },
+              { label: needsPin ? 'Set your PIN' : 'Enter your PIN', state: 'done' },
+              { label: 'Add your first learner', state: 'done' },
+            ],
+            pile: [3, 7, 1, 11, 9],
+          }
+          : side
+      }
     >
       <div className="ax-form">
         <div className="ax-btns">
           <button type="button" className="ax-btn" onClick={onFinish} autoFocus>
-            Go to Gradia
+            {mode === 'onboard' ? 'Go to Gradia' : 'Done'}
           </button>
         </div>
       </div>

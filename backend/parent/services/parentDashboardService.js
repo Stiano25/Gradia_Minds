@@ -3,6 +3,9 @@ import { User } from '../../models/User.js';
 import { summarizeSteps } from '../../admin/services/learnerReportMath.js';
 import * as skillMap from '../../engine/skillMap/index.js';
 import { skillDisplayName } from '../../admin/services/learnerReportMath.js';
+import { listLessonCatalog } from '../../learner/services/lessonCatalogService.js';
+import { listNodeCatalog } from '../../learner/services/nodeCatalogService.js';
+import { isGrade7to9 } from '../../utils/complexityBands.js';
 
 const LINKS = 'parent_child_links';
 
@@ -252,4 +255,23 @@ export const getChildProgress = async (parentId, childId) => {
     strengths: mastery.filter((row) => strengthStatuses.has(row.status)).slice(0, 8),
     weaknesses: mastery.filter((row) => weaknessStatuses.has(row.status)).slice(0, 8)
   };
+};
+
+/** The same lesson catalog the child sees, for a parent who is linked to that child. */
+export const getChildLessonCatalog = async (parentId, childId) => {
+  const { data: link, error: linkError } = await getDbClient()
+    .from(LINKS)
+    .select('child_id')
+    .eq('parent_id', parentId)
+    .eq('child_id', childId)
+    .maybeSingle();
+  if (linkError) throw linkError;
+  if (!link) throw Object.assign(new Error('Child is not linked to this parent'), { status: 404 });
+
+  const child = await User.findById(childId);
+  if (!child || child.role !== 'learner') {
+    throw Object.assign(new Error('Learner account not found'), { status: 404 });
+  }
+  const grade = child.grade ? String(child.grade) : null;
+  return isGrade7to9(grade) ? listNodeCatalog(childId, grade) : listLessonCatalog(childId, grade);
 };

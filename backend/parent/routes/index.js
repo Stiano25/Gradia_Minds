@@ -1,6 +1,7 @@
 import express from 'express';
 import { authenticate, requireRole } from '../../middleware/auth.js';
 import {
+  getParentChildLessonCatalog,
   getParentChildProgress,
   getParentChildWeeklyReport,
   getParentChildren,
@@ -13,6 +14,7 @@ router.use(authenticate, requireRole('parent'));
 router.post('/link-child', linkParentChild);
 router.get('/children', getParentChildren);
 router.get('/child/:id/progress', getParentChildProgress);
+router.get('/child/:id/lesson-catalog', getParentChildLessonCatalog);
 router.get('/child/:id/weekly-report', getParentChildWeeklyReport);
 router.post('/child/:id/weekly-action', postParentWeeklyActionResponse);
 
