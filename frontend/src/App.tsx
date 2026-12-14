@@ -6,6 +6,9 @@ import { AdminShell } from '@/components/admin/ui'
 
 // Keep entry/auth screens eager for fast first paint
 import { Login } from '@/pages/landing/Login'
+import { LoginParent } from '@/pages/landing/LoginParent'
+import { LoginLearnerId } from '@/pages/landing/LoginLearnerId'
+import { LoginLearnerPin } from '@/pages/landing/LoginLearnerPin'
 import { Landing } from '@/pages/landing/Landing'
 import { Signup } from '@/pages/landing/Signup'
 import { NotFound } from '@/pages/NotFound'
@@ -163,6 +166,15 @@ const AccountRoute = ({ children }: { children: ReactNode }) => {
   return <Suspense fallback={<PageFallback />}>{children}</Suspense>
 }
 
+// Remembered parent phone: skip the landing page and open "Who's learning?"
+const HomeRoute = () => {
+  const { hasAccountSession, accountUser } = useAuthStore()
+  if (hasAccountSession) {
+    return <Navigate to={accountUser?.role === 'admin' ? '/admin' : '/profiles'} replace />
+  }
+  return <Landing />
+}
+
 const SubscriptionRedirectHandler = () => {
   const navigate = useNavigate()
 
@@ -190,8 +202,11 @@ function App() {
       <SubscriptionRedirectHandler />
       <ToastContainer />
       <Routes>
-        <Route path="/" element={<Landing />} />
+        <Route path="/" element={<HomeRoute />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/login/learner" element={<LoginLearnerId />} />
+        <Route path="/login/learner/pin" element={<LoginLearnerPin />} />
+        <Route path="/login/parent" element={<LoginParent />} />
         <Route path="/signup" element={<Signup />} />
         <Route
           path="/privacy"

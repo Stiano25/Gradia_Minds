@@ -3,6 +3,8 @@ import {
   getProfiles,
   setupParentPinHandler,
   enterProfileHandler,
+  gradiaLookupHandler,
+  gradiaLoginHandler,
   createChildHandler,
   updateChildHandler,
   resetPinHandler,
@@ -16,7 +18,13 @@ import {
   requireRole
 } from '../../middleware/auth.js';
 
+import { gradiaLoginLimiter } from '../../middleware/rateLimiter.js';
+
 const router = express.Router();
+
+// 0. Public learner login by Gradia ID (no token)
+router.post('/gradia/lookup', gradiaLoginLimiter, gradiaLookupHandler);
+router.post('/gradia/login', gradiaLoginLimiter, gradiaLoginHandler);
 
 // 1. Account-level routes (requires Account Token)
 router.get('/', authenticate, requireAccountToken, getProfiles);

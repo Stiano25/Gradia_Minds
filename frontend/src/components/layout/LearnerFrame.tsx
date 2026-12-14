@@ -1,12 +1,14 @@
 import { ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Brain, LogOut, Star } from 'lucide-react'
+import { Brain, Star, Users } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useRewardsStore } from '@/store/useRewardsStore'
 import { prefetchEngine } from '@/lib/learnerEngineCache'
 import { isGrade1to3, isGrade7to9, parseGradeNumber } from '@/lib/complexityBands'
 import { LearnerFrameContext, prefersReducedMotion, type LearnerFrameApi } from '@/components/learner/home/FrameContext'
+import { SharedPhoneGuard } from '@/components/layout/SharedPhoneGuard'
+import { NotMeSheet } from '@/components/layout/NotMeSheet'
 import { SolidBadgeCheck, SolidHouse } from '@/components/learner/home/icons'
 import '@/styles/learner-home.css'
 
@@ -121,7 +123,7 @@ function useLiquid(boxRef: RefObject<HTMLElement | null>, active: number, kind: 
 let homeArrived = false
 
 export const LearnerFrame = ({ children }: { children: ReactNode }) => {
-  const { user, logout } = useAuthStore()
+  const { user, logout, notMe, hasAccountSession } = useAuthStore()
   const { totalStars, loaded, load } = useRewardsStore()
   const location = useLocation()
   const navigate = useNavigate()
@@ -130,6 +132,7 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
   const nodeGrade = isGrade7to9(user?.grade)
 
   const [folded, setFolded] = useState(false)
+  const [notMeOpen, setNotMeOpen] = useState(false)
   const [slot, setSlot] = useState<HTMLElement | null>(null)
   const [arrive, setArrive] = useState(() => isHome && !homeArrived && !prefersReducedMotion())
   const avatarTap = useRef<(() => void) | null>(null)
@@ -156,9 +159,22 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
   useLiquid(lapRef, active, 'bar')
   useLiquid(phRef, active, 'chip')
 
-  const handleLogout = () => {
+  // "Not me": parent phone keeps the account and goes back to the picker; a Gradia ID session signs out fully
+  const handleNotMe = () => {
+    setNotMeOpen(false)
+    if (hasAccountSession) {
+      notMe()
+      navigate('/profiles', { replace: true })
+    } else {
+      logout()
+      navigate('/login/learner', { replace: true })
+    }
+  }
+
+  // "Done" and idle timeout on a shared phone: full sign out
+  const handleDone = () => {
     logout()
-    navigate('/login')
+    navigate('/login', { replace: true })
   }
 
   const setFoldedStable = useCallback((f: boolean) => setFolded(f), [])
@@ -240,8 +256,8 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
                 </span>
                 {totalStars}
               </span>
-              <button type="button" className="lh-ib" onClick={handleLogout} aria-label="Sign out" title="Sign out">
-                <LogOut strokeWidth={2} aria-hidden />
+              <button type="button" className="lh-ib" onClick={() => setNotMeOpen(true)} aria-label="Not me" title="Not me">
+                <Users strokeWidth={2} aria-hidden />
               </button>
             </div>
 
@@ -263,13 +279,15 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
             </Link>
           ))}
           <span className="lh-vr" />
-          <button type="button" className="lh-so" onClick={handleLogout}>
+          <button type="button" className="lh-so" onClick={() => setNotMeOpen(true)}>
             <span className="lh-ic2">
-              <LogOut strokeWidth={2} aria-hidden />
+              <Users strokeWidth={2} aria-hidden />
             </span>
-            <span>Sign out</span>
+            <span>Not me</span>
           </button>
         </nav>
+        {!hasAccountSession && <SharedPhoneGuard name={name} onSignOut={handleDone} />}
+        {notMeOpen && <NotMeSheet name={name} onConfirm={handleNotMe} onCancel={() => setNotMeOpen(false)} />}
       </div>
     </LearnerFrameContext.Provider>
   )

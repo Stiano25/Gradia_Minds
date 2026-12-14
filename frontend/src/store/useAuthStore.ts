@@ -30,9 +30,21 @@ interface AuthState {
     locked?: boolean
     lockedUntil?: string
     remainingAttempts?: number
+    retryAfterSeconds?: number
+    message?: string
+  }>
+  loginWithGradiaId: (
+    gradiaId: string,
+    pin: string
+  ) => Promise<{
+    success: boolean
+    user?: User
+    cooldown?: boolean
+    retryAfterSeconds?: number
     message?: string
   }>
   logout: () => void
+  notMe: () => void
   switchProfile: () => void
   setSession: (user: User, token: string) => void
   setUser: (user: User | null) => void
@@ -213,8 +225,42 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         remainingAttempts: error.remainingAttempts,
         locked: error.status === 423 || error.locked,
         lockedUntil: error.lockedUntil,
+        retryAfterSeconds: error.retryAfterSeconds,
       }
     }
+  },
+
+  // Learner signs in with Gradia ID + PIN: profile session only, no account session
+  loginWithGradiaId: async (gradiaId: string, pin: string) => {
+    try {
+      const result = await api.profiles.gradiaLogin(gradiaId, pin)
+      const token = result.profileToken || result.token
+      if (!token || !result.user) return { success: false, message: 'Could not sign in' }
+
+      clearLearnerLocalState(localStorage)
+      sessionStorage.setItem(PROFILE_TOKEN_KEY, token)
+      sessionStorage.setItem(USER_KEY, JSON.stringify(result.user))
+      sessionStorage.setItem('userId', result.user.id)
+      sessionStorage.setItem(LEGACY_TOKEN_KEY, token)
+
+      set({ profileToken: token, user: result.user, isAuthenticated: true })
+      return { success: true, user: result.user }
+    } catch (error: any) {
+      return {
+        success: false,
+        message: error.message,
+        cooldown: error.status === 423,
+        retryAfterSeconds: error.retryAfterSeconds,
+      }
+    }
+  },
+
+  // "Not me": drop the child's session only. The parent's account token stays.
+  notMe: () => {
+    if (typeof window !== 'undefined') {
+      for (const key of [PROFILE_TOKEN_KEY, USER_KEY, 'userId', LEGACY_TOKEN_KEY]) sessionStorage.removeItem(key)
+    }
+    set({ profileToken: null, user: null, isAuthenticated: false })
   },
 
   logout: () => {

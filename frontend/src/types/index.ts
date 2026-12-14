@@ -26,6 +26,7 @@ export interface FamilyProfile {
   hasPin: boolean
   isLocked: boolean
   lockedUntil?: string | null
+  gradiaId?: string | null
 }
 
 export interface ParentChild {

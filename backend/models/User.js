@@ -80,6 +80,19 @@ export class User {
     return (data || []).map(item => this.mapToModel(item, { includePinHash }));
   }
 
+  static async findByGradiaId(gradiaId, { includePinHash = false } = {}) {
+    const normalized = String(gradiaId || '').trim().toLowerCase();
+    if (!normalized) return null;
+    // Gradia IDs are stored lowercase, so an exact match on the lowercased value is case-insensitive.
+    const { data, error } = await getDbClient()
+      .from(this.tableName)
+      .select('*')
+      .eq('gradia_id', normalized)
+      .maybeSingle();
+
+    return oneOrNull(data, error, (row) => this.mapToModel(row, { includePinHash }));
+  }
+
   static async countChildrenByParentId(parentId) {
     const { count, error } = await getDbClient()
       .from(this.tableName)
@@ -108,7 +121,8 @@ export class User {
       birthYear,
       phone,
       gradeYear,
-      isPilot
+      isPilot,
+      gradiaId
     } = data;
 
     const insertData = {
@@ -124,7 +138,8 @@ export class User {
       birth_year: birthYear || null,
       phone: phone ? phone.trim() : null,
       grade_year: gradeYear || 2027,
-      is_pilot: isPilot ?? false
+      is_pilot: isPilot ?? false,
+      gradia_id: gradiaId ? String(gradiaId).trim().toLowerCase() : null
     };
 
     const client = getDbClient();
@@ -202,6 +217,7 @@ export class User {
       birthMonth: data.birth_month || data.birthMonth || null,
       birthYear: data.birth_year || data.birthYear || null,
       phone: data.phone || null,
+      gradiaId: data.gradia_id || data.gradiaId || null,
       gradeYear: data.grade_year || data.gradeYear || 2027,
       profileFailedPins: data.profile_failed_pins ?? data.profileFailedPins ?? 0,
       profileLockedUntil: data.profile_locked_until || data.profileLockedUntil || null,

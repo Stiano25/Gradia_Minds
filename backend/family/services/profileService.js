@@ -8,6 +8,96 @@ const PIN_REGEX = /^\d{4}$/;
 const MAX_CHILDREN_PER_FAMILY = 6;
 const ALLOWED_PILOT_GRADES = [7, 8, 9];
 const BCRYPT_SALT_ROUNDS = 10;
+const GRADIA_ID_REGEX = /^[a-z][a-z0-9]{2,19}$/;
+const FREE_PIN_ATTEMPTS = 3;
+const BASE_COOLDOWN_SECONDS = 30;
+const MAX_COOLDOWN_SECONDS = 15 * 60;
+
+/**
+ * Growing PIN cooldown: first 3 wrong PINs are free; from the 4th the profile is
+ * locked for 30s, doubling with each further failure, capped at 15 minutes.
+ */
+export const cooldownSecondsForFailures = (failedCount) => {
+  if (failedCount <= FREE_PIN_ATTEMPTS) return 0;
+  const exponent = Math.min(failedCount - FREE_PIN_ATTEMPTS - 1, 10);
+  return Math.min(BASE_COOLDOWN_SECONDS * 2 ** exponent, MAX_COOLDOWN_SECONDS);
+};
+
+export const normalizeGradiaId = (value) => {
+  const id = String(value ?? '').trim().toLowerCase();
+  if (!GRADIA_ID_REGEX.test(id)) {
+    const error = new Error('Gradia ID must be 3 to 20 characters: start with a letter, then letters or numbers only');
+    error.status = 400;
+    throw error;
+  }
+  return id;
+};
+
+const duplicateGradiaIdError = () => {
+  const error = new Error('That Gradia ID is already taken. Please choose another.');
+  error.status = 409;
+  return error;
+};
+
+const generateGradiaId = async (name) => {
+  let letters = String(name || '').trim().split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g, '').slice(0, 15);
+  if (letters.length < 2) letters = `${letters}kid`;
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    const digits = attempt < 10 ? 1 : 2;
+    let suffix = '';
+    for (let i = 0; i < digits; i += 1) suffix += Math.floor(Math.random() * 10);
+    const candidate = `${letters}${suffix}`;
+    if (!(await User.findByGradiaId(candidate))) return candidate;
+  }
+  const error = new Error('Could not generate a Gradia ID. Please choose one yourself.');
+  error.status = 409;
+  throw error;
+};
+
+const lockedResult = (lockedUntil) => {
+  const retryAfterSeconds = Math.max(1, Math.ceil((new Date(lockedUntil).getTime() - Date.now()) / 1000));
+  const message = retryAfterSeconds < 60
+    ? `Too many wrong PINs. Try again in ${retryAfterSeconds} second(s).`
+    : `Too many wrong PINs. Try again in ${Math.ceil(retryAfterSeconds / 60)} minute(s).`;
+  return { success: false, locked: true, lockedUntil, retryAfterSeconds, message };
+};
+
+/**
+ * Compare a PIN and record the outcome (growing cooldown on failure, reset on success).
+ * Returns { success: true } or a failure/locked result object.
+ */
+const verifyPinAttempt = async (target, pin) => {
+  const isValid = await bcrypt.compare(String(pin), target.pinHash);
+
+  if (isValid) {
+    await User.updateById(target.id, {
+      profile_failed_pins: 0,
+      profile_locked_until: null
+    });
+    return { success: true };
+  }
+
+  const failedCount = (target.profileFailedPins || 0) + 1;
+  const cooldown = cooldownSecondsForFailures(failedCount);
+
+  if (cooldown > 0) {
+    const lockedUntil = new Date(Date.now() + cooldown * 1000).toISOString();
+    await User.updateById(target.id, {
+      profile_failed_pins: failedCount,
+      profile_locked_until: lockedUntil
+    });
+    return { ...lockedResult(lockedUntil), remainingAttempts: 0 };
+  }
+
+  await User.updateById(target.id, { profile_failed_pins: failedCount });
+  const remainingAttempts = FREE_PIN_ATTEMPTS - failedCount;
+  return {
+    success: false,
+    locked: false,
+    remainingAttempts,
+    message: `Incorrect PIN. ${remainingAttempts} free attempt(s) left before a short wait.`
+  };
+};
 
 export const publicProfileUser = (user) => {
   const isLocked = Boolean(
@@ -24,6 +114,7 @@ export const publicProfileUser = (user) => {
     gradeYear: user.gradeYear || 2027,
     birthMonth: user.birthMonth || null,
     birthYear: user.birthYear || null,
+    gradiaId: user.gradiaId || null,
     hasPin: user.hasPin ?? Boolean(user.pin_hash || user.pinHash),
     isLocked,
     lockedUntil: isLocked ? user.profileLockedUntil : null
@@ -106,16 +197,7 @@ export const enterProfile = async (accountId, targetProfileId, pin) => {
 
   // Check lockout status
   if (target.profileLockedUntil && new Date(target.profileLockedUntil) > new Date()) {
-    const minutesRemaining = Math.max(
-      1,
-      Math.ceil((new Date(target.profileLockedUntil).getTime() - Date.now()) / 60000)
-    );
-    return {
-      success: false,
-      locked: true,
-      lockedUntil: target.profileLockedUntil,
-      message: `Profile is locked due to too many failed attempts. Try again in ${minutesRemaining} minute(s).`
-    };
+    return lockedResult(target.profileLockedUntil);
   }
 
   // Check if PIN exists
@@ -137,49 +219,59 @@ export const enterProfile = async (accountId, targetProfileId, pin) => {
     throw error;
   }
 
-  // Verify PIN
-  const isValid = await bcrypt.compare(String(pin), target.pinHash);
-
-  if (!isValid) {
-    const failedCount = (target.profileFailedPins || 0) + 1;
-
-    if (failedCount >= 5) {
-      const lockedUntil = new Date(Date.now() + 15 * 60 * 1000).toISOString();
-      await User.updateById(target.id, {
-        profile_failed_pins: failedCount,
-        profile_locked_until: lockedUntil
-      });
-
-      return {
-        success: false,
-        locked: true,
-        lockedUntil,
-        remainingAttempts: 0,
-        message: 'Profile locked for 15 minutes due to 5 consecutive incorrect PIN attempts.'
-      };
-    }
-
-    await User.updateById(target.id, {
-      profile_failed_pins: failedCount
-    });
-
-    const remainingAttempts = 5 - failedCount;
-    return {
-      success: false,
-      locked: false,
-      remainingAttempts,
-      message: `Incorrect PIN. ${remainingAttempts} attempt(s) remaining.`
-    };
-  }
-
-  // PIN is correct - reset failed pins and generate profile token
-  await User.updateById(target.id, {
-    profile_failed_pins: 0,
-    profile_locked_until: null
-  });
+  // Verify PIN (growing cooldown on failure, reset on success)
+  const attempt = await verifyPinAttempt(target, pin);
+  if (!attempt.success) return attempt;
 
   const profileToken = signProfileToken(target, target.parentId || accountId);
 
+  return {
+    success: true,
+    profileToken,
+    token: profileToken,
+    user: publicProfileUser(target)
+  };
+};
+
+const isLoggableLearner = (user) =>
+  Boolean(user && user.role === 'learner' && user.parentId && user.pinHash);
+
+/**
+ * Public: first name only for a Gradia ID, or null when not found/not loggable.
+ */
+export const lookupGradiaId = async (gradiaId) => {
+  const id = String(gradiaId ?? '').trim().toLowerCase();
+  if (!GRADIA_ID_REGEX.test(id)) return null;
+  const user = await User.findByGradiaId(id, { includePinHash: true });
+  if (!isLoggableLearner(user)) return null;
+  return { displayName: String(user.name || '').trim().split(/\s+/)[0] };
+};
+
+/**
+ * Public: log a child in with Gradia ID + 4-digit PIN.
+ */
+export const loginWithGradiaId = async (gradiaId, pin) => {
+  const genericFailure = { success: false, locked: false, message: 'Incorrect Gradia ID or PIN.' };
+  const id = String(gradiaId ?? '').trim().toLowerCase();
+
+  if (!pin || !PIN_REGEX.test(String(pin))) {
+    const error = new Error('4-digit PIN is required');
+    error.status = 400;
+    throw error;
+  }
+  if (!GRADIA_ID_REGEX.test(id)) return genericFailure;
+
+  const target = await User.findByGradiaId(id, { includePinHash: true });
+  if (!isLoggableLearner(target)) return genericFailure;
+
+  if (target.profileLockedUntil && new Date(target.profileLockedUntil) > new Date()) {
+    return lockedResult(target.profileLockedUntil);
+  }
+
+  const attempt = await verifyPinAttempt(target, pin);
+  if (!attempt.success) return attempt;
+
+  const profileToken = signProfileToken(target, target.parentId);
   return {
     success: true,
     profileToken,
@@ -193,7 +285,7 @@ export const enterProfile = async (accountId, targetProfileId, pin) => {
  */
 export const createChildProfile = async (
   parentId,
-  { name, grade, birthMonth, birthYear, avatar, pin, consent },
+  { name, grade, birthMonth, birthYear, avatar, pin, consent, gradiaId },
   reqContext = {},
   { recordConsentFn = recordConsent, db = getDbClient() } = {}
 ) => {
@@ -229,9 +321,18 @@ export const createChildProfile = async (
     throw error;
   }
 
+  let finalGradiaId;
+  if (gradiaId !== undefined && gradiaId !== null && String(gradiaId).trim() !== '') {
+    finalGradiaId = normalizeGradiaId(gradiaId);
+    if (await User.findByGradiaId(finalGradiaId)) throw duplicateGradiaIdError();
+  } else {
+    finalGradiaId = await generateGradiaId(name);
+  }
+
   const pinHash = await bcrypt.hash(String(pin), BCRYPT_SALT_ROUNDS);
 
   const child = await User.create({
+    gradiaId: finalGradiaId,
     name: name.trim(),
     email: null,
     role: 'learner',
@@ -309,6 +410,15 @@ export const updateChildProfile = async (parentId, childId, updates) => {
       throw error;
     }
     allowedUpdates.grade = gradeNum;
+  }
+
+  if (updates.gradiaId !== undefined && updates.gradiaId !== null && String(updates.gradiaId).trim() !== '') {
+    const newId = normalizeGradiaId(updates.gradiaId);
+    if (newId !== child.gradiaId) {
+      const existing = await User.findByGradiaId(newId);
+      if (existing && existing.id !== childId) throw duplicateGradiaIdError();
+      allowedUpdates.gradia_id = newId;
+    }
   }
 
   const updated = await User.updateById(childId, allowedUpdates);
@@ -481,6 +591,8 @@ export default {
   listFamilyProfiles,
   setupParentPin,
   enterProfile,
+  lookupGradiaId,
+  loginWithGradiaId,
   createChildProfile,
   updateChildProfile,
   resetProfilePin,
