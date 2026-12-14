@@ -6,7 +6,9 @@ import { getNextTask, nextTaskResolvers } from '../learner/controllers/nextTaskC
 
 // The Grade 7 nodes with a playable lesson today (frontend/public/player-data/index.json).
 const PLAYABLE_GRADE_7 = [
-  'WHL-7.01', 'WHL-7.02', 'WHL-7.03', 'WHL-7.04', 'WHL-7.05', 'WHL-7.06', 'WHL-7.15',
+  'WHL-7.01', 'WHL-7.02', 'WHL-7.03', 'WHL-7.04', 'WHL-7.05', 'WHL-7.06', 'WHL-7.07',
+  'WHL-7.08', 'WHL-7.09', 'WHL-7.10', 'WHL-7.11', 'WHL-7.12', 'WHL-7.13', 'WHL-7.14',
+  'WHL-7.15', 'WHL-7.16',
   'FRAC-7.01', 'FRAC-7.02', 'FRAC-7.03', 'FRAC-7.04', 'FRAC-7.05', 'FRAC-7.06',
   'FRAC-7.07', 'FRAC-7.08', 'FRAC-7.09', 'FRAC-7.10', 'FRAC-7.11', 'FRAC-7.12',
   'DEC-7.01', 'DEC-7.02', 'DEC-7.03', 'DEC-7.04', 'DEC-7.05',
@@ -53,8 +55,8 @@ test('rule 4: skips a Learned node and picks the next playable grade node', asyn
 test('skips nodes without a playable lesson', async () => {
   const result = await recommendNodeTask('learner-1', 7, { getLevels: noLevels });
 
-  // WHL-7.07 is a real Grade 7 node but has no lesson today.
-  assert.notEqual(result.nodeId, 'WHL-7.07');
+  // ALGEX-7.01 is a real Grade 7 node but has no lesson today.
+  assert.notEqual(result.nodeId, 'ALGEX-7.01');
   assert.ok(PLAYABLE_GRADE_7.includes(result.nodeId), `got ${result.nodeId}`);
 });
 

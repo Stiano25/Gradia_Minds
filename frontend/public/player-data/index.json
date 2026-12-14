@@ -432,9 +432,63 @@
     "prereqTitle": "skip counting in 2s"
   },
   {
+    "nodeId": "WHL-7.07",
+    "title": "Prime and composite numbers",
+    "prereqNodeId": "ROOT-factors-of-a-number",
+    "prereqTitle": "factors of a number"
+  },
+  {
+    "nodeId": "WHL-7.08",
+    "title": "Divisibility tests for 2, 5 and 10",
+    "prereqNodeId": "WHL-7.06",
+    "prereqTitle": "Even and odd numbers"
+  },
+  {
+    "nodeId": "WHL-7.09",
+    "title": "Divisibility tests for 3 and 9 (digit sum)",
+    "prereqNodeId": "ROOT-add-several-digits",
+    "prereqTitle": "add several digits"
+  },
+  {
+    "nodeId": "WHL-7.10",
+    "title": "Divisibility tests for 4 and 8",
+    "prereqNodeId": "WHL-7.01",
+    "prereqTitle": "Place value and total value up to hundreds of millions"
+  },
+  {
+    "nodeId": "WHL-7.11",
+    "title": "Divisibility test for 6",
+    "prereqNodeId": "WHL-7.08",
+    "prereqTitle": "Divisibility tests for 2, 5 and 10"
+  },
+  {
+    "nodeId": "WHL-7.12",
+    "title": "Divisibility test for 11 (alternating sum)",
+    "prereqNodeId": "ROOT-add-and-subtract-whole-numbers",
+    "prereqTitle": "add and subtract whole numbers"
+  },
+  {
+    "nodeId": "WHL-7.13",
+    "title": "Prime factorisation",
+    "prereqNodeId": "WHL-7.07",
+    "prereqTitle": "Prime and composite numbers"
+  },
+  {
+    "nodeId": "WHL-7.14",
+    "title": "GCD by the factor method",
+    "prereqNodeId": "WHL-7.13",
+    "prereqTitle": "Prime factorisation"
+  },
+  {
     "nodeId": "WHL-7.15",
     "title": "LCM by the factor method",
     "prereqNodeId": "WHL-7.13",
     "prereqTitle": "Prime factorisation"
+  },
+  {
+    "nodeId": "WHL-7.16",
+    "title": "Apply GCD and LCM to word problems",
+    "prereqNodeId": "WHL-7.14",
+    "prereqTitle": "GCD by the factor method"
   }
 ]

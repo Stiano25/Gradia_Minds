@@ -35,11 +35,14 @@ test('the gap node started and not stuck is picked by Continue', async () => {
 });
 
 test('once the target is Learned the learner returns to the stuck node (continue)', async () => {
-  // FRAC-7.02's hard prereqs are FRAC-7.01 and WHL-7.15; both are Learned here.
+  // FRAC-7.02's step-down path is WHL-7.15, FRAC-7.01, WHL-7.13 and WHL-7.07 (the
+  // roots are not playable). All four are Learned here, so there is no gap left.
   const summaries = {
     'FRAC-7.02': summary(0, { stuck: true }),
     'FRAC-7.01': summary(1),
-    'WHL-7.15': summary(1)
+    'WHL-7.15': summary(1),
+    'WHL-7.13': summary(1),
+    'WHL-7.07': summary(1)
   };
   const result = await recommendNodeTask('learner-1', 7, { getSummaries: async () => summaries });
   assert.equal(result.nodeId, 'FRAC-7.02');

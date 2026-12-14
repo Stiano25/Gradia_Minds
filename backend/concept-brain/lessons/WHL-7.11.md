@@ -31,9 +31,9 @@ Family: Whole numbers and factors (WHL) · Level 7.11 · Hard prerequisites: WHL
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. Is 618 divisible by 6? (s1, s2) → ends in 8, even. 6 + 1 + 8 = 15, in the 3 times table. **Yes** (618 ÷ 6 = 103).
+1. Is 618 divisible by 6? (s1, s2) → ends in 8, even. 6 + 1 + 8 = 15, in the 3 times table. Both pass, so **yes** (618 ÷ 6 = 103).
 2. Is 735 divisible by 6? (s1, s4) → digit sum 7 + 3 + 5 = 15 passes, but 735 ends in 5, which is odd. One test fails, so **no**.
-3. Find the smallest digit d so that 82d is divisible by 6. (s3) → d must be even: 0, 2, 4, 6 or 8. Digit sum 8 + 2 + d = 10 + d must be in the 3 times table: d = 2 gives 12. **d = 2** (822 ÷ 6 = 137).
+3. Find the smallest digit d so that 82d is divisible by 6. (s3) → d must be even: 0, 2, 4, 6 or 8. Digit sum 8 + 2 + d = 10 + d must be in the 3 times table: d = 2 gives 12. The digit is **2** (822 ÷ 6 = 137).
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.

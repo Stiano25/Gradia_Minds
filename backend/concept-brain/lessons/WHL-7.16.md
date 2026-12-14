@@ -32,9 +32,9 @@ Family: Whole numbers and factors (WHL) · Level 7.16 · Hard prerequisites: WHL
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. "Imagine a school has 40 boys and 56 girls. They form teams of the same size, boys only or girls only. What is the biggest team size?" (s2) → equal teams, biggest size: GCD of 40 and 56 = 8. **8 learners per team** (5 boys' teams and 7 girls' teams).
-2. "Imagine two bells ring every 9 minutes and every 12 minutes. Both ring at noon. When do they next ring together?" (s3) → LCM of 9 and 12 = 36. **36 minutes later, at 12:36 pm.**
-3. "Imagine Chebet runs round a track in 40 seconds and Ali in 50 seconds. They start together. After how many laps by Chebet do they next meet at the start line?" (s4, the Asked is laps, not seconds) → LCM of 40 and 50 = 200 seconds. 200 ÷ 40 = **5 laps** (Ali does 200 ÷ 50 = 4).
+1. "Imagine a school has 40 boys and 56 girls. They form teams of the same size, boys only or girls only. What is the biggest team size?" (s2) → equal teams, biggest size: GCD of 40 and 56 = 8. The biggest team size is **8** (5 boys' teams and 7 girls' teams).
+2. "Imagine two bells ring every 9 minutes and every 12 minutes. Both ring at noon. When do they next ring together?" (s3) → LCM of 9 and 12 = 36. They ring together **36** minutes later, at 12:36 pm.
+3. "Imagine Chebet runs round a track in 40 seconds and Ali in 50 seconds. They start together. After how many laps by Chebet do they next meet at the start line?" (s4, the Asked is laps, not seconds) → LCM of 40 and 50 = 200 seconds. 200 ÷ 40 = 5, so **5** laps (Ali does 200 ÷ 50 = 4).
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.

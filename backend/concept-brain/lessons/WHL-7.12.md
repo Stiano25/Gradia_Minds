@@ -30,9 +30,9 @@ Family: Whole numbers and factors (WHL) · Level 7.12 · Hard prerequisites: ROO
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. Is 1,452 divisible by 11? (s1, s2) → plus 1 + 5 = 6, minus 4 + 2 = 6. 6 − 6 = 0. **Yes** (1,452 ÷ 11 = 132).
+1. Is 1,452 divisible by 11? (s1, s2) → plus 1 + 5 = 6, minus 4 + 2 = 6. 6 − 6 = 0, so **yes** (1,452 ÷ 11 = 132).
 2. Is 3,425 divisible by 11? (s3, s4) → plus 3 + 2 = 5, minus 4 + 5 = 9. 5 − 9 = −4. −4 is not 0 or a multiple of 11, so **no**.
-3. Is 6,193 divisible by 11? (s3) → plus 6 + 9 = 15, minus 1 + 3 = 4. 15 − 4 = 11. **Yes** (6,193 ÷ 11 = 563).
+3. Is 6,193 divisible by 11? (s3) → plus 6 + 9 = 15, minus 1 + 3 = 4. 15 − 4 = 11, a multiple of 11, so **yes** (6,193 ÷ 11 = 563).
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.

@@ -1,0 +1,1470 @@
+{
+  "nodeId": "WHL-7.13",
+  "seed": 3936597472,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "WHL-7.13/s1",
+    "WHL-7.13/s2",
+    "WHL-7.13/s3",
+    "WHL-7.13/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "WHL-7.13/m1",
+      "did": "stopped after one split",
+      "step": "WHL-7.13/s2",
+      "reveals": [
+        "WHL-7.13"
+      ],
+      "feedback": "Is 66 a prime? It is even, so it divides by 2 again."
+    },
+    {
+      "id": "WHL-7.13/m2",
+      "did": "left the composite 4 unsplit",
+      "step": "WHL-7.13/s3",
+      "reveals": [
+        "WHL-7.07"
+      ],
+      "feedback": "4 = 2 × 2. Every factor must be a prime."
+    },
+    {
+      "id": "WHL-7.13/m3",
+      "did": "dropped the 11",
+      "step": "WHL-7.13/s2",
+      "reveals": [
+        "WHL-7.13"
+      ],
+      "feedback": "Multiply back: 12 is not 132. Where did the 11 go?"
+    },
+    {
+      "id": "WHL-7.13/m4",
+      "did": "started at 3 and stopped",
+      "step": "WHL-7.13/s1",
+      "reveals": [
+        "WHL-7.08"
+      ],
+      "feedback": "Try the smallest prime first. 132 is even, so start with 2."
+    },
+    {
+      "id": "WHL-7.13/m5",
+      "did": "added the primes instead of multiplying",
+      "step": "WHL-7.13/s4",
+      "reveals": [
+        "WHL-7.13",
+        "WHL-7.07"
+      ],
+      "feedback": "Factors are multiplied: 2 × 2 × 3 × 11. The sum is 18, not 132."
+    }
+  ],
+  "questions": [
+    {
+      "id": "WHL-7.13/q01",
+      "nodeId": "WHL-7.13",
+      "band": "easy",
+      "templateId": "WHL-7.13/t-easy-factor",
+      "kind": "plain",
+      "wording": "Write in prime factor form",
+      "context": null,
+      "params": {
+        "n": 108
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 108 as a product of prime factors, in index form.",
+          "why": {
+            "WHL-7.13/s1": "The smallest prime that divides 108 is 2.",
+            "WHL-7.13/s2": "Dividing again and again gives 2 × 2 × 3 × 3 × 3.",
+            "WHL-7.13/s3": "Every number in 2 × 2 × 3 × 3 × 3 is prime, so nothing is left to split.",
+            "WHL-7.13/s4": "In index form that is 2^2 × 3^3, and it multiplies back to 108. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 2,
+                "3": 3
+              }
+            },
+            "display": "2^2 × 3^3",
+            "display_sup": "2² × 3³"
+          },
+          "accepted": [
+            "2^2 × 3^3",
+            "2² × 3³",
+            "2^2 x 3^3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "54": 1
+                }
+              },
+              "display": "2 × 54",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 3,
+                  "4": 1
+                }
+              },
+              "display": "3^3 × 4",
+              "mistakeId": "WHL-7.13/m2",
+              "reveals": [
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "36": 1
+                }
+              },
+              "display": "3 × 36",
+              "mistakeId": "WHL-7.13/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.13/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.13/q02",
+      "nodeId": "WHL-7.13",
+      "band": "easy",
+      "templateId": "WHL-7.13/t-easy-factor-odd",
+      "kind": "plain",
+      "wording": "Break into primes",
+      "context": null,
+      "params": {
+        "n": 975
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 975 as a product of prime factors, in index form.",
+          "why": {
+            "WHL-7.13/s1": "The smallest prime that divides 975 is 3.",
+            "WHL-7.13/s2": "Dividing again and again gives 3 × 5 × 5 × 13.",
+            "WHL-7.13/s3": "Every number in 3 × 5 × 5 × 13 is prime, so nothing is left to split.",
+            "WHL-7.13/s4": "In index form that is 3 × 5^2 × 13, and it multiplies back to 975. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "3": 1,
+                "5": 2,
+                "13": 1
+              }
+            },
+            "display": "3 × 5^2 × 13",
+            "display_sup": "3 × 5² × 13"
+          },
+          "accepted": [
+            "3 × 5^2 × 13",
+            "3 × 5² × 13",
+            "3 x 5^2 x 13"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "325": 1
+                }
+              },
+              "display": "3 × 325",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "5": 2
+                }
+              },
+              "display": "3 × 5^2",
+              "mistakeId": "WHL-7.13/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "26": 1
+                }
+              },
+              "display": "26",
+              "mistakeId": "WHL-7.13/m5",
+              "reveals": [
+                "WHL-7.13",
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.13/q03",
+      "nodeId": "WHL-7.13",
+      "band": "easy",
+      "templateId": "WHL-7.13/t-easy-count",
+      "kind": "plain",
+      "wording": "Count the primes",
+      "context": null,
+      "params": {
+        "n": 48
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many primes are in the prime factorisation of 48? Count repeats too.",
+          "why": {
+            "WHL-7.13/s2": "The primes you divided by were 2 × 2 × 2 × 2 × 3.",
+            "WHL-7.13/s4": "There are 5 of them, which is why the powers in 2^4 × 3 add to 5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.13/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.13/q04",
+      "nodeId": "WHL-7.13",
+      "band": "easy",
+      "templateId": "WHL-7.13/t-easy-back",
+      "kind": "plain",
+      "wording": "Multiply the factors back",
+      "context": null,
+      "params": {
+        "n": 28
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "A learner wrote 2^2 × 7. Multiply the factors back. What number do they get?",
+          "why": {
+            "WHL-7.13/s2": "The list behind 2^2 × 7 is 2 × 2 × 7.",
+            "WHL-7.13/s4": "2 × 2 × 7 = 28, so 2^2 × 7 is the factorisation of 28. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 28,
+              "d": 1
+            },
+            "display": "28",
+            "display_sup": "28"
+          },
+          "accepted": [
+            "28",
+            "28.0",
+            "+28",
+            "28.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "mistakeId": "WHL-7.13/m5",
+              "reveals": [
+                "WHL-7.13",
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.13/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.13/q05",
+      "nodeId": "WHL-7.13",
+      "band": "standard",
+      "templateId": "WHL-7.13/t-std-factor",
+      "kind": "plain",
+      "wording": "Prime factorisation in index form",
+      "context": null,
+      "params": {
+        "n": 594
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 594 as a product of prime factors, in index form.",
+          "why": {
+            "WHL-7.13/s1": "The smallest prime that divides 594 is 2.",
+            "WHL-7.13/s2": "Dividing again and again gives 2 × 3 × 3 × 3 × 11.",
+            "WHL-7.13/s3": "Every number in 2 × 3 × 3 × 3 × 11 is prime, so nothing is left to split.",
+            "WHL-7.13/s4": "In index form that is 2 × 3^3 × 11, and it multiplies back to 594. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 1,
+                "3": 3,
+                "11": 1
+              }
+            },
+            "display": "2 × 3^3 × 11",
+            "display_sup": "2 × 3³ × 11"
+          },
+          "accepted": [
+            "2 × 3^3 × 11",
+            "2 × 3³ × 11",
+            "2 x 3^3 x 11"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "297": 1
+                }
+              },
+              "display": "2 × 297",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "3": 1,
+                  "9": 1,
+                  "11": 1
+                }
+              },
+              "display": "2 × 3 × 9 × 11",
+              "mistakeId": "WHL-7.13/m2",
+              "reveals": [
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "198": 1
+                }
+              },
+              "display": "3 × 198",
+              "mistakeId": "WHL-7.13/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.13/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.13/q06",
+      "nodeId": "WHL-7.13",
+      "band": "standard",
+      "templateId": "WHL-7.13/t-std-factor-big",
+      "kind": "plain",
+      "wording": "Four-digit factorisation",
+      "context": null,
+      "params": {
+        "n": 4095
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 4,095 as a product of prime factors, in index form.",
+          "why": {
+            "WHL-7.13/s1": "The smallest prime that divides 4,095 is 3.",
+            "WHL-7.13/s2": "Dividing again and again gives 3 × 3 × 5 × 7 × 13.",
+            "WHL-7.13/s3": "Every number in 3 × 3 × 5 × 7 × 13 is prime, so nothing is left to split.",
+            "WHL-7.13/s4": "In index form that is 3^2 × 5 × 7 × 13, and it multiplies back to 4,095. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "3": 2,
+                "5": 1,
+                "7": 1,
+                "13": 1
+              }
+            },
+            "display": "3^2 × 5 × 7 × 13",
+            "display_sup": "3² × 5 × 7 × 13"
+          },
+          "accepted": [
+            "3^2 × 5 × 7 × 13",
+            "3² × 5 × 7 × 13",
+            "3^2 x 5 x 7 x 13"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "1365": 1
+                }
+              },
+              "display": "3 × 1365",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "5": 1,
+                  "7": 1,
+                  "9": 1,
+                  "13": 1
+                }
+              },
+              "display": "5 × 7 × 9 × 13",
+              "mistakeId": "WHL-7.13/m2",
+              "reveals": [
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 2,
+                  "5": 1,
+                  "7": 1
+                }
+              },
+              "display": "3^2 × 5 × 7",
+              "mistakeId": "WHL-7.13/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.13/q07",
+      "nodeId": "WHL-7.13",
+      "band": "standard",
+      "templateId": "WHL-7.13/t-std-count",
+      "kind": "plain",
+      "wording": "Count the prime factors",
+      "context": null,
+      "params": {
+        "n": 588
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many primes are in the prime factorisation of 588? Count repeats too.",
+          "why": {
+            "WHL-7.13/s2": "The primes you divided by were 2 × 2 × 3 × 7 × 7.",
+            "WHL-7.13/s4": "There are 5 of them, which is why the powers in 2^2 × 3 × 7^2 add to 5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.13/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.13/q08",
+      "nodeId": "WHL-7.13",
+      "band": "standard",
+      "templateId": "WHL-7.13/t-std-biggest",
+      "kind": "plain",
+      "wording": "Biggest prime factor",
+      "context": null,
+      "params": {
+        "n": 882
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the biggest prime factor of 882.",
+          "why": {
+            "WHL-7.13/s3": "The primes that divide 882 are 2 × 3 × 7.",
+            "WHL-7.13/s4": "The biggest of them is 7, and 2 × 3^2 × 7^2 is the whole product."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 1
+            },
+            "display": "7",
+            "display_sup": "7"
+          },
+          "accepted": [
+            "7",
+            "7.0",
+            "+7",
+            "7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.13/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 441,
+                "d": 1
+              },
+              "display": "441",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "WHL-7.13/m5",
+              "reveals": [
+                "WHL-7.13",
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.13/q09",
+      "nodeId": "WHL-7.13",
+      "band": "standard",
+      "templateId": "WHL-7.13/t-std-word-oranges",
+      "kind": "word",
+      "wording": "Oranges in equal rows",
+      "context": "oranges",
+      "params": {
+        "n": 504,
+        "name": "John"
+      },
+      "stem": "Imagine John sells oranges at a stall in Nairobi and lays 504 of them out in equal rows.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 504, the number of oranges, as a product of prime factors in index form.",
+          "why": {
+            "WHL-7.13/s1": "The smallest prime that divides 504 is 2.",
+            "WHL-7.13/s2": "Dividing again and again gives 2 × 2 × 2 × 3 × 3 × 7.",
+            "WHL-7.13/s3": "Every number in 2 × 2 × 2 × 3 × 3 × 7 is prime, so nothing is left to split.",
+            "WHL-7.13/s4": "In index form that is 2^3 × 3^2 × 7, and it multiplies back to 504. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 3,
+                "3": 2,
+                "7": 1
+              }
+            },
+            "display": "2^3 × 3^2 × 7",
+            "display_sup": "2³ × 3² × 7"
+          },
+          "accepted": [
+            "2^3 × 3^2 × 7",
+            "2³ × 3² × 7",
+            "2^3 x 3^2 x 7"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "252": 1
+                }
+              },
+              "display": "2 × 252",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "3": 2,
+                  "4": 1,
+                  "7": 1
+                }
+              },
+              "display": "2 × 3^2 × 4 × 7",
+              "mistakeId": "WHL-7.13/m2",
+              "reveals": [
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "168": 1
+                }
+              },
+              "display": "3 × 168",
+              "mistakeId": "WHL-7.13/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.13/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.13/q10",
+      "nodeId": "WHL-7.13",
+      "band": "exam",
+      "templateId": "WHL-7.13/t-exam-factor-count",
+      "kind": "plain",
+      "wording": "Factorise, then count the primes",
+      "context": null,
+      "params": {
+        "n": 540
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write 540 as a product of prime factors, in index form.",
+          "marks": 2,
+          "why": {
+            "WHL-7.13/s1": "The smallest prime that divides 540 is 2.",
+            "WHL-7.13/s2": "Dividing again and again gives 2 × 2 × 3 × 3 × 3 × 5.",
+            "WHL-7.13/s3": "Every number in 2 × 2 × 3 × 3 × 3 × 5 is prime, so nothing is left to split.",
+            "WHL-7.13/s4": "In index form that is 2^2 × 3^3 × 5, and it multiplies back to 540. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 2,
+                "3": 3,
+                "5": 1
+              }
+            },
+            "display": "2^2 × 3^3 × 5",
+            "display_sup": "2² × 3³ × 5"
+          },
+          "accepted": [
+            "2^2 × 3^3 × 5",
+            "2² × 3³ × 5",
+            "2^2 x 3^3 x 5"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "270": 1
+                }
+              },
+              "display": "2 × 270",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 3,
+                  "4": 1,
+                  "5": 1
+                }
+              },
+              "display": "3^3 × 4 × 5",
+              "mistakeId": "WHL-7.13/m2",
+              "reveals": [
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "180": 1
+                }
+              },
+              "display": "3 × 180",
+              "mistakeId": "WHL-7.13/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.13/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write how many primes appear in the factorisation of 540. Count repeats too.",
+          "marks": 2,
+          "why": {
+            "WHL-7.13/s2": "The primes you divided by were 2 × 2 × 3 × 3 × 3 × 5.",
+            "WHL-7.13/s4": "There are 6 of them, which is why the powers in 2^2 × 3^3 × 5 add to 6."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.13/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.13/q11",
+      "nodeId": "WHL-7.13",
+      "band": "exam",
+      "templateId": "WHL-7.13/t-exam-factor-biggest",
+      "kind": "plain",
+      "wording": "Factorise, then the biggest prime",
+      "context": null,
+      "params": {
+        "n": 2205
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write 2,205 as a product of prime factors, in index form.",
+          "marks": 2,
+          "why": {
+            "WHL-7.13/s1": "The smallest prime that divides 2,205 is 3.",
+            "WHL-7.13/s2": "Dividing again and again gives 3 × 3 × 5 × 7 × 7.",
+            "WHL-7.13/s3": "Every number in 3 × 3 × 5 × 7 × 7 is prime, so nothing is left to split.",
+            "WHL-7.13/s4": "In index form that is 3^2 × 5 × 7^2, and it multiplies back to 2,205. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "3": 2,
+                "5": 1,
+                "7": 2
+              }
+            },
+            "display": "3^2 × 5 × 7^2",
+            "display_sup": "3² × 5 × 7²"
+          },
+          "accepted": [
+            "3^2 × 5 × 7^2",
+            "3² × 5 × 7²",
+            "3^2 x 5 x 7^2"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "735": 1
+                }
+              },
+              "display": "3 × 735",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "5": 1,
+                  "7": 2,
+                  "9": 1
+                }
+              },
+              "display": "5 × 7^2 × 9",
+              "mistakeId": "WHL-7.13/m2",
+              "reveals": [
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 2,
+                  "5": 1,
+                  "7": 1
+                }
+              },
+              "display": "3^2 × 5 × 7",
+              "mistakeId": "WHL-7.13/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write the biggest prime factor of the number.",
+          "marks": 2,
+          "why": {
+            "WHL-7.13/s3": "The primes that divide 2,205 are 3 × 5 × 7.",
+            "WHL-7.13/s4": "The biggest of them is 7, and 3^2 × 5 × 7^2 is the whole product."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 1
+            },
+            "display": "7",
+            "display_sup": "7"
+          },
+          "accepted": [
+            "7",
+            "7.0",
+            "+7",
+            "7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.13/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 735,
+                "d": 1
+              },
+              "display": "735",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "WHL-7.13/m5",
+              "reveals": [
+                "WHL-7.13",
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.13/q12",
+      "nodeId": "WHL-7.13",
+      "band": "exam",
+      "templateId": "WHL-7.13/t-exam-factor-back",
+      "kind": "plain",
+      "wording": "Factorise, then multiply back",
+      "context": null,
+      "params": {
+        "n": 780
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write 780 as a product of prime factors, in index form.",
+          "marks": 2,
+          "why": {
+            "WHL-7.13/s1": "The smallest prime that divides 780 is 2.",
+            "WHL-7.13/s2": "Dividing again and again gives 2 × 2 × 3 × 5 × 13.",
+            "WHL-7.13/s3": "Every number in 2 × 2 × 3 × 5 × 13 is prime, so nothing is left to split.",
+            "WHL-7.13/s4": "In index form that is 2^2 × 3 × 5 × 13, and it multiplies back to 780. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 2,
+                "3": 1,
+                "5": 1,
+                "13": 1
+              }
+            },
+            "display": "2^2 × 3 × 5 × 13",
+            "display_sup": "2² × 3 × 5 × 13"
+          },
+          "accepted": [
+            "2^2 × 3 × 5 × 13",
+            "2² × 3 × 5 × 13",
+            "2^2 x 3 x 5 x 13"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "390": 1
+                }
+              },
+              "display": "2 × 390",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "4": 1,
+                  "5": 1,
+                  "13": 1
+                }
+              },
+              "display": "3 × 4 × 5 × 13",
+              "mistakeId": "WHL-7.13/m2",
+              "reveals": [
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "260": 1
+                }
+              },
+              "display": "3 × 260",
+              "mistakeId": "WHL-7.13/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.13/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Multiply your answer to part (a) back out. What number does it make?",
+          "marks": 2,
+          "why": {
+            "WHL-7.13/s2": "The list behind 2^2 × 3 × 5 × 13 is 2 × 2 × 3 × 5 × 13.",
+            "WHL-7.13/s4": "2 × 2 × 3 × 5 × 13 = 780, so 2^2 × 3 × 5 × 13 is the factorisation of 780. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 780,
+              "d": 1
+            },
+            "display": "780",
+            "display_sup": "780"
+          },
+          "accepted": [
+            "780",
+            "780.0",
+            "+780",
+            "780.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "WHL-7.13/m5",
+              "reveals": [
+                "WHL-7.13",
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "WHL-7.13/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 390,
+                "d": 1
+              },
+              "display": "390",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.13/q13",
+      "nodeId": "WHL-7.13",
+      "band": "exam",
+      "templateId": "WHL-7.13/t-exam-word-code",
+      "kind": "word",
+      "wording": "A code hidden as a product of primes",
+      "context": "codes",
+      "params": {
+        "n": 1512
+      },
+      "stem": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,512 on the back of a card.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the code 1,512 as a product of prime factors, in index form.",
+          "marks": 2,
+          "why": {
+            "WHL-7.13/s1": "The smallest prime that divides 1,512 is 2.",
+            "WHL-7.13/s2": "Dividing again and again gives 2 × 2 × 2 × 3 × 3 × 3 × 7.",
+            "WHL-7.13/s3": "Every number in 2 × 2 × 2 × 3 × 3 × 3 × 7 is prime, so nothing is left to split.",
+            "WHL-7.13/s4": "In index form that is 2^3 × 3^3 × 7, and it multiplies back to 1,512. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 3,
+                "3": 3,
+                "7": 1
+              }
+            },
+            "display": "2^3 × 3^3 × 7",
+            "display_sup": "2³ × 3³ × 7"
+          },
+          "accepted": [
+            "2^3 × 3^3 × 7",
+            "2³ × 3³ × 7",
+            "2^3 x 3^3 x 7"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "756": 1
+                }
+              },
+              "display": "2 × 756",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "3": 3,
+                  "4": 1,
+                  "7": 1
+                }
+              },
+              "display": "2 × 3^3 × 4 × 7",
+              "mistakeId": "WHL-7.13/m2",
+              "reveals": [
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "504": 1
+                }
+              },
+              "display": "3 × 504",
+              "mistakeId": "WHL-7.13/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.13/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write the biggest prime factor of the code.",
+          "marks": 2,
+          "why": {
+            "WHL-7.13/s3": "The primes that divide 1,512 are 2 × 3 × 7.",
+            "WHL-7.13/s4": "The biggest of them is 7, and 2^3 × 3^3 × 7 is the whole product."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 1
+            },
+            "display": "7",
+            "display_sup": "7"
+          },
+          "accepted": [
+            "7",
+            "7.0",
+            "+7",
+            "7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.13/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.13/m2",
+              "reveals": [
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.13/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 756,
+                "d": 1
+              },
+              "display": "756",
+              "mistakeId": "WHL-7.13/m1",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.13/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}
