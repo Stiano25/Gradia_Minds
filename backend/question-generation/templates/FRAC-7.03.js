@@ -18,6 +18,9 @@ function subPart(x, y, prompt, extra = {}) {
   const L = lcm2(x.d, y.d);
   const nx = top(x) * (L / x.d), ny = top(y) * (L / y.d);
   const check = rat(top(x) * y.d - top(y) * x.d, x.d * y.d);
+  // a rewrite is only worth showing when it changes how the fraction is written
+  const same = (o, n) => (show(o) === `${n}/${L}` ? '' : `${show(o)} = ${n}/${L}. `);
+  const take2 = `${nx}/${L} - ${ny}/${L} = ${nx - ny}/${L}`;
   const why = {
     [S(1)]: denomWhy([x, y]),
     [S(2)]: x.d === y.d
@@ -27,10 +30,10 @@ function subPart(x, y, prompt, extra = {}) {
         : y.d === L
           ? `${show(y)} already had ${L} on the bottom, so you rewrote only ${show(x)} as ${nx}/${L}.`
           : `You rewrote ${show(x)} as ${nx}/${L} and ${show(y)} as ${ny}/${L}.`,
-    [S(3)]: `You subtracted the tops: ${nx} - ${ny} = ${nx - ny}, keeping ${L} on the bottom.`,
+    [S(3)]: `${same(x, nx)}${same(y, ny)}Then ${take2}.`,
     [S(4)]: `${nx - ny}/${L}` === mixedTxt(ans)
-      ? `${nx - ny}/${L} is already in its simplest form.`
-      : `You simplified ${nx - ny}/${L} to ${mixedTxt(ans)}.`,
+      ? `${take2}, already in its simplest form.`
+      : `${take2}, which simplifies to ${mixedTxt(ans)}.`,
   };
   const m1 = x.d !== y.d ? rat(Math.abs(top(x) - top(y)), Math.abs(x.d - y.d)) : null;
   const cands = [
@@ -50,11 +53,13 @@ function addBackPart(ans, y, target, prompt, extra = {}) {
   const check = valOf(target);
   const L = lcm2(ans.d, y.d);
   const na = ans.n * (L / ans.d), ny = top(y) * (L / y.d);
+  const same = (o, n) => (show(o) === `${n}/${L}` ? '' : `${show(o)} = ${n}/${L}. `);
+  const add2 = `${na}/${L} + ${ny}/${L} = ${na + ny}/${L}`;
   const why = {
     [S(1)]: denomWhy([asOp(ans), y]),
     [S(2)]: `You rewrote both over ${L}ths: ${na}/${L} and ${ny}/${L}.`,
-    [S(3)]: `You added the tops: ${na} + ${ny} = ${na + ny}, keeping ${L} on the bottom.`,
-    [S(4)]: `You simplified ${na + ny}/${L} to ${mixedTxt(A)} — back to the amount you started with.`,
+    [S(3)]: `${same(asOp(ans), na)}${same(y, ny)}Then ${add2}.`,
+    [S(4)]: `${add2}${`${na + ny}/${L}` === mixedTxt(A) ? '' : `, which is ${mixedTxt(A)}`}: the amount you started with.`,
   };
   const cands = [
     { value: rat(na + y.n, L), mistake: M(3) },

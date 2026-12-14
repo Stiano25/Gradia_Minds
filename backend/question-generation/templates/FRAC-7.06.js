@@ -27,14 +27,14 @@ function mulMixed(a, b, prompt, extra = {}) {
     [S(2)]: `You multiplied the tops (${top(a)} × ${top(b)} = ${tn}) and the bottoms (${a.d} × ${b.d} = ${bt}).`,
     [S(3)]:
       g > 1
-        ? `You cancelled ${g}: ${tn}/${bt} = ${tn / g}/${bt / g}.`
-        : `${tn} and ${bt} share no common factor, so ${pair(ans)} is already simplest.`,
+        ? `${show(a)} × ${show(b)} = ${tn}/${bt}. Cancel ${g} to get ${tn / g}/${bt / g}.`
+        : `${show(a)} × ${show(b)} = ${tn}/${bt}. Nothing cancels, so it is already simplest.`,
     [S(4)]:
       ans.d === 1
-        ? `The answer came to the whole number ${mixedTxt(ans)}, which is bigger than ${show(b)} — multiplying by more than 1 must grow.`
+        ? `${show(a)} × ${show(b)} = ${mixedTxt(ans)}, a whole number bigger than ${show(b)}.`
         : ans.n < ans.d
-          ? `Your answer ${pair(ans)} is less than 1 whole, so it stays a fraction, and it is smaller than both numbers you started with.`
-          : `You wrote ${pair(ans)} as the mixed number ${mixedTxt(ans)}${top(a) > a.d ? ` and checked it is bigger than ${show(b)}` : ''}.`,
+          ? `${show(a)} × ${show(b)} = ${pair(ans)}. It is less than 1, so it stays a fraction.`
+          : `${show(a)} × ${show(b)} = ${pair(ans)} = ${mixedTxt(ans)}${top(a) > a.d ? `, which is bigger than ${show(b)}` : ''}.`,
   };
   const cands = [
     // multiplied the wholes and the fractions separately

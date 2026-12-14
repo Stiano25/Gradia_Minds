@@ -193,7 +193,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 6.27.",
           "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 3 is 4 or less, so 6.27 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 6.27 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 6.27."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -247,7 +247,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 8.16.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 8.16 went up to 8.17.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 8.16 went up to 8.17.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 8.17."
         },
         "templateId": "DEC-8.04/t-easy-correct-to",
@@ -301,7 +301,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 9.2.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 9.2 went up to 9.3.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 9.2 went up to 9.3.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 9.3."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -355,7 +355,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 1.7.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 1.7 went up to 1.8.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 1.7 went up to 1.8.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 1.8."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -409,7 +409,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 856.27.",
           "DEC-8.04/s2": "You looked at the 4 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 4 is 4 or less, so 856.27 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 4, which is 4 or less, so 856.27 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 856.27."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -462,7 +462,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 712.39.",
           "DEC-8.04/s2": "You looked at the 4 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 4 is 4 or less, so 712.39 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 4, which is 4 or less, so 712.39 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 712.39."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -515,7 +515,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 8.39.",
           "DEC-8.04/s2": "You looked at the 1 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 1 is 4 or less, so 8.39 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 1, which is 4 or less, so 8.39 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 8.39."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -569,7 +569,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 5.1.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 5.1 went up to 5.2.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 5.1 went up to 5.2.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 5.2."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -623,7 +623,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 7.4.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 7.4 went up to 7.5.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 7.4 went up to 7.5.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 7.5."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -669,7 +669,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 806.05.",
           "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 3 is 4 or less, so 806.05 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 806.05 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 806.05."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -722,7 +722,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 417.38.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 417.38 went up to 417.39.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 417.38 went up to 417.39.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 417.39."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -775,7 +775,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 8.57.",
           "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 3 is 4 or less, so 8.57 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 8.57 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 8.57."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -829,7 +829,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 923.72.",
           "DEC-8.04/s2": "You looked at the 1 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 1 is 4 or less, so 923.72 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 1, which is 4 or less, so 923.72 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 923.72."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -882,7 +882,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 565.43.",
           "DEC-8.04/s2": "You looked at the 4 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 4 is 4 or less, so 565.43 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 4, which is 4 or less, so 565.43 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 565.43."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -935,7 +935,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 6.71.",
           "DEC-8.04/s2": "You looked at the 2 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 2 is 4 or less, so 6.71 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 2, which is 4 or less, so 6.71 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 6.71."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -989,7 +989,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 8.1.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 8.1 went up to 8.2.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 8.1 went up to 8.2.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 8.2."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -1043,7 +1043,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 127.94.",
           "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 3 is 4 or less, so 127.94 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 127.94 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 127.94."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -1096,7 +1096,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 396.85.",
           "DEC-8.04/s2": "You looked at the 4 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 4 is 4 or less, so 396.85 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 4, which is 4 or less, so 396.85 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 396.85."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -1149,7 +1149,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 511.48.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 511.48 went up to 511.49.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 511.48 went up to 511.49.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 511.49."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -1202,7 +1202,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 9.42.",
           "DEC-8.04/s2": "You looked at the 2 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 2 is 4 or less, so 9.42 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 2, which is 4 or less, so 9.42 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 9.42."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -1256,7 +1256,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 4.3.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 4.3 went up to 4.4.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 4.3 went up to 4.4.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 4.4."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -1310,7 +1310,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 7.8.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 7.8 went up to 7.9.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 7.8 went up to 7.9.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 7.9."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -1356,7 +1356,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 4.02.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 4.02 went up to 4.03.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 4.02 went up to 4.03.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 4.03."
         },
         "templateId": "DEC-8.04/t-easy-correct-to",
@@ -1410,7 +1410,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 4.5.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 4.5 went up to 4.6.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 4.5 went up to 4.6.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 4.6."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -1464,7 +1464,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 9.7.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 9.7 went up to 9.8.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 9.7 went up to 9.8.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 9.8."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -1518,7 +1518,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 8.7.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 8.7 went up to 8.8.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 8.7 went up to 8.8.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 8.8."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -1572,7 +1572,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 125.31.",
           "DEC-8.04/s2": "You looked at the 0 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 0 is 4 or less, so 125.31 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 0, which is 4 or less, so 125.31 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 125.31."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -1625,7 +1625,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 201.71.",
           "DEC-8.04/s2": "You looked at the 1 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 1 is 4 or less, so 201.71 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 1, which is 4 or less, so 201.71 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 201.71."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -1678,7 +1678,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 4.41.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 4.41 went up to 4.42.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 4.41 went up to 4.42.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 4.42."
         },
         "templateId": "DEC-8.04/t-easy-correct-to",
@@ -1732,7 +1732,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 4.23.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 4.23 went up to 4.24.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 4.23 went up to 4.24.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 4.24."
         },
         "templateId": "DEC-8.04/t-easy-correct-to",
@@ -1786,7 +1786,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 943.67.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 943.67 went up to 943.68.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 943.67 went up to 943.68.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 943.68."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -1839,7 +1839,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 5.65.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 5.65 went up to 5.66.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 5.65 went up to 5.66.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 5.66."
         },
         "templateId": "DEC-8.04/t-easy-correct-to",
@@ -1893,7 +1893,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 5.1.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 5.1 went up to 5.2.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 5.1 went up to 5.2.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 5.2."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -1939,7 +1939,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 6.3.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 6.3 went up to 6.4.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 6.3 went up to 6.4.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 6.4."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -1993,7 +1993,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 722.71.",
           "DEC-8.04/s2": "You looked at the 0 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 0 is 4 or less, so 722.71 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 0, which is 4 or less, so 722.71 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 722.71."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -2046,7 +2046,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 4.4.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 4.4 went up to 4.5.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 4.4 went up to 4.5.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 4.5."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -2100,7 +2100,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 1.69.",
           "DEC-8.04/s2": "You looked at the 0 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 0 is 4 or less, so 1.69 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 0, which is 4 or less, so 1.69 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 1.69."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -2146,7 +2146,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 601.08.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 601.08 went up to 601.09.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 601.08 went up to 601.09.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 601.09."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -2199,7 +2199,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 5.96.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 5.96 went up to 5.97.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 5.96 went up to 5.97.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 5.97."
         },
         "templateId": "DEC-8.04/t-easy-correct-to",
@@ -2253,7 +2253,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 1.02.",
           "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 3 is 4 or less, so 1.02 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 1.02 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 1.02."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -2299,7 +2299,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 6.63.",
           "DEC-8.04/s2": "You looked at the 2 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 2 is 4 or less, so 6.63 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 2, which is 4 or less, so 6.63 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 6.63."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -2353,7 +2353,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 9.46.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 9.46 went up to 9.47.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 9.46 went up to 9.47.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 9.47."
         },
         "templateId": "DEC-8.04/t-easy-correct-to",
@@ -2407,7 +2407,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 4.83.",
           "DEC-8.04/s2": "You looked at the 1 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 1 is 4 or less, so 4.83 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 1, which is 4 or less, so 4.83 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 4.83."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -2461,7 +2461,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 4.53.",
           "DEC-8.04/s2": "You looked at the 0 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 0 is 4 or less, so 4.53 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 0, which is 4 or less, so 4.53 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 4.53."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -2507,7 +2507,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 292.27.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 292.27 went up to 292.28.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 292.27 went up to 292.28.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 292.28."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -2560,7 +2560,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 4.89.",
           "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 3 is 4 or less, so 4.89 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 4.89 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 4.89."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -2614,7 +2614,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 124.04.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 124.04 went up to 124.05.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 124.04 went up to 124.05.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 124.05."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -2659,7 +2659,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 5.94.",
           "DEC-8.04/s2": "You looked at the 4 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 4 is 4 or less, so 5.94 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 4, which is 4 or less, so 5.94 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 5.94."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -2713,7 +2713,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 560.91.",
           "DEC-8.04/s2": "You looked at the 1 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 1 is 4 or less, so 560.91 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 1, which is 4 or less, so 560.91 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 560.91."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -2766,7 +2766,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 9.96.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 9.96 went up to 9.97.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 9.96 went up to 9.97.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 9.97."
         },
         "templateId": "DEC-8.04/t-easy-correct-to",
@@ -2820,7 +2820,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 229.78.",
           "DEC-8.04/s2": "You looked at the 2 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 2 is 4 or less, so 229.78 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 2, which is 4 or less, so 229.78 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 229.78."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -2873,7 +2873,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 3.26.",
           "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 3 is 4 or less, so 3.26 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 3.26 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 3.26."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -2927,7 +2927,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 399.46.",
           "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 3 is 4 or less, so 399.46 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 399.46 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 399.46."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -2980,7 +2980,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 525.81.",
           "DEC-8.04/s2": "You looked at the 1 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 1 is 4 or less, so 525.81 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 1, which is 4 or less, so 525.81 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 525.81."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -3033,7 +3033,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 4.2.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 4.2 went up to 4.3.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 4.2 went up to 4.3.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 4.3."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -3087,7 +3087,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 6.84.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 6.84 went up to 6.85.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 6.84 went up to 6.85.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 6.85."
         },
         "templateId": "DEC-8.04/t-easy-correct-to",
@@ -3141,7 +3141,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 254.06.",
           "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 3 is 4 or less, so 254.06 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 254.06 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 254.06."
         },
         "templateId": "DEC-8.04/t-easy-till",
@@ -3194,7 +3194,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 1.23.",
           "DEC-8.04/s2": "You looked at the 4 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 4 is 4 or less, so 1.23 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 4, which is 4 or less, so 1.23 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 1.23."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -3248,7 +3248,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 6.95.",
           "DEC-8.04/s2": "You looked at the 4 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 4 is 4 or less, so 6.95 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 4, which is 4 or less, so 6.95 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 6.95."
         },
         "templateId": "DEC-8.04/t-easy-2dp",
@@ -3294,7 +3294,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 6.2.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 6.2 went up to 6.3.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 6.2 went up to 6.3.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 6.3."
         },
         "templateId": "DEC-8.04/t-easy-1dp",
@@ -3350,7 +3350,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 6.1.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 6.1 went up to 6.2.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 6.1 went up to 6.2.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 6.2."
         },
         "templateId": "DEC-8.04/t-std-stopwatch",
@@ -3404,7 +3404,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 3.1.",
           "DEC-8.04/s2": "You looked at the 4 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 4 is 4 or less, so 3.1 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 4, which is 4 or less, so 3.1 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 3.1."
         },
         "templateId": "DEC-8.04/t-std-stopwatch",
@@ -3450,7 +3450,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 85.09.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 85.09 went up to 85.10.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 85.09 went up to 85.10.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 85.10."
         },
         "templateId": "DEC-8.04/t-std-hundredth",
@@ -3503,7 +3503,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 37.53.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 37.53 went up to 37.54.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 37.53 went up to 37.54.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 37.54."
         },
         "templateId": "DEC-8.04/t-std-2dp",
@@ -3557,7 +3557,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 7.291.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 7.291 went up to 7.292.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 7.291 went up to 7.292.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 7.292."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -3611,7 +3611,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 6.215.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 6.215 went up to 6.216.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 6.215 went up to 6.216.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 6.216."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -3665,7 +3665,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 52.22.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 52.22 went up to 52.23.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 52.22 went up to 52.23.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 52.23."
         },
         "templateId": "DEC-8.04/t-std-2dp",
@@ -3719,7 +3719,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 49.46.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 49.46 went up to 49.47.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 49.46 went up to 49.47.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 49.47."
         },
         "templateId": "DEC-8.04/t-std-2dp",
@@ -3773,7 +3773,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 79.55.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 79.55 went up to 79.56.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 79.55 went up to 79.56.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 79.56."
         },
         "templateId": "DEC-8.04/t-std-2dp",
@@ -3827,7 +3827,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 3.737.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 3.737 went up to 3.738.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 3.737 went up to 3.738.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 3.738."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -3881,7 +3881,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 53.59.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 53.59 went up to 53.60.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 53.59 went up to 53.60.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 53.60."
         },
         "templateId": "DEC-8.04/t-std-hundredth",
@@ -3934,7 +3934,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 45.8.",
           "DEC-8.04/s2": "You looked at the 4 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 4 is 4 or less, so 45.8 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 4, which is 4 or less, so 45.8 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 45.8."
         },
         "templateId": "DEC-8.04/t-std-probe",
@@ -3980,7 +3980,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 32.63.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 32.63 went up to 32.64.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 32.63 went up to 32.64.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 32.64."
         },
         "templateId": "DEC-8.04/t-std-2dp",
@@ -4034,7 +4034,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 47.6.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 47.6 went up to 47.7.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 47.6 went up to 47.7.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 47.7."
         },
         "templateId": "DEC-8.04/t-std-probe",
@@ -4088,7 +4088,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 7.071.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 7.071 went up to 7.072.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 7.071 went up to 7.072.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 7.072."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -4142,7 +4142,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 72.4.",
           "DEC-8.04/s2": "You looked at the 1 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 1 is 4 or less, so 72.4 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 1, which is 4 or less, so 72.4 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 72.4."
         },
         "templateId": "DEC-8.04/t-std-probe",
@@ -4188,7 +4188,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 95.38.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 95.38 went up to 95.39.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 95.38 went up to 95.39.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 95.39."
         },
         "templateId": "DEC-8.04/t-std-2dp",
@@ -4242,7 +4242,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 3.4.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 3.4 went up to 3.5.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 3.4 went up to 3.5.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 3.5."
         },
         "templateId": "DEC-8.04/t-std-stopwatch",
@@ -4296,7 +4296,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 45.29.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 45.29 went up to 45.30.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 45.29 went up to 45.30.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 45.30."
         },
         "templateId": "DEC-8.04/t-std-hundredth",
@@ -4349,7 +4349,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 9.934.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 9.934 went up to 9.935.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 9.934 went up to 9.935.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 9.935."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -4403,7 +4403,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 62.99.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 62.99 went up to 63.00.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 62.99 went up to 63.00.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 63.00."
         },
         "templateId": "DEC-8.04/t-std-hundredth",
@@ -4456,7 +4456,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 5.602.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 5.602 went up to 5.603.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 5.602 went up to 5.603.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 5.603."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -4510,7 +4510,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 18.6.",
           "DEC-8.04/s2": "You looked at the 3 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 3 is 4 or less, so 18.6 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 18.6 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 18.6."
         },
         "templateId": "DEC-8.04/t-std-probe",
@@ -4556,7 +4556,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 50.89.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 50.89 went up to 50.90.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 50.89 went up to 50.90.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 50.90."
         },
         "templateId": "DEC-8.04/t-std-hundredth",
@@ -4609,7 +4609,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 2.327.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 2.327 went up to 2.328.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 2.327 went up to 2.328.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 2.328."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -4663,7 +4663,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 8.5.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 8.5 went up to 8.6.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 8.5 went up to 8.6.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 8.6."
         },
         "templateId": "DEC-8.04/t-std-stopwatch",
@@ -4717,7 +4717,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 7.341.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 7.341 went up to 7.342.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 7.341 went up to 7.342.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 7.342."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -4771,7 +4771,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 43.61.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 43.61 went up to 43.62.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 43.61 went up to 43.62.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 43.62."
         },
         "templateId": "DEC-8.04/t-std-2dp",
@@ -4825,7 +4825,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 55.32.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 55.32 went up to 55.33.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 55.32 went up to 55.33.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 55.33."
         },
         "templateId": "DEC-8.04/t-std-2dp",
@@ -4879,7 +4879,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 2.4.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 2.4 went up to 2.5.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 2.4 went up to 2.5.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 2.5."
         },
         "templateId": "DEC-8.04/t-std-stopwatch",
@@ -4933,7 +4933,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 2.937.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 2.937 went up to 2.938.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 2.937 went up to 2.938.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 2.938."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -4987,7 +4987,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 55.82.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 55.82 went up to 55.83.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 55.82 went up to 55.83.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 55.83."
         },
         "templateId": "DEC-8.04/t-std-2dp",
@@ -5041,7 +5041,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 5.766.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 5.766 went up to 5.767.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 5.766 went up to 5.767.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 5.767."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -5095,7 +5095,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 3.8.",
           "DEC-8.04/s2": "You looked at the 4 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 4 is 4 or less, so 3.8 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 4, which is 4 or less, so 3.8 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 3.8."
         },
         "templateId": "DEC-8.04/t-std-stopwatch",
@@ -5141,7 +5141,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 98.99.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 98.99 went up to 99.00.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 98.99 went up to 99.00.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 99.00."
         },
         "templateId": "DEC-8.04/t-std-hundredth",
@@ -5194,7 +5194,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 82.3.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 82.3 went up to 82.4.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 82.3 went up to 82.4.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 82.4."
         },
         "templateId": "DEC-8.04/t-std-probe",
@@ -5248,7 +5248,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 8.3.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 8.3 went up to 8.4.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 8.3 went up to 8.4.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 8.4."
         },
         "templateId": "DEC-8.04/t-std-stopwatch",
@@ -5302,7 +5302,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 65.6.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 65.6 went up to 65.7.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 65.6 went up to 65.7.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 65.7."
         },
         "templateId": "DEC-8.04/t-std-probe",
@@ -5356,7 +5356,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 55.8.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 55.8 went up to 55.9.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 55.8 went up to 55.9.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 55.9."
         },
         "templateId": "DEC-8.04/t-std-probe",
@@ -5402,7 +5402,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 2.3.",
           "DEC-8.04/s2": "You looked at the 1 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 1 is 4 or less, so 2.3 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 1, which is 4 or less, so 2.3 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 2.3."
         },
         "templateId": "DEC-8.04/t-std-stopwatch",
@@ -5448,7 +5448,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 88.71.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 88.71 went up to 88.72.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 88.71 went up to 88.72.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 88.72."
         },
         "templateId": "DEC-8.04/t-std-2dp",
@@ -5502,7 +5502,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 19.4.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 19.4 went up to 19.5.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 19.4 went up to 19.5.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 19.5."
         },
         "templateId": "DEC-8.04/t-std-probe",
@@ -5556,7 +5556,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 96.11.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 96.11 went up to 96.12.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 96.11 went up to 96.12.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 96.12."
         },
         "templateId": "DEC-8.04/t-std-2dp",
@@ -5610,7 +5610,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 74.89.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 74.89 went up to 74.90.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 74.89 went up to 74.90.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 74.90."
         },
         "templateId": "DEC-8.04/t-std-hundredth",
@@ -5663,7 +5663,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 63.16.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 63.16 went up to 63.17.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 63.16 went up to 63.17.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 63.17."
         },
         "templateId": "DEC-8.04/t-std-2dp",
@@ -5717,7 +5717,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 93.69.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 93.69 went up to 93.70.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 93.69 went up to 93.70.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 93.70."
         },
         "templateId": "DEC-8.04/t-std-hundredth",
@@ -5770,7 +5770,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 3.952.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 3.952 went up to 3.953.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 3.952 went up to 3.953.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 3.953."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -5824,7 +5824,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 2.506.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 2.506 went up to 2.507.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 2.506 went up to 2.507.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 2.507."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -5878,7 +5878,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 7.2.",
           "DEC-8.04/s2": "You looked at the 1 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 1 is 4 or less, so 7.2 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 1, which is 4 or less, so 7.2 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 7.2."
         },
         "templateId": "DEC-8.04/t-std-stopwatch",
@@ -5924,7 +5924,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 81.99.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 81.99 went up to 82.00.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 81.99 went up to 82.00.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 82.00."
         },
         "templateId": "DEC-8.04/t-std-hundredth",
@@ -5977,7 +5977,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 71.79.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 71.79 went up to 71.80.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 71.79 went up to 71.80.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 71.80."
         },
         "templateId": "DEC-8.04/t-std-hundredth",
@@ -6030,7 +6030,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 7.276.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 7.276 went up to 7.277.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 7.276 went up to 7.277.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 7.277."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -6084,7 +6084,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 1.412.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 1.412 went up to 1.413.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 1.412 went up to 1.413.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 1.413."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -6138,7 +6138,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 2.621.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 2.621 went up to 2.622.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 2.621 went up to 2.622.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 2.622."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -6192,7 +6192,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 3 places after the point and wrote 4.495.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 4.495 went up to 4.496.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 4.495 went up to 4.496.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 4.496."
         },
         "templateId": "DEC-8.04/t-std-3dp",
@@ -6246,7 +6246,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 12.5.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 12.5 went up to 12.6.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 12.5 went up to 12.6.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 12.6."
         },
         "templateId": "DEC-8.04/t-std-probe",
@@ -6300,7 +6300,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 5.6.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 5.6 went up to 5.7.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 5.6 went up to 5.7.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 5.7."
         },
         "templateId": "DEC-8.04/t-std-stopwatch",
@@ -6354,7 +6354,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 3.7.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 3.7 went up to 3.8.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 3.7 went up to 3.8.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 3.8."
         },
         "templateId": "DEC-8.04/t-std-stopwatch",
@@ -6408,7 +6408,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 43.2.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 43.2 went up to 43.3.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 43.2 went up to 43.3.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 43.3."
         },
         "templateId": "DEC-8.04/t-std-probe",
@@ -6462,7 +6462,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 7.5.",
           "DEC-8.04/s2": "You looked at the 4 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 4 is 4 or less, so 7.5 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 4, which is 4 or less, so 7.5 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 7.5."
         },
         "templateId": "DEC-8.04/t-std-stopwatch",
@@ -6510,7 +6510,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 129.75.",
           "DEC-8.04/s2": "You looked at the 0 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 0 is 4 or less, so 129.75 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 0, which is 4 or less, so 129.75 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 129.75."
         },
         "templateId": "DEC-8.04/t-exam-bill",
@@ -6546,7 +6546,7 @@
       },
       {
         "id": "DEC-8.04/f1-01.2",
-        "prompt": "Imagine a till adds up a bill to KSh 129.7505.\n(a) Answer: 129.75\n(b) Hence work out the total for 2 bills.",
+        "prompt": "Imagine a till adds up a bill to KSh 129.7505.\n(a) Write the bill to the nearest cent.\nAnswer: 129.75\n(b) Hence work out the total for 2 bills.",
         "context": "bill",
         "answer": "259.50",
         "accepted": [
@@ -6608,7 +6608,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 63.84.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 63.84 went up to 63.85.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 63.84 went up to 63.85.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 63.85."
         },
         "templateId": "DEC-8.04/t-exam-rice",
@@ -6645,7 +6645,7 @@
       },
       {
         "id": "DEC-8.04/f2-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 63.8474 per kg.\n(a) Answer: 63.85\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 63.8474 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 63.85\n(b) Hence estimate the cost of 3 kg.",
         "context": "rice",
         "answer": "191.55",
         "accepted": [
@@ -6690,7 +6690,7 @@
       },
       {
         "id": "DEC-8.04/f2-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 63.8474 per kg.\n(a) Answer: 63.85\n(b) Answer: 191.55\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 63.8474 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 63.85\n(b) Hence estimate the cost of 3 kg.\nAnswer: 191.55\n(c) Write your answer to (b) to the nearest 10 shillings.",
         "context": "rice",
         "answer": "190",
         "accepted": [
@@ -6749,7 +6749,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 34.4.",
           "DEC-8.04/s2": "You looked at the 9 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 9 is 5 or more, so 34.4 went up to 34.5.",
+          "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 34.4 went up to 34.5.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 34.5."
         },
         "templateId": "DEC-8.04/t-exam-plain",
@@ -6778,7 +6778,7 @@
       },
       {
         "id": "DEC-8.04/f3-01.2",
-        "prompt": "The number is 34.4998.\n(a) Answer: 34.5\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 34.4998.\n(a) Round the number to 1 decimal place.\nAnswer: 34.5\n(b) Hence work out 4 × your answer to (a).",
         "context": null,
         "answer": "138.0",
         "accepted": [
@@ -6832,7 +6832,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 95.6.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 95.6 went up to 95.7.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 95.6 went up to 95.7.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 95.7."
         },
         "templateId": "DEC-8.04/t-exam-plain",
@@ -6869,7 +6869,7 @@
       },
       {
         "id": "DEC-8.04/f4-01.2",
-        "prompt": "The number is 95.6644.\n(a) Answer: 95.7\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 95.6644.\n(a) Round the number to 1 decimal place.\nAnswer: 95.7\n(b) Hence work out 4 × your answer to (a).",
         "context": null,
         "answer": "382.8",
         "accepted": [
@@ -6931,7 +6931,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 13.83.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 13.83 went up to 13.84.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 13.83 went up to 13.84.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 13.84."
         },
         "templateId": "DEC-8.04/t-exam-rice",
@@ -6968,7 +6968,7 @@
       },
       {
         "id": "DEC-8.04/f5-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 13.8363 per kg.\n(a) Answer: 13.84\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 13.8363 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 13.84\n(b) Hence estimate the cost of 3 kg.",
         "context": "rice",
         "answer": "41.52",
         "accepted": [
@@ -7013,7 +7013,7 @@
       },
       {
         "id": "DEC-8.04/f5-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 13.8363 per kg.\n(a) Answer: 13.84\n(b) Answer: 41.52\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 13.8363 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 13.84\n(b) Hence estimate the cost of 3 kg.\nAnswer: 41.52\n(c) Write your answer to (b) to the nearest 10 shillings.",
         "context": "rice",
         "answer": "40",
         "accepted": [
@@ -7072,7 +7072,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 28.4.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 28.4 went up to 28.5.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 28.4 went up to 28.5.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 28.5."
         },
         "templateId": "DEC-8.04/t-exam-plain",
@@ -7109,7 +7109,7 @@
       },
       {
         "id": "DEC-8.04/f6-01.2",
-        "prompt": "The number is 28.4648.\n(a) Answer: 28.5\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 28.4648.\n(a) Round the number to 1 decimal place.\nAnswer: 28.5\n(b) Hence work out 4 × your answer to (a).",
         "context": null,
         "answer": "114.0",
         "accepted": [
@@ -7171,7 +7171,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 43.2.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 43.2 went up to 43.3.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 43.2 went up to 43.3.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 43.3."
         },
         "templateId": "DEC-8.04/t-exam-plain",
@@ -7208,7 +7208,7 @@
       },
       {
         "id": "DEC-8.04/f7-01.2",
-        "prompt": "The number is 43.2884.\n(a) Answer: 43.3\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 43.2884.\n(a) Round the number to 1 decimal place.\nAnswer: 43.3\n(b) Hence work out 4 × your answer to (a).",
         "context": null,
         "answer": "173.2",
         "accepted": [
@@ -7270,7 +7270,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 94.13.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 94.13 went up to 94.14.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 94.13 went up to 94.14.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 94.14."
         },
         "templateId": "DEC-8.04/t-exam-rice",
@@ -7307,7 +7307,7 @@
       },
       {
         "id": "DEC-8.04/f8-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 94.1377 per kg.\n(a) Answer: 94.14\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 94.1377 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 94.14\n(b) Hence estimate the cost of 3 kg.",
         "context": "rice",
         "answer": "282.42",
         "accepted": [
@@ -7352,7 +7352,7 @@
       },
       {
         "id": "DEC-8.04/f8-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 94.1377 per kg.\n(a) Answer: 94.14\n(b) Answer: 282.42\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 94.1377 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 94.14\n(b) Hence estimate the cost of 3 kg.\nAnswer: 282.42\n(c) Write your answer to (b) to the nearest 10 shillings.",
         "context": "rice",
         "answer": "280",
         "accepted": [
@@ -7411,7 +7411,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 39.07.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 39.07 went up to 39.08.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 39.07 went up to 39.08.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 39.08."
         },
         "templateId": "DEC-8.04/t-exam-rice",
@@ -7448,7 +7448,7 @@
       },
       {
         "id": "DEC-8.04/f9-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 39.0785 per kg.\n(a) Answer: 39.08\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 39.0785 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 39.08\n(b) Hence estimate the cost of 3 kg.",
         "context": "rice",
         "answer": "117.24",
         "accepted": [
@@ -7493,7 +7493,7 @@
       },
       {
         "id": "DEC-8.04/f9-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 39.0785 per kg.\n(a) Answer: 39.08\n(b) Answer: 117.24\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 39.0785 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 39.08\n(b) Hence estimate the cost of 3 kg.\nAnswer: 117.24\n(c) Write your answer to (b) to the nearest 10 shillings.",
         "context": "rice",
         "answer": "120",
         "accepted": [
@@ -7560,7 +7560,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 20.39.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 20.39 went up to 20.40.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 20.39 went up to 20.40.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 20.40."
         },
         "templateId": "DEC-8.04/t-exam-market",
@@ -7597,7 +7597,7 @@
       },
       {
         "id": "DEC-8.04/f10-01.2",
-        "prompt": "Imagine a trader's scale shows 20.3976 kg of maize.\n(a) Answer: 20.40\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 20.3976 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 20.40\n(b) Hence work out the mass of 5 such bags.",
         "context": "market",
         "answer": "102.00",
         "accepted": [
@@ -7659,7 +7659,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 98.47.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 98.47 went up to 98.48.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 98.47 went up to 98.48.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 98.48."
         },
         "templateId": "DEC-8.04/t-exam-rice",
@@ -7696,7 +7696,7 @@
       },
       {
         "id": "DEC-8.04/f11-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 98.4764 per kg.\n(a) Answer: 98.48\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 98.4764 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 98.48\n(b) Hence estimate the cost of 3 kg.",
         "context": "rice",
         "answer": "295.44",
         "accepted": [
@@ -7741,7 +7741,7 @@
       },
       {
         "id": "DEC-8.04/f11-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 98.4764 per kg.\n(a) Answer: 98.48\n(b) Answer: 295.44\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 98.4764 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 98.48\n(b) Hence estimate the cost of 3 kg.\nAnswer: 295.44\n(c) Write your answer to (b) to the nearest 10 shillings.",
         "context": "rice",
         "answer": "300",
         "accepted": [
@@ -7800,7 +7800,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 23.89.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 23.89 went up to 23.90.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 23.89 went up to 23.90.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 23.90."
         },
         "templateId": "DEC-8.04/t-exam-market",
@@ -7837,7 +7837,7 @@
       },
       {
         "id": "DEC-8.04/f12-01.2",
-        "prompt": "Imagine a trader's scale shows 23.8967 kg of maize.\n(a) Answer: 23.90\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 23.8967 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 23.90\n(b) Hence work out the mass of 5 such bags.",
         "context": "market",
         "answer": "119.50",
         "accepted": [
@@ -7899,7 +7899,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 38.59.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 38.59 went up to 38.60.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 38.59 went up to 38.60.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 38.60."
         },
         "templateId": "DEC-8.04/t-exam-market",
@@ -7936,7 +7936,7 @@
       },
       {
         "id": "DEC-8.04/f13-01.2",
-        "prompt": "Imagine a trader's scale shows 38.5979 kg of maize.\n(a) Answer: 38.60\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 38.5979 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 38.60\n(b) Hence work out the mass of 5 such bags.",
         "context": "market",
         "answer": "193.00",
         "accepted": [
@@ -7998,7 +7998,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 22.89.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 22.89 went up to 22.90.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 22.89 went up to 22.90.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 22.90."
         },
         "templateId": "DEC-8.04/t-exam-market",
@@ -8035,7 +8035,7 @@
       },
       {
         "id": "DEC-8.04/f14-01.2",
-        "prompt": "Imagine a trader's scale shows 22.8961 kg of maize.\n(a) Answer: 22.90\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 22.8961 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 22.90\n(b) Hence work out the mass of 5 such bags.",
         "context": "market",
         "answer": "114.50",
         "accepted": [
@@ -8097,7 +8097,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 868.72.",
           "DEC-8.04/s2": "You looked at the 1 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 1 is 4 or less, so 868.72 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 1, which is 4 or less, so 868.72 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 868.72."
         },
         "templateId": "DEC-8.04/t-exam-bill",
@@ -8133,7 +8133,7 @@
       },
       {
         "id": "DEC-8.04/f15-01.2",
-        "prompt": "Imagine a till adds up a bill to KSh 868.7217.\n(a) Answer: 868.72\n(b) Hence work out the total for 2 bills.",
+        "prompt": "Imagine a till adds up a bill to KSh 868.7217.\n(a) Write the bill to the nearest cent.\nAnswer: 868.72\n(b) Hence work out the total for 2 bills.",
         "context": "bill",
         "answer": "1737.44",
         "accepted": [
@@ -8195,7 +8195,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 17.35.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 17.35 went up to 17.36.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 17.35 went up to 17.36.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 17.36."
         },
         "templateId": "DEC-8.04/t-exam-rice",
@@ -8232,7 +8232,7 @@
       },
       {
         "id": "DEC-8.04/f16-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 17.3572 per kg.\n(a) Answer: 17.36\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 17.3572 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 17.36\n(b) Hence estimate the cost of 3 kg.",
         "context": "rice",
         "answer": "52.08",
         "accepted": [
@@ -8277,7 +8277,7 @@
       },
       {
         "id": "DEC-8.04/f16-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 17.3572 per kg.\n(a) Answer: 17.36\n(b) Answer: 52.08\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 17.3572 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 17.36\n(b) Hence estimate the cost of 3 kg.\nAnswer: 52.08\n(c) Write your answer to (b) to the nearest 10 shillings.",
         "context": "rice",
         "answer": "50",
         "accepted": [
@@ -8336,7 +8336,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 21.59.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 21.59 went up to 21.60.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 21.59 went up to 21.60.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 21.60."
         },
         "templateId": "DEC-8.04/t-exam-market",
@@ -8373,7 +8373,7 @@
       },
       {
         "id": "DEC-8.04/f17-01.2",
-        "prompt": "Imagine a trader's scale shows 21.5953 kg of maize.\n(a) Answer: 21.60\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 21.5953 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 21.60\n(b) Hence work out the mass of 5 such bags.",
         "context": "market",
         "answer": "108.00",
         "accepted": [
@@ -8435,7 +8435,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 551.77.",
           "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 3 is 4 or less, so 551.77 stayed as it was.",
+          "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 551.77 stayed as it was.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 551.77."
         },
         "templateId": "DEC-8.04/t-exam-bill",
@@ -8471,7 +8471,7 @@
       },
       {
         "id": "DEC-8.04/f18-01.2",
-        "prompt": "Imagine a till adds up a bill to KSh 551.7733.\n(a) Answer: 551.77\n(b) Hence work out the total for 2 bills.",
+        "prompt": "Imagine a till adds up a bill to KSh 551.7733.\n(a) Write the bill to the nearest cent.\nAnswer: 551.77\n(b) Hence work out the total for 2 bills.",
         "context": "bill",
         "answer": "1103.54",
         "accepted": [
@@ -8533,7 +8533,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 32.49.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 32.49 went up to 32.50.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 32.49 went up to 32.50.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 32.50."
         },
         "templateId": "DEC-8.04/t-exam-market",
@@ -8570,7 +8570,7 @@
       },
       {
         "id": "DEC-8.04/f19-01.2",
-        "prompt": "Imagine a trader's scale shows 32.4978 kg of maize.\n(a) Answer: 32.50\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 32.4978 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 32.50\n(b) Hence work out the mass of 5 such bags.",
         "context": "market",
         "answer": "162.50",
         "accepted": [
@@ -8632,7 +8632,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 38.09.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 38.09 went up to 38.10.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 38.09 went up to 38.10.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 38.10."
         },
         "templateId": "DEC-8.04/t-exam-market",
@@ -8669,7 +8669,7 @@
       },
       {
         "id": "DEC-8.04/f20-01.2",
-        "prompt": "Imagine a trader's scale shows 38.0968 kg of maize.\n(a) Answer: 38.10\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 38.0968 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 38.10\n(b) Hence work out the mass of 5 such bags.",
         "context": "market",
         "answer": "190.50",
         "accepted": [
@@ -8731,7 +8731,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 72.34.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 72.34 went up to 72.35.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 72.34 went up to 72.35.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 72.35."
         },
         "templateId": "DEC-8.04/t-exam-rice",
@@ -8768,7 +8768,7 @@
       },
       {
         "id": "DEC-8.04/f21-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 72.3476 per kg.\n(a) Answer: 72.35\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 72.3476 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 72.35\n(b) Hence estimate the cost of 3 kg.",
         "context": "rice",
         "answer": "217.05",
         "accepted": [
@@ -8813,7 +8813,7 @@
       },
       {
         "id": "DEC-8.04/f21-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 72.3476 per kg.\n(a) Answer: 72.35\n(b) Answer: 217.05\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 72.3476 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 72.35\n(b) Hence estimate the cost of 3 kg.\nAnswer: 217.05\n(c) Write your answer to (b) to the nearest 10 shillings.",
         "context": "rice",
         "answer": "220",
         "accepted": [
@@ -8880,7 +8880,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 33.8.",
           "DEC-8.04/s2": "You looked at the 6 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 6 is 5 or more, so 33.8 went up to 33.9.",
+          "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 33.8 went up to 33.9.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 33.9."
         },
         "templateId": "DEC-8.04/t-exam-plain",
@@ -8917,7 +8917,7 @@
       },
       {
         "id": "DEC-8.04/f22-01.2",
-        "prompt": "The number is 33.8687.\n(a) Answer: 33.9\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 33.8687.\n(a) Round the number to 1 decimal place.\nAnswer: 33.9\n(b) Hence work out 4 × your answer to (a).",
         "context": null,
         "answer": "135.6",
         "accepted": [
@@ -8979,7 +8979,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 55.71.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 55.71 went up to 55.72.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 55.71 went up to 55.72.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 55.72."
         },
         "templateId": "DEC-8.04/t-exam-rice",
@@ -9016,7 +9016,7 @@
       },
       {
         "id": "DEC-8.04/f23-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 55.7178 per kg.\n(a) Answer: 55.72\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 55.7178 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 55.72\n(b) Hence estimate the cost of 3 kg.",
         "context": "rice",
         "answer": "167.16",
         "accepted": [
@@ -9061,7 +9061,7 @@
       },
       {
         "id": "DEC-8.04/f23-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 55.7178 per kg.\n(a) Answer: 55.72\n(b) Answer: 167.16\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 55.7178 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 55.72\n(b) Hence estimate the cost of 3 kg.\nAnswer: 167.16\n(c) Write your answer to (b) to the nearest 10 shillings.",
         "context": "rice",
         "answer": "170",
         "accepted": [
@@ -9128,7 +9128,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 44.7.",
           "DEC-8.04/s2": "You looked at the 8 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 8 is 5 or more, so 44.7 went up to 44.8.",
+          "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 44.7 went up to 44.8.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 44.8."
         },
         "templateId": "DEC-8.04/t-exam-plain",
@@ -9165,7 +9165,7 @@
       },
       {
         "id": "DEC-8.04/f24-01.2",
-        "prompt": "The number is 44.7876.\n(a) Answer: 44.8\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 44.7876.\n(a) Round the number to 1 decimal place.\nAnswer: 44.8\n(b) Hence work out 4 × your answer to (a).",
         "context": null,
         "answer": "179.2",
         "accepted": [
@@ -9227,7 +9227,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 1 place after the point and wrote 15.5.",
           "DEC-8.04/s2": "You looked at the 7 only, the digit just after that place.",
-          "DEC-8.04/s3": "The decider 7 is 5 or more, so 15.5 went up to 15.6.",
+          "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 15.5 went up to 15.6.",
           "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 15.6."
         },
         "templateId": "DEC-8.04/t-exam-plain",
@@ -9264,7 +9264,7 @@
       },
       {
         "id": "DEC-8.04/f25-01.2",
-        "prompt": "The number is 15.5773.\n(a) Answer: 15.6\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 15.5773.\n(a) Round the number to 1 decimal place.\nAnswer: 15.6\n(b) Hence work out 4 × your answer to (a).",
         "context": null,
         "answer": "62.4",
         "accepted": [
@@ -9326,7 +9326,7 @@
         "whys": {
           "DEC-8.04/s1": "You kept 2 places after the point and wrote 40.89.",
           "DEC-8.04/s2": "You looked at the 5 only, the digit just after those places.",
-          "DEC-8.04/s3": "The decider 5 is 5 or more, so 40.89 went up to 40.90.",
+          "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 40.89 went up to 40.90.",
           "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 40.90."
         },
         "templateId": "DEC-8.04/t-exam-market",
@@ -9363,7 +9363,7 @@
       },
       {
         "id": "DEC-8.04/f26-01.2",
-        "prompt": "Imagine a trader's scale shows 40.8951 kg of maize.\n(a) Answer: 40.90\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 40.8951 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 40.90\n(b) Hence work out the mass of 5 such bags.",
         "context": "market",
         "answer": "204.50",
         "accepted": [

@@ -79,8 +79,8 @@
           "why": {
             "FRAC-7.03/s1": "Both bottoms are already 10, so the pieces are the same size.",
             "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 9/10 and 7/10.",
-            "FRAC-7.03/s3": "You subtracted the tops: 9 - 7 = 2, keeping 10 on the bottom.",
-            "FRAC-7.03/s4": "You simplified 2/10 to 1/5."
+            "FRAC-7.03/s3": "Then 9/10 - 7/10 = 2/10.",
+            "FRAC-7.03/s4": "9/10 - 7/10 = 2/10, which simplifies to 1/5."
           },
           "answer": {
             "value": {
@@ -155,8 +155,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 15 and 5 is 15.",
             "FRAC-7.03/s2": "8/15 already had 15 on the bottom, so you rewrote only 2/5 as 6/15.",
-            "FRAC-7.03/s3": "You subtracted the tops: 8 - 6 = 2, keeping 15 on the bottom.",
-            "FRAC-7.03/s4": "2/15 is already in its simplest form."
+            "FRAC-7.03/s3": "2/5 = 6/15. Then 8/15 - 6/15 = 2/15.",
+            "FRAC-7.03/s4": "8/15 - 6/15 = 2/15, already in its simplest form."
           },
           "answer": {
             "value": {
@@ -242,8 +242,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 12 and 4 is 12.",
             "FRAC-7.03/s2": "5/12 already had 12 on the bottom, so you rewrote only 1/4 as 3/12.",
-            "FRAC-7.03/s3": "You subtracted the tops: 5 - 3 = 2, keeping 12 on the bottom.",
-            "FRAC-7.03/s4": "You simplified 2/12 to 1/6."
+            "FRAC-7.03/s3": "1/4 = 3/12. Then 5/12 - 3/12 = 2/12.",
+            "FRAC-7.03/s4": "5/12 - 3/12 = 2/12, which simplifies to 1/6."
           },
           "answer": {
             "value": {
@@ -329,8 +329,8 @@
           "why": {
             "FRAC-7.03/s1": "Both bottoms are already 4, so the pieces are the same size.",
             "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 3/4 and 1/4.",
-            "FRAC-7.03/s3": "You subtracted the tops: 3 - 1 = 2, keeping 4 on the bottom.",
-            "FRAC-7.03/s4": "You simplified 2/4 to 1/2."
+            "FRAC-7.03/s3": "Then 3/4 - 1/4 = 2/4.",
+            "FRAC-7.03/s4": "3/4 - 1/4 = 2/4, which simplifies to 1/2."
           },
           "answer": {
             "value": {
@@ -405,8 +405,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 7 and 6 is 42.",
             "FRAC-7.03/s2": "You rewrote 6/7 as 36/42 and 1/6 as 7/42.",
-            "FRAC-7.03/s3": "You subtracted the tops: 36 - 7 = 29, keeping 42 on the bottom.",
-            "FRAC-7.03/s4": "29/42 is already in its simplest form."
+            "FRAC-7.03/s3": "6/7 = 36/42. 1/6 = 7/42. Then 36/42 - 7/42 = 29/42.",
+            "FRAC-7.03/s4": "36/42 - 7/42 = 29/42, already in its simplest form."
           },
           "answer": {
             "value": {
@@ -492,8 +492,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 9 and 12 is 36.",
             "FRAC-7.03/s2": "You rewrote 8/9 as 32/36 and 7/12 as 21/36.",
-            "FRAC-7.03/s3": "You subtracted the tops: 32 - 21 = 11, keeping 36 on the bottom.",
-            "FRAC-7.03/s4": "11/36 is already in its simplest form."
+            "FRAC-7.03/s3": "8/9 = 32/36. 7/12 = 21/36. Then 32/36 - 21/36 = 11/36.",
+            "FRAC-7.03/s4": "32/36 - 21/36 = 11/36, already in its simplest form."
           },
           "answer": {
             "value": {
@@ -580,8 +580,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 2 and 5 is 10.",
             "FRAC-7.03/s2": "You rewrote 3 1/2 as 35/10 and 1 4/5 as 18/10.",
-            "FRAC-7.03/s3": "You subtracted the tops: 35 - 18 = 17, keeping 10 on the bottom.",
-            "FRAC-7.03/s4": "You simplified 17/10 to 1 7/10."
+            "FRAC-7.03/s3": "3 1/2 = 35/10. 1 4/5 = 18/10. Then 35/10 - 18/10 = 17/10.",
+            "FRAC-7.03/s4": "35/10 - 18/10 = 17/10, which simplifies to 1 7/10."
           },
           "answer": {
             "value": {
@@ -670,8 +670,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 5 and 3 is 15.",
             "FRAC-7.03/s2": "You rewrote 2 2/5 as 36/15 and 2/3 as 10/15.",
-            "FRAC-7.03/s3": "You subtracted the tops: 36 - 10 = 26, keeping 15 on the bottom.",
-            "FRAC-7.03/s4": "You simplified 26/15 to 1 11/15."
+            "FRAC-7.03/s3": "2 2/5 = 36/15. 2/3 = 10/15. Then 36/15 - 10/15 = 26/15.",
+            "FRAC-7.03/s4": "36/15 - 10/15 = 26/15, which simplifies to 1 11/15."
           },
           "answer": {
             "value": {
@@ -758,8 +758,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 6 and 4 is 12.",
             "FRAC-7.03/s2": "You rewrote 5/6 as 10/12 and 3/4 as 9/12.",
-            "FRAC-7.03/s3": "You subtracted the tops: 10 - 9 = 1, keeping 12 on the bottom.",
-            "FRAC-7.03/s4": "1/12 is already in its simplest form."
+            "FRAC-7.03/s3": "5/6 = 10/12. 3/4 = 9/12. Then 10/12 - 9/12 = 1/12.",
+            "FRAC-7.03/s4": "10/12 - 9/12 = 1/12, already in its simplest form."
           },
           "answer": {
             "value": {
@@ -851,8 +851,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 4 and 2 is 4.",
             "FRAC-7.03/s2": "6 1/4 already had 4 on the bottom, so you rewrote only 2 1/2 as 10/4.",
-            "FRAC-7.03/s3": "You subtracted the tops: 25 - 10 = 15, keeping 4 on the bottom.",
-            "FRAC-7.03/s4": "You simplified 15/4 to 3 3/4."
+            "FRAC-7.03/s3": "6 1/4 = 25/4. 2 1/2 = 10/4. Then 25/4 - 10/4 = 15/4.",
+            "FRAC-7.03/s4": "25/4 - 10/4 = 15/4, which simplifies to 3 3/4."
           },
           "answer": {
             "value": {
@@ -918,8 +918,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 4 and 3 is 12.",
             "FRAC-7.03/s2": "You rewrote 15/4 as 45/12 and 1 2/3 as 20/12.",
-            "FRAC-7.03/s3": "You subtracted the tops: 45 - 20 = 25, keeping 12 on the bottom.",
-            "FRAC-7.03/s4": "You simplified 25/12 to 2 1/12."
+            "FRAC-7.03/s3": "15/4 = 45/12. 1 2/3 = 20/12. Then 45/12 - 20/12 = 25/12.",
+            "FRAC-7.03/s4": "45/12 - 20/12 = 25/12, which simplifies to 2 1/12."
           },
           "answer": {
             "value": {
@@ -1013,8 +1013,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 5 and 3 is 15.",
             "FRAC-7.03/s2": "You rewrote 3/5 as 9/15 and 1/3 as 5/15.",
-            "FRAC-7.03/s3": "You subtracted the tops: 9 - 5 = 4, keeping 15 on the bottom.",
-            "FRAC-7.03/s4": "4/15 is already in its simplest form."
+            "FRAC-7.03/s3": "3/5 = 9/15. 1/3 = 5/15. Then 9/15 - 5/15 = 4/15.",
+            "FRAC-7.03/s4": "9/15 - 5/15 = 4/15, already in its simplest form."
           },
           "answer": {
             "value": {
@@ -1077,8 +1077,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 15 and 6 is 30.",
             "FRAC-7.03/s2": "You rewrote 4/15 as 8/30 and 1/6 as 5/30.",
-            "FRAC-7.03/s3": "You subtracted the tops: 8 - 5 = 3, keeping 30 on the bottom.",
-            "FRAC-7.03/s4": "You simplified 3/30 to 1/10."
+            "FRAC-7.03/s3": "4/15 = 8/30. 1/6 = 5/30. Then 8/30 - 5/30 = 3/30.",
+            "FRAC-7.03/s4": "8/30 - 5/30 = 3/30, which simplifies to 1/10."
           },
           "answer": {
             "value": {
@@ -1168,8 +1168,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 4 and 2 is 4.",
             "FRAC-7.03/s2": "3 1/4 already had 4 on the bottom, so you rewrote only 1 1/2 as 6/4.",
-            "FRAC-7.03/s3": "You subtracted the tops: 13 - 6 = 7, keeping 4 on the bottom.",
-            "FRAC-7.03/s4": "You simplified 7/4 to 1 3/4."
+            "FRAC-7.03/s3": "3 1/4 = 13/4. 1 1/2 = 6/4. Then 13/4 - 6/4 = 7/4.",
+            "FRAC-7.03/s4": "13/4 - 6/4 = 7/4, which simplifies to 1 3/4."
           },
           "answer": {
             "value": {
@@ -1260,8 +1260,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 6 and 7 is 42.",
             "FRAC-7.03/s2": "You rewrote 5/6 as 35/42 and 5/7 as 30/42.",
-            "FRAC-7.03/s3": "You subtracted the tops: 35 - 30 = 5, keeping 42 on the bottom.",
-            "FRAC-7.03/s4": "5/42 is already in its simplest form."
+            "FRAC-7.03/s3": "5/6 = 35/42. 5/7 = 30/42. Then 35/42 - 30/42 = 5/42.",
+            "FRAC-7.03/s4": "35/42 - 30/42 = 5/42, already in its simplest form."
           },
           "answer": {
             "value": {
@@ -1311,8 +1311,8 @@
           "why": {
             "FRAC-7.03/s1": "The common denominator of 42 and 7 is 42.",
             "FRAC-7.03/s2": "You rewrote both over 42ths: 5/42 and 30/42.",
-            "FRAC-7.03/s3": "You added the tops: 5 + 30 = 35, keeping 42 on the bottom.",
-            "FRAC-7.03/s4": "You simplified 35/42 to 5/6 — back to the amount you started with."
+            "FRAC-7.03/s3": "5/7 = 30/42. Then 5/42 + 30/42 = 35/42.",
+            "FRAC-7.03/s4": "5/42 + 30/42 = 35/42, which is 5/6: the amount you started with."
           },
           "answer": {
             "value": {

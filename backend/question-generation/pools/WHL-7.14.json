@@ -83,8 +83,8 @@
           "prompt": "Write the highest common factor (GCD) of 24 and 36.",
           "why": {
             "WHL-7.14/s1": "24 = 2^3 × 3 and 36 = 2^2 × 3^2.",
-            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-            "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3.",
+            "WHL-7.14/s2": "24 = 2^3 × 3 and 36 = 2^2 × 3^2. Every number has 2 and 3.",
+            "WHL-7.14/s3": "24 = 2^3 × 3 and 36 = 2^2 × 3^2. Lowest shared powers: 2^2 × 3.",
             "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
           },
           "answer": {
@@ -167,8 +167,8 @@
           "label": null,
           "prompt": "Write the GCD of 48 and 72 as a product of prime factors, in index form.",
           "why": {
-            "WHL-7.14/s2": "Only 2 × 3 appear in both lists, so the other primes are no use.",
-            "WHL-7.14/s3": "The lowest power of each of them is 2^3 × 3."
+            "WHL-7.14/s2": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. Keep only the shared primes: 2, 3.",
+            "WHL-7.14/s3": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. Lowest shared powers: 2^3 × 3."
           },
           "answer": {
             "value": {
@@ -257,7 +257,7 @@
           "prompt": "In the prime factorisations of 63 and 84, write the lowest power of 2 that appears.",
           "why": {
             "WHL-7.14/s1": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7.",
-            "WHL-7.14/s3": "The powers of 2 are 0 × 2; the lowest is 0."
+            "WHL-7.14/s3": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. The lowest power of 2 is 0."
           },
           "answer": {
             "value": {
@@ -325,8 +325,8 @@
           "prompt": "The smaller of 18 and 54 divides the bigger one. Write their highest common factor (GCD).",
           "why": {
             "WHL-7.14/s1": "18 = 2 × 3^2 and 54 = 2 × 3^3.",
-            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-            "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3^2.",
+            "WHL-7.14/s2": "18 = 2 × 3^2 and 54 = 2 × 3^3. Every number has 2 and 3.",
+            "WHL-7.14/s3": "18 = 2 × 3^2 and 54 = 2 × 3^3. Lowest shared powers: 2 × 3^2.",
             "WHL-7.14/s4": "2 × 3^2 = 18, so the GCD is 18. ✓"
           },
           "answer": {
@@ -410,8 +410,8 @@
           "prompt": "Write the highest common factor (GCD) of 132 and 198.",
           "why": {
             "WHL-7.14/s1": "132 = 2^2 × 3 × 11 and 198 = 2 × 3^2 × 11.",
-            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 11.",
-            "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3 × 11.",
+            "WHL-7.14/s2": "132 = 2^2 × 3 × 11 and 198 = 2 × 3^2 × 11. Every number has 2, 3 and 11.",
+            "WHL-7.14/s3": "132 = 2^2 × 3 × 11 and 198 = 2 × 3^2 × 11. Lowest shared powers: 2 × 3 × 11.",
             "WHL-7.14/s4": "2 × 3 × 11 = 66, so the GCD is 66. ✓"
           },
           "answer": {
@@ -494,8 +494,8 @@
           "label": null,
           "prompt": "Write the GCD of 720 and 1,080 as a product of prime factors, in index form.",
           "why": {
-            "WHL-7.14/s2": "Only 2 × 3 × 5 appear in both lists, so the other primes are no use.",
-            "WHL-7.14/s3": "The lowest power of each of them is 2^3 × 3^2 × 5."
+            "WHL-7.14/s2": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5. Keep only the shared primes: 2, 3, 5.",
+            "WHL-7.14/s3": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5. Lowest shared powers: 2^3 × 3^2 × 5."
           },
           "answer": {
             "value": {
@@ -589,8 +589,8 @@
           "prompt": "Write the highest common factor (GCD) of 36, 48 and 60.",
           "why": {
             "WHL-7.14/s1": "36 = 2^2 × 3^2, 48 = 2^4 × 3 and 60 = 2^2 × 3 × 5.",
-            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-            "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3.",
+            "WHL-7.14/s2": "36 = 2^2 × 3^2, 48 = 2^4 × 3 and 60 = 2^2 × 3 × 5. Every number has 2 and 3.",
+            "WHL-7.14/s3": "36 = 2^2 × 3^2, 48 = 2^4 × 3 and 60 = 2^2 × 3 × 5. Lowest shared powers: 2^2 × 3.",
             "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
           },
           "answer": {
@@ -675,7 +675,7 @@
           "prompt": "In the prime factorisations of 216 and 180, write the lowest power of 3 that appears.",
           "why": {
             "WHL-7.14/s1": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5.",
-            "WHL-7.14/s3": "The powers of 3 are 3 × 2; the lowest is 2."
+            "WHL-7.14/s3": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. The lowest power of 3 is 2."
           },
           "answer": {
             "value": {
@@ -745,8 +745,8 @@
           "prompt": "What is the longest piece David can cut, in cm? Write the highest common factor of 72 and 108.",
           "why": {
             "WHL-7.14/s1": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3.",
-            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-            "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+            "WHL-7.14/s2": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3. Every number has 2 and 3.",
+            "WHL-7.14/s3": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3. Lowest shared powers: 2^2 × 3^2.",
             "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
           },
           "answer": {
@@ -830,8 +830,8 @@
           "prompt": "Write the GCD of 175 and 245 as a product of prime factors, in index form.",
           "marks": 2,
           "why": {
-            "WHL-7.14/s2": "Only 5 × 7 appear in both lists, so the other primes are no use.",
-            "WHL-7.14/s3": "The lowest power of each of them is 5 × 7."
+            "WHL-7.14/s2": "175 = 5^2 × 7 and 245 = 5 × 7^2. Keep only the shared primes: 5, 7.",
+            "WHL-7.14/s3": "175 = 5^2 × 7 and 245 = 5 × 7^2. Lowest shared powers: 5 × 7."
           },
           "answer": {
             "value": {
@@ -901,8 +901,8 @@
           "marks": 2,
           "why": {
             "WHL-7.14/s1": "175 = 5^2 × 7 and 245 = 5 × 7^2.",
-            "WHL-7.14/s2": "The primes that appear in every number are 5 × 7.",
-            "WHL-7.14/s3": "The lowest power of each of them gives 5 × 7.",
+            "WHL-7.14/s2": "175 = 5^2 × 7 and 245 = 5 × 7^2. Every number has 5 and 7.",
+            "WHL-7.14/s3": "175 = 5^2 × 7 and 245 = 5 × 7^2. Lowest shared powers: 5 × 7.",
             "WHL-7.14/s4": "5 × 7 = 35, so the GCD is 35. ✓"
           },
           "answer": {
@@ -988,7 +988,7 @@
           "marks": 1,
           "why": {
             "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
-            "WHL-7.14/s3": "The powers of 2 are 3 × 5; the lowest is 3."
+            "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. The lowest power of 2 is 3."
           },
           "answer": {
             "value": {
@@ -1054,8 +1054,8 @@
           "marks": 2,
           "why": {
             "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
-            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-            "WHL-7.14/s3": "The lowest power of each of them gives 2^3 × 3.",
+            "WHL-7.14/s2": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Every number has 2 and 3.",
+            "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Lowest shared powers: 2^3 × 3.",
             "WHL-7.14/s4": "2^3 × 3 = 24, so the GCD is 24. ✓"
           },
           "answer": {
@@ -1142,8 +1142,8 @@
           "marks": 2,
           "why": {
             "WHL-7.14/s1": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5.",
-            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-            "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+            "WHL-7.14/s2": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Every number has 2 and 3.",
+            "WHL-7.14/s3": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Lowest shared powers: 2^2 × 3^2.",
             "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
           },
           "answer": {
@@ -1209,7 +1209,7 @@
           "prompt": "How many tomatoes go into each basket?",
           "marks": 1,
           "why": {
-            "WHL-7.14/s3": "The GCD is 36, so each group takes 6 of the 216.",
+            "WHL-7.14/s3": "The biggest number that divides them all is 36. 216 ÷ 36 = 6.",
             "WHL-7.14/s4": "36 × 6 = 216, so nothing is left over. ✓"
           },
           "answer": {
@@ -1295,8 +1295,8 @@
           "marks": 2,
           "why": {
             "WHL-7.14/s1": "84 = 2^2 × 3 × 7 and 120 = 2^3 × 3 × 5.",
-            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-            "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3.",
+            "WHL-7.14/s2": "84 = 2^2 × 3 × 7 and 120 = 2^3 × 3 × 5. Every number has 2 and 3.",
+            "WHL-7.14/s3": "84 = 2^2 × 3 × 7 and 120 = 2^3 × 3 × 5. Lowest shared powers: 2^2 × 3.",
             "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
           },
           "answer": {
@@ -1362,8 +1362,8 @@
           "prompt": "Write how many tiles cover the floor.",
           "marks": 1,
           "why": {
-            "WHL-7.14/s3": "The side of the biggest tile is 12 cm, so the floor is 7 tiles by 10 tiles.",
-            "WHL-7.14/s4": "7 × 10 = 70, so 70 tiles are needed. ✓"
+            "WHL-7.14/s3": "Biggest tile side: 12 cm. 84 ÷ 12 = 7 and 120 ÷ 12 = 10 tiles.",
+            "WHL-7.14/s4": "Biggest tile side 12 cm: (84 ÷ 12) × (120 ÷ 12) = 70 tiles. ✓"
           },
           "answer": {
             "value": {

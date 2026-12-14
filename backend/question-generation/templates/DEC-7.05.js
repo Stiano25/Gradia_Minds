@@ -70,7 +70,7 @@ function whyOf(q) {
   return {
     [S(1)]: `You counted the ${placesWord(dvs.p)} in ${dec(dvs.n, dvs.p)} first.`,
     [S(2)]: `You moved the point ${dvs.p} place${dvs.p === 1 ? '' : 's'} right: ${dec(dv.n, dv.p)} ÷ ${dec(dvs.n, dvs.p)} became ${dec(sv.n, sv.p)} ÷ ${dvs.n}.`,
-    [S(3)]: `You divided ${dec(sv.n, sv.p)} by ${dvs.n} as in DEC-7.04.`,
+    [S(3)]: `You divided ${dec(sv.n, sv.p)} by ${dvs.n} one digit at a time.`,
     [S(4)]: `You checked the answer is bigger than ${dec(dv.n, dv.p)}, because ${dec(dvs.n, dvs.p)} is less than 1.`,
   };
 }

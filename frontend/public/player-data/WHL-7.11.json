@@ -191,7 +191,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 1,816 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 16.",
-          "WHL-7.11/s3": "The digit sum 16 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 1,816 add to 16, which is not in the 3 times table.",
           "WHL-7.11/s4": "1,816 = 6 × 302 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -387,7 +387,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 8, so 2,468 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 20.",
-          "WHL-7.11/s3": "The digit sum 20 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 2,468 add to 20, which is not in the 3 times table.",
           "WHL-7.11/s4": "2,468 = 6 × 411 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -437,7 +437,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 3 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 3 passes both checks."
         },
         "templateId": "WHL-7.11/t-easy-count",
         "numbers": [
@@ -527,7 +527,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 2, so 5,432 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 14.",
-          "WHL-7.11/s3": "The digit sum 14 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 5,432 add to 14, which is not in the 3 times table.",
           "WHL-7.11/s4": "5,432 = 6 × 905 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -579,7 +579,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 1, so 8,421 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 15.",
-          "WHL-7.11/s3": "The digit sum 15 is in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 8,421 add to 15, which is in the 3 times table.",
           "WHL-7.11/s4": "8,421 = 6 × 1,403 + 3, so the remainder is 3. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -630,7 +630,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 3 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 3 passes both checks."
         },
         "templateId": "WHL-7.11/t-easy-count",
         "numbers": [
@@ -859,7 +859,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 3 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 3 passes both checks."
         },
         "templateId": "WHL-7.11/t-easy-count",
         "numbers": [
@@ -901,7 +901,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 3 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 3 passes both checks."
         },
         "templateId": "WHL-7.11/t-easy-count",
         "numbers": [
@@ -945,7 +945,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 3,524 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 14.",
-          "WHL-7.11/s3": "The digit sum 14 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 3,524 add to 14, which is not in the 3 times table.",
           "WHL-7.11/s4": "3,524 = 6 × 587 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -997,7 +997,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 8, so 5,038 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 16.",
-          "WHL-7.11/s3": "The digit sum 16 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 5,038 add to 16, which is not in the 3 times table.",
           "WHL-7.11/s4": "5,038 = 6 × 839 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -1048,7 +1048,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 3 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 3 passes both checks."
         },
         "templateId": "WHL-7.11/t-easy-count",
         "numbers": [
@@ -1092,7 +1092,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 1,286 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 17.",
-          "WHL-7.11/s3": "The digit sum 17 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 1,286 add to 17, which is not in the 3 times table.",
           "WHL-7.11/s4": "1,286 = 6 × 214 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -1144,7 +1144,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 5,936 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 23.",
-          "WHL-7.11/s3": "The digit sum 23 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 5,936 add to 23, which is not in the 3 times table.",
           "WHL-7.11/s4": "5,936 = 6 × 989 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -1194,7 +1194,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 3 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 3 passes both checks."
         },
         "templateId": "WHL-7.11/t-easy-count",
         "numbers": [
@@ -1238,7 +1238,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 2, so 6,592 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 22.",
-          "WHL-7.11/s3": "The digit sum 22 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 6,592 add to 22, which is not in the 3 times table.",
           "WHL-7.11/s4": "6,592 = 6 × 1,098 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -1291,7 +1291,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 9,164 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 20.",
-          "WHL-7.11/s3": "The digit sum 20 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 9,164 add to 20, which is not in the 3 times table.",
           "WHL-7.11/s4": "9,164 = 6 × 1,527 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -1389,7 +1389,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 1,234 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 10.",
-          "WHL-7.11/s3": "The digit sum 10 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 1,234 add to 10, which is not in the 3 times table.",
           "WHL-7.11/s4": "1,234 = 6 × 205 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -1495,7 +1495,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 0, so 5,530 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
-          "WHL-7.11/s3": "The digit sum 13 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 5,530 add to 13, which is not in the 3 times table.",
           "WHL-7.11/s4": "5,530 = 6 × 921 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -1683,7 +1683,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 2, so 2,572 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 16.",
-          "WHL-7.11/s3": "The digit sum 16 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 2,572 add to 16, which is not in the 3 times table.",
           "WHL-7.11/s4": "2,572 = 6 × 428 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -1734,7 +1734,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 3 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 3 passes both checks."
         },
         "templateId": "WHL-7.11/t-easy-count",
         "numbers": [
@@ -1830,7 +1830,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 2, so 6,142 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
-          "WHL-7.11/s3": "The digit sum 13 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 6,142 add to 13, which is not in the 3 times table.",
           "WHL-7.11/s4": "6,142 = 6 × 1,023 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -1881,7 +1881,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 3 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 3 passes both checks."
         },
         "templateId": "WHL-7.11/t-easy-count",
         "numbers": [
@@ -1969,7 +1969,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 3, so 8,673 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 24.",
-          "WHL-7.11/s3": "The digit sum 24 is in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 8,673 add to 24, which is in the 3 times table.",
           "WHL-7.11/s4": "8,673 = 6 × 1,445 + 3, so the remainder is 3. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -2064,7 +2064,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 3 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 3 passes both checks."
         },
         "templateId": "WHL-7.11/t-easy-count",
         "numbers": [
@@ -2161,7 +2161,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 2, so 5,812 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 16.",
-          "WHL-7.11/s3": "The digit sum 16 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 5,812 add to 16, which is not in the 3 times table.",
           "WHL-7.11/s4": "5,812 = 6 × 968 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -2266,7 +2266,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 8, so 928 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 19.",
-          "WHL-7.11/s3": "The digit sum 19 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 928 add to 19, which is not in the 3 times table.",
           "WHL-7.11/s4": "928 = 6 × 154 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -2510,7 +2510,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 8, so 3,698 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 26.",
-          "WHL-7.11/s3": "The digit sum 26 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 3,698 add to 26, which is not in the 3 times table.",
           "WHL-7.11/s4": "3,698 = 6 × 616 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -2606,7 +2606,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 3,394 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 19.",
-          "WHL-7.11/s3": "The digit sum 19 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 3,394 add to 19, which is not in the 3 times table.",
           "WHL-7.11/s4": "3,394 = 6 × 565 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -2659,7 +2659,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 4,726 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 19.",
-          "WHL-7.11/s3": "The digit sum 19 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 4,726 add to 19, which is not in the 3 times table.",
           "WHL-7.11/s4": "4,726 = 6 × 787 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -2712,7 +2712,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 7, so 2,187 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 18.",
-          "WHL-7.11/s3": "The digit sum 18 is in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 2,187 add to 18, which is in the 3 times table.",
           "WHL-7.11/s4": "2,187 = 6 × 364 + 3, so the remainder is 3. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -2807,7 +2807,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 2 of the 3 are even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 2 of the 3 pass both checks."
         },
         "templateId": "WHL-7.11/t-easy-count",
         "numbers": [
@@ -2895,7 +2895,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 8, so 1,478 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 20.",
-          "WHL-7.11/s3": "The digit sum 20 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 1,478 add to 20, which is not in the 3 times table.",
           "WHL-7.11/s4": "1,478 = 6 × 246 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -2947,7 +2947,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 9, so 6,789 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 30.",
-          "WHL-7.11/s3": "The digit sum 30 is in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 6,789 add to 30, which is in the 3 times table.",
           "WHL-7.11/s4": "6,789 = 6 × 1,131 + 3, so the remainder is 3. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -3000,7 +3000,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 1, so 6,951 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 21.",
-          "WHL-7.11/s3": "The digit sum 21 is in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 6,951 add to 21, which is in the 3 times table.",
           "WHL-7.11/s4": "6,951 = 6 × 1,158 + 3, so the remainder is 3. ✓"
         },
         "templateId": "WHL-7.11/t-easy-remainder",
@@ -3099,7 +3099,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 2, so 6,592 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 22.",
-          "WHL-7.11/s3": "The digit sum 22 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 6,592 add to 22, which is not in the 3 times table.",
           "WHL-7.11/s4": "6,592 = 6 × 1,098 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-std-boxes",
@@ -3257,7 +3257,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-std-count",
         "numbers": [
@@ -3461,7 +3461,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-std-count",
         "numbers": [
@@ -3620,7 +3620,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-std-count",
         "numbers": [
@@ -3779,7 +3779,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-std-count",
         "numbers": [
@@ -4156,7 +4156,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 4,826 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 20.",
-          "WHL-7.11/s3": "The digit sum 20 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 4,826 add to 20, which is not in the 3 times table.",
           "WHL-7.11/s4": "4,826 = 6 × 804 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-std-boxes",
@@ -4209,7 +4209,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 5,936 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 23.",
-          "WHL-7.11/s3": "The digit sum 23 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 5,936 add to 23, which is not in the 3 times table.",
           "WHL-7.11/s4": "5,936 = 6 × 989 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-std-boxes",
@@ -4368,7 +4368,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 1, so 6,951 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 21.",
-          "WHL-7.11/s3": "The digit sum 21 is in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 6,951 add to 21, which is in the 3 times table.",
           "WHL-7.11/s4": "6,951 = 6 × 1,158 + 3, so the remainder is 3. ✓"
         },
         "templateId": "WHL-7.11/t-std-boxes",
@@ -4481,7 +4481,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 2, so 6,142 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
-          "WHL-7.11/s3": "The digit sum 13 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 6,142 add to 13, which is not in the 3 times table.",
           "WHL-7.11/s4": "6,142 = 6 × 1,023 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-std-boxes",
@@ -4535,7 +4535,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 3,394 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 19.",
-          "WHL-7.11/s3": "The digit sum 19 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 3,394 add to 19, which is not in the 3 times table.",
           "WHL-7.11/s4": "3,394 = 6 × 565 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-std-boxes",
@@ -4701,7 +4701,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 3,524 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 14.",
-          "WHL-7.11/s3": "The digit sum 14 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 3,524 add to 14, which is not in the 3 times table.",
           "WHL-7.11/s4": "3,524 = 6 × 587 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-std-boxes",
@@ -4796,7 +4796,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-std-count",
         "numbers": [
@@ -4942,7 +4942,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 4,216 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
-          "WHL-7.11/s3": "The digit sum 13 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 4,216 add to 13, which is not in the 3 times table.",
           "WHL-7.11/s4": "4,216 = 6 × 702 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-std-boxes",
@@ -5039,7 +5039,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 2 of the 4 are even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 2 of the 4 pass both checks."
         },
         "templateId": "WHL-7.11/t-std-count",
         "numbers": [
@@ -5088,7 +5088,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 8, so 3,698 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 26.",
-          "WHL-7.11/s3": "The digit sum 26 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 3,698 add to 26, which is not in the 3 times table.",
           "WHL-7.11/s4": "3,698 = 6 × 616 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-std-boxes",
@@ -5141,7 +5141,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 3,614 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 14.",
-          "WHL-7.11/s3": "The digit sum 14 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 3,614 add to 14, which is not in the 3 times table.",
           "WHL-7.11/s4": "3,614 = 6 × 602 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-std-boxes",
@@ -5247,7 +5247,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 1,234 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 10.",
-          "WHL-7.11/s3": "The digit sum 10 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 1,234 add to 10, which is not in the 3 times table.",
           "WHL-7.11/s4": "1,234 = 6 × 205 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-std-boxes",
@@ -5599,7 +5599,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-std-count",
         "numbers": [
@@ -5912,7 +5912,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-std-count",
         "numbers": [
@@ -6011,7 +6011,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-std-count",
         "numbers": [
@@ -6111,7 +6111,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-std-count",
         "numbers": [
@@ -6214,7 +6214,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 3,524 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 14.",
-          "WHL-7.11/s3": "The digit sum 14 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 3,524 add to 14, which is not in the 3 times table.",
           "WHL-7.11/s4": "3,524 = 6 × 587 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
@@ -6253,7 +6253,7 @@
       },
       {
         "id": "WHL-7.11/f1-01.2",
-        "prompt": "(a) Answer: 2\n(b) How many of 1,413, 1,416, 1,419 and 1,422 are divisible by 6?",
+        "prompt": "(a) Write the remainder when 3,524 is divided by 6.\nAnswer: 2\n(b) How many of 1,413, 1,416, 1,419 and 1,422 are divisible by 6?",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -6264,7 +6264,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 2 of the 4 are even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 2 of the 4 pass both checks."
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
         "numbers": [
@@ -6352,7 +6352,7 @@
       },
       {
         "id": "WHL-7.11/f2-01.2",
-        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 204, 206 and 207 eggs, and a fourth crate holds 6,951 eggs.\n(a) Answer: 204\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
+        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 204, 206 and 207 eggs, and a fourth crate holds 6,951 eggs.\n(a) Which of the first three crates holds a number of eggs that fills trays of 6 exactly? Choose from 204, 206 and 207.\nAnswer: 204\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
         "context": "eggs",
         "answer": "3",
         "accepted": [
@@ -6365,7 +6365,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 1, so 6,951 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 21.",
-          "WHL-7.11/s3": "The digit sum 21 is in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 6,951 add to 21, which is in the 3 times table.",
           "WHL-7.11/s4": "6,951 = 6 × 1,158 + 3, so the remainder is 3. ✓"
         },
         "templateId": "WHL-7.11/t-exam-trays",
@@ -6454,7 +6454,7 @@
       },
       {
         "id": "WHL-7.11/f3-01.2",
-        "prompt": "(a) Answer: 2\n(b) Which of 468, 470 and 471 is divisible by 6?",
+        "prompt": "(a) The number 835■ is divisible by 6. Write the smallest digit that ■ can be.\nAnswer: 2\n(b) Which of 468, 470 and 471 is divisible by 6?",
         "context": null,
         "answer": "468",
         "accepted": [
@@ -6554,7 +6554,7 @@
       },
       {
         "id": "WHL-7.11/f4-01.2",
-        "prompt": "(a) Answer: 6\n(b) Now write the smallest digit that ■ can be.",
+        "prompt": "(a) The number 513■ is divisible by 6. Write the largest digit that ■ can be.\nAnswer: 6\n(b) Now write the smallest digit that ■ can be.",
         "context": null,
         "answer": "0",
         "accepted": [
@@ -6656,7 +6656,7 @@
       },
       {
         "id": "WHL-7.11/f5-01.2",
-        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 204, 206 and 207 eggs, and a fourth crate holds 2,187 eggs.\n(a) Answer: 204\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
+        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 204, 206 and 207 eggs, and a fourth crate holds 2,187 eggs.\n(a) Which of the first three crates holds a number of eggs that fills trays of 6 exactly? Choose from 204, 206 and 207.\nAnswer: 204\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
         "context": "eggs",
         "answer": "3",
         "accepted": [
@@ -6669,7 +6669,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 7, so 2,187 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 18.",
-          "WHL-7.11/s3": "The digit sum 18 is in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 2,187 add to 18, which is in the 3 times table.",
           "WHL-7.11/s4": "2,187 = 6 × 364 + 3, so the remainder is 3. ✓"
         },
         "templateId": "WHL-7.11/t-exam-trays",
@@ -6766,7 +6766,7 @@
       },
       {
         "id": "WHL-7.11/f6-01.2",
-        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 312, 314 and 317 eggs, and a fourth crate holds 3,614 eggs.\n(a) Answer: 312\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
+        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 312, 314 and 317 eggs, and a fourth crate holds 3,614 eggs.\n(a) Which of the first three crates holds a number of eggs that fills trays of 6 exactly? Choose from 312, 314 and 317.\nAnswer: 312\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
         "context": "eggs",
         "answer": "2",
         "accepted": [
@@ -6779,7 +6779,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 3,614 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 14.",
-          "WHL-7.11/s3": "The digit sum 14 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 3,614 add to 14, which is not in the 3 times table.",
           "WHL-7.11/s4": "3,614 = 6 × 602 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-exam-trays",
@@ -6981,7 +6981,7 @@
       },
       {
         "id": "WHL-7.11/f9-01.2",
-        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 528, 530 and 531 eggs, and a fourth crate holds 5,530 eggs.\n(a) Answer: 528\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
+        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 528, 530 and 531 eggs, and a fourth crate holds 5,530 eggs.\n(a) Which of the first three crates holds a number of eggs that fills trays of 6 exactly? Choose from 528, 530 and 531.\nAnswer: 528\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
         "context": "eggs",
         "answer": "4",
         "accepted": [
@@ -6994,7 +6994,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 0, so 5,530 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
-          "WHL-7.11/s3": "The digit sum 13 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 5,530 add to 13, which is not in the 3 times table.",
           "WHL-7.11/s4": "5,530 = 6 × 921 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-exam-trays",
@@ -7052,7 +7052,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 9,164 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 20.",
-          "WHL-7.11/s3": "The digit sum 20 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 9,164 add to 20, which is not in the 3 times table.",
           "WHL-7.11/s4": "9,164 = 6 × 1,527 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
@@ -7091,7 +7091,7 @@
       },
       {
         "id": "WHL-7.11/f10-01.2",
-        "prompt": "(a) Answer: 2\n(b) How many of 1,803, 1,806, 1,809 and 1,812 are divisible by 6?",
+        "prompt": "(a) Write the remainder when 9,164 is divided by 6.\nAnswer: 2\n(b) How many of 1,803, 1,806, 1,809 and 1,812 are divisible by 6?",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -7102,7 +7102,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 2 of the 4 are even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 2 of the 4 pass both checks."
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
         "numbers": [
@@ -7192,7 +7192,7 @@
       },
       {
         "id": "WHL-7.11/f11-01.2",
-        "prompt": "(a) Answer: 4\n(b) Which of 252, 254 and 255 is divisible by 6?",
+        "prompt": "(a) The number 248■ is divisible by 6. Write the smallest digit that ■ can be.\nAnswer: 4\n(b) Which of 252, 254 and 255 is divisible by 6?",
         "context": null,
         "answer": "252",
         "accepted": [
@@ -7291,7 +7291,7 @@
       },
       {
         "id": "WHL-7.11/f12-01.2",
-        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 312, 314 and 317 eggs, and a fourth crate holds 1,234 eggs.\n(a) Answer: 312\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
+        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 312, 314 and 317 eggs, and a fourth crate holds 1,234 eggs.\n(a) Which of the first three crates holds a number of eggs that fills trays of 6 exactly? Choose from 312, 314 and 317.\nAnswer: 312\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
         "context": "eggs",
         "answer": "4",
         "accepted": [
@@ -7304,7 +7304,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 1,234 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 10.",
-          "WHL-7.11/s3": "The digit sum 10 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 1,234 add to 10, which is not in the 3 times table.",
           "WHL-7.11/s4": "1,234 = 6 × 205 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-exam-trays",
@@ -7446,7 +7446,7 @@
       },
       {
         "id": "WHL-7.11/f14-01.2",
-        "prompt": "(a) Answer: 8\n(b) Now write the smallest digit that ■ can be.",
+        "prompt": "(a) The number 568■ is divisible by 6. Write the largest digit that ■ can be.\nAnswer: 8\n(b) Now write the smallest digit that ■ can be.",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -7541,7 +7541,7 @@
       },
       {
         "id": "WHL-7.11/f15-01.2",
-        "prompt": "(a) Answer: 0\n(b) Which of 252, 254 and 255 is divisible by 6?",
+        "prompt": "(a) The number 426■ is divisible by 6. Write the smallest digit that ■ can be.\nAnswer: 0\n(b) Which of 252, 254 and 255 is divisible by 6?",
         "context": null,
         "answer": "252",
         "accepted": [
@@ -7799,7 +7799,7 @@
       },
       {
         "id": "WHL-7.11/f19-01.2",
-        "prompt": "(a) Answer: 4\n(b) Which of 144, 146 and 147 is divisible by 6?",
+        "prompt": "(a) The number 728■ is divisible by 6. Write the smallest digit that ■ can be.\nAnswer: 4\n(b) Which of 144, 146 and 147 is divisible by 6?",
         "context": null,
         "answer": "144",
         "accepted": [
@@ -7858,7 +7858,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 3,614 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 14.",
-          "WHL-7.11/s3": "The digit sum 14 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 3,614 add to 14, which is not in the 3 times table.",
           "WHL-7.11/s4": "3,614 = 6 × 602 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
@@ -7897,7 +7897,7 @@
       },
       {
         "id": "WHL-7.11/f20-01.2",
-        "prompt": "(a) Answer: 2\n(b) How many of 6,398, 6,402, 6,403 and 6,407 are divisible by 6?",
+        "prompt": "(a) Write the remainder when 3,614 is divided by 6.\nAnswer: 2\n(b) How many of 6,398, 6,402, 6,403 and 6,407 are divisible by 6?",
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7908,7 +7908,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
         "numbers": [
@@ -7958,7 +7958,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 1, so 6,951 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 21.",
-          "WHL-7.11/s3": "The digit sum 21 is in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 6,951 add to 21, which is in the 3 times table.",
           "WHL-7.11/s4": "6,951 = 6 × 1,158 + 3, so the remainder is 3. ✓"
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
@@ -7998,7 +7998,7 @@
       },
       {
         "id": "WHL-7.11/f21-01.2",
-        "prompt": "(a) Answer: 3\n(b) How many of 6,398, 6,402, 6,403 and 6,407 are divisible by 6?",
+        "prompt": "(a) Write the remainder when 6,951 is divided by 6.\nAnswer: 3\n(b) How many of 6,398, 6,402, 6,403 and 6,407 are divisible by 6?",
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8009,7 +8009,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
         "numbers": [
@@ -8098,7 +8098,7 @@
       },
       {
         "id": "WHL-7.11/f22-01.2",
-        "prompt": "(a) Answer: 0\n(b) Which of 336, 338 and 339 is divisible by 6?",
+        "prompt": "(a) The number 513■ is divisible by 6. Write the smallest digit that ■ can be.\nAnswer: 0\n(b) Which of 336, 338 and 339 is divisible by 6?",
         "context": null,
         "answer": "336",
         "accepted": [
@@ -8197,7 +8197,7 @@
       },
       {
         "id": "WHL-7.11/f23-01.2",
-        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 312, 314 and 317 eggs, and a fourth crate holds 1,750 eggs.\n(a) Answer: 312\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
+        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 312, 314 and 317 eggs, and a fourth crate holds 1,750 eggs.\n(a) Which of the first three crates holds a number of eggs that fills trays of 6 exactly? Choose from 312, 314 and 317.\nAnswer: 312\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
         "context": "eggs",
         "answer": "4",
         "accepted": [
@@ -8210,7 +8210,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 0, so 1,750 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
-          "WHL-7.11/s3": "The digit sum 13 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 1,750 add to 13, which is not in the 3 times table.",
           "WHL-7.11/s4": "1,750 = 6 × 291 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-exam-trays",
@@ -8255,7 +8255,7 @@
       },
       {
         "id": "WHL-7.11/f24-01.2",
-        "prompt": "(a) Answer: 0\n(b) Which of 468, 470 and 471 is divisible by 6?",
+        "prompt": "(a) The number 426■ is divisible by 6. Write the smallest digit that ■ can be.\nAnswer: 0\n(b) Which of 468, 470 and 471 is divisible by 6?",
         "context": null,
         "answer": "468",
         "accepted": [
@@ -8354,7 +8354,7 @@
       },
       {
         "id": "WHL-7.11/f25-01.2",
-        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 528, 530 and 531 eggs, and a fourth crate holds 8,673 eggs.\n(a) Answer: 528\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
+        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 528, 530 and 531 eggs, and a fourth crate holds 8,673 eggs.\n(a) Which of the first three crates holds a number of eggs that fills trays of 6 exactly? Choose from 528, 530 and 531.\nAnswer: 528\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
         "context": "eggs",
         "answer": "3",
         "accepted": [
@@ -8367,7 +8367,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 3, so 8,673 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 24.",
-          "WHL-7.11/s3": "The digit sum 24 is in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 8,673 add to 24, which is in the 3 times table.",
           "WHL-7.11/s4": "8,673 = 6 × 1,445 + 3, so the remainder is 3. ✓"
         },
         "templateId": "WHL-7.11/t-exam-trays",
@@ -8425,7 +8425,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 4,726 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 19.",
-          "WHL-7.11/s3": "The digit sum 19 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 4,726 add to 19, which is not in the 3 times table.",
           "WHL-7.11/s4": "4,726 = 6 × 787 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
@@ -8465,7 +8465,7 @@
       },
       {
         "id": "WHL-7.11/f26-01.2",
-        "prompt": "(a) Answer: 4\n(b) How many of 6,008, 6,012, 6,013 and 6,017 are divisible by 6?",
+        "prompt": "(a) Write the remainder when 4,726 is divided by 6.\nAnswer: 4\n(b) How many of 6,008, 6,012, 6,013 and 6,017 are divisible by 6?",
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8476,7 +8476,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
         "numbers": [
@@ -8565,7 +8565,7 @@
       },
       {
         "id": "WHL-7.11/f27-01.2",
-        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 528, 530 and 531 eggs, and a fourth crate holds 1,816 eggs.\n(a) Answer: 528\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
+        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 528, 530 and 531 eggs, and a fourth crate holds 1,816 eggs.\n(a) Which of the first three crates holds a number of eggs that fills trays of 6 exactly? Choose from 528, 530 and 531.\nAnswer: 528\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
         "context": "eggs",
         "answer": "4",
         "accepted": [
@@ -8578,7 +8578,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 1,816 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 16.",
-          "WHL-7.11/s3": "The digit sum 16 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 1,816 add to 16, which is not in the 3 times table.",
           "WHL-7.11/s4": "1,816 = 6 × 302 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-exam-trays",
@@ -8675,7 +8675,7 @@
       },
       {
         "id": "WHL-7.11/f28-01.2",
-        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 312, 314 and 317 eggs, and a fourth crate holds 6,951 eggs.\n(a) Answer: 312\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
+        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 312, 314 and 317 eggs, and a fourth crate holds 6,951 eggs.\n(a) Which of the first three crates holds a number of eggs that fills trays of 6 exactly? Choose from 312, 314 and 317.\nAnswer: 312\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
         "context": "eggs",
         "answer": "3",
         "accepted": [
@@ -8688,7 +8688,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 1, so 6,951 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 21.",
-          "WHL-7.11/s3": "The digit sum 21 is in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 6,951 add to 21, which is in the 3 times table.",
           "WHL-7.11/s4": "6,951 = 6 × 1,158 + 3, so the remainder is 3. ✓"
         },
         "templateId": "WHL-7.11/t-exam-trays",
@@ -8746,7 +8746,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 4,216 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
-          "WHL-7.11/s3": "The digit sum 13 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 4,216 add to 13, which is not in the 3 times table.",
           "WHL-7.11/s4": "4,216 = 6 × 702 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
@@ -8786,7 +8786,7 @@
       },
       {
         "id": "WHL-7.11/f29-01.2",
-        "prompt": "(a) Answer: 4\n(b) How many of 6,164, 6,168, 6,169 and 6,173 are divisible by 6?",
+        "prompt": "(a) Write the remainder when 4,216 is divided by 6.\nAnswer: 4\n(b) How many of 6,164, 6,168, 6,169 and 6,173 are divisible by 6?",
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8797,7 +8797,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
         "numbers": [
@@ -8886,7 +8886,7 @@
       },
       {
         "id": "WHL-7.11/f30-01.2",
-        "prompt": "(a) Answer: 0\n(b) Which of 832, 834 and 837 is divisible by 6?",
+        "prompt": "(a) The number 384■ is divisible by 6. Write the smallest digit that ■ can be.\nAnswer: 0\n(b) Which of 832, 834 and 837 is divisible by 6?",
         "context": null,
         "answer": "834",
         "accepted": [
@@ -8985,7 +8985,7 @@
       },
       {
         "id": "WHL-7.11/f32-01.2",
-        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 528, 530 and 531 eggs, and a fourth crate holds 1,750 eggs.\n(a) Answer: 528\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
+        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 528, 530 and 531 eggs, and a fourth crate holds 1,750 eggs.\n(a) Which of the first three crates holds a number of eggs that fills trays of 6 exactly? Choose from 528, 530 and 531.\nAnswer: 528\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
         "context": "eggs",
         "answer": "4",
         "accepted": [
@@ -8998,7 +8998,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 0, so 1,750 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
-          "WHL-7.11/s3": "The digit sum 13 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 1,750 add to 13, which is not in the 3 times table.",
           "WHL-7.11/s4": "1,750 = 6 × 291 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-exam-trays",
@@ -9148,7 +9148,7 @@
       },
       {
         "id": "WHL-7.11/f34-01.2",
-        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 312, 314 and 317 eggs, and a fourth crate holds 9,164 eggs.\n(a) Answer: 312\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
+        "prompt": "Imagine a shop sells eggs in trays of 6. Three crates hold 312, 314 and 317 eggs, and a fourth crate holds 9,164 eggs.\n(a) Which of the first three crates holds a number of eggs that fills trays of 6 exactly? Choose from 312, 314 and 317.\nAnswer: 312\n(b) For the fourth crate, how many eggs are left over when they are packed in trays of 6? Write the remainder.",
         "context": "eggs",
         "answer": "2",
         "accepted": [
@@ -9161,7 +9161,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 9,164 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 20.",
-          "WHL-7.11/s3": "The digit sum 20 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 9,164 add to 20, which is not in the 3 times table.",
           "WHL-7.11/s4": "9,164 = 6 × 1,527 + 2, so the remainder is 2. ✓"
         },
         "templateId": "WHL-7.11/t-exam-trays",
@@ -9218,7 +9218,7 @@
         "whys": {
           "WHL-7.11/s1": "The last digit is 2, so 6,142 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
-          "WHL-7.11/s3": "The digit sum 13 is not in the 3 times table.",
+          "WHL-7.11/s3": "The digits of 6,142 add to 13, which is not in the 3 times table.",
           "WHL-7.11/s4": "6,142 = 6 × 1,023 + 4, so the remainder is 4. ✓"
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
@@ -9258,7 +9258,7 @@
       },
       {
         "id": "WHL-7.11/f35-01.2",
-        "prompt": "(a) Answer: 4\n(b) How many of 1,777, 1,778, 1,782 and 1,784 are divisible by 6?",
+        "prompt": "(a) Write the remainder when 6,142 is divided by 6.\nAnswer: 4\n(b) How many of 1,777, 1,778, 1,782 and 1,784 are divisible by 6?",
         "context": null,
         "answer": "1",
         "accepted": [
@@ -9269,7 +9269,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.11/s4": "Test each number twice over: 1 of the 4 is even with a digit sum in the 3 times table."
+          "WHL-7.11/s4": "Check each number for 2 and for 3. 1 of the 4 passes both checks."
         },
         "templateId": "WHL-7.11/t-exam-rem-count",
         "numbers": [

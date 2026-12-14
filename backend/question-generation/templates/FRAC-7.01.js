@@ -12,6 +12,9 @@ const S = (n) => `${N}/s${n}`;
 const digitsBigger = (o, a) => o.w > a.w || (o.w === a.w && o.n > a.n && o.d > a.d);
 
 // Which is bigger / smaller. Wrong answers: the other fraction, the gap, the cross-multiplied product.
+// A fraction rewritten over L, or just the fraction when it is already on L (no "5/6 = 5/6").
+const conv = (o, n, L) => (show(o) === `${n}/${L}` ? show(o) : `${show(o)} = ${n}/${L}`);
+
 function comparePart(x, y, pick, prompt, extra = {}) {
   const X = val(x), Y = val(y);
   const prod = top(x) * y.d - top(y) * x.d; // > 0 means x is the bigger fraction
@@ -29,10 +32,10 @@ function comparePart(x, y, pick, prompt, extra = {}) {
   const gap = R.sub(X, Y);
   const s4 = ansRaw === top(ans) && L === ans.d
     ? `You kept the answer as the original fraction, ${mixedTxt(ans)}; it was already on ${L}ths.`
-    : `You gave the original fraction ${mixedTxt(ans)}, not the rewritten ${ansRaw}/${L}.`;
+    : `${ansRaw}/${L} is the same as ${mixedTxt(ans)}. Give it the way the question wrote it: ${mixedTxt(ans)}.`;
   const why = {
     [S(1)]: denomWhy([x, y]),
-    [S(3)]: `You compared ${nx}/${L} with ${ny}/${L}: ${winRaw} is the ${pick === 'bigger' ? 'bigger' : 'smaller'} top.`,
+    [S(3)]: `${conv(x, nx, L)} and ${conv(y, ny, L)}. ${winRaw} is the ${pick === 'bigger' ? 'bigger' : 'smaller'} top.`,
     [S(4)]: s4,
   };
   const cands = [
@@ -58,8 +61,8 @@ function orderPart(items, dir, prompt, extra = {}) {
   const raws = ordered.map((z) => top(z.o) * (L / z.o.d));
   const why = {
     [S(1)]: denomWhy(items),
-    [S(3)]: `You put the tops ${listWords(raws.map(String))} in order on ${L}ths.`,
-    [S(4)]: `You wrote the fractions themselves, not the ${L}ths tops ${listWords(raws.map(String))}.`,
+    [S(3)]: `In ${L}ths: ${listWords(ordered.map((z, i) => conv(z.o, raws[i], L)))}. That puts them in order.`,
+    [S(4)]: `Answer with the fractions from the question: ${listWords(ordered.map((z) => show(z.o)))}.`,
   };
   const cands = [
     { value: reversed, mistake: M(2) },
@@ -80,8 +83,8 @@ function gapPart(x, y, prompt, extra = {}) {
   const check = rat(Math.abs(X.n * Y.d - Y.n * X.d), X.d * Y.d);
   const why = {
     [S(1)]: denomWhy([x, y]),
-    [S(2)]: `You rewrote both over ${L}ths: ${nb}/${L} take away ${ns}/${L}.`,
-    [S(4)]: `You gave the gap itself, ${mixedTxt(ans)} ${`${nb - ns}/${L}` === mixedTxt(ans) ? '' : ` (${nb - ns}/${L} before simplifying)`}.`,
+    [S(2)]: `${conv(big, nb, L)} and ${conv(small, ns, L)}. Now take ${ns}/${L} from ${nb}/${L}.`,
+    [S(4)]: `The gap is ${nb}/${L} - ${ns}/${L} = ${nb - ns}/${L}${`${nb - ns}/${L}` === mixedTxt(ans) ? '' : `, which is ${mixedTxt(ans)}`}.`,
   };
   const cands = [
     { value: val(big), mistake: M(3) },

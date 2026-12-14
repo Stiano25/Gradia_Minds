@@ -81,6 +81,8 @@ export interface LearnerLessonChoice {
   progress: number
   completed: boolean
   inProgress: boolean
+  /** Any saved answers, whether or not the lesson is passed. */
+  started?: boolean
   mastered: boolean
   isRecommended: boolean
   prerequisites: { lessonId: string; title: string; completed: boolean }[]
@@ -101,6 +103,8 @@ export interface LearnerNodeChoice {
   familyName: string
   isRecommended: boolean
   inProgress: boolean
+  /** Any saved answers, whether or not the lesson is passed. */
+  started?: boolean
   mastered: boolean
   prerequisites: { nodeId: string; title: string }[]
 }

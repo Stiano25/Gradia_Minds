@@ -225,7 +225,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Write maize : beans as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "prompt": "Write maize : beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
           "why": {
             "RATIO-8.02/s3": "You took 9 − 7 = 2 for the rest, so the ratio was 7 : 2.",
             "RATIO-8.02/s4": "You checked 7 and 2 share no factor except 1."
@@ -431,7 +431,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Write white : blue as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "prompt": "Write white : blue as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
           "why": {
             "RATIO-8.02/s3": "You took 20 − 9 = 11 for the rest, so the ratio was 9 : 11.",
             "RATIO-8.02/s4": "You checked 9 and 11 share no factor except 1."
@@ -559,7 +559,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Write glasses : no glasses as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "prompt": "Write glasses : no glasses as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
           "why": {
             "RATIO-8.02/s3": "You took 16 − 7 = 9 for the rest, so the ratio was 7 : 9.",
             "RATIO-8.02/s4": "You checked 7 and 9 share no factor except 1."
@@ -847,7 +847,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Write water : mango juice as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "prompt": "Write water : mango juice as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
           "why": {
             "RATIO-8.02/s3": "You took 24 − 1 = 23 for the rest and put it first: 23 : 1.",
             "RATIO-8.02/s4": "You checked 23 and 1 share no factor except 1."
@@ -1038,7 +1038,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Write white : blue as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "prompt": "Write white : blue as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
           "marks": 2,
           "why": {
             "RATIO-8.02/s3": "You took 12 − 11 = 1 for the rest, so the ratio was 11 : 1.",
@@ -1312,7 +1312,7 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Write maize : beans as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "prompt": "Write maize : beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
           "marks": 1,
           "why": {
             "RATIO-8.02/s3": "You took 20 − 18 = 2 for the rest, so the ratio was 18 : 2.",
@@ -1425,7 +1425,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Now write beans : maize in its simplest form. Type the two numbers in order, one in each box.",
+          "prompt": "Now write beans : maize in its simplest form. Type the two numbers in order, with a comma between them.",
           "marks": 2,
           "why": {
             "RATIO-8.02/s3": "You took 20 − 18 = 2 for the rest and put it first: 2 : 18.",

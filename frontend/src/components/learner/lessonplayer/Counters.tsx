@@ -90,7 +90,8 @@ export function Counters({ cfg, api }: { cfg: NonNullable<IDoScreen['counters']>
     const max = mode === 'check' ? groups + 2 : groups
     if (placed.length >= max) {
       replay(trayRef.current, 'tl-shake')
-      api.toast(cfg.full ?? `Full! That is all ${groups}.`)
+      // Check mode has spare room past the target, so a full tray is not the target number.
+      api.toast(cfg.full ?? (mode === 'check' ? 'Full! Press Done.' : `Full! That is all ${groups}.`))
       return
     }
     from.current = el.getBoundingClientRect()
@@ -110,10 +111,12 @@ export function Counters({ cfg, api }: { cfg: NonNullable<IDoScreen['counters']>
       return
     }
     replay(trayRef.current, 'tl-shake')
+    // A "group" of one is just a counter.
+    const unit = size === 1 ? 'counter' : 'group'
     setHint(
       !rightSign
-        ? `Each group is ${signed(sign === 'neg' ? -size : size)}. Use ${word(sign)} counters.`
-        : `You have ${placed.length} ${placed.length === 1 ? 'group' : 'groups'}. The first number says ${groups}.`
+        ? `Each ${unit} is ${signed(sign === 'neg' ? -size : size)}. Use ${word(sign)} counters.`
+        : `You have ${placed.length} ${placed.length === 1 ? unit : `${unit}s`}. You need ${groups}.`
     )
     setPlaced([])
   }

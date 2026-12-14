@@ -70,10 +70,10 @@
           "label": null,
           "prompt": "Work out 9 + 3 × (-4).",
           "why": {
-            "INT-9.04/s1": "You did 3 × (-4) before the last + or -.",
-            "INT-9.04/s2": "You used the sign rule: 3 × (-4) = (-12).",
-            "INT-9.04/s3": "You put (-12) back in the line: 9 + (-12).",
-            "INT-9.04/s4": "You took the sizes away: 12 - 9 = 3, so the answer is -3."
+            "INT-9.04/s1": "Do 3 × (-4) first, before the last + or -.",
+            "INT-9.04/s2": "Work out the signs: 3 × (-4) = (-12).",
+            "INT-9.04/s3": "3 × (-4) = (-12). Put it back: 9 + (-12).",
+            "INT-9.04/s4": "3 × (-4) = (-12), then 9 + (-12) = -3."
           },
           "answer": {
             "value": {
@@ -152,10 +152,10 @@
           "label": null,
           "prompt": "Evaluate 8 - 16 ÷ (-4).",
           "why": {
-            "INT-9.04/s1": "You did 16 ÷ (-4) before the last + or -.",
-            "INT-9.04/s2": "You used the sign rule: 16 ÷ (-4) = (-4).",
-            "INT-9.04/s3": "You put (-4) back in the line: 8 - (-4).",
-            "INT-9.04/s4": "You added the sizes: 8 + 4 = 12, so the answer is 12."
+            "INT-9.04/s1": "Do 16 ÷ (-4) first, before the last + or -.",
+            "INT-9.04/s2": "Work out the signs: 16 ÷ (-4) = (-4).",
+            "INT-9.04/s3": "16 ÷ (-4) = (-4). Put it back: 8 - (-4).",
+            "INT-9.04/s4": "16 ÷ (-4) = (-4), then 8 - (-4) = 12."
           },
           "answer": {
             "value": {
@@ -222,10 +222,10 @@
           "label": null,
           "prompt": "Find the value of 9 - 3 × (-3).",
           "why": {
-            "INT-9.04/s1": "You did 3 × (-3) before the last + or -.",
-            "INT-9.04/s2": "You used the sign rule: 3 × (-3) = (-9).",
-            "INT-9.04/s3": "You put (-9) back in the line: 9 - (-9).",
-            "INT-9.04/s4": "You added the sizes: 9 + 9 = 18, so the answer is 18."
+            "INT-9.04/s1": "Do 3 × (-3) first, before the last + or -.",
+            "INT-9.04/s2": "Work out the signs: 3 × (-3) = (-9).",
+            "INT-9.04/s3": "3 × (-3) = (-9). Put it back: 9 - (-9).",
+            "INT-9.04/s4": "3 × (-3) = (-9), then 9 - (-9) = 18."
           },
           "answer": {
             "value": {
@@ -293,7 +293,7 @@
           "prompt": "Calculate (4 - 7) × 2.",
           "why": {
             "INT-9.04/s1": "You did the bracket first: 4 - 7 = (-3).",
-            "INT-9.04/s2": "You used the sign rule: (-3) × 2 = (-6)."
+            "INT-9.04/s2": "4 - 7 = (-3), then (-3) × 2 = (-6)."
           },
           "answer": {
             "value": {
@@ -360,7 +360,7 @@
           "prompt": "Work out (2 - 4) × (-3).",
           "why": {
             "INT-9.04/s1": "You did the bracket first: 2 - 4 = (-2).",
-            "INT-9.04/s2": "You used the sign rule: (-2) × (-3) = 6."
+            "INT-9.04/s2": "2 - 4 = (-2), then (-2) × (-3) = 6."
           },
           "answer": {
             "value": {
@@ -430,8 +430,8 @@
           "why": {
             "INT-9.04/s1": "You did the ÷ and the × before the +.",
             "INT-9.04/s2": "Different signs: (-4) ÷ 2 = (-2). Same signs: 4 × 3 = 12.",
-            "INT-9.04/s3": "You put them back in the line: (-2) + 12.",
-            "INT-9.04/s4": "You took the sizes away: 12 - 2 = 10, so the answer is 10."
+            "INT-9.04/s3": "(-4) ÷ 2 = (-2) and 4 × 3 = 12. Put them back: (-2) + 12.",
+            "INT-9.04/s4": "(-4) ÷ 2 = (-2) and 4 × 3 = 12, so (-2) + 12 = 10."
           },
           "answer": {
             "value": {
@@ -513,9 +513,9 @@
           "prompt": "Simplify 9 + (4 - 9) × 5.",
           "why": {
             "INT-9.04/s1": "You did the bracket first: 4 - 9 = (-5).",
-            "INT-9.04/s2": "You used the sign rule: (-5) × 5 = (-25).",
-            "INT-9.04/s3": "You put (-25) back in the line: 9 + (-25).",
-            "INT-9.04/s4": "You took the sizes away: 25 - 9 = 16, so the answer is -16."
+            "INT-9.04/s2": "4 - 9 = (-5), then (-5) × 5 = (-25).",
+            "INT-9.04/s3": "(4 - 9) × 5 = (-25). Put it back: 9 + (-25).",
+            "INT-9.04/s4": "(4 - 9) × 5 = (-25), then 9 + (-25) = -16."
           },
           "answer": {
             "value": {
@@ -596,10 +596,10 @@
           "label": null,
           "prompt": "Write a calculation and work out Sarah's total points. Leave out the units when you type.",
           "why": {
-            "INT-9.04/s1": "You did both × jobs before the +: 6 × 4, then 4 × (-4).",
+            "INT-9.04/s1": "Do both × parts before the +: 6 × 4, then 4 × (-4).",
             "INT-9.04/s2": "Same signs: 6 × 4 = 24. Different signs: 4 × (-4) = (-16).",
-            "INT-9.04/s3": "You put them back in the line: 24 + (-16).",
-            "INT-9.04/s4": "You took the sizes away: 24 - 16 = 8, so the answer is 8."
+            "INT-9.04/s3": "6 × 4 = 24 and 4 × (-4) = (-16). Put them back: 24 + (-16).",
+            "INT-9.04/s4": "6 × 4 = 24 and 4 × (-4) = (-16), so 24 + (-16) = 8."
           },
           "answer": {
             "value": {
@@ -680,10 +680,10 @@
           "label": null,
           "prompt": "Write a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
           "why": {
-            "INT-9.04/s1": "You did (-32) ÷ 4 before the last + or -.",
-            "INT-9.04/s2": "You used the sign rule: (-32) ÷ 4 = (-8).",
-            "INT-9.04/s3": "You put (-8) back in the line: 20 + (-8).",
-            "INT-9.04/s4": "You took the sizes away: 20 - 8 = 12, so the answer is 12."
+            "INT-9.04/s1": "Do (-32) ÷ 4 first, before the last + or -.",
+            "INT-9.04/s2": "Work out the signs: (-32) ÷ 4 = (-8).",
+            "INT-9.04/s3": "(-32) ÷ 4 = (-8). Put it back: 20 + (-8).",
+            "INT-9.04/s4": "(-32) ÷ 4 = (-8), then 20 + (-8) = 12."
           },
           "answer": {
             "value": {
@@ -765,10 +765,10 @@
           "prompt": "Write a calculation and work out the temperature at 9 p.m. Leave out the units when you type.",
           "marks": 2,
           "why": {
-            "INT-9.04/s1": "You did 6 × (-3) before the last + or -.",
-            "INT-9.04/s2": "You used the sign rule: 6 × (-3) = (-18).",
-            "INT-9.04/s3": "You put (-18) back in the line: 5 + (-18).",
-            "INT-9.04/s4": "You took the sizes away: 18 - 5 = 13, so the answer is -13."
+            "INT-9.04/s1": "Do 6 × (-3) first, before the last + or -.",
+            "INT-9.04/s2": "Work out the signs: 6 × (-3) = (-18).",
+            "INT-9.04/s3": "6 × (-3) = (-18). Put it back: 5 + (-18).",
+            "INT-9.04/s4": "6 × (-3) = (-18), then 5 + (-18) = -13."
           },
           "answer": {
             "value": {
@@ -831,8 +831,8 @@
           "prompt": "After that, the temperature falls a further 19 °C. Find the new temperature. Leave out the units when you type.",
           "marks": 1,
           "why": {
-            "INT-9.04/s1": "You did not need a × or ÷ here: you started from (-13) in answer (a).",
-            "INT-9.04/s2": "No sign rule was needed: the temperature fell 19 more, so it was one subtraction.",
+            "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-13).",
+            "INT-9.04/s2": "Just one step: it fell 19 more, so take 19 away from (-13).",
             "INT-9.04/s4": "You took 19 away from (-13): (-13) - 19 = (-32)."
           },
           "answer": {
@@ -896,8 +896,8 @@
           "prompt": "Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
           "marks": 1,
           "why": {
-            "INT-9.04/s1": "You did not need a × or ÷ here: you compared 5 with the new temperature (-32).",
-            "INT-9.04/s2": "No sign rule was needed: you measured how far (-32) is from 5.",
+            "INT-9.04/s1": "No × or ÷ here: compare 5 with the new temperature, (-32).",
+            "INT-9.04/s2": "Just one step: find how far (-32) is from 5.",
             "INT-9.04/s4": "You took the colder temperature from 5: 5 - (-32) = 37."
           },
           "answer": {
@@ -985,8 +985,8 @@
           "why": {
             "INT-9.04/s1": "You did the × and the ÷ before the +.",
             "INT-9.04/s2": "Different signs: 4 × (-40) = (-160). Different signs: (-70) ÷ 2 = (-35).",
-            "INT-9.04/s3": "You put them back in the line: (-160) + (-35).",
-            "INT-9.04/s4": "You added the sizes: 160 + 35 = 195, so the answer is -195."
+            "INT-9.04/s3": "4 × (-40) = (-160) and (-70) ÷ 2 = (-35). Add them: (-160) + (-35).",
+            "INT-9.04/s4": "4 × (-40) = (-160), (-70) ÷ 2 = (-35), and (-160) + (-35) = (-195)."
           },
           "answer": {
             "value": {
@@ -1036,9 +1036,9 @@
           "prompt": "Find her balance after these payments. Leave out the units when you type.",
           "marks": 1,
           "why": {
-            "INT-9.04/s1": "You did not need a × or ÷ here: the change (-195) was already worked out.",
-            "INT-9.04/s2": "No sign rule was needed: you just added the change to 256.",
-            "INT-9.04/s4": "You joined the change to 256: 256 + (-195) = 61."
+            "INT-9.04/s1": "No × or ÷ here: you already have the change, (-195).",
+            "INT-9.04/s2": "Just one step: add the change to 256.",
+            "INT-9.04/s4": "Add the change to 256: 256 + (-195) = 61."
           },
           "answer": {
             "value": {
@@ -1161,9 +1161,9 @@
           "marks": 2,
           "why": {
             "INT-9.04/s1": "You did the bracket and the × before the -.",
-            "INT-9.04/s2": "You used the sign rule: (3 - 7) × (-2) = 8.",
-            "INT-9.04/s3": "You put 8 back in the line: 20 - 8.",
-            "INT-9.04/s4": "You took the sizes away: 20 - 8 = 12, so the answer is 12."
+            "INT-9.04/s2": "3 - 7 = (-4), then (-4) × (-2) = 8.",
+            "INT-9.04/s3": "(3 - 7) × (-2) = 8. Put it back: 20 - 8.",
+            "INT-9.04/s4": "(3 - 7) × (-2) = 8, then 20 - 8 = 12."
           },
           "answer": {
             "value": {
@@ -1234,10 +1234,10 @@
           "prompt": "Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
           "marks": 2,
           "why": {
-            "INT-9.04/s1": "You did 2 × 3 before the last + or -.",
-            "INT-9.04/s2": "You used the sign rule: 2 × 3 = 6.",
-            "INT-9.04/s3": "You put 6 back in the line: (-12) + 6.",
-            "INT-9.04/s4": "You took the sizes away: 12 - 6 = 6, so the answer is -6."
+            "INT-9.04/s1": "Do 2 × 3 first, before the last + or -.",
+            "INT-9.04/s2": "Work out the signs: 2 × 3 = 6.",
+            "INT-9.04/s3": "2 × 3 = 6. Put it back: (-12) + 6.",
+            "INT-9.04/s4": "2 × 3 = 6, then (-12) + 6 = -6."
           },
           "answer": {
             "value": {
@@ -1300,8 +1300,8 @@
           "prompt": "Then he dives 2 m. Find his depth. Leave out the units when you type.",
           "marks": 1,
           "why": {
-            "INT-9.04/s1": "You did not need a × or ÷ here: you started from the depth (-6) in answer (a).",
-            "INT-9.04/s2": "No sign rule was needed: the only change was one dive of 2 m further down.",
+            "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-6).",
+            "INT-9.04/s2": "Just one step: he went 2 m further down, so take 2 away.",
             "INT-9.04/s4": "You dived 2 m further down: (-6) - 2 = (-8)."
           },
           "answer": {

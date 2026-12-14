@@ -69,7 +69,7 @@
           "label": null,
           "prompt": "Work out (-56) ÷ 7.",
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 56 ÷ 7 = 8.",
+            "INT-9.03/s1": "Divide without the signs first: 56 ÷ 7 = 8.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
             "INT-9.03/s3": "You multiplied back: (-8) × 7 = (-56)."
           },
@@ -149,7 +149,7 @@
           "label": null,
           "prompt": "Divide (-9) by (-3).",
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 9 ÷ 3 = 3.",
+            "INT-9.03/s1": "Divide without the signs first: 9 ÷ 3 = 3.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
             "INT-9.03/s3": "You multiplied back: 3 × (-3) = (-9)."
           },
@@ -232,7 +232,7 @@
           "label": null,
           "prompt": "Find the quotient of (-21) and (-7).",
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 21 ÷ 7 = 3.",
+            "INT-9.03/s1": "Divide without the signs first: 21 ÷ 7 = 3.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
             "INT-9.03/s3": "You multiplied back: 3 × (-7) = (-21)."
           },
@@ -315,7 +315,7 @@
           "label": null,
           "prompt": "A fraction bar means divide. Work out 25 ÷ (-5), written as 25/(-5).",
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 25 ÷ 5 = 5.",
+            "INT-9.03/s1": "Divide without the signs first: 25 ÷ 5 = 5.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
             "INT-9.03/s3": "You multiplied back: (-5) × (-5) = 25."
           },
@@ -397,7 +397,7 @@
           "label": null,
           "prompt": "What is (-54) divided by (-9)?",
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 54 ÷ 9 = 6.",
+            "INT-9.03/s1": "Divide without the signs first: 54 ÷ 9 = 6.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
             "INT-9.03/s3": "You multiplied back: 6 × (-9) = (-54)."
           },
@@ -478,7 +478,7 @@
           "label": null,
           "prompt": "Work out (-75) ÷ (-15).",
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 75 ÷ 15 = 5.",
+            "INT-9.03/s1": "Divide without the signs first: 75 ÷ 15 = 5.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
             "INT-9.03/s3": "You multiplied back: 5 × (-15) = (-75)."
           },
@@ -563,7 +563,7 @@
           "label": null,
           "prompt": "Work out 36 ÷ 6 ÷ (-3).",
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 36 ÷ 6 ÷ 3 = 2.",
+            "INT-9.03/s1": "Divide without the signs first: 36 ÷ 6 ÷ 3 = 2.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
             "INT-9.03/s3": "You multiplied back: (-2) × (-3) = 6, then × 6 = 36."
           },
@@ -644,7 +644,7 @@
           "label": null,
           "prompt": "Write a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 45 ÷ 5 = 9.",
+            "INT-9.03/s1": "Divide without the signs first: 45 ÷ 5 = 9.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
             "INT-9.03/s3": "You multiplied back: (-9) × 5 = (-45)."
           },
@@ -724,7 +724,7 @@
           "label": null,
           "prompt": "Write a division and work out the number of hours. Leave out the units when you type.",
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 24 ÷ 3 = 8.",
+            "INT-9.03/s1": "Divide without the signs first: 24 ÷ 3 = 8.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
             "INT-9.03/s3": "You multiplied back: 8 × (-3) = (-24)."
           },
@@ -807,7 +807,7 @@
           "prompt": "Write the total change as a negative number, then find the change each hour. Leave out the units when you type.",
           "marks": 2,
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 32 ÷ 8 = 4.",
+            "INT-9.03/s1": "Divide without the signs first: 32 ÷ 8 = 4.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
             "INT-9.03/s3": "You multiplied back: (-4) × 8 = (-32)."
           },
@@ -872,7 +872,7 @@
           "prompt": "The temperature must fall a further 16 °C at the same rate. Find the number of hours. Leave out the units when you type.",
           "marks": 2,
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 16 ÷ 4 = 4.",
+            "INT-9.03/s1": "Divide without the signs first: 16 ÷ 4 = 4.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
             "INT-9.03/s3": "You multiplied back: 4 × (-4) = (-16)."
           },
@@ -957,7 +957,7 @@
           "prompt": "Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
           "marks": 2,
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 50 ÷ 5 = 10.",
+            "INT-9.03/s1": "Divide without the signs first: 50 ÷ 5 = 10.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
             "INT-9.03/s3": "You multiplied back: (-10) × 5 = (-50)."
           },
@@ -1022,7 +1022,7 @@
           "prompt": "At the same monthly change, the fees reach KSh 40 in total. Find the number of months. Leave out the units when you type.",
           "marks": 2,
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 40 ÷ 10 = 4.",
+            "INT-9.03/s1": "Divide without the signs first: 40 ÷ 10 = 4.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
             "INT-9.03/s3": "You multiplied back: 4 × (-10) = (-40)."
           },
@@ -1107,7 +1107,7 @@
           "prompt": "Work out (-24) ÷ 8.",
           "marks": 1,
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 24 ÷ 8 = 3.",
+            "INT-9.03/s1": "Divide without the signs first: 24 ÷ 8 = 3.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
             "INT-9.03/s3": "You multiplied back: (-3) × 8 = (-24)."
           },
@@ -1172,7 +1172,7 @@
           "prompt": "Use your answer to (a) to work out 15 ÷ ((-24) ÷ 8).",
           "marks": 2,
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 15 ÷ 3 = 5.",
+            "INT-9.03/s1": "Divide without the signs first: 15 ÷ 3 = 5.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
             "INT-9.03/s3": "You multiplied back: (-5) × (-3) = 15."
           },
@@ -1258,7 +1258,7 @@
           "prompt": "Work out 54 ÷ (-6).",
           "marks": 1,
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 54 ÷ 6 = 9.",
+            "INT-9.03/s1": "Divide without the signs first: 54 ÷ 6 = 9.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
             "INT-9.03/s3": "You multiplied back: (-9) × (-6) = 54."
           },
@@ -1323,7 +1323,7 @@
           "prompt": "Use your answer to (a) to work out 54 ÷ (-6) ÷ 3.",
           "marks": 2,
           "why": {
-            "INT-9.03/s1": "You divided the sizes: 54 ÷ 6 ÷ 3 = 3.",
+            "INT-9.03/s1": "Divide without the signs first: 54 ÷ 6 ÷ 3 = 3.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
             "INT-9.03/s3": "You multiplied back: (-3) × 3 = (-9), then × (-6) = 54."
           },

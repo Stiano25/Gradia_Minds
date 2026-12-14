@@ -672,7 +672,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 6 − 2 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -722,7 +722,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 6 − 2 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-easy-lift",
         "numbers": [
@@ -773,7 +773,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 3 − 2 = 1.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −1."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −1."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -823,7 +823,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 4 = 6.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −6."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -873,7 +873,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 30 = 70.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −70."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -923,7 +923,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 12 − 6 = 6.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −6."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -971,7 +971,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 60 = 30.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 30."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 30."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -1021,7 +1021,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 5 = 2.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −2."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −2."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -1069,7 +1069,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 40 = 80.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 80."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 80."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -1119,7 +1119,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 80 = 60.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −60."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -1169,7 +1169,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 130 − 50 = 80.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −80."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -1219,7 +1219,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 50 = 70.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −70."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -1269,7 +1269,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 6 − 1 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-easy-lift",
         "numbers": [
@@ -1320,7 +1320,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 6 − 1 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -1370,7 +1370,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 3 = 2.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −2."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −2."
         },
         "templateId": "INT-8.01/t-easy-lift",
         "numbers": [
@@ -1419,7 +1419,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 60 − 10 = 50.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 50."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 50."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -1469,7 +1469,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 2 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-easy-lift",
         "numbers": [
@@ -1518,7 +1518,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 60 − 40 = 20.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 20."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 20."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -1566,7 +1566,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 10 = 70.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 70."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 70."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -1616,7 +1616,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 2 − 1 = 1.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −1."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −1."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -1666,7 +1666,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 50 − 20 = 30.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −30."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -1716,7 +1716,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 30 = 50.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −50."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −50."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -1766,7 +1766,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 10 = 80.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −80."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -1816,7 +1816,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 8 − 4 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -1866,7 +1866,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 3 − 2 = 1.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −1."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −1."
         },
         "templateId": "INT-8.01/t-easy-lift",
         "numbers": [
@@ -1917,7 +1917,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 2 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -1967,7 +1967,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 4 − 3 = 1.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −1."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −1."
         },
         "templateId": "INT-8.01/t-easy-lift",
         "numbers": [
@@ -2018,7 +2018,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 70 = 30.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −30."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -2066,7 +2066,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 40 − 30 = 10.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 10."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 10."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -2116,7 +2116,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 3 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-easy-lift",
         "numbers": [
@@ -2167,7 +2167,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 3 − 1 = 2.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −2."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −2."
         },
         "templateId": "INT-8.01/t-easy-lift",
         "numbers": [
@@ -2216,7 +2216,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 70 − 60 = 10.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 10."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 10."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -2264,7 +2264,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 60 − 20 = 40.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 40."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 40."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -2312,7 +2312,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 110 − 60 = 50.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 50."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 50."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -2362,7 +2362,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 2 = 3.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −3."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −3."
         },
         "templateId": "INT-8.01/t-easy-lift",
         "numbers": [
@@ -2413,7 +2413,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 40 = 80.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −80."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -2463,7 +2463,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 30 − 10 = 20.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −20."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −20."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -2513,7 +2513,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 2 = 3.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −3."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −3."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -2563,7 +2563,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 1 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-easy-lift",
         "numbers": [
@@ -2614,7 +2614,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 20 − 10 = 10.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -2664,7 +2664,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 80 = 20.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −20."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −20."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -2714,7 +2714,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 10 = 70.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −70."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -2764,7 +2764,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 3 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -2814,7 +2814,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 3 = 2.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −2."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −2."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -2862,7 +2862,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 40 = 40.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 40."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 40."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -2912,7 +2912,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 3 = 6.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −6."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -2960,7 +2960,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 20 = 60.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 60."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 60."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -3010,7 +3010,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 70 = 50.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −50."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −50."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -3060,7 +3060,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 8 − 4 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-easy-lift",
         "numbers": [
@@ -3109,7 +3109,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 130 − 60 = 70.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 70."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 70."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -3157,7 +3157,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 40 − 10 = 30.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 30."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 30."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -3207,7 +3207,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 4 = 1.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −1."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −1."
         },
         "templateId": "INT-8.01/t-easy-lift",
         "numbers": [
@@ -3256,7 +3256,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 50 − 40 = 10.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 10."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 10."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -3306,7 +3306,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 6 − 5 = 1.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −1."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −1."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -3356,7 +3356,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 130 − 80 = 50.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −50."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −50."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -3406,7 +3406,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 60 = 40.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −40."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -3456,7 +3456,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 40 − 10 = 30.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −30."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
         },
         "templateId": "INT-8.01/t-easy-money",
         "numbers": [
@@ -3504,7 +3504,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 50 = 40.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 40."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 40."
         },
         "templateId": "INT-8.01/t-easy-purse",
         "numbers": [
@@ -3554,7 +3554,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 1 = 6.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −6."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -3604,7 +3604,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 1 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-easy-temperature",
         "numbers": [
@@ -3654,7 +3654,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 300 − 120 = 180.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 180."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 180."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -3704,7 +3704,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 5 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-std-mountain",
         "numbers": [
@@ -3754,7 +3754,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 250 − 190 = 60.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −60."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -3804,7 +3804,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 280 − 140 = 140.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −140."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −140."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -3854,7 +3854,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 15 − 6 = 9.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −9."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −9."
         },
         "templateId": "INT-8.01/t-std-mountain",
         "numbers": [
@@ -3904,7 +3904,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 270 − 160 = 110.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −110."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −110."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -3952,7 +3952,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 450 − 360 = 90.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 90."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 90."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -4002,7 +4002,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 16 − 7 = 9.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −9."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −9."
         },
         "templateId": "INT-8.01/t-std-mountain",
         "numbers": [
@@ -4052,7 +4052,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 260 − 180 = 80.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −80."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -4102,7 +4102,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 3 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-std-mountain",
         "numbers": [
@@ -4152,7 +4152,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 210 − 70 = 140.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −140."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −140."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -4202,7 +4202,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 2 = 9.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −9."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −9."
         },
         "templateId": "INT-8.01/t-std-mountain",
         "numbers": [
@@ -4252,7 +4252,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 270 − 140 = 130.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −130."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −130."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -4302,7 +4302,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 170 − 100 = 70.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −70."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -4352,7 +4352,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 4 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-std-lift-tall",
         "numbers": [
@@ -4403,7 +4403,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 3 = 6.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −6."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
         },
         "templateId": "INT-8.01/t-std-lift-tall",
         "numbers": [
@@ -4452,7 +4452,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 370 − 100 = 270.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 270."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 270."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -4500,7 +4500,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 170 − 130 = 40.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 40."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 40."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -4550,7 +4550,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 4 = 6.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −6."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
         },
         "templateId": "INT-8.01/t-std-mountain",
         "numbers": [
@@ -4600,7 +4600,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 18 − 5 = 13.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −13."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −13."
         },
         "templateId": "INT-8.01/t-std-diver",
         "numbers": [
@@ -4648,7 +4648,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 220 − 110 = 110.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 110."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 110."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -4698,7 +4698,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 16 − 4 = 12.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −12."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −12."
         },
         "templateId": "INT-8.01/t-std-diver",
         "numbers": [
@@ -4748,7 +4748,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 180 − 50 = 130.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −130."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −130."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -4796,7 +4796,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 180 − 150 = 30.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 30."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 30."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -4846,7 +4846,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 40 = 60.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −60."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -4896,7 +4896,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 130 − 90 = 40.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −40."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -4946,7 +4946,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 19 − 5 = 14.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −14."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −14."
         },
         "templateId": "INT-8.01/t-std-diver",
         "numbers": [
@@ -4996,7 +4996,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 250 − 70 = 180.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −180."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −180."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -5046,7 +5046,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 5 = 6.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −6."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
         },
         "templateId": "INT-8.01/t-std-mountain",
         "numbers": [
@@ -5096,7 +5096,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 440 − 100 = 340.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −340."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −340."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -5146,7 +5146,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 13 − 9 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-std-lift-tall",
         "numbers": [
@@ -5197,7 +5197,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 80 = 10.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -5245,7 +5245,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 300 − 280 = 20.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 20."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 20."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -5295,7 +5295,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 13 − 8 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-std-lift-tall",
         "numbers": [
@@ -5346,7 +5346,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 12 − 7 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-std-lift-tall",
         "numbers": [
@@ -5397,7 +5397,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 17 − 3 = 14.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −14."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −14."
         },
         "templateId": "INT-8.01/t-std-diver",
         "numbers": [
@@ -5447,7 +5447,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 8 − 2 = 6.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −6."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
         },
         "templateId": "INT-8.01/t-std-diver",
         "numbers": [
@@ -5495,7 +5495,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 330 − 320 = 10.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 10."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 10."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -5545,7 +5545,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 20 − 9 = 11.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −11."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −11."
         },
         "templateId": "INT-8.01/t-std-diver",
         "numbers": [
@@ -5595,7 +5595,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 60 = 30.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −30."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -5645,7 +5645,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 5 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-std-lift-tall",
         "numbers": [
@@ -5696,7 +5696,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 6 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-std-mountain",
         "numbers": [
@@ -5746,7 +5746,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 60 = 80.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −80."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -5796,7 +5796,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 440 − 80 = 360.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −360."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −360."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -5846,7 +5846,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 5 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-std-diver",
         "numbers": [
@@ -5896,7 +5896,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 15 − 7 = 8.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −8."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −8."
         },
         "templateId": "INT-8.01/t-std-diver",
         "numbers": [
@@ -5946,7 +5946,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 8 = 2.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −2."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −2."
         },
         "templateId": "INT-8.01/t-std-lift-tall",
         "numbers": [
@@ -5997,7 +5997,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 390 − 330 = 60.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −60."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -6047,7 +6047,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 190 − 180 = 10.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -6097,7 +6097,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 360 − 350 = 10.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -6147,7 +6147,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 6 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-std-diver",
         "numbers": [
@@ -6197,7 +6197,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 300 − 160 = 140.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −140."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −140."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -6247,7 +6247,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 20 − 7 = 13.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −13."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −13."
         },
         "templateId": "INT-8.01/t-std-diver",
         "numbers": [
@@ -6297,7 +6297,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 2 = 7.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −7."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −7."
         },
         "templateId": "INT-8.01/t-std-mountain",
         "numbers": [
@@ -6347,7 +6347,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 6 = 3.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −3."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −3."
         },
         "templateId": "INT-8.01/t-std-mountain",
         "numbers": [
@@ -6397,7 +6397,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 14 − 3 = 11.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −11."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −11."
         },
         "templateId": "INT-8.01/t-std-diver",
         "numbers": [
@@ -6447,7 +6447,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 170 − 160 = 10.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
         },
         "templateId": "INT-8.01/t-std-overdrawn",
         "numbers": [
@@ -6497,7 +6497,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 18 − 6 = 12.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −12."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −12."
         },
         "templateId": "INT-8.01/t-std-diver",
         "numbers": [
@@ -6547,7 +6547,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 7 = 3.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −3."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −3."
         },
         "templateId": "INT-8.01/t-std-lift-tall",
         "numbers": [
@@ -6596,7 +6596,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 400 − 230 = 170.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 170."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 170."
         },
         "templateId": "INT-8.01/t-std-hawker",
         "numbers": [
@@ -6648,7 +6648,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 3 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-exam-basement",
         "numbers": [
@@ -6685,7 +6685,7 @@
       },
       {
         "id": "INT-8.01/f1-01.2",
-        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 3 and goes down 7 floors.\n(a) Answer: -4\n(b) John then goes up 10 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 3 and goes down 7 floors.\n(a) Write the floor where the lift stops as an integer.\nAnswer: -4\n(b) John then goes up 10 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
         "context": "basement-lift",
         "answer": "6",
         "accepted": [
@@ -6697,7 +6697,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 4 = 6.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 6."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 6."
         },
         "templateId": "INT-8.01/t-exam-basement",
         "numbers": [
@@ -6750,7 +6750,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 210 − 110 = 100.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −100."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −100."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -6786,7 +6786,7 @@
       },
       {
         "id": "INT-8.01/f2-01.2",
-        "prompt": "Ruth runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.\n(a) Answer: -100\n(b) The next day customers pay her KSh 150. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Ruth runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.\n(a) Write her money position as an integer.\nAnswer: -100\n(b) The next day customers pay her KSh 150. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
         "context": "kiosk",
         "answer": "50",
         "accepted": [
@@ -6798,7 +6798,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 150 − 100 = 50.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 50."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 50."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -6850,7 +6850,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 6 − 1 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -6887,7 +6887,7 @@
       },
       {
         "id": "INT-8.01/f3-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 1 °C. By midnight it has fallen by 6 degrees.\n(a) Answer: -5\n(b) By noon the next day it has warmed up by 2 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 1 °C. By midnight it has fallen by 6 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -5\n(b) By noon the next day it has warmed up by 2 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
         "context": "night-warming",
         "answer": "-3",
         "accepted": [
@@ -6901,7 +6901,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 2 = 3.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −3."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −3."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -6954,7 +6954,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 160 − 120 = 40.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −40."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -6990,7 +6990,7 @@
       },
       {
         "id": "INT-8.01/f4-01.2",
-        "prompt": "Sarah runs a kiosk. She has KSh 120 in the till and owes her supplier KSh 160.\n(a) Answer: -40\n(b) The next day customers pay her KSh 20. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Sarah runs a kiosk. She has KSh 120 in the till and owes her supplier KSh 160.\n(a) Write her money position as an integer.\nAnswer: -40\n(b) The next day customers pay her KSh 20. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
         "context": "kiosk",
         "answer": "-20",
         "accepted": [
@@ -7004,7 +7004,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 40 − 20 = 20.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −20."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −20."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -7056,7 +7056,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 150 − 80 = 70.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −70."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -7092,7 +7092,7 @@
       },
       {
         "id": "INT-8.01/f5-01.2",
-        "prompt": "Sarah runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 150.\n(a) Answer: -70\n(b) The next day customers pay her KSh 140. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Sarah runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 150.\n(a) Write her money position as an integer.\nAnswer: -70\n(b) The next day customers pay her KSh 140. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
         "context": "kiosk",
         "answer": "70",
         "accepted": [
@@ -7104,7 +7104,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 70 = 70.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 70."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 70."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -7156,7 +7156,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 60 = 40.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −40."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -7192,7 +7192,7 @@
       },
       {
         "id": "INT-8.01/f6-01.2",
-        "prompt": "Grace runs a kiosk. She has KSh 60 in the till and owes her supplier KSh 100.\n(a) Answer: -40\n(b) The next day customers pay her KSh 70. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Grace runs a kiosk. She has KSh 60 in the till and owes her supplier KSh 100.\n(a) Write her money position as an integer.\nAnswer: -40\n(b) The next day customers pay her KSh 70. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
         "context": "kiosk",
         "answer": "30",
         "accepted": [
@@ -7204,7 +7204,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 70 − 40 = 30.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 30."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 30."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -7256,7 +7256,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 80 = 60.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −60."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -7292,7 +7292,7 @@
       },
       {
         "id": "INT-8.01/f7-01.2",
-        "prompt": "Ruth runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 140.\n(a) Answer: -60\n(b) The next day customers pay her KSh 110. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Ruth runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 140.\n(a) Write her money position as an integer.\nAnswer: -60\n(b) The next day customers pay her KSh 110. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
         "context": "kiosk",
         "answer": "50",
         "accepted": [
@@ -7304,7 +7304,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 110 − 60 = 50.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 50."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 50."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -7356,7 +7356,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 2 = 9.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −9."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −9."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -7393,7 +7393,7 @@
       },
       {
         "id": "INT-8.01/f8-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 2 °C. By midnight it has fallen by 11 degrees.\n(a) Answer: -9\n(b) By noon the next day it has warmed up by 2 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 2 °C. By midnight it has fallen by 11 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -9\n(b) By noon the next day it has warmed up by 2 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
         "context": "night-warming",
         "answer": "-7",
         "accepted": [
@@ -7407,7 +7407,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 2 = 7.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −7."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −7."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -7460,7 +7460,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 6 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -7497,7 +7497,7 @@
       },
       {
         "id": "INT-8.01/f9-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 10 degrees.\n(a) Answer: -4\n(b) By noon the next day it has warmed up by 2 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 10 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -4\n(b) By noon the next day it has warmed up by 2 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
         "context": "night-warming",
         "answer": "-2",
         "accepted": [
@@ -7511,7 +7511,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 4 − 2 = 2.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −2."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −2."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -7564,7 +7564,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 3 = 6.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −6."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -7601,7 +7601,7 @@
       },
       {
         "id": "INT-8.01/f10-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 3 °C. By midnight it has fallen by 9 degrees.\n(a) Answer: -6\n(b) By noon the next day it has warmed up by 11 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 3 °C. By midnight it has fallen by 9 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -6\n(b) By noon the next day it has warmed up by 11 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
         "context": "night-warming",
         "answer": "5",
         "accepted": [
@@ -7613,7 +7613,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 6 = 5.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 5."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 5."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -7666,7 +7666,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 130 − 90 = 40.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −40."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -7702,7 +7702,7 @@
       },
       {
         "id": "INT-8.01/f11-01.2",
-        "prompt": "Faith has KSh 90 and owes KSh 130. A money position is the money a person has minus the money they owe.\n(a) Answer: -40\n(b) Peter owes KSh 30 and has no money. Write his money position as an integer.",
+        "prompt": "Faith has KSh 90 and owes KSh 130. A money position is the money a person has minus the money they owe.\n(a) Write Faith's money position as an integer.\nAnswer: -40\n(b) Peter owes KSh 30 and has no money. Write his money position as an integer.",
         "context": "debts",
         "answer": "-30",
         "accepted": [
@@ -7716,7 +7716,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 30 − 0 = 30.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −30."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -7760,7 +7760,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 160 − 100 = 60.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −60."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -7796,7 +7796,7 @@
       },
       {
         "id": "INT-8.01/f12-01.2",
-        "prompt": "Grace runs a kiosk. She has KSh 100 in the till and owes her supplier KSh 160.\n(a) Answer: -60\n(b) The next day customers pay her KSh 50. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Grace runs a kiosk. She has KSh 100 in the till and owes her supplier KSh 160.\n(a) Write her money position as an integer.\nAnswer: -60\n(b) The next day customers pay her KSh 50. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
         "context": "kiosk",
         "answer": "-10",
         "accepted": [
@@ -7810,7 +7810,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 60 − 50 = 10.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -7862,7 +7862,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 70 − 40 = 30.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −30."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -7898,7 +7898,7 @@
       },
       {
         "id": "INT-8.01/f13-01.2",
-        "prompt": "Ruth has KSh 40 and owes KSh 70. A money position is the money a person has minus the money they owe.\n(a) Answer: -30\n(b) Peter owes KSh 10 and has no money. Write his money position as an integer.",
+        "prompt": "Ruth has KSh 40 and owes KSh 70. A money position is the money a person has minus the money they owe.\n(a) Write Ruth's money position as an integer.\nAnswer: -30\n(b) Peter owes KSh 10 and has no money. Write his money position as an integer.",
         "context": "debts",
         "answer": "-10",
         "accepted": [
@@ -7912,7 +7912,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 0 = 10.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -7956,7 +7956,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 50 = 30.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −30."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -7992,7 +7992,7 @@
       },
       {
         "id": "INT-8.01/f14-01.2",
-        "prompt": "Ruth has KSh 50 and owes KSh 80. A money position is the money a person has minus the money they owe.\n(a) Answer: -30\n(b) John owes KSh 20 and has no money. Write his money position as an integer.",
+        "prompt": "Ruth has KSh 50 and owes KSh 80. A money position is the money a person has minus the money they owe.\n(a) Write Ruth's money position as an integer.\nAnswer: -30\n(b) John owes KSh 20 and has no money. Write his money position as an integer.",
         "context": "debts",
         "answer": "-20",
         "accepted": [
@@ -8006,7 +8006,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 20 − 0 = 20.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −20."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −20."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -8050,7 +8050,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 6 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-exam-basement",
         "numbers": [
@@ -8087,7 +8087,7 @@
       },
       {
         "id": "INT-8.01/f15-01.2",
-        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 6 and goes down 11 floors.\n(a) Answer: -5\n(b) Daniel then goes up 10 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 6 and goes down 11 floors.\n(a) Write the floor where the lift stops as an integer.\nAnswer: -5\n(b) Daniel then goes up 10 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
         "context": "basement-lift",
         "answer": "5",
         "accepted": [
@@ -8099,7 +8099,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 5 = 5.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 5."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 5."
         },
         "templateId": "INT-8.01/t-exam-basement",
         "numbers": [
@@ -8138,7 +8138,7 @@
       },
       {
         "id": "INT-8.01/f16-01.2",
-        "prompt": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.\n(a) Answer: -100\n(b) The next day customers pay her KSh 50. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.\n(a) Write her money position as an integer.\nAnswer: -100\n(b) The next day customers pay her KSh 50. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
         "context": "kiosk",
         "answer": "-50",
         "accepted": [
@@ -8152,7 +8152,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 50 = 50.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −50."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −50."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -8204,7 +8204,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 8 − 4 = 4.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
         },
         "templateId": "INT-8.01/t-exam-basement",
         "numbers": [
@@ -8241,7 +8241,7 @@
       },
       {
         "id": "INT-8.01/f17-01.2",
-        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 4 and goes down 8 floors.\n(a) Answer: -4\n(b) John then goes up 5 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 4 and goes down 8 floors.\n(a) Write the floor where the lift stops as an integer.\nAnswer: -4\n(b) John then goes up 5 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
         "context": "basement-lift",
         "answer": "1",
         "accepted": [
@@ -8253,7 +8253,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 4 = 1.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 1."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 1."
         },
         "templateId": "INT-8.01/t-exam-basement",
         "numbers": [
@@ -8306,7 +8306,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 150 − 100 = 50.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −50."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −50."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -8342,7 +8342,7 @@
       },
       {
         "id": "INT-8.01/f18-01.2",
-        "prompt": "Grace has KSh 100 and owes KSh 150. A money position is the money a person has minus the money they owe.\n(a) Answer: -50\n(b) Peter owes KSh 20 and has no money. Write his money position as an integer.",
+        "prompt": "Grace has KSh 100 and owes KSh 150. A money position is the money a person has minus the money they owe.\n(a) Write Grace's money position as an integer.\nAnswer: -50\n(b) Peter owes KSh 20 and has no money. Write his money position as an integer.",
         "context": "debts",
         "answer": "-20",
         "accepted": [
@@ -8356,7 +8356,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 20 − 0 = 20.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −20."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −20."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -8400,7 +8400,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 14 − 6 = 8.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −8."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −8."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -8437,7 +8437,7 @@
       },
       {
         "id": "INT-8.01/f19-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 14 degrees.\n(a) Answer: -8\n(b) By noon the next day it has warmed up by 12 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 14 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -8\n(b) By noon the next day it has warmed up by 12 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
         "context": "night-warming",
         "answer": "4",
         "accepted": [
@@ -8449,7 +8449,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 12 − 8 = 4.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 4."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 4."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -8502,7 +8502,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 3 = 6.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −6."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
         },
         "templateId": "INT-8.01/t-exam-basement",
         "numbers": [
@@ -8539,7 +8539,7 @@
       },
       {
         "id": "INT-8.01/f20-01.2",
-        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 3 and goes down 9 floors.\n(a) Answer: -6\n(b) Daniel then goes up 5 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 3 and goes down 9 floors.\n(a) Write the floor where the lift stops as an integer.\nAnswer: -6\n(b) Daniel then goes up 5 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
         "context": "basement-lift",
         "answer": "-1",
         "accepted": [
@@ -8553,7 +8553,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 6 − 5 = 1.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −1."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −1."
         },
         "templateId": "INT-8.01/t-exam-basement",
         "numbers": [
@@ -8606,7 +8606,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 30 = 50.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −50."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −50."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -8642,7 +8642,7 @@
       },
       {
         "id": "INT-8.01/f21-01.2",
-        "prompt": "Sarah has KSh 30 and owes KSh 80. A money position is the money a person has minus the money they owe.\n(a) Answer: -50\n(b) James owes KSh 30 and has no money. Write his money position as an integer.",
+        "prompt": "Sarah has KSh 30 and owes KSh 80. A money position is the money a person has minus the money they owe.\n(a) Write Sarah's money position as an integer.\nAnswer: -50\n(b) James owes KSh 30 and has no money. Write his money position as an integer.",
         "context": "debts",
         "answer": "-30",
         "accepted": [
@@ -8656,7 +8656,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 30 − 0 = 30.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −30."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -8700,7 +8700,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 6 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -8737,7 +8737,7 @@
       },
       {
         "id": "INT-8.01/f22-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 11 degrees.\n(a) Answer: -5\n(b) By noon the next day it has warmed up by 9 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 11 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -5\n(b) By noon the next day it has warmed up by 9 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
         "context": "night-warming",
         "answer": "4",
         "accepted": [
@@ -8749,7 +8749,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 5 = 4.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 4."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 4."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -8802,7 +8802,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 4 = 7.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −7."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −7."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -8839,7 +8839,7 @@
       },
       {
         "id": "INT-8.01/f23-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 4 °C. By midnight it has fallen by 11 degrees.\n(a) Answer: -7\n(b) By noon the next day it has warmed up by 5 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 4 °C. By midnight it has fallen by 11 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -7\n(b) By noon the next day it has warmed up by 5 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
         "context": "night-warming",
         "answer": "-2",
         "accepted": [
@@ -8853,7 +8853,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 5 = 2.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −2."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −2."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -8906,7 +8906,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 13 − 5 = 8.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −8."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −8."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -8943,7 +8943,7 @@
       },
       {
         "id": "INT-8.01/f24-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 5 °C. By midnight it has fallen by 13 degrees.\n(a) Answer: -8\n(b) By noon the next day it has warmed up by 12 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 5 °C. By midnight it has fallen by 13 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -8\n(b) By noon the next day it has warmed up by 12 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
         "context": "night-warming",
         "answer": "4",
         "accepted": [
@@ -8955,7 +8955,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 12 − 8 = 4.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 4."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 4."
         },
         "templateId": "INT-8.01/t-exam-night",
         "numbers": [
@@ -9008,7 +9008,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 180 − 110 = 70.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −70."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -9044,7 +9044,7 @@
       },
       {
         "id": "INT-8.01/f25-01.2",
-        "prompt": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 180.\n(a) Answer: -70\n(b) The next day customers pay her KSh 120. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 180.\n(a) Write her money position as an integer.\nAnswer: -70\n(b) The next day customers pay her KSh 120. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
         "context": "kiosk",
         "answer": "50",
         "accepted": [
@@ -9056,7 +9056,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 70 = 50.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 50."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 50."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -9108,7 +9108,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 160 − 120 = 40.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −40."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -9144,7 +9144,7 @@
       },
       {
         "id": "INT-8.01/f26-01.2",
-        "prompt": "Sarah has KSh 120 and owes KSh 160. A money position is the money a person has minus the money they owe.\n(a) Answer: -40\n(b) James owes KSh 10 and has no money. Write his money position as an integer.",
+        "prompt": "Sarah has KSh 120 and owes KSh 160. A money position is the money a person has minus the money they owe.\n(a) Write Sarah's money position as an integer.\nAnswer: -40\n(b) James owes KSh 10 and has no money. Write his money position as an integer.",
         "context": "debts",
         "answer": "-10",
         "accepted": [
@@ -9158,7 +9158,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 0 = 10.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -9202,7 +9202,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 160 − 80 = 80.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −80."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -9238,7 +9238,7 @@
       },
       {
         "id": "INT-8.01/f27-01.2",
-        "prompt": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 160.\n(a) Answer: -80\n(b) The next day customers pay her KSh 220. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 160.\n(a) Write her money position as an integer.\nAnswer: -80\n(b) The next day customers pay her KSh 220. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
         "context": "kiosk",
         "answer": "140",
         "accepted": [
@@ -9250,7 +9250,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 220 − 80 = 140.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 140."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 140."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -9302,7 +9302,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 80 = 40.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −40."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -9338,7 +9338,7 @@
       },
       {
         "id": "INT-8.01/f28-01.2",
-        "prompt": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 120.\n(a) Answer: -40\n(b) The next day customers pay her KSh 120. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 120.\n(a) Write her money position as an integer.\nAnswer: -40\n(b) The next day customers pay her KSh 120. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
         "context": "kiosk",
         "answer": "80",
         "accepted": [
@@ -9350,7 +9350,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 40 = 80.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 80."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 80."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -9402,7 +9402,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 110 − 70 = 40.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −40."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -9438,7 +9438,7 @@
       },
       {
         "id": "INT-8.01/f29-01.2",
-        "prompt": "Faith has KSh 70 and owes KSh 110. A money position is the money a person has minus the money they owe.\n(a) Answer: -40\n(b) Daniel owes KSh 20 and has no money. Write his money position as an integer.",
+        "prompt": "Faith has KSh 70 and owes KSh 110. A money position is the money a person has minus the money they owe.\n(a) Write Faith's money position as an integer.\nAnswer: -40\n(b) Daniel owes KSh 20 and has no money. Write his money position as an integer.",
         "context": "debts",
         "answer": "-20",
         "accepted": [
@@ -9452,7 +9452,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 20 − 0 = 20.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −20."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −20."
         },
         "templateId": "INT-8.01/t-exam-debts",
         "numbers": [
@@ -9496,7 +9496,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 70 = 70.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −70."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -9532,7 +9532,7 @@
       },
       {
         "id": "INT-8.01/f30-01.2",
-        "prompt": "Ruth runs a kiosk. She has KSh 70 in the till and owes her supplier KSh 140.\n(a) Answer: -70\n(b) The next day customers pay her KSh 80. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Ruth runs a kiosk. She has KSh 70 in the till and owes her supplier KSh 140.\n(a) Write her money position as an integer.\nAnswer: -70\n(b) The next day customers pay her KSh 80. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
         "context": "kiosk",
         "answer": "10",
         "accepted": [
@@ -9544,7 +9544,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 70 = 10.",
-          "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 10."
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 10."
         },
         "templateId": "INT-8.01/t-exam-kiosk",
         "numbers": [
@@ -9596,7 +9596,7 @@
         "form": null,
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 4 = 5.",
-          "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
         },
         "templateId": "INT-8.01/t-exam-basement",
         "numbers": [

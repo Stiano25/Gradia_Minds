@@ -92,7 +92,7 @@
   },
   "weDo": [
     {
-      "prompt": "Is 57 prime? Digits add to 12, which is in the 3 table, so 3 divides 57: 3 × 19 = 57. Answer: composite",
+      "prompt": "Is 57 prime?",
       "stepId": "WHL-7.07/s2",
       "answer": "composite",
       "accepted": [
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "prompt": "Is 2 prime? Its only factors are 1 and 2. Answer: prime, the only even prime",
+      "prompt": "Is 2 prime?",
       "stepId": "WHL-7.07/s3",
       "answer": "prime",
       "accepted": [
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "prompt": "Is 101 prime? Test 2, 3, 5, 7. All leave a remainder, and 11 × 11 = 121 is bigger than 101, so stop. Answer: prime",
+      "prompt": "Is 101 prime?",
       "stepId": "WHL-7.07/s2",
       "answer": "prime",
       "accepted": [
@@ -167,7 +167,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 70 to 67, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 67, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -506,7 +506,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 54 to 53, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -553,7 +553,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 36 up to 37, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -660,7 +660,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 58 to 53, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -707,7 +707,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 92 up to 97, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 97, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 97 divide 97, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -1058,7 +1058,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 42 to 41, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 41, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 41 divide 41, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -1097,7 +1097,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 112 to 109, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 109, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 109 divide 109, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -1284,7 +1284,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 50 to 47, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -1331,7 +1331,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 114 to 113, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 113, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 113 divide 113, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -1378,7 +1378,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 98 to 97, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 97, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 97 divide 97, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -1425,7 +1425,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 70 up to 71, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 71, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 71 divide 71, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -1714,7 +1714,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 62 to 61, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 61, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -2119,7 +2119,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 66 up to 67, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 67, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -2166,7 +2166,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 46 up to 47, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -2313,7 +2313,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 66 to 61, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 61, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -2410,7 +2410,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 82 to 79, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 79, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -2457,7 +2457,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 76 up to 79, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 79, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -2864,7 +2864,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 104 to 103, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 103, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 103 divide 103, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -3043,7 +3043,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 28 up to 29, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 29, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 29 divide 29, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -3090,7 +3090,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 82 up to 83, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 83, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 83 divide 83, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -3187,7 +3187,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 84 up to 89, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 89, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -3424,7 +3424,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 52 up to 53, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -3755,7 +3755,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 64 to 61, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 61, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -3802,7 +3802,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 80 up to 83, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 83, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 83 divide 83, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -3917,7 +3917,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 86 up to 89, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 89, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -4474,7 +4474,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 34 up to 37, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -4571,7 +4571,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 90 to 89, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 89, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -4668,7 +4668,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 74 to 73, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 73, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -4715,7 +4715,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 48 to 47, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -4793,7 +4793,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 86 to 83, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 83, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 83 divide 83, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -4937,7 +4937,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 84 up to 89, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 89, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -5213,7 +5213,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 36 up to 37, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -5260,7 +5260,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 34 to 31, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 31, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 31 divide 31, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -5404,7 +5404,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 60 up to 61, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 61, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -5451,7 +5451,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 48 up to 53, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -5498,7 +5498,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 96 up to 97, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 97, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 97 divide 97, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -5545,7 +5545,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 62 up to 67, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 67, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -5642,7 +5642,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 62 to 61, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 61, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -6153,7 +6153,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 50 to 47, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -6247,7 +6247,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 86 up to 89, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 89, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -6294,7 +6294,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 58 up to 59, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 59, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 59 divide 59, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -6341,7 +6341,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 32 up to 37, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -6388,7 +6388,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 56 to 53, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -6435,7 +6435,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 54 to 53, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -6874,7 +6874,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 82 up to 83, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 83, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 83 divide 83, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -7340,7 +7340,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 70 up to 71, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 71, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 71 divide 71, so it is prime."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -7583,7 +7583,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 40 to 37, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -7618,7 +7618,7 @@
       },
       {
         "id": "WHL-7.07/f1-01.2",
-        "prompt": "(a) Answer: 37\n(b) Write down the smallest prime number bigger than 40.",
+        "prompt": "(a) Write down the largest prime number smaller than 40.\nAnswer: 37\n(b) Write down the smallest prime number bigger than 40.",
         "context": null,
         "answer": "41",
         "accepted": [
@@ -7630,7 +7630,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 40 up to 41, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 41, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 41 divide 41, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -7666,7 +7666,7 @@
       },
       {
         "id": "WHL-7.07/f1-01.3",
-        "prompt": "(a) Answer: 37\n(b) Answer: 41\n(c) Find the difference between your two answers (the bigger minus the smaller).",
+        "prompt": "(a) Write down the largest prime number smaller than 40.\nAnswer: 37\n(b) Write down the smallest prime number bigger than 40.\nAnswer: 41\n(c) Find the difference between your two answers (the bigger minus the smaller).",
         "context": null,
         "answer": "4",
         "accepted": [
@@ -7797,7 +7797,7 @@
       },
       {
         "id": "WHL-7.07/f2-01.2",
-        "prompt": "(a) Answer: 79 and 83 and 89 and 97\n(b) Hence find the sum of the prime numbers on your list.",
+        "prompt": "(a) Write down, in order, all the prime numbers between 76 and 100.\nAnswer: 79 and 83 and 89 and 97\n(b) Hence find the sum of the prime numbers on your list.",
         "context": null,
         "answer": "348",
         "accepted": [
@@ -7906,7 +7906,7 @@
       },
       {
         "id": "WHL-7.07/f3-01.2",
-        "prompt": "(a) Answer: 67 and 71 and 73\n(b) Hence find the sum of the prime numbers on your list.",
+        "prompt": "(a) Write down, in order, all the prime numbers between 62 and 74.\nAnswer: 67 and 71 and 73\n(b) Hence find the sum of the prime numbers on your list.",
         "context": null,
         "answer": "211",
         "accepted": [
@@ -7958,7 +7958,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 48 to 47, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -7985,7 +7985,7 @@
       },
       {
         "id": "WHL-7.07/f4-01.2",
-        "prompt": "(a) Answer: 47\n(b) Write down the smallest prime number bigger than 48.",
+        "prompt": "(a) Write down the largest prime number smaller than 48.\nAnswer: 47\n(b) Write down the smallest prime number bigger than 48.",
         "context": null,
         "answer": "53",
         "accepted": [
@@ -7997,7 +7997,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 48 up to 53, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -8033,7 +8033,7 @@
       },
       {
         "id": "WHL-7.07/f4-01.3",
-        "prompt": "(a) Answer: 47\n(b) Answer: 53\n(c) Find the difference between your two answers (the bigger minus the smaller).",
+        "prompt": "(a) Write down the largest prime number smaller than 48.\nAnswer: 47\n(b) Write down the smallest prime number bigger than 48.\nAnswer: 53\n(c) Find the difference between your two answers (the bigger minus the smaller).",
         "context": null,
         "answer": "6",
         "accepted": [
@@ -8092,7 +8092,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 46 to 43, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 43, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 43 divide 43, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -8119,7 +8119,7 @@
       },
       {
         "id": "WHL-7.07/f5-01.2",
-        "prompt": "(a) Answer: 43\n(b) Write down the smallest prime number bigger than 46.",
+        "prompt": "(a) Write down the largest prime number smaller than 46.\nAnswer: 43\n(b) Write down the smallest prime number bigger than 46.",
         "context": null,
         "answer": "47",
         "accepted": [
@@ -8131,7 +8131,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 46 up to 47, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -8167,7 +8167,7 @@
       },
       {
         "id": "WHL-7.07/f5-01.3",
-        "prompt": "(a) Answer: 43\n(b) Answer: 47\n(c) Find the difference between your two answers (the bigger minus the smaller).",
+        "prompt": "(a) Write down the largest prime number smaller than 46.\nAnswer: 43\n(b) Write down the smallest prime number bigger than 46.\nAnswer: 47\n(c) Find the difference between your two answers (the bigger minus the smaller).",
         "context": null,
         "answer": "4",
         "accepted": [
@@ -8442,7 +8442,7 @@
       },
       {
         "id": "WHL-7.07/f6-01.2",
-        "prompt": "(a) Answer: 47 and 53 and 59 and 61 and 67 and 71\n(b) Hence find the sum of the prime numbers on your list.",
+        "prompt": "(a) Write down, in order, all the prime numbers between 46 and 72.\nAnswer: 47 and 53 and 59 and 61 and 67 and 71\n(b) Hence find the sum of the prime numbers on your list.",
         "context": null,
         "answer": "358",
         "accepted": [
@@ -8505,7 +8505,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 32 up to 37, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -8540,7 +8540,7 @@
       },
       {
         "id": "WHL-7.07/f7-01.2",
-        "prompt": "(a) Answer: 37\n(b) Write down the smallest prime number bigger than 28.",
+        "prompt": "(a) Write down the smallest prime number bigger than 32.\nAnswer: 37\n(b) Write down the smallest prime number bigger than 28.",
         "context": null,
         "answer": "29",
         "accepted": [
@@ -8552,7 +8552,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 28 up to 29, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 29, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 29 divide 29, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -8588,7 +8588,7 @@
       },
       {
         "id": "WHL-7.07/f7-01.3",
-        "prompt": "(a) Answer: 37\n(b) Answer: 29\n(c) Find the sum of your two answers.",
+        "prompt": "(a) Write down the smallest prime number bigger than 32.\nAnswer: 37\n(b) Write down the smallest prime number bigger than 28.\nAnswer: 29\n(c) Find the sum of your two answers.",
         "context": null,
         "answer": "66",
         "accepted": [
@@ -8647,7 +8647,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 48 up to 53, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -8682,7 +8682,7 @@
       },
       {
         "id": "WHL-7.07/f8-01.2",
-        "prompt": "(a) Answer: 53\n(b) Write down the smallest prime number bigger than 40.",
+        "prompt": "(a) Write down the smallest prime number bigger than 48.\nAnswer: 53\n(b) Write down the smallest prime number bigger than 40.",
         "context": null,
         "answer": "41",
         "accepted": [
@@ -8694,7 +8694,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 40 up to 41, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 41, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 41 divide 41, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -8730,7 +8730,7 @@
       },
       {
         "id": "WHL-7.07/f8-01.3",
-        "prompt": "(a) Answer: 53\n(b) Answer: 41\n(c) Find the sum of your two answers.",
+        "prompt": "(a) Write down the smallest prime number bigger than 48.\nAnswer: 53\n(b) Write down the smallest prime number bigger than 40.\nAnswer: 41\n(c) Find the sum of your two answers.",
         "context": null,
         "answer": "94",
         "accepted": [
@@ -8819,7 +8819,7 @@
       },
       {
         "id": "WHL-7.07/f9-01.2",
-        "prompt": "Here are four numbers: 119, 65, 117 or 41.\n(a) Answer: 41\n(b) Hence write down the smallest prime number bigger than 41.",
+        "prompt": "Here are four numbers: 119, 65, 117 or 41.\n(a) Which of these numbers is prime?\nAnswer: 41\n(b) Hence write down the smallest prime number bigger than 41.",
         "context": null,
         "answer": "43",
         "accepted": [
@@ -8831,7 +8831,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 41 up to 43, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 43, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 43 divide 43, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-which-next",
         "numbers": [
@@ -8883,7 +8883,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 34 up to 37, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -8918,7 +8918,7 @@
       },
       {
         "id": "WHL-7.07/f10-01.2",
-        "prompt": "(a) Answer: 37\n(b) Write down the smallest prime number bigger than 50.",
+        "prompt": "(a) Write down the smallest prime number bigger than 34.\nAnswer: 37\n(b) Write down the smallest prime number bigger than 50.",
         "context": null,
         "answer": "53",
         "accepted": [
@@ -8930,7 +8930,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 50 up to 53, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -8966,7 +8966,7 @@
       },
       {
         "id": "WHL-7.07/f10-01.3",
-        "prompt": "(a) Answer: 37\n(b) Answer: 53\n(c) Find the sum of your two answers.",
+        "prompt": "(a) Write down the smallest prime number bigger than 34.\nAnswer: 37\n(b) Write down the smallest prime number bigger than 50.\nAnswer: 53\n(c) Find the sum of your two answers.",
         "context": null,
         "answer": "90",
         "accepted": [
@@ -9249,7 +9249,7 @@
       },
       {
         "id": "WHL-7.07/f11-01.2",
-        "prompt": "(a) Answer: 37 and 41 and 43 and 47 and 53 and 59\n(b) Hence find the sum of the prime numbers on your list.",
+        "prompt": "(a) Write down, in order, all the prime numbers between 36 and 60.\nAnswer: 37 and 41 and 43 and 47 and 53 and 59\n(b) Hence find the sum of the prime numbers on your list.",
         "context": null,
         "answer": "280",
         "accepted": [
@@ -9312,7 +9312,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 74 to 73, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 73, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -9347,7 +9347,7 @@
       },
       {
         "id": "WHL-7.07/f12-01.2",
-        "prompt": "(a) Answer: 73\n(b) Write down the smallest prime number bigger than 74.",
+        "prompt": "(a) Write down the largest prime number smaller than 74.\nAnswer: 73\n(b) Write down the smallest prime number bigger than 74.",
         "context": null,
         "answer": "79",
         "accepted": [
@@ -9359,7 +9359,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 74 up to 79, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 79, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -9395,7 +9395,7 @@
       },
       {
         "id": "WHL-7.07/f12-01.3",
-        "prompt": "(a) Answer: 73\n(b) Answer: 79\n(c) Find the difference between your two answers (the bigger minus the smaller).",
+        "prompt": "(a) Write down the largest prime number smaller than 74.\nAnswer: 73\n(b) Write down the smallest prime number bigger than 74.\nAnswer: 79\n(c) Find the difference between your two answers (the bigger minus the smaller).",
         "context": null,
         "answer": "6",
         "accepted": [
@@ -9446,7 +9446,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 96 to 89, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 89, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -9481,7 +9481,7 @@
       },
       {
         "id": "WHL-7.07/f13-01.2",
-        "prompt": "(a) Answer: 89\n(b) Write down the smallest prime number bigger than 96.",
+        "prompt": "(a) Write down the largest prime number smaller than 96.\nAnswer: 89\n(b) Write down the smallest prime number bigger than 96.",
         "context": null,
         "answer": "97",
         "accepted": [
@@ -9493,7 +9493,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 96 up to 97, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 97, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 97 divide 97, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -9529,7 +9529,7 @@
       },
       {
         "id": "WHL-7.07/f13-01.3",
-        "prompt": "(a) Answer: 89\n(b) Answer: 97\n(c) Find the difference between your two answers (the bigger minus the smaller).",
+        "prompt": "(a) Write down the largest prime number smaller than 96.\nAnswer: 89\n(b) Write down the smallest prime number bigger than 96.\nAnswer: 97\n(c) Find the difference between your two answers (the bigger minus the smaller).",
         "context": null,
         "answer": "8",
         "accepted": [
@@ -9618,7 +9618,7 @@
       },
       {
         "id": "WHL-7.07/f14-01.2",
-        "prompt": "Here are four numbers: 115, 61, 161 or 153.\n(a) Answer: 61\n(b) Hence write down the smallest prime number bigger than 61.",
+        "prompt": "Here are four numbers: 115, 61, 161 or 153.\n(a) Which of these numbers is prime?\nAnswer: 61\n(b) Hence write down the smallest prime number bigger than 61.",
         "context": null,
         "answer": "67",
         "accepted": [
@@ -9630,7 +9630,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 61 up to 67, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 67, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-which-next",
         "numbers": [
@@ -9802,7 +9802,7 @@
       },
       {
         "id": "WHL-7.07/f15-01.2",
-        "prompt": "(a) Answer: 59 and 61 and 67 and 71 and 73\n(b) Hence find the sum of the prime numbers on your list.",
+        "prompt": "(a) Write down, in order, all the prime numbers between 58 and 76.\nAnswer: 59 and 61 and 67 and 71 and 73\n(b) Hence find the sum of the prime numbers on your list.",
         "context": null,
         "answer": "331",
         "accepted": [
@@ -9856,7 +9856,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 76 to 73, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 73, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -9891,7 +9891,7 @@
       },
       {
         "id": "WHL-7.07/f16-01.2",
-        "prompt": "(a) Answer: 73\n(b) Write down the smallest prime number bigger than 76.",
+        "prompt": "(a) Write down the largest prime number smaller than 76.\nAnswer: 73\n(b) Write down the smallest prime number bigger than 76.",
         "context": null,
         "answer": "79",
         "accepted": [
@@ -9903,7 +9903,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 76 up to 79, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 79, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -9951,7 +9951,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 76 up to 79, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 79, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -9986,7 +9986,7 @@
       },
       {
         "id": "WHL-7.07/f17-01.2",
-        "prompt": "(a) Answer: 79\n(b) Write down the smallest prime number bigger than 56.",
+        "prompt": "(a) Write down the smallest prime number bigger than 76.\nAnswer: 79\n(b) Write down the smallest prime number bigger than 56.",
         "context": null,
         "answer": "59",
         "accepted": [
@@ -9998,7 +9998,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 56 up to 59, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 59, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 59 divide 59, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -10034,7 +10034,7 @@
       },
       {
         "id": "WHL-7.07/f17-01.3",
-        "prompt": "(a) Answer: 79\n(b) Answer: 59\n(c) Find the sum of your two answers.",
+        "prompt": "(a) Write down the smallest prime number bigger than 76.\nAnswer: 79\n(b) Write down the smallest prime number bigger than 56.\nAnswer: 59\n(c) Find the sum of your two answers.",
         "context": null,
         "answer": "138",
         "accepted": [
@@ -10123,7 +10123,7 @@
       },
       {
         "id": "WHL-7.07/f18-01.2",
-        "prompt": "Here are four numbers: 55, 93, 61 or 143.\n(a) Answer: 61\n(b) Hence write down the smallest prime number bigger than 61.",
+        "prompt": "Here are four numbers: 55, 93, 61 or 143.\n(a) Which of these numbers is prime?\nAnswer: 61\n(b) Hence write down the smallest prime number bigger than 61.",
         "context": null,
         "answer": "67",
         "accepted": [
@@ -10135,7 +10135,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 61 up to 67, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 67, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-which-next",
         "numbers": [
@@ -10225,7 +10225,7 @@
       },
       {
         "id": "WHL-7.07/f19-01.2",
-        "prompt": "Here are four numbers: 135, 81, 203 or 43.\n(a) Answer: 43\n(b) Hence write down the smallest prime number bigger than 43.",
+        "prompt": "Here are four numbers: 135, 81, 203 or 43.\n(a) Which of these numbers is prime?\nAnswer: 43\n(b) Hence write down the smallest prime number bigger than 43.",
         "context": null,
         "answer": "47",
         "accepted": [
@@ -10237,7 +10237,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 43 up to 47, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-which-next",
         "numbers": [
@@ -10581,7 +10581,7 @@
       },
       {
         "id": "WHL-7.07/f21-01.2",
-        "prompt": "(a) Answer: 41 and 43 and 47 and 53 and 59 and 61\n(b) Hence find the sum of the prime numbers on your list.",
+        "prompt": "(a) Write down, in order, all the prime numbers between 38 and 62.\nAnswer: 41 and 43 and 47 and 53 and 59 and 61\n(b) Hence find the sum of the prime numbers on your list.",
         "context": null,
         "answer": "304",
         "accepted": [
@@ -10736,7 +10736,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You stepped down from 72 to 71, the first prime below it.",
-          "WHL-7.07/s2": "No prime up to 7 divides 71, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 71 divide 71, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -10771,7 +10771,7 @@
       },
       {
         "id": "WHL-7.07/f23-01.2",
-        "prompt": "(a) Answer: 71\n(b) Write down the smallest prime number bigger than 72.",
+        "prompt": "(a) Write down the largest prime number smaller than 72.\nAnswer: 71\n(b) Write down the smallest prime number bigger than 72.",
         "context": null,
         "answer": "73",
         "accepted": [
@@ -10783,7 +10783,7 @@
         "form": null,
         "whys": {
           "WHL-7.07/s4": "You climbed from 72 up to 73, the first prime.",
-          "WHL-7.07/s2": "No prime up to 7 divides 73, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -10819,7 +10819,7 @@
       },
       {
         "id": "WHL-7.07/f23-01.3",
-        "prompt": "(a) Answer: 71\n(b) Answer: 73\n(c) Find the difference between your two answers (the bigger minus the smaller).",
+        "prompt": "(a) Write down the largest prime number smaller than 72.\nAnswer: 71\n(b) Write down the smallest prime number bigger than 72.\nAnswer: 73\n(c) Find the difference between your two answers (the bigger minus the smaller).",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -10918,7 +10918,7 @@
       },
       {
         "id": "WHL-7.07/f24-01.2",
-        "prompt": "(a) Answer: 53 and 59 and 61\n(b) Hence find the sum of the prime numbers on your list.",
+        "prompt": "(a) Write down, in order, all the prime numbers between 52 and 64.\nAnswer: 53 and 59 and 61\n(b) Hence find the sum of the prime numbers on your list.",
         "context": null,
         "answer": "173",
         "accepted": [
@@ -11098,7 +11098,7 @@
       },
       {
         "id": "WHL-7.07/f25-01.2",
-        "prompt": "(a) Answer: 37 and 41 and 43 and 47 and 53\n(b) Hence find the sum of the prime numbers on your list.",
+        "prompt": "(a) Write down, in order, all the prime numbers between 36 and 54.\nAnswer: 37 and 41 and 43 and 47 and 53\n(b) Hence find the sum of the prime numbers on your list.",
         "context": null,
         "answer": "221",
         "accepted": [
@@ -11384,7 +11384,7 @@
       },
       {
         "id": "WHL-7.07/f26-01.2",
-        "prompt": "(a) Answer: 59 and 61 and 67 and 71 and 73 and 79\n(b) Hence find the sum of the prime numbers on your list.",
+        "prompt": "(a) Write down, in order, all the prime numbers between 54 and 80.\nAnswer: 59 and 61 and 67 and 71 and 73 and 79\n(b) Hence find the sum of the prime numbers on your list.",
         "context": null,
         "answer": "410",
         "accepted": [

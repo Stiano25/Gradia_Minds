@@ -88,8 +88,8 @@
           "prompt": "Write 0.(4) as a fraction in its simplest form.",
           "why": {
             "DEC-8.03/s1": "You called 0.(4) x and counted 1 digit in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 10 so the two tails lined up and could cancel.",
-            "DEC-8.03/s3": "You subtracted and got 9x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+            "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -166,8 +166,8 @@
           "prompt": "Write 0.(3) as a fraction in its simplest form.",
           "why": {
             "DEC-8.03/s1": "You called 0.(3) x and counted 1 digit in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 10 so the two tails lined up and could cancel.",
-            "DEC-8.03/s3": "You subtracted and got 9x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+            "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -245,8 +245,8 @@
           "prompt": "Convert 0.(84) to a fraction. Do not use a calculator.",
           "why": {
             "DEC-8.03/s1": "You called 0.(84) x and counted 2 digits in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 100 so the two tails lined up and could cancel.",
-            "DEC-8.03/s3": "You subtracted and got 99x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "2 digits repeat, so you multiplied by 100. Then the repeating parts line up.",
+            "DEC-8.03/s3": "100x - x = 99x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -323,8 +323,8 @@
           "prompt": "Write 0.(1) as a fraction in its simplest form.",
           "why": {
             "DEC-8.03/s1": "You called 0.(1) x and counted 1 digit in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 10 so the two tails lined up and could cancel.",
-            "DEC-8.03/s3": "You subtracted and got 9x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+            "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -403,8 +403,8 @@
           "prompt": "Convert 0.3(8) to a fraction. Do not use a calculator.",
           "why": {
             "DEC-8.03/s1": "You called 0.3(8) x and counted 1 digit in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 10 first, then by 10 again, so the tails lined up.",
-            "DEC-8.03/s3": "You subtracted and got 90x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "You multiplied by 10 and by 100, so the repeating parts lined up.",
+            "DEC-8.03/s3": "100x - 10x = 90x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -483,8 +483,8 @@
           "prompt": "Write 0.1(09) as a fraction in its simplest form.",
           "why": {
             "DEC-8.03/s1": "You called 0.1(09) x and counted 2 digits in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 10 first, then by 100 again, so the tails lined up.",
-            "DEC-8.03/s3": "You subtracted and got 990x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "You multiplied by 10 and by 1000, so the repeating parts lined up.",
+            "DEC-8.03/s3": "1000x - 10x = 990x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -563,8 +563,8 @@
           "form": "improper",
           "why": {
             "DEC-8.03/s1": "You called 2.(36) x and counted 2 digits in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 100 so the two tails lined up and could cancel.",
-            "DEC-8.03/s3": "You subtracted and got 99x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "2 digits repeat, so you multiplied by 100. Then the repeating parts line up.",
+            "DEC-8.03/s3": "100x - x = 99x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -643,8 +643,8 @@
           "prompt": "(a) Write 0.(4) as a fraction in its simplest form.",
           "why": {
             "DEC-8.03/s1": "You called 0.(4) x and counted 1 digit in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 10 so the two tails lined up and could cancel.",
-            "DEC-8.03/s3": "You subtracted and got 9x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+            "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -706,8 +706,8 @@
           "prompt": "(b) Now write 0.(30) as a fraction in its simplest form.",
           "why": {
             "DEC-8.03/s1": "You called 0.(30) x and counted 2 digits in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 100 so the two tails lined up and could cancel.",
-            "DEC-8.03/s3": "You subtracted and got 99x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "2 digits repeat, so you multiplied by 100. Then the repeating parts line up.",
+            "DEC-8.03/s3": "100x - x = 99x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -784,8 +784,8 @@
           "prompt": "Write 0.(36) as a fraction in its simplest form.",
           "why": {
             "DEC-8.03/s1": "You called 0.(36) x and counted 2 digits in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 100 so the two tails lined up and could cancel.",
-            "DEC-8.03/s3": "You subtracted and got 99x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "2 digits repeat, so you multiplied by 100. Then the repeating parts line up.",
+            "DEC-8.03/s3": "100x - x = 99x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -863,8 +863,8 @@
           "marks": 2,
           "why": {
             "DEC-8.03/s1": "You called 0.(5) x and counted 1 digit in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 10 so the two tails lined up and could cancel.",
-            "DEC-8.03/s3": "You subtracted and got 9x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+            "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -927,8 +927,8 @@
           "marks": 1,
           "why": {
             "DEC-8.03/s1": "You called 0.0(5) x and counted 1 digit in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 10 first, then by 10 again, so the tails lined up.",
-            "DEC-8.03/s3": "You subtracted and got 90x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "You multiplied by 10 and by 100, so the repeating parts lined up.",
+            "DEC-8.03/s3": "100x - 10x = 90x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -991,8 +991,8 @@
           "marks": 1,
           "why": {
             "DEC-8.03/s1": "You called 0.1(5) x and counted 1 digit in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 10 first, then by 10 again, so the tails lined up.",
-            "DEC-8.03/s3": "You subtracted and got 90x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "You multiplied by 10 and by 100, so the repeating parts lined up.",
+            "DEC-8.03/s3": "100x - 10x = 90x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -1078,8 +1078,8 @@
           "marks": 2,
           "why": {
             "DEC-8.03/s1": "You called 0.3(8) x and counted 1 digit in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 10 first, then by 10 again, so the tails lined up.",
-            "DEC-8.03/s3": "You subtracted and got 90x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "You multiplied by 10 and by 100, so the repeating parts lined up.",
+            "DEC-8.03/s3": "100x - 10x = 90x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -1142,8 +1142,8 @@
           "marks": 2,
           "why": {
             "DEC-8.03/s1": "You called 0.5(18) x and counted 2 digits in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 10 first, then by 100 again, so the tails lined up.",
-            "DEC-8.03/s3": "You subtracted and got 990x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "You multiplied by 10 and by 1000, so the repeating parts lined up.",
+            "DEC-8.03/s3": "1000x - 10x = 990x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -1230,8 +1230,8 @@
           "marks": 2,
           "why": {
             "DEC-8.03/s1": "You called 1.(81) x and counted 2 digits in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 100 so the two tails lined up and could cancel.",
-            "DEC-8.03/s3": "You subtracted and got 99x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "2 digits repeat, so you multiplied by 100. Then the repeating parts line up.",
+            "DEC-8.03/s3": "100x - x = 99x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -1296,8 +1296,8 @@
           "marks": 2,
           "why": {
             "DEC-8.03/s1": "You called 2.(72) x and counted 2 digits in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 100 so the two tails lined up and could cancel.",
-            "DEC-8.03/s3": "You subtracted and got 99x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "2 digits repeat, so you multiplied by 100. Then the repeating parts line up.",
+            "DEC-8.03/s3": "100x - x = 99x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -1377,8 +1377,8 @@
           "marks": 2,
           "why": {
             "DEC-8.03/s1": "You called 0.(27) x and counted 2 digits in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 100 so the two tails lined up and could cancel.",
-            "DEC-8.03/s3": "You subtracted and got 99x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "2 digits repeat, so you multiplied by 100. Then the repeating parts line up.",
+            "DEC-8.03/s3": "100x - x = 99x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {
@@ -1441,8 +1441,8 @@
           "marks": 2,
           "why": {
             "DEC-8.03/s1": "You called 0.2(7) x and counted 1 digit in the repeat.",
-            "DEC-8.03/s2": "You multiplied by 10 first, then by 10 again, so the tails lined up.",
-            "DEC-8.03/s3": "You subtracted and got 90x, so the endless tail cancelled.",
+            "DEC-8.03/s2": "You multiplied by 10 and by 100, so the repeating parts lined up.",
+            "DEC-8.03/s3": "100x - 10x = 90x, so the repeating part cancelled.",
             "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
           },
           "answer": {

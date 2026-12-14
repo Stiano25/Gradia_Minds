@@ -27,8 +27,8 @@ function mulFF(a, b, prompt, extra = {}) {
     [S(2)]: `You multiplied the bottoms as well: ${a.d} × ${b.d} = ${bt}, so the new pieces are ${bt}ths of a whole.`,
     [S(3)]:
       g > 1
-        ? `You cancelled ${g}: ${tn}/${bt} = ${tn / g}/${bt / g}${ans.d === 1 ? `, which is the whole number ${mixedTxt(ans)}` : ''}.`
-        : `The top ${tn} and the bottom ${bt} share no factor, so ${pair(ans)} is already simplest.`,
+        ? `${show(a)} × ${show(b)} = ${tn}/${bt}. Cancel ${g} to get ${tn / g}/${bt / g}${ans.d === 1 ? `, which is the whole number ${mixedTxt(ans)}` : ''}.`
+        : `${show(a)} × ${show(b)} = ${tn}/${bt}. Nothing cancels, so it is already simplest.`,
     [S(4)]: `The answer ${pair(ans)} is smaller than both ${show(a)} and ${show(b)}, which is what a part of a part must be.`,
   };
   const cands = [

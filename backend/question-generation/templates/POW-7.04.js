@@ -37,8 +37,8 @@ function rootWhy(n) {
     [S(1)]: `The root is the number that multiplies by itself to give ${n}.`,
     [S(2)]: `Split ${n} into prime factors: ${factorTxt(factors(n))}.`,
     [S(3)]: taken.length === 1
-      ? `Took one ${taken[0]} from the only pair, so the root is ${r}.`
-      : `Took one number from each pair: ${taken.join(' × ')} = ${r}.`,
+      ? `${n} = ${taken[0]} × ${taken[0]}. Take one ${taken[0]} from the pair, so the root is ${r}.`
+      : `${n} = ${formatPrimes(primes(factors(n)))}. Take one from each pair: ${taken.join(' × ')} = ${r}.`,
     [S(4)]: `Squared it back: ${r} × ${r} = ${n}. ✓`,
   };
 }

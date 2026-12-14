@@ -26,10 +26,41 @@ const WE_DO_STEPS = {
   'RATIO-8.05': ['s2', 's3', 's4'],
   'WHL-7.15': ['s1', 's3', 's2'],
 };
+// Some We do lines carry their own working and "Answer: ...". The learner is asked to type it, so show the question only.
+const hideAnswer = (p) => {
+  if (!/Answer:/.test(p)) return p;
+  const m = /^.*?\?/s.exec(p) || /^.*?Find [^.]*\./s.exec(p);
+  if (!m) throw new Error(`We do line shows its answer and has no question to keep: ${p}`);
+  return m[0];
+};
 const numbersOf = (prompt) => prompt.match(/\d+(?:\.\d+)?/g) || [];
 
 const uniq = (xs) => [...new Set(xs)];
 const strip = (s) => s.replace(/\*\*/g, '').replace(/`/g, '').trim();
+
+// Lesson markdown sometimes wraps a whole question in quotation marks; drop them.
+// Quotes inside a sentence are left alone.
+export function unquote(s) {
+  const m = /^\s*["“]([^"“”]*)["”]([.?!]?)\s*$/.exec(s);
+  return m ? m[1].trim() + m[2] : s;
+}
+
+// How to type the current box means nothing once a part is shown as already answered.
+export function stripTypingInstructions(s) {
+  return s
+    .replace(/,\s*then type the answer/gi, '')
+    .replace(/\s*\(?\b(?:Leave out|Type)\b(?:[^.]|\.(?![\s)]|$))*\.\)?/g, '')
+    .trim();
+}
+
+// An earlier part of a multi-part question, as the learner reads it: its own question, then its answer.
+function answeredPart(e) {
+  const label = e.label ? e.label + ' ' : '';
+  const text = stripTypingInstructions(e.label && e.prompt.startsWith(e.label) ? e.prompt.slice(e.label.length) : e.prompt);
+  // The player's photo walkthrough (workedSteps.ts) reads "(a) Answer: 2^6", so a power keeps its label.
+  const answer = `${/^\d+\^\d+$/.test(e.answer.display) ? label : ''}Answer: ${e.answer.display}`;
+  return [`${label}${text}`, answer];
+}
 
 // ---------- accepted-form helpers ----------
 function cartesian(boxes, sep) {
@@ -58,6 +89,12 @@ const RECURRING_TEXT = /^-?\d+\.\d*\(\d+\)$/;
 // A standard-form answer (5.2 x 10^-4) is typed as written too; x, * or × may join the two parts.
 const SCI_TEXT = /^-?\d+(?:\.\d+)?\s*[x×*]\s*10\^?-?\d+$/i;
 const typedAsWritten = (s) => RECURRING_TEXT.test(s) || SCI_TEXT.test(s);
+// "4 pieces", "15 litres per minute": the phone keypad has no letters for the unit, so the number alone
+// must count. The written answer stays the one shown.
+const WITH_UNIT = /^(-?\d[\d,]*(?:\.\d+)?(?:\/\d+|\s+\d+\/\d+)?)\s+[A-Za-z]{2,}(?:\s+per\s+[A-Za-z]+)?$/;
+// "5,000,000" is one number, not a list: a list comma has a space after it, or no three digits.
+const THOUSANDS = /^-?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/;
+const LIST_SPLIT = /,(?!\d{3}(?!\d))|\band\b/;
 // Parse an answer written in a lesson ("p⁷", "17/12 or 1 5/12", "36 and 48") into accepted forms. null if unreadable.
 function lessonAccepted(raw) {
   const clean = (s) => s.replace(/^KES\s*/i, '').replace(/\s+more$/i, '').replace(/\.$/, '').trim();
@@ -66,9 +103,17 @@ function lessonAccepted(raw) {
   let ok = false;
   for (const opt of options) {
     let parsed = null;
-    if (/,|\band\b/.test(opt)) {
-      const parts = opt.split(/,|\band\b/).map((x) => x.trim()).filter(Boolean);
-      const items = parts.map(parseRat);
+    const bare = WITH_UNIT.exec(opt)?.[1].replace(/,/g, '');
+    const value = bare ? parseRat(bare) : null;
+    if (value) { forms.push(bare, ...flattenAccepted(acceptedForms(value)), opt); ok = true; continue; }
+    if (THOUSANDS.test(opt)) {
+      const plain = opt.replace(/,/g, '');
+      const whole = parseRat(plain);
+      if (whole) { forms.push(plain, ...flattenAccepted(acceptedForms(whole)), opt); ok = true; continue; }
+    }
+    if (LIST_SPLIT.test(opt)) {
+      const parts = opt.split(LIST_SPLIT).map((x) => x.trim()).filter(Boolean);
+      const items = parts.map((x) => parseRat(THOUSANDS.test(x) ? x.replace(/,/g, '') : x));
       if (items.length > 1 && items.every(Boolean)) {
         forms.push(...flattenAccepted(items.map(acceptedForms)));
         ok = true;
@@ -146,7 +191,7 @@ function parseCheck(body) {
   const nudges = [];
   const nm = /"([^"]+)" is not marked wrong: show a gentle nudge "([^"]+)"/.exec(body);
   if (nm) nudges.push({ match: nm[1], text: nm[2] });
-  return { youDoCheck: { prompt: strip(prompt[1]), answer, accepted, form }, nudges };
+  return { youDoCheck: { prompt: unquote(strip(prompt[1])), answer, accepted, form }, nudges };
 }
 
 function parseWeDo(body) {
@@ -156,7 +201,7 @@ function parseWeDo(body) {
     if (t === null || !/^\d+\./.test(l.trim())) continue;
     const parts = t.split('→');
     const aimed = /\((?:aimed at )?(s\d+)[^)]*\)/i.exec(strip(t));
-    const prompt = strip(parts[0]).replace(/\s*\((?:aimed at )?s\d+[^)]*\)\s*/i, ' ').trim().replace(/[.:]$/, '');
+    const prompt = unquote(strip(parts[0]).replace(/\s*\((?:aimed at )?s\d+[^)]*\)\s*/i, ' ').trim()).replace(/[.:]$/, '');
     const bold = [...t.matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1]);
     let ansRaw = null;
     if (bold.length) ansRaw = bold[bold.length - 1];
@@ -205,15 +250,24 @@ function parseCheckDistractors(body, mod, warnings) {
 function flatten(q) {
   const out = [];
   q.parts.forEach((p, i) => {
-    const bits = [];
-    if (q.stem) bits.push(q.stem);
-    for (let j = 0; j < i; j++) bits.push(`${q.parts[j].label ? q.parts[j].label + ' ' : ''}Answer: ${q.parts[j].answer.display}`);
+    // `bits` is the short form (earlier parts as answers only). It stays the source of `numbers` (the why
+    // placeholders {n1..n4} count along it) and of the duplicate check. `shown` is what the learner reads:
+    // each earlier part's own question, then its answer.
+    const bits = [], shown = [];
+    if (q.stem) { bits.push(q.stem); shown.push(q.stem); }
+    for (const e of q.parts.slice(0, i)) {
+      bits.push(`${e.label ? e.label + ' ' : ''}Answer: ${e.answer.display}`);
+    }
     bits.push(`${p.label ? p.label + ' ' : ''}${p.prompt}`);
+    // "(b) (b) ...": the part's own wording sometimes repeats its label.
+    const prompt = [...shown, ...q.parts.slice(0, i).flatMap(answeredPart), bits.at(-1)].join('\n')
+      .replace(/(\([a-h]\))(?: \1)+/g, '$1');
     const accepted = withVariants(flattenAccepted(p.accepted));
     if (!accepted.includes(p.answer.display)) accepted.unshift(p.answer.display);
     out.push({
       id: q.parts.length > 1 ? `${q.id}.${i + 1}` : q.id,
-      prompt: bits.join('\n'),
+      prompt,
+      dedupeKey: bits.join('\n'),
       context: q.context ?? null,
       answer: p.answer.display,
       accepted,
@@ -235,11 +289,11 @@ function makeBands(mod, node) {
     for (let salt = 1; salt <= SALT_CAP && list.length < TARGET; salt++) {
       let batch;
       try { batch = freshQuestions(mod, node, band, 1, salt); } catch { continue; }
-      for (const q of batch) for (const pq of flatten(q)) {
-        if (seen.has(pq.prompt) || list.length >= TARGET) continue;
+      for (const q of batch) for (const { dedupeKey, ...pq } of flatten(q)) {
+        if (seen.has(dedupeKey) || list.length >= TARGET) continue;
         const sig = `${pq.templateId}|${[...pq.numbers].sort().join(',')}`;
         if (sigs.has(sig)) continue;
-        seen.add(pq.prompt); sigs.add(sig); list.push(pq);
+        seen.add(dedupeKey); sigs.add(sig); list.push(pq);
       }
     }
     bands[band] = list;
@@ -524,6 +578,7 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   const wsteps = WE_DO_STEPS[mod.nodeId] || (weDo.every((w) => w.aimed) ? weDo.map((w) => w.aimed) : null);
   if (!wsteps || wsteps.length !== weDo.length) throw new Error(`${mod.nodeId}: no We do step assignment for ${weDo.length} lines`);
   weDo.forEach((w, i) => { w.stepId = `${mod.nodeId}/${wsteps[i]}`; delete w.aimed; });
+    weDo.forEach((w) => { w.prompt = hideAnswer(w.prompt); });
   const ladder = nodes.filter((n) => n.familyId === byId.get(mod.nodeId).familyId && n.kind === 'node').sort((a, b) => a.grade - b.grade || a.order - b.order);
   const next = ladder[ladder.findIndex((n) => n.id === mod.nodeId) + 1] ?? null;
   if (!iDoParsed.chosenIsA) warnings.push(`${mod.nodeId}: Example A has no crossed-out mistake; used Example B for I do`);
@@ -547,7 +602,7 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
     nextNodeTitle: next ? next.name : null,
     steps,
     iDo: { heading: iDoParsed.heading, lines: iDoParsed.lines, mistake: iDoParsed.mistake },
-    ...(sc && sc.iDoScreens ? { iDoScreens: sc.iDoScreens } : {}),
+    ...(sc && sc.iDoScreens ? { iDoScreens: sc.iDoScreens.map((s) => (s.check?.question ? { ...s, check: { ...s.check, question: unquote(s.check.question) } } : s)) } : {}),
     youDoCheck,
     weDo,
     mistakes,

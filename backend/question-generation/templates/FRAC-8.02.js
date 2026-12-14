@@ -137,20 +137,19 @@ function exprWhy(terms, ops, ans) {
     return {
       [S(1)]: `You did the ${ops[1]} in the middle before the - and the +.`,
       [S(2)]: `You worked ${show(terms[1])} ${ops[1]} ${show(terms[2])} = ${pair(P)}.`,
-      [S(3)]: `You finished left to right: ${show(terms[0])} - ${pair(P)} + ${show(terms[3])} = ${pair(ans)}.`,
+      [S(3)]: `${show(terms[1])} ${ops[1]} ${show(terms[2])} = ${pair(P)}, then ${show(terms[0])} - ${pair(P)} + ${show(terms[3])} = ${pair(ans)}.`,
       [S(4)]: simplifyWhy(ans),
     };
   }
   const [o1, o2] = ops;
   if (o1 === '+' || o1 === '-') { // a (+|-) b (x|/) c
     const P = apply(v[1], o2, v[2]);
-    const bothBottoms = P.d !== 1 && !(terms[0].n === 0 && terms[0].d === 1) ? ' on a common bottom' : '';
     return {
       [S(1)]: `You did the ${o2} before the ${o1}: × and ÷ go before + and -.`,
       [S(2)]: `You worked the ${o2} part first: ${show(terms[1])} ${o2} ${show(terms[2])} = ${pair(P)}.`,
       [S(3)]: o1 === '+'
-        ? `You then added ${show(terms[0])} and ${pair(P)}${bothBottoms}: ${pair(ans)}.`
-        : `You then took ${pair(P)} away from ${show(terms[0])}${bothBottoms}: ${pair(ans)}.`,
+        ? `${show(terms[1])} ${o2} ${show(terms[2])} = ${pair(P)}, then ${show(terms[0])} + ${pair(P)} = ${pair(ans)}.`
+        : `${show(terms[1])} ${o2} ${show(terms[2])} = ${pair(P)}, then ${show(terms[0])} - ${pair(P)} = ${pair(ans)}.`,
       [S(4)]: simplifyWhy(ans),
     };
   }
@@ -160,8 +159,8 @@ function exprWhy(terms, ops, ans) {
     [S(1)]: `You did the ${o1} before the ${o2}: × and ÷ go before + and -.`,
     [S(2)]: `You worked the ${o1} part first: ${show(terms[0])} ${o1} ${show(terms[1])} = ${pair(P)}.`,
     [S(3)]: o2 === '+'
-      ? `You then added ${pair(P)} and ${show(terms[2])}: ${pair(ans)}.`
-      : `You then took ${show(terms[2])} away from ${pair(P)}: ${pair(ans)}.`,
+      ? `${show(terms[0])} ${o1} ${show(terms[1])} = ${pair(P)}, then ${pair(P)} + ${show(terms[2])} = ${pair(ans)}.`
+      : `${show(terms[0])} ${o1} ${show(terms[1])} = ${pair(P)}, then ${pair(P)} - ${show(terms[2])} = ${pair(ans)}.`,
     [S(4)]: simplifyWhy(ans),
   };
 }
@@ -169,7 +168,7 @@ function exprWhy(terms, ops, ans) {
 const pairWhy = (a, op, b, ans) => ({
   [S(2)]: op === '×'
     ? `You multiplied top by top and bottom by bottom: ${show(a)} × ${show(b)} = ${pair(ans)}.`
-    : `You flipped only ${show(b)} to ${flipped(b)} and multiplied: ${pair(ans)}.`,
+    : `${show(a)} ÷ ${show(b)} = ${show(a)} × ${flipped(b)} = ${pair(ans)}.`,
   [S(4)]: simplifyWhy(ans),
 });
 

@@ -1,10 +1,18 @@
 export type MarkStatus = 'correct' | 'nudge' | 'wrong' | 'empty'
 
+/** What the small number line on the close sheet draws, from this question's own numbers. */
+export type SlipLine =
+  | { kind: 'sign'; size: string; typedNegative: boolean }
+  /** `at` is where the exact value sits between low (0) and high (1). */
+  | { kind: 'rounding'; low: string; half: string; high: string; exact: string; at: number }
+
 /** A wrong answer that is one small slip away from right: the sign, or the rounding. Still counts as wrong. */
 export interface CloseSlip {
   slip: 'sign' | 'rounding' | 'places' | 'point'
   hint: string
   picture?: 'sign' | 'rounding'
+  /** The numbers that picture shows. */
+  line?: SlipLine
   /** Where to circle in what was typed (character range; start equal to end = a missing character). Left out: circle the whole answer. */
   range?: { start: number; end: number }
 }
@@ -39,23 +47,33 @@ export function isMoneyForm(form?: string): boolean {
   return !!form && /money|ksh|cash|shilling/i.test(form)
 }
 
-/** Normalise typed text so equivalent spellings compare equal. */
-export function normalise(raw: string, form?: string): string {
+/** A list answer ("3 and 10", "32, 39"). "5,000,000" is one number: no space after its commas. */
+const isList = (answer: string): boolean => /\sand\s|,\s/.test(answer ?? '')
+
+/** Normalise typed text so equivalent spellings compare equal. In a list, commas separate items, never thousands. */
+export function normalise(raw: string, form?: string, list = false): string {
   let s = (raw ?? '').trim().replace(/\s+/g, ' ')
   s = s.replace(/[−–]/g, '-')
   s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m) => '^' + [...m].map((c) => SUP[c]).join(''))
   // x, X, * or × become × only in the "...×10^" scientific form
   s = s.replace(/(?<=[\d)])\s*[xX*×]\s*10\s*\^/g, '×10^')
   s = s.replace(/^\s*ksh\.?\s*/i, '').replace(/\s*ksh\.?\s*$/i, '')
-  if (isMoneyForm(form) || /ksh/i.test(raw)) s = s.replace(/(?<=\d),(?=\d)/g, '')
+  if (!list && (isMoneyForm(form) || /ksh/i.test(raw))) s = s.replace(/(?<=\d),(?=\d)/g, '')
   s = s.replace(/^\+/, '')
   // A whole number written with thousands commas (5,000,000) equals the same digits without them (5000000).
-  if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s.trim())) s = s.trim().replace(/,/g, '')
+  if (!list && /^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s.trim())) s = s.trim().replace(/,/g, '')
   return s.trim()
 }
 
-function key(raw: string, form?: string): string {
-  return normalise(raw, form).replace(/\s+/g, '')
+/**
+ * What two spellings are compared by. A space between two numbers separates them ("3 10" is not 310, "3 1/3" is not
+ * 31/3), so it stays; every other space goes. Outside a list, "5 000 000" is one number.
+ */
+function key(raw: string, form?: string, list = false): string {
+  const between = list ? /^-?\d/ : /^\d/
+  const s = normalise(raw, form, list).replace(/ /g, (_m, at: number, all: string) =>
+    /[\d)]$/.test(all.slice(0, at)) && between.test(all.slice(at + 1)) ? ' ' : '')
+  return list ? s : s.replace(/(?<![\d./])\d{1,3}(?: \d{3})+(?![\d/])/g, (m) => m.replace(/ /g, ''))
 }
 
 function toNumber(k: string): number | null {
@@ -71,11 +89,12 @@ export function markAnswer(
   nudges: { match: string; text: string }[] = []
 ): MarkResult {
   if (!input || !input.trim()) return { status: 'empty' }
-  const k = key(input, target.form)
-  const accepted = [target.answer, ...(target.accepted ?? [])].map((a) => key(a, target.form))
+  const list = isList(target.answer)
+  const k = key(input, target.form, list)
+  const accepted = [target.answer, ...(target.accepted ?? [])].map((a) => key(a, target.form, list))
   if (accepted.includes(k)) return { status: 'correct' }
   for (const n of nudges) {
-    if (key(n.match, target.form) === k) return { status: 'nudge', text: n.text }
+    if (key(n.match, target.form, list) === k) return { status: 'nudge', text: n.text }
   }
   // Missing caret on a correct answer (p7 for p^7) is a nudge, never accepted.
   if (!k.includes('^')) {
@@ -100,6 +119,26 @@ export function markAnswer(
 const plainNumber = (raw: string, form?: string): number | null => toNumber(key(raw, form).replace(/,/g, ''))
 const near = (a: number, b: number) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b))
 
+const decimalsOf = (n: number): number => (String(Number(n.toPrecision(12))).split('.')[1] ?? '').length
+const minusSign = (s: string): string => s.replace(/^-/, '−')
+
+function roundingLine(ex: number, lo: number, hi: number, step: number): SlipLine {
+  const d = decimalsOf(step)
+  const dHalf = decimalsOf(step / 2)
+  // The exact value: up to one digit past the halfway mark, cut short (never rounded) with "…".
+  const [whole, frac = ''] = ex.toFixed(10).replace(/\.?0+$/, '').split('.')
+  const keep = dHalf + 1
+  const exact = frac.length > keep ? `${whole}.${frac.slice(0, keep)}…` : frac ? `${whole}.${frac}` : whole
+  return {
+    kind: 'rounding',
+    low: minusSign(lo.toFixed(d)),
+    half: minusSign(((lo + hi) / 2).toFixed(dHalf)),
+    high: minusSign(hi.toFixed(d)),
+    exact: minusSign(exact),
+    at: Math.min(1, Math.max(0, (ex - lo) / (hi - lo))),
+  }
+}
+
 /**
  * Is a wrong answer one slip away? Only two slips are looked for:
  * the right number with the wrong sign, and a rounding slip (not rounded, rounded the
@@ -117,6 +156,7 @@ export function closeSlip(input: string, target: MarkTarget): CloseSlip | null {
       slip: 'sign',
       hint: 'Your number is right. Check the sign.',
       picture: 'sign',
+      line: { kind: 'sign', size: normalise(target.answer, target.form).replace(/^-/, ''), typedNegative: typed < 0 },
       range: lost ? { start: 0, end: 0 } : { start: 0, end: 1 },
     }
   }
@@ -143,10 +183,10 @@ export function closeSlip(input: string, target: MarkTarget): CloseSlip | null {
   const hi = Math.ceil(ex / step - 1e-9) * step
   const other = near(ans, lo) ? hi : lo
   if (near(typed, other)) {
-    return { slip: 'rounding', hint: 'Look at the next digit. Does it round up?', picture: 'rounding', range: { start: Math.max(0, input.trim().length - 1), end: input.trim().length } }
+    return { slip: 'rounding', hint: 'Look at the next digit. Does it round up?', picture: 'rounding', line: roundingLine(ex, lo, hi, step), range: { start: Math.max(0, input.trim().length - 1), end: input.trim().length } }
   }
   if (near(typed, ex)) {
-    return { slip: 'rounding', hint: 'Round it. Look at the next digit.', picture: 'rounding' }
+    return { slip: 'rounding', hint: 'Round it. Look at the next digit.', picture: 'rounding', line: roundingLine(ex, lo, hi, step) }
   }
   if (near(typed, roundTo(ex, step * 10)) || near(typed, roundTo(ex, step / 10))) {
     return { slip: 'places', hint: 'Check how many places the question asks for.' }
@@ -156,6 +196,11 @@ export function closeSlip(input: string, target: MarkTarget): CloseSlip | null {
 
 /** Compare a typed value against a distractor value. */
 export function sameValue(a: string, b: string, form?: string): boolean {
+  // A list written "3 and 1" is the same as one typed "3,1".
+  if (isList(a) || isList(b)) {
+    const items = (s: string) => normalise(s, form, true).replace(/\s*(?:,|\band\b)\s*|\s+/g, ',')
+    return items(a) === items(b)
+  }
   const ka = key(a, form)
   const kb = key(b, form)
   if (ka === kb) return true

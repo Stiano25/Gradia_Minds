@@ -70,8 +70,9 @@
           "label": null,
           "prompt": "Work out 2 + (-9).",
           "why": {
-            "INT-9.01/s3": "You took the sizes away: 9 - 2 = 7.",
-            "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+            "INT-9.01/s2": "Below zero: 9. Above zero: 2. 9 - 2 = 7, so -7.",
+            "INT-9.01/s3": "Below zero: 9. Above zero: 2. 9 - 2 = 7, so -7.",
+            "INT-9.01/s4": "Below zero: 9. Above zero: 2. 9 - 2 = 7, so -7."
           },
           "answer": {
             "value": {
@@ -136,9 +137,9 @@
           "label": null,
           "prompt": "Find the value of -7 - 3.",
           "why": {
-            "INT-9.01/s2": "You added the sizes with the same sign: 7 + 3 = 10.",
-            "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-            "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+            "INT-9.01/s2": "Both are below zero: 7 + 3 = 10, so -10.",
+            "INT-9.01/s3": "Both are below zero: 7 + 3 = 10, so -10.",
+            "INT-9.01/s4": "Both are below zero: 7 + 3 = 10, so -10."
           },
           "answer": {
             "value": {
@@ -203,9 +204,10 @@
           "label": null,
           "prompt": "Evaluate -4 - (-5).",
           "why": {
-            "INT-9.01/s1": "You turned - (-5) into + 5.",
-            "INT-9.01/s3": "You took the sizes away: 5 - 4 = 1.",
-            "INT-9.01/s4": "The bigger size was 5 and it was positive, so the answer is positive."
+            "INT-9.01/s2": "Below zero: 4. Above zero: 5. 5 - 4 = 1, so 1.",
+            "INT-9.01/s3": "Below zero: 4. Above zero: 5. 5 - 4 = 1, so 1.",
+            "INT-9.01/s4": "Below zero: 4. Above zero: 5. 5 - 4 = 1, so 1.",
+            "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
           },
           "answer": {
             "value": {
@@ -271,10 +273,10 @@
           "label": null,
           "prompt": "Calculate 6 - (-8).",
           "why": {
-            "INT-9.01/s1": "You turned - (-8) into + 8.",
-            "INT-9.01/s2": "You added the sizes with the same sign: 6 + 8 = 14.",
-            "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-            "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+            "INT-9.01/s2": "Both are above zero: 6 + 8 = 14, so 14.",
+            "INT-9.01/s3": "Both are above zero: 6 + 8 = 14, so 14.",
+            "INT-9.01/s4": "Both are above zero: 6 + 8 = 14, so 14.",
+            "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
           },
           "answer": {
             "value": {
@@ -341,10 +343,10 @@
           "label": null,
           "prompt": "Work out 7 - 10 - (-2).",
           "why": {
-            "INT-9.01/s1": "You turned - (-2) into + 2.",
-            "INT-9.01/s2": "You added the sizes with the same sign: 7 + 2 = 9.",
-            "INT-9.01/s3": "You took the sizes away: 10 - 9 = 1.",
-            "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+            "INT-9.01/s2": "Below zero: 10. Above zero: 7 + 2 = 9. 10 - 9 = 1, so -1.",
+            "INT-9.01/s3": "Below zero: 10. Above zero: 7 + 2 = 9. 10 - 9 = 1, so -1.",
+            "INT-9.01/s4": "Below zero: 10. Above zero: 7 + 2 = 9. 10 - 9 = 1, so -1.",
+            "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
           },
           "answer": {
             "value": {
@@ -423,9 +425,9 @@
           "label": null,
           "prompt": "Simplify -10 + 8 - 9.",
           "why": {
-            "INT-9.01/s2": "You added the sizes with the same sign: 10 + 9 = 19.",
-            "INT-9.01/s3": "You took the sizes away: 19 - 8 = 11.",
-            "INT-9.01/s4": "The bigger size was 19 and it was negative, so the answer is negative."
+            "INT-9.01/s2": "Below zero: 10 + 9 = 19. Above zero: 8. 19 - 8 = 11, so -11.",
+            "INT-9.01/s3": "Below zero: 10 + 9 = 19. Above zero: 8. 19 - 8 = 11, so -11.",
+            "INT-9.01/s4": "Below zero: 10 + 9 = 19. Above zero: 8. 19 - 8 = 11, so -11."
           },
           "answer": {
             "value": {
@@ -490,9 +492,10 @@
           "label": null,
           "prompt": "Subtract -5 from -19.",
           "why": {
-            "INT-9.01/s1": "You turned - (-5) into + 5.",
-            "INT-9.01/s3": "You took the sizes away: 19 - 5 = 14.",
-            "INT-9.01/s4": "The bigger size was 19 and it was negative, so the answer is negative."
+            "INT-9.01/s2": "Below zero: 19. Above zero: 5. 19 - 5 = 14, so -14.",
+            "INT-9.01/s3": "Below zero: 19. Above zero: 5. 19 - 5 = 14, so -14.",
+            "INT-9.01/s4": "Below zero: 19. Above zero: 5. 19 - 5 = 14, so -14.",
+            "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
           },
           "answer": {
             "value": {
@@ -571,9 +574,9 @@
           "label": null,
           "prompt": "Find the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
           "why": {
-            "INT-9.01/s2": "You added the sizes with the same sign: 4 + 1 = 5.",
-            "INT-9.01/s3": "You took the sizes away: 9 - 5 = 4.",
-            "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+            "INT-9.01/s2": "Below zero: 9. Above zero: 4 + 1 = 5. 9 - 5 = 4, so -4.",
+            "INT-9.01/s3": "Below zero: 9. Above zero: 4 + 1 = 5. 9 - 5 = 4, so -4.",
+            "INT-9.01/s4": "Below zero: 9. Above zero: 4 + 1 = 5. 9 - 5 = 4, so -4."
           },
           "answer": {
             "value": {
@@ -640,10 +643,10 @@
           "label": null,
           "prompt": "Work out -28 - (-17) - 53 to find her balance. Leave out the units when you type.",
           "why": {
-            "INT-9.01/s1": "You turned - (-17) into + 17.",
-            "INT-9.01/s2": "You added the sizes with the same sign: 28 + 53 = 81.",
-            "INT-9.01/s3": "You took the sizes away: 81 - 17 = 64.",
-            "INT-9.01/s4": "The bigger size was 81 and it was negative, so the answer is negative."
+            "INT-9.01/s2": "Below zero: 28 + 53 = 81. Above zero: 17. 81 - 17 = 64, so -64.",
+            "INT-9.01/s3": "Below zero: 28 + 53 = 81. Above zero: 17. 81 - 17 = 64, so -64.",
+            "INT-9.01/s4": "Below zero: 28 + 53 = 81. Above zero: 17. 81 - 17 = 64, so -64.",
+            "INT-9.01/s1": "Taking away a negative adds: - (-17) is + 17."
           },
           "answer": {
             "value": {
@@ -723,9 +726,9 @@
           "prompt": "By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
           "marks": 1,
           "why": {
-            "INT-9.01/s2": "You added the sizes with the same sign: 6 + 6 = 12.",
-            "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-            "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+            "INT-9.01/s2": "Both are below zero: 6 + 6 = 12, so -12.",
+            "INT-9.01/s3": "Both are below zero: 6 + 6 = 12, so -12.",
+            "INT-9.01/s4": "Both are below zero: 6 + 6 = 12, so -12."
           },
           "answer": {
             "value": {
@@ -775,8 +778,9 @@
           "prompt": "By noon it has risen by 13 °C. Find the temperature at noon. Leave out the units when you type.",
           "marks": 1,
           "why": {
-            "INT-9.01/s3": "You took the sizes away: 13 - 12 = 1.",
-            "INT-9.01/s4": "The bigger size was 13 and it was positive, so the answer is positive."
+            "INT-9.01/s2": "Below zero: 12. Above zero: 13. 13 - 12 = 1, so 1.",
+            "INT-9.01/s3": "Below zero: 12. Above zero: 13. 13 - 12 = 1, so 1.",
+            "INT-9.01/s4": "Below zero: 12. Above zero: 13. 13 - 12 = 1, so 1."
           },
           "answer": {
             "value": {
@@ -827,10 +831,10 @@
           "prompt": "Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
           "marks": 2,
           "why": {
-            "INT-9.01/s1": "You turned - (-6) into + 6.",
-            "INT-9.01/s2": "You added the sizes with the same sign: 1 + 6 = 7.",
-            "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-            "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+            "INT-9.01/s2": "Both are above zero: 1 + 6 = 7, so 7.",
+            "INT-9.01/s3": "Both are above zero: 1 + 6 = 7, so 7.",
+            "INT-9.01/s4": "Both are above zero: 1 + 6 = 7, so 7.",
+            "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
           },
           "answer": {
             "value": {
@@ -912,8 +916,9 @@
           "prompt": "The robot rises 2 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
           "marks": 1,
           "why": {
-            "INT-9.01/s3": "You took the sizes away: 12 - 2 = 10.",
-            "INT-9.01/s4": "The bigger size was 12 and it was negative, so the answer is negative."
+            "INT-9.01/s2": "Below zero: 12. Above zero: 2. 12 - 2 = 10, so -10.",
+            "INT-9.01/s3": "Below zero: 12. Above zero: 2. 12 - 2 = 10, so -10.",
+            "INT-9.01/s4": "Below zero: 12. Above zero: 2. 12 - 2 = 10, so -10."
           },
           "answer": {
             "value": {
@@ -963,9 +968,10 @@
           "prompt": "Find how far the robot is above the sea bed now. Leave out the units when you type.",
           "marks": 2,
           "why": {
-            "INT-9.01/s1": "You turned - (-28) into + 28.",
-            "INT-9.01/s3": "You took the sizes away: 28 - 10 = 18.",
-            "INT-9.01/s4": "The bigger size was 28 and it was positive, so the answer is positive."
+            "INT-9.01/s2": "Below zero: 10. Above zero: 28. 28 - 10 = 18, so 18.",
+            "INT-9.01/s3": "Below zero: 10. Above zero: 28. 28 - 10 = 18, so 18.",
+            "INT-9.01/s4": "Below zero: 10. Above zero: 28. 28 - 10 = 18, so 18.",
+            "INT-9.01/s1": "Taking away a negative adds: - (-28) is + 28."
           },
           "answer": {
             "value": {
@@ -1035,10 +1041,10 @@
           "prompt": "Work out 2 - 8 - (-5).",
           "marks": 2,
           "why": {
-            "INT-9.01/s1": "You turned - (-5) into + 5.",
-            "INT-9.01/s2": "You added the sizes with the same sign: 2 + 5 = 7.",
-            "INT-9.01/s3": "You took the sizes away: 8 - 7 = 1.",
-            "INT-9.01/s4": "The bigger size was 8 and it was negative, so the answer is negative."
+            "INT-9.01/s2": "Below zero: 8. Above zero: 2 + 5 = 7. 8 - 7 = 1, so -1.",
+            "INT-9.01/s3": "Below zero: 8. Above zero: 2 + 5 = 7. 8 - 7 = 1, so -1.",
+            "INT-9.01/s4": "Below zero: 8. Above zero: 2 + 5 = 7. 8 - 7 = 1, so -1.",
+            "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
           },
           "answer": {
             "value": {
@@ -1101,10 +1107,10 @@
           "prompt": "Use your answer to (a) to work out 2 - 8 - (-5) - 9.",
           "marks": 2,
           "why": {
-            "INT-9.01/s1": "You turned - (-5) into + 5.",
-            "INT-9.01/s2": "You added the sizes with the same sign: 2 + 5 = 7 and 8 + 9 = 17.",
-            "INT-9.01/s3": "You took the sizes away: 17 - 7 = 10.",
-            "INT-9.01/s4": "The bigger size was 17 and it was negative, so the answer is negative."
+            "INT-9.01/s2": "Below zero: 8 + 9 = 17. Above zero: 2 + 5 = 7. 17 - 7 = 10, so -10.",
+            "INT-9.01/s3": "Below zero: 8 + 9 = 17. Above zero: 2 + 5 = 7. 17 - 7 = 10, so -10.",
+            "INT-9.01/s4": "Below zero: 8 + 9 = 17. Above zero: 2 + 5 = 7. 17 - 7 = 10, so -10.",
+            "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
           },
           "answer": {
             "value": {
@@ -1185,8 +1191,9 @@
           "prompt": "Find the value of -6 + 3.",
           "marks": 1,
           "why": {
-            "INT-9.01/s3": "You took the sizes away: 6 - 3 = 3.",
-            "INT-9.01/s4": "The bigger size was 6 and it was negative, so the answer is negative."
+            "INT-9.01/s2": "Below zero: 6. Above zero: 3. 6 - 3 = 3, so -3.",
+            "INT-9.01/s3": "Below zero: 6. Above zero: 3. 6 - 3 = 3, so -3.",
+            "INT-9.01/s4": "Below zero: 6. Above zero: 3. 6 - 3 = 3, so -3."
           },
           "answer": {
             "value": {
@@ -1236,10 +1243,10 @@
           "prompt": "Use your answer to (a) to find the value of -6 + 3 - (-6).",
           "marks": 2,
           "why": {
-            "INT-9.01/s1": "You turned - (-6) into + 6.",
-            "INT-9.01/s2": "You added the sizes with the same sign: 3 + 6 = 9.",
-            "INT-9.01/s3": "You took the sizes away: 9 - 6 = 3.",
-            "INT-9.01/s4": "The bigger size was 9 and it was positive, so the answer is positive."
+            "INT-9.01/s2": "Below zero: 6. Above zero: 3 + 6 = 9. 9 - 6 = 3, so 3.",
+            "INT-9.01/s3": "Below zero: 6. Above zero: 3 + 6 = 9. 9 - 6 = 3, so 3.",
+            "INT-9.01/s4": "Below zero: 6. Above zero: 3 + 6 = 9. 9 - 6 = 3, so 3.",
+            "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
           },
           "answer": {
             "value": {

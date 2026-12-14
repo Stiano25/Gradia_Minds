@@ -38,10 +38,10 @@ function pctKit(p, q) {
     distractors: take(answer, [...all.slice(k), ...all.slice(0, k)]),
     why: whys(N, {
       s1: `You wrote ${p}% as a fraction out of 100 and simplified it: ${p}/100 = ${n}/${d}.`,
-      s2: `You divided the amount by the bottom number: ${q} ÷ ${d} = ${t}.`,
+      s2: `${p}% = ${n}/${d}, so divide by the bottom number: ${q} ÷ ${d} = ${t}.`,
       s3: n === 1
-        ? `The top number is 1, so one part out of ${d} is the whole answer: ${t}.`
-        : `You multiplied by the top number: ${t} × ${n} = ${n * t}.`,
+        ? `${q} ÷ ${d} = ${t}. You only need 1 part out of ${d}, so the answer is ${t}.`
+        : `${q} ÷ ${d} = ${t}, then multiply by the top number: ${t} × ${n} = ${n * t}.`,
       s4: `You checked it the other way: ${q} × ${p} ÷ 100 = ${n * t}, a part of ${q} and smaller than the whole.`,
     }),
   };

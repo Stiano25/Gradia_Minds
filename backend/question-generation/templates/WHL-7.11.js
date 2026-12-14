@@ -85,7 +85,7 @@ function countPart(nums, extra = {}) {
     answer: rat(A),
     check: rat(nums.filter((x) => x % 6 === 0).length),
     why: {
-      [S(4)]: `Test each number twice over: ${A} of the ${nums.length} ${A === 1 ? 'is' : 'are'} even with a digit sum in the 3 times table.`,
+      [S(4)]: `Check each number for 2 and for 3. ${A} of the ${nums.length} ${A === 1 ? 'passes' : 'pass'} both checks.`,
     },
     distractors: take(rat(A), [
       dN(1, nums.filter(sumOk).length),                 // counted the digit-sum test only
@@ -118,7 +118,7 @@ function remPart(n, extra = {}) {
     why: {
       [S(1)]: `The last digit is ${n % 10}, so ${fmt(n)} is ${isEven(n) ? 'even and passes the test for 2' : 'odd and fails the test for 2'}.`,
       [S(2)]: `Its digits add to ${digitSum(n)}.`,
-      [S(3)]: `The digit sum ${digitSum(n)} is ${sumOk(n) ? 'in' : 'not in'} the 3 times table.`,
+      [S(3)]: `The digits of ${fmt(n)} add to ${digitSum(n)}, which is ${sumOk(n) ? 'in' : 'not in'} the 3 times table.`,
       [S(4)]: `${fmt(n)} = 6 × ${fmt(q)} + ${r}, so the remainder is ${r}. ✓`,
     },
     distractors: take(rat(r), remDistractors(n).map(([k, v]) => dN(k, v))),

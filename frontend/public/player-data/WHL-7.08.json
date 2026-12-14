@@ -92,7 +92,7 @@
   },
   "weDo": [
     {
-      "prompt": "Is 1 056 divisible by 5? It ends in 6, not 0 or 5. Answer: no",
+      "prompt": "Is 1 056 divisible by 5?",
       "stepId": "WHL-7.08/s3",
       "answer": "no",
       "accepted": [
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "prompt": "Is 8 905 divisible by 2? It ends in 5, which is odd. Answer: no",
+      "prompt": "Is 8 905 divisible by 2?",
       "stepId": "WHL-7.08/s2",
       "answer": "no",
       "accepted": [
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "prompt": "Is 6 130 divisible by 10? It ends in 0. 6 130 ÷ 10 = 613. Answer: yes",
+      "prompt": "Is 6 130 divisible by 10?",
       "stepId": "WHL-7.08/s3",
       "answer": "yes",
       "accepted": [
@@ -6847,7 +6847,7 @@
       },
       {
         "id": "WHL-7.08/f1-01.2",
-        "prompt": "(a) Answer: 4205\n(b) Write down the smallest number bigger than 4,202 that is divisible by 10.",
+        "prompt": "(a) Write down the smallest number bigger than 4,202 that is divisible by 5.\nAnswer: 4205\n(b) Write down the smallest number bigger than 4,202 that is divisible by 10.",
         "context": null,
         "answer": "4210",
         "accepted": [
@@ -6964,7 +6964,7 @@
       },
       {
         "id": "WHL-7.08/f2-01.2",
-        "prompt": "(a) Answer: 6225\n(b) Write down the smallest number bigger than 6,221 that is divisible by 10.",
+        "prompt": "(a) Write down the smallest number bigger than 6,221 that is divisible by 5.\nAnswer: 6225\n(b) Write down the smallest number bigger than 6,221 that is divisible by 10.",
         "context": null,
         "answer": "6230",
         "accepted": [
@@ -7081,7 +7081,7 @@
       },
       {
         "id": "WHL-7.08/f3-01.2",
-        "prompt": "John is sorting 8,133 sachets.\n(a) Answer: 8135\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
+        "prompt": "John is sorting 8,133 sachets.\n(a) What is the smallest number of sachets bigger than this that fills bags of 5?\nAnswer: 8135\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
         "context": "sachets",
         "answer": "8140",
         "accepted": [
@@ -7198,7 +7198,7 @@
       },
       {
         "id": "WHL-7.08/f4-01.2",
-        "prompt": "(a) Answer: 3835\n(b) Write down the largest number smaller than 5,247 that is divisible by 10.",
+        "prompt": "(a) Write down the largest number smaller than 3,836 that is divisible by 5.\nAnswer: 3835\n(b) Write down the largest number smaller than 5,247 that is divisible by 10.",
         "context": null,
         "answer": "5240",
         "accepted": [
@@ -7315,7 +7315,7 @@
       },
       {
         "id": "WHL-7.08/f5-01.2",
-        "prompt": "Anna is sorting 5,693 sachets.\n(a) Answer: 5695\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
+        "prompt": "Anna is sorting 5,693 sachets.\n(a) What is the smallest number of sachets bigger than this that fills bags of 5?\nAnswer: 5695\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
         "context": "sachets",
         "answer": "5700",
         "accepted": [
@@ -7432,7 +7432,7 @@
       },
       {
         "id": "WHL-7.08/f6-01.2",
-        "prompt": "Anna is sorting 8,382 sachets.\n(a) Answer: 8385\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
+        "prompt": "Anna is sorting 8,382 sachets.\n(a) What is the smallest number of sachets bigger than this that fills bags of 5?\nAnswer: 8385\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
         "context": "sachets",
         "answer": "8390",
         "accepted": [
@@ -7549,7 +7549,7 @@
       },
       {
         "id": "WHL-7.08/f7-01.2",
-        "prompt": "(a) Answer: 9225\n(b) Write down the largest number smaller than 8,128 that is divisible by 10.",
+        "prompt": "(a) Write down the largest number smaller than 9,229 that is divisible by 5.\nAnswer: 9225\n(b) Write down the largest number smaller than 8,128 that is divisible by 10.",
         "context": null,
         "answer": "8120",
         "accepted": [
@@ -7666,7 +7666,7 @@
       },
       {
         "id": "WHL-7.08/f8-01.2",
-        "prompt": "(a) Answer: 1085\n(b) Write down the largest number smaller than 4,468 that is divisible by 10.",
+        "prompt": "(a) Write down the largest number smaller than 1,086 that is divisible by 5.\nAnswer: 1085\n(b) Write down the largest number smaller than 4,468 that is divisible by 10.",
         "context": null,
         "answer": "4460",
         "accepted": [
@@ -7783,7 +7783,7 @@
       },
       {
         "id": "WHL-7.08/f9-01.2",
-        "prompt": "(a) Answer: 7105\n(b) Write down the smallest number bigger than 7,102 that is divisible by 10.",
+        "prompt": "(a) Write down the smallest number bigger than 7,102 that is divisible by 5.\nAnswer: 7105\n(b) Write down the smallest number bigger than 7,102 that is divisible by 10.",
         "context": null,
         "answer": "7110",
         "accepted": [
@@ -7900,7 +7900,7 @@
       },
       {
         "id": "WHL-7.08/f10-01.2",
-        "prompt": "(a) Answer: 2385\n(b) Write down the smallest number bigger than 2,384 that is divisible by 10.",
+        "prompt": "(a) Write down the smallest number bigger than 2,384 that is divisible by 5.\nAnswer: 2385\n(b) Write down the smallest number bigger than 2,384 that is divisible by 10.",
         "context": null,
         "answer": "2390",
         "accepted": [
@@ -8017,7 +8017,7 @@
       },
       {
         "id": "WHL-7.08/f11-01.2",
-        "prompt": "Ruth is sorting 4,654 sachets.\n(a) Answer: 4655\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
+        "prompt": "Ruth is sorting 4,654 sachets.\n(a) What is the smallest number of sachets bigger than this that fills bags of 5?\nAnswer: 4655\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
         "context": "sachets",
         "answer": "4660",
         "accepted": [
@@ -8134,7 +8134,7 @@
       },
       {
         "id": "WHL-7.08/f12-01.2",
-        "prompt": "Ruth is sorting 2,764 sachets.\n(a) Answer: 2765\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
+        "prompt": "Ruth is sorting 2,764 sachets.\n(a) What is the smallest number of sachets bigger than this that fills bags of 5?\nAnswer: 2765\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
         "context": "sachets",
         "answer": "2770",
         "accepted": [
@@ -8251,7 +8251,7 @@
       },
       {
         "id": "WHL-7.08/f13-01.2",
-        "prompt": "(a) Answer: 2115\n(b) Write down the smallest number bigger than 2,114 that is divisible by 10.",
+        "prompt": "(a) Write down the smallest number bigger than 2,114 that is divisible by 5.\nAnswer: 2115\n(b) Write down the smallest number bigger than 2,114 that is divisible by 10.",
         "context": null,
         "answer": "2120",
         "accepted": [
@@ -8368,7 +8368,7 @@
       },
       {
         "id": "WHL-7.08/f14-01.2",
-        "prompt": "Daniel is sorting 5,043 sachets.\n(a) Answer: 5045\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
+        "prompt": "Daniel is sorting 5,043 sachets.\n(a) What is the smallest number of sachets bigger than this that fills bags of 5?\nAnswer: 5045\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
         "context": "sachets",
         "answer": "5050",
         "accepted": [
@@ -8485,7 +8485,7 @@
       },
       {
         "id": "WHL-7.08/f15-01.2",
-        "prompt": "(a) Answer: 7245\n(b) Write down the largest number smaller than 5,437 that is divisible by 10.",
+        "prompt": "(a) Write down the largest number smaller than 7,246 that is divisible by 5.\nAnswer: 7245\n(b) Write down the largest number smaller than 5,437 that is divisible by 10.",
         "context": null,
         "answer": "5430",
         "accepted": [
@@ -8602,7 +8602,7 @@
       },
       {
         "id": "WHL-7.08/f16-01.2",
-        "prompt": "Daniel is sorting 7,751 sachets.\n(a) Answer: 7755\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
+        "prompt": "Daniel is sorting 7,751 sachets.\n(a) What is the smallest number of sachets bigger than this that fills bags of 5?\nAnswer: 7755\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
         "context": "sachets",
         "answer": "7760",
         "accepted": [
@@ -8719,7 +8719,7 @@
       },
       {
         "id": "WHL-7.08/f17-01.2",
-        "prompt": "(a) Answer: 2665\n(b) Write down the smallest number bigger than 2,662 that is divisible by 10.",
+        "prompt": "(a) Write down the smallest number bigger than 2,662 that is divisible by 5.\nAnswer: 2665\n(b) Write down the smallest number bigger than 2,662 that is divisible by 10.",
         "context": null,
         "answer": "2670",
         "accepted": [
@@ -8836,7 +8836,7 @@
       },
       {
         "id": "WHL-7.08/f18-01.2",
-        "prompt": "(a) Answer: 8305\n(b) Write down the smallest number bigger than 8,304 that is divisible by 10.",
+        "prompt": "(a) Write down the smallest number bigger than 8,304 that is divisible by 5.\nAnswer: 8305\n(b) Write down the smallest number bigger than 8,304 that is divisible by 10.",
         "context": null,
         "answer": "8310",
         "accepted": [
@@ -8953,7 +8953,7 @@
       },
       {
         "id": "WHL-7.08/f19-01.2",
-        "prompt": "(a) Answer: 4125\n(b) Write down the smallest number bigger than 4,121 that is divisible by 10.",
+        "prompt": "(a) Write down the smallest number bigger than 4,121 that is divisible by 5.\nAnswer: 4125\n(b) Write down the smallest number bigger than 4,121 that is divisible by 10.",
         "context": null,
         "answer": "4130",
         "accepted": [
@@ -9070,7 +9070,7 @@
       },
       {
         "id": "WHL-7.08/f20-01.2",
-        "prompt": "(a) Answer: 9755\n(b) Write down the largest number smaller than 7,514 that is divisible by 10.",
+        "prompt": "(a) Write down the largest number smaller than 9,756 that is divisible by 5.\nAnswer: 9755\n(b) Write down the largest number smaller than 7,514 that is divisible by 10.",
         "context": null,
         "answer": "7510",
         "accepted": [
@@ -9187,7 +9187,7 @@
       },
       {
         "id": "WHL-7.08/f21-01.2",
-        "prompt": "(a) Answer: 1155\n(b) Write down the largest number smaller than 7,693 that is divisible by 10.",
+        "prompt": "(a) Write down the largest number smaller than 1,157 that is divisible by 5.\nAnswer: 1155\n(b) Write down the largest number smaller than 7,693 that is divisible by 10.",
         "context": null,
         "answer": "7690",
         "accepted": [
@@ -9304,7 +9304,7 @@
       },
       {
         "id": "WHL-7.08/f22-01.2",
-        "prompt": "Anna is sorting 4,103 sachets.\n(a) Answer: 4105\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
+        "prompt": "Anna is sorting 4,103 sachets.\n(a) What is the smallest number of sachets bigger than this that fills bags of 5?\nAnswer: 4105\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
         "context": "sachets",
         "answer": "4110",
         "accepted": [
@@ -9421,7 +9421,7 @@
       },
       {
         "id": "WHL-7.08/f23-01.2",
-        "prompt": "(a) Answer: 9955\n(b) Write down the smallest number bigger than 9,954 that is divisible by 10.",
+        "prompt": "(a) Write down the smallest number bigger than 9,954 that is divisible by 5.\nAnswer: 9955\n(b) Write down the smallest number bigger than 9,954 that is divisible by 10.",
         "context": null,
         "answer": "9960",
         "accepted": [
@@ -9538,7 +9538,7 @@
       },
       {
         "id": "WHL-7.08/f24-01.2",
-        "prompt": "(a) Answer: 4955\n(b) Write down the smallest number bigger than 4,951 that is divisible by 10.",
+        "prompt": "(a) Write down the smallest number bigger than 4,951 that is divisible by 5.\nAnswer: 4955\n(b) Write down the smallest number bigger than 4,951 that is divisible by 10.",
         "context": null,
         "answer": "4960",
         "accepted": [
@@ -9655,7 +9655,7 @@
       },
       {
         "id": "WHL-7.08/f25-01.2",
-        "prompt": "Ruth is sorting 1,582 sachets.\n(a) Answer: 1585\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
+        "prompt": "Ruth is sorting 1,582 sachets.\n(a) What is the smallest number of sachets bigger than this that fills bags of 5?\nAnswer: 1585\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
         "context": "sachets",
         "answer": "1590",
         "accepted": [
@@ -9772,7 +9772,7 @@
       },
       {
         "id": "WHL-7.08/f26-01.2",
-        "prompt": "(a) Answer: 2305\n(b) Write down the largest number smaller than 7,254 that is divisible by 10.",
+        "prompt": "(a) Write down the largest number smaller than 2,307 that is divisible by 5.\nAnswer: 2305\n(b) Write down the largest number smaller than 7,254 that is divisible by 10.",
         "context": null,
         "answer": "7250",
         "accepted": [
@@ -9889,7 +9889,7 @@
       },
       {
         "id": "WHL-7.08/f27-01.2",
-        "prompt": "(a) Answer: 9355\n(b) Write down the smallest number bigger than 9,352 that is divisible by 10.",
+        "prompt": "(a) Write down the smallest number bigger than 9,352 that is divisible by 5.\nAnswer: 9355\n(b) Write down the smallest number bigger than 9,352 that is divisible by 10.",
         "context": null,
         "answer": "9360",
         "accepted": [
@@ -10006,7 +10006,7 @@
       },
       {
         "id": "WHL-7.08/f28-01.2",
-        "prompt": "(a) Answer: 2555\n(b) Write down the smallest number bigger than 2,553 that is divisible by 10.",
+        "prompt": "(a) Write down the smallest number bigger than 2,553 that is divisible by 5.\nAnswer: 2555\n(b) Write down the smallest number bigger than 2,553 that is divisible by 10.",
         "context": null,
         "answer": "2560",
         "accepted": [
@@ -10123,7 +10123,7 @@
       },
       {
         "id": "WHL-7.08/f29-01.2",
-        "prompt": "Daniel is sorting 2,743 sachets.\n(a) Answer: 2745\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
+        "prompt": "Daniel is sorting 2,743 sachets.\n(a) What is the smallest number of sachets bigger than this that fills bags of 5?\nAnswer: 2745\n(b) What is the smallest number of sachets bigger than this that fills boxes of 10?",
         "context": "sachets",
         "answer": "2750",
         "accepted": [
@@ -10240,7 +10240,7 @@
       },
       {
         "id": "WHL-7.08/f30-01.2",
-        "prompt": "(a) Answer: 8545\n(b) Write down the largest number smaller than 8,684 that is divisible by 10.",
+        "prompt": "(a) Write down the largest number smaller than 8,547 that is divisible by 5.\nAnswer: 8545\n(b) Write down the largest number smaller than 8,684 that is divisible by 10.",
         "context": null,
         "answer": "8680",
         "accepted": [

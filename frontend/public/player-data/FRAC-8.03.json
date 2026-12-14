@@ -120,7 +120,10 @@
       "stepId": "FRAC-8.03/s3",
       "answer": "3 litres",
       "accepted": [
-        "3eilrst",
+        "3",
+        "3.0",
+        "+3",
+        "3.00",
         "3 litres"
       ]
     }
@@ -220,7 +223,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/2 − 2/3 out first and got 5/6.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 10/3 in simplest form as 3 1/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-times-minus",
         "numbers": [
@@ -267,7 +270,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/2 − 2/3 out first and got 5/6.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 5/2 in simplest form as 2 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-times-minus",
         "numbers": [
@@ -314,7 +317,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/2 − 1/3 out first and got 1 1/6.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 7/2 in simplest form as 3 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-times-minus",
         "numbers": [
@@ -408,7 +411,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/4 + 1/8 out first and got 3/8.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 9/2 in simplest form as 4 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 4 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -516,7 +519,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/2 − 1/3 out first and got 1 1/6.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 14/3 in simplest form as 4 2/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 4 2/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-times-minus",
         "numbers": [
@@ -619,7 +622,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/4 + 1/6 out first and got 5/12.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 5/3 in simplest form as 1 2/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 2/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -787,7 +790,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/2 + 1/8 out first and got 5/8.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 5/2 in simplest form as 2 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -887,7 +890,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/3 + 1/3 out first and got 2/3.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 8/3 in simplest form as 2 2/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 2/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -1097,7 +1100,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 2/3 − 1/3 out first and got 1 1/3.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 16/3 in simplest form as 5 1/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 5 1/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-times-minus",
         "numbers": [
@@ -1340,7 +1343,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/4 + 1/6 out first and got 5/12.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 5/4 in simplest form as 1 1/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 1/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -1500,7 +1503,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/3 + 1/8 out first and got 11/24.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 11/4 in simplest form as 2 3/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 3/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -1555,7 +1558,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/4 + 1/4 out first and got 1 1/2.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 9/2 in simplest form as 4 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 4 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-times",
         "numbers": [
@@ -1602,7 +1605,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/2 + 1/3 out first and got 5/6.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 5/2 in simplest form as 2 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -1759,7 +1762,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/4 + 1/8 out first and got 3/8.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 9/4 in simplest form as 2 1/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -1814,7 +1817,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/2 + 1/8 out first and got 5/8.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 15/8 in simplest form as 1 7/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 7/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -1924,7 +1927,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/4 + 1/8 out first and got 3/8.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 9/8 in simplest form as 1 1/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 1/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -1979,7 +1982,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/4 + 1/6 out first and got 5/12.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 5/2 in simplest form as 2 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -2032,7 +2035,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/2 + 1/3 out first and got 5/6.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 10/3 in simplest form as 3 1/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -2085,7 +2088,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/2 + 1/6 out first and got 2/3.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 8/3 in simplest form as 2 2/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 2/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -2305,7 +2308,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/3 + 1/8 out first and got 11/24.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 11/8 in simplest form as 1 3/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 3/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -2415,7 +2418,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/3 + 1/8 out first and got 11/24.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 11/2 in simplest form as 5 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 5 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -2468,7 +2471,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/4 + 1/3 out first and got 7/12.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 7/3 in simplest form as 2 1/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -2523,7 +2526,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/4 + 1/8 out first and got 3/8.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 3/2 in simplest form as 1 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -2578,7 +2581,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1/2 + 1/8 out first and got 5/8.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 15/4 in simplest form as 3 3/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 3/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-easy-add-divide",
         "numbers": [
@@ -2633,7 +2636,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 2 1/3 out first and got 4 1/12.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 49/9 in simplest form as 5 4/9, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 5 4/9, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-bracket-divide",
         "numbers": [
@@ -2696,7 +2699,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 1/2 − 1 1/4 out first and got 1 1/4.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 5/3 in simplest form as 1 2/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 2/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-minus-divide",
         "numbers": [
@@ -2761,7 +2764,7 @@
           "FRAC-8.03/s2": "You worked the bracket 13 − (1 1/4 + 1/4) out first and got 11 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 23/8 in simplest form as 2 7/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 7/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-tank-word",
         "numbers": [
@@ -2823,7 +2826,7 @@
           "FRAC-8.03/s2": "You worked the bracket 11 − (2 3/4 + 1/4) out first and got 8.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 8/3 in simplest form as 2 2/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 2/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-tank-word",
         "numbers": [
@@ -2885,7 +2888,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 1 2/3 out first and got 3 5/12.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 205/36 in simplest form as 5 25/36, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 5 25/36, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-bracket-divide",
         "numbers": [
@@ -2950,7 +2953,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 1/3 − 3/4 out first and got 1 7/12.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 19/8 in simplest form as 2 3/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 3/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-times-bracket",
         "numbers": [
@@ -2999,7 +3002,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 3/4 out first and got 2 1/2.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 5/2 in simplest form as 2 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-whole-minus-bracket",
         "numbers": [
@@ -3046,7 +3049,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/4 + 5/8 out first and got 1 7/8.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 25/8 in simplest form as 3 1/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-whole-minus-bracket",
         "numbers": [
@@ -3093,7 +3096,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/2 + 5/8 out first and got 2 1/8.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 23/8 in simplest form as 2 7/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 7/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-whole-minus-bracket",
         "numbers": [
@@ -3140,7 +3143,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/4 + 1/4 out first and got 1 1/2.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 9/2 in simplest form as 4 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 4 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-whole-minus-bracket",
         "numbers": [
@@ -3187,7 +3190,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 1/2 − 1 3/5 out first and got 9/10.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 27/25 in simplest form as 1 2/25, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 2/25, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-minus-divide",
         "numbers": [
@@ -3252,7 +3255,7 @@
           "FRAC-8.03/s2": "You worked the bracket 3 2/3 − 1 3/4 out first and got 1 11/12.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 23/2 in simplest form as 11 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 11 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-minus-divide",
         "numbers": [
@@ -3307,7 +3310,7 @@
           "FRAC-8.03/s2": "You worked the bracket 3 2/3 − 1/3 out first and got 3 1/3.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 40/9 in simplest form as 4 4/9, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 4 4/9, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-times-bracket",
         "numbers": [
@@ -3354,7 +3357,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/2 + 2 1/3 out first and got 3 5/6.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 46/3 in simplest form as 15 1/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 15 1/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-bracket-divide",
         "numbers": [
@@ -3464,7 +3467,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 1/3 − 2/3 out first and got 1 2/3.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 20/9 in simplest form as 2 2/9, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 2/9, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-times-bracket",
         "numbers": [
@@ -3513,7 +3516,7 @@
           "FRAC-8.03/s2": "You worked the bracket 3 1/3 − 1 1/4 out first and got 2 1/12.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 25/4 in simplest form as 6 1/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 6 1/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-minus-divide",
         "numbers": [
@@ -3568,7 +3571,7 @@
           "FRAC-8.03/s2": "You worked the bracket 9 − (1 3/4 + 1/4) out first and got 7.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 7/3 in simplest form as 2 1/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-tank-word",
         "numbers": [
@@ -3630,7 +3633,7 @@
           "FRAC-8.03/s2": "You worked the bracket 3 1/4 − 3/4 out first and got 2 1/2.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 10/3 in simplest form as 3 1/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-times-bracket",
         "numbers": [
@@ -3679,7 +3682,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 3/4 − 2/3 out first and got 2 1/12.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 25/8 in simplest form as 3 1/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-times-bracket",
         "numbers": [
@@ -3726,7 +3729,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/2 + 1 1/3 out first and got 2 5/6.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 68/3 in simplest form as 22 2/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 22 2/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-bracket-divide",
         "numbers": [
@@ -3791,7 +3794,7 @@
           "FRAC-8.03/s2": "You worked the bracket 14 − (1 1/4 + 1/4) out first and got 12 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 25/4 in simplest form as 6 1/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 6 1/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-tank-word",
         "numbers": [
@@ -3855,7 +3858,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/2 + 3/4 out first and got 2 1/4.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 11/4 in simplest form as 2 3/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 3/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-whole-minus-bracket",
         "numbers": [
@@ -3965,7 +3968,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/4 + 1 2/3 out first and got 2 11/12.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 35/3 in simplest form as 11 2/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 11 2/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-bracket-divide",
         "numbers": [
@@ -4030,7 +4033,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/2 + 5/8 out first and got 2 1/8.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 31/8 in simplest form as 3 7/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 7/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-whole-minus-bracket",
         "numbers": [
@@ -4077,7 +4080,7 @@
           "FRAC-8.03/s2": "You worked the bracket 3 3/4 − 1/4 out first and got 3 1/2.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 21/4 in simplest form as 5 1/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 5 1/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-times-bracket",
         "numbers": [
@@ -4190,7 +4193,7 @@
           "FRAC-8.03/s2": "You worked the bracket 4 2/3 − 1 3/5 out first and got 3 1/15.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 23/5 in simplest form as 4 3/5, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 4 3/5, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-minus-divide",
         "numbers": [
@@ -4319,7 +4322,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/4 + 1/4 out first and got 1 1/2.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 7/2 in simplest form as 3 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-whole-minus-bracket",
         "numbers": [
@@ -4364,7 +4367,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/4 + 2 2/3 out first and got 3 11/12.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 94/9 in simplest form as 10 4/9, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 10 4/9, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-bracket-divide",
         "numbers": [
@@ -4429,7 +4432,7 @@
           "FRAC-8.03/s2": "You worked the bracket 14 − (2 1/4 + 1/4) out first and got 11 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 23/4 in simplest form as 5 3/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 5 3/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-tank-word",
         "numbers": [
@@ -4556,7 +4559,7 @@
           "FRAC-8.03/s2": "You worked the bracket 12 − (2 1/4 + 1/4) out first and got 9 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 19/6 in simplest form as 3 1/6, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/6, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-tank-word",
         "numbers": [
@@ -4620,7 +4623,7 @@
           "FRAC-8.03/s2": "You worked the bracket 9 − (1 1/4 + 1/4) out first and got 7 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 15/4 in simplest form as 3 3/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 3/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-tank-word",
         "numbers": [
@@ -4682,7 +4685,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/2 + 2 2/3 out first and got 4 1/6.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 100/9 in simplest form as 11 1/9, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 11 1/9, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-bracket-divide",
         "numbers": [
@@ -4745,7 +4748,7 @@
           "FRAC-8.03/s2": "You worked the bracket 3 2/3 − 1 1/5 out first and got 2 7/15.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 148/45 in simplest form as 3 13/45, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 13/45, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-minus-divide",
         "numbers": [
@@ -4857,7 +4860,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 1/8 out first and got 1 7/8.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 25/8 in simplest form as 3 1/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-whole-minus-bracket",
         "numbers": [
@@ -4902,7 +4905,7 @@
           "FRAC-8.03/s2": "You worked the bracket 3 2/3 − 1/3 out first and got 3 1/3.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 50/9 in simplest form as 5 5/9, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 5 5/9, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-times-bracket",
         "numbers": [
@@ -4949,7 +4952,7 @@
           "FRAC-8.03/s2": "You worked the bracket 13 − (2 3/4 + 1/4) out first and got 10.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 10/3 in simplest form as 3 1/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-tank-word",
         "numbers": [
@@ -5062,7 +5065,7 @@
           "FRAC-8.03/s2": "You worked the bracket 3 1/2 − 1 3/4 out first and got 1 3/4.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 21/2 in simplest form as 10 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 10 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-minus-divide",
         "numbers": [
@@ -5117,7 +5120,7 @@
           "FRAC-8.03/s2": "You worked the bracket 13 − (1 1/4 + 1/4) out first and got 11 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 23/6 in simplest form as 3 5/6, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 5/6, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-tank-word",
         "numbers": [
@@ -5181,7 +5184,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/2 + 2 3/4 out first and got 4 1/4.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 85/16 in simplest form as 5 5/16, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 5 5/16, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-bracket-divide",
         "numbers": [
@@ -5246,7 +5249,7 @@
           "FRAC-8.03/s2": "You worked the bracket 10 − (2 1/4 + 1/4) out first and got 7 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 15/4 in simplest form as 3 3/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 3/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-tank-word",
         "numbers": [
@@ -5308,7 +5311,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 3/4 − 2/3 out first and got 2 1/12.",
           "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 125/36 in simplest form as 3 17/36, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 17/36, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-times-bracket",
         "numbers": [
@@ -5355,7 +5358,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/4 + 1 2/3 out first and got 2 11/12.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 175/48 in simplest form as 3 31/48, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 31/48, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-bracket-divide",
         "numbers": [
@@ -5420,7 +5423,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 1/8 out first and got 1 7/8.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 17/8 in simplest form as 2 1/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-whole-minus-bracket",
         "numbers": [
@@ -5467,7 +5470,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/4 + 1/8 out first and got 1 3/8.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 21/8 in simplest form as 2 5/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 5/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-whole-minus-bracket",
         "numbers": [
@@ -5514,7 +5517,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 2 3/4 out first and got 4 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 15/2 in simplest form as 7 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 7 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-bracket-divide",
         "numbers": [
@@ -5626,7 +5629,7 @@
           "FRAC-8.03/s2": "You worked the bracket 9 − (2 3/4 + 1/4) out first and got 6.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 3/2 in simplest form as 1 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-tank-word",
         "numbers": [
@@ -5690,7 +5693,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 1 3/4 out first and got 3 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 35/4 in simplest form as 8 3/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 8 3/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-bracket-divide",
         "numbers": [
@@ -5755,7 +5758,7 @@
           "FRAC-8.03/s2": "You worked the bracket 13 − (2 1/4 + 1/4) out first and got 10 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 21/8 in simplest form as 2 5/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 5/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-tank-word",
         "numbers": [
@@ -5819,7 +5822,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/2 + 7/8 out first and got 2 3/8.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 29/8 in simplest form as 3 5/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 5/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-whole-minus-bracket",
         "numbers": [
@@ -5864,7 +5867,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 2 2/3 out first and got 4 5/12.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 53/3 in simplest form as 17 2/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 17 2/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-bracket-divide",
         "numbers": [
@@ -5926,7 +5929,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 1/2 − 1 4/5 out first and got 7/10.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 14/15 in simplest form as 14/15, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 14/15, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-minus-divide",
         "numbers": [
@@ -5989,7 +5992,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 2 1/4 out first and got 4.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 32/3 in simplest form as 10 2/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 10 2/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-std-bracket-divide",
         "numbers": [
@@ -6094,7 +6097,7 @@
       },
       {
         "id": "FRAC-8.03/f1-01.2",
-        "prompt": "Imagine a farmer has 9 1/2 hectares. He plants maize on 3 3/4 hectares and beans on 1 3/4 hectares. The rest is divided into plots of 1 1/4 hectares each.\na Answer: 4\nb Hence find how many plots the farmer makes.",
+        "prompt": "Imagine a farmer has 9 1/2 hectares. He plants maize on 3 3/4 hectares and beans on 1 3/4 hectares. The rest is divided into plots of 1 1/4 hectares each.\na Find the area of land left.\nAnswer: 4\nb Hence find how many plots the farmer makes.",
         "context": "farmer-9-3-1-4",
         "answer": "3 1/5",
         "accepted": [
@@ -6109,7 +6112,7 @@
           "FRAC-8.03/s2": "You worked the bracket 9 1/2 − (3 3/4 + 1 3/4) out first and got 4.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 16/5 in simplest form as 3 1/5, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/5, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-farmer",
         "numbers": [
@@ -6171,7 +6174,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 1/4 + 1 3/4 out first and got 4.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 9/2 in simplest form as 4 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 4 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-farmer",
         "numbers": [
@@ -6209,7 +6212,7 @@
       },
       {
         "id": "FRAC-8.03/f2-01.2",
-        "prompt": "Imagine a farmer has 8 1/2 hectares. He plants maize on 2 1/4 hectares and beans on 1 3/4 hectares. The rest is divided into plots of 1 1/2 hectares each.\na Answer: 4 1/2\nb Hence find how many plots the farmer makes.",
+        "prompt": "Imagine a farmer has 8 1/2 hectares. He plants maize on 2 1/4 hectares and beans on 1 3/4 hectares. The rest is divided into plots of 1 1/2 hectares each.\na Find the area of land left.\nAnswer: 4 1/2\nb Hence find how many plots the farmer makes.",
         "context": "farmer-8-2-1-2",
         "answer": "3",
         "accepted": [
@@ -6333,7 +6336,7 @@
       },
       {
         "id": "FRAC-8.03/f3-01.2",
-        "prompt": "Imagine a rover battery holds 8 1/2 hours of charge. One mission uses 1 1/4 hours and another uses 1 1/4 hours. The rest is shared equally among tools that each need 1/4 hours.\na Answer: 6\nb How many tools can share the charge that is left?",
+        "prompt": "Imagine a rover battery holds 8 1/2 hours of charge. One mission uses 1 1/4 hours and another uses 1 1/4 hours. The rest is shared equally among tools that each need 1/4 hours.\na How many hours of charge are left?\nAnswer: 6\nb How many tools can share the charge that is left?",
         "context": "rover-bat-8-1-4",
         "answer": "24",
         "accepted": [
@@ -6417,7 +6420,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/4 + 1 3/4 out first and got 3.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 11/2 in simplest form as 5 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 5 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-rover",
         "numbers": [
@@ -6454,7 +6457,7 @@
       },
       {
         "id": "FRAC-8.03/f4-01.2",
-        "prompt": "Imagine a rover battery holds 8 1/2 hours of charge. One mission uses 1 1/4 hours and another uses 1 3/4 hours. The rest is shared equally among tools that each need 1/2 hours.\na Answer: 5 1/2\nb How many tools can share the charge that is left?",
+        "prompt": "Imagine a rover battery holds 8 1/2 hours of charge. One mission uses 1 1/4 hours and another uses 1 3/4 hours. The rest is shared equally among tools that each need 1/2 hours.\na How many hours of charge are left?\nAnswer: 5 1/2\nb How many tools can share the charge that is left?",
         "context": "rover-bat-8-1-2",
         "answer": "11",
         "accepted": [
@@ -6540,7 +6543,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 3/4 + 1 1/4 out first and got 4.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 9/2 in simplest form as 4 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 4 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-rover",
         "numbers": [
@@ -6577,7 +6580,7 @@
       },
       {
         "id": "FRAC-8.03/f5-01.2",
-        "prompt": "Imagine a rover battery holds 8 1/2 hours of charge. One mission uses 2 3/4 hours and another uses 1 1/4 hours. The rest is shared equally among tools that each need 1/4 hours.\na Answer: 4 1/2\nb How many tools can share the charge that is left?",
+        "prompt": "Imagine a rover battery holds 8 1/2 hours of charge. One mission uses 2 3/4 hours and another uses 1 1/4 hours. The rest is shared equally among tools that each need 1/4 hours.\na How many hours of charge are left?\nAnswer: 4 1/2\nb How many tools can share the charge that is left?",
         "context": "rover-bat-8-2-4",
         "answer": "18",
         "accepted": [
@@ -6701,7 +6704,7 @@
       },
       {
         "id": "FRAC-8.03/f7-01.2",
-        "prompt": "Imagine a farmer has 8 1/2 hectares. He plants maize on 3 1/4 hectares and beans on 1 1/4 hectares. The rest is divided into plots of 1 1/2 hectares each.\na Answer: 4\nb Hence find how many plots the farmer makes.",
+        "prompt": "Imagine a farmer has 8 1/2 hectares. He plants maize on 3 1/4 hectares and beans on 1 1/4 hectares. The rest is divided into plots of 1 1/2 hectares each.\na Find the area of land left.\nAnswer: 4\nb Hence find how many plots the farmer makes.",
         "context": "farmer-8-3-1-2",
         "answer": "2 2/3",
         "accepted": [
@@ -6714,7 +6717,7 @@
           "FRAC-8.03/s2": "You worked the bracket 8 1/2 − (3 1/4 + 1 1/4) out first and got 4.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 8/3 in simplest form as 2 2/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 2/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-farmer",
         "numbers": [
@@ -6784,7 +6787,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 1 1/4 out first and got 3.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 11/2 in simplest form as 5 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 5 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-rover",
         "numbers": [
@@ -6821,7 +6824,7 @@
       },
       {
         "id": "FRAC-8.03/f8-01.2",
-        "prompt": "Imagine a rover battery holds 8 1/2 hours of charge. One mission uses 1 3/4 hours and another uses 1 1/4 hours. The rest is shared equally among tools that each need 1/4 hours.\na Answer: 5 1/2\nb How many tools can share the charge that is left?",
+        "prompt": "Imagine a rover battery holds 8 1/2 hours of charge. One mission uses 1 3/4 hours and another uses 1 1/4 hours. The rest is shared equally among tools that each need 1/4 hours.\na How many hours of charge are left?\nAnswer: 5 1/2\nb How many tools can share the charge that is left?",
         "context": "rover-bat-8-1-4",
         "answer": "22",
         "accepted": [
@@ -6941,7 +6944,7 @@
       },
       {
         "id": "FRAC-8.03/f9-01.2",
-        "prompt": "Imagine a tank holds 11 litres of water. A family uses 2 3/4 litres for washing and 1 1/4 litres for cooking. The rest is shared equally into 2 buckets.\na Answer: 7\nb How many litres go into each bucket?",
+        "prompt": "Imagine a tank holds 11 litres of water. A family uses 2 3/4 litres for washing and 1 1/4 litres for cooking. The rest is shared equally into 2 buckets.\na How many litres are left in the tank?\nAnswer: 7\nb How many litres go into each bucket?",
         "context": "buckets-11-2-2",
         "answer": "3 1/2",
         "accepted": [
@@ -6956,7 +6959,7 @@
           "FRAC-8.03/s2": "You worked the bracket 11 − (2 3/4 + 1 1/4) out first and got 7.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 7/2 in simplest form as 3 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -7022,7 +7025,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/4 + 1 1/4 out first and got 2 1/2.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 27/2 in simplest form as 13 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 13 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -7056,7 +7059,7 @@
       },
       {
         "id": "FRAC-8.03/f10-01.2",
-        "prompt": "Imagine a tank holds 16 litres of water. A family uses 1 1/4 litres for washing and 1 1/4 litres for cooking. The rest is shared equally into 4 buckets.\na Answer: 13 1/2\nb How many litres go into each bucket?",
+        "prompt": "Imagine a tank holds 16 litres of water. A family uses 1 1/4 litres for washing and 1 1/4 litres for cooking. The rest is shared equally into 4 buckets.\na How many litres are left in the tank?\nAnswer: 13 1/2\nb How many litres go into each bucket?",
         "context": "buckets-16-1-4",
         "answer": "3 3/8",
         "accepted": [
@@ -7071,7 +7074,7 @@
           "FRAC-8.03/s2": "You worked the bracket 16 − (1 1/4 + 1 1/4) out first and got 13 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 27/8 in simplest form as 3 3/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 3/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -7139,7 +7142,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 3/4 + 1 3/4 out first and got 4 1/2.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 21/2 in simplest form as 10 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 10 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -7173,7 +7176,7 @@
       },
       {
         "id": "FRAC-8.03/f11-01.2",
-        "prompt": "Imagine a tank holds 15 litres of water. A family uses 2 3/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 3 buckets.\na Answer: 10 1/2\nb How many litres go into each bucket?",
+        "prompt": "Imagine a tank holds 15 litres of water. A family uses 2 3/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 3 buckets.\na How many litres are left in the tank?\nAnswer: 10 1/2\nb How many litres go into each bucket?",
         "context": "buckets-15-2-3",
         "answer": "3 1/2",
         "accepted": [
@@ -7188,7 +7191,7 @@
           "FRAC-8.03/s2": "You worked the bracket 15 − (2 3/4 + 1 3/4) out first and got 10 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 7/2 in simplest form as 3 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -7290,7 +7293,7 @@
       },
       {
         "id": "FRAC-8.03/f13-01.2",
-        "prompt": "Imagine a tank holds 10 litres of water. A family uses 1 1/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 2 buckets.\na Answer: 7\nb How many litres go into each bucket?",
+        "prompt": "Imagine a tank holds 10 litres of water. A family uses 1 1/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 2 buckets.\na How many litres are left in the tank?\nAnswer: 7\nb How many litres go into each bucket?",
         "context": "buckets-10-1-2",
         "answer": "3 1/2",
         "accepted": [
@@ -7305,7 +7308,7 @@
           "FRAC-8.03/s2": "You worked the bracket 10 − (1 1/4 + 1 3/4) out first and got 7.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 7/2 in simplest form as 3 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -7405,7 +7408,7 @@
       },
       {
         "id": "FRAC-8.03/f14-01.2",
-        "prompt": "Imagine a tank holds 10 litres of water. A family uses 3 1/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 4 buckets.\na Answer: 5\nb How many litres go into each bucket?",
+        "prompt": "Imagine a tank holds 10 litres of water. A family uses 3 1/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 4 buckets.\na How many litres are left in the tank?\nAnswer: 5\nb How many litres go into each bucket?",
         "context": "buckets-10-3-4",
         "answer": "1 1/4",
         "accepted": [
@@ -7420,7 +7423,7 @@
           "FRAC-8.03/s2": "You worked the bracket 10 − (3 1/4 + 1 3/4) out first and got 5.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 5/4 in simplest form as 1 1/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 1/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -7486,7 +7489,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/4 + 1 3/4 out first and got 3.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 5/2 in simplest form as 2 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-ribbon",
         "numbers": [
@@ -7523,7 +7526,7 @@
       },
       {
         "id": "FRAC-8.03/f15-01.2",
-        "prompt": "Imagine Wanjiru has 5 1/2 m of ribbon. She uses 1 1/4 m for one gift and 1 3/4 m for another. The rest is cut into pieces of 1/4 m.\na Answer: 2 1/2\nb How many pieces can she cut from the rest?",
+        "prompt": "Imagine Wanjiru has 5 1/2 m of ribbon. She uses 1 1/4 m for one gift and 1 3/4 m for another. The rest is cut into pieces of 1/4 m.\na How much ribbon is left?\nAnswer: 2 1/2\nb How many pieces can she cut from the rest?",
         "context": "ribbon-gift-5-1-4-4",
         "answer": "10",
         "accepted": [
@@ -7609,7 +7612,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 1 1/4 out first and got 3.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 3/2 in simplest form as 1 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-ribbon",
         "numbers": [
@@ -7646,7 +7649,7 @@
       },
       {
         "id": "FRAC-8.03/f16-01.2",
-        "prompt": "Imagine Wanjiru has 4 1/2 m of ribbon. She uses 1 3/4 m for one gift and 1 1/4 m for another. The rest is cut into pieces of 1/2 m.\na Answer: 1 1/2\nb How many pieces can she cut from the rest?",
+        "prompt": "Imagine Wanjiru has 4 1/2 m of ribbon. She uses 1 3/4 m for one gift and 1 1/4 m for another. The rest is cut into pieces of 1/2 m.\na How much ribbon is left?\nAnswer: 1 1/2\nb How many pieces can she cut from the rest?",
         "context": "ribbon-gift-4-1-4-2",
         "answer": "3",
         "accepted": [
@@ -7732,7 +7735,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 3/4 + 1 3/4 out first and got 4 1/2.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 13/2 in simplest form as 6 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 6 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -7766,7 +7769,7 @@
       },
       {
         "id": "FRAC-8.03/f17-01.2",
-        "prompt": "Imagine a tank holds 11 litres of water. A family uses 2 3/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 4 buckets.\na Answer: 6 1/2\nb How many litres go into each bucket?",
+        "prompt": "Imagine a tank holds 11 litres of water. A family uses 2 3/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 4 buckets.\na How many litres are left in the tank?\nAnswer: 6 1/2\nb How many litres go into each bucket?",
         "context": "buckets-11-2-4",
         "answer": "1 5/8",
         "accepted": [
@@ -7781,7 +7784,7 @@
           "FRAC-8.03/s2": "You worked the bracket 11 − (2 3/4 + 1 3/4) out first and got 6 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 13/8 in simplest form as 1 5/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 5/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -7886,7 +7889,7 @@
       },
       {
         "id": "FRAC-8.03/f18-01.2",
-        "prompt": "Imagine Wanjiru has 6 1/2 m of ribbon. She uses 1 3/4 m for one gift and 1 3/4 m for another. The rest is cut into pieces of 1/4 m.\na Answer: 3\nb How many pieces can she cut from the rest?",
+        "prompt": "Imagine Wanjiru has 6 1/2 m of ribbon. She uses 1 3/4 m for one gift and 1 3/4 m for another. The rest is cut into pieces of 1/4 m.\na How much ribbon is left?\nAnswer: 3\nb How many pieces can she cut from the rest?",
         "context": "ribbon-gift-6-1-4-4",
         "answer": "12",
         "accepted": [
@@ -8004,7 +8007,7 @@
       },
       {
         "id": "FRAC-8.03/f19-01.2",
-        "prompt": "Imagine a tank holds 16 litres of water. A family uses 1 1/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 3 buckets.\na Answer: 13\nb How many litres go into each bucket?",
+        "prompt": "Imagine a tank holds 16 litres of water. A family uses 1 1/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 3 buckets.\na How many litres are left in the tank?\nAnswer: 13\nb How many litres go into each bucket?",
         "context": "buckets-16-1-3",
         "answer": "4 1/3",
         "accepted": [
@@ -8017,7 +8020,7 @@
           "FRAC-8.03/s2": "You worked the bracket 16 − (1 1/4 + 1 3/4) out first and got 13.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 13/3 in simplest form as 4 1/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 4 1/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -8083,7 +8086,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 1/4 + 1 1/4 out first and got 2 1/2.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 17/2 in simplest form as 8 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 8 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -8117,7 +8120,7 @@
       },
       {
         "id": "FRAC-8.03/f20-01.2",
-        "prompt": "Imagine a tank holds 11 litres of water. A family uses 1 1/4 litres for washing and 1 1/4 litres for cooking. The rest is shared equally into 4 buckets.\na Answer: 8 1/2\nb How many litres go into each bucket?",
+        "prompt": "Imagine a tank holds 11 litres of water. A family uses 1 1/4 litres for washing and 1 1/4 litres for cooking. The rest is shared equally into 4 buckets.\na How many litres are left in the tank?\nAnswer: 8 1/2\nb How many litres go into each bucket?",
         "context": "buckets-11-1-4",
         "answer": "2 1/8",
         "accepted": [
@@ -8132,7 +8135,7 @@
           "FRAC-8.03/s2": "You worked the bracket 11 − (1 1/4 + 1 1/4) out first and got 8 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 17/8 in simplest form as 2 1/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -8200,7 +8203,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 1 7/8 out first and got 3 5/8.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 15/8 in simplest form as 1 7/8, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 7/8, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-ribbon",
         "numbers": [
@@ -8237,7 +8240,7 @@
       },
       {
         "id": "FRAC-8.03/f21-01.2",
-        "prompt": "Imagine Wanjiru has 5 1/2 m of ribbon. She uses 1 3/4 m for one gift and 1 7/8 m for another. The rest is cut into pieces of 1/4 m.\na Answer: 1 7/8\nb How many pieces can she cut from the rest?",
+        "prompt": "Imagine Wanjiru has 5 1/2 m of ribbon. She uses 1 3/4 m for one gift and 1 7/8 m for another. The rest is cut into pieces of 1/4 m.\na How much ribbon is left?\nAnswer: 1 7/8\nb How many pieces can she cut from the rest?",
         "context": "ribbon-gift-5-1-8-4",
         "answer": "7 1/2",
         "accepted": [
@@ -8252,7 +8255,7 @@
           "FRAC-8.03/s2": "You worked the bracket 5 1/2 − (1 3/4 + 1 7/8) out first and got 1 7/8.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 15/2 in simplest form as 7 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 7 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-ribbon",
         "numbers": [
@@ -8357,7 +8360,7 @@
       },
       {
         "id": "FRAC-8.03/f22-01.2",
-        "prompt": "Imagine a tank holds 15 litres of water. A family uses 2 3/4 litres for washing and 1 1/4 litres for cooking. The rest is shared equally into 4 buckets.\na Answer: 11\nb How many litres go into each bucket?",
+        "prompt": "Imagine a tank holds 15 litres of water. A family uses 2 3/4 litres for washing and 1 1/4 litres for cooking. The rest is shared equally into 4 buckets.\na How many litres are left in the tank?\nAnswer: 11\nb How many litres go into each bucket?",
         "context": "buckets-15-2-4",
         "answer": "2 3/4",
         "accepted": [
@@ -8372,7 +8375,7 @@
           "FRAC-8.03/s2": "You worked the bracket 15 − (2 3/4 + 1 1/4) out first and got 11.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 11/4 in simplest form as 2 3/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 3/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -8438,7 +8441,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 1/4 + 1 3/4 out first and got 4.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 9/2 in simplest form as 4 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 4 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-rover",
         "numbers": [
@@ -8475,7 +8478,7 @@
       },
       {
         "id": "FRAC-8.03/f23-01.2",
-        "prompt": "Imagine a rover battery holds 8 1/2 hours of charge. One mission uses 2 1/4 hours and another uses 1 3/4 hours. The rest is shared equally among tools that each need 1/2 hours.\na Answer: 4 1/2\nb How many tools can share the charge that is left?",
+        "prompt": "Imagine a rover battery holds 8 1/2 hours of charge. One mission uses 2 1/4 hours and another uses 1 3/4 hours. The rest is shared equally among tools that each need 1/2 hours.\na How many hours of charge are left?\nAnswer: 4 1/2\nb How many tools can share the charge that is left?",
         "context": "rover-bat-8-2-2",
         "answer": "9",
         "accepted": [
@@ -8599,7 +8602,7 @@
       },
       {
         "id": "FRAC-8.03/f24-01.2",
-        "prompt": "Imagine a farmer has 7 1/2 hectares. He plants maize on 2 3/4 hectares and beans on 1 3/4 hectares. The rest is divided into plots of 1 3/4 hectares each.\na Answer: 3\nb Hence find how many plots the farmer makes.",
+        "prompt": "Imagine a farmer has 7 1/2 hectares. He plants maize on 2 3/4 hectares and beans on 1 3/4 hectares. The rest is divided into plots of 1 3/4 hectares each.\na Find the area of land left.\nAnswer: 3\nb Hence find how many plots the farmer makes.",
         "context": "farmer-7-2-1-4",
         "answer": "1 5/7",
         "accepted": [
@@ -8612,7 +8615,7 @@
           "FRAC-8.03/s2": "You worked the bracket 7 1/2 − (2 3/4 + 1 3/4) out first and got 3.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 12/7 in simplest form as 1 5/7, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 5/7, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-farmer",
         "numbers": [
@@ -8682,7 +8685,7 @@
           "FRAC-8.03/s2": "You worked the bracket 3 1/4 + 1 3/4 out first and got 5.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 7/2 in simplest form as 3 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-farmer",
         "numbers": [
@@ -8720,7 +8723,7 @@
       },
       {
         "id": "FRAC-8.03/f25-01.2",
-        "prompt": "Imagine a farmer has 8 1/2 hectares. He plants maize on 3 1/4 hectares and beans on 1 3/4 hectares. The rest is divided into plots of 1 1/2 hectares each.\na Answer: 3 1/2\nb Hence find how many plots the farmer makes.",
+        "prompt": "Imagine a farmer has 8 1/2 hectares. He plants maize on 3 1/4 hectares and beans on 1 3/4 hectares. The rest is divided into plots of 1 1/2 hectares each.\na Find the area of land left.\nAnswer: 3 1/2\nb Hence find how many plots the farmer makes.",
         "context": "farmer-8-3-1-2",
         "answer": "2 1/3",
         "accepted": [
@@ -8733,7 +8736,7 @@
           "FRAC-8.03/s2": "You worked the bracket 8 1/2 − (3 1/4 + 1 3/4) out first and got 3 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 7/3 in simplest form as 2 1/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-farmer",
         "numbers": [
@@ -8805,7 +8808,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 3/4 + 1 1/4 out first and got 4.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 7/2 in simplest form as 3 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 3 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-rover",
         "numbers": [
@@ -8842,7 +8845,7 @@
       },
       {
         "id": "FRAC-8.03/f26-01.2",
-        "prompt": "Imagine a rover battery holds 7 1/2 hours of charge. One mission uses 2 3/4 hours and another uses 1 1/4 hours. The rest is shared equally among tools that each need 1/4 hours.\na Answer: 3 1/2\nb How many tools can share the charge that is left?",
+        "prompt": "Imagine a rover battery holds 7 1/2 hours of charge. One mission uses 2 3/4 hours and another uses 1 1/4 hours. The rest is shared equally among tools that each need 1/4 hours.\na How many hours of charge are left?\nAnswer: 3 1/2\nb How many tools can share the charge that is left?",
         "context": "rover-bat-7-2-4",
         "answer": "14",
         "accepted": [
@@ -8928,7 +8931,7 @@
           "FRAC-8.03/s2": "You worked the bracket 3 1/4 + 1 3/4 out first and got 5.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 5/2 in simplest form as 2 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-farmer",
         "numbers": [
@@ -8966,7 +8969,7 @@
       },
       {
         "id": "FRAC-8.03/f27-01.2",
-        "prompt": "Imagine a farmer has 7 1/2 hectares. He plants maize on 3 1/4 hectares and beans on 1 3/4 hectares. The rest is divided into plots of 1 1/2 hectares each.\na Answer: 2 1/2\nb Hence find how many plots the farmer makes.",
+        "prompt": "Imagine a farmer has 7 1/2 hectares. He plants maize on 3 1/4 hectares and beans on 1 3/4 hectares. The rest is divided into plots of 1 1/2 hectares each.\na Find the area of land left.\nAnswer: 2 1/2\nb Hence find how many plots the farmer makes.",
         "context": "farmer-7-3-1-2",
         "answer": "1 2/3",
         "accepted": [
@@ -8979,7 +8982,7 @@
           "FRAC-8.03/s2": "You worked the bracket 7 1/2 − (3 1/4 + 1 3/4) out first and got 2 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 5/3 in simplest form as 1 2/3, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 1 2/3, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-farmer",
         "numbers": [
@@ -9051,7 +9054,7 @@
           "FRAC-8.03/s2": "You worked the bracket 2 1/4 + 1 3/4 out first and got 4.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 5/2 in simplest form as 2 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-rover",
         "numbers": [
@@ -9088,7 +9091,7 @@
       },
       {
         "id": "FRAC-8.03/f28-01.2",
-        "prompt": "Imagine a rover battery holds 6 1/2 hours of charge. One mission uses 2 1/4 hours and another uses 1 3/4 hours. The rest is shared equally among tools that each need 1/2 hours.\na Answer: 2 1/2\nb How many tools can share the charge that is left?",
+        "prompt": "Imagine a rover battery holds 6 1/2 hours of charge. One mission uses 2 1/4 hours and another uses 1 3/4 hours. The rest is shared equally among tools that each need 1/2 hours.\na How many hours of charge are left?\nAnswer: 2 1/2\nb How many tools can share the charge that is left?",
         "context": "rover-bat-6-2-2",
         "answer": "5",
         "accepted": [
@@ -9208,7 +9211,7 @@
       },
       {
         "id": "FRAC-8.03/f29-01.2",
-        "prompt": "Imagine a tank holds 13 litres of water. A family uses 3 1/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 2 buckets.\na Answer: 8\nb How many litres go into each bucket?",
+        "prompt": "Imagine a tank holds 13 litres of water. A family uses 3 1/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 2 buckets.\na How many litres are left in the tank?\nAnswer: 8\nb How many litres go into each bucket?",
         "context": "buckets-13-3-2",
         "answer": "4",
         "accepted": [
@@ -9326,7 +9329,7 @@
       },
       {
         "id": "FRAC-8.03/f30-01.2",
-        "prompt": "Imagine Wanjiru has 4 1/2 m of ribbon. She uses 1 3/4 m for one gift and 1 3/4 m for another. The rest is cut into pieces of 1/2 m.\na Answer: 1\nb How many pieces can she cut from the rest?",
+        "prompt": "Imagine Wanjiru has 4 1/2 m of ribbon. She uses 1 3/4 m for one gift and 1 3/4 m for another. The rest is cut into pieces of 1/2 m.\na How much ribbon is left?\nAnswer: 1\nb How many pieces can she cut from the rest?",
         "context": "ribbon-gift-4-1-4-2",
         "answer": "2",
         "accepted": [
@@ -9402,7 +9405,7 @@
           "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 1 3/4 out first and got 3 1/2.",
           "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
           "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-          "FRAC-8.03/s5": "You wrote 23/2 in simplest form as 11 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 11 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -9436,7 +9439,7 @@
       },
       {
         "id": "FRAC-8.03/f33-01.2",
-        "prompt": "Imagine a tank holds 15 litres of water. A family uses 1 3/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 2 buckets.\na Answer: 11 1/2\nb How many litres go into each bucket?",
+        "prompt": "Imagine a tank holds 15 litres of water. A family uses 1 3/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 2 buckets.\na How many litres are left in the tank?\nAnswer: 11 1/2\nb How many litres go into each bucket?",
         "context": "buckets-15-1-2",
         "answer": "5 3/4",
         "accepted": [
@@ -9451,7 +9454,7 @@
           "FRAC-8.03/s2": "You worked the bracket 15 − (1 3/4 + 1 3/4) out first and got 11 1/2.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 23/4 in simplest form as 5 3/4, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 5 3/4, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [
@@ -9553,7 +9556,7 @@
       },
       {
         "id": "FRAC-8.03/f35-01.2",
-        "prompt": "Imagine a tank holds 14 litres of water. A family uses 2 1/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 4 buckets.\na Answer: 10\nb How many litres go into each bucket?",
+        "prompt": "Imagine a tank holds 14 litres of water. A family uses 2 1/4 litres for washing and 1 3/4 litres for cooking. The rest is shared equally into 4 buckets.\na How many litres are left in the tank?\nAnswer: 10\nb How many litres go into each bucket?",
         "context": "buckets-14-2-4",
         "answer": "2 1/2",
         "accepted": [
@@ -9568,7 +9571,7 @@
           "FRAC-8.03/s2": "You worked the bracket 14 − (2 1/4 + 1 3/4) out first and got 10.",
           "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
           "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-          "FRAC-8.03/s5": "You wrote 5/2 in simplest form as 2 1/2, with the units put back."
+          "FRAC-8.03/s5": "In simplest form the answer is 2 1/2, with the units put back."
         },
         "templateId": "FRAC-8.03/t-exam-buckets",
         "numbers": [

@@ -42,7 +42,9 @@ const recipWhy = (op) => {
   const asMixed = up.n > up.d ? `, which is ${mixedTxt(up)}` : '';
   return {
     ...(isMixed(op) ? { [S(1)]: `You changed ${show(op)} into ${topOf(op)}/${op.d} before flipping it.` } : {}),
-    [S(2)]: `You flipped ${topOf(op)}/${op.d} the right way up: ${flipped(op)}${asMixed}.`,
+    [S(2)]: isMixed(op)
+      ? `${show(op)} = ${topOf(op)}/${op.d}. Flip it the right way up: ${flipped(op)}${asMixed}.`
+      : `You flipped ${topOf(op)}/${op.d} the right way up: ${flipped(op)}${asMixed}.`,
   };
 };
 // A number written as an improper fraction: whole × bottom, then add the top (s1).

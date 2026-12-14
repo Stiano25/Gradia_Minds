@@ -29,7 +29,7 @@ function missingPart(mask, k, extra = {}) {
     [S(1)]: `You added the digits you can see: ${visTxt(mask)} = ${vis}.`,
     [S(4)]: `The digit sum has to reach ${target}, so ■ = ${target} - ${vis} = ${A}.`,
   };
-  why[k === 9 ? S(3) : S(2)] = `The digit sum ${target} is in the ${k} times table, so ${fmt(fill(mask, A))} divides by ${k}.`;
+  why[k === 9 ? S(3) : S(2)] = `The digits of ${fmt(fill(mask, A))} add to ${target}, which is in the ${k} times table.`;
   const wrong = [dm(2, k), dm(3, target), dB(4, vis - k)];
   if (k === 9) wrong.push(dm(1, ints(0, 9).find((d) => (vis + d) % 3 === 0)));
   return {

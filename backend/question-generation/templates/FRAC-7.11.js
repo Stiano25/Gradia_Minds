@@ -15,15 +15,15 @@ function divMix(a, b, prompt, extra = {}) {
   const L = lcm2(a.d, b.d);
   const check = rat((top(a) * L) / a.d, (top(b) * L) / b.d);
   const why = {
-    [S(1)]: `You wrote both numbers as improper fractions: ${top(a)}/${a.d} and ${top(b)}/${b.d}.`,
-    [S(2)]: `You kept ${top(a)}/${a.d}, flipped ${top(b)}/${b.d} to ${b.d}/${top(b)}, and made it a times.`,
+    [S(1)]: `As improper fractions: ${[a, b].map((o) => (show(o) === `${top(o)}/${o.d}` ? show(o) : `${show(o)} = ${top(o)}/${o.d}`)).join(' and ')}.`,
+    [S(2)]: `${show(a) === `${top(a)}/${a.d}` ? '' : `${show(a)} = ${top(a)}/${a.d}. `}Keep ${top(a)}/${a.d}, flip ${show(b)} to ${b.d}/${top(b)}, and multiply.`,
     [S(3)]: `You cancelled, then multiplied the tops and the bottoms.`,
     [S(4)]:
       ans.d === 1
         ? `Your answer came out as the whole number ${pair(ans)}, so no mixed number was needed.`
         : ans.n < ans.d
           ? `Your answer ${pair(ans)} is less than 1, so it stays a fraction.`
-          : `You turned ${pair(ans)} back into the mixed number ${mixedTxt(ans)}.`,
+          : `${show(a)} ÷ ${show(b)} = ${pair(ans)}, which is the mixed number ${mixedTxt(ans)}.`,
   };
   const cands = [
     // split the mixed numbers into whole parts and fraction parts

@@ -23,8 +23,8 @@ const whyPos = (s, d) => {
   const ans = pos(s, d);
   const big = Math.max(s, d), small = Math.min(s, d);
   const out = { [S(2)]: `You took the smaller amount from the bigger: ${big} − ${small} = ${big - small}.` };
-  if (ans < 0) out[S(3)] = `It was below zero, so you gave that size a minus sign: ${mn(ans)}.`;
-  else if (ans > 0) out[S(3)] = `It was above zero, so that size kept a plus sign: ${ans}.`;
+  if (ans < 0) out[S(3)] = `It was below zero, so you gave the number a minus sign: ${mn(ans)}.`;
+  else if (ans > 0) out[S(3)] = `It was above zero, so the number kept a plus sign: ${ans}.`;
   return out;
 };
 

@@ -5251,7 +5251,7 @@
       },
       {
         "id": "POW-7.01/f1-01.2",
-        "prompt": "A square board 14 cm by 14 cm is cut from a square board 28 cm by 28 cm.\n(a) Answer: 196\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 14 cm by 14 cm is cut from a square board 28 cm by 28 cm.\n(a) Work out the area of the small board in cm^2.\nAnswer: 196\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "784",
         "accepted": [
@@ -5303,7 +5303,7 @@
       },
       {
         "id": "POW-7.01/f1-01.3",
-        "prompt": "A square board 14 cm by 14 cm is cut from a square board 28 cm by 28 cm.\n(a) Answer: 196\n(b) Answer: 784\n(c) How many small boards of this size fit on the big board?",
+        "prompt": "A square board 14 cm by 14 cm is cut from a square board 28 cm by 28 cm.\n(a) Work out the area of the small board in cm^2.\nAnswer: 196\n(b) Work out the area of the big board in cm^2.\nAnswer: 784\n(c) How many small boards of this size fit on the big board?",
         "context": "board-cut",
         "answer": "4",
         "accepted": [
@@ -5405,7 +5405,7 @@
       },
       {
         "id": "POW-7.01/f2-01.2",
-        "prompt": "A square board 13 cm by 13 cm is cut from a square board 26 cm by 26 cm.\n(a) Answer: 169\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 13 cm by 13 cm is cut from a square board 26 cm by 26 cm.\n(a) Work out the area of the small board in cm^2.\nAnswer: 169\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "676",
         "accepted": [
@@ -5457,7 +5457,7 @@
       },
       {
         "id": "POW-7.01/f2-01.3",
-        "prompt": "A square board 13 cm by 13 cm is cut from a square board 26 cm by 26 cm.\n(a) Answer: 169\n(b) Answer: 676\n(c) How many small boards of this size fit on the big board?",
+        "prompt": "A square board 13 cm by 13 cm is cut from a square board 26 cm by 26 cm.\n(a) Work out the area of the small board in cm^2.\nAnswer: 169\n(b) Work out the area of the big board in cm^2.\nAnswer: 676\n(c) How many small boards of this size fit on the big board?",
         "context": "board-cut",
         "answer": "4",
         "accepted": [
@@ -5557,7 +5557,7 @@
       },
       {
         "id": "POW-7.01/f3-01.2",
-        "prompt": "A square floor has sides of 16 m.\n(a) Answer: 256\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square floor has sides of 16 m.\n(a) Work out 16^2.\nAnswer: 256\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
         "context": "floor-polish",
         "answer": "256",
         "accepted": [
@@ -5605,7 +5605,7 @@
       },
       {
         "id": "POW-7.01/f3-01.3",
-        "prompt": "A square floor has sides of 16 m.\n(a) Answer: 256\n(b) Answer: 256\n(c) Floor polish costs KSh 25 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 16 m.\n(a) Work out 16^2.\nAnswer: 256\n(b) Find the area of the floor in m^2.\nAnswer: 256\n(c) Floor polish costs KSh 25 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "6400",
         "accepted": [
@@ -5705,7 +5705,7 @@
       },
       {
         "id": "POW-7.01/f4-01.2",
-        "prompt": "A square board 6 cm by 6 cm is cut from a square board 12 cm by 12 cm.\n(a) Answer: 36\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 6 cm by 6 cm is cut from a square board 12 cm by 12 cm.\n(a) Work out the area of the small board in cm^2.\nAnswer: 36\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "144",
         "accepted": [
@@ -5757,7 +5757,7 @@
       },
       {
         "id": "POW-7.01/f4-01.3",
-        "prompt": "A square board 6 cm by 6 cm is cut from a square board 12 cm by 12 cm.\n(a) Answer: 36\n(b) Answer: 144\n(c) How many small boards of this size fit on the big board?",
+        "prompt": "A square board 6 cm by 6 cm is cut from a square board 12 cm by 12 cm.\n(a) Work out the area of the small board in cm^2.\nAnswer: 36\n(b) Work out the area of the big board in cm^2.\nAnswer: 144\n(c) How many small boards of this size fit on the big board?",
         "context": "board-cut",
         "answer": "4",
         "accepted": [
@@ -5808,7 +5808,7 @@
       },
       {
         "id": "POW-7.01/f5-01.3",
-        "prompt": "A square floor has sides of 16 m.\n(a) Answer: 256\n(b) Answer: 256\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 16 m.\n(a) Work out 16^2.\nAnswer: 256\n(b) Find the area of the floor in m^2.\nAnswer: 256\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "5120",
         "accepted": [
@@ -5905,7 +5905,7 @@
       },
       {
         "id": "POW-7.01/f6-01.2",
-        "prompt": "(a) Answer: 100\n(b) Work out 12^2.",
+        "prompt": "(a) Work out 10^2.\nAnswer: 100\n(b) Work out 12^2.",
         "context": null,
         "answer": "144",
         "accepted": [
@@ -5954,7 +5954,7 @@
       },
       {
         "id": "POW-7.01/f6-01.3",
-        "prompt": "(a) Answer: 100\n(b) Answer: 144\n(c) How many more is 12^2 than 10^2?",
+        "prompt": "(a) Work out 10^2.\nAnswer: 100\n(b) Work out 12^2.\nAnswer: 144\n(c) How many more is 12^2 than 10^2?",
         "context": null,
         "answer": "44",
         "accepted": [
@@ -6056,7 +6056,7 @@
       },
       {
         "id": "POW-7.01/f7-01.2",
-        "prompt": "A square board 7 cm by 7 cm is cut from a square board 14 cm by 14 cm.\n(a) Answer: 49\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 7 cm by 7 cm is cut from a square board 14 cm by 14 cm.\n(a) Work out the area of the small board in cm^2.\nAnswer: 49\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "196",
         "accepted": [
@@ -6108,7 +6108,7 @@
       },
       {
         "id": "POW-7.01/f7-01.3",
-        "prompt": "A square board 7 cm by 7 cm is cut from a square board 14 cm by 14 cm.\n(a) Answer: 49\n(b) Answer: 196\n(c) How many small boards of this size fit on the big board?",
+        "prompt": "A square board 7 cm by 7 cm is cut from a square board 14 cm by 14 cm.\n(a) Work out the area of the small board in cm^2.\nAnswer: 49\n(b) Work out the area of the big board in cm^2.\nAnswer: 196\n(c) How many small boards of this size fit on the big board?",
         "context": "board-cut",
         "answer": "4",
         "accepted": [
@@ -6211,7 +6211,7 @@
       },
       {
         "id": "POW-7.01/f8-01.2",
-        "prompt": "A square maize plot has sides of 25 m.\n(a) Answer: 900\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square maize plot has sides of 25 m.\n(a) Estimate the area by working out 30^2, where 30 is 25 rounded to the nearest 10.\nAnswer: 900\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
         "context": "maize-plot",
         "answer": "625",
         "accepted": [
@@ -6260,7 +6260,7 @@
       },
       {
         "id": "POW-7.01/f8-01.3",
-        "prompt": "A square maize plot has sides of 25 m.\n(a) Answer: 900\n(b) Answer: 625\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 25 m.\n(a) Estimate the area by working out 30^2, where 30 is 25 rounded to the nearest 10.\nAnswer: 900\n(b) Now work out the exact area in m^2.\nAnswer: 625\n(c) How much bigger is the exact area than your estimate?",
         "context": "maize-plot",
         "answer": "-275",
         "accepted": [
@@ -6358,7 +6358,7 @@
       },
       {
         "id": "POW-7.01/f9-01.2",
-        "prompt": "(a) Answer: 25\n(b) Work out 10^2.",
+        "prompt": "(a) Work out 5^2.\nAnswer: 25\n(b) Work out 10^2.",
         "context": null,
         "answer": "100",
         "accepted": [
@@ -6407,7 +6407,7 @@
       },
       {
         "id": "POW-7.01/f9-01.3",
-        "prompt": "(a) Answer: 25\n(b) Answer: 100\n(c) How many more is 10^2 than 5^2?",
+        "prompt": "(a) Work out 5^2.\nAnswer: 25\n(b) Work out 10^2.\nAnswer: 100\n(c) How many more is 10^2 than 5^2?",
         "context": null,
         "answer": "75",
         "accepted": [
@@ -6458,7 +6458,7 @@
       },
       {
         "id": "POW-7.01/f10-01.2",
-        "prompt": "(a) Answer: 100\n(b) Work out 15^2.",
+        "prompt": "(a) Work out 10^2.\nAnswer: 100\n(b) Work out 15^2.",
         "context": null,
         "answer": "225",
         "accepted": [
@@ -6507,7 +6507,7 @@
       },
       {
         "id": "POW-7.01/f10-01.3",
-        "prompt": "(a) Answer: 100\n(b) Answer: 225\n(c) How many more is 15^2 than 10^2?",
+        "prompt": "(a) Work out 10^2.\nAnswer: 100\n(b) Work out 15^2.\nAnswer: 225\n(c) How many more is 15^2 than 10^2?",
         "context": null,
         "answer": "125",
         "accepted": [
@@ -6610,7 +6610,7 @@
       },
       {
         "id": "POW-7.01/f11-01.2",
-        "prompt": "A square maize plot has sides of 36 m.\n(a) Answer: 1600\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square maize plot has sides of 36 m.\n(a) Estimate the area by working out 40^2, where 40 is 36 rounded to the nearest 10.\nAnswer: 1600\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
         "context": "maize-plot",
         "answer": "1296",
         "accepted": [
@@ -6659,7 +6659,7 @@
       },
       {
         "id": "POW-7.01/f11-01.3",
-        "prompt": "A square maize plot has sides of 36 m.\n(a) Answer: 1600\n(b) Answer: 1296\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 36 m.\n(a) Estimate the area by working out 40^2, where 40 is 36 rounded to the nearest 10.\nAnswer: 1600\n(b) Now work out the exact area in m^2.\nAnswer: 1296\n(c) How much bigger is the exact area than your estimate?",
         "context": "maize-plot",
         "answer": "-304",
         "accepted": [
@@ -6758,7 +6758,7 @@
       },
       {
         "id": "POW-7.01/f12-01.2",
-        "prompt": "A square floor has sides of 11 m.\n(a) Answer: 121\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square floor has sides of 11 m.\n(a) Work out 11^2.\nAnswer: 121\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
         "context": "floor-polish",
         "answer": "121",
         "accepted": [
@@ -6806,7 +6806,7 @@
       },
       {
         "id": "POW-7.01/f12-01.3",
-        "prompt": "A square floor has sides of 11 m.\n(a) Answer: 121\n(b) Answer: 121\n(c) Floor polish costs KSh 10 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 11 m.\n(a) Work out 11^2.\nAnswer: 121\n(b) Find the area of the floor in m^2.\nAnswer: 121\n(c) Floor polish costs KSh 10 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "1210",
         "accepted": [
@@ -6855,7 +6855,7 @@
       },
       {
         "id": "POW-7.01/f13-01.3",
-        "prompt": "A square floor has sides of 16 m.\n(a) Answer: 256\n(b) Answer: 256\n(c) Floor polish costs KSh 5 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 16 m.\n(a) Work out 16^2.\nAnswer: 256\n(b) Find the area of the floor in m^2.\nAnswer: 256\n(c) Floor polish costs KSh 5 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "1280",
         "accepted": [
@@ -6953,7 +6953,7 @@
       },
       {
         "id": "POW-7.01/f14-01.2",
-        "prompt": "A square floor has sides of 15 m.\n(a) Answer: 225\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square floor has sides of 15 m.\n(a) Work out 15^2.\nAnswer: 225\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
         "context": "floor-polish",
         "answer": "225",
         "accepted": [
@@ -7001,7 +7001,7 @@
       },
       {
         "id": "POW-7.01/f14-01.3",
-        "prompt": "A square floor has sides of 15 m.\n(a) Answer: 225\n(b) Answer: 225\n(c) Floor polish costs KSh 10 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 15 m.\n(a) Work out 15^2.\nAnswer: 225\n(b) Find the area of the floor in m^2.\nAnswer: 225\n(c) Floor polish costs KSh 10 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "2250",
         "accepted": [
@@ -7050,7 +7050,7 @@
       },
       {
         "id": "POW-7.01/f16-01.3",
-        "prompt": "A square floor has sides of 11 m.\n(a) Answer: 121\n(b) Answer: 121\n(c) Floor polish costs KSh 5 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 11 m.\n(a) Work out 11^2.\nAnswer: 121\n(b) Find the area of the floor in m^2.\nAnswer: 121\n(c) Floor polish costs KSh 5 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "605",
         "accepted": [
@@ -7151,7 +7151,7 @@
       },
       {
         "id": "POW-7.01/f17-01.2",
-        "prompt": "A square maize plot has sides of 35 m.\n(a) Answer: 1600\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square maize plot has sides of 35 m.\n(a) Estimate the area by working out 40^2, where 40 is 35 rounded to the nearest 10.\nAnswer: 1600\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
         "context": "maize-plot",
         "answer": "1225",
         "accepted": [
@@ -7200,7 +7200,7 @@
       },
       {
         "id": "POW-7.01/f17-01.3",
-        "prompt": "A square maize plot has sides of 35 m.\n(a) Answer: 1600\n(b) Answer: 1225\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 35 m.\n(a) Estimate the area by working out 40^2, where 40 is 35 rounded to the nearest 10.\nAnswer: 1600\n(b) Now work out the exact area in m^2.\nAnswer: 1225\n(c) How much bigger is the exact area than your estimate?",
         "context": "maize-plot",
         "answer": "-375",
         "accepted": [
@@ -7299,7 +7299,7 @@
       },
       {
         "id": "POW-7.01/f19-01.2",
-        "prompt": "A square floor has sides of 14 m.\n(a) Answer: 196\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square floor has sides of 14 m.\n(a) Work out 14^2.\nAnswer: 196\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
         "context": "floor-polish",
         "answer": "196",
         "accepted": [
@@ -7347,7 +7347,7 @@
       },
       {
         "id": "POW-7.01/f19-01.3",
-        "prompt": "A square floor has sides of 14 m.\n(a) Answer: 196\n(b) Answer: 196\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 14 m.\n(a) Work out 14^2.\nAnswer: 196\n(b) Find the area of the floor in m^2.\nAnswer: 196\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "3920",
         "accepted": [
@@ -7444,7 +7444,7 @@
       },
       {
         "id": "POW-7.01/f20-01.2",
-        "prompt": "(a) Answer: 81\n(b) Work out 13^2.",
+        "prompt": "(a) Work out 9^2.\nAnswer: 81\n(b) Work out 13^2.",
         "context": null,
         "answer": "169",
         "accepted": [
@@ -7493,7 +7493,7 @@
       },
       {
         "id": "POW-7.01/f20-01.3",
-        "prompt": "(a) Answer: 81\n(b) Answer: 169\n(c) How many more is 13^2 than 9^2?",
+        "prompt": "(a) Work out 9^2.\nAnswer: 81\n(b) Work out 13^2.\nAnswer: 169\n(c) How many more is 13^2 than 9^2?",
         "context": null,
         "answer": "88",
         "accepted": [
@@ -7595,7 +7595,7 @@
       },
       {
         "id": "POW-7.01/f21-01.2",
-        "prompt": "A square board 12 cm by 12 cm is cut from a square board 24 cm by 24 cm.\n(a) Answer: 144\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 12 cm by 12 cm is cut from a square board 24 cm by 24 cm.\n(a) Work out the area of the small board in cm^2.\nAnswer: 144\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "576",
         "accepted": [
@@ -7647,7 +7647,7 @@
       },
       {
         "id": "POW-7.01/f21-01.3",
-        "prompt": "A square board 12 cm by 12 cm is cut from a square board 24 cm by 24 cm.\n(a) Answer: 144\n(b) Answer: 576\n(c) How many small boards of this size fit on the big board?",
+        "prompt": "A square board 12 cm by 12 cm is cut from a square board 24 cm by 24 cm.\n(a) Work out the area of the small board in cm^2.\nAnswer: 144\n(b) Work out the area of the big board in cm^2.\nAnswer: 576\n(c) How many small boards of this size fit on the big board?",
         "context": "board-cut",
         "answer": "4",
         "accepted": [
@@ -7749,7 +7749,7 @@
       },
       {
         "id": "POW-7.01/f23-01.2",
-        "prompt": "A square board 8 cm by 8 cm is cut from a square board 16 cm by 16 cm.\n(a) Answer: 64\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 8 cm by 8 cm is cut from a square board 16 cm by 16 cm.\n(a) Work out the area of the small board in cm^2.\nAnswer: 64\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "256",
         "accepted": [
@@ -7801,7 +7801,7 @@
       },
       {
         "id": "POW-7.01/f23-01.3",
-        "prompt": "A square board 8 cm by 8 cm is cut from a square board 16 cm by 16 cm.\n(a) Answer: 64\n(b) Answer: 256\n(c) How many small boards of this size fit on the big board?",
+        "prompt": "A square board 8 cm by 8 cm is cut from a square board 16 cm by 16 cm.\n(a) Work out the area of the small board in cm^2.\nAnswer: 64\n(b) Work out the area of the big board in cm^2.\nAnswer: 256\n(c) How many small boards of this size fit on the big board?",
         "context": "board-cut",
         "answer": "4",
         "accepted": [
@@ -7852,7 +7852,7 @@
       },
       {
         "id": "POW-7.01/f24-01.3",
-        "prompt": "A square floor has sides of 14 m.\n(a) Answer: 196\n(b) Answer: 196\n(c) Floor polish costs KSh 25 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 14 m.\n(a) Work out 14^2.\nAnswer: 196\n(b) Find the area of the floor in m^2.\nAnswer: 196\n(c) Floor polish costs KSh 25 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "4900",
         "accepted": [
@@ -7949,7 +7949,7 @@
       },
       {
         "id": "POW-7.01/f26-01.2",
-        "prompt": "(a) Answer: 49\n(b) Work out 12^2.",
+        "prompt": "(a) Work out 7^2.\nAnswer: 49\n(b) Work out 12^2.",
         "context": null,
         "answer": "144",
         "accepted": [
@@ -7998,7 +7998,7 @@
       },
       {
         "id": "POW-7.01/f26-01.3",
-        "prompt": "(a) Answer: 49\n(b) Answer: 144\n(c) How many more is 12^2 than 7^2?",
+        "prompt": "(a) Work out 7^2.\nAnswer: 49\n(b) Work out 12^2.\nAnswer: 144\n(c) How many more is 12^2 than 7^2?",
         "context": null,
         "answer": "95",
         "accepted": [
@@ -8049,7 +8049,7 @@
       },
       {
         "id": "POW-7.01/f29-01.3",
-        "prompt": "A square floor has sides of 15 m.\n(a) Answer: 225\n(b) Answer: 225\n(c) Floor polish costs KSh 25 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 15 m.\n(a) Work out 15^2.\nAnswer: 225\n(b) Find the area of the floor in m^2.\nAnswer: 225\n(c) Floor polish costs KSh 25 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "5625",
         "accepted": [
@@ -8150,7 +8150,7 @@
       },
       {
         "id": "POW-7.01/f31-01.2",
-        "prompt": "A square maize plot has sides of 34 m.\n(a) Answer: 900\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square maize plot has sides of 34 m.\n(a) Estimate the area by working out 30^2, where 30 is 34 rounded to the nearest 10.\nAnswer: 900\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
         "context": "maize-plot",
         "answer": "1156",
         "accepted": [

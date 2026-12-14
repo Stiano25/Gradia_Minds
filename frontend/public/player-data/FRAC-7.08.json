@@ -158,8 +158,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/3 × 1/3 = 1/9.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 9 share no factor, so 1/9 is already simplest."
+          "FRAC-7.08/s3": "1/3 ÷ 3 = 1/3 × 1/3 = 1/9.",
+          "FRAC-7.08/s4": "1/3 ÷ 3 = 1/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-unit",
         "numbers": [
@@ -208,8 +208,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/5 = 1/10.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 10 share no factor, so 1/10 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 5 = 1/2 × 1/5 = 1/10.",
+          "FRAC-7.08/s4": "1/2 ÷ 5 = 1/10. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -266,8 +266,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/3 = 3/12.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 12 share no factor, so 1/4 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 3 = 3/4 × 1/3 = 3/12.",
+          "FRAC-7.08/s4": "3/4 ÷ 3 = 1/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -322,8 +322,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/3 = 1/6.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 6 share no factor, so 1/6 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 3 = 1/2 × 1/3 = 1/6.",
+          "FRAC-7.08/s4": "1/2 ÷ 3 = 1/6. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -378,8 +378,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/5 = 2/15.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 15 share no factor, so 2/15 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 5 = 2/3 × 1/5 = 2/15.",
+          "FRAC-7.08/s4": "2/3 ÷ 5 = 2/15. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -434,8 +434,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/6 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/6 × 1/3 = 1/18.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 18 share no factor, so 1/18 is already simplest."
+          "FRAC-7.08/s3": "1/6 ÷ 3 = 1/6 × 1/3 = 1/18.",
+          "FRAC-7.08/s4": "1/6 ÷ 3 = 1/18. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -492,8 +492,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/2 = 1/8.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 8 share no factor, so 1/8 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 2 = 1/4 × 1/2 = 1/8.",
+          "FRAC-7.08/s4": "1/4 ÷ 2 = 1/8. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-unit",
         "numbers": [
@@ -540,8 +540,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/3 = 1/12.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 12 share no factor, so 1/12 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 3 = 1/4 × 1/3 = 1/12.",
+          "FRAC-7.08/s4": "1/4 ÷ 3 = 1/12. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -596,8 +596,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/6 = 2/18.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 18 share no factor, so 1/9 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 6 = 2/3 × 1/6 = 2/18.",
+          "FRAC-7.08/s4": "2/3 ÷ 6 = 1/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -654,8 +654,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/5 × 1/2 = 1/10.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 10 share no factor, so 1/10 is already simplest."
+          "FRAC-7.08/s3": "1/5 ÷ 2 = 1/5 × 1/2 = 1/10.",
+          "FRAC-7.08/s4": "1/5 ÷ 2 = 1/10. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-unit",
         "numbers": [
@@ -712,8 +712,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/5 = 1/20.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 20 share no factor, so 1/20 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 5 = 1/4 × 1/5 = 1/20.",
+          "FRAC-7.08/s4": "1/4 ÷ 5 = 1/20. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -770,8 +770,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/5 × 1/3 = 3/15.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 15 share no factor, so 1/5 is already simplest."
+          "FRAC-7.08/s3": "3/5 ÷ 3 = 3/5 × 1/3 = 3/15.",
+          "FRAC-7.08/s4": "3/5 ÷ 3 = 1/5. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -828,8 +828,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/5 × 1/2 = 1/10.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 10 share no factor, so 1/10 is already simplest."
+          "FRAC-7.08/s3": "1/5 ÷ 2 = 1/5 × 1/2 = 1/10.",
+          "FRAC-7.08/s4": "1/5 ÷ 2 = 1/10. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -884,8 +884,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/3 × 1/6 = 1/18.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 18 share no factor, so 1/18 is already simplest."
+          "FRAC-7.08/s3": "1/3 ÷ 6 = 1/3 × 1/6 = 1/18.",
+          "FRAC-7.08/s4": "1/3 ÷ 6 = 1/18. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -940,8 +940,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/3 × 1/3 = 1/9.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 9 share no factor, so 1/9 is already simplest."
+          "FRAC-7.08/s3": "1/3 ÷ 3 = 1/3 × 1/3 = 1/9.",
+          "FRAC-7.08/s4": "1/3 ÷ 3 = 1/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -988,8 +988,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/5 × 1/3 = 1/15.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 15 share no factor, so 1/15 is already simplest."
+          "FRAC-7.08/s3": "1/5 ÷ 3 = 1/5 × 1/3 = 1/15.",
+          "FRAC-7.08/s4": "1/5 ÷ 3 = 1/15. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-unit",
         "numbers": [
@@ -1044,8 +1044,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/4 = 2/12.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 12 share no factor, so 1/6 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 4 = 2/3 × 1/4 = 2/12.",
+          "FRAC-7.08/s4": "2/3 ÷ 4 = 1/6. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -1100,8 +1100,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 5/6 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/6 × 1/3 = 5/18.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 18 share no factor, so 5/18 is already simplest."
+          "FRAC-7.08/s3": "5/6 ÷ 3 = 5/6 × 1/3 = 5/18.",
+          "FRAC-7.08/s4": "5/6 ÷ 3 = 5/18. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -1158,8 +1158,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/2 = 1/4.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 4 share no factor, so 1/4 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 2 = 1/2 × 1/2 = 1/4.",
+          "FRAC-7.08/s4": "1/2 ÷ 2 = 1/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -1208,8 +1208,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/4 = 1/16.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 16 share no factor, so 1/16 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 4 = 1/4 × 1/4 = 1/16.",
+          "FRAC-7.08/s4": "1/4 ÷ 4 = 1/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -1258,8 +1258,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/2 = 3/8.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 8 share no factor, so 3/8 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 2 = 3/4 × 1/2 = 3/8.",
+          "FRAC-7.08/s4": "3/4 ÷ 2 = 3/8. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -1306,8 +1306,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/3 × 1/2 = 1/6.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 6 share no factor, so 1/6 is already simplest."
+          "FRAC-7.08/s3": "1/3 ÷ 2 = 1/3 × 1/2 = 1/6.",
+          "FRAC-7.08/s4": "1/3 ÷ 2 = 1/6. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-unit",
         "numbers": [
@@ -1362,8 +1362,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/4 = 2/12.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 12 share no factor, so 1/6 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 4 = 2/3 × 1/4 = 2/12.",
+          "FRAC-7.08/s4": "2/3 ÷ 4 = 1/6. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -1418,8 +1418,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/3 = 1/6.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 6 share no factor, so 1/6 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 3 = 1/2 × 1/3 = 1/6.",
+          "FRAC-7.08/s4": "1/2 ÷ 3 = 1/6. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -1476,8 +1476,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/3 = 3/12.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 12 share no factor, so 1/4 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 3 = 3/4 × 1/3 = 3/12.",
+          "FRAC-7.08/s4": "3/4 ÷ 3 = 1/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -1532,8 +1532,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 4/5 × 1/3 = 4/15.",
-          "FRAC-7.08/s4": "The top 4 and the bottom 15 share no factor, so 4/15 is already simplest."
+          "FRAC-7.08/s3": "4/5 ÷ 3 = 4/5 × 1/3 = 4/15.",
+          "FRAC-7.08/s4": "4/5 ÷ 3 = 4/15. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -1590,8 +1590,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/4 = 1/8.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 8 share no factor, so 1/8 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 4 = 1/2 × 1/4 = 1/8.",
+          "FRAC-7.08/s4": "1/2 ÷ 4 = 1/8. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -1648,8 +1648,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/4 = 1/8.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 8 share no factor, so 1/8 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 4 = 1/2 × 1/4 = 1/8.",
+          "FRAC-7.08/s4": "1/2 ÷ 4 = 1/8. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -1706,8 +1706,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/2 = 1/4.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 4 share no factor, so 1/4 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 2 = 1/2 × 1/2 = 1/4.",
+          "FRAC-7.08/s4": "1/2 ÷ 2 = 1/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -1754,8 +1754,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/3 × 1/3 = 1/9.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 9 share no factor, so 1/9 is already simplest."
+          "FRAC-7.08/s3": "1/3 ÷ 3 = 1/3 × 1/3 = 1/9.",
+          "FRAC-7.08/s4": "1/3 ÷ 3 = 1/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -1804,8 +1804,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/5 × 1/4 = 2/20.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 20 share no factor, so 1/10 is already simplest."
+          "FRAC-7.08/s3": "2/5 ÷ 4 = 2/5 × 1/4 = 2/20.",
+          "FRAC-7.08/s4": "2/5 ÷ 4 = 1/10. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -1862,8 +1862,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 4/5 × 1/5 = 4/25.",
-          "FRAC-7.08/s4": "The top 4 and the bottom 25 share no factor, so 4/25 is already simplest."
+          "FRAC-7.08/s3": "4/5 ÷ 5 = 4/5 × 1/5 = 4/25.",
+          "FRAC-7.08/s4": "4/5 ÷ 5 = 4/25. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -1918,8 +1918,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/3 = 1/12.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 12 share no factor, so 1/12 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 3 = 1/4 × 1/3 = 1/12.",
+          "FRAC-7.08/s4": "1/4 ÷ 3 = 1/12. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-unit",
         "numbers": [
@@ -1976,8 +1976,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/2 = 1/4.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 4 share no factor, so 1/4 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 2 = 1/2 × 1/2 = 1/4.",
+          "FRAC-7.08/s4": "1/2 ÷ 2 = 1/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-unit",
         "numbers": [
@@ -2026,8 +2026,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/4 = 3/16.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 16 share no factor, so 3/16 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 4 = 3/4 × 1/4 = 3/16.",
+          "FRAC-7.08/s4": "3/4 ÷ 4 = 3/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -2082,8 +2082,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/3 × 1/5 = 1/15.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 15 share no factor, so 1/15 is already simplest."
+          "FRAC-7.08/s3": "1/3 ÷ 5 = 1/3 × 1/5 = 1/15.",
+          "FRAC-7.08/s4": "1/3 ÷ 5 = 1/15. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -2138,8 +2138,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/3 × 1/4 = 1/12.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 12 share no factor, so 1/12 is already simplest."
+          "FRAC-7.08/s3": "1/3 ÷ 4 = 1/3 × 1/4 = 1/12.",
+          "FRAC-7.08/s4": "1/3 ÷ 4 = 1/12. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -2196,8 +2196,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/5 × 1/5 = 3/25.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 25 share no factor, so 3/25 is already simplest."
+          "FRAC-7.08/s3": "3/5 ÷ 5 = 3/5 × 1/5 = 3/25.",
+          "FRAC-7.08/s4": "3/5 ÷ 5 = 3/25. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -2254,8 +2254,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/4 = 1/8.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 8 share no factor, so 1/8 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 4 = 1/2 × 1/4 = 1/8.",
+          "FRAC-7.08/s4": "1/2 ÷ 4 = 1/8. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -2312,8 +2312,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/4 = 3/16.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 16 share no factor, so 3/16 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 4 = 3/4 × 1/4 = 3/16.",
+          "FRAC-7.08/s4": "3/4 ÷ 4 = 3/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -2368,8 +2368,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/6 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/6 × 1/4 = 1/24.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 24 share no factor, so 1/24 is already simplest."
+          "FRAC-7.08/s3": "1/6 ÷ 4 = 1/6 × 1/4 = 1/24.",
+          "FRAC-7.08/s4": "1/6 ÷ 4 = 1/24. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -2424,8 +2424,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/6 = 1/12.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 12 share no factor, so 1/12 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 6 = 1/2 × 1/6 = 1/12.",
+          "FRAC-7.08/s4": "1/2 ÷ 6 = 1/12. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -2480,8 +2480,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/3 = 2/9.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 9 share no factor, so 2/9 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 3 = 2/3 × 1/3 = 2/9.",
+          "FRAC-7.08/s4": "2/3 ÷ 3 = 2/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -2536,8 +2536,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/6 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/6 × 1/2 = 1/12.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 12 share no factor, so 1/12 is already simplest."
+          "FRAC-7.08/s3": "1/6 ÷ 2 = 1/6 × 1/2 = 1/12.",
+          "FRAC-7.08/s4": "1/6 ÷ 2 = 1/12. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -2594,8 +2594,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 4/5 × 1/4 = 4/20.",
-          "FRAC-7.08/s4": "The top 4 and the bottom 20 share no factor, so 1/5 is already simplest."
+          "FRAC-7.08/s3": "4/5 ÷ 4 = 4/5 × 1/4 = 4/20.",
+          "FRAC-7.08/s4": "4/5 ÷ 4 = 1/5. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -2652,8 +2652,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/5 × 1/2 = 2/10.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 10 share no factor, so 1/5 is already simplest."
+          "FRAC-7.08/s3": "2/5 ÷ 2 = 2/5 × 1/2 = 2/10.",
+          "FRAC-7.08/s4": "2/5 ÷ 2 = 1/5. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -2708,8 +2708,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/2 = 2/6.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 6 share no factor, so 1/3 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 2 = 2/3 × 1/2 = 2/6.",
+          "FRAC-7.08/s4": "2/3 ÷ 2 = 1/3. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -2766,8 +2766,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/5 = 3/20.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 20 share no factor, so 3/20 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 5 = 3/4 × 1/5 = 3/20.",
+          "FRAC-7.08/s4": "3/4 ÷ 5 = 3/20. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -2822,8 +2822,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/3 = 2/9.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 9 share no factor, so 2/9 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 3 = 2/3 × 1/3 = 2/9.",
+          "FRAC-7.08/s4": "2/3 ÷ 3 = 2/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -2878,8 +2878,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/3 × 1/2 = 1/6.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 6 share no factor, so 1/6 is already simplest."
+          "FRAC-7.08/s3": "1/3 ÷ 2 = 1/3 × 1/2 = 1/6.",
+          "FRAC-7.08/s4": "1/3 ÷ 2 = 1/6. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -2936,8 +2936,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/2 = 1/4.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 4 share no factor, so 1/4 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 2 = 1/2 × 1/2 = 1/4.",
+          "FRAC-7.08/s4": "1/2 ÷ 2 = 1/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -2984,8 +2984,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 5/6 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/6 × 1/4 = 5/24.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 24 share no factor, so 5/24 is already simplest."
+          "FRAC-7.08/s3": "5/6 ÷ 4 = 5/6 × 1/4 = 5/24.",
+          "FRAC-7.08/s4": "5/6 ÷ 4 = 5/24. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -3040,8 +3040,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/3 = 2/9.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 9 share no factor, so 2/9 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 3 = 2/3 × 1/3 = 2/9.",
+          "FRAC-7.08/s4": "2/3 ÷ 3 = 2/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -3096,8 +3096,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/5 × 1/6 = 2/30.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 30 share no factor, so 1/15 is already simplest."
+          "FRAC-7.08/s3": "2/5 ÷ 6 = 2/5 × 1/6 = 2/30.",
+          "FRAC-7.08/s4": "2/5 ÷ 6 = 1/15. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -3152,8 +3152,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/5 = 2/15.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 15 share no factor, so 2/15 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 5 = 2/3 × 1/5 = 2/15.",
+          "FRAC-7.08/s4": "2/3 ÷ 5 = 2/15. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -3210,8 +3210,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/4 = 1/16.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 16 share no factor, so 1/16 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 4 = 1/4 × 1/4 = 1/16.",
+          "FRAC-7.08/s4": "1/4 ÷ 4 = 1/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -3258,8 +3258,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/2 = 2/6.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 6 share no factor, so 1/3 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 2 = 2/3 × 1/2 = 2/6.",
+          "FRAC-7.08/s4": "2/3 ÷ 2 = 1/3. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -3314,8 +3314,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/5 × 1/3 = 1/15.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 15 share no factor, so 1/15 is already simplest."
+          "FRAC-7.08/s3": "1/5 ÷ 3 = 1/5 × 1/3 = 1/15.",
+          "FRAC-7.08/s4": "1/5 ÷ 3 = 1/15. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -3370,8 +3370,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/5 × 1/6 = 1/30.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 30 share no factor, so 1/30 is already simplest."
+          "FRAC-7.08/s3": "1/5 ÷ 6 = 1/5 × 1/6 = 1/30.",
+          "FRAC-7.08/s4": "1/5 ÷ 6 = 1/30. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -3426,8 +3426,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/2 = 2/6.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 6 share no factor, so 1/3 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 2 = 2/3 × 1/2 = 2/6.",
+          "FRAC-7.08/s4": "2/3 ÷ 2 = 1/3. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -3485,9 +3485,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 2 1/2 into 5/2, then wrote 4 as 4/1.",
-          "FRAC-7.08/s2": "You kept 5/2 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/2 × 1/4 = 5/8.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 8 share no factor, so 5/8 is already simplest."
+          "FRAC-7.08/s2": "2 1/2 = 5/2. Keep it, flip 4/1 to 1/4, and change ÷ to ×.",
+          "FRAC-7.08/s3": "2 1/2 ÷ 4 = 5/2 × 1/4 = 5/8.",
+          "FRAC-7.08/s4": "2 1/2 ÷ 4 = 5/8. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed-word",
         "numbers": [
@@ -3545,8 +3545,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 8 as 8/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/8 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/8 × 1/8 = 3/64.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 64 share no factor, so 3/64 is already simplest."
+          "FRAC-7.08/s3": "3/8 ÷ 8 = 3/8 × 1/8 = 3/64.",
+          "FRAC-7.08/s4": "3/8 ÷ 8 = 3/64. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -3601,8 +3601,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/2 = 2/6.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 6 share no factor, so 1/3 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 2 = 2/3 × 1/2 = 2/6.",
+          "FRAC-7.08/s4": "2/3 ÷ 2 = 1/3. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -3658,9 +3658,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 4 as 4/1.",
-          "FRAC-7.08/s2": "You kept 3/2 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/2 × 1/4 = 3/8.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 8 share no factor, so 3/8 is already simplest."
+          "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 4/1 to 1/4, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/2 ÷ 4 = 3/2 × 1/4 = 3/8.",
+          "FRAC-7.08/s4": "1 1/2 ÷ 4 = 3/8. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -3715,9 +3715,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 3 as 3/1.",
-          "FRAC-7.08/s2": "You kept 7/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 7/4 × 1/3 = 7/12.",
-          "FRAC-7.08/s4": "The top 7 and the bottom 12 share no factor, so 7/12 is already simplest."
+          "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 3/4 ÷ 3 = 7/4 × 1/3 = 7/12.",
+          "FRAC-7.08/s4": "1 3/4 ÷ 3 = 7/12. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -3775,8 +3775,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 7/8 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 7/8 × 1/5 = 7/40.",
-          "FRAC-7.08/s4": "The top 7 and the bottom 40 share no factor, so 7/40 is already simplest."
+          "FRAC-7.08/s3": "7/8 ÷ 5 = 7/8 × 1/5 = 7/40.",
+          "FRAC-7.08/s4": "7/8 ÷ 5 = 7/40. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -3831,8 +3831,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/3 × 1/4 = 1/12.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 12 share no factor, so 1/12 is already simplest."
+          "FRAC-7.08/s3": "1/3 ÷ 4 = 1/3 × 1/4 = 1/12.",
+          "FRAC-7.08/s4": "1/3 ÷ 4 = 1/12. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-method-word",
         "numbers": [
@@ -3890,8 +3890,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/3 = 1/6.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 6 share no factor, so 1/6 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 3 = 1/2 × 1/3 = 1/6.",
+          "FRAC-7.08/s4": "1/2 ÷ 3 = 1/6. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-method-word",
         "numbers": [
@@ -3949,8 +3949,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/3 × 1/2 = 1/6.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 6 share no factor, so 1/6 is already simplest."
+          "FRAC-7.08/s3": "1/3 ÷ 2 = 1/3 × 1/2 = 1/6.",
+          "FRAC-7.08/s4": "1/3 ÷ 2 = 1/6. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -4007,8 +4007,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 8 as 8/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/8 = 3/32.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 32 share no factor, so 3/32 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 8 = 3/4 × 1/8 = 3/32.",
+          "FRAC-7.08/s4": "3/4 ÷ 8 = 3/32. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -4064,9 +4064,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 4 as 4/1.",
-          "FRAC-7.08/s2": "You kept 7/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 7/4 × 1/4 = 7/16.",
-          "FRAC-7.08/s4": "The top 7 and the bottom 16 share no factor, so 7/16 is already simplest."
+          "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 4/1 to 1/4, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 3/4 ÷ 4 = 7/4 × 1/4 = 7/16.",
+          "FRAC-7.08/s4": "1 3/4 ÷ 4 = 7/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed-word",
         "numbers": [
@@ -4122,8 +4122,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/9 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/9 × 1/2 = 2/18.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 18 share no factor, so 1/9 is already simplest."
+          "FRAC-7.08/s3": "2/9 ÷ 2 = 2/9 × 1/2 = 2/18.",
+          "FRAC-7.08/s4": "2/9 ÷ 2 = 1/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -4178,8 +4178,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 8/9 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 8/9 × 1/2 = 8/18.",
-          "FRAC-7.08/s4": "The top 8 and the bottom 18 share no factor, so 4/9 is already simplest."
+          "FRAC-7.08/s3": "8/9 ÷ 2 = 8/9 × 1/2 = 8/18.",
+          "FRAC-7.08/s4": "8/9 ÷ 2 = 4/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -4234,8 +4234,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 7 as 7/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 7/1 to 1/7, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/7 = 3/28.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 28 share no factor, so 3/28 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 7 = 3/4 × 1/7 = 3/28.",
+          "FRAC-7.08/s4": "3/4 ÷ 7 = 3/28. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -4292,8 +4292,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/8 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/8 × 1/6 = 3/48.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 48 share no factor, so 1/16 is already simplest."
+          "FRAC-7.08/s3": "3/8 ÷ 6 = 3/8 × 1/6 = 3/48.",
+          "FRAC-7.08/s4": "3/8 ÷ 6 = 1/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -4350,8 +4350,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/4 = 1/8.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 8 share no factor, so 1/8 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 4 = 1/2 × 1/4 = 1/8.",
+          "FRAC-7.08/s4": "1/2 ÷ 4 = 1/8. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-method-word",
         "numbers": [
@@ -4409,8 +4409,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 7 as 7/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 5/7 as it was and flipped 7/1 to 1/7, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/7 × 1/7 = 5/49.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 49 share no factor, so 5/49 is already simplest."
+          "FRAC-7.08/s3": "5/7 ÷ 7 = 5/7 × 1/7 = 5/49.",
+          "FRAC-7.08/s4": "5/7 ÷ 7 = 5/49. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -4465,8 +4465,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/5 × 1/6 = 1/30.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 30 share no factor, so 1/30 is already simplest."
+          "FRAC-7.08/s3": "1/5 ÷ 6 = 1/5 × 1/6 = 1/30.",
+          "FRAC-7.08/s4": "1/5 ÷ 6 = 1/30. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-method-word",
         "numbers": [
@@ -4526,9 +4526,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 2 1/2 into 5/2, then wrote 2 as 2/1.",
-          "FRAC-7.08/s2": "You kept 5/2 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/2 × 1/2 = 5/4.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 4 share no factor, so 5/4 is already simplest."
+          "FRAC-7.08/s2": "2 1/2 = 5/2. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
+          "FRAC-7.08/s3": "2 1/2 ÷ 2 = 5/2 × 1/2 = 5/4.",
+          "FRAC-7.08/s4": "2 1/2 ÷ 2 = 5/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -4586,8 +4586,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/4 = 3/16.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 16 share no factor, so 3/16 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 4 = 3/4 × 1/4 = 3/16.",
+          "FRAC-7.08/s4": "3/4 ÷ 4 = 3/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -4642,9 +4642,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 2 1/3 into 7/3, then wrote 2 as 2/1.",
-          "FRAC-7.08/s2": "You kept 7/3 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 7/3 × 1/2 = 7/6.",
-          "FRAC-7.08/s4": "The top 7 and the bottom 6 share no factor, so 7/6 is already simplest."
+          "FRAC-7.08/s2": "2 1/3 = 7/3. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
+          "FRAC-7.08/s3": "2 1/3 ÷ 2 = 7/3 × 1/2 = 7/6.",
+          "FRAC-7.08/s4": "2 1/3 ÷ 2 = 7/6. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -4702,8 +4702,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 5/8 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/8 × 1/5 = 5/40.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 40 share no factor, so 1/8 is already simplest."
+          "FRAC-7.08/s3": "5/8 ÷ 5 = 5/8 × 1/5 = 5/40.",
+          "FRAC-7.08/s4": "5/8 ÷ 5 = 1/8. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -4758,8 +4758,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/6 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/6 × 1/5 = 1/30.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 30 share no factor, so 1/30 is already simplest."
+          "FRAC-7.08/s3": "1/6 ÷ 5 = 1/6 × 1/5 = 1/30.",
+          "FRAC-7.08/s4": "1/6 ÷ 5 = 1/30. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -4814,8 +4814,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 8 as 8/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 5/6 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/6 × 1/8 = 5/48.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 48 share no factor, so 5/48 is already simplest."
+          "FRAC-7.08/s3": "5/6 ÷ 8 = 5/6 × 1/8 = 5/48.",
+          "FRAC-7.08/s4": "5/6 ÷ 8 = 5/48. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -4871,9 +4871,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 5 as 5/1.",
-          "FRAC-7.08/s2": "You kept 3/2 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/2 × 1/5 = 3/10.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 10 share no factor, so 3/10 is already simplest."
+          "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 5/1 to 1/5, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/2 ÷ 5 = 3/2 × 1/5 = 3/10.",
+          "FRAC-7.08/s4": "1 1/2 ÷ 5 = 3/10. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -4929,8 +4929,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/9 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/9 × 1/4 = 2/36.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 36 share no factor, so 1/18 is already simplest."
+          "FRAC-7.08/s3": "2/9 ÷ 4 = 2/9 × 1/4 = 2/36.",
+          "FRAC-7.08/s4": "2/9 ÷ 4 = 1/18. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -4987,9 +4987,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 2 1/4 into 9/4, then wrote 2 as 2/1.",
-          "FRAC-7.08/s2": "You kept 9/4 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 9/4 × 1/2 = 9/8.",
-          "FRAC-7.08/s4": "The top 9 and the bottom 8 share no factor, so 9/8 is already simplest."
+          "FRAC-7.08/s2": "2 1/4 = 9/4. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
+          "FRAC-7.08/s3": "2 1/4 ÷ 2 = 9/4 × 1/2 = 9/8.",
+          "FRAC-7.08/s4": "2 1/4 ÷ 2 = 9/8. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -5036,9 +5036,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 2/3 into 5/3, then wrote 5 as 5/1.",
-          "FRAC-7.08/s2": "You kept 5/3 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/3 × 1/5 = 5/15.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 15 share no factor, so 1/3 is already simplest."
+          "FRAC-7.08/s2": "1 2/3 = 5/3. Keep it, flip 5/1 to 1/5, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 2/3 ÷ 5 = 5/3 × 1/5 = 5/15.",
+          "FRAC-7.08/s4": "1 2/3 ÷ 5 = 1/3. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed-word",
         "numbers": [
@@ -5096,8 +5096,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/2 = 1/4.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 4 share no factor, so 1/4 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 2 = 1/2 × 1/2 = 1/4.",
+          "FRAC-7.08/s4": "1/2 ÷ 2 = 1/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-method-word",
         "numbers": [
@@ -5148,9 +5148,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 2 1/4 into 9/4, then wrote 3 as 3/1.",
-          "FRAC-7.08/s2": "You kept 9/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 9/4 × 1/3 = 9/12.",
-          "FRAC-7.08/s4": "The top 9 and the bottom 12 share no factor, so 3/4 is already simplest."
+          "FRAC-7.08/s2": "2 1/4 = 9/4. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
+          "FRAC-7.08/s3": "2 1/4 ÷ 3 = 9/4 × 1/3 = 9/12.",
+          "FRAC-7.08/s4": "2 1/4 ÷ 3 = 3/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed-word",
         "numbers": [
@@ -5206,8 +5206,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/6 = 1/24.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 24 share no factor, so 1/24 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 6 = 1/4 × 1/6 = 1/24.",
+          "FRAC-7.08/s4": "1/4 ÷ 6 = 1/24. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-method-word",
         "numbers": [
@@ -5267,8 +5267,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/5 × 1/6 = 3/30.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 30 share no factor, so 1/10 is already simplest."
+          "FRAC-7.08/s3": "3/5 ÷ 6 = 3/5 × 1/6 = 3/30.",
+          "FRAC-7.08/s4": "3/5 ÷ 6 = 1/10. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-method-word",
         "numbers": [
@@ -5327,9 +5327,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 2 as 2/1.",
-          "FRAC-7.08/s2": "You kept 3/2 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/2 × 1/2 = 3/4.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 4 share no factor, so 3/4 is already simplest."
+          "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/2 ÷ 2 = 3/2 × 1/2 = 3/4.",
+          "FRAC-7.08/s4": "1 1/2 ÷ 2 = 3/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -5387,8 +5387,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/5 × 1/4 = 2/20.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 20 share no factor, so 1/10 is already simplest."
+          "FRAC-7.08/s3": "2/5 ÷ 4 = 2/5 × 1/4 = 2/20.",
+          "FRAC-7.08/s4": "2/5 ÷ 4 = 1/10. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -5445,8 +5445,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/5 × 1/4 = 2/20.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 20 share no factor, so 1/10 is already simplest."
+          "FRAC-7.08/s3": "2/5 ÷ 4 = 2/5 × 1/4 = 2/20.",
+          "FRAC-7.08/s4": "2/5 ÷ 4 = 1/10. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-method-word",
         "numbers": [
@@ -5504,8 +5504,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 4/5 × 1/6 = 4/30.",
-          "FRAC-7.08/s4": "The top 4 and the bottom 30 share no factor, so 2/15 is already simplest."
+          "FRAC-7.08/s3": "4/5 ÷ 6 = 4/5 × 1/6 = 4/30.",
+          "FRAC-7.08/s4": "4/5 ÷ 6 = 2/15. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -5559,9 +5559,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 2/3 into 5/3, then wrote 3 as 3/1.",
-          "FRAC-7.08/s2": "You kept 5/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/3 × 1/3 = 5/9.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 9 share no factor, so 5/9 is already simplest."
+          "FRAC-7.08/s2": "1 2/3 = 5/3. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 2/3 ÷ 3 = 5/3 × 1/3 = 5/9.",
+          "FRAC-7.08/s4": "1 2/3 ÷ 3 = 5/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed-word",
         "numbers": [
@@ -5617,8 +5617,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/7 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/7 × 1/5 = 3/35.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 35 share no factor, so 3/35 is already simplest."
+          "FRAC-7.08/s3": "3/7 ÷ 5 = 3/7 × 1/5 = 3/35.",
+          "FRAC-7.08/s4": "3/7 ÷ 5 = 3/35. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -5673,8 +5673,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 4/5 × 1/3 = 4/15.",
-          "FRAC-7.08/s4": "The top 4 and the bottom 15 share no factor, so 4/15 is already simplest."
+          "FRAC-7.08/s3": "4/5 ÷ 3 = 4/5 × 1/3 = 4/15.",
+          "FRAC-7.08/s4": "4/5 ÷ 3 = 4/15. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-method-word",
         "numbers": [
@@ -5734,8 +5734,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 4/5 × 1/4 = 4/20.",
-          "FRAC-7.08/s4": "The top 4 and the bottom 20 share no factor, so 1/5 is already simplest."
+          "FRAC-7.08/s3": "4/5 ÷ 4 = 4/5 × 1/4 = 4/20.",
+          "FRAC-7.08/s4": "4/5 ÷ 4 = 1/5. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -5790,8 +5790,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 7 as 7/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 7/1 to 1/7, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/7 = 1/28.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 28 share no factor, so 1/28 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 7 = 1/4 × 1/7 = 1/28.",
+          "FRAC-7.08/s4": "1/4 ÷ 7 = 1/28. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -5848,8 +5848,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/8 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/8 × 1/2 = 1/16.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 16 share no factor, so 1/16 is already simplest."
+          "FRAC-7.08/s3": "1/8 ÷ 2 = 1/8 × 1/2 = 1/16.",
+          "FRAC-7.08/s4": "1/8 ÷ 2 = 1/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -5905,9 +5905,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 3 as 3/1.",
-          "FRAC-7.08/s2": "You kept 3/2 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/2 × 1/3 = 3/6.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 6 share no factor, so 1/2 is already simplest."
+          "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/2 ÷ 3 = 3/2 × 1/3 = 3/6.",
+          "FRAC-7.08/s4": "1 1/2 ÷ 3 = 1/2. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed-word",
         "numbers": [
@@ -5965,8 +5965,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/5 × 1/2 = 2/10.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 10 share no factor, so 1/5 is already simplest."
+          "FRAC-7.08/s3": "2/5 ÷ 2 = 2/5 × 1/2 = 2/10.",
+          "FRAC-7.08/s4": "2/5 ÷ 2 = 1/5. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -6023,8 +6023,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/5 = 1/10.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 10 share no factor, so 1/10 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 5 = 1/2 × 1/5 = 1/10.",
+          "FRAC-7.08/s4": "1/2 ÷ 5 = 1/10. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-method-word",
         "numbers": [
@@ -6082,8 +6082,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/6 = 2/18.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 18 share no factor, so 1/9 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 6 = 2/3 × 1/6 = 2/18.",
+          "FRAC-7.08/s4": "2/3 ÷ 6 = 1/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -6137,9 +6137,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 2 1/3 into 7/3, then wrote 4 as 4/1.",
-          "FRAC-7.08/s2": "You kept 7/3 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 7/3 × 1/4 = 7/12.",
-          "FRAC-7.08/s4": "The top 7 and the bottom 12 share no factor, so 7/12 is already simplest."
+          "FRAC-7.08/s2": "2 1/3 = 7/3. Keep it, flip 4/1 to 1/4, and change ÷ to ×.",
+          "FRAC-7.08/s3": "2 1/3 ÷ 4 = 7/3 × 1/4 = 7/12.",
+          "FRAC-7.08/s4": "2 1/3 ÷ 4 = 7/12. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -6194,9 +6194,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 2 2/3 into 8/3, then wrote 3 as 3/1.",
-          "FRAC-7.08/s2": "You kept 8/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 8/3 × 1/3 = 8/9.",
-          "FRAC-7.08/s4": "The top 8 and the bottom 9 share no factor, so 8/9 is already simplest."
+          "FRAC-7.08/s2": "2 2/3 = 8/3. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
+          "FRAC-7.08/s3": "2 2/3 ÷ 3 = 8/3 × 1/3 = 8/9.",
+          "FRAC-7.08/s4": "2 2/3 ÷ 3 = 8/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed-word",
         "numbers": [
@@ -6253,9 +6253,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 2 1/2 into 5/2, then wrote 5 as 5/1.",
-          "FRAC-7.08/s2": "You kept 5/2 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/2 × 1/5 = 5/10.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 10 share no factor, so 1/2 is already simplest."
+          "FRAC-7.08/s2": "2 1/2 = 5/2. Keep it, flip 5/1 to 1/5, and change ÷ to ×.",
+          "FRAC-7.08/s3": "2 1/2 ÷ 5 = 5/2 × 1/5 = 5/10.",
+          "FRAC-7.08/s4": "2 1/2 ÷ 5 = 1/2. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -6312,9 +6312,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/4 into 5/4, then wrote 5 as 5/1.",
-          "FRAC-7.08/s2": "You kept 5/4 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/4 × 1/5 = 5/20.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 20 share no factor, so 1/4 is already simplest."
+          "FRAC-7.08/s2": "1 1/4 = 5/4. Keep it, flip 5/1 to 1/5, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/4 ÷ 5 = 5/4 × 1/5 = 5/20.",
+          "FRAC-7.08/s4": "1 1/4 ÷ 5 = 1/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -6372,8 +6372,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/3 = 3/12.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 12 share no factor, so 1/4 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 3 = 3/4 × 1/3 = 3/12.",
+          "FRAC-7.08/s4": "3/4 ÷ 3 = 1/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -6430,8 +6430,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/4 = 3/16.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 16 share no factor, so 3/16 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 4 = 3/4 × 1/4 = 3/16.",
+          "FRAC-7.08/s4": "3/4 ÷ 4 = 3/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-method-word",
         "numbers": [
@@ -6491,8 +6491,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/5 × 1/2 = 2/10.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 10 share no factor, so 1/5 is already simplest."
+          "FRAC-7.08/s3": "2/5 ÷ 2 = 2/5 × 1/2 = 2/10.",
+          "FRAC-7.08/s4": "2/5 ÷ 2 = 1/5. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -6547,8 +6547,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/6 = 1/24.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 24 share no factor, so 1/24 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 6 = 1/4 × 1/6 = 1/24.",
+          "FRAC-7.08/s4": "1/4 ÷ 6 = 1/24. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -6605,8 +6605,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/5 × 1/4 = 1/20.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 20 share no factor, so 1/20 is already simplest."
+          "FRAC-7.08/s3": "1/5 ÷ 4 = 1/5 × 1/4 = 1/20.",
+          "FRAC-7.08/s4": "1/5 ÷ 4 = 1/20. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -6662,9 +6662,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 2 1/4 into 9/4, then wrote 4 as 4/1.",
-          "FRAC-7.08/s2": "You kept 9/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 9/4 × 1/4 = 9/16.",
-          "FRAC-7.08/s4": "The top 9 and the bottom 16 share no factor, so 9/16 is already simplest."
+          "FRAC-7.08/s2": "2 1/4 = 9/4. Keep it, flip 4/1 to 1/4, and change ÷ to ×.",
+          "FRAC-7.08/s3": "2 1/4 ÷ 4 = 9/4 × 1/4 = 9/16.",
+          "FRAC-7.08/s4": "2 1/4 ÷ 4 = 9/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -6720,8 +6720,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 8/9 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 8/9 × 1/4 = 8/36.",
-          "FRAC-7.08/s4": "The top 8 and the bottom 36 share no factor, so 2/9 is already simplest."
+          "FRAC-7.08/s3": "8/9 ÷ 4 = 8/9 × 1/4 = 8/36.",
+          "FRAC-7.08/s4": "8/9 ÷ 4 = 2/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -6775,9 +6775,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/3 into 4/3, then wrote 3 as 3/1.",
-          "FRAC-7.08/s2": "You kept 4/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 4/3 × 1/3 = 4/9.",
-          "FRAC-7.08/s4": "The top 4 and the bottom 9 share no factor, so 4/9 is already simplest."
+          "FRAC-7.08/s2": "1 1/3 = 4/3. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/3 ÷ 3 = 4/3 × 1/3 = 4/9.",
+          "FRAC-7.08/s4": "1 1/3 ÷ 3 = 4/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -6834,9 +6834,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 4 as 4/1.",
-          "FRAC-7.08/s2": "You kept 3/2 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/2 × 1/4 = 3/8.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 8 share no factor, so 3/8 is already simplest."
+          "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 4/1 to 1/4, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/2 ÷ 4 = 3/2 × 1/4 = 3/8.",
+          "FRAC-7.08/s4": "1 1/2 ÷ 4 = 3/8. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed-word",
         "numbers": [
@@ -6893,9 +6893,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/4 into 5/4, then wrote 4 as 4/1.",
-          "FRAC-7.08/s2": "You kept 5/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/4 × 1/4 = 5/16.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 16 share no factor, so 5/16 is already simplest."
+          "FRAC-7.08/s2": "1 1/4 = 5/4. Keep it, flip 4/1 to 1/4, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/4 ÷ 4 = 5/4 × 1/4 = 5/16.",
+          "FRAC-7.08/s4": "1 1/4 ÷ 4 = 5/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-std-mixed-word",
         "numbers": [
@@ -6955,8 +6955,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/5 × 1/4 = 3/20.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 20 share no factor, so 3/20 is already simplest."
+          "FRAC-7.08/s3": "3/5 ÷ 4 = 3/5 × 1/4 = 3/20.",
+          "FRAC-7.08/s4": "3/5 ÷ 4 = 3/20. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-battery",
         "numbers": [
@@ -7001,7 +7001,7 @@
       },
       {
         "id": "FRAC-7.08/f1-01.2",
-        "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 4 tools.\na Answer: 3/20\nb If the charge were shared among 8 tools instead, how much would each get?",
+        "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 4 tools.\na How much of a charge does each tool get?\nAnswer: 3/20\nb If the charge were shared among 8 tools instead, how much would each get?",
         "context": "charge-3-5-4-8",
         "answer": "3/40",
         "accepted": [
@@ -7013,8 +7013,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 8 as 8/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/5 × 1/8 = 3/40.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 40 share no factor, so 3/40 is already simplest."
+          "FRAC-7.08/s3": "3/5 ÷ 8 = 3/5 × 1/8 = 3/40.",
+          "FRAC-7.08/s4": "3/5 ÷ 8 = 3/40. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-battery",
         "numbers": [
@@ -7074,8 +7074,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/4 = 3/16.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 16 share no factor, so 3/16 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 4 = 3/4 × 1/4 = 3/16.",
+          "FRAC-7.08/s4": "3/4 ÷ 4 = 3/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -7120,7 +7120,7 @@
       },
       {
         "id": "FRAC-7.08/f2-01.2",
-        "prompt": "Imagine Wanjiru has 3/4 of a litre of milk and shares it equally into 4 cups.\na Answer: 3/16\nb If she used 9 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 3/4 of a litre of milk and shares it equally into 4 cups.\na How much milk is in each cup?\nAnswer: 3/16\nb If she used 9 cups instead, how much would be in each cup? Type the answer in litres.",
         "context": "milk-3-4-4-9",
         "answer": "1/12",
         "accepted": [
@@ -7130,8 +7130,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/9 = 3/36.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 36 share no factor, so 1/12 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 9 = 3/4 × 1/9 = 3/36.",
+          "FRAC-7.08/s4": "3/4 ÷ 9 = 1/12. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -7189,8 +7189,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/3 = 1/12.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 12 share no factor, so 1/12 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 3 = 1/4 × 1/3 = 1/12.",
+          "FRAC-7.08/s4": "1/4 ÷ 3 = 1/12. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -7235,7 +7235,7 @@
       },
       {
         "id": "FRAC-7.08/f3-01.2",
-        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\na Answer: 1/12\nb If the same ribbon were cut into 8 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 1/12\nb If the same ribbon were cut into 8 equal pieces, how long would each piece be?",
         "context": "ribbon-1-4-3-8",
         "answer": "1/32",
         "accepted": [
@@ -7247,8 +7247,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 8 as 8/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/8 = 1/32.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 32 share no factor, so 1/32 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 8 = 1/4 × 1/8 = 1/32.",
+          "FRAC-7.08/s4": "1/4 ÷ 8 = 1/32. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -7307,9 +7307,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/4 into 5/4, then wrote 4 as 4/1.",
-          "FRAC-7.08/s2": "You kept 5/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/4 × 1/4 = 5/16.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 16 share no factor, so 5/16 is already simplest."
+          "FRAC-7.08/s2": "1 1/4 = 5/4. Keep it, flip 4/1 to 1/4, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/4 ÷ 4 = 5/4 × 1/4 = 5/16.",
+          "FRAC-7.08/s4": "1 1/4 ÷ 4 = 5/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -7355,7 +7355,7 @@
       },
       {
         "id": "FRAC-7.08/f4-01.2",
-        "prompt": "Imagine a jerrycan holds 1 1/4 litres of water. The water is poured equally into 4 bottles.\na Answer: 5/16\nb The same water is poured equally into 8 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 1/4 litres of water. The water is poured equally into 4 bottles.\na How much water is in each bottle?\nAnswer: 5/16\nb The same water is poured equally into 8 bottles instead. How much is in each bottle now?",
         "context": "water-5-4-4-8",
         "answer": "5/32",
         "accepted": [
@@ -7366,9 +7366,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/4 into 5/4, then wrote 8 as 8/1.",
-          "FRAC-7.08/s2": "You kept 5/4 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/4 × 1/8 = 5/32.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 32 share no factor, so 5/32 is already simplest."
+          "FRAC-7.08/s2": "1 1/4 = 5/4. Keep it, flip 8/1 to 1/8, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/4 ÷ 8 = 5/4 × 1/8 = 5/32.",
+          "FRAC-7.08/s4": "1 1/4 ÷ 8 = 5/32. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -7429,8 +7429,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/5 × 1/6 = 3/30.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 30 share no factor, so 1/10 is already simplest."
+          "FRAC-7.08/s3": "3/5 ÷ 6 = 3/5 × 1/6 = 3/30.",
+          "FRAC-7.08/s4": "3/5 ÷ 6 = 1/10. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-battery",
         "numbers": [
@@ -7475,7 +7475,7 @@
       },
       {
         "id": "FRAC-7.08/f5-01.2",
-        "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 6 tools.\na Answer: 1/10\nb If the charge were shared among 9 tools instead, how much would each get?",
+        "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 6 tools.\na How much of a charge does each tool get?\nAnswer: 1/10\nb If the charge were shared among 9 tools instead, how much would each get?",
         "context": "charge-3-5-6-9",
         "answer": "1/15",
         "accepted": [
@@ -7485,8 +7485,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/5 × 1/9 = 3/45.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 45 share no factor, so 1/15 is already simplest."
+          "FRAC-7.08/s3": "3/5 ÷ 9 = 3/5 × 1/9 = 3/45.",
+          "FRAC-7.08/s4": "3/5 ÷ 9 = 1/15. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-battery",
         "numbers": [
@@ -7544,8 +7544,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 7 as 7/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 7/1 to 1/7, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/7 = 3/28.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 28 share no factor, so 3/28 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 7 = 3/4 × 1/7 = 3/28.",
+          "FRAC-7.08/s4": "3/4 ÷ 7 = 3/28. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -7590,7 +7590,7 @@
       },
       {
         "id": "FRAC-7.08/f6-01.2",
-        "prompt": "Imagine a ribbon 3/4 of a metre long is cut into 7 equal pieces.\na Answer: 3/28\nb If the same ribbon were cut into 8 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 3/4 of a metre long is cut into 7 equal pieces.\na How long is each piece?\nAnswer: 3/28\nb If the same ribbon were cut into 8 equal pieces, how long would each piece be?",
         "context": "ribbon-3-4-7-8",
         "answer": "3/32",
         "accepted": [
@@ -7602,8 +7602,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 8 as 8/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/4 × 1/8 = 3/32.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 32 share no factor, so 3/32 is already simplest."
+          "FRAC-7.08/s3": "3/4 ÷ 8 = 3/4 × 1/8 = 3/32.",
+          "FRAC-7.08/s4": "3/4 ÷ 8 = 3/32. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -7661,8 +7661,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/6 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/6 × 1/3 = 1/18.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 18 share no factor, so 1/18 is already simplest."
+          "FRAC-7.08/s3": "1/6 ÷ 3 = 1/6 × 1/3 = 1/18.",
+          "FRAC-7.08/s4": "1/6 ÷ 3 = 1/18. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-battery",
         "numbers": [
@@ -7707,7 +7707,7 @@
       },
       {
         "id": "FRAC-7.08/f7-01.2",
-        "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 3 tools.\na Answer: 1/18\nb If the charge were shared among 10 tools instead, how much would each get?",
+        "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 3 tools.\na How much of a charge does each tool get?\nAnswer: 1/18\nb If the charge were shared among 10 tools instead, how much would each get?",
         "context": "charge-1-6-3-10",
         "answer": "1/60",
         "accepted": [
@@ -7717,8 +7717,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 10 as 10/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/6 as it was and flipped 10/1 to 1/10, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/6 × 1/10 = 1/60.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 60 share no factor, so 1/60 is already simplest."
+          "FRAC-7.08/s3": "1/6 ÷ 10 = 1/6 × 1/10 = 1/60.",
+          "FRAC-7.08/s4": "1/6 ÷ 10 = 1/60. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-battery",
         "numbers": [
@@ -7776,8 +7776,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 4/5 × 1/3 = 4/15.",
-          "FRAC-7.08/s4": "The top 4 and the bottom 15 share no factor, so 4/15 is already simplest."
+          "FRAC-7.08/s3": "4/5 ÷ 3 = 4/5 × 1/3 = 4/15.",
+          "FRAC-7.08/s4": "4/5 ÷ 3 = 4/15. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -7822,7 +7822,7 @@
       },
       {
         "id": "FRAC-7.08/f8-01.2",
-        "prompt": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.\na Answer: 4/15\nb If the same ribbon were cut into 12 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 4/15\nb If the same ribbon were cut into 12 equal pieces, how long would each piece be?",
         "context": "ribbon-4-5-3-12",
         "answer": "1/15",
         "accepted": [
@@ -7832,8 +7832,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 12 as 12/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 12/1 to 1/12, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 4/5 × 1/12 = 4/60.",
-          "FRAC-7.08/s4": "The top 4 and the bottom 60 share no factor, so 1/15 is already simplest."
+          "FRAC-7.08/s3": "4/5 ÷ 12 = 4/5 × 1/12 = 4/60.",
+          "FRAC-7.08/s4": "4/5 ÷ 12 = 1/15. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -7891,8 +7891,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/6 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/6 × 1/6 = 1/36.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 36 share no factor, so 1/36 is already simplest."
+          "FRAC-7.08/s3": "1/6 ÷ 6 = 1/6 × 1/6 = 1/36.",
+          "FRAC-7.08/s4": "1/6 ÷ 6 = 1/36. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-battery",
         "numbers": [
@@ -7929,7 +7929,7 @@
       },
       {
         "id": "FRAC-7.08/f9-01.2",
-        "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.\na Answer: 1/36\nb If the charge were shared among 8 tools instead, how much would each get?",
+        "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.\na How much of a charge does each tool get?\nAnswer: 1/36\nb If the charge were shared among 8 tools instead, how much would each get?",
         "context": "charge-1-6-6-8",
         "answer": "1/48",
         "accepted": [
@@ -7939,8 +7939,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 8 as 8/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/6 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/6 × 1/8 = 1/48.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 48 share no factor, so 1/48 is already simplest."
+          "FRAC-7.08/s3": "1/6 ÷ 8 = 1/6 × 1/8 = 1/48.",
+          "FRAC-7.08/s4": "1/6 ÷ 8 = 1/48. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-battery",
         "numbers": [
@@ -7999,9 +7999,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 2 as 2/1.",
-          "FRAC-7.08/s2": "You kept 3/2 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/2 × 1/2 = 3/4.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 4 share no factor, so 3/4 is already simplest."
+          "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/2 ÷ 2 = 3/2 × 1/2 = 3/4.",
+          "FRAC-7.08/s4": "1 1/2 ÷ 2 = 3/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -8047,7 +8047,7 @@
       },
       {
         "id": "FRAC-7.08/f10-01.2",
-        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\na Answer: 3/4\nb The same water is poured equally into 6 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle?\nAnswer: 3/4\nb The same water is poured equally into 6 bottles instead. How much is in each bottle now?",
         "context": "water-3-2-2-6",
         "answer": "1/4",
         "accepted": [
@@ -8058,9 +8058,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 6 as 6/1.",
-          "FRAC-7.08/s2": "You kept 3/2 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/2 × 1/6 = 3/12.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 12 share no factor, so 1/4 is already simplest."
+          "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 6/1 to 1/6, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/2 ÷ 6 = 3/2 × 1/6 = 3/12.",
+          "FRAC-7.08/s4": "1 1/2 ÷ 6 = 1/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -8121,8 +8121,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 4/5 × 1/5 = 4/25.",
-          "FRAC-7.08/s4": "The top 4 and the bottom 25 share no factor, so 4/25 is already simplest."
+          "FRAC-7.08/s3": "4/5 ÷ 5 = 4/5 × 1/5 = 4/25.",
+          "FRAC-7.08/s4": "4/5 ÷ 5 = 4/25. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -8167,7 +8167,7 @@
       },
       {
         "id": "FRAC-7.08/f11-01.2",
-        "prompt": "Imagine Wanjiru has 4/5 of a litre of milk and shares it equally into 5 cups.\na Answer: 4/25\nb If she used 10 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 4/5 of a litre of milk and shares it equally into 5 cups.\na How much milk is in each cup?\nAnswer: 4/25\nb If she used 10 cups instead, how much would be in each cup? Type the answer in litres.",
         "context": "milk-4-5-5-10",
         "answer": "2/25",
         "accepted": [
@@ -8179,8 +8179,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 10 as 10/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 10/1 to 1/10, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 4/5 × 1/10 = 4/50.",
-          "FRAC-7.08/s4": "The top 4 and the bottom 50 share no factor, so 2/25 is already simplest."
+          "FRAC-7.08/s3": "4/5 ÷ 10 = 4/5 × 1/10 = 4/50.",
+          "FRAC-7.08/s4": "4/5 ÷ 10 = 2/25. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -8228,7 +8228,7 @@
       },
       {
         "id": "FRAC-7.08/f12-01.2",
-        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\na Answer: 1/12\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 1/12\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
         "context": "ribbon-1-4-3-11",
         "answer": "1/44",
         "accepted": [
@@ -8238,8 +8238,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 11 as 11/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/11 = 1/44.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 44 share no factor, so 1/44 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 11 = 1/4 × 1/11 = 1/44.",
+          "FRAC-7.08/s4": "1/4 ÷ 11 = 1/44. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -8299,8 +8299,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/5 = 1/10.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 10 share no factor, so 1/10 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 5 = 1/2 × 1/5 = 1/10.",
+          "FRAC-7.08/s4": "1/2 ÷ 5 = 1/10. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -8345,7 +8345,7 @@
       },
       {
         "id": "FRAC-7.08/f13-01.2",
-        "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.\na Answer: 1/10\nb If she used 9 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.\na How much milk is in each cup?\nAnswer: 1/10\nb If she used 9 cups instead, how much would be in each cup? Type the answer in litres.",
         "context": "milk-1-2-5-9",
         "answer": "1/18",
         "accepted": [
@@ -8355,8 +8355,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/9 = 1/18.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 18 share no factor, so 1/18 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 9 = 1/2 × 1/9 = 1/18.",
+          "FRAC-7.08/s4": "1/2 ÷ 9 = 1/18. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -8416,8 +8416,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/5 × 1/5 = 3/25.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 25 share no factor, so 3/25 is already simplest."
+          "FRAC-7.08/s3": "3/5 ÷ 5 = 3/5 × 1/5 = 3/25.",
+          "FRAC-7.08/s4": "3/5 ÷ 5 = 3/25. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-battery",
         "numbers": [
@@ -8462,7 +8462,7 @@
       },
       {
         "id": "FRAC-7.08/f14-01.2",
-        "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 5 tools.\na Answer: 3/25\nb If the charge were shared among 10 tools instead, how much would each get?",
+        "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 5 tools.\na How much of a charge does each tool get?\nAnswer: 3/25\nb If the charge were shared among 10 tools instead, how much would each get?",
         "context": "charge-3-5-5-10",
         "answer": "3/50",
         "accepted": [
@@ -8474,8 +8474,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 10 as 10/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 10/1 to 1/10, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/5 × 1/10 = 3/50.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 50 share no factor, so 3/50 is already simplest."
+          "FRAC-7.08/s3": "3/5 ÷ 10 = 3/5 × 1/10 = 3/50.",
+          "FRAC-7.08/s4": "3/5 ÷ 10 = 3/50. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-battery",
         "numbers": [
@@ -8533,8 +8533,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/6 = 2/18.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 18 share no factor, so 1/9 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 6 = 2/3 × 1/6 = 2/18.",
+          "FRAC-7.08/s4": "2/3 ÷ 6 = 1/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -8579,7 +8579,7 @@
       },
       {
         "id": "FRAC-7.08/f15-01.2",
-        "prompt": "Imagine a ribbon 2/3 of a metre long is cut into 6 equal pieces.\na Answer: 1/9\nb If the same ribbon were cut into 12 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 2/3 of a metre long is cut into 6 equal pieces.\na How long is each piece?\nAnswer: 1/9\nb If the same ribbon were cut into 12 equal pieces, how long would each piece be?",
         "context": "ribbon-2-3-6-12",
         "answer": "1/18",
         "accepted": [
@@ -8589,8 +8589,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 12 as 12/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 12/1 to 1/12, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/3 × 1/12 = 2/36.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 36 share no factor, so 1/18 is already simplest."
+          "FRAC-7.08/s3": "2/3 ÷ 12 = 2/3 × 1/12 = 2/36.",
+          "FRAC-7.08/s4": "2/3 ÷ 12 = 1/18. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -8648,8 +8648,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/5 × 1/6 = 1/30.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 30 share no factor, so 1/30 is already simplest."
+          "FRAC-7.08/s3": "1/5 ÷ 6 = 1/5 × 1/6 = 1/30.",
+          "FRAC-7.08/s4": "1/5 ÷ 6 = 1/30. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -8694,7 +8694,7 @@
       },
       {
         "id": "FRAC-7.08/f16-01.2",
-        "prompt": "Imagine a ribbon 1/5 of a metre long is cut into 6 equal pieces.\na Answer: 1/30\nb If the same ribbon were cut into 12 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/5 of a metre long is cut into 6 equal pieces.\na How long is each piece?\nAnswer: 1/30\nb If the same ribbon were cut into 12 equal pieces, how long would each piece be?",
         "context": "ribbon-1-5-6-12",
         "answer": "1/60",
         "accepted": [
@@ -8704,8 +8704,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 12 as 12/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 12/1 to 1/12, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/5 × 1/12 = 1/60.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 60 share no factor, so 1/60 is already simplest."
+          "FRAC-7.08/s3": "1/5 ÷ 12 = 1/5 × 1/12 = 1/60.",
+          "FRAC-7.08/s4": "1/5 ÷ 12 = 1/60. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -8765,8 +8765,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/4 = 1/16.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 16 share no factor, so 1/16 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 4 = 1/4 × 1/4 = 1/16.",
+          "FRAC-7.08/s4": "1/4 ÷ 4 = 1/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -8803,7 +8803,7 @@
       },
       {
         "id": "FRAC-7.08/f17-01.2",
-        "prompt": "Imagine Wanjiru has 1/4 of a litre of milk and shares it equally into 4 cups.\na Answer: 1/16\nb If she used 10 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 1/4 of a litre of milk and shares it equally into 4 cups.\na How much milk is in each cup?\nAnswer: 1/16\nb If she used 10 cups instead, how much would be in each cup? Type the answer in litres.",
         "context": "milk-1-4-4-10",
         "answer": "1/40",
         "accepted": [
@@ -8815,8 +8815,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 10 as 10/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 10/1 to 1/10, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/10 = 1/40.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 40 share no factor, so 1/40 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 10 = 1/4 × 1/10 = 1/40.",
+          "FRAC-7.08/s4": "1/4 ÷ 10 = 1/40. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -8864,7 +8864,7 @@
       },
       {
         "id": "FRAC-7.08/f18-01.2",
-        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\na Answer: 1/12\nb If the same ribbon were cut into 9 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 1/12\nb If the same ribbon were cut into 9 equal pieces, how long would each piece be?",
         "context": "ribbon-1-4-3-9",
         "answer": "1/36",
         "accepted": [
@@ -8874,8 +8874,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/9 = 1/36.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 36 share no factor, so 1/36 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 9 = 1/4 × 1/9 = 1/36.",
+          "FRAC-7.08/s4": "1/4 ÷ 9 = 1/36. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -8933,8 +8933,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 7 as 7/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 7/1 to 1/7, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/7 = 1/28.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 28 share no factor, so 1/28 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 7 = 1/4 × 1/7 = 1/28.",
+          "FRAC-7.08/s4": "1/4 ÷ 7 = 1/28. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -8979,7 +8979,7 @@
       },
       {
         "id": "FRAC-7.08/f19-01.2",
-        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.\na Answer: 1/28\nb If the same ribbon were cut into 8 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.\na How long is each piece?\nAnswer: 1/28\nb If the same ribbon were cut into 8 equal pieces, how long would each piece be?",
         "context": "ribbon-1-4-7-8",
         "answer": "1/32",
         "accepted": [
@@ -8991,8 +8991,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 8 as 8/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/8 = 1/32.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 32 share no factor, so 1/32 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 8 = 1/4 × 1/8 = 1/32.",
+          "FRAC-7.08/s4": "1/4 ÷ 8 = 1/32. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -9040,7 +9040,7 @@
       },
       {
         "id": "FRAC-7.08/f20-01.2",
-        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.\na Answer: 1/28\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.\na How long is each piece?\nAnswer: 1/28\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
         "context": "ribbon-1-4-7-11",
         "answer": "1/44",
         "accepted": [
@@ -9050,8 +9050,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 11 as 11/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/4 × 1/11 = 1/44.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 44 share no factor, so 1/44 is already simplest."
+          "FRAC-7.08/s3": "1/4 ÷ 11 = 1/4 × 1/11 = 1/44.",
+          "FRAC-7.08/s4": "1/4 ÷ 11 = 1/44. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -9099,7 +9099,7 @@
       },
       {
         "id": "FRAC-7.08/f21-01.2",
-        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\na Answer: 3/4\nb The same water is poured equally into 7 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle?\nAnswer: 3/4\nb The same water is poured equally into 7 bottles instead. How much is in each bottle now?",
         "context": "water-3-2-2-7",
         "answer": "3/14",
         "accepted": [
@@ -9108,9 +9108,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 7 as 7/1.",
-          "FRAC-7.08/s2": "You kept 3/2 as it was and flipped 7/1 to 1/7, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/2 × 1/7 = 3/14.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 14 share no factor, so 3/14 is already simplest."
+          "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 7/1 to 1/7, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/2 ÷ 7 = 3/2 × 1/7 = 3/14.",
+          "FRAC-7.08/s4": "1 1/2 ÷ 7 = 3/14. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -9170,9 +9170,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 2 as 2/1.",
-          "FRAC-7.08/s2": "You kept 7/4 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 7/4 × 1/2 = 7/8.",
-          "FRAC-7.08/s4": "The top 7 and the bottom 8 share no factor, so 7/8 is already simplest."
+          "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 3/4 ÷ 2 = 7/4 × 1/2 = 7/8.",
+          "FRAC-7.08/s4": "1 3/4 ÷ 2 = 7/8. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -9210,7 +9210,7 @@
       },
       {
         "id": "FRAC-7.08/f22-01.2",
-        "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.\na Answer: 7/8\nb The same water is poured equally into 5 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle?\nAnswer: 7/8\nb The same water is poured equally into 5 bottles instead. How much is in each bottle now?",
         "context": "water-7-4-2-5",
         "answer": "7/20",
         "accepted": [
@@ -9221,9 +9221,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 5 as 5/1.",
-          "FRAC-7.08/s2": "You kept 7/4 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 7/4 × 1/5 = 7/20.",
-          "FRAC-7.08/s4": "The top 7 and the bottom 20 share no factor, so 7/20 is already simplest."
+          "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 5/1 to 1/5, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 3/4 ÷ 5 = 7/4 × 1/5 = 7/20.",
+          "FRAC-7.08/s4": "1 3/4 ÷ 5 = 7/20. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -9272,7 +9272,7 @@
       },
       {
         "id": "FRAC-7.08/f23-01.2",
-        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\na Answer: 3/4\nb The same water is poured equally into 8 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle?\nAnswer: 3/4\nb The same water is poured equally into 8 bottles instead. How much is in each bottle now?",
         "context": "water-3-2-2-8",
         "answer": "3/16",
         "accepted": [
@@ -9283,9 +9283,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 8 as 8/1.",
-          "FRAC-7.08/s2": "You kept 3/2 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/2 × 1/8 = 3/16.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 16 share no factor, so 3/16 is already simplest."
+          "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 8/1 to 1/8, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/2 ÷ 8 = 3/2 × 1/8 = 3/16.",
+          "FRAC-7.08/s4": "1 1/2 ÷ 8 = 3/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -9334,7 +9334,7 @@
       },
       {
         "id": "FRAC-7.08/f24-01.2",
-        "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.\na Answer: 7/8\nb The same water is poured equally into 7 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle?\nAnswer: 7/8\nb The same water is poured equally into 7 bottles instead. How much is in each bottle now?",
         "context": "water-7-4-2-7",
         "answer": "1/4",
         "accepted": [
@@ -9345,9 +9345,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 7 as 7/1.",
-          "FRAC-7.08/s2": "You kept 7/4 as it was and flipped 7/1 to 1/7, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 7/4 × 1/7 = 7/28.",
-          "FRAC-7.08/s4": "The top 7 and the bottom 28 share no factor, so 1/4 is already simplest."
+          "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 7/1 to 1/7, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 3/4 ÷ 7 = 7/4 × 1/7 = 7/28.",
+          "FRAC-7.08/s4": "1 3/4 ÷ 7 = 1/4. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -9407,9 +9407,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 3 as 3/1.",
-          "FRAC-7.08/s2": "You kept 3/2 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/2 × 1/3 = 3/6.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 6 share no factor, so 1/2 is already simplest."
+          "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/2 ÷ 3 = 3/2 × 1/3 = 3/6.",
+          "FRAC-7.08/s4": "1 1/2 ÷ 3 = 1/2. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -9455,7 +9455,7 @@
       },
       {
         "id": "FRAC-7.08/f25-01.2",
-        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 3 bottles.\na Answer: 1/2\nb The same water is poured equally into 8 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 3 bottles.\na How much water is in each bottle?\nAnswer: 1/2\nb The same water is poured equally into 8 bottles instead. How much is in each bottle now?",
         "context": "water-3-2-3-8",
         "answer": "3/16",
         "accepted": [
@@ -9466,9 +9466,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 8 as 8/1.",
-          "FRAC-7.08/s2": "You kept 3/2 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/2 × 1/8 = 3/16.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 16 share no factor, so 3/16 is already simplest."
+          "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 8/1 to 1/8, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/2 ÷ 8 = 3/2 × 1/8 = 3/16.",
+          "FRAC-7.08/s4": "1 1/2 ÷ 8 = 3/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -9527,8 +9527,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/3 × 1/3 = 1/9.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 9 share no factor, so 1/9 is already simplest."
+          "FRAC-7.08/s3": "1/3 ÷ 3 = 1/3 × 1/3 = 1/9.",
+          "FRAC-7.08/s4": "1/3 ÷ 3 = 1/9. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -9565,7 +9565,7 @@
       },
       {
         "id": "FRAC-7.08/f27-01.2",
-        "prompt": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.\na Answer: 1/9\nb If the same ribbon were cut into 10 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 1/9\nb If the same ribbon were cut into 10 equal pieces, how long would each piece be?",
         "context": "ribbon-1-3-3-10",
         "answer": "1/30",
         "accepted": [
@@ -9575,8 +9575,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 10 as 10/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 10/1 to 1/10, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/3 × 1/10 = 1/30.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 30 share no factor, so 1/30 is already simplest."
+          "FRAC-7.08/s3": "1/3 ÷ 10 = 1/3 × 1/10 = 1/30.",
+          "FRAC-7.08/s4": "1/3 ÷ 10 = 1/30. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -9624,7 +9624,7 @@
       },
       {
         "id": "FRAC-7.08/f28-01.2",
-        "prompt": "Imagine a ribbon 3/5 of a metre long is cut into 4 equal pieces.\na Answer: 3/20\nb If the same ribbon were cut into 9 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 3/5 of a metre long is cut into 4 equal pieces.\na How long is each piece?\nAnswer: 3/20\nb If the same ribbon were cut into 9 equal pieces, how long would each piece be?",
         "context": "ribbon-3-5-4-9",
         "answer": "1/15",
         "accepted": [
@@ -9634,8 +9634,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 3/5 × 1/9 = 3/45.",
-          "FRAC-7.08/s4": "The top 3 and the bottom 45 share no factor, so 1/15 is already simplest."
+          "FRAC-7.08/s3": "3/5 ÷ 9 = 3/5 × 1/9 = 3/45.",
+          "FRAC-7.08/s4": "3/5 ÷ 9 = 1/15. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -9695,8 +9695,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/5 × 1/4 = 2/20.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 20 share no factor, so 1/10 is already simplest."
+          "FRAC-7.08/s3": "2/5 ÷ 4 = 2/5 × 1/4 = 2/20.",
+          "FRAC-7.08/s4": "2/5 ÷ 4 = 1/10. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -9741,7 +9741,7 @@
       },
       {
         "id": "FRAC-7.08/f29-01.2",
-        "prompt": "Imagine a ribbon 2/5 of a metre long is cut into 4 equal pieces.\na Answer: 1/10\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 2/5 of a metre long is cut into 4 equal pieces.\na How long is each piece?\nAnswer: 1/10\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
         "context": "ribbon-2-5-4-11",
         "answer": "2/55",
         "accepted": [
@@ -9751,8 +9751,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 11 as 11/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 2/5 × 1/11 = 2/55.",
-          "FRAC-7.08/s4": "The top 2 and the bottom 55 share no factor, so 2/55 is already simplest."
+          "FRAC-7.08/s3": "2/5 ÷ 11 = 2/5 × 1/11 = 2/55.",
+          "FRAC-7.08/s4": "2/5 ÷ 11 = 2/55. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -9800,7 +9800,7 @@
       },
       {
         "id": "FRAC-7.08/f30-01.2",
-        "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.\na Answer: 1/10\nb If she used 11 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.\na How much milk is in each cup?\nAnswer: 1/10\nb If she used 11 cups instead, how much would be in each cup? Type the answer in litres.",
         "context": "milk-1-2-5-11",
         "answer": "1/22",
         "accepted": [
@@ -9810,8 +9810,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 11 as 11/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/11 = 1/22.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 22 share no factor, so 1/22 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 11 = 1/2 × 1/11 = 1/22.",
+          "FRAC-7.08/s4": "1/2 ÷ 11 = 1/22. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -9859,7 +9859,7 @@
       },
       {
         "id": "FRAC-7.08/f31-01.2",
-        "prompt": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.\na Answer: 4/15\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 4/15\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
         "context": "ribbon-4-5-3-11",
         "answer": "4/55",
         "accepted": [
@@ -9869,8 +9869,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 11 as 11/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 4/5 × 1/11 = 4/55.",
-          "FRAC-7.08/s4": "The top 4 and the bottom 55 share no factor, so 4/55 is already simplest."
+          "FRAC-7.08/s3": "4/5 ÷ 11 = 4/5 × 1/11 = 4/55.",
+          "FRAC-7.08/s4": "4/5 ÷ 11 = 4/55. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -9918,7 +9918,7 @@
       },
       {
         "id": "FRAC-7.08/f32-01.2",
-        "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.\na Answer: 1/36\nb If the charge were shared among 7 tools instead, how much would each get?",
+        "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.\na How much of a charge does each tool get?\nAnswer: 1/36\nb If the charge were shared among 7 tools instead, how much would each get?",
         "context": "charge-1-6-6-7",
         "answer": "1/42",
         "accepted": [
@@ -9928,8 +9928,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 7 as 7/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/6 as it was and flipped 7/1 to 1/7, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/6 × 1/7 = 1/42.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 42 share no factor, so 1/42 is already simplest."
+          "FRAC-7.08/s3": "1/6 ÷ 7 = 1/6 × 1/7 = 1/42.",
+          "FRAC-7.08/s4": "1/6 ÷ 7 = 1/42. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-battery",
         "numbers": [
@@ -9989,8 +9989,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 8 as 8/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/8 = 1/16.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 16 share no factor, so 1/16 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 8 = 1/2 × 1/8 = 1/16.",
+          "FRAC-7.08/s4": "1/2 ÷ 8 = 1/16. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -10035,7 +10035,7 @@
       },
       {
         "id": "FRAC-7.08/f33-01.2",
-        "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 8 cups.\na Answer: 1/16\nb If she used 9 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 8 cups.\na How much milk is in each cup?\nAnswer: 1/16\nb If she used 9 cups instead, how much would be in each cup? Type the answer in litres.",
         "context": "milk-1-2-8-9",
         "answer": "1/18",
         "accepted": [
@@ -10045,8 +10045,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/2 × 1/9 = 1/18.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 18 share no factor, so 1/18 is already simplest."
+          "FRAC-7.08/s3": "1/2 ÷ 9 = 1/2 × 1/9 = 1/18.",
+          "FRAC-7.08/s4": "1/2 ÷ 9 = 1/18. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -10103,9 +10103,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 3 as 3/1.",
-          "FRAC-7.08/s2": "You kept 7/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 7/4 × 1/3 = 7/12.",
-          "FRAC-7.08/s4": "The top 7 and the bottom 12 share no factor, so 7/12 is already simplest."
+          "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 3/4 ÷ 3 = 7/4 × 1/3 = 7/12.",
+          "FRAC-7.08/s4": "1 3/4 ÷ 3 = 7/12. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -10151,7 +10151,7 @@
       },
       {
         "id": "FRAC-7.08/f35-01.2",
-        "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 3 bottles.\na Answer: 7/12\nb The same water is poured equally into 6 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 3 bottles.\na How much water is in each bottle?\nAnswer: 7/12\nb The same water is poured equally into 6 bottles instead. How much is in each bottle now?",
         "context": "water-7-4-3-6",
         "answer": "7/24",
         "accepted": [
@@ -10160,9 +10160,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 6 as 6/1.",
-          "FRAC-7.08/s2": "You kept 7/4 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 7/4 × 1/6 = 7/24.",
-          "FRAC-7.08/s4": "The top 7 and the bottom 24 share no factor, so 7/24 is already simplest."
+          "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 6/1 to 1/6, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 3/4 ÷ 6 = 7/4 × 1/6 = 7/24.",
+          "FRAC-7.08/s4": "1 3/4 ÷ 6 = 7/24. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -10223,8 +10223,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/5 × 1/5 = 1/25.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 25 share no factor, so 1/25 is already simplest."
+          "FRAC-7.08/s3": "1/5 ÷ 5 = 1/5 × 1/5 = 1/25.",
+          "FRAC-7.08/s4": "1/5 ÷ 5 = 1/25. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -10261,7 +10261,7 @@
       },
       {
         "id": "FRAC-7.08/f36-01.2",
-        "prompt": "Imagine Wanjiru has 1/5 of a litre of milk and shares it equally into 5 cups.\na Answer: 1/25\nb If she used 10 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 1/5 of a litre of milk and shares it equally into 5 cups.\na How much milk is in each cup?\nAnswer: 1/25\nb If she used 10 cups instead, how much would be in each cup? Type the answer in litres.",
         "context": "milk-1-5-5-10",
         "answer": "1/50",
         "accepted": [
@@ -10273,8 +10273,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 10 as 10/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 10/1 to 1/10, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/5 × 1/10 = 1/50.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 50 share no factor, so 1/50 is already simplest."
+          "FRAC-7.08/s3": "1/5 ÷ 10 = 1/5 × 1/10 = 1/50.",
+          "FRAC-7.08/s4": "1/5 ÷ 10 = 1/50. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -10322,7 +10322,7 @@
       },
       {
         "id": "FRAC-7.08/f37-01.2",
-        "prompt": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.\na Answer: 1/9\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 1/9\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
         "context": "ribbon-1-3-3-11",
         "answer": "1/33",
         "accepted": [
@@ -10332,8 +10332,8 @@
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 11 as 11/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 1/3 × 1/11 = 1/33.",
-          "FRAC-7.08/s4": "The top 1 and the bottom 33 share no factor, so 1/33 is already simplest."
+          "FRAC-7.08/s3": "1/3 ÷ 11 = 1/3 × 1/11 = 1/33.",
+          "FRAC-7.08/s4": "1/3 ÷ 11 = 1/33. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -10390,9 +10390,9 @@
         "form": null,
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/4 into 5/4, then wrote 3 as 3/1.",
-          "FRAC-7.08/s2": "You kept 5/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
-          "FRAC-7.08/s3": "You multiplied: 5/4 × 1/3 = 5/12.",
-          "FRAC-7.08/s4": "The top 5 and the bottom 12 share no factor, so 5/12 is already simplest."
+          "FRAC-7.08/s2": "1 1/4 = 5/4. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/4 ÷ 3 = 5/4 × 1/3 = 5/12.",
+          "FRAC-7.08/s4": "1 1/4 ÷ 3 = 5/12. Nothing cancels, so it is already simplest."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [

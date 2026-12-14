@@ -80,7 +80,7 @@
           "prompt": "Faith has KSh 60 and owes James KSh 70. Her money position is the money she has minus the money she owes. Write it as an integer. Leave out the units when you type.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 70 − 60 = 10.",
-            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
+            "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
           },
           "answer": {
             "value": {
@@ -159,7 +159,7 @@
           "prompt": "The ground floor is 0. Floors below it have a minus sign. A lift starts on floor 2 and goes down 4 floors. Which floor does it stop at? Write it as an integer.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 4 − 2 = 2.",
-            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −2."
+            "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −2."
           },
           "answer": {
             "value": {
@@ -238,7 +238,7 @@
           "prompt": "Imagine the temperature at dawn in Nakuru is 4 °C and it falls by 5 degrees. Represent the new temperature using a positive or negative number. Leave out the units when you type.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 4 = 1.",
-            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −1."
+            "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −1."
           },
           "answer": {
             "value": {
@@ -319,7 +319,7 @@
           "prompt": "Faith has KSh 90 in her purse and owes John KSh 60. What number shows her money position? Leave out the units when you type.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 60 = 30.",
-            "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 30."
+            "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 30."
           },
           "answer": {
             "value": {
@@ -399,7 +399,7 @@
           "prompt": "A tower has floors above the ground and basements below it. The ground floor is 0. A lift starts on floor 7 and goes down 11 floors. Write the floor where it stops as an integer.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 7 = 4.",
-            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+            "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
           },
           "answer": {
             "value": {
@@ -479,7 +479,7 @@
           "prompt": "Grace, a hawker, sold goods worth KSh 280 today. She owes her supplier KSh 380. Her position is what she has minus what she owes. Write her position as an integer. Leave out the units when you type.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 380 − 280 = 100.",
-            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −100."
+            "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −100."
           },
           "answer": {
             "value": {
@@ -559,7 +559,7 @@
           "prompt": "Mary is on a boat 3 m above sea level. She then dives down 13 m. Represent her new position, compared with sea level, using a positive or negative number. Leave out the units when you type.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 13 − 3 = 10.",
-            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
+            "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
           },
           "answer": {
             "value": {
@@ -638,7 +638,7 @@
           "prompt": "Imagine the temperature on Mt Kenya at sunset is 5 °C. By morning it has fallen by 12 degrees. What number shows the morning temperature? Leave out the units when you type.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 12 − 5 = 7.",
-            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −7."
+            "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −7."
           },
           "answer": {
             "value": {
@@ -718,7 +718,7 @@
           "prompt": "Faith's mobile-money account shows KSh 50. She sends KSh 90, so the account is overdrawn. The balance is what she had minus what she sent. Write the balance as an integer. Leave out the units when you type.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 50 = 40.",
-            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −40."
+            "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
           },
           "answer": {
             "value": {
@@ -801,7 +801,7 @@
           "marks": 2,
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 70 = 70.",
-            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −70."
+            "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
           },
           "answer": {
             "value": {
@@ -865,7 +865,7 @@
           "marks": 1,
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 60 − 0 = 60.",
-            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −60."
+            "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
           },
           "answer": {
             "value": {
@@ -1000,7 +1000,7 @@
           "marks": 2,
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 170 − 90 = 80.",
-            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −80."
+            "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
           },
           "answer": {
             "value": {
@@ -1064,7 +1064,7 @@
           "marks": 2,
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 80 = 10.",
-            "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 10."
+            "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 10."
           },
           "answer": {
             "value": {
@@ -1147,7 +1147,7 @@
           "marks": 2,
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 4 = 5.",
-            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+            "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
           },
           "answer": {
             "value": {
@@ -1211,7 +1211,7 @@
           "marks": 2,
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 8 − 5 = 3.",
-            "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 3."
+            "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 3."
           },
           "answer": {
             "value": {
@@ -1295,7 +1295,7 @@
           "marks": 1,
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 4 = 3.",
-            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −3."
+            "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −3."
           },
           "answer": {
             "value": {
@@ -1359,7 +1359,7 @@
           "marks": 2,
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 4 − 3 = 1.",
-            "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 1."
+            "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 1."
           },
           "answer": {
             "value": {

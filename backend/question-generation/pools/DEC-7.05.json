@@ -73,7 +73,7 @@
           "why": {
             "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
             "DEC-7.05/s2": "You moved the point 1 place right: 11.7 ÷ 0.9 became 117 ÷ 9.",
-            "DEC-7.05/s3": "You divided 117 by 9 as in DEC-7.04.",
+            "DEC-7.05/s3": "You divided 117 by 9 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 11.7, because 0.9 is less than 1."
           },
           "answer": {
@@ -157,7 +157,7 @@
           "why": {
             "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
             "DEC-7.05/s2": "You moved the point 1 place right: 2.4 ÷ 0.8 became 24 ÷ 8.",
-            "DEC-7.05/s3": "You divided 24 by 8 as in DEC-7.04.",
+            "DEC-7.05/s3": "You divided 24 by 8 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 2.4, because 0.8 is less than 1."
           },
           "answer": {
@@ -241,7 +241,7 @@
           "why": {
             "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
             "DEC-7.05/s2": "You moved the point 1 place right: 7.5 ÷ 0.3 became 75 ÷ 3.",
-            "DEC-7.05/s3": "You divided 75 by 3 as in DEC-7.04.",
+            "DEC-7.05/s3": "You divided 75 by 3 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 7.5, because 0.3 is less than 1."
           },
           "answer": {
@@ -326,7 +326,7 @@
           "why": {
             "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
             "DEC-7.05/s2": "You moved the point 1 place right: 8.1 ÷ 0.9 became 81 ÷ 9.",
-            "DEC-7.05/s3": "You divided 81 by 9 as in DEC-7.04.",
+            "DEC-7.05/s3": "You divided 81 by 9 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 8.1, because 0.9 is less than 1."
           },
           "answer": {
@@ -410,7 +410,7 @@
           "why": {
             "DEC-7.05/s1": "You counted the 2 decimal places in 0.13 first.",
             "DEC-7.05/s2": "You moved the point 2 places right: 5.07 ÷ 0.13 became 507 ÷ 13.",
-            "DEC-7.05/s3": "You divided 507 by 13 as in DEC-7.04.",
+            "DEC-7.05/s3": "You divided 507 by 13 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 5.07, because 0.13 is less than 1."
           },
           "answer": {
@@ -494,7 +494,7 @@
           "why": {
             "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
             "DEC-7.05/s2": "You moved the point 1 place right: 3.78 ÷ 0.7 became 37.8 ÷ 7.",
-            "DEC-7.05/s3": "You divided 37.8 by 7 as in DEC-7.04.",
+            "DEC-7.05/s3": "You divided 37.8 by 7 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 3.78, because 0.7 is less than 1."
           },
           "answer": {
@@ -578,7 +578,7 @@
           "why": {
             "DEC-7.05/s1": "You counted the 2 decimal places in 0.09 first.",
             "DEC-7.05/s2": "You moved the point 2 places right: 5.04 ÷ 0.09 became 504 ÷ 9.",
-            "DEC-7.05/s3": "You divided 504 by 9 as in DEC-7.04.",
+            "DEC-7.05/s3": "You divided 504 by 9 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 5.04, because 0.09 is less than 1."
           },
           "answer": {
@@ -662,7 +662,7 @@
           "why": {
             "DEC-7.05/s1": "You counted the 2 decimal places in 0.18 first.",
             "DEC-7.05/s2": "You moved the point 2 places right: 2.88 ÷ 0.18 became 288 ÷ 18.",
-            "DEC-7.05/s3": "You divided 288 by 18 as in DEC-7.04.",
+            "DEC-7.05/s3": "You divided 288 by 18 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 2.88, because 0.18 is less than 1."
           },
           "answer": {
@@ -746,7 +746,7 @@
           "why": {
             "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
             "DEC-7.05/s2": "You moved the point 1 place right: 8.4 ÷ 0.3 became 84 ÷ 3.",
-            "DEC-7.05/s3": "You divided 84 by 3 as in DEC-7.04.",
+            "DEC-7.05/s3": "You divided 84 by 3 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 8.4, because 0.3 is less than 1."
           },
           "answer": {
@@ -832,7 +832,7 @@
           "why": {
             "DEC-7.05/s1": "You counted the 2 decimal places in 0.06 first.",
             "DEC-7.05/s2": "You moved the point 2 places right: 1.68 ÷ 0.06 became 168 ÷ 6.",
-            "DEC-7.05/s3": "You divided 168 by 6 as in DEC-7.04.",
+            "DEC-7.05/s3": "You divided 168 by 6 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 1.68, because 0.06 is less than 1."
           },
           "answer": {
@@ -1040,7 +1040,7 @@
           "why": {
             "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
             "DEC-7.05/s2": "You moved the point 1 place right: 4.9 ÷ 0.7 became 49 ÷ 7.",
-            "DEC-7.05/s3": "You divided 49 by 7 as in DEC-7.04.",
+            "DEC-7.05/s3": "You divided 49 by 7 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 4.9, because 0.7 is less than 1."
           },
           "answer": {
@@ -1187,7 +1187,7 @@
           "why": {
             "DEC-7.05/s1": "You counted the 2 decimal places in 0.23 first.",
             "DEC-7.05/s2": "You moved the point 2 places right: 1.15 ÷ 0.23 became 115 ÷ 23.",
-            "DEC-7.05/s3": "You divided 115 by 23 as in DEC-7.04.",
+            "DEC-7.05/s3": "You divided 115 by 23 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 1.15, because 0.23 is less than 1."
           },
           "answer": {
@@ -1335,7 +1335,7 @@
           "why": {
             "DEC-7.05/s1": "You counted the 2 decimal places in 0.25 first.",
             "DEC-7.05/s2": "You moved the point 2 places right: 8.5 ÷ 0.25 became 850 ÷ 25.",
-            "DEC-7.05/s3": "You divided 850 by 25 as in DEC-7.04.",
+            "DEC-7.05/s3": "You divided 850 by 25 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 8.5, because 0.25 is less than 1."
           },
           "answer": {

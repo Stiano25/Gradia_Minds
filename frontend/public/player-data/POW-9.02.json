@@ -858,8 +858,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 1000 in index form: 2^3 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+          "POW-9.02/s2": "1000 = 2^3 × 5^3. Divide each index by 3 to get 2 × 5.",
+          "POW-9.02/s3": "1000 = 2^3 × 5^3. The cube root is 2 × 5 = 10."
         },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
@@ -899,8 +899,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 216 in index form: 2^3 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 3 = 6."
+          "POW-9.02/s2": "216 = 2^3 × 3^3. Divide each index by 3 to get 2 × 3.",
+          "POW-9.02/s3": "216 = 2^3 × 3^3. The cube root is 2 × 3 = 6."
         },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
@@ -946,8 +946,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+          "POW-9.02/s2": "1000 = 2^3 × 5^3. Divide each index by 3 to get 2 × 5.",
+          "POW-9.02/s3": "1000 = 2^3 × 5^3. The cube root is 2 × 5 = 10."
         },
         "templateId": "POW-9.02/t-easy-given-primes",
         "numbers": [
@@ -991,8 +991,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
-          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
-          "POW-9.02/s3": "You kept 2^3 = 8."
+          "POW-9.02/s2": "512 = 2^9. Divide each index by 3 to get 2^3.",
+          "POW-9.02/s3": "8 × 8 × 8 = 512, so the cube root is 8."
         },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
@@ -1038,8 +1038,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 3^9 became 3^3.",
-          "POW-9.02/s3": "You kept 3^3 = 27."
+          "POW-9.02/s2": "19683 = 3^9. Divide each index by 3 to get 3^3.",
+          "POW-9.02/s3": "27 × 27 × 27 = 19683, so the cube root is 27."
         },
         "templateId": "POW-9.02/t-easy-prime-power",
         "numbers": [
@@ -1096,8 +1096,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 3 = 6."
+          "POW-9.02/s2": "216 = 2^3 × 3^3. Divide each index by 3 to get 2 × 3.",
+          "POW-9.02/s3": "216 = 2^3 × 3^3. The cube root is 2 × 3 = 6."
         },
         "templateId": "POW-9.02/t-easy-given-primes",
         "numbers": [
@@ -1149,8 +1149,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 1000 in index form: 2^3 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+          "POW-9.02/s2": "1000 = 2^3 × 5^3. Divide each index by 3 to get 2 × 5.",
+          "POW-9.02/s3": "1000 = 2^3 × 5^3. The cube root is 2 × 5 = 10."
         },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
@@ -1189,8 +1189,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+          "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
+          "POW-9.02/s3": "3375 = 3^3 × 5^3. The cube root is 3 × 5 = 15."
         },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
@@ -1236,8 +1236,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
-          "POW-9.02/s3": "You kept 3^2 = 9."
+          "POW-9.02/s2": "729 = 3^6. Divide each index by 3 to get 3^2.",
+          "POW-9.02/s3": "9 × 9 × 9 = 729, so the cube root is 9."
         },
         "templateId": "POW-9.02/t-easy-prime-power",
         "numbers": [
@@ -1287,8 +1287,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 1000 in index form: 2^3 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+          "POW-9.02/s2": "1000 = 2^3 × 5^3. Divide each index by 3 to get 2 × 5.",
+          "POW-9.02/s3": "1000 = 2^3 × 5^3. The cube root is 2 × 5 = 10."
         },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
@@ -1326,8 +1326,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+          "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
+          "POW-9.02/s3": "3375 = 3^3 × 5^3. The cube root is 3 × 5 = 15."
         },
         "templateId": "POW-9.02/t-easy-given-primes",
         "numbers": [
@@ -1378,8 +1378,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
-          "POW-9.02/s3": "You kept 2^2 = 4."
+          "POW-9.02/s2": "64 = 2^6. Divide each index by 3 to get 2^2.",
+          "POW-9.02/s3": "4 × 4 × 4 = 64, so the cube root is 4."
         },
         "templateId": "POW-9.02/t-easy-prime-power",
         "numbers": [
@@ -1421,8 +1421,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+          "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
+          "POW-9.02/s3": "3375 = 3^3 × 5^3. The cube root is 3 × 5 = 15."
         },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
@@ -1470,8 +1470,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+          "POW-9.02/s2": "2744 = 2^3 × 7^3. Divide each index by 3 to get 2 × 7.",
+          "POW-9.02/s3": "2744 = 2^3 × 7^3. The cube root is 2 × 7 = 14."
         },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
@@ -1510,8 +1510,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 5^6 became 5^2.",
-          "POW-9.02/s3": "You kept 5^2 = 25."
+          "POW-9.02/s2": "15625 = 5^6. Divide each index by 3 to get 5^2.",
+          "POW-9.02/s3": "25 × 25 × 25 = 15625, so the cube root is 25."
         },
         "templateId": "POW-9.02/t-easy-prime-power",
         "numbers": [
@@ -1553,8 +1553,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
-          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
-          "POW-9.02/s3": "You kept 3^2 = 9."
+          "POW-9.02/s2": "729 = 3^6. Divide each index by 3 to get 3^2.",
+          "POW-9.02/s3": "9 × 9 × 9 = 729, so the cube root is 9."
         },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
@@ -1602,8 +1602,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
-          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
-          "POW-9.02/s3": "You kept 2^3 = 8."
+          "POW-9.02/s2": "512 = 2^9. Divide each index by 3 to get 2^3.",
+          "POW-9.02/s3": "8 × 8 × 8 = 512, so the cube root is 8."
         },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
@@ -1650,8 +1650,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
-          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
-          "POW-9.02/s3": "You kept 3^2 = 9."
+          "POW-9.02/s2": "729 = 3^6. Divide each index by 3 to get 3^2.",
+          "POW-9.02/s3": "9 × 9 × 9 = 729, so the cube root is 9."
         },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
@@ -1698,8 +1698,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+          "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
+          "POW-9.02/s3": "3375 = 3^3 × 5^3. The cube root is 3 × 5 = 15."
         },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
@@ -1746,8 +1746,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 1728 in index form: 2^6 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 3 = 12."
+          "POW-9.02/s2": "1728 = 2^6 × 3^3. Divide each index by 3 to get 2^2 × 3.",
+          "POW-9.02/s3": "1728 = 2^6 × 3^3. The cube root is 4 × 3 = 12."
         },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
@@ -1801,8 +1801,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
-          "POW-9.02/s3": "You kept 2^3 = 8."
+          "POW-9.02/s2": "512 = 2^9. Divide each index by 3 to get 2^3.",
+          "POW-9.02/s3": "8 × 8 × 8 = 512, so the cube root is 8."
         },
         "templateId": "POW-9.02/t-easy-prime-power",
         "numbers": [
@@ -1852,8 +1852,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 64 in index form: 2^6.",
-          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
-          "POW-9.02/s3": "You kept 2^2 = 4."
+          "POW-9.02/s2": "64 = 2^6. Divide each index by 3 to get 2^2.",
+          "POW-9.02/s3": "4 × 4 × 4 = 64, so the cube root is 4."
         },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
@@ -1891,8 +1891,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the indices by 3: 5^3 became 5 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 5 × 7 = 35."
+          "POW-9.02/s2": "42875 = 5^3 × 7^3. Divide each index by 3 to get 5 × 7.",
+          "POW-9.02/s3": "42875 = 5^3 × 7^3. The cube root is 5 × 7 = 35."
         },
         "templateId": "POW-9.02/t-easy-given-primes",
         "numbers": [
@@ -1936,8 +1936,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 1728 in index form: 2^6 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 3 = 12."
+          "POW-9.02/s2": "1728 = 2^6 × 3^3. Divide each index by 3 to get 2^2 × 3.",
+          "POW-9.02/s3": "1728 = 2^6 × 3^3. The cube root is 4 × 3 = 12."
         },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
@@ -1992,8 +1992,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+          "POW-9.02/s2": "2744 = 2^3 × 7^3. Divide each index by 3 to get 2 × 7.",
+          "POW-9.02/s3": "2744 = 2^3 × 7^3. The cube root is 2 × 7 = 14."
         },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
@@ -2032,8 +2032,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 64 in index form: 2^6.",
-          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
-          "POW-9.02/s3": "You kept 2^2 = 4."
+          "POW-9.02/s2": "64 = 2^6. Divide each index by 3 to get 2^2.",
+          "POW-9.02/s3": "4 × 4 × 4 = 64, so the cube root is 4."
         },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
@@ -2072,8 +2072,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+          "POW-9.02/s2": "2744 = 2^3 × 7^3. Divide each index by 3 to get 2 × 7.",
+          "POW-9.02/s3": "2744 = 2^3 × 7^3. The cube root is 2 × 7 = 14."
         },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
@@ -2112,8 +2112,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 64 in index form: 2^6.",
-          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
-          "POW-9.02/s3": "You kept 2^2 = 4."
+          "POW-9.02/s2": "64 = 2^6. Divide each index by 3 to get 2^2.",
+          "POW-9.02/s3": "4 × 4 × 4 = 64, so the cube root is 4."
         },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
@@ -2153,8 +2153,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 1728 in index form: 2^6 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 3 = 12."
+          "POW-9.02/s2": "1728 = 2^6 × 3^3. Divide each index by 3 to get 2^2 × 3.",
+          "POW-9.02/s3": "1728 = 2^6 × 3^3. The cube root is 4 × 3 = 12."
         },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
@@ -2210,8 +2210,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 216 in index form: 2^3 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 3 = 6."
+          "POW-9.02/s2": "216 = 2^3 × 3^3. Divide each index by 3 to get 2 × 3.",
+          "POW-9.02/s3": "216 = 2^3 × 3^3. The cube root is 2 × 3 = 6."
         },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
@@ -2259,8 +2259,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 216 in index form: 2^3 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 3 = 6."
+          "POW-9.02/s2": "216 = 2^3 × 3^3. Divide each index by 3 to get 2 × 3.",
+          "POW-9.02/s3": "216 = 2^3 × 3^3. The cube root is 2 × 3 = 6."
         },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
@@ -2306,8 +2306,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+          "POW-9.02/s2": "2744 = 2^3 × 7^3. Divide each index by 3 to get 2 × 7.",
+          "POW-9.02/s3": "2744 = 2^3 × 7^3. The cube root is 2 × 7 = 14."
         },
         "templateId": "POW-9.02/t-easy-given-primes",
         "numbers": [
@@ -2351,8 +2351,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
-          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
-          "POW-9.02/s3": "You kept 3^2 = 9."
+          "POW-9.02/s2": "729 = 3^6. Divide each index by 3 to get 3^2.",
+          "POW-9.02/s3": "9 × 9 × 9 = 729, so the cube root is 9."
         },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
@@ -2398,8 +2398,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 7 = 21."
+          "POW-9.02/s2": "9261 = 3^3 × 7^3. Divide each index by 3 to get 3 × 7.",
+          "POW-9.02/s3": "9261 = 3^3 × 7^3. The cube root is 3 × 7 = 21."
         },
         "templateId": "POW-9.02/t-easy-given-primes",
         "numbers": [
@@ -2451,8 +2451,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
-          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
-          "POW-9.02/s3": "You kept 2^3 = 8."
+          "POW-9.02/s2": "512 = 2^9. Divide each index by 3 to get 2^3.",
+          "POW-9.02/s3": "8 × 8 × 8 = 512, so the cube root is 8."
         },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
@@ -2502,8 +2502,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 5 = 20."
+          "POW-9.02/s2": "8000 = 2^6 × 5^3. Divide each index by 3 to get 2^2 × 5.",
+          "POW-9.02/s3": "8000 = 2^6 × 5^3. The cube root is 4 × 5 = 20."
         },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
@@ -2559,8 +2559,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+          "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
+          "POW-9.02/s3": "3375 = 3^3 × 5^3. The cube root is 3 × 5 = 15."
         },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
@@ -2606,8 +2606,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 7 = 28."
+          "POW-9.02/s2": "21952 = 2^6 × 7^3. Divide each index by 3 to get 2^2 × 7.",
+          "POW-9.02/s3": "21952 = 2^6 × 7^3. The cube root is 4 × 7 = 28."
         },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
@@ -2664,8 +2664,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
-          "POW-9.02/s3": "You kept 3^2 = 9."
+          "POW-9.02/s2": "729 = 3^6. Divide each index by 3 to get 3^2.",
+          "POW-9.02/s3": "9 × 9 × 9 = 729, so the cube root is 9."
         },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
@@ -2713,8 +2713,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 10648 in index form: 2^3 × 11^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 11^3 became 11.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 11 = 22."
+          "POW-9.02/s2": "10648 = 2^3 × 11^3. Divide each index by 3 to get 2 × 11.",
+          "POW-9.02/s3": "10648 = 2^3 × 11^3. The cube root is 2 × 11 = 22."
         },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
@@ -2753,8 +2753,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 5 = 20."
+          "POW-9.02/s2": "8000 = 2^6 × 5^3. Divide each index by 3 to get 2^2 × 5.",
+          "POW-9.02/s3": "8000 = 2^6 × 5^3. The cube root is 4 × 5 = 20."
         },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
@@ -2812,8 +2812,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 5 = 20."
+          "POW-9.02/s2": "8000 = 2^6 × 5^3. Divide each index by 3 to get 2^2 × 5.",
+          "POW-9.02/s3": "8000 = 2^6 × 5^3. The cube root is 4 × 5 = 20."
         },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
@@ -2867,8 +2867,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 7^6 became 7^2.",
-          "POW-9.02/s3": "You kept 7^2 = 49."
+          "POW-9.02/s2": "117649 = 7^6. Divide each index by 3 to get 7^2.",
+          "POW-9.02/s3": "49 × 49 × 49 = 117649, so the cube root is 49."
         },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
@@ -2908,8 +2908,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+          "POW-9.02/s2": "5832 = 2^3 × 3^6. Divide each index by 3 to get 2 × 3^2.",
+          "POW-9.02/s3": "5832 = 2^3 × 3^6. The cube root is 2 × 9 = 18."
         },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
@@ -2964,8 +2964,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 3^12 became 3^4.",
-          "POW-9.02/s3": "You kept 3^4 = 81."
+          "POW-9.02/s2": "531441 = 3^12. Divide each index by 3 to get 3^4.",
+          "POW-9.02/s3": "81 × 81 × 81 = 531441, so the cube root is 81."
         },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
@@ -3020,8 +3020,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the indices by 3: 3^6 became 3^2 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 9 × 7 = 63."
+          "POW-9.02/s2": "250047 = 3^6 × 7^3. Divide each index by 3 to get 3^2 × 7.",
+          "POW-9.02/s3": "250047 = 3^6 × 7^3. The cube root is 9 × 7 = 63."
         },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
@@ -3079,8 +3079,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+          "POW-9.02/s2": "2744 = 2^3 × 7^3. Divide each index by 3 to get 2 × 7.",
+          "POW-9.02/s3": "2744 = 2^3 × 7^3. The cube root is 2 × 7 = 14."
         },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
@@ -3120,8 +3120,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 13824 in index form: 2^9 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^9 became 2^3 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 8 × 3 = 24."
+          "POW-9.02/s2": "13824 = 2^9 × 3^3. Divide each index by 3 to get 2^3 × 3.",
+          "POW-9.02/s3": "13824 = 2^9 × 3^3. The cube root is 8 × 3 = 24."
         },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
@@ -3177,8 +3177,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 10648 in index form: 2^3 × 11^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 11^3 became 11.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 11 = 22."
+          "POW-9.02/s2": "10648 = 2^3 × 11^3. Divide each index by 3 to get 2 × 11.",
+          "POW-9.02/s3": "10648 = 2^3 × 11^3. The cube root is 2 × 11 = 22."
         },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
@@ -3218,8 +3218,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 13824 in index form: 2^9 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^9 became 2^3 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 8 × 3 = 24."
+          "POW-9.02/s2": "13824 = 2^9 × 3^3. Divide each index by 3 to get 2^3 × 3.",
+          "POW-9.02/s3": "13824 = 2^9 × 3^3. The cube root is 8 × 3 = 24."
         },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
@@ -3275,8 +3275,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+          "POW-9.02/s2": "5832 = 2^3 × 3^6. Divide each index by 3 to get 2 × 3^2.",
+          "POW-9.02/s3": "5832 = 2^3 × 3^6. The cube root is 2 × 9 = 18."
         },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
@@ -3332,8 +3332,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
-          "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
-          "POW-9.02/s3": "You kept 2^4 = 16."
+          "POW-9.02/s2": "4096 = 2^12. Divide each index by 3 to get 2^4.",
+          "POW-9.02/s3": "16 × 16 × 16 = 4096, so the cube root is 16."
         },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
@@ -3379,8 +3379,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 3^9 became 3^3.",
-          "POW-9.02/s3": "You kept 3^3 = 27."
+          "POW-9.02/s2": "19683 = 3^9. Divide each index by 3 to get 3^3.",
+          "POW-9.02/s3": "27 × 27 × 27 = 19683, so the cube root is 27."
         },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
@@ -3436,8 +3436,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 13824 in index form: 2^9 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^9 became 2^3 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 8 × 3 = 24."
+          "POW-9.02/s2": "13824 = 2^9 × 3^3. Divide each index by 3 to get 2^3 × 3.",
+          "POW-9.02/s3": "13824 = 2^9 × 3^3. The cube root is 8 × 3 = 24."
         },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
@@ -3492,8 +3492,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 7 = 21."
+          "POW-9.02/s2": "9261 = 3^3 × 7^3. Divide each index by 3 to get 3 × 7.",
+          "POW-9.02/s3": "9261 = 3^3 × 7^3. The cube root is 3 × 7 = 21."
         },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
@@ -3540,8 +3540,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
-          "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
-          "POW-9.02/s3": "You kept 2^4 = 16."
+          "POW-9.02/s2": "4096 = 2^12. Divide each index by 3 to get 2^4.",
+          "POW-9.02/s3": "16 × 16 × 16 = 4096, so the cube root is 16."
         },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
@@ -3588,8 +3588,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
-          "POW-9.02/s3": "You kept 2^2 = 4."
+          "POW-9.02/s2": "64 = 2^6. Divide each index by 3 to get 2^2.",
+          "POW-9.02/s3": "4 × 4 × 4 = 64, so the cube root is 4."
         },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
@@ -3628,8 +3628,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 5^6 became 5^2.",
-          "POW-9.02/s3": "You kept 5^2 = 25."
+          "POW-9.02/s2": "15625 = 5^6. Divide each index by 3 to get 5^2.",
+          "POW-9.02/s3": "25 × 25 × 25 = 15625, so the cube root is 25."
         },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
@@ -3668,8 +3668,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 5^9 became 5^3.",
-          "POW-9.02/s3": "You kept 5^3 = 125."
+          "POW-9.02/s2": "1953125 = 5^9. Divide each index by 3 to get 5^3.",
+          "POW-9.02/s3": "125 × 125 × 125 = 1953125, so the cube root is 125."
         },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
@@ -3716,8 +3716,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+          "POW-9.02/s2": "5832 = 2^3 × 3^6. Divide each index by 3 to get 2 × 3^2.",
+          "POW-9.02/s3": "5832 = 2^3 × 3^6. The cube root is 2 × 9 = 18."
         },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
@@ -3775,8 +3775,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+          "POW-9.02/s2": "2744 = 2^3 × 7^3. Divide each index by 3 to get 2 × 7.",
+          "POW-9.02/s3": "2744 = 2^3 × 7^3. The cube root is 2 × 7 = 14."
         },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
@@ -3815,8 +3815,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 5 = 20."
+          "POW-9.02/s2": "8000 = 2^6 × 5^3. Divide each index by 3 to get 2^2 × 5.",
+          "POW-9.02/s3": "8000 = 2^6 × 5^3. The cube root is 4 × 5 = 20."
         },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
@@ -3872,8 +3872,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 10648 in index form: 2^3 × 11^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 11^3 became 11.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 11 = 22."
+          "POW-9.02/s2": "10648 = 2^3 × 11^3. Divide each index by 3 to get 2 × 11.",
+          "POW-9.02/s3": "10648 = 2^3 × 11^3. The cube root is 2 × 11 = 22."
         },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
@@ -3912,8 +3912,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+          "POW-9.02/s2": "2744 = 2^3 × 7^3. Divide each index by 3 to get 2 × 7.",
+          "POW-9.02/s3": "2744 = 2^3 × 7^3. The cube root is 2 × 7 = 14."
         },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
@@ -3953,8 +3953,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 7 = 21."
+          "POW-9.02/s2": "9261 = 3^3 × 7^3. Divide each index by 3 to get 3 × 7.",
+          "POW-9.02/s3": "9261 = 3^3 × 7^3. The cube root is 3 × 7 = 21."
         },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
@@ -4001,8 +4001,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^6 became 5^2.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 25 = 75."
+          "POW-9.02/s2": "421875 = 3^3 × 5^6. Divide each index by 3 to get 3 × 5^2.",
+          "POW-9.02/s3": "421875 = 3^3 × 5^6. The cube root is 3 × 25 = 75."
         },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
@@ -4059,8 +4059,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 3^6 became 3^2.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 9 = 36."
+          "POW-9.02/s2": "46656 = 2^6 × 3^6. Divide each index by 3 to get 2^2 × 3^2.",
+          "POW-9.02/s3": "46656 = 2^6 × 3^6. The cube root is 4 × 9 = 36."
         },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
@@ -4118,8 +4118,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 7 = 21."
+          "POW-9.02/s2": "9261 = 3^3 × 7^3. Divide each index by 3 to get 3 × 7.",
+          "POW-9.02/s3": "9261 = 3^3 × 7^3. The cube root is 3 × 7 = 21."
         },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
@@ -4167,8 +4167,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+          "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
+          "POW-9.02/s3": "3375 = 3^3 × 5^3. The cube root is 3 × 5 = 15."
         },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
@@ -4215,8 +4215,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
-          "POW-9.02/s3": "You kept 2^3 = 8."
+          "POW-9.02/s2": "512 = 2^9. Divide each index by 3 to get 2^3.",
+          "POW-9.02/s3": "8 × 8 × 8 = 512, so the cube root is 8."
         },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
@@ -4264,8 +4264,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+          "POW-9.02/s2": "5832 = 2^3 × 3^6. Divide each index by 3 to get 2 × 3^2.",
+          "POW-9.02/s3": "5832 = 2^3 × 3^6. The cube root is 2 × 9 = 18."
         },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
@@ -4320,8 +4320,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+          "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
+          "POW-9.02/s3": "3375 = 3^3 × 5^3. The cube root is 3 × 5 = 15."
         },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
@@ -4368,8 +4368,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^6 became 5^2.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 25 = 100."
+          "POW-9.02/s2": "1000000 = 2^6 × 5^6. Divide each index by 3 to get 2^2 × 5^2.",
+          "POW-9.02/s3": "1000000 = 2^6 × 5^6. The cube root is 4 × 25 = 100."
         },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
@@ -4419,8 +4419,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
-          "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
-          "POW-9.02/s3": "You kept 2^4 = 16."
+          "POW-9.02/s2": "4096 = 2^12. Divide each index by 3 to get 2^4.",
+          "POW-9.02/s3": "16 × 16 × 16 = 4096, so the cube root is 16."
         },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
@@ -4467,8 +4467,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
-          "POW-9.02/s3": "You kept 2^4 = 16."
+          "POW-9.02/s2": "4096 = 2^12. Divide each index by 3 to get 2^4.",
+          "POW-9.02/s3": "16 × 16 × 16 = 4096, so the cube root is 16."
         },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
@@ -4518,8 +4518,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
-          "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
-          "POW-9.02/s3": "You kept 2^4 = 16."
+          "POW-9.02/s2": "4096 = 2^12. Divide each index by 3 to get 2^4.",
+          "POW-9.02/s3": "16 × 16 × 16 = 4096, so the cube root is 16."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
@@ -4554,7 +4554,7 @@
       },
       {
         "id": "POW-9.02/f1-01.2",
-        "prompt": "(a) Answer: 16\n(b) Use your answer to (a) to find the cube root of 4096 × 1000.",
+        "prompt": "(a) Find the cube root of 4096.\nAnswer: 16\n(b) Use your answer to (a) to find the cube root of 4096 × 1000.",
         "context": null,
         "answer": "160",
         "accepted": [
@@ -4565,8 +4565,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 16 × 10 = 160.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 16 × 10 = 160."
+          "POW-9.02/s2": "∛4096 = 16 and ∛1000 = 10, so multiply them: 16 × 10 = 160.",
+          "POW-9.02/s3": "∛4096 = 16 and ∛1000 = 10, so the answer is 16 × 10 = 160."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
@@ -4607,8 +4607,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 5 = 20."
+          "POW-9.02/s2": "8000 = 2^6 × 5^3. Divide each index by 3 to get 2^2 × 5.",
+          "POW-9.02/s3": "8000 = 2^6 × 5^3. The cube root is 4 × 5 = 20."
         },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
@@ -4655,7 +4655,7 @@
       },
       {
         "id": "POW-9.02/f2-01.2",
-        "prompt": "Given that N = 2^6 × 5^3.\n(a) Answer: 20\n(b) Use your answer to (a) to find ∛(8N).",
+        "prompt": "Given that N = 2^6 × 5^3.\n(a) Find ∛N. (N is 8000.)\nAnswer: 20\n(b) Use your answer to (a) to find ∛(8N).",
         "context": null,
         "answer": "40",
         "accepted": [
@@ -4666,8 +4666,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 8: 20 × 2 = 40.",
-          "POW-9.02/s3": "You also took the cube root of 8: 20 × 2 = 40."
+          "POW-9.02/s2": "∛8000 = 20 and ∛8 = 2, so multiply them: 20 × 2 = 40.",
+          "POW-9.02/s3": "∛8000 = 20 and ∛8 = 2, so the answer is 20 × 2 = 40."
         },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
@@ -4711,8 +4711,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 1728 in index form: 2^6 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 3 = 12."
+          "POW-9.02/s2": "1728 = 2^6 × 3^3. Divide each index by 3 to get 2^2 × 3.",
+          "POW-9.02/s3": "1728 = 2^6 × 3^3. The cube root is 4 × 3 = 12."
         },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
@@ -4759,7 +4759,7 @@
       },
       {
         "id": "POW-9.02/f3-01.2",
-        "prompt": "Given that N = 2^6 × 3^3.\n(a) Answer: 12\n(b) Use your answer to (a) to find ∛(8N).",
+        "prompt": "Given that N = 2^6 × 3^3.\n(a) Find ∛N. (N is 1728.)\nAnswer: 12\n(b) Use your answer to (a) to find ∛(8N).",
         "context": null,
         "answer": "24",
         "accepted": [
@@ -4770,8 +4770,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 8: 12 × 2 = 24.",
-          "POW-9.02/s3": "You also took the cube root of 8: 12 × 2 = 24."
+          "POW-9.02/s2": "∛1728 = 12 and ∛8 = 2, so multiply them: 12 × 2 = 24.",
+          "POW-9.02/s3": "∛1728 = 12 and ∛8 = 2, so the answer is 12 × 2 = 24."
         },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
@@ -4815,8 +4815,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 1000 in index form: 2^3 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+          "POW-9.02/s2": "1000 = 2^3 × 5^3. Divide each index by 3 to get 2 × 5.",
+          "POW-9.02/s3": "1000 = 2^3 × 5^3. The cube root is 2 × 5 = 10."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
@@ -4843,7 +4843,7 @@
       },
       {
         "id": "POW-9.02/f4-01.2",
-        "prompt": "(a) Answer: 10\n(b) Use your answer to (a) to find the cube root of 1000 × 1000.",
+        "prompt": "(a) Find the cube root of 1000.\nAnswer: 10\n(b) Use your answer to (a) to find the cube root of 1000 × 1000.",
         "context": null,
         "answer": "100",
         "accepted": [
@@ -4854,8 +4854,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 10 × 10 = 100.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 10 × 10 = 100."
+          "POW-9.02/s2": "∛1000 = 10 and ∛1000 = 10, so multiply them: 10 × 10 = 100.",
+          "POW-9.02/s3": "∛1000 = 10 and ∛1000 = 10, so the answer is 10 × 10 = 100."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
@@ -4925,7 +4925,7 @@
       },
       {
         "id": "POW-9.02/f5-01.2",
-        "prompt": "A cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.\n(a) Answer: 2^3 × 7^3\n(b) Hence find the cube root of 2744.",
+        "prompt": "A cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.\n(a) Express 2744 as a product of prime factors, in index form.\nAnswer: 2^3 × 7^3\n(b) Hence find the cube root of 2744.",
         "context": "litre-tank",
         "answer": "14",
         "accepted": [
@@ -4937,8 +4937,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+          "POW-9.02/s2": "2744 = 2^3 × 7^3. Divide each index by 3 to get 2 × 7.",
+          "POW-9.02/s3": "2744 = 2^3 × 7^3. The cube root is 2 × 7 = 14."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -4972,7 +4972,7 @@
       },
       {
         "id": "POW-9.02/f5-01.3",
-        "prompt": "A cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.\n(a) Answer: 2^3 × 7^3\n(b) Answer: 14\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.\n(a) Express 2744 as a product of prime factors, in index form.\nAnswer: 2^3 × 7^3\n(b) Hence find the cube root of 2744.\nAnswer: 14\n(c) Find the length of one edge of the tank in cm.",
         "context": "litre-tank",
         "answer": "140",
         "accepted": [
@@ -4983,8 +4983,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 14 × 10 = 140.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 14 × 10 = 140."
+          "POW-9.02/s2": "∛2744 = 14 and ∛1000 = 10, so multiply them: 14 × 10 = 140.",
+          "POW-9.02/s3": "∛2744 = 14 and ∛1000 = 10, so the answer is 14 × 10 = 140."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -5030,8 +5030,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+          "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
+          "POW-9.02/s3": "3375 = 3^3 × 5^3. The cube root is 3 × 5 = 15."
         },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
@@ -5067,7 +5067,7 @@
       },
       {
         "id": "POW-9.02/f6-01.2",
-        "prompt": "A cube-shaped container has a volume of 3375 m^3.\n(a) Answer: 15\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 3375 m^3.\n(a) Find the length of one edge in m.\nAnswer: 15\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
         "context": "container",
         "answer": "4096",
         "accepted": [
@@ -5157,7 +5157,7 @@
       },
       {
         "id": "POW-9.02/f7-01.2",
-        "prompt": "A cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.\n(a) Answer: 2^12\n(b) Hence find the cube root of 4096.",
+        "prompt": "A cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.\n(a) Express 4096 as a product of prime factors, in index form.\n(a) Answer: 2^12\n(b) Hence find the cube root of 4096.",
         "context": "litre-tank",
         "answer": "16",
         "accepted": [
@@ -5169,8 +5169,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
-          "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
-          "POW-9.02/s3": "You kept 2^4 = 16."
+          "POW-9.02/s2": "4096 = 2^12. Divide each index by 3 to get 2^4.",
+          "POW-9.02/s3": "16 × 16 × 16 = 4096, so the cube root is 16."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -5210,7 +5210,7 @@
       },
       {
         "id": "POW-9.02/f7-01.3",
-        "prompt": "A cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.\n(a) Answer: 2^12\n(b) Answer: 16\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.\n(a) Express 4096 as a product of prime factors, in index form.\n(a) Answer: 2^12\n(b) Hence find the cube root of 4096.\nAnswer: 16\n(c) Find the length of one edge of the tank in cm.",
         "context": "litre-tank",
         "answer": "160",
         "accepted": [
@@ -5221,8 +5221,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 16 × 10 = 160.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 16 × 10 = 160."
+          "POW-9.02/s2": "∛4096 = 16 and ∛1000 = 10, so multiply them: 16 × 10 = 160.",
+          "POW-9.02/s3": "∛4096 = 16 and ∛1000 = 10, so the answer is 16 × 10 = 160."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -5266,8 +5266,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 216 in index form: 2^3 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 3 = 6."
+          "POW-9.02/s2": "216 = 2^3 × 3^3. Divide each index by 3 to get 2 × 3.",
+          "POW-9.02/s3": "216 = 2^3 × 3^3. The cube root is 2 × 3 = 6."
         },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
@@ -5303,7 +5303,7 @@
       },
       {
         "id": "POW-9.02/f8-01.2",
-        "prompt": "A cube-shaped container has a volume of 216 m^3.\n(a) Answer: 6\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 216 m^3.\n(a) Find the length of one edge in m.\nAnswer: 6\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
         "context": "container",
         "answer": "343",
         "accepted": [
@@ -5365,8 +5365,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 21952 in index form: 2^6 × 7^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 7 = 28."
+          "POW-9.02/s2": "21952 = 2^6 × 7^3. Divide each index by 3 to get 2^2 × 7.",
+          "POW-9.02/s3": "21952 = 2^6 × 7^3. The cube root is 4 × 7 = 28."
         },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
@@ -5413,7 +5413,7 @@
       },
       {
         "id": "POW-9.02/f10-01.2",
-        "prompt": "Given that N = 2^6 × 7^3.\n(a) Answer: 28\n(b) Use your answer to (a) to find ∛(8N).",
+        "prompt": "Given that N = 2^6 × 7^3.\n(a) Find ∛N. (N is 21952.)\nAnswer: 28\n(b) Use your answer to (a) to find ∛(8N).",
         "context": null,
         "answer": "56",
         "accepted": [
@@ -5424,8 +5424,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 8: 28 × 2 = 56.",
-          "POW-9.02/s3": "You also took the cube root of 8: 28 × 2 = 56."
+          "POW-9.02/s2": "∛21952 = 28 and ∛8 = 2, so multiply them: 28 × 2 = 56.",
+          "POW-9.02/s3": "∛21952 = 28 and ∛8 = 2, so the answer is 28 × 2 = 56."
         },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
@@ -5498,7 +5498,7 @@
       },
       {
         "id": "POW-9.02/f11-01.2",
-        "prompt": "A cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.\n(a) Answer: 2^3 × 11^3\n(b) Hence find the cube root of 10648.",
+        "prompt": "A cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.\n(a) Express 10648 as a product of prime factors, in index form.\nAnswer: 2^3 × 11^3\n(b) Hence find the cube root of 10648.",
         "context": "litre-tank",
         "answer": "22",
         "accepted": [
@@ -5510,8 +5510,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 10648 in index form: 2^3 × 11^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 11^3 became 11.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 11 = 22."
+          "POW-9.02/s2": "10648 = 2^3 × 11^3. Divide each index by 3 to get 2 × 11.",
+          "POW-9.02/s3": "10648 = 2^3 × 11^3. The cube root is 2 × 11 = 22."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -5545,7 +5545,7 @@
       },
       {
         "id": "POW-9.02/f11-01.3",
-        "prompt": "A cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.\n(a) Answer: 2^3 × 11^3\n(b) Answer: 22\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.\n(a) Express 10648 as a product of prime factors, in index form.\nAnswer: 2^3 × 11^3\n(b) Hence find the cube root of 10648.\nAnswer: 22\n(c) Find the length of one edge of the tank in cm.",
         "context": "litre-tank",
         "answer": "220",
         "accepted": [
@@ -5556,8 +5556,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 22 × 10 = 220.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 22 × 10 = 220."
+          "POW-9.02/s2": "∛10648 = 22 and ∛1000 = 10, so multiply them: 22 × 10 = 220.",
+          "POW-9.02/s3": "∛10648 = 22 and ∛1000 = 10, so the answer is 22 × 10 = 220."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -5603,8 +5603,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 1728 in index form: 2^6 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 3 = 12."
+          "POW-9.02/s2": "1728 = 2^6 × 3^3. Divide each index by 3 to get 2^2 × 3.",
+          "POW-9.02/s3": "1728 = 2^6 × 3^3. The cube root is 4 × 3 = 12."
         },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
@@ -5648,7 +5648,7 @@
       },
       {
         "id": "POW-9.02/f13-01.2",
-        "prompt": "A cube-shaped container has a volume of 1728 m^3.\n(a) Answer: 12\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 1728 m^3.\n(a) Find the length of one edge in m.\nAnswer: 12\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
         "context": "container",
         "answer": "2197",
         "accepted": [
@@ -5710,8 +5710,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
-          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
-          "POW-9.02/s3": "You kept 2^3 = 8."
+          "POW-9.02/s2": "512 = 2^9. Divide each index by 3 to get 2^3.",
+          "POW-9.02/s3": "8 × 8 × 8 = 512, so the cube root is 8."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
@@ -5746,7 +5746,7 @@
       },
       {
         "id": "POW-9.02/f15-01.2",
-        "prompt": "(a) Answer: 8\n(b) Use your answer to (a) to find the cube root of 512 × 1000.",
+        "prompt": "(a) Find the cube root of 512.\nAnswer: 8\n(b) Use your answer to (a) to find the cube root of 512 × 1000.",
         "context": null,
         "answer": "80",
         "accepted": [
@@ -5757,8 +5757,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 8 × 10 = 80.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 8 × 10 = 80."
+          "POW-9.02/s2": "∛512 = 8 and ∛1000 = 10, so multiply them: 8 × 10 = 80.",
+          "POW-9.02/s3": "∛512 = 8 and ∛1000 = 10, so the answer is 8 × 10 = 80."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
@@ -5799,8 +5799,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 91125 in index form: 3^6 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 3^6 became 3^2 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 9 × 5 = 45."
+          "POW-9.02/s2": "91125 = 3^6 × 5^3. Divide each index by 3 to get 3^2 × 5.",
+          "POW-9.02/s3": "91125 = 3^6 × 5^3. The cube root is 9 × 5 = 45."
         },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
@@ -5847,7 +5847,7 @@
       },
       {
         "id": "POW-9.02/f16-01.2",
-        "prompt": "Given that N = 3^6 × 5^3.\n(a) Answer: 45\n(b) Use your answer to (a) to find ∛(8N).",
+        "prompt": "Given that N = 3^6 × 5^3.\n(a) Find ∛N. (N is 91125.)\nAnswer: 45\n(b) Use your answer to (a) to find ∛(8N).",
         "context": null,
         "answer": "90",
         "accepted": [
@@ -5858,8 +5858,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 8: 45 × 2 = 90.",
-          "POW-9.02/s3": "You also took the cube root of 8: 45 × 2 = 90."
+          "POW-9.02/s2": "∛91125 = 45 and ∛8 = 2, so multiply them: 45 × 2 = 90.",
+          "POW-9.02/s3": "∛91125 = 45 and ∛8 = 2, so the answer is 45 × 2 = 90."
         },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
@@ -5903,8 +5903,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+          "POW-9.02/s2": "5832 = 2^3 × 3^6. Divide each index by 3 to get 2 × 3^2.",
+          "POW-9.02/s3": "5832 = 2^3 × 3^6. The cube root is 2 × 9 = 18."
         },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
@@ -5951,7 +5951,7 @@
       },
       {
         "id": "POW-9.02/f18-01.2",
-        "prompt": "Given that N = 3^6 × 2^3.\n(a) Answer: 18\n(b) Use your answer to (a) to find ∛(8N).",
+        "prompt": "Given that N = 3^6 × 2^3.\n(a) Find ∛N. (N is 5832.)\nAnswer: 18\n(b) Use your answer to (a) to find ∛(8N).",
         "context": null,
         "answer": "36",
         "accepted": [
@@ -5962,8 +5962,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 8: 18 × 2 = 36.",
-          "POW-9.02/s3": "You also took the cube root of 8: 18 × 2 = 36."
+          "POW-9.02/s2": "∛5832 = 18 and ∛8 = 2, so multiply them: 18 × 2 = 36.",
+          "POW-9.02/s3": "∛5832 = 18 and ∛8 = 2, so the answer is 18 × 2 = 36."
         },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
@@ -6036,7 +6036,7 @@
       },
       {
         "id": "POW-9.02/f21-01.2",
-        "prompt": "A cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.\n(a) Answer: 2^6 × 5^3\n(b) Hence find the cube root of 8000.",
+        "prompt": "A cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.\n(a) Express 8000 as a product of prime factors, in index form.\nAnswer: 2^6 × 5^3\n(b) Hence find the cube root of 8000.",
         "context": "litre-tank",
         "answer": "20",
         "accepted": [
@@ -6048,8 +6048,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 4 × 5 = 20."
+          "POW-9.02/s2": "8000 = 2^6 × 5^3. Divide each index by 3 to get 2^2 × 5.",
+          "POW-9.02/s3": "8000 = 2^6 × 5^3. The cube root is 4 × 5 = 20."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -6099,7 +6099,7 @@
       },
       {
         "id": "POW-9.02/f21-01.3",
-        "prompt": "A cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.\n(a) Answer: 2^6 × 5^3\n(b) Answer: 20\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.\n(a) Express 8000 as a product of prime factors, in index form.\nAnswer: 2^6 × 5^3\n(b) Hence find the cube root of 8000.\nAnswer: 20\n(c) Find the length of one edge of the tank in cm.",
         "context": "litre-tank",
         "answer": "200",
         "accepted": [
@@ -6110,8 +6110,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 20 × 10 = 200.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 20 × 10 = 200."
+          "POW-9.02/s2": "∛8000 = 20 and ∛1000 = 10, so multiply them: 20 × 10 = 200.",
+          "POW-9.02/s3": "∛8000 = 20 and ∛1000 = 10, so the answer is 20 × 10 = 200."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -6157,8 +6157,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 64 in index form: 2^6.",
-          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
-          "POW-9.02/s3": "You kept 2^2 = 4."
+          "POW-9.02/s2": "64 = 2^6. Divide each index by 3 to get 2^2.",
+          "POW-9.02/s3": "4 × 4 × 4 = 64, so the cube root is 4."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
@@ -6185,7 +6185,7 @@
       },
       {
         "id": "POW-9.02/f24-01.2",
-        "prompt": "(a) Answer: 4\n(b) Use your answer to (a) to find the cube root of 64 × 1000.",
+        "prompt": "(a) Find the cube root of 64.\nAnswer: 4\n(b) Use your answer to (a) to find the cube root of 64 × 1000.",
         "context": null,
         "answer": "40",
         "accepted": [
@@ -6196,8 +6196,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 4 × 10 = 40.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 4 × 10 = 40."
+          "POW-9.02/s2": "∛64 = 4 and ∛1000 = 10, so multiply them: 4 × 10 = 40.",
+          "POW-9.02/s3": "∛64 = 4 and ∛1000 = 10, so the answer is 4 × 10 = 40."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
@@ -6238,8 +6238,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+          "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
+          "POW-9.02/s3": "3375 = 3^3 × 5^3. The cube root is 3 × 5 = 15."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
@@ -6274,7 +6274,7 @@
       },
       {
         "id": "POW-9.02/f25-01.2",
-        "prompt": "(a) Answer: 15\n(b) Use your answer to (a) to find the cube root of 3375 × 1000.",
+        "prompt": "(a) Find the cube root of 3375.\nAnswer: 15\n(b) Use your answer to (a) to find the cube root of 3375 × 1000.",
         "context": null,
         "answer": "150",
         "accepted": [
@@ -6285,8 +6285,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 15 × 10 = 150.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 15 × 10 = 150."
+          "POW-9.02/s2": "∛3375 = 15 and ∛1000 = 10, so multiply them: 15 × 10 = 150.",
+          "POW-9.02/s3": "∛3375 = 15 and ∛1000 = 10, so the answer is 15 × 10 = 150."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
@@ -6356,7 +6356,7 @@
       },
       {
         "id": "POW-9.02/f27-01.2",
-        "prompt": "A cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.\n(a) Answer: 2^9 × 3^3\n(b) Hence find the cube root of 13824.",
+        "prompt": "A cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.\n(a) Express 13824 as a product of prime factors, in index form.\nAnswer: 2^9 × 3^3\n(b) Hence find the cube root of 13824.",
         "context": "litre-tank",
         "answer": "24",
         "accepted": [
@@ -6368,8 +6368,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 13824 in index form: 2^9 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^9 became 2^3 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 8 × 3 = 24."
+          "POW-9.02/s2": "13824 = 2^9 × 3^3. Divide each index by 3 to get 2^3 × 3.",
+          "POW-9.02/s3": "13824 = 2^9 × 3^3. The cube root is 8 × 3 = 24."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -6419,7 +6419,7 @@
       },
       {
         "id": "POW-9.02/f27-01.3",
-        "prompt": "A cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.\n(a) Answer: 2^9 × 3^3\n(b) Answer: 24\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.\n(a) Express 13824 as a product of prime factors, in index form.\nAnswer: 2^9 × 3^3\n(b) Hence find the cube root of 13824.\nAnswer: 24\n(c) Find the length of one edge of the tank in cm.",
         "context": "litre-tank",
         "answer": "240",
         "accepted": [
@@ -6430,8 +6430,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 24 × 10 = 240.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 24 × 10 = 240."
+          "POW-9.02/s2": "∛13824 = 24 and ∛1000 = 10, so multiply them: 24 × 10 = 240.",
+          "POW-9.02/s3": "∛13824 = 24 and ∛1000 = 10, so the answer is 24 × 10 = 240."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -6477,8 +6477,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 216 in index form: 2^3 × 3^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^3 became 3.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 3 = 6."
+          "POW-9.02/s2": "216 = 2^3 × 3^3. Divide each index by 3 to get 2 × 3.",
+          "POW-9.02/s3": "216 = 2^3 × 3^3. The cube root is 2 × 3 = 6."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
@@ -6513,7 +6513,7 @@
       },
       {
         "id": "POW-9.02/f28-01.2",
-        "prompt": "(a) Answer: 6\n(b) Use your answer to (a) to find the cube root of 216 × 1000.",
+        "prompt": "(a) Find the cube root of 216.\nAnswer: 6\n(b) Use your answer to (a) to find the cube root of 216 × 1000.",
         "context": null,
         "answer": "60",
         "accepted": [
@@ -6524,8 +6524,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 6 × 10 = 60.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 6 × 10 = 60."
+          "POW-9.02/s2": "∛216 = 6 and ∛1000 = 10, so multiply them: 6 × 10 = 60.",
+          "POW-9.02/s3": "∛216 = 6 and ∛1000 = 10, so the answer is 6 × 10 = 60."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
@@ -6566,8 +6566,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+          "POW-9.02/s2": "2744 = 2^3 × 7^3. Divide each index by 3 to get 2 × 7.",
+          "POW-9.02/s3": "2744 = 2^3 × 7^3. The cube root is 2 × 7 = 14."
         },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
@@ -6595,7 +6595,7 @@
       },
       {
         "id": "POW-9.02/f35-01.2",
-        "prompt": "A cube-shaped container has a volume of 2744 m^3.\n(a) Answer: 14\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 2744 m^3.\n(a) Find the length of one edge in m.\nAnswer: 14\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
         "context": "container",
         "answer": "3375",
         "accepted": [
@@ -6686,7 +6686,7 @@
       },
       {
         "id": "POW-9.02/f36-01.2",
-        "prompt": "A cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.\n(a) Answer: 3^3 × 7^3\n(b) Hence find the cube root of 9261.",
+        "prompt": "A cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.\n(a) Express 9261 as a product of prime factors, in index form.\nAnswer: 3^3 × 7^3\n(b) Hence find the cube root of 9261.",
         "context": "litre-tank",
         "answer": "21",
         "accepted": [
@@ -6698,8 +6698,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
-          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 7^3 became 7.",
-          "POW-9.02/s3": "You multiplied the primes left: 3 × 7 = 21."
+          "POW-9.02/s2": "9261 = 3^3 × 7^3. Divide each index by 3 to get 3 × 7.",
+          "POW-9.02/s3": "9261 = 3^3 × 7^3. The cube root is 3 × 7 = 21."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -6741,7 +6741,7 @@
       },
       {
         "id": "POW-9.02/f36-01.3",
-        "prompt": "A cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.\n(a) Answer: 3^3 × 7^3\n(b) Answer: 21\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.\n(a) Express 9261 as a product of prime factors, in index form.\nAnswer: 3^3 × 7^3\n(b) Hence find the cube root of 9261.\nAnswer: 21\n(c) Find the length of one edge of the tank in cm.",
         "context": "litre-tank",
         "answer": "210",
         "accepted": [
@@ -6752,8 +6752,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 21 × 10 = 210.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 21 × 10 = 210."
+          "POW-9.02/s2": "∛9261 = 21 and ∛1000 = 10, so multiply them: 21 × 10 = 210.",
+          "POW-9.02/s3": "∛9261 = 21 and ∛1000 = 10, so the answer is 21 × 10 = 210."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -6827,7 +6827,7 @@
       },
       {
         "id": "POW-9.02/f40-01.2",
-        "prompt": "A cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.\n(a) Answer: 5^6\n(b) Hence find the cube root of 15625.",
+        "prompt": "A cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.\n(a) Express 15625 as a product of prime factors, in index form.\n(a) Answer: 5^6\n(b) Hence find the cube root of 15625.",
         "context": "litre-tank",
         "answer": "25",
         "accepted": [
@@ -6839,8 +6839,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 15625 in index form: 5^6.",
-          "POW-9.02/s2": "You divided the index by 3: 5^6 became 5^2.",
-          "POW-9.02/s3": "You kept 5^2 = 25."
+          "POW-9.02/s2": "15625 = 5^6. Divide each index by 3 to get 5^2.",
+          "POW-9.02/s3": "25 × 25 × 25 = 15625, so the cube root is 25."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -6872,7 +6872,7 @@
       },
       {
         "id": "POW-9.02/f40-01.3",
-        "prompt": "A cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.\n(a) Answer: 5^6\n(b) Answer: 25\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.\n(a) Express 15625 as a product of prime factors, in index form.\n(a) Answer: 5^6\n(b) Hence find the cube root of 15625.\nAnswer: 25\n(c) Find the length of one edge of the tank in cm.",
         "context": "litre-tank",
         "answer": "250",
         "accepted": [
@@ -6883,8 +6883,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 25 × 10 = 250.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 25 × 10 = 250."
+          "POW-9.02/s2": "∛15625 = 25 and ∛1000 = 10, so multiply them: 25 × 10 = 250.",
+          "POW-9.02/s3": "∛15625 = 25 and ∛1000 = 10, so the answer is 25 × 10 = 250."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -6928,8 +6928,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
-          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
-          "POW-9.02/s3": "You kept 3^2 = 9."
+          "POW-9.02/s2": "729 = 3^6. Divide each index by 3 to get 3^2.",
+          "POW-9.02/s3": "9 × 9 × 9 = 729, so the cube root is 9."
         },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
@@ -6965,7 +6965,7 @@
       },
       {
         "id": "POW-9.02/f43-01.2",
-        "prompt": "A cube-shaped container has a volume of 729 m^3.\n(a) Answer: 9\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 729 m^3.\n(a) Find the length of one edge in m.\nAnswer: 9\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
         "context": "container",
         "answer": "1000",
         "accepted": [
@@ -7027,8 +7027,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 64 in index form: 2^6.",
-          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
-          "POW-9.02/s3": "You kept 2^2 = 4."
+          "POW-9.02/s2": "64 = 2^6. Divide each index by 3 to get 2^2.",
+          "POW-9.02/s3": "4 × 4 × 4 = 64, so the cube root is 4."
         },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
@@ -7056,7 +7056,7 @@
       },
       {
         "id": "POW-9.02/f47-01.2",
-        "prompt": "A cube-shaped container has a volume of 64 m^3.\n(a) Answer: 4\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 64 m^3.\n(a) Find the length of one edge in m.\nAnswer: 4\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
         "context": "container",
         "answer": "125",
         "accepted": [
@@ -7118,8 +7118,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
-          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
-          "POW-9.02/s3": "You kept 2^3 = 8."
+          "POW-9.02/s2": "512 = 2^9. Divide each index by 3 to get 2^3.",
+          "POW-9.02/s3": "8 × 8 × 8 = 512, so the cube root is 8."
         },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
@@ -7155,7 +7155,7 @@
       },
       {
         "id": "POW-9.02/f48-01.2",
-        "prompt": "A cube-shaped container has a volume of 512 m^3.\n(a) Answer: 8\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 512 m^3.\n(a) Find the length of one edge in m.\nAnswer: 8\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
         "context": "container",
         "answer": "729",
         "accepted": [
@@ -7217,8 +7217,8 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
-          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
-          "POW-9.02/s3": "You kept 3^2 = 9."
+          "POW-9.02/s2": "729 = 3^6. Divide each index by 3 to get 3^2.",
+          "POW-9.02/s3": "9 × 9 × 9 = 729, so the cube root is 9."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
@@ -7253,7 +7253,7 @@
       },
       {
         "id": "POW-9.02/f51-01.2",
-        "prompt": "(a) Answer: 9\n(b) Use your answer to (a) to find the cube root of 729 × 1000.",
+        "prompt": "(a) Find the cube root of 729.\nAnswer: 9\n(b) Use your answer to (a) to find the cube root of 729 × 1000.",
         "context": null,
         "answer": "90",
         "accepted": [
@@ -7264,8 +7264,8 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 9 × 10 = 90.",
-          "POW-9.02/s3": "You also took the cube root of 1000: 9 × 10 = 90."
+          "POW-9.02/s2": "∛729 = 9 and ∛1000 = 10, so multiply them: 9 × 10 = 90.",
+          "POW-9.02/s3": "∛729 = 9 and ∛1000 = 10, so the answer is 9 × 10 = 90."
         },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [

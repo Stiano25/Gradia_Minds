@@ -160,7 +160,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 64.",
             "POW-7.04/s2": "Split 64 into prime factors: 2 × 2 × 2 × 2 × 2 × 2.",
-            "POW-7.04/s3": "Took one number from each pair: 2 × 2 × 2 = 8.",
+            "POW-7.04/s3": "64 = 2^6. Take one from each pair: 2 × 2 × 2 = 8.",
             "POW-7.04/s4": "Squared it back: 8 × 8 = 64. ✓"
           },
           "answer": {
@@ -241,7 +241,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 100.",
             "POW-7.04/s2": "Split 100 into prime factors: 2 × 2 × 5 × 5.",
-            "POW-7.04/s3": "Took one number from each pair: 2 × 5 = 10.",
+            "POW-7.04/s3": "100 = 2^2 × 5^2. Take one from each pair: 2 × 5 = 10.",
             "POW-7.04/s4": "Squared it back: 10 × 10 = 100. ✓"
           },
           "answer": {
@@ -322,7 +322,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 16.",
             "POW-7.04/s2": "Split 16 into prime factors: 2 × 2 × 2 × 2.",
-            "POW-7.04/s3": "Took one number from each pair: 2 × 2 = 4.",
+            "POW-7.04/s3": "16 = 2^4. Take one from each pair: 2 × 2 = 4.",
             "POW-7.04/s4": "Squared it back: 4 × 4 = 16. ✓"
           },
           "answer": {
@@ -403,7 +403,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 100.",
             "POW-7.04/s2": "Split 100 into prime factors: 2 × 2 × 5 × 5.",
-            "POW-7.04/s3": "Took one number from each pair: 2 × 5 = 10.",
+            "POW-7.04/s3": "100 = 2^2 × 5^2. Take one from each pair: 2 × 5 = 10.",
             "POW-7.04/s4": "Squared it back: 10 × 10 = 100. ✓"
           },
           "answer": {
@@ -484,7 +484,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 289.",
             "POW-7.04/s2": "Split 289 into prime factors: 17 × 17.",
-            "POW-7.04/s3": "Took one 17 from the only pair, so the root is 17.",
+            "POW-7.04/s3": "289 = 17 × 17. Take one 17 from the pair, so the root is 17.",
             "POW-7.04/s4": "Squared it back: 17 × 17 = 289. ✓"
           },
           "answer": {
@@ -634,7 +634,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 1296.",
             "POW-7.04/s2": "Split 1296 into prime factors: 2 × 2 × 2 × 2 × 3 × 3 × 3 × 3.",
-            "POW-7.04/s3": "Took one number from each pair: 2 × 2 × 3 × 3 = 36.",
+            "POW-7.04/s3": "1296 = 2^4 × 3^4. Take one from each pair: 2 × 2 × 3 × 3 = 36.",
             "POW-7.04/s4": "Squared it back: 36 × 36 = 1296. ✓"
           },
           "answer": {
@@ -715,7 +715,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 361.",
             "POW-7.04/s2": "Split 361 into prime factors: 19 × 19.",
-            "POW-7.04/s3": "Took one 19 from the only pair, so the root is 19.",
+            "POW-7.04/s3": "361 = 19 × 19. Take one 19 from the pair, so the root is 19.",
             "POW-7.04/s4": "Squared it back: 19 × 19 = 361. ✓"
           },
           "answer": {
@@ -796,7 +796,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 1681.",
             "POW-7.04/s2": "Split 1681 into prime factors: 41 × 41.",
-            "POW-7.04/s3": "Took one 41 from the only pair, so the root is 41.",
+            "POW-7.04/s3": "1681 = 41 × 41. Take one 41 from the pair, so the root is 41.",
             "POW-7.04/s4": "Squared it back: 41 × 41 = 1681. ✓"
           },
           "answer": {
@@ -877,7 +877,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 225.",
             "POW-7.04/s2": "Split 225 into prime factors: 3 × 3 × 5 × 5.",
-            "POW-7.04/s3": "Took one number from each pair: 3 × 5 = 15.",
+            "POW-7.04/s3": "225 = 3^2 × 5^2. Take one from each pair: 3 × 5 = 15.",
             "POW-7.04/s4": "Squared it back: 15 × 15 = 225. ✓"
           },
           "answer": {
@@ -1077,7 +1077,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 324.",
             "POW-7.04/s2": "Split 324 into prime factors: 2 × 2 × 3 × 3 × 3 × 3.",
-            "POW-7.04/s3": "Took one number from each pair: 2 × 3 × 3 = 18.",
+            "POW-7.04/s3": "324 = 2^2 × 3^4. Take one from each pair: 2 × 3 × 3 = 18.",
             "POW-7.04/s4": "Squared it back: 18 × 18 = 324. ✓"
           },
           "answer": {
@@ -1225,7 +1225,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 81.",
             "POW-7.04/s2": "Split 81 into prime factors: 3 × 3 × 3 × 3.",
-            "POW-7.04/s3": "Took one number from each pair: 3 × 3 = 9.",
+            "POW-7.04/s3": "81 = 3^4. Take one from each pair: 3 × 3 = 9.",
             "POW-7.04/s4": "Squared it back: 9 × 9 = 81. ✓"
           },
           "answer": {
@@ -1292,7 +1292,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 324.",
             "POW-7.04/s2": "Split 324 into prime factors: 2 × 2 × 3 × 3 × 3 × 3.",
-            "POW-7.04/s3": "Took one number from each pair: 2 × 3 × 3 = 18.",
+            "POW-7.04/s3": "324 = 2^2 × 3^4. Take one from each pair: 2 × 3 × 3 = 18.",
             "POW-7.04/s4": "Squared it back: 18 × 18 = 324. ✓"
           },
           "answer": {
@@ -1440,7 +1440,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 36.",
             "POW-7.04/s2": "Split 36 into prime factors: 2 × 2 × 3 × 3.",
-            "POW-7.04/s3": "Took one number from each pair: 2 × 3 = 6.",
+            "POW-7.04/s3": "36 = 2^2 × 3^2. Take one from each pair: 2 × 3 = 6.",
             "POW-7.04/s4": "Squared it back: 6 × 6 = 36. ✓"
           },
           "answer": {
@@ -1507,7 +1507,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 3600.",
             "POW-7.04/s2": "Split 3600 into prime factors: 2 × 2 × 2 × 2 × 3 × 3 × 5 × 5.",
-            "POW-7.04/s3": "Took one number from each pair: 2 × 2 × 3 × 5 = 60.",
+            "POW-7.04/s3": "3600 = 2^4 × 3^2 × 5^2. Take one from each pair: 2 × 2 × 3 × 5 = 60.",
             "POW-7.04/s4": "Squared it back: 60 × 60 = 3600. ✓"
           },
           "answer": {
@@ -1655,7 +1655,7 @@
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 169.",
             "POW-7.04/s2": "Split 169 into prime factors: 13 × 13.",
-            "POW-7.04/s3": "Took one 13 from the only pair, so the root is 13.",
+            "POW-7.04/s3": "169 = 13 × 13. Take one 13 from the pair, so the root is 13.",
             "POW-7.04/s4": "Squared it back: 13 × 13 = 169. ✓"
           },
           "answer": {

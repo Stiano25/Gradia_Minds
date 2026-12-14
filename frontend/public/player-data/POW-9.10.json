@@ -4856,7 +4856,7 @@
         "form": null,
         "whys": {
           "POW-9.10/s1": "log 100 = 2 and log 0.001 = −3.",
-          "POW-9.10/s2": "Subtracting a negative adds: 2 + 3.",
+          "POW-9.10/s2": "Subtracting a negative adds: 2 + 3 = 5.",
           "POW-9.10/s3": "The answer is 5."
         },
         "templateId": "POW-9.10/t-exam-two-directions",
@@ -4893,7 +4893,7 @@
       },
       {
         "id": "POW-9.10/f1-01.2",
-        "prompt": "(a) Answer: 5\n(b) Now work out log 0.001 − log 100.",
+        "prompt": "(a) Work out log 100 − log 0.001.\nAnswer: 5\n(b) Now work out log 0.001 − log 100.",
         "context": null,
         "answer": "-5",
         "accepted": [
@@ -4906,7 +4906,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.10/s1": "Now the small log comes first: −3 − 2.",
+          "POW-9.10/s1": "The small log comes first: −3 − 2 = −5.",
           "POW-9.10/s2": "Both parts are negative, so the answer is negative: −5.",
           "POW-9.10/s3": "The answer is −5."
         },
@@ -4945,7 +4945,7 @@
       },
       {
         "id": "POW-9.10/f1-01.3",
-        "prompt": "(a) Answer: 5\n(b) Answer: -5\n(c) Find x if 10^x = 0.0001.",
+        "prompt": "(a) Work out log 100 − log 0.001.\nAnswer: 5\n(b) Now work out log 0.001 − log 100.\nAnswer: -5\n(c) Find x if 10^x = 0.0001.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -5041,7 +5041,7 @@
       },
       {
         "id": "POW-9.10/f2-01.2",
-        "prompt": "A prize draw is worth KSh 100000. A second prize is 1/100 of the first prize.\n(a) Answer: 5\n(b) Find log 0.01, the fraction of the first prize that the second prize is worth.",
+        "prompt": "A prize draw is worth KSh 100000. A second prize is 1/100 of the first prize.\n(a) Write the first prize in the form 10^k, and state the value of k.\nAnswer: 5\n(b) Find log 0.01, the fraction of the first prize that the second prize is worth.",
         "context": "prize-draw",
         "answer": "-2",
         "accepted": [
@@ -5095,7 +5095,7 @@
       },
       {
         "id": "POW-9.10/f2-01.3",
-        "prompt": "A prize draw is worth KSh 100000. A second prize is 1/100 of the first prize.\n(a) Answer: 5\n(b) Answer: -2\n(c) Use your two answers to work out log 0.01 + log 100.",
+        "prompt": "A prize draw is worth KSh 100000. A second prize is 1/100 of the first prize.\n(a) Write the first prize in the form 10^k, and state the value of k.\nAnswer: 5\n(b) Find log 0.01, the fraction of the first prize that the second prize is worth.\nAnswer: -2\n(c) Use your two answers to work out log 0.01 + log 100.",
         "context": "prize-draw",
         "answer": "0",
         "accepted": [
@@ -5160,7 +5160,7 @@
         "form": null,
         "whys": {
           "POW-9.10/s1": "log 10000 = 4 and log 0.1 = −1.",
-          "POW-9.10/s2": "Subtracting a negative adds: 4 + 1.",
+          "POW-9.10/s2": "Subtracting a negative adds: 4 + 1 = 5.",
           "POW-9.10/s3": "The answer is 5."
         },
         "templateId": "POW-9.10/t-exam-two-directions",
@@ -5197,7 +5197,7 @@
       },
       {
         "id": "POW-9.10/f3-01.2",
-        "prompt": "(a) Answer: 5\n(b) Now work out log 0.1 − log 10000.",
+        "prompt": "(a) Work out log 10000 − log 0.1.\nAnswer: 5\n(b) Now work out log 0.1 − log 10000.",
         "context": null,
         "answer": "-5",
         "accepted": [
@@ -5210,7 +5210,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.10/s1": "Now the small log comes first: −1 − 4.",
+          "POW-9.10/s1": "The small log comes first: −1 − 4 = −5.",
           "POW-9.10/s2": "Both parts are negative, so the answer is negative: −5.",
           "POW-9.10/s3": "The answer is −5."
         },
@@ -5249,7 +5249,7 @@
       },
       {
         "id": "POW-9.10/f3-01.3",
-        "prompt": "(a) Answer: 5\n(b) Answer: -5\n(c) Find x if 10^x = 0.001.",
+        "prompt": "(a) Work out log 10000 − log 0.1.\nAnswer: 5\n(b) Now work out log 0.1 − log 10000.\nAnswer: -5\n(c) Find x if 10^x = 0.001.",
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -5352,7 +5352,7 @@
       },
       {
         "id": "POW-9.10/f4-01.2",
-        "prompt": "(a) Answer: -4\n(b) Find log 1000.",
+        "prompt": "(a) Find log 0.0001.\nAnswer: -4\n(b) Find log 1000.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -5393,7 +5393,7 @@
       },
       {
         "id": "POW-9.10/f4-01.3",
-        "prompt": "(a) Answer: -4\n(b) Answer: 3\n(c) Work out log 1000 + log 0.0001.",
+        "prompt": "(a) Find log 0.0001.\nAnswer: -4\n(b) Find log 1000.\nAnswer: 3\n(c) Work out log 1000 + log 0.0001.",
         "context": null,
         "answer": "-1",
         "accepted": [
@@ -5486,7 +5486,7 @@
       },
       {
         "id": "POW-9.10/f5-01.2",
-        "prompt": "(a) Answer: 4\n(b) Find log 0.001.",
+        "prompt": "(a) Find log 10000.\nAnswer: 4\n(b) Find log 0.001.",
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -5529,7 +5529,7 @@
       },
       {
         "id": "POW-9.10/f5-01.3",
-        "prompt": "(a) Answer: 4\n(b) Answer: -3\n(c) Hence work out log 10000 + log 0.001.",
+        "prompt": "(a) Find log 10000.\nAnswer: 4\n(b) Find log 0.001.\nAnswer: -3\n(c) Hence work out log 10000 + log 0.001.",
         "context": null,
         "answer": "1",
         "accepted": [
@@ -5630,7 +5630,7 @@
       },
       {
         "id": "POW-9.10/f6-01.2",
-        "prompt": "(a) Answer: -3\n(b) Find log 100.",
+        "prompt": "(a) Find log 0.001.\nAnswer: -3\n(b) Find log 100.",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -5671,7 +5671,7 @@
       },
       {
         "id": "POW-9.10/f6-01.3",
-        "prompt": "(a) Answer: -3\n(b) Answer: 2\n(c) Work out log 100 + log 0.001.",
+        "prompt": "(a) Find log 0.001.\nAnswer: -3\n(b) Find log 100.\nAnswer: 2\n(c) Work out log 100 + log 0.001.",
         "context": null,
         "answer": "-1",
         "accepted": [
@@ -5764,7 +5764,7 @@
       },
       {
         "id": "POW-9.10/f7-01.2",
-        "prompt": "(a) Answer: 5\n(b) Find log 0.01.",
+        "prompt": "(a) Find log 100000.\nAnswer: 5\n(b) Find log 0.01.",
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -5807,7 +5807,7 @@
       },
       {
         "id": "POW-9.10/f7-01.3",
-        "prompt": "(a) Answer: 5\n(b) Answer: -2\n(c) Hence work out log 100000 + log 0.01.",
+        "prompt": "(a) Find log 100000.\nAnswer: 5\n(b) Find log 0.01.\nAnswer: -2\n(c) Hence work out log 100000 + log 0.01.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -5898,7 +5898,7 @@
       },
       {
         "id": "POW-9.10/f8-01.2",
-        "prompt": "(a) Answer: 3\n(b) Find log 0.1.",
+        "prompt": "(a) Find log 1000.\nAnswer: 3\n(b) Find log 0.1.",
         "context": null,
         "answer": "-1",
         "accepted": [
@@ -5941,7 +5941,7 @@
       },
       {
         "id": "POW-9.10/f8-01.3",
-        "prompt": "(a) Answer: 3\n(b) Answer: -1\n(c) Hence work out log 1000 + log 0.1.",
+        "prompt": "(a) Find log 1000.\nAnswer: 3\n(b) Find log 0.1.\nAnswer: -1\n(c) Hence work out log 1000 + log 0.1.",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -5992,7 +5992,7 @@
       },
       {
         "id": "POW-9.10/f12-01.2",
-        "prompt": "(a) Answer: 5\n(b) Find log 0.1.",
+        "prompt": "(a) Find log 100000.\nAnswer: 5\n(b) Find log 0.1.",
         "context": null,
         "answer": "-1",
         "accepted": [
@@ -6035,7 +6035,7 @@
       },
       {
         "id": "POW-9.10/f12-01.3",
-        "prompt": "(a) Answer: 5\n(b) Answer: -1\n(c) Hence work out log 100000 + log 0.1.",
+        "prompt": "(a) Find log 100000.\nAnswer: 5\n(b) Find log 0.1.\nAnswer: -1\n(c) Hence work out log 100000 + log 0.1.",
         "context": null,
         "answer": "4",
         "accepted": [
@@ -6086,7 +6086,7 @@
       },
       {
         "id": "POW-9.10/f15-01.2",
-        "prompt": "(a) Answer: -3\n(b) Find log 1000.",
+        "prompt": "(a) Find log 0.001.\nAnswer: -3\n(b) Find log 1000.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -6127,7 +6127,7 @@
       },
       {
         "id": "POW-9.10/f15-01.3",
-        "prompt": "(a) Answer: -3\n(b) Answer: 3\n(c) Work out log 1000 + log 0.001.",
+        "prompt": "(a) Find log 0.001.\nAnswer: -3\n(b) Find log 1000.\nAnswer: 3\n(c) Work out log 1000 + log 0.001.",
         "context": null,
         "answer": "0",
         "accepted": [
@@ -6189,7 +6189,7 @@
         "form": null,
         "whys": {
           "POW-9.10/s1": "log 1000 = 3 and log 0.1 = −1.",
-          "POW-9.10/s2": "Subtracting a negative adds: 3 + 1.",
+          "POW-9.10/s2": "Subtracting a negative adds: 3 + 1 = 4.",
           "POW-9.10/s3": "The answer is 4."
         },
         "templateId": "POW-9.10/t-exam-two-directions",
@@ -6226,7 +6226,7 @@
       },
       {
         "id": "POW-9.10/f19-01.2",
-        "prompt": "(a) Answer: 4\n(b) Now work out log 0.1 − log 1000.",
+        "prompt": "(a) Work out log 1000 − log 0.1.\nAnswer: 4\n(b) Now work out log 0.1 − log 1000.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -6239,7 +6239,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.10/s1": "Now the small log comes first: −1 − 3.",
+          "POW-9.10/s1": "The small log comes first: −1 − 3 = −4.",
           "POW-9.10/s2": "Both parts are negative, so the answer is negative: −4.",
           "POW-9.10/s3": "The answer is −4."
         },
@@ -6278,7 +6278,7 @@
       },
       {
         "id": "POW-9.10/f19-01.3",
-        "prompt": "(a) Answer: 4\n(b) Answer: -4\n(c) Find x if 10^x = 0.001.",
+        "prompt": "(a) Work out log 1000 − log 0.1.\nAnswer: 4\n(b) Now work out log 0.1 − log 1000.\nAnswer: -4\n(c) Find x if 10^x = 0.001.",
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -6374,7 +6374,7 @@
       },
       {
         "id": "POW-9.10/f20-01.2",
-        "prompt": "A prize draw is worth KSh 1000000. A second prize is 1/100 of the first prize.\n(a) Answer: 6\n(b) Find log 0.01, the fraction of the first prize that the second prize is worth.",
+        "prompt": "A prize draw is worth KSh 1000000. A second prize is 1/100 of the first prize.\n(a) Write the first prize in the form 10^k, and state the value of k.\nAnswer: 6\n(b) Find log 0.01, the fraction of the first prize that the second prize is worth.",
         "context": "prize-draw",
         "answer": "-2",
         "accepted": [
@@ -6428,7 +6428,7 @@
       },
       {
         "id": "POW-9.10/f20-01.3",
-        "prompt": "A prize draw is worth KSh 1000000. A second prize is 1/100 of the first prize.\n(a) Answer: 6\n(b) Answer: -2\n(c) Use your two answers to work out log 0.01 + log 100.",
+        "prompt": "A prize draw is worth KSh 1000000. A second prize is 1/100 of the first prize.\n(a) Write the first prize in the form 10^k, and state the value of k.\nAnswer: 6\n(b) Find log 0.01, the fraction of the first prize that the second prize is worth.\nAnswer: -2\n(c) Use your two answers to work out log 0.01 + log 100.",
         "context": "prize-draw",
         "answer": "0",
         "accepted": [
@@ -6481,7 +6481,7 @@
       },
       {
         "id": "POW-9.10/f22-01.3",
-        "prompt": "(a) Answer: 4\n(b) Answer: -4\n(c) Find x if 10^x = 0.0001.",
+        "prompt": "(a) Work out log 1000 − log 0.1.\nAnswer: 4\n(b) Now work out log 0.1 − log 1000.\nAnswer: -4\n(c) Find x if 10^x = 0.0001.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -6534,7 +6534,7 @@
       },
       {
         "id": "POW-9.10/f23-01.2",
-        "prompt": "(a) Answer: 3\n(b) Find log 0.001.",
+        "prompt": "(a) Find log 1000.\nAnswer: 3\n(b) Find log 0.001.",
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -6577,7 +6577,7 @@
       },
       {
         "id": "POW-9.10/f23-01.3",
-        "prompt": "(a) Answer: 3\n(b) Answer: -3\n(c) Hence work out log 1000 + log 0.001.",
+        "prompt": "(a) Find log 1000.\nAnswer: 3\n(b) Find log 0.001.\nAnswer: -3\n(c) Hence work out log 1000 + log 0.001.",
         "context": null,
         "answer": "0",
         "accepted": [
@@ -6639,7 +6639,7 @@
         "form": null,
         "whys": {
           "POW-9.10/s1": "log 10000 = 4 and log 0.001 = −3.",
-          "POW-9.10/s2": "Subtracting a negative adds: 4 + 3.",
+          "POW-9.10/s2": "Subtracting a negative adds: 4 + 3 = 7.",
           "POW-9.10/s3": "The answer is 7."
         },
         "templateId": "POW-9.10/t-exam-two-directions",
@@ -6676,7 +6676,7 @@
       },
       {
         "id": "POW-9.10/f24-01.2",
-        "prompt": "(a) Answer: 7\n(b) Now work out log 0.001 − log 10000.",
+        "prompt": "(a) Work out log 10000 − log 0.001.\nAnswer: 7\n(b) Now work out log 0.001 − log 10000.",
         "context": null,
         "answer": "-7",
         "accepted": [
@@ -6689,7 +6689,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.10/s1": "Now the small log comes first: −3 − 4.",
+          "POW-9.10/s1": "The small log comes first: −3 − 4 = −7.",
           "POW-9.10/s2": "Both parts are negative, so the answer is negative: −7.",
           "POW-9.10/s3": "The answer is −7."
         },
@@ -6728,7 +6728,7 @@
       },
       {
         "id": "POW-9.10/f24-01.3",
-        "prompt": "(a) Answer: 7\n(b) Answer: -7\n(c) Find x if 10^x = 0.0001.",
+        "prompt": "(a) Work out log 10000 − log 0.001.\nAnswer: 7\n(b) Now work out log 0.001 − log 10000.\nAnswer: -7\n(c) Find x if 10^x = 0.0001.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -6781,7 +6781,7 @@
       },
       {
         "id": "POW-9.10/f26-01.2",
-        "prompt": "(a) Answer: 3\n(b) Find log 0.01.",
+        "prompt": "(a) Find log 1000.\nAnswer: 3\n(b) Find log 0.01.",
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -6824,7 +6824,7 @@
       },
       {
         "id": "POW-9.10/f26-01.3",
-        "prompt": "(a) Answer: 3\n(b) Answer: -2\n(c) Hence work out log 1000 + log 0.01.",
+        "prompt": "(a) Find log 1000.\nAnswer: 3\n(b) Find log 0.01.\nAnswer: -2\n(c) Hence work out log 1000 + log 0.01.",
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6887,7 +6887,7 @@
         "form": null,
         "whys": {
           "POW-9.10/s1": "log 1000 = 3 and log 0.01 = −2.",
-          "POW-9.10/s2": "Subtracting a negative adds: 3 + 2.",
+          "POW-9.10/s2": "Subtracting a negative adds: 3 + 2 = 5.",
           "POW-9.10/s3": "The answer is 5."
         },
         "templateId": "POW-9.10/t-exam-two-directions",
@@ -6924,7 +6924,7 @@
       },
       {
         "id": "POW-9.10/f29-01.2",
-        "prompt": "(a) Answer: 5\n(b) Now work out log 0.01 − log 1000.",
+        "prompt": "(a) Work out log 1000 − log 0.01.\nAnswer: 5\n(b) Now work out log 0.01 − log 1000.",
         "context": null,
         "answer": "-5",
         "accepted": [
@@ -6937,7 +6937,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.10/s1": "Now the small log comes first: −2 − 3.",
+          "POW-9.10/s1": "The small log comes first: −2 − 3 = −5.",
           "POW-9.10/s2": "Both parts are negative, so the answer is negative: −5.",
           "POW-9.10/s3": "The answer is −5."
         },
@@ -6976,7 +6976,7 @@
       },
       {
         "id": "POW-9.10/f30-01.3",
-        "prompt": "(a) Answer: 7\n(b) Answer: -7\n(c) Find x if 10^x = 0.001.",
+        "prompt": "(a) Work out log 10000 − log 0.001.\nAnswer: 7\n(b) Now work out log 0.001 − log 10000.\nAnswer: -7\n(c) Find x if 10^x = 0.001.",
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -7041,7 +7041,7 @@
         "form": null,
         "whys": {
           "POW-9.10/s1": "log 1000 = 3 and log 0.001 = −3.",
-          "POW-9.10/s2": "Subtracting a negative adds: 3 + 3.",
+          "POW-9.10/s2": "Subtracting a negative adds: 3 + 3 = 6.",
           "POW-9.10/s3": "The answer is 6."
         },
         "templateId": "POW-9.10/t-exam-two-directions",
@@ -7078,7 +7078,7 @@
       },
       {
         "id": "POW-9.10/f31-01.2",
-        "prompt": "(a) Answer: 6\n(b) Now work out log 0.001 − log 1000.",
+        "prompt": "(a) Work out log 1000 − log 0.001.\nAnswer: 6\n(b) Now work out log 0.001 − log 1000.",
         "context": null,
         "answer": "-6",
         "accepted": [
@@ -7091,7 +7091,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.10/s1": "Now the small log comes first: −3 − 3.",
+          "POW-9.10/s1": "The small log comes first: −3 − 3 = −6.",
           "POW-9.10/s2": "Both parts are negative, so the answer is negative: −6.",
           "POW-9.10/s3": "The answer is −6."
         },
@@ -7130,7 +7130,7 @@
       },
       {
         "id": "POW-9.10/f31-01.3",
-        "prompt": "(a) Answer: 6\n(b) Answer: -6\n(c) Find x if 10^x = 0.01.",
+        "prompt": "(a) Work out log 1000 − log 0.001.\nAnswer: 6\n(b) Now work out log 0.001 − log 1000.\nAnswer: -6\n(c) Find x if 10^x = 0.01.",
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -7183,7 +7183,7 @@
       },
       {
         "id": "POW-9.10/f32-01.3",
-        "prompt": "(a) Answer: 5\n(b) Answer: -5\n(c) Find x if 10^x = 0.01.",
+        "prompt": "(a) Work out log 1000 − log 0.01.\nAnswer: 5\n(b) Now work out log 0.01 − log 1000.\nAnswer: -5\n(c) Find x if 10^x = 0.01.",
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -7236,7 +7236,7 @@
       },
       {
         "id": "POW-9.10/f33-01.2",
-        "prompt": "(a) Answer: -4\n(b) Find log 100.",
+        "prompt": "(a) Find log 0.0001.\nAnswer: -4\n(b) Find log 100.",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -7277,7 +7277,7 @@
       },
       {
         "id": "POW-9.10/f33-01.3",
-        "prompt": "(a) Answer: -4\n(b) Answer: 2\n(c) Work out log 100 + log 0.0001.",
+        "prompt": "(a) Find log 0.0001.\nAnswer: -4\n(b) Find log 100.\nAnswer: 2\n(c) Work out log 100 + log 0.0001.",
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -7342,7 +7342,7 @@
         "form": null,
         "whys": {
           "POW-9.10/s1": "log 100 = 2 and log 0.01 = −2.",
-          "POW-9.10/s2": "Subtracting a negative adds: 2 + 2.",
+          "POW-9.10/s2": "Subtracting a negative adds: 2 + 2 = 4.",
           "POW-9.10/s3": "The answer is 4."
         },
         "templateId": "POW-9.10/t-exam-two-directions",
@@ -7379,7 +7379,7 @@
       },
       {
         "id": "POW-9.10/f46-01.2",
-        "prompt": "(a) Answer: 4\n(b) Now work out log 0.01 − log 100.",
+        "prompt": "(a) Work out log 100 − log 0.01.\nAnswer: 4\n(b) Now work out log 0.01 − log 100.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -7392,7 +7392,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.10/s1": "Now the small log comes first: −2 − 2.",
+          "POW-9.10/s1": "The small log comes first: −2 − 2 = −4.",
           "POW-9.10/s2": "Both parts are negative, so the answer is negative: −4.",
           "POW-9.10/s3": "The answer is −4."
         },
@@ -7431,7 +7431,7 @@
       },
       {
         "id": "POW-9.10/f51-01.2",
-        "prompt": "(a) Answer: 4\n(b) Find log 0.01.",
+        "prompt": "(a) Find log 10000.\nAnswer: 4\n(b) Find log 0.01.",
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -7474,7 +7474,7 @@
       },
       {
         "id": "POW-9.10/f51-01.3",
-        "prompt": "(a) Answer: 4\n(b) Answer: -2\n(c) Hence work out log 10000 + log 0.01.",
+        "prompt": "(a) Find log 10000.\nAnswer: 4\n(b) Find log 0.01.\nAnswer: -2\n(c) Hence work out log 10000 + log 0.01.",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -7525,7 +7525,7 @@
       },
       {
         "id": "POW-9.10/f54-01.2",
-        "prompt": "(a) Answer: 4\n(b) Find log 0.1.",
+        "prompt": "(a) Find log 10000.\nAnswer: 4\n(b) Find log 0.1.",
         "context": null,
         "answer": "-1",
         "accepted": [
@@ -7568,7 +7568,7 @@
       },
       {
         "id": "POW-9.10/f54-01.3",
-        "prompt": "(a) Answer: 4\n(b) Answer: -1\n(c) Hence work out log 10000 + log 0.1.",
+        "prompt": "(a) Find log 10000.\nAnswer: 4\n(b) Find log 0.1.\nAnswer: -1\n(c) Hence work out log 10000 + log 0.1.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -7619,7 +7619,7 @@
       },
       {
         "id": "POW-9.10/f74-01.3",
-        "prompt": "(a) Answer: 6\n(b) Answer: -6\n(c) Find x if 10^x = 0.001.",
+        "prompt": "(a) Work out log 1000 − log 0.001.\nAnswer: 6\n(b) Now work out log 0.001 − log 1000.\nAnswer: -6\n(c) Find x if 10^x = 0.001.",
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -7672,7 +7672,7 @@
       },
       {
         "id": "POW-9.10/f84-01.2",
-        "prompt": "(a) Answer: 5\n(b) Find log 0.001.",
+        "prompt": "(a) Find log 100000.\nAnswer: 5\n(b) Find log 0.001.",
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -7715,7 +7715,7 @@
       },
       {
         "id": "POW-9.10/f84-01.3",
-        "prompt": "(a) Answer: 5\n(b) Answer: -3\n(c) Hence work out log 100000 + log 0.001.",
+        "prompt": "(a) Find log 100000.\nAnswer: 5\n(b) Find log 0.001.\nAnswer: -3\n(c) Hence work out log 100000 + log 0.001.",
         "context": null,
         "answer": "2",
         "accepted": [

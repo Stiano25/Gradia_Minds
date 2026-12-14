@@ -5802,7 +5802,7 @@
       },
       {
         "id": "POW-9.06/f1-01.2",
-        "prompt": "(a) Answer: 3^6\n(b) Work out the value of your answer to (a).",
+        "prompt": "(a) Write (3^3)^2 as a single power of 3.\n(a) Answer: 3^6\n(b) Work out the value of your answer to (a).",
         "context": null,
         "answer": "729",
         "accepted": [
@@ -5851,7 +5851,7 @@
       },
       {
         "id": "POW-9.06/f1-01.3",
-        "prompt": "(a) Answer: 3^6\n(b) Answer: 729\n(c) Given that (3^n)^2 = 3^6, find the value of n.",
+        "prompt": "(a) Write (3^3)^2 as a single power of 3.\n(a) Answer: 3^6\n(b) Work out the value of your answer to (a).\nAnswer: 729\n(c) Given that (3^n)^2 = 3^6, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -5946,7 +5946,7 @@
       },
       {
         "id": "POW-9.06/f2-01.2",
-        "prompt": "(a) Answer: 3^12\n(b) Work out the value of your answer to (a).",
+        "prompt": "(a) Write (3^4)^3 as a single power of 3.\n(a) Answer: 3^12\n(b) Work out the value of your answer to (a).",
         "context": null,
         "answer": "531441",
         "accepted": [
@@ -5995,7 +5995,7 @@
       },
       {
         "id": "POW-9.06/f2-01.3",
-        "prompt": "(a) Answer: 3^12\n(b) Answer: 531441\n(c) Given that (3^n)^3 = 3^9, find the value of n.",
+        "prompt": "(a) Write (3^4)^3 as a single power of 3.\n(a) Answer: 3^12\n(b) Work out the value of your answer to (a).\nAnswer: 531441\n(c) Given that (3^n)^3 = 3^9, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -6081,7 +6081,7 @@
       },
       {
         "id": "POW-9.06/f3-01.2",
-        "prompt": "A square tile has sides of 2^4 cm. A second square tile has sides as long as the area of the first tile.\n(a) Answer: 2^8\n(b) Write the area of the second tile as a power of 2.",
+        "prompt": "A square tile has sides of 2^4 cm. A second square tile has sides as long as the area of the first tile.\n(a) Write the area of the first tile as a power of 2.\n(a) Answer: 2^8\n(b) Write the area of the second tile as a power of 2.",
         "context": "two-tiles",
         "answer": "2^16",
         "accepted": [
@@ -6179,7 +6179,7 @@
       },
       {
         "id": "POW-9.06/f4-01.2",
-        "prompt": "(a) Answer: 9a^6\n(b) Simplify (a^3)^2 × a^4.",
+        "prompt": "(a) Expand and simplify (3a^3)^2.\nAnswer: 9a^6\n(b) Simplify (a^3)^2 × a^4.",
         "context": null,
         "answer": "a^10",
         "accepted": [
@@ -6270,7 +6270,7 @@
       },
       {
         "id": "POW-9.06/f5-01.2",
-        "prompt": "(a) Answer: 2^9\n(b) Work out the value of your answer to (a).",
+        "prompt": "(a) Write (2^3)^3 as a single power of 2.\n(a) Answer: 2^9\n(b) Work out the value of your answer to (a).",
         "context": null,
         "answer": "512",
         "accepted": [
@@ -6319,7 +6319,7 @@
       },
       {
         "id": "POW-9.06/f5-01.3",
-        "prompt": "(a) Answer: 2^9\n(b) Answer: 512\n(c) Given that (2^n)^3 = 2^9, find the value of n.",
+        "prompt": "(a) Write (2^3)^3 as a single power of 2.\n(a) Answer: 2^9\n(b) Work out the value of your answer to (a).\nAnswer: 512\n(c) Given that (2^n)^3 = 2^9, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -6413,7 +6413,7 @@
       },
       {
         "id": "POW-9.06/f6-01.2",
-        "prompt": "(a) Answer: 64y^12\n(b) Simplify (y^3)^2 × y^4.",
+        "prompt": "(a) Expand and simplify (4y^4)^3.\nAnswer: 64y^12\n(b) Simplify (y^3)^2 × y^4.",
         "context": null,
         "answer": "y^10",
         "accepted": [
@@ -6511,7 +6511,7 @@
       },
       {
         "id": "POW-9.06/f7-01.2",
-        "prompt": "(a) Answer: 25a^6\n(b) Find the value of your answer to (a) when a = 2.",
+        "prompt": "(a) Expand and simplify (5a^3)^2.\nAnswer: 25a^6\n(b) Find the value of your answer to (a) when a = 2.",
         "context": null,
         "answer": "1600",
         "accepted": [
@@ -6561,7 +6561,7 @@
       },
       {
         "id": "POW-9.06/f7-01.3",
-        "prompt": "(a) Answer: 25a^6\n(b) Answer: 1600\n(c) Work out 2^6.",
+        "prompt": "(a) Expand and simplify (5a^3)^2.\nAnswer: 25a^6\n(b) Find the value of your answer to (a) when a = 2.\nAnswer: 1600\n(c) Work out 2^6.",
         "context": null,
         "answer": "64",
         "accepted": [
@@ -6661,7 +6661,7 @@
       },
       {
         "id": "POW-9.06/f8-01.2",
-        "prompt": "(a) Answer: 9x^6\n(b) Find the value of your answer to (a) when x = 2.",
+        "prompt": "(a) Expand and simplify (3x^3)^2.\nAnswer: 9x^6\n(b) Find the value of your answer to (a) when x = 2.",
         "context": null,
         "answer": "576",
         "accepted": [
@@ -6711,7 +6711,7 @@
       },
       {
         "id": "POW-9.06/f8-01.3",
-        "prompt": "(a) Answer: 9x^6\n(b) Answer: 576\n(c) Work out 2^6.",
+        "prompt": "(a) Expand and simplify (3x^3)^2.\nAnswer: 9x^6\n(b) Find the value of your answer to (a) when x = 2.\nAnswer: 576\n(c) Work out 2^6.",
         "context": null,
         "answer": "64",
         "accepted": [
@@ -6803,7 +6803,7 @@
       },
       {
         "id": "POW-9.06/f9-01.2",
-        "prompt": "(a) Answer: 64x^9\n(b) Simplify (x^3)^2 × x^4.",
+        "prompt": "(a) Expand and simplify (4x^3)^3.\nAnswer: 64x^9\n(b) Simplify (x^3)^2 × x^4.",
         "context": null,
         "answer": "x^10",
         "accepted": [
@@ -6853,7 +6853,7 @@
       },
       {
         "id": "POW-9.06/f11-01.3",
-        "prompt": "(a) Answer: 3^12\n(b) Answer: 531441\n(c) Given that (3^n)^4 = 3^12, find the value of n.",
+        "prompt": "(a) Write (3^3)^4 as a single power of 3.\n(a) Answer: 3^12\n(b) Work out the value of your answer to (a).\nAnswer: 531441\n(c) Given that (3^n)^4 = 3^12, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -6939,7 +6939,7 @@
       },
       {
         "id": "POW-9.06/f12-01.2",
-        "prompt": "(a) Answer: 4y^8\n(b) Simplify (y^3)^2 × y^4.",
+        "prompt": "(a) Expand and simplify (2y^4)^2.\nAnswer: 4y^8\n(b) Simplify (y^3)^2 × y^4.",
         "context": null,
         "answer": "y^10",
         "accepted": [
@@ -7037,7 +7037,7 @@
       },
       {
         "id": "POW-9.06/f13-01.2",
-        "prompt": "(a) Answer: 4x^6\n(b) Find the value of your answer to (a) when x = 3.",
+        "prompt": "(a) Expand and simplify (2x^3)^2.\nAnswer: 4x^6\n(b) Find the value of your answer to (a) when x = 3.",
         "context": null,
         "answer": "2916",
         "accepted": [
@@ -7087,7 +7087,7 @@
       },
       {
         "id": "POW-9.06/f13-01.3",
-        "prompt": "(a) Answer: 4x^6\n(b) Answer: 2916\n(c) Work out 3^6.",
+        "prompt": "(a) Expand and simplify (2x^3)^2.\nAnswer: 4x^6\n(b) Find the value of your answer to (a) when x = 3.\nAnswer: 2916\n(c) Work out 3^6.",
         "context": null,
         "answer": "729",
         "accepted": [
@@ -7187,7 +7187,7 @@
       },
       {
         "id": "POW-9.06/f14-01.2",
-        "prompt": "(a) Answer: 125a^15\n(b) Simplify (a^3)^2 × a^4.",
+        "prompt": "(a) Expand and simplify (5a^5)^3.\nAnswer: 125a^15\n(b) Simplify (a^3)^2 × a^4.",
         "context": null,
         "answer": "a^10",
         "accepted": [
@@ -7277,7 +7277,7 @@
       },
       {
         "id": "POW-9.06/f15-01.2",
-        "prompt": "(a) Answer: 125x^9\n(b) Simplify (x^3)^2 × x^4.",
+        "prompt": "(a) Expand and simplify (5x^3)^3.\nAnswer: 125x^9\n(b) Simplify (x^3)^2 × x^4.",
         "context": null,
         "answer": "x^10",
         "accepted": [
@@ -7375,7 +7375,7 @@
       },
       {
         "id": "POW-9.06/f16-01.2",
-        "prompt": "(a) Answer: 4a^10\n(b) Simplify (a^3)^2 × a^4.",
+        "prompt": "(a) Expand and simplify (2a^5)^2.\nAnswer: 4a^10\n(b) Simplify (a^3)^2 × a^4.",
         "context": null,
         "answer": "a^10",
         "accepted": [
@@ -7466,7 +7466,7 @@
       },
       {
         "id": "POW-9.06/f17-01.2",
-        "prompt": "(a) Answer: 3^9\n(b) Work out the value of your answer to (a).",
+        "prompt": "(a) Write (3^3)^3 as a single power of 3.\n(a) Answer: 3^9\n(b) Work out the value of your answer to (a).",
         "context": null,
         "answer": "19683",
         "accepted": [
@@ -7515,7 +7515,7 @@
       },
       {
         "id": "POW-9.06/f17-01.3",
-        "prompt": "(a) Answer: 3^9\n(b) Answer: 19683\n(c) Given that (3^n)^3 = 3^9, find the value of n.",
+        "prompt": "(a) Write (3^3)^3 as a single power of 3.\n(a) Answer: 3^9\n(b) Work out the value of your answer to (a).\nAnswer: 19683\n(c) Given that (3^n)^3 = 3^9, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -7609,7 +7609,7 @@
       },
       {
         "id": "POW-9.06/f19-01.2",
-        "prompt": "(a) Answer: 64a^6\n(b) Simplify (a^3)^2 × a^4.",
+        "prompt": "(a) Expand and simplify (4a^2)^3.\nAnswer: 64a^6\n(b) Simplify (a^3)^2 × a^4.",
         "context": null,
         "answer": "a^10",
         "accepted": [
@@ -7659,7 +7659,7 @@
       },
       {
         "id": "POW-9.06/f20-01.2",
-        "prompt": "(a) Answer: 8x^12\n(b) Simplify (x^3)^2 × x^4.",
+        "prompt": "(a) Expand and simplify (2x^4)^3.\nAnswer: 8x^12\n(b) Simplify (x^3)^2 × x^4.",
         "context": null,
         "answer": "x^10",
         "accepted": [
@@ -7709,7 +7709,7 @@
       },
       {
         "id": "POW-9.06/f21-01.2",
-        "prompt": "(a) Answer: 9a^6\n(b) Find the value of your answer to (a) when a = 3.",
+        "prompt": "(a) Expand and simplify (3a^3)^2.\nAnswer: 9a^6\n(b) Find the value of your answer to (a) when a = 3.",
         "context": null,
         "answer": "6561",
         "accepted": [
@@ -7759,7 +7759,7 @@
       },
       {
         "id": "POW-9.06/f21-01.3",
-        "prompt": "(a) Answer: 9a^6\n(b) Answer: 6561\n(c) Work out 3^6.",
+        "prompt": "(a) Expand and simplify (3a^3)^2.\nAnswer: 9a^6\n(b) Find the value of your answer to (a) when a = 3.\nAnswer: 6561\n(c) Work out 3^6.",
         "context": null,
         "answer": "729",
         "accepted": [
@@ -7859,7 +7859,7 @@
       },
       {
         "id": "POW-9.06/f22-01.2",
-        "prompt": "(a) Answer: 4a^6\n(b) Simplify (a^3)^2 × a^4.",
+        "prompt": "(a) Expand and simplify (2a^3)^2.\nAnswer: 4a^6\n(b) Simplify (a^3)^2 × a^4.",
         "context": null,
         "answer": "a^10",
         "accepted": [
@@ -7957,7 +7957,7 @@
       },
       {
         "id": "POW-9.06/f23-01.2",
-        "prompt": "(a) Answer: 9y^10\n(b) Simplify (y^3)^2 × y^4.",
+        "prompt": "(a) Expand and simplify (3y^5)^2.\nAnswer: 9y^10\n(b) Simplify (y^3)^2 × y^4.",
         "context": null,
         "answer": "y^10",
         "accepted": [
@@ -8048,7 +8048,7 @@
       },
       {
         "id": "POW-9.06/f24-01.2",
-        "prompt": "(a) Answer: 3^16\n(b) Work out the value of your answer to (a).",
+        "prompt": "(a) Write (3^4)^4 as a single power of 3.\n(a) Answer: 3^16\n(b) Work out the value of your answer to (a).",
         "context": null,
         "answer": "43046721",
         "accepted": [
@@ -8097,7 +8097,7 @@
       },
       {
         "id": "POW-9.06/f24-01.3",
-        "prompt": "(a) Answer: 3^16\n(b) Answer: 43046721\n(c) Given that (3^n)^4 = 3^12, find the value of n.",
+        "prompt": "(a) Write (3^4)^4 as a single power of 3.\n(a) Answer: 3^16\n(b) Work out the value of your answer to (a).\nAnswer: 43046721\n(c) Given that (3^n)^4 = 3^12, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8191,7 +8191,7 @@
       },
       {
         "id": "POW-9.06/f25-01.2",
-        "prompt": "(a) Answer: 625y^12\n(b) Simplify (y^3)^2 × y^4.",
+        "prompt": "(a) Expand and simplify (5y^3)^4.\nAnswer: 625y^12\n(b) Simplify (y^3)^2 × y^4.",
         "context": null,
         "answer": "y^10",
         "accepted": [
@@ -8290,7 +8290,7 @@
       },
       {
         "id": "POW-9.06/f27-01.2",
-        "prompt": "(a) Answer: 2^6\n(b) Work out the value of your answer to (a).",
+        "prompt": "(a) Write (2^2)^3 as a single power of 2.\n(a) Answer: 2^6\n(b) Work out the value of your answer to (a).",
         "context": null,
         "answer": "64",
         "accepted": [
@@ -8339,7 +8339,7 @@
       },
       {
         "id": "POW-9.06/f27-01.3",
-        "prompt": "(a) Answer: 2^6\n(b) Answer: 64\n(c) Given that (2^n)^3 = 2^9, find the value of n.",
+        "prompt": "(a) Write (2^2)^3 as a single power of 2.\n(a) Answer: 2^6\n(b) Work out the value of your answer to (a).\nAnswer: 64\n(c) Given that (2^n)^3 = 2^9, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8385,7 +8385,7 @@
       },
       {
         "id": "POW-9.06/f28-01.3",
-        "prompt": "(a) Answer: 3^6\n(b) Answer: 729\n(c) Given that (3^n)^3 = 3^9, find the value of n.",
+        "prompt": "(a) Write (3^2)^3 as a single power of 3.\n(a) Answer: 3^6\n(b) Work out the value of your answer to (a).\nAnswer: 729\n(c) Given that (3^n)^3 = 3^9, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8471,7 +8471,7 @@
       },
       {
         "id": "POW-9.06/f30-01.2",
-        "prompt": "(a) Answer: 16a^8\n(b) Simplify (a^3)^2 × a^4.",
+        "prompt": "(a) Expand and simplify (4a^4)^2.\nAnswer: 16a^8\n(b) Simplify (a^3)^2 × a^4.",
         "context": null,
         "answer": "a^10",
         "accepted": [
@@ -8521,7 +8521,7 @@
       },
       {
         "id": "POW-9.06/f31-01.2",
-        "prompt": "(a) Answer: 81y^16\n(b) Simplify (y^3)^2 × y^4.",
+        "prompt": "(a) Expand and simplify (3y^4)^4.\nAnswer: 81y^16\n(b) Simplify (y^3)^2 × y^4.",
         "context": null,
         "answer": "y^10",
         "accepted": [

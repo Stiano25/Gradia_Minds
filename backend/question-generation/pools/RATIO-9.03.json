@@ -81,7 +81,7 @@
           "why": {
             "RATIO-9.03/s1": "You turned each time into the share of the tank done in one hour: 1/30 and 1/6.",
             "RATIO-9.03/s2": "You added those shares: 1/30 + 5/30 = 6/30 = 1/5 of the tank in one hour.",
-            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/5 = 5 hours.",
+            "RATIO-9.03/s3": "Together: 1/30 + 1/6 = 1/5. Then 1 ÷ 1/5 = 5 hours.",
             "RATIO-9.03/s4": "You checked 5 hours is quicker than 6 hours, the quickest one alone."
           },
           "answer": {
@@ -166,7 +166,7 @@
           "why": {
             "RATIO-9.03/s1": "You turned each time into the share of the wall done in one hour: 1/12 and 1/4.",
             "RATIO-9.03/s2": "You added those shares: 1/12 + 3/12 = 4/12 = 1/3 of the wall in one hour.",
-            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/3 = 3 hours.",
+            "RATIO-9.03/s3": "Together: 1/12 + 1/4 = 1/3. Then 1 ÷ 1/3 = 3 hours.",
             "RATIO-9.03/s4": "You checked 3 hours is quicker than 4 hours, the quickest one alone."
           },
           "answer": {
@@ -250,7 +250,7 @@
           "why": {
             "RATIO-9.03/s1": "You turned each time into the share of the plot done in one day: 1/6 and 1/6.",
             "RATIO-9.03/s2": "You added those shares: 1/6 + 1/6 = 2/6 = 1/3 of the plot in one day.",
-            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/3 = 3 days.",
+            "RATIO-9.03/s3": "Together: 1/6 + 1/6 = 1/3. Then 1 ÷ 1/3 = 3 days.",
             "RATIO-9.03/s4": "You checked 3 days is quicker than 6 days, the quickest one alone."
           },
           "answer": {
@@ -331,9 +331,9 @@
           "label": null,
           "prompt": "The tap is opened while the leak is still there. How many hours does the tank take to fill? Type the number only.",
           "why": {
-            "RATIO-9.03/s1": "Rates: the tap fills 1/5 per hour, the drain takes 1/30.",
+            "RATIO-9.03/s1": "Each hour, 1/5 goes in from the tap and the drain lets 1/30 out.",
             "RATIO-9.03/s2": "You subtracted over the common denominator 30: 6/30 − 1/30 = 5/30 = 1/6 of the tank in one hour.",
-            "RATIO-9.03/s3": "You flipped the net rate: 1 ÷ 1/6 = 6 hours.",
+            "RATIO-9.03/s3": "1/5 − 1/30 = 1/6 stays in each hour, so 1 ÷ 1/6 = 6 hours.",
             "RATIO-9.03/s4": "You checked 6 hours is slower than 5 hours, as it must be with the drain open."
           },
           "answer": {
@@ -418,7 +418,7 @@
           "why": {
             "RATIO-9.03/s1": "You turned each time into the share of the tank done in one hour: 1/5 and 1/20 and 1/4.",
             "RATIO-9.03/s2": "You added those shares: 4/20 + 1/20 + 5/20 = 10/20 = 1/2 of the tank in one hour.",
-            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/2 = 2 hours.",
+            "RATIO-9.03/s3": "Together: 1/5 + 1/20 + 1/4 = 1/2. Then 1 ÷ 1/2 = 2 hours.",
             "RATIO-9.03/s4": "You checked 2 hours is quicker than 4 hours, the quickest one alone."
           },
           "answer": {
@@ -583,8 +583,8 @@
           "prompt": "How many days would James need to build the wall alone? Type the number only.",
           "why": {
             "RATIO-9.03/s1": "You turned the together time into a rate: the two of them do 1/4 of the wall in one day.",
-            "RATIO-9.03/s2": "First rate away over 12: 3/12 − 1/12 = 2/12 = 1/6 of the wall per day, the second one's rate.",
-            "RATIO-9.03/s3": "You flipped the second one's rate: 1 ÷ 1/6 = 6 days.",
+            "RATIO-9.03/s2": "Take the first one's share from both together: 1/4 − 1/12 = 1/6.",
+            "RATIO-9.03/s3": "1/4 − 1/12 = 1/6, and 1 ÷ 1/6 = 6 days.",
             "RATIO-9.03/s4": "You checked 6 days alone is slower than 4 days together."
           },
           "answer": {
@@ -669,7 +669,7 @@
           "why": {
             "RATIO-9.03/s1": "You turned each time into the share of the shamba done in one day: 1/24 and 1/8.",
             "RATIO-9.03/s2": "You added those shares: 1/24 + 3/24 = 4/24 = 1/6 of the shamba in one day.",
-            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/6 = 6 days.",
+            "RATIO-9.03/s3": "Together: 1/24 + 1/8 = 1/6. Then 1 ÷ 1/6 = 6 days.",
             "RATIO-9.03/s4": "You checked 6 days is quicker than 8 days, the quickest one alone."
           },
           "answer": {
@@ -752,7 +752,7 @@
           "why": {
             "RATIO-9.03/s1": "You turned each time into the share of the book done in one hour: 1/5 and 1/20.",
             "RATIO-9.03/s2": "You added those shares: 4/20 + 1/20 = 5/20 = 1/4 of the book in one hour.",
-            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/4 = 4 hours.",
+            "RATIO-9.03/s3": "Together: 1/5 + 1/20 = 1/4. Then 1 ÷ 1/4 = 4 hours.",
             "RATIO-9.03/s4": "You checked 4 hours is quicker than 5 hours, the quickest one alone."
           },
           "answer": {
@@ -901,7 +901,7 @@
           "why": {
             "RATIO-9.03/s1": "You turned each time into the share of the tank done in one hour: 1/12 and 1/24.",
             "RATIO-9.03/s2": "You added those shares: 2/24 + 1/24 = 3/24 = 1/8 of the tank in one hour.",
-            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/8 = 8 hours.",
+            "RATIO-9.03/s3": "Together: 1/12 + 1/24 = 1/8. Then 1 ÷ 1/8 = 8 hours.",
             "RATIO-9.03/s4": "You checked 8 hours is quicker than 12 hours, the quickest one alone."
           },
           "answer": {
@@ -966,9 +966,9 @@
           "prompt": "There is also a drain pipe that empties a full tank in 16 hours. Both taps and the drain are open. How many hours does the tank take to fill? Type the number only.",
           "marks": 2,
           "why": {
-            "RATIO-9.03/s1": "Rates: the two taps together fills 1/8 per hour, the drain takes 1/16.",
+            "RATIO-9.03/s1": "Each hour, 1/8 goes in from the two taps together and the drain lets 1/16 out.",
             "RATIO-9.03/s2": "You subtracted over the common denominator 16: 2/16 − 1/16 = 1/16 = 1/16 of the tank in one hour.",
-            "RATIO-9.03/s3": "You flipped the net rate: 1 ÷ 1/16 = 16 hours.",
+            "RATIO-9.03/s3": "1/8 − 1/16 = 1/16 stays in each hour, so 1 ÷ 1/16 = 16 hours.",
             "RATIO-9.03/s4": "You checked 16 hours is slower than 8 hours, as it must be with the drain open."
           },
           "answer": {
@@ -1120,7 +1120,7 @@
           "why": {
             "RATIO-9.03/s1": "You turned each time into the share of the shamba done in one day: 1/5 and 1/20.",
             "RATIO-9.03/s2": "You added those shares: 4/20 + 1/20 = 5/20 = 1/4 of the shamba in one day.",
-            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/4 = 4 days.",
+            "RATIO-9.03/s3": "Together: 1/5 + 1/20 = 1/4. Then 1 ÷ 1/4 = 4 days.",
             "RATIO-9.03/s4": "You checked 4 days is quicker than 5 days, the quickest one alone."
           },
           "answer": {
@@ -1187,8 +1187,8 @@
           "why": {
             "RATIO-9.03/s1": "You turned each time into a share of the shamba done in one day: 1/5 and 1/20.",
             "RATIO-9.03/s2": "Together they do 4/20 + 1/20 = 5/20 = 1/4 of the shamba in one day.",
-            "RATIO-9.03/s3": "In 2 days they get through 2 × 1/4 = 1/2, so 1/2 is still to do.",
-            "RATIO-9.03/s4": "You checked the two shares make the whole shamba: 1/2 + 1/2 = 1."
+            "RATIO-9.03/s3": "2 × (1/5 + 1/20) = 1/2, so 1 − 1/2 = 1/2 is still to do.",
+            "RATIO-9.03/s4": "2 × (1/5 + 1/20) = 1/2, and 1/2 + 1/2 = 1."
           },
           "answer": {
             "value": {
@@ -1338,7 +1338,7 @@
           "why": {
             "RATIO-9.03/s1": "You turned each time into the share of the mat done in one day: 1/20 and 1/30 and 1/60.",
             "RATIO-9.03/s2": "You added those shares: 3/60 + 2/60 + 1/60 = 6/60 = 1/10 of the mat in one day.",
-            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/10 = 10 days.",
+            "RATIO-9.03/s3": "Together: 1/20 + 1/30 + 1/60 = 1/10. Then 1 ÷ 1/10 = 10 days.",
             "RATIO-9.03/s4": "You checked 10 days is quicker than 20 days, the quickest one alone."
           },
           "answer": {
@@ -1405,7 +1405,7 @@
           "why": {
             "RATIO-9.03/s1": "You turned each time into the share of the mat done in one day: 1/30 and 1/60.",
             "RATIO-9.03/s2": "You added those shares: 2/60 + 1/60 = 3/60 = 1/20 of the mat in one day.",
-            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/20 = 20 days.",
+            "RATIO-9.03/s3": "Together: 1/30 + 1/60 = 1/20. Then 1 ÷ 1/20 = 20 days.",
             "RATIO-9.03/s4": "You checked 20 days is quicker than 30 days, the quickest one alone."
           },
           "answer": {
@@ -1557,7 +1557,7 @@
           "why": {
             "RATIO-9.03/s1": "You turned each time into the share of the wall done in one hour: 1/8 and 1/24 and 1/12.",
             "RATIO-9.03/s2": "You added those shares: 3/24 + 1/24 + 2/24 = 6/24 = 1/4 of the wall in one hour.",
-            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/4 = 4 hours.",
+            "RATIO-9.03/s3": "Together: 1/8 + 1/24 + 1/12 = 1/4. Then 1 ÷ 1/4 = 4 hours.",
             "RATIO-9.03/s4": "You checked 4 hours is quicker than 8 hours, the quickest one alone."
           },
           "answer": {
@@ -1624,7 +1624,7 @@
           "why": {
             "RATIO-9.03/s1": "You turned each time into a share of the wall done in one hour: 1/8, 1/24, 1/12.",
             "RATIO-9.03/s2": "Together they do 3/24 + 1/24 + 2/24 = 6/24 = 1/4 of the wall in one hour, so the whole wall needs 4 hours.",
-            "RATIO-9.03/s3": "Half the wall needs half the time: 4 ÷ 2 = 2 hours.",
+            "RATIO-9.03/s3": "All of it takes 1 ÷ (1/8 + 1/24 + 1/12) = 4, so half takes 4 ÷ 2 = 2.",
             "RATIO-9.03/s4": "You checked 2 hours is less than 4 hours, the time for the whole wall."
           },
           "answer": {

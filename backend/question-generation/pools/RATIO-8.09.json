@@ -83,7 +83,7 @@
           "why": {
             "RATIO-8.09/s1": "The men go from 3 to 9, so the days go the other way: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 3 × 6 = 18 man-days.",
-            "RATIO-8.09/s3": "You divided that total by 9: 18 ÷ 9 = 2 days.",
+            "RATIO-8.09/s3": "3 × 6 = 18, and 18 ÷ 9 = 2 days.",
             "RATIO-8.09/s4": "Check: 9 is more men than 3, so 2 days is fewer than 6."
           },
           "answer": {
@@ -168,7 +168,7 @@
           "why": {
             "RATIO-8.09/s1": "The taps go from 2 to 4, so the hours go the other way: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 2 × 14 = 28 tap-hours.",
-            "RATIO-8.09/s3": "You divided that total by 4: 28 ÷ 4 = 7 hours.",
+            "RATIO-8.09/s3": "2 × 14 = 28, and 28 ÷ 4 = 7 hours.",
             "RATIO-8.09/s4": "Check: 4 is more taps than 2, so 7 hours is fewer than 14."
           },
           "answer": {
@@ -253,7 +253,7 @@
           "why": {
             "RATIO-8.09/s1": "The learners go from 8 to 16, so the days go the other way: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 8 × 10 = 80 learner-days.",
-            "RATIO-8.09/s3": "You divided that total by 16: 80 ÷ 16 = 5 days.",
+            "RATIO-8.09/s3": "8 × 10 = 80, and 80 ÷ 16 = 5 days.",
             "RATIO-8.09/s4": "Check: 16 is more learners than 8, so 5 days is fewer than 10."
           },
           "answer": {
@@ -338,7 +338,7 @@
           "why": {
             "RATIO-8.09/s1": "Finishing in 5 hours, not 10, needs more pumps: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 4 × 10 = 40 pump-hours.",
-            "RATIO-8.09/s3": "You divided that total by the new time: 40 ÷ 5 = 8 pumps.",
+            "RATIO-8.09/s3": "4 × 10 = 40, and 40 ÷ 5 = 8 pumps.",
             "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer hours needs more pumps (8 is more than 4)."
           },
           "answer": {
@@ -423,7 +423,7 @@
           "why": {
             "RATIO-8.09/s1": "The workers go from 10 to 30, so the days go the other way: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 10 × 15 = 150 worker-days.",
-            "RATIO-8.09/s3": "You divided that total by 30: 150 ÷ 30 = 5 days.",
+            "RATIO-8.09/s3": "10 × 15 = 150, and 150 ÷ 30 = 5 days.",
             "RATIO-8.09/s4": "Check: 30 is more workers than 10, so 5 days is fewer than 15."
           },
           "answer": {
@@ -509,7 +509,7 @@
           "why": {
             "RATIO-8.09/s1": "The learners go from 24 to 36, so the days go the other way: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 24 × 12 = 288 learner-days.",
-            "RATIO-8.09/s3": "You divided that total by 36: 288 ÷ 36 = 8 days.",
+            "RATIO-8.09/s3": "24 × 12 = 288, and 288 ÷ 36 = 8 days.",
             "RATIO-8.09/s4": "Check: 12 more learners, so the food lasts fewer days (8 is less than 12)."
           },
           "answer": {
@@ -596,7 +596,7 @@
           "why": {
             "RATIO-8.09/s1": "A faster speed means fewer hours, so speed and time are indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 40 × 4 = 160 km.",
-            "RATIO-8.09/s3": "You divided that total by 80: 160 ÷ 80 = 2 hours.",
+            "RATIO-8.09/s3": "40 × 4 = 160, and 160 ÷ 80 = 2 hours.",
             "RATIO-8.09/s4": "Check: 80 km/h is faster than 40 km/h, so fewer than 4 hours."
           },
           "answer": {
@@ -681,7 +681,7 @@
           "why": {
             "RATIO-8.09/s1": "Finishing in 3 days, not 12, needs more workers: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 8 × 12 = 96 worker-days.",
-            "RATIO-8.09/s3": "You divided that total by the new time: 96 ÷ 3 = 32 workers.",
+            "RATIO-8.09/s3": "8 × 12 = 96, and 96 ÷ 3 = 32 workers.",
             "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer days needs more workers (32 is more than 8)."
           },
           "answer": {
@@ -766,7 +766,7 @@
           "why": {
             "RATIO-8.09/s1": "The machines go from 7 to 21, so the days go the other way: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 7 × 15 = 105 machine-days.",
-            "RATIO-8.09/s3": "You divided that total by 21: 105 ÷ 21 = 5 days.",
+            "RATIO-8.09/s3": "7 × 15 = 105, and 105 ÷ 21 = 5 days.",
             "RATIO-8.09/s4": "Check: 21 is more machines than 7, so 5 days is fewer than 15."
           },
           "answer": {
@@ -856,7 +856,7 @@
           "why": {
             "RATIO-8.09/s1": "The builders go from 16 to 48, so the days go the other way: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 16 × 30 = 480 builder-days.",
-            "RATIO-8.09/s3": "You divided that total by 48: 480 ÷ 48 = 10 days.",
+            "RATIO-8.09/s3": "16 × 30 = 480, and 480 ÷ 48 = 10 days.",
             "RATIO-8.09/s4": "Check: 48 is more builders than 16, so 10 days is fewer than 30."
           },
           "answer": {
@@ -923,7 +923,7 @@
           "why": {
             "RATIO-8.09/s1": "The builders go from 16 to 32, so the days go the other way: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 16 × 30 = 480 builder-days.",
-            "RATIO-8.09/s3": "You divided that total by 32: 480 ÷ 32 = 15 days.",
+            "RATIO-8.09/s3": "16 × 30 = 480, and 480 ÷ 32 = 15 days.",
             "RATIO-8.09/s4": "Check: 32 is more builders than 16, so 15 days is fewer than 30."
           },
           "answer": {
@@ -988,8 +988,8 @@
           "prompt": "The 16 builders work for 5 days, then the remaining work must be finished in 8 days. How many builders are needed for the remaining work? Type the number only.",
           "marks": 2,
           "why": {
-            "RATIO-8.09/s2": "Total 480 less 80 done in 5 days leaves 400 builder-days.",
-            "RATIO-8.09/s3": "You divided the work that is left by the days that are left: 400 ÷ 8 = 50 builders.",
+            "RATIO-8.09/s2": "16 × 30 = 480. Take off 16 × 5 = 80: 400 builder-days left.",
+            "RATIO-8.09/s3": "16 × 30 − 16 × 5 = 400 left, and 400 ÷ 8 = 50 builders.",
             "RATIO-8.09/s4": "You checked that more builders than the original 16 are needed, because the rest of the job must be done in fewer days."
           },
           "answer": {
@@ -1064,7 +1064,7 @@
           "why": {
             "RATIO-8.09/s1": "The pumps go from 5 to 15, so the hours go the other way: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 5 × 15 = 75 pump-hours.",
-            "RATIO-8.09/s3": "You divided that total by 15: 75 ÷ 15 = 5 hours.",
+            "RATIO-8.09/s3": "5 × 15 = 75, and 75 ÷ 15 = 5 hours.",
             "RATIO-8.09/s4": "Check: 15 is more pumps than 5, so 5 hours is fewer than 15."
           },
           "answer": {
@@ -1131,7 +1131,7 @@
           "why": {
             "RATIO-8.09/s1": "Finishing in 3 hours, not 15, needs more pumps: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 5 × 15 = 75 pump-hours.",
-            "RATIO-8.09/s3": "You divided that total by the new time: 75 ÷ 3 = 25 pumps.",
+            "RATIO-8.09/s3": "5 × 15 = 75, and 75 ÷ 3 = 25 pumps.",
             "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer hours needs more pumps (25 is more than 5)."
           },
           "answer": {
@@ -1198,8 +1198,8 @@
           "why": {
             "RATIO-8.09/s1": "The pumps go from 5 to 4, so the hours go the other way: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 5 × 15 = 75 pump-hours.",
-            "RATIO-8.09/s3": "You divided that total by 4: 75 ÷ 4 = 18.75 hours.",
-            "RATIO-8.09/s4": "Check: 4 is fewer pumps than 5, so 18.75 hours is more than 15."
+            "RATIO-8.09/s3": "5 × 15 = 75, and 75 ÷ 4 = about 18.75 hours.",
+            "RATIO-8.09/s4": "Check: 4 is fewer pumps than 5, so about 18.75 hours is more than 15."
           },
           "answer": {
             "value": {
@@ -1286,7 +1286,7 @@
           "why": {
             "RATIO-8.09/s1": "The learners go from 24 to 84, so the days go the other way: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 24 × 14 = 336 learner-days.",
-            "RATIO-8.09/s3": "You divided that total by 84: 336 ÷ 84 = 4 days.",
+            "RATIO-8.09/s3": "24 × 14 = 336, and 336 ÷ 84 = 4 days.",
             "RATIO-8.09/s4": "Check: 84 is more learners than 24, so 4 days is fewer than 14."
           },
           "answer": {
@@ -1353,7 +1353,7 @@
           "why": {
             "RATIO-8.09/s1": "Finishing in 7 days, not 14, needs more learners: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 24 × 14 = 336 learner-days.",
-            "RATIO-8.09/s3": "You divided that total by the new time: 336 ÷ 7 = 48 learners.",
+            "RATIO-8.09/s3": "24 × 14 = 336, and 336 ÷ 7 = 48 learners.",
             "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer days needs more learners (48 is more than 24)."
           },
           "answer": {
@@ -1420,8 +1420,8 @@
           "why": {
             "RATIO-8.09/s1": "The learners go from 24 to 22, so the days go the other way: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 24 × 14 = 336 learner-days.",
-            "RATIO-8.09/s3": "You divided that total by 22: 336 ÷ 22 = 15.272727272727273 days.",
-            "RATIO-8.09/s4": "Check: 22 is fewer learners than 24, so 15.272727272727273 days is more than 14."
+            "RATIO-8.09/s3": "24 × 14 = 336, and 336 ÷ 22 = about 15.27 days.",
+            "RATIO-8.09/s4": "Check: 22 is fewer learners than 24, so about 15.27 days is more than 14."
           },
           "answer": {
             "value": {
@@ -1504,7 +1504,7 @@
           "why": {
             "RATIO-8.09/s1": "A faster speed means fewer hours and a slower one more: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 40 × 8 = 320 km.",
-            "RATIO-8.09/s3": "You divided that total by 160: 320 ÷ 160 = 2 hours.",
+            "RATIO-8.09/s3": "40 × 8 = 320, and 320 ÷ 160 = 2 hours.",
             "RATIO-8.09/s4": "Check: 160 is more km/h than 40, so 2 hours is fewer than 8."
           },
           "answer": {
@@ -1571,7 +1571,7 @@
           "why": {
             "RATIO-8.09/s1": "Finishing in 4 hours, not 8, needs more km/h: indirect.",
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 40 × 8 = 320 km.",
-            "RATIO-8.09/s3": "You divided that total by the new time: 320 ÷ 4 = 80 km/h.",
+            "RATIO-8.09/s3": "40 × 8 = 320, and 320 ÷ 4 = 80 km/h.",
             "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer hours needs more km/h (80 is more than 40)."
           },
           "answer": {

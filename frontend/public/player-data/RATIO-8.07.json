@@ -103,7 +103,7 @@
       "accepted": []
     },
     {
-      "prompt": "\"Imagine a phone costs KSh 12,000 and is sold at KSh 10,200. Find the percentage discount.\"",
+      "prompt": "Imagine a phone costs KSh 12,000 and is sold at KSh 10,200. Find the percentage discount",
       "stepId": "RATIO-8.07/s2",
       "answer": null,
       "accepted": []
@@ -6140,7 +6140,7 @@
       },
       {
         "id": "RATIO-8.07/f1-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. Later he sells an identical radio for KSh 2,862.\n(a) Answer: 10\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. Later he sells an identical radio for KSh 2,862.\n(a) Find the percentage profit on the first radio.\nAnswer: 10\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "context": "radio-bought-and-sold",
         "answer": "10",
         "accepted": [
@@ -6245,7 +6245,7 @@
       },
       {
         "id": "RATIO-8.07/f2-01.2",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,700 to KSh 3,240.\n(a) Answer: 20\n(b) Next month the price falls from KSh 3,240 to KSh 2,592. Find the percentage decrease. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,700 to KSh 3,240.\n(a) Find the percentage increase.\nAnswer: 20\n(b) Next month the price falls from KSh 3,240 to KSh 2,592. Find the percentage decrease. Type the number only, without the % sign.",
         "context": "maize-price-rise-and-fall",
         "answer": "20",
         "accepted": [
@@ -6301,7 +6301,7 @@
       },
       {
         "id": "RATIO-8.07/f2-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,700 to KSh 3,240.\n(a) Answer: 20\n(b) Answer: 20\n(c) Find the overall percentage change from KSh 2,700 to KSh 2,592. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,700 to KSh 3,240.\n(a) Find the percentage increase.\nAnswer: 20\n(b) Next month the price falls from KSh 3,240 to KSh 2,592. Find the percentage decrease.\nAnswer: 20\n(c) Find the overall percentage change from KSh 2,700 to KSh 2,592. Type the number only, without the % sign.",
         "context": "maize-price-rise-and-fall",
         "answer": "4",
         "accepted": [
@@ -6411,7 +6411,7 @@
       },
       {
         "id": "RATIO-8.07/f3-01.2",
-        "prompt": "Imagine the number of people in a town rises from 2,340 to 2,574, and the roll of a school falls from 400 learners to 340 learners.\n(a) Answer: 10\n(b) Find the percentage decrease in the roll of the school. Type the number only, without the % sign.",
+        "prompt": "Imagine the number of people in a town rises from 2,340 to 2,574, and the roll of a school falls from 400 learners to 340 learners.\n(a) Find the percentage increase in the population of the town.\nAnswer: 10\n(b) Find the percentage decrease in the roll of the school. Type the number only, without the % sign.",
         "context": "town-and-school-changes",
         "answer": "15",
         "accepted": [
@@ -6518,7 +6518,7 @@
       },
       {
         "id": "RATIO-8.07/f4-01.2",
-        "prompt": "Imagine the number of people in a town rises from 2,680 to 3,082, and the roll of a school falls from 660 learners to 495 learners.\n(a) Answer: 15\n(b) Find the percentage decrease in the roll of the school. Type the number only, without the % sign.",
+        "prompt": "Imagine the number of people in a town rises from 2,680 to 3,082, and the roll of a school falls from 660 learners to 495 learners.\n(a) Find the percentage increase in the population of the town.\nAnswer: 15\n(b) Find the percentage decrease in the roll of the school. Type the number only, without the % sign.",
         "context": "town-and-school-changes",
         "answer": "25",
         "accepted": [
@@ -6625,7 +6625,7 @@
       },
       {
         "id": "RATIO-8.07/f5-01.2",
-        "prompt": "Imagine a phone with a marked price of KSh 11,600 is first sold for KSh 9,280 and later for KSh 7,424.\n(a) Answer: 20\n(b) Find the second percentage discount, from KSh 9,280 to KSh 7,424. Type the number only, without the % sign.",
+        "prompt": "Imagine a phone with a marked price of KSh 11,600 is first sold for KSh 9,280 and later for KSh 7,424.\n(a) Find the first percentage discount.\nAnswer: 20\n(b) Find the second percentage discount, from KSh 9,280 to KSh 7,424. Type the number only, without the % sign.",
         "context": "phone-discounted-twice",
         "answer": "20",
         "accepted": [
@@ -6683,7 +6683,7 @@
       },
       {
         "id": "RATIO-8.07/f5-01.3",
-        "prompt": "Imagine a phone with a marked price of KSh 11,600 is first sold for KSh 9,280 and later for KSh 7,424.\n(a) Answer: 20\n(b) Answer: 20\n(c) Find the overall percentage decrease from KSh 11,600 to KSh 7,424. Type the number only, without the % sign.",
+        "prompt": "Imagine a phone with a marked price of KSh 11,600 is first sold for KSh 9,280 and later for KSh 7,424.\n(a) Find the first percentage discount.\nAnswer: 20\n(b) Find the second percentage discount, from KSh 9,280 to KSh 7,424.\nAnswer: 20\n(c) Find the overall percentage decrease from KSh 11,600 to KSh 7,424. Type the number only, without the % sign.",
         "context": "phone-discounted-twice",
         "answer": "36",
         "accepted": [
@@ -6795,7 +6795,7 @@
       },
       {
         "id": "RATIO-8.07/f6-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. Later he sells an identical radio for KSh 2,924.\n(a) Answer: 25\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. Later he sells an identical radio for KSh 2,924.\n(a) Find the percentage profit on the first radio.\nAnswer: 25\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "context": "radio-bought-and-sold",
         "answer": "15",
         "accepted": [
@@ -6902,7 +6902,7 @@
       },
       {
         "id": "RATIO-8.07/f7-01.2",
-        "prompt": "Imagine a phone with a marked price of KSh 11,700 is first sold for KSh 9,360 and later for KSh 7,488.\n(a) Answer: 20\n(b) Find the second percentage discount, from KSh 9,360 to KSh 7,488. Type the number only, without the % sign.",
+        "prompt": "Imagine a phone with a marked price of KSh 11,700 is first sold for KSh 9,360 and later for KSh 7,488.\n(a) Find the first percentage discount.\nAnswer: 20\n(b) Find the second percentage discount, from KSh 9,360 to KSh 7,488. Type the number only, without the % sign.",
         "context": "phone-discounted-twice",
         "answer": "20",
         "accepted": [
@@ -6960,7 +6960,7 @@
       },
       {
         "id": "RATIO-8.07/f7-01.3",
-        "prompt": "Imagine a phone with a marked price of KSh 11,700 is first sold for KSh 9,360 and later for KSh 7,488.\n(a) Answer: 20\n(b) Answer: 20\n(c) Find the overall percentage decrease from KSh 11,700 to KSh 7,488. Type the number only, without the % sign.",
+        "prompt": "Imagine a phone with a marked price of KSh 11,700 is first sold for KSh 9,360 and later for KSh 7,488.\n(a) Find the first percentage discount.\nAnswer: 20\n(b) Find the second percentage discount, from KSh 9,360 to KSh 7,488.\nAnswer: 20\n(c) Find the overall percentage decrease from KSh 11,700 to KSh 7,488. Type the number only, without the % sign.",
         "context": "phone-discounted-twice",
         "answer": "36",
         "accepted": [
@@ -7072,7 +7072,7 @@
       },
       {
         "id": "RATIO-8.07/f8-01.2",
-        "prompt": "Imagine a phone with a marked price of KSh 11,300 is first sold for KSh 9,040 and later for KSh 7,232.\n(a) Answer: 20\n(b) Find the second percentage discount, from KSh 9,040 to KSh 7,232. Type the number only, without the % sign.",
+        "prompt": "Imagine a phone with a marked price of KSh 11,300 is first sold for KSh 9,040 and later for KSh 7,232.\n(a) Find the first percentage discount.\nAnswer: 20\n(b) Find the second percentage discount, from KSh 9,040 to KSh 7,232. Type the number only, without the % sign.",
         "context": "phone-discounted-twice",
         "answer": "20",
         "accepted": [
@@ -7130,7 +7130,7 @@
       },
       {
         "id": "RATIO-8.07/f8-01.3",
-        "prompt": "Imagine a phone with a marked price of KSh 11,300 is first sold for KSh 9,040 and later for KSh 7,232.\n(a) Answer: 20\n(b) Answer: 20\n(c) Find the overall percentage decrease from KSh 11,300 to KSh 7,232. Type the number only, without the % sign.",
+        "prompt": "Imagine a phone with a marked price of KSh 11,300 is first sold for KSh 9,040 and later for KSh 7,232.\n(a) Find the first percentage discount.\nAnswer: 20\n(b) Find the second percentage discount, from KSh 9,040 to KSh 7,232.\nAnswer: 20\n(c) Find the overall percentage decrease from KSh 11,300 to KSh 7,232. Type the number only, without the % sign.",
         "context": "phone-discounted-twice",
         "answer": "36",
         "accepted": [
@@ -7240,7 +7240,7 @@
       },
       {
         "id": "RATIO-8.07/f9-01.2",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,900 to KSh 3,480.\n(a) Answer: 20\n(b) Next month the price falls from KSh 3,480 to KSh 2,784. Find the percentage decrease. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,900 to KSh 3,480.\n(a) Find the percentage increase.\nAnswer: 20\n(b) Next month the price falls from KSh 3,480 to KSh 2,784. Find the percentage decrease. Type the number only, without the % sign.",
         "context": "maize-price-rise-and-fall",
         "answer": "20",
         "accepted": [
@@ -7296,7 +7296,7 @@
       },
       {
         "id": "RATIO-8.07/f9-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,900 to KSh 3,480.\n(a) Answer: 20\n(b) Answer: 20\n(c) Find the overall percentage change from KSh 2,900 to KSh 2,784. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,900 to KSh 3,480.\n(a) Find the percentage increase.\nAnswer: 20\n(b) Next month the price falls from KSh 3,480 to KSh 2,784. Find the percentage decrease.\nAnswer: 20\n(c) Find the overall percentage change from KSh 2,900 to KSh 2,784. Type the number only, without the % sign.",
         "context": "maize-price-rise-and-fall",
         "answer": "4",
         "accepted": [
@@ -7406,7 +7406,7 @@
       },
       {
         "id": "RATIO-8.07/f10-01.2",
-        "prompt": "Imagine a phone with a marked price of KSh 8,500 is first sold for KSh 6,800 and later for KSh 5,440.\n(a) Answer: 20\n(b) Find the second percentage discount, from KSh 6,800 to KSh 5,440. Type the number only, without the % sign.",
+        "prompt": "Imagine a phone with a marked price of KSh 8,500 is first sold for KSh 6,800 and later for KSh 5,440.\n(a) Find the first percentage discount.\nAnswer: 20\n(b) Find the second percentage discount, from KSh 6,800 to KSh 5,440. Type the number only, without the % sign.",
         "context": "phone-discounted-twice",
         "answer": "20",
         "accepted": [
@@ -7464,7 +7464,7 @@
       },
       {
         "id": "RATIO-8.07/f10-01.3",
-        "prompt": "Imagine a phone with a marked price of KSh 8,500 is first sold for KSh 6,800 and later for KSh 5,440.\n(a) Answer: 20\n(b) Answer: 20\n(c) Find the overall percentage decrease from KSh 8,500 to KSh 5,440. Type the number only, without the % sign.",
+        "prompt": "Imagine a phone with a marked price of KSh 8,500 is first sold for KSh 6,800 and later for KSh 5,440.\n(a) Find the first percentage discount.\nAnswer: 20\n(b) Find the second percentage discount, from KSh 6,800 to KSh 5,440.\nAnswer: 20\n(c) Find the overall percentage decrease from KSh 8,500 to KSh 5,440. Type the number only, without the % sign.",
         "context": "phone-discounted-twice",
         "answer": "36",
         "accepted": [
@@ -7576,7 +7576,7 @@
       },
       {
         "id": "RATIO-8.07/f11-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. Later he sells an identical radio for KSh 2,178.\n(a) Answer: 20\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. Later he sells an identical radio for KSh 2,178.\n(a) Find the percentage profit on the first radio.\nAnswer: 20\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "context": "radio-bought-and-sold",
         "answer": "10",
         "accepted": [
@@ -7683,7 +7683,7 @@
       },
       {
         "id": "RATIO-8.07/f12-01.2",
-        "prompt": "Imagine the number of people in a town rises from 2,180 to 2,507, and the roll of a school falls from 460 learners to 391 learners.\n(a) Answer: 15\n(b) Find the percentage decrease in the roll of the school. Type the number only, without the % sign.",
+        "prompt": "Imagine the number of people in a town rises from 2,180 to 2,507, and the roll of a school falls from 460 learners to 391 learners.\n(a) Find the percentage increase in the population of the town.\nAnswer: 15\n(b) Find the percentage decrease in the roll of the school. Type the number only, without the % sign.",
         "context": "town-and-school-changes",
         "answer": "15",
         "accepted": [
@@ -7790,7 +7790,7 @@
       },
       {
         "id": "RATIO-8.07/f13-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. Later he sells an identical radio for KSh 2,970.\n(a) Answer: 20\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. Later he sells an identical radio for KSh 2,970.\n(a) Find the percentage profit on the first radio.\nAnswer: 20\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "context": "radio-bought-and-sold",
         "answer": "10",
         "accepted": [
@@ -7895,7 +7895,7 @@
       },
       {
         "id": "RATIO-8.07/f14-01.2",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,600 to KSh 3,120.\n(a) Answer: 20\n(b) Next month the price falls from KSh 3,120 to KSh 2,496. Find the percentage decrease. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,600 to KSh 3,120.\n(a) Find the percentage increase.\nAnswer: 20\n(b) Next month the price falls from KSh 3,120 to KSh 2,496. Find the percentage decrease. Type the number only, without the % sign.",
         "context": "maize-price-rise-and-fall",
         "answer": "20",
         "accepted": [
@@ -7951,7 +7951,7 @@
       },
       {
         "id": "RATIO-8.07/f14-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,600 to KSh 3,120.\n(a) Answer: 20\n(b) Answer: 20\n(c) Find the overall percentage change from KSh 2,600 to KSh 2,496. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,600 to KSh 3,120.\n(a) Find the percentage increase.\nAnswer: 20\n(b) Next month the price falls from KSh 3,120 to KSh 2,496. Find the percentage decrease.\nAnswer: 20\n(c) Find the overall percentage change from KSh 2,600 to KSh 2,496. Type the number only, without the % sign.",
         "context": "maize-price-rise-and-fall",
         "answer": "4",
         "accepted": [
@@ -8061,7 +8061,7 @@
       },
       {
         "id": "RATIO-8.07/f15-01.2",
-        "prompt": "Imagine the number of people in a town rises from 2,000 to 2,200, and the roll of a school falls from 680 learners to 510 learners.\n(a) Answer: 10\n(b) Find the percentage decrease in the roll of the school. Type the number only, without the % sign.",
+        "prompt": "Imagine the number of people in a town rises from 2,000 to 2,200, and the roll of a school falls from 680 learners to 510 learners.\n(a) Find the percentage increase in the population of the town.\nAnswer: 10\n(b) Find the percentage decrease in the roll of the school. Type the number only, without the % sign.",
         "context": "town-and-school-changes",
         "answer": "25",
         "accepted": [
@@ -8166,7 +8166,7 @@
       },
       {
         "id": "RATIO-8.07/f16-01.2",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,100 to KSh 2,520.\n(a) Answer: 20\n(b) Next month the price falls from KSh 2,520 to KSh 2,016. Find the percentage decrease. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,100 to KSh 2,520.\n(a) Find the percentage increase.\nAnswer: 20\n(b) Next month the price falls from KSh 2,520 to KSh 2,016. Find the percentage decrease. Type the number only, without the % sign.",
         "context": "maize-price-rise-and-fall",
         "answer": "20",
         "accepted": [
@@ -8222,7 +8222,7 @@
       },
       {
         "id": "RATIO-8.07/f16-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,100 to KSh 2,520.\n(a) Answer: 20\n(b) Answer: 20\n(c) Find the overall percentage change from KSh 2,100 to KSh 2,016. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,100 to KSh 2,520.\n(a) Find the percentage increase.\nAnswer: 20\n(b) Next month the price falls from KSh 2,520 to KSh 2,016. Find the percentage decrease.\nAnswer: 20\n(c) Find the overall percentage change from KSh 2,100 to KSh 2,016. Type the number only, without the % sign.",
         "context": "maize-price-rise-and-fall",
         "answer": "4",
         "accepted": [
@@ -8332,7 +8332,7 @@
       },
       {
         "id": "RATIO-8.07/f17-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. Later he sells an identical radio for KSh 2,064.\n(a) Answer: 10\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. Later he sells an identical radio for KSh 2,064.\n(a) Find the percentage profit on the first radio.\nAnswer: 10\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "context": "radio-bought-and-sold",
         "answer": "20",
         "accepted": [
@@ -8439,7 +8439,7 @@
       },
       {
         "id": "RATIO-8.07/f18-01.2",
-        "prompt": "Imagine a phone with a marked price of KSh 7,300 is first sold for KSh 6,570 and later for KSh 5,913.\n(a) Answer: 10\n(b) Find the second percentage discount, from KSh 6,570 to KSh 5,913. Type the number only, without the % sign.",
+        "prompt": "Imagine a phone with a marked price of KSh 7,300 is first sold for KSh 6,570 and later for KSh 5,913.\n(a) Find the first percentage discount.\nAnswer: 10\n(b) Find the second percentage discount, from KSh 6,570 to KSh 5,913. Type the number only, without the % sign.",
         "context": "phone-discounted-twice",
         "answer": "10",
         "accepted": [
@@ -8497,7 +8497,7 @@
       },
       {
         "id": "RATIO-8.07/f18-01.3",
-        "prompt": "Imagine a phone with a marked price of KSh 7,300 is first sold for KSh 6,570 and later for KSh 5,913.\n(a) Answer: 10\n(b) Answer: 10\n(c) Find the overall percentage decrease from KSh 7,300 to KSh 5,913. Type the number only, without the % sign.",
+        "prompt": "Imagine a phone with a marked price of KSh 7,300 is first sold for KSh 6,570 and later for KSh 5,913.\n(a) Find the first percentage discount.\nAnswer: 10\n(b) Find the second percentage discount, from KSh 6,570 to KSh 5,913.\nAnswer: 10\n(c) Find the overall percentage decrease from KSh 7,300 to KSh 5,913. Type the number only, without the % sign.",
         "context": "phone-discounted-twice",
         "answer": "19",
         "accepted": [
@@ -8609,7 +8609,7 @@
       },
       {
         "id": "RATIO-8.07/f19-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. Later he sells an identical radio for KSh 2,499.\n(a) Answer: 20\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. Later he sells an identical radio for KSh 2,499.\n(a) Find the percentage profit on the first radio.\nAnswer: 20\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "context": "radio-bought-and-sold",
         "answer": "15",
         "accepted": [
@@ -8716,7 +8716,7 @@
       },
       {
         "id": "RATIO-8.07/f20-01.2",
-        "prompt": "Imagine the number of people in a town rises from 3,960 to 4,554, and the roll of a school falls from 600 learners to 480 learners.\n(a) Answer: 15\n(b) Find the percentage decrease in the roll of the school. Type the number only, without the % sign.",
+        "prompt": "Imagine the number of people in a town rises from 3,960 to 4,554, and the roll of a school falls from 600 learners to 480 learners.\n(a) Find the percentage increase in the population of the town.\nAnswer: 15\n(b) Find the percentage decrease in the roll of the school. Type the number only, without the % sign.",
         "context": "town-and-school-changes",
         "answer": "20",
         "accepted": [
@@ -8821,7 +8821,7 @@
       },
       {
         "id": "RATIO-8.07/f21-01.2",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,400 to KSh 2,880.\n(a) Answer: 20\n(b) Next month the price falls from KSh 2,880 to KSh 2,304. Find the percentage decrease. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,400 to KSh 2,880.\n(a) Find the percentage increase.\nAnswer: 20\n(b) Next month the price falls from KSh 2,880 to KSh 2,304. Find the percentage decrease. Type the number only, without the % sign.",
         "context": "maize-price-rise-and-fall",
         "answer": "20",
         "accepted": [
@@ -8877,7 +8877,7 @@
       },
       {
         "id": "RATIO-8.07/f21-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,400 to KSh 2,880.\n(a) Answer: 20\n(b) Answer: 20\n(c) Find the overall percentage change from KSh 2,400 to KSh 2,304. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,400 to KSh 2,880.\n(a) Find the percentage increase.\nAnswer: 20\n(b) Next month the price falls from KSh 2,880 to KSh 2,304. Find the percentage decrease.\nAnswer: 20\n(c) Find the overall percentage change from KSh 2,400 to KSh 2,304. Type the number only, without the % sign.",
         "context": "maize-price-rise-and-fall",
         "answer": "4",
         "accepted": [
@@ -8979,7 +8979,7 @@
       },
       {
         "id": "RATIO-8.07/f22-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. Later he sells an identical radio for KSh 3,264.\n(a) Answer: 20\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. Later he sells an identical radio for KSh 3,264.\n(a) Find the percentage profit on the first radio.\nAnswer: 20\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "context": "radio-bought-and-sold",
         "answer": "15",
         "accepted": [
@@ -9086,7 +9086,7 @@
       },
       {
         "id": "RATIO-8.07/f23-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. Later he sells an identical radio for KSh 1,530.\n(a) Answer: 20\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. Later he sells an identical radio for KSh 1,530.\n(a) Find the percentage profit on the first radio.\nAnswer: 20\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "context": "radio-bought-and-sold",
         "answer": "10",
         "accepted": [
@@ -9191,7 +9191,7 @@
       },
       {
         "id": "RATIO-8.07/f24-01.2",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,000 to KSh 2,400.\n(a) Answer: 20\n(b) Next month the price falls from KSh 2,400 to KSh 1,920. Find the percentage decrease. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,000 to KSh 2,400.\n(a) Find the percentage increase.\nAnswer: 20\n(b) Next month the price falls from KSh 2,400 to KSh 1,920. Find the percentage decrease. Type the number only, without the % sign.",
         "context": "maize-price-rise-and-fall",
         "answer": "20",
         "accepted": [
@@ -9247,7 +9247,7 @@
       },
       {
         "id": "RATIO-8.07/f24-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,000 to KSh 2,400.\n(a) Answer: 20\n(b) Answer: 20\n(c) Find the overall percentage change from KSh 2,000 to KSh 1,920. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,000 to KSh 2,400.\n(a) Find the percentage increase.\nAnswer: 20\n(b) Next month the price falls from KSh 2,400 to KSh 1,920. Find the percentage decrease.\nAnswer: 20\n(c) Find the overall percentage change from KSh 2,000 to KSh 1,920. Type the number only, without the % sign.",
         "context": "maize-price-rise-and-fall",
         "answer": "4",
         "accepted": [

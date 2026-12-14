@@ -216,7 +216,7 @@ export const LearnerProgress = () => {
             {practice.length > 0 && (
               <div>
                 <div className="ls-h">
-                  <h2>Worth another go</h2>
+                  <h2>Worth practising</h2>
                 </div>
                 <div className="ls-list">
                   {practice.slice(0, 6).map((s) => (

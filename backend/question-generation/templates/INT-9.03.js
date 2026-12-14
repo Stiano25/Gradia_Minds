@@ -58,13 +58,13 @@ const signWhy = (xs) => {
 const divWhy = (a, d, e) => {
   const out = {};
   if (e === undefined) {
-    out[`${N}/s1`] = `You divided the sizes: ${abs(a)} ÷ ${abs(d)} = ${abs(a) / abs(d)}.`;
+    out[`${N}/s1`] = `Divide without the signs first: ${abs(a)} ÷ ${abs(d)} = ${abs(a) / abs(d)}.`;
     out[`${N}/s2`] = signWhy([a, d]);
     out[`${N}/s3`] = `You multiplied back: ${br(quot(a, d))} × ${br(d)} = ${br(a)}.`;
     return out;
   }
   const x1 = quot(a, d), ans = quot(x1, e);
-  out[`${N}/s1`] = `You divided the sizes: ${abs(a)} ÷ ${abs(d)} ÷ ${abs(e)} = ${abs(a) / abs(d) / abs(e)}.`;
+  out[`${N}/s1`] = `Divide without the signs first: ${abs(a)} ÷ ${abs(d)} ÷ ${abs(e)} = ${abs(a) / abs(d) / abs(e)}.`;
   out[`${N}/s2`] = signWhy([a, d, e]);
   out[`${N}/s3`] = `You multiplied back: ${br(ans)} × ${br(e)} = ${br(x1)}, then × ${br(d)} = ${br(a)}.`;
   return out;

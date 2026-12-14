@@ -110,16 +110,19 @@ export function ratioKit(N) {
   const whyTwo = (ns, g, first) =>
     whys(N, {
       s1: first,
-      s2: `You found the GCD of ${ns[0]} and ${ns[1]}: it is ${g}.`,
+      // a converted number is not on screen, so the conversion comes first on the same line
+      s2: [first, `The biggest number that divides ${ns[0]} and ${ns[1]} is ${g}.`].filter(Boolean).join(' ').length <= 120
+        ? [first, `The biggest number that divides ${ns[0]} and ${ns[1]} is ${g}.`].filter(Boolean).join(' ')
+        : `The biggest number that divides ${ns[0]} and ${ns[1]} is ${g}.`,
       s3: `You divided both numbers by ${g}: ${ns[0]} ÷ ${g} = ${ns[0] / g} and ${ns[1]} ÷ ${g} = ${ns[1] / g}.`,
-      s4: `You checked ${ns[0] / g} and ${ns[1] / g} share no factor except 1.`,
+      s4: `${ns[0]} : ${ns[1]} = ${ns[0] / g} : ${ns[1] / g}. Only 1 divides both ${ns[0] / g} and ${ns[1] / g}.`,
     });
   const whyThree = (ns, g) => {
     const out = reduce(ns);
     return whys(N, {
-      s2: `You found the GCD of the three numbers: it is ${g}.`,
-      s3: `You divided all three numbers by ${g} and got ${out.join(', ')}.`,
-      s4: `You checked ${out.join(', ')} share no factor except 1.`,
+      s2: `The biggest number that divides ${ns.join(', ')} is ${g}.`,
+      s3: `Divide ${ns.join(', ')} by ${g}: you get ${out.join(', ')}.`,
+      s4: `${ns.join(' : ')} = ${out.join(' : ')}. Only 1 divides all of ${out.join(', ')}.`,
     });
   };
   // A pair already in its simplest form, so multiplying it by g gives the question's numbers.

@@ -93,7 +93,7 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 2/5 from 3/5, which gave 1/5.",
             "FRAC-7.12/s2": "You checked that 4/5 minus 3/5 gives the same jump of 1/5.",
-            "FRAC-7.12/s3": "You added the jump 1/5 to 4/5 to get 1.",
+            "FRAC-7.12/s3": "The jump is 3/5 - 2/5 = 1/5. Add it to 4/5: 1.",
             "FRAC-7.12/s4": "Your answer came out as the whole number 1, so no mixed number was needed."
           },
           "answer": {
@@ -175,7 +175,7 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 1/12 from 1/6, which gave 1/12.",
             "FRAC-7.12/s2": "You checked that 1/4 minus 1/6 gives the same jump of 1/12.",
-            "FRAC-7.12/s3": "You added the jump 1/12 to 1/4 to get 1/3.",
+            "FRAC-7.12/s3": "The jump is 1/6 - 1/12 = 1/12. Add it to 1/4: 1/3.",
             "FRAC-7.12/s4": "Your answer 1/3 is less than 1, so it stays a fraction."
           },
           "answer": {
@@ -267,7 +267,7 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 1/2 from 1, which gave 1/2.",
             "FRAC-7.12/s2": "You checked that 1 1/2 minus 1 gives the same jump of 1/2.",
-            "FRAC-7.12/s3": "You added the jump 1/2 to 1 1/2 to get 2.",
+            "FRAC-7.12/s3": "The jump is 1 - 1/2 = 1/2. Add it to 1 1/2: 2.",
             "FRAC-7.12/s4": "Your answer came out as the whole number 2, so no mixed number was needed."
           },
           "answer": {
@@ -362,7 +362,7 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 1/13 from 2/13, which gave 1/13.",
             "FRAC-7.12/s2": "You checked that 3/13 minus 2/13 gives the same jump of 1/13.",
-            "FRAC-7.12/s3": "You added the jump 1/13 to 3/13 to get 4/13.",
+            "FRAC-7.12/s3": "The jump is 2/13 - 1/13 = 1/13. Add it to 3/13: 4/13.",
             "FRAC-7.12/s4": "Your answer 4/13 is less than 1, so it stays a fraction."
           },
           "answer": {
@@ -441,8 +441,8 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 1/3 from 13/21, which gave 2/7.",
             "FRAC-7.12/s2": "You checked that 19/21 minus 13/21 gives the same jump of 2/7.",
-            "FRAC-7.12/s3": "You added the jump 2/7 to 19/21 to get 1 4/21.",
-            "FRAC-7.12/s4": "You wrote 25/21 in its simplest form as the mixed number 1 4/21."
+            "FRAC-7.12/s3": "The jump is 13/21 - 1/3 = 2/7. Add it to 19/21: 1 4/21.",
+            "FRAC-7.12/s4": "The term you want is 25/21, which is the mixed number 1 4/21."
           },
           "answer": {
             "value": {
@@ -547,8 +547,8 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 1 1/3 from 1 3/4, which gave 5/12.",
             "FRAC-7.12/s2": "You checked that 2 1/6 minus 1 3/4 gives the same jump of 5/12.",
-            "FRAC-7.12/s3": "You added the jump 5/12 to 2 1/6 to get 2 7/12.",
-            "FRAC-7.12/s4": "You wrote 31/12 in its simplest form as the mixed number 2 7/12."
+            "FRAC-7.12/s3": "The jump is 1 3/4 - 1 1/3 = 5/12. Add it to 2 1/6: 2 7/12.",
+            "FRAC-7.12/s4": "The term you want is 31/12, which is the mixed number 2 7/12."
           },
           "answer": {
             "value": {
@@ -653,7 +653,7 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 5 1/2 from 5 1/3, which gave -1/6.",
             "FRAC-7.12/s2": "You checked that 5 1/6 minus 5 1/3 gives the same jump of -1/6.",
-            "FRAC-7.12/s3": "You added the jump -1/6 to 5 1/6 to get 5.",
+            "FRAC-7.12/s3": "The jump is 5 1/3 - 5 1/2 = -1/6. Add it to 5 1/6: 5.",
             "FRAC-7.12/s4": "Your answer came out as the whole number 5, so no mixed number was needed."
           },
           "answer": {
@@ -761,8 +761,8 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 1/2 from 7/10, which gave 1/5.",
             "FRAC-7.12/s2": "You checked that 9/10 minus 7/10 gives the same jump of 1/5.",
-            "FRAC-7.12/s3": "You added the jump 1/5 to 9/10 to get 1 1/10.",
-            "FRAC-7.12/s4": "You wrote 11/10 in its simplest form as the mixed number 1 1/10."
+            "FRAC-7.12/s3": "The jump is 7/10 - 1/2 = 1/5. Add it to 9/10: 1 1/10.",
+            "FRAC-7.12/s4": "The term you want is 11/10, which is the mixed number 1 1/10."
           },
           "answer": {
             "value": {
@@ -869,8 +869,8 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 3 1/2 from 2 3/4, which gave -3/4.",
             "FRAC-7.12/s2": "You checked that 2 minus 2 3/4 gives the same jump of -3/4.",
-            "FRAC-7.12/s3": "You added the jump -3/4 to 2 to get 1 1/4.",
-            "FRAC-7.12/s4": "You wrote 5/4 in its simplest form as the mixed number 1 1/4."
+            "FRAC-7.12/s3": "The jump is 2 3/4 - 3 1/2 = -3/4. Add it to 2: 1 1/4.",
+            "FRAC-7.12/s4": "The term you want is 5/4, which is the mixed number 1 1/4."
           },
           "answer": {
             "value": {
@@ -977,9 +977,9 @@
           "marks": 2,
           "why": {
             "FRAC-7.12/s1": "You subtracted the earlier term 2/3 from the later one 1 4/15 to get 3/5.",
-            "FRAC-7.12/s2": "Your jump of 3/5 will give the next term when it is added on.",
-            "FRAC-7.12/s3": "You kept the jump 3/5 ready to add to the last term of the sequence.",
-            "FRAC-7.12/s4": "You wrote the jump 3/5 in its simplest form, which is what the sequence grows by."
+            "FRAC-7.12/s2": "1 4/15 - 2/3 = 3/5. Add this jump to get the next term.",
+            "FRAC-7.12/s3": "1 4/15 - 2/3 = 3/5, the jump to add to the last term.",
+            "FRAC-7.12/s4": "1 4/15 - 2/3 = 3/5. That is the jump in its simplest form."
           },
           "answer": {
             "value": {
@@ -1057,8 +1057,8 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 2/3 from 1 4/15, which gave 3/5.",
             "FRAC-7.12/s2": "You checked that 1 13/15 minus 1 4/15 gives the same jump of 3/5.",
-            "FRAC-7.12/s3": "You added the jump 3/5 to 1 13/15 to get 2 7/15.",
-            "FRAC-7.12/s4": "You wrote 37/15 in its simplest form as the mixed number 2 7/15."
+            "FRAC-7.12/s3": "The jump is 1 4/15 - 2/3 = 3/5. Add it to 1 13/15: 2 7/15.",
+            "FRAC-7.12/s4": "The term you want is 37/15, which is the mixed number 2 7/15."
           },
           "answer": {
             "value": {
@@ -1164,9 +1164,9 @@
           "marks": 2,
           "why": {
             "FRAC-7.12/s1": "You subtracted the earlier term 2/3 from the later one 3/4 to get 1/12.",
-            "FRAC-7.12/s2": "Your jump of 1/12 will give the next term when it is added on.",
-            "FRAC-7.12/s3": "You kept the jump 1/12 ready to add to the last term of the sequence.",
-            "FRAC-7.12/s4": "You wrote the jump 1/12 in its simplest form, which is what the sequence grows by."
+            "FRAC-7.12/s2": "3/4 - 2/3 = 1/12. Add this jump to get the next term.",
+            "FRAC-7.12/s3": "3/4 - 2/3 = 1/12, the jump to add to the last term.",
+            "FRAC-7.12/s4": "3/4 - 2/3 = 1/12. That is the jump in its simplest form."
           },
           "answer": {
             "value": {
@@ -1242,7 +1242,7 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 2/3 from 3/4, which gave 1/12.",
             "FRAC-7.12/s2": "You checked that 5/6 minus 3/4 gives the same jump of 1/12.",
-            "FRAC-7.12/s3": "You added 2 jumps of 1/12 to 5/6 to get 1.",
+            "FRAC-7.12/s3": "The jump is 3/4 - 2/3 = 1/12. Add it 2 times to 5/6: 1.",
             "FRAC-7.12/s4": "Your answer came out as the whole number 1, so no mixed number was needed."
           },
           "answer": {
@@ -1352,7 +1352,7 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 1/3 from 11/24, which gave 1/8.",
             "FRAC-7.12/s2": "You checked that 7/12 minus 11/24 gives the same jump of 1/8.",
-            "FRAC-7.12/s3": "You added the jump 1/8 to 7/12 to get 17/24.",
+            "FRAC-7.12/s3": "The jump is 11/24 - 1/3 = 1/8. Add it to 7/12: 17/24.",
             "FRAC-7.12/s4": "Your answer 17/24 is less than 1, so it stays a fraction."
           },
           "answer": {
@@ -1429,7 +1429,7 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 1/3 from 11/24, which gave 1/8.",
             "FRAC-7.12/s2": "You checked that 7/12 minus 11/24 gives the same jump of 1/8.",
-            "FRAC-7.12/s3": "You added 2 jumps of 1/8 to 7/12 to get 5/6.",
+            "FRAC-7.12/s3": "The jump is 11/24 - 1/3 = 1/8. Add it 2 times to 7/12: 5/6.",
             "FRAC-7.12/s4": "Your answer 5/6 is less than 1, so it stays a fraction."
           },
           "answer": {
@@ -1535,9 +1535,9 @@
           "marks": 2,
           "why": {
             "FRAC-7.12/s1": "You subtracted the earlier term 1/4 from the later one 7/8 to get 5/8.",
-            "FRAC-7.12/s2": "Your jump of 5/8 will give the next term when it is added on.",
-            "FRAC-7.12/s3": "You kept the jump 5/8 ready to add to the last term of the sequence.",
-            "FRAC-7.12/s4": "You wrote the jump 5/8 in its simplest form, which is what the sequence grows by."
+            "FRAC-7.12/s2": "7/8 - 1/4 = 5/8. Add this jump to get the next term.",
+            "FRAC-7.12/s3": "7/8 - 1/4 = 5/8, the jump to add to the last term.",
+            "FRAC-7.12/s4": "7/8 - 1/4 = 5/8. That is the jump in its simplest form."
           },
           "answer": {
             "value": {
@@ -1615,8 +1615,8 @@
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 1/4 from 7/8, which gave 5/8.",
             "FRAC-7.12/s2": "You checked that 1 1/2 minus 7/8 gives the same jump of 5/8.",
-            "FRAC-7.12/s3": "You added the jump 5/8 to 1 1/2 to get 2 1/8.",
-            "FRAC-7.12/s4": "You wrote 17/8 in its simplest form as the mixed number 2 1/8."
+            "FRAC-7.12/s3": "The jump is 7/8 - 1/4 = 5/8. Add it to 1 1/2: 2 1/8.",
+            "FRAC-7.12/s4": "The term you want is 17/8, which is the mixed number 2 1/8."
           },
           "answer": {
             "value": {

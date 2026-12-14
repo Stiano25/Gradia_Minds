@@ -48,7 +48,7 @@ function placeWhy(n, p, k) {
   return {
     [S(1)]: `You named the columns after the point, up to the ${column(k)} column.`,
     [S(2)]: `You counted ${k} place${k === 1 ? '' : 's'} from the point to the ${d}.`,
-    [S(3)]: `You multiplied ${d} by ${placeText(k)} to get ${valueText(d, k)}.`,
+    [S(3)]: `The ${d} is in the ${column(k)} column, so it is worth ${d} × ${placeText(k)} = ${valueText(d, k)}.`,
     [S(4)]: `You checked ${valueText(d, k)} is right for the ${column(k)} column.`,
   };
 }

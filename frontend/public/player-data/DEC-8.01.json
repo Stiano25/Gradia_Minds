@@ -6168,7 +6168,7 @@
       },
       {
         "id": "DEC-8.01/f1-01.2",
-        "prompt": "Answer: 0.55\n(b) Hence, write 1 11/20 as a decimal.",
+        "prompt": "(a) Write the fraction 11/20 as a decimal.\nAnswer: 0.55\n(b) Hence, write 1 11/20 as a decimal.",
         "context": null,
         "answer": "1.55",
         "accepted": [
@@ -6214,7 +6214,7 @@
       },
       {
         "id": "DEC-8.01/f1-01.3",
-        "prompt": "Answer: 0.55\nAnswer: 1.55\n(c) Hence, write 33/20 as a decimal.",
+        "prompt": "(a) Write the fraction 11/20 as a decimal.\nAnswer: 0.55\n(b) Hence, write 1 11/20 as a decimal.\nAnswer: 1.55\n(c) Hence, write 33/20 as a decimal.",
         "context": null,
         "answer": "1.65",
         "accepted": [
@@ -6311,7 +6311,7 @@
       },
       {
         "id": "DEC-8.01/f2-01.2",
-        "prompt": "Imagine a packet of milk holds 2/5 of a litre. Chebet buys 9 of these packets.\nAnswer: 0.4\n(b) Hence, work out how many litres Chebet buys altogether.",
+        "prompt": "Imagine a packet of milk holds 2/5 of a litre. Chebet buys 9 of these packets.\n(a) Write the amount in one packet as a decimal of a litre.\nAnswer: 0.4\n(b) Hence, work out how many litres Chebet buys altogether.",
         "context": null,
         "answer": "3.6",
         "accepted": [
@@ -6410,7 +6410,7 @@
       },
       {
         "id": "DEC-8.01/f3-01.2",
-        "prompt": "Imagine Baraka has 1 7/8 rolls of wire for a fence.\nAnswer: 1.875\n(b) Hence, work out how many rolls are needed for two fences this size.",
+        "prompt": "Imagine Baraka has 1 7/8 rolls of wire for a fence.\n(a) Write the number of rolls as a decimal.\nAnswer: 1.875\n(b) Hence, work out how many rolls are needed for two fences this size.",
         "context": null,
         "answer": "3.75",
         "accepted": [
@@ -6506,7 +6506,7 @@
       },
       {
         "id": "DEC-8.01/f4-01.2",
-        "prompt": "Answer: 0.65\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "(a) Write down 13/20 as a decimal.\nAnswer: 0.65\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "6.5",
         "accepted": [
@@ -6600,7 +6600,7 @@
       },
       {
         "id": "DEC-8.01/f5-01.2",
-        "prompt": "Answer: 0.375\n(b) Hence, write 2 3/8 as a decimal.",
+        "prompt": "(a) Write the fraction 3/8 as a decimal.\nAnswer: 0.375\n(b) Hence, write 2 3/8 as a decimal.",
         "context": null,
         "answer": "2.375",
         "accepted": [
@@ -6647,7 +6647,7 @@
       },
       {
         "id": "DEC-8.01/f5-01.3",
-        "prompt": "Answer: 0.375\nAnswer: 2.375\n(c) Hence, write 9/8 as a decimal.",
+        "prompt": "(a) Write the fraction 3/8 as a decimal.\nAnswer: 0.375\n(b) Hence, write 2 3/8 as a decimal.\nAnswer: 2.375\n(c) Hence, write 9/8 as a decimal.",
         "context": null,
         "answer": "1.125",
         "accepted": [
@@ -6746,7 +6746,7 @@
       },
       {
         "id": "DEC-8.01/f6-01.2",
-        "prompt": "Imagine Baraka has 2 2/5 rolls of wire for a fence.\nAnswer: 2.4\n(b) Hence, work out how many rolls are needed for two fences this size.",
+        "prompt": "Imagine Baraka has 2 2/5 rolls of wire for a fence.\n(a) Write the number of rolls as a decimal.\nAnswer: 2.4\n(b) Hence, work out how many rolls are needed for two fences this size.",
         "context": null,
         "answer": "4.8",
         "accepted": [
@@ -6842,7 +6842,7 @@
       },
       {
         "id": "DEC-8.01/f7-01.2",
-        "prompt": "Answer: 0.6\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "(a) Write down 15/25 as a decimal.\nAnswer: 0.6\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "6",
         "accepted": [
@@ -6937,7 +6937,7 @@
       },
       {
         "id": "DEC-8.01/f8-01.2",
-        "prompt": "Imagine Achieng has 3 9/10 rolls of wire for a fence.\nAnswer: 3.9\n(b) Hence, work out how many rolls are needed for two fences this size.",
+        "prompt": "Imagine Achieng has 3 9/10 rolls of wire for a fence.\n(a) Write the number of rolls as a decimal.\nAnswer: 3.9\n(b) Hence, work out how many rolls are needed for two fences this size.",
         "context": null,
         "answer": "7.8",
         "accepted": [
@@ -7034,7 +7034,7 @@
       },
       {
         "id": "DEC-8.01/f9-01.2",
-        "prompt": "Imagine Baraka has 4 3/10 rolls of wire for a fence.\nAnswer: 4.3\n(b) Hence, work out how many rolls are needed for two fences this size.",
+        "prompt": "Imagine Baraka has 4 3/10 rolls of wire for a fence.\n(a) Write the number of rolls as a decimal.\nAnswer: 4.3\n(b) Hence, work out how many rolls are needed for two fences this size.",
         "context": null,
         "answer": "8.6",
         "accepted": [
@@ -7129,7 +7129,7 @@
       },
       {
         "id": "DEC-8.01/f10-01.2",
-        "prompt": "Answer: 0.95\n(b) Hence, write 1 19/20 as a decimal.",
+        "prompt": "(a) Write the fraction 19/20 as a decimal.\nAnswer: 0.95\n(b) Hence, write 1 19/20 as a decimal.",
         "context": null,
         "answer": "1.95",
         "accepted": [
@@ -7175,7 +7175,7 @@
       },
       {
         "id": "DEC-8.01/f10-01.3",
-        "prompt": "Answer: 0.95\nAnswer: 1.95\n(c) Hence, write 57/20 as a decimal.",
+        "prompt": "(a) Write the fraction 19/20 as a decimal.\nAnswer: 0.95\n(b) Hence, write 1 19/20 as a decimal.\nAnswer: 1.95\n(c) Hence, write 57/20 as a decimal.",
         "context": null,
         "answer": "2.85",
         "accepted": [
@@ -7271,7 +7271,7 @@
       },
       {
         "id": "DEC-8.01/f11-01.2",
-        "prompt": "Imagine a packet of milk holds 2/16 of a litre. Kiptoo buys 7 of these packets.\nAnswer: 0.125\n(b) Hence, work out how many litres Kiptoo buys altogether.",
+        "prompt": "Imagine a packet of milk holds 2/16 of a litre. Kiptoo buys 7 of these packets.\n(a) Write the amount in one packet as a decimal of a litre.\nAnswer: 0.125\n(b) Hence, work out how many litres Kiptoo buys altogether.",
         "context": null,
         "answer": "0.875",
         "accepted": [
@@ -7368,7 +7368,7 @@
       },
       {
         "id": "DEC-8.01/f12-01.2",
-        "prompt": "Imagine Mwende has 6 1/4 rolls of wire for a fence.\nAnswer: 6.25\n(b) Hence, work out how many rolls are needed for two fences this size.",
+        "prompt": "Imagine Mwende has 6 1/4 rolls of wire for a fence.\n(a) Write the number of rolls as a decimal.\nAnswer: 6.25\n(b) Hence, work out how many rolls are needed for two fences this size.",
         "context": null,
         "answer": "12.5",
         "accepted": [
@@ -7466,7 +7466,7 @@
       },
       {
         "id": "DEC-8.01/f13-01.2",
-        "prompt": "Imagine Kiptoo has 3 2/10 rolls of wire for a fence.\nAnswer: 3.2\n(b) Hence, work out how many rolls are needed for two fences this size.",
+        "prompt": "Imagine Kiptoo has 3 2/10 rolls of wire for a fence.\n(a) Write the number of rolls as a decimal.\nAnswer: 3.2\n(b) Hence, work out how many rolls are needed for two fences this size.",
         "context": null,
         "answer": "6.4",
         "accepted": [
@@ -7564,7 +7564,7 @@
       },
       {
         "id": "DEC-8.01/f14-01.2",
-        "prompt": "Imagine Wanjiku has 5 5/8 rolls of wire for a fence.\nAnswer: 5.625\n(b) Hence, work out how many rolls are needed for two fences this size.",
+        "prompt": "Imagine Wanjiku has 5 5/8 rolls of wire for a fence.\n(a) Write the number of rolls as a decimal.\nAnswer: 5.625\n(b) Hence, work out how many rolls are needed for two fences this size.",
         "context": null,
         "answer": "11.25",
         "accepted": [
@@ -7660,7 +7660,7 @@
       },
       {
         "id": "DEC-8.01/f15-01.2",
-        "prompt": "Answer: 0.65\n(b) Hence, write 3 26/40 as a decimal.",
+        "prompt": "(a) Write the fraction 26/40 as a decimal.\nAnswer: 0.65\n(b) Hence, write 3 26/40 as a decimal.",
         "context": null,
         "answer": "3.65",
         "accepted": [
@@ -7706,7 +7706,7 @@
       },
       {
         "id": "DEC-8.01/f15-01.3",
-        "prompt": "Answer: 0.65\nAnswer: 3.65\n(c) Hence, write 78/40 as a decimal.",
+        "prompt": "(a) Write the fraction 26/40 as a decimal.\nAnswer: 0.65\n(b) Hence, write 3 26/40 as a decimal.\nAnswer: 3.65\n(c) Hence, write 78/40 as a decimal.",
         "context": null,
         "answer": "1.95",
         "accepted": [
@@ -7803,7 +7803,7 @@
       },
       {
         "id": "DEC-8.01/f16-01.2",
-        "prompt": "Imagine a packet of milk holds 4/8 of a litre. Wanjiku buys 9 of these packets.\nAnswer: 0.5\n(b) Hence, work out how many litres Wanjiku buys altogether.",
+        "prompt": "Imagine a packet of milk holds 4/8 of a litre. Wanjiku buys 9 of these packets.\n(a) Write the amount in one packet as a decimal of a litre.\nAnswer: 0.5\n(b) Hence, work out how many litres Wanjiku buys altogether.",
         "context": null,
         "answer": "4.5",
         "accepted": [
@@ -7902,7 +7902,7 @@
       },
       {
         "id": "DEC-8.01/f17-01.2",
-        "prompt": "Imagine Wanjiku has 1 1/4 rolls of wire for a fence.\nAnswer: 1.25\n(b) Hence, work out how many rolls are needed for two fences this size.",
+        "prompt": "Imagine Wanjiku has 1 1/4 rolls of wire for a fence.\n(a) Write the number of rolls as a decimal.\nAnswer: 1.25\n(b) Hence, work out how many rolls are needed for two fences this size.",
         "context": null,
         "answer": "2.5",
         "accepted": [
@@ -8001,7 +8001,7 @@
       },
       {
         "id": "DEC-8.01/f18-01.2",
-        "prompt": "Imagine Njeri has 5 4/5 rolls of wire for a fence.\nAnswer: 5.8\n(b) Hence, work out how many rolls are needed for two fences this size.",
+        "prompt": "Imagine Njeri has 5 4/5 rolls of wire for a fence.\n(a) Write the number of rolls as a decimal.\nAnswer: 5.8\n(b) Hence, work out how many rolls are needed for two fences this size.",
         "context": null,
         "answer": "11.6",
         "accepted": [
@@ -8097,7 +8097,7 @@
       },
       {
         "id": "DEC-8.01/f19-01.2",
-        "prompt": "Answer: 0.7\n(b) Hence, write 2 7/10 as a decimal.",
+        "prompt": "(a) Write the fraction 7/10 as a decimal.\nAnswer: 0.7\n(b) Hence, write 2 7/10 as a decimal.",
         "context": null,
         "answer": "2.7",
         "accepted": [
@@ -8143,7 +8143,7 @@
       },
       {
         "id": "DEC-8.01/f19-01.3",
-        "prompt": "Answer: 0.7\nAnswer: 2.7\n(c) Hence, write 21/10 as a decimal.",
+        "prompt": "(a) Write the fraction 7/10 as a decimal.\nAnswer: 0.7\n(b) Hence, write 2 7/10 as a decimal.\nAnswer: 2.7\n(c) Hence, write 21/10 as a decimal.",
         "context": null,
         "answer": "2.1",
         "accepted": [
@@ -8238,7 +8238,7 @@
       },
       {
         "id": "DEC-8.01/f20-01.2",
-        "prompt": "Answer: 0.3\n(b) Hence, write 1 6/20 as a decimal.",
+        "prompt": "(a) Write the fraction 6/20 as a decimal.\nAnswer: 0.3\n(b) Hence, write 1 6/20 as a decimal.",
         "context": null,
         "answer": "1.3",
         "accepted": [
@@ -8284,7 +8284,7 @@
       },
       {
         "id": "DEC-8.01/f20-01.3",
-        "prompt": "Answer: 0.3\nAnswer: 1.3\n(c) Hence, write 18/20 as a decimal.",
+        "prompt": "(a) Write the fraction 6/20 as a decimal.\nAnswer: 0.3\n(b) Hence, write 1 6/20 as a decimal.\nAnswer: 1.3\n(c) Hence, write 18/20 as a decimal.",
         "context": null,
         "answer": "0.9",
         "accepted": [
@@ -8378,7 +8378,7 @@
       },
       {
         "id": "DEC-8.01/f21-01.2",
-        "prompt": "Answer: 0.75\n(b) Hence, write 4 12/16 as a decimal.",
+        "prompt": "(a) Write the fraction 12/16 as a decimal.\nAnswer: 0.75\n(b) Hence, write 4 12/16 as a decimal.",
         "context": null,
         "answer": "4.75",
         "accepted": [
@@ -8424,7 +8424,7 @@
       },
       {
         "id": "DEC-8.01/f21-01.3",
-        "prompt": "Answer: 0.75\nAnswer: 4.75\n(c) Hence, write 36/16 as a decimal.",
+        "prompt": "(a) Write the fraction 12/16 as a decimal.\nAnswer: 0.75\n(b) Hence, write 4 12/16 as a decimal.\nAnswer: 4.75\n(c) Hence, write 36/16 as a decimal.",
         "context": null,
         "answer": "2.25",
         "accepted": [
@@ -8520,7 +8520,7 @@
       },
       {
         "id": "DEC-8.01/f22-01.2",
-        "prompt": "Imagine a packet of milk holds 1/16 of a litre. Zawadi buys 8 of these packets.\nAnswer: 0.0625\n(b) Hence, work out how many litres Zawadi buys altogether.",
+        "prompt": "Imagine a packet of milk holds 1/16 of a litre. Zawadi buys 8 of these packets.\n(a) Write the amount in one packet as a decimal of a litre.\nAnswer: 0.0625\n(b) Hence, work out how many litres Zawadi buys altogether.",
         "context": null,
         "answer": "0.5",
         "accepted": [
@@ -8614,7 +8614,7 @@
       },
       {
         "id": "DEC-8.01/f23-01.2",
-        "prompt": "Answer: 0.4\n(b) Hence, write 4 4/10 as a decimal.",
+        "prompt": "(a) Write the fraction 4/10 as a decimal.\nAnswer: 0.4\n(b) Hence, write 4 4/10 as a decimal.",
         "context": null,
         "answer": "4.4",
         "accepted": [
@@ -8660,7 +8660,7 @@
       },
       {
         "id": "DEC-8.01/f23-01.3",
-        "prompt": "Answer: 0.4\nAnswer: 4.4\n(c) Hence, write 12/10 as a decimal.",
+        "prompt": "(a) Write the fraction 4/10 as a decimal.\nAnswer: 0.4\n(b) Hence, write 4 4/10 as a decimal.\nAnswer: 4.4\n(c) Hence, write 12/10 as a decimal.",
         "context": null,
         "answer": "1.2",
         "accepted": [
@@ -8755,7 +8755,7 @@
       },
       {
         "id": "DEC-8.01/f24-01.2",
-        "prompt": "Answer: 0.24\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "(a) Write down 6/25 as a decimal.\nAnswer: 0.24\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "2.4",
         "accepted": [
@@ -8848,7 +8848,7 @@
       },
       {
         "id": "DEC-8.01/f25-01.2",
-        "prompt": "Answer: 0.625\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "(a) Write down 5/8 as a decimal.\nAnswer: 0.625\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "6.25",
         "accepted": [
@@ -8942,7 +8942,7 @@
       },
       {
         "id": "DEC-8.01/f26-01.2",
-        "prompt": "Answer: 0.9375\n(b) Hence, write 2 15/16 as a decimal.",
+        "prompt": "(a) Write the fraction 15/16 as a decimal.\nAnswer: 0.9375\n(b) Hence, write 2 15/16 as a decimal.",
         "context": null,
         "answer": "2.9375",
         "accepted": [

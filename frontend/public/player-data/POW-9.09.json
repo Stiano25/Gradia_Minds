@@ -5170,7 +5170,7 @@
       },
       {
         "id": "POW-9.09/f1-01.2",
-        "prompt": "A square field has an area of 196 m^2. Next to it stands a cube-shaped water tank that holds 125 m^3.\n(a) Answer: 14\n(b) Find the length of one edge of the tank in m. Use 125^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 196 m^2. Next to it stands a cube-shaped water tank that holds 125 m^3.\n(a) Find the length of one side of the field in m. Use 196^(1/2).\nAnswer: 14\n(b) Find the length of one edge of the tank in m. Use 125^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "5",
         "accepted": [
@@ -5262,7 +5262,7 @@
       },
       {
         "id": "POW-9.09/f2-01.2",
-        "prompt": "(a) Answer: 18\n(b) Work out 196^(3/2) − 64^(1/3).",
+        "prompt": "(a) Work out 196^(1/2) + 64^(1/3).\nAnswer: 18\n(b) Work out 196^(3/2) − 64^(1/3).",
         "context": null,
         "answer": "2740",
         "accepted": [
@@ -5361,7 +5361,7 @@
       },
       {
         "id": "POW-9.09/f3-01.2",
-        "prompt": "(a) Answer: 18\n(b) Work out 169^(3/2) − 125^(1/3).",
+        "prompt": "(a) Work out 169^(1/2) + 125^(1/3).\nAnswer: 18\n(b) Work out 169^(3/2) − 125^(1/3).",
         "context": null,
         "answer": "2192",
         "accepted": [
@@ -5460,7 +5460,7 @@
       },
       {
         "id": "POW-9.09/f5-01.2",
-        "prompt": "(a) Answer: 16\n(b) Work out 100^(3/2) − 216^(1/3).",
+        "prompt": "(a) Work out 100^(1/2) + 216^(1/3).\nAnswer: 16\n(b) Work out 100^(3/2) − 216^(1/3).",
         "context": null,
         "answer": "994",
         "accepted": [
@@ -5560,7 +5560,7 @@
       },
       {
         "id": "POW-9.09/f6-01.2",
-        "prompt": "A square field has an area of 144 m^2. Next to it stands a cube-shaped water tank that holds 27 m^3.\n(a) Answer: 12\n(b) Find the length of one edge of the tank in m. Use 27^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 144 m^2. Next to it stands a cube-shaped water tank that holds 27 m^3.\n(a) Find the length of one side of the field in m. Use 144^(1/2).\nAnswer: 12\n(b) Find the length of one edge of the tank in m. Use 27^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "3",
         "accepted": [
@@ -5653,7 +5653,7 @@
       },
       {
         "id": "POW-9.09/f7-01.2",
-        "prompt": "A square field has an area of 225 m^2. Next to it stands a cube-shaped water tank that holds 216 m^3.\n(a) Answer: 15\n(b) Find the length of one edge of the tank in m. Use 216^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 225 m^2. Next to it stands a cube-shaped water tank that holds 216 m^3.\n(a) Find the length of one side of the field in m. Use 225^(1/2).\nAnswer: 15\n(b) Find the length of one edge of the tank in m. Use 216^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "6",
         "accepted": [
@@ -5745,7 +5745,7 @@
       },
       {
         "id": "POW-9.09/f8-01.2",
-        "prompt": "(a) Answer: 15\n(b) Work out 100^(3/2) − 125^(1/3).",
+        "prompt": "(a) Work out 100^(1/2) + 125^(1/3).\nAnswer: 15\n(b) Work out 100^(3/2) − 125^(1/3).",
         "context": null,
         "answer": "995",
         "accepted": [
@@ -5841,7 +5841,7 @@
       },
       {
         "id": "POW-9.09/f9-01.2",
-        "prompt": "(a) Answer: 6\n(b) Use your answer to (a) to find 216^(2/3).",
+        "prompt": "(a) Find the value of 216^(1/3).\nAnswer: 6\n(b) Use your answer to (a) to find 216^(2/3).",
         "context": null,
         "answer": "36",
         "accepted": [
@@ -5884,7 +5884,7 @@
       },
       {
         "id": "POW-9.09/f9-01.3",
-        "prompt": "(a) Answer: 6\n(b) Answer: 36\n(c) Work out 216^(2/3) × 216^(1/3).",
+        "prompt": "(a) Find the value of 216^(1/3).\nAnswer: 6\n(b) Use your answer to (a) to find 216^(2/3).\nAnswer: 36\n(c) Work out 216^(2/3) × 216^(1/3).",
         "context": null,
         "answer": "216",
         "accepted": [
@@ -5977,7 +5977,7 @@
       },
       {
         "id": "POW-9.09/f11-01.2",
-        "prompt": "A square field has an area of 256 m^2. Next to it stands a cube-shaped water tank that holds 216 m^3.\n(a) Answer: 16\n(b) Find the length of one edge of the tank in m. Use 216^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 256 m^2. Next to it stands a cube-shaped water tank that holds 216 m^3.\n(a) Find the length of one side of the field in m. Use 256^(1/2).\nAnswer: 16\n(b) Find the length of one edge of the tank in m. Use 216^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "6",
         "accepted": [
@@ -6070,7 +6070,7 @@
       },
       {
         "id": "POW-9.09/f13-01.2",
-        "prompt": "A square field has an area of 196 m^2. Next to it stands a cube-shaped water tank that holds 27 m^3.\n(a) Answer: 14\n(b) Find the length of one edge of the tank in m. Use 27^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 196 m^2. Next to it stands a cube-shaped water tank that holds 27 m^3.\n(a) Find the length of one side of the field in m. Use 196^(1/2).\nAnswer: 14\n(b) Find the length of one edge of the tank in m. Use 27^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "3",
         "accepted": [
@@ -6162,7 +6162,7 @@
       },
       {
         "id": "POW-9.09/f14-01.2",
-        "prompt": "(a) Answer: 17\n(b) Work out 144^(3/2) − 125^(1/3).",
+        "prompt": "(a) Work out 144^(1/2) + 125^(1/3).\nAnswer: 17\n(b) Work out 144^(3/2) − 125^(1/3).",
         "context": null,
         "answer": "1723",
         "accepted": [
@@ -6262,7 +6262,7 @@
       },
       {
         "id": "POW-9.09/f16-01.2",
-        "prompt": "A square field has an area of 256 m^2. Next to it stands a cube-shaped water tank that holds 125 m^3.\n(a) Answer: 16\n(b) Find the length of one edge of the tank in m. Use 125^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 256 m^2. Next to it stands a cube-shaped water tank that holds 125 m^3.\n(a) Find the length of one side of the field in m. Use 256^(1/2).\nAnswer: 16\n(b) Find the length of one edge of the tank in m. Use 125^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "5",
         "accepted": [
@@ -6351,7 +6351,7 @@
       },
       {
         "id": "POW-9.09/f17-01.2",
-        "prompt": "(a) Answer: 5\n(b) Use your answer to (a) to find 125^(2/3).",
+        "prompt": "(a) Find the value of 125^(1/3).\nAnswer: 5\n(b) Use your answer to (a) to find 125^(2/3).",
         "context": null,
         "answer": "25",
         "accepted": [
@@ -6394,7 +6394,7 @@
       },
       {
         "id": "POW-9.09/f17-01.3",
-        "prompt": "(a) Answer: 5\n(b) Answer: 25\n(c) Work out 125^(2/3) × 125^(1/3).",
+        "prompt": "(a) Find the value of 125^(1/3).\nAnswer: 5\n(b) Use your answer to (a) to find 125^(2/3).\nAnswer: 25\n(c) Work out 125^(2/3) × 125^(1/3).",
         "context": null,
         "answer": "125",
         "accepted": [
@@ -6486,7 +6486,7 @@
       },
       {
         "id": "POW-9.09/f19-01.2",
-        "prompt": "(a) Answer: 18\n(b) Work out 144^(3/2) − 216^(1/3).",
+        "prompt": "(a) Work out 144^(1/2) + 216^(1/3).\nAnswer: 18\n(b) Work out 144^(3/2) − 216^(1/3).",
         "context": null,
         "answer": "1722",
         "accepted": [
@@ -6586,7 +6586,7 @@
       },
       {
         "id": "POW-9.09/f20-01.2",
-        "prompt": "A square field has an area of 225 m^2. Next to it stands a cube-shaped water tank that holds 125 m^3.\n(a) Answer: 15\n(b) Find the length of one edge of the tank in m. Use 125^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 225 m^2. Next to it stands a cube-shaped water tank that holds 125 m^3.\n(a) Find the length of one side of the field in m. Use 225^(1/2).\nAnswer: 15\n(b) Find the length of one edge of the tank in m. Use 125^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "5",
         "accepted": [
@@ -6678,7 +6678,7 @@
       },
       {
         "id": "POW-9.09/f24-01.2",
-        "prompt": "(a) Answer: 16\n(b) Work out 144^(3/2) − 64^(1/3).",
+        "prompt": "(a) Work out 144^(1/2) + 64^(1/3).\nAnswer: 16\n(b) Work out 144^(3/2) − 64^(1/3).",
         "context": null,
         "answer": "1724",
         "accepted": [
@@ -6778,7 +6778,7 @@
       },
       {
         "id": "POW-9.09/f27-01.2",
-        "prompt": "A square field has an area of 225 m^2. Next to it stands a cube-shaped water tank that holds 27 m^3.\n(a) Answer: 15\n(b) Find the length of one edge of the tank in m. Use 27^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 225 m^2. Next to it stands a cube-shaped water tank that holds 27 m^3.\n(a) Find the length of one side of the field in m. Use 225^(1/2).\nAnswer: 15\n(b) Find the length of one edge of the tank in m. Use 27^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "3",
         "accepted": [
@@ -6870,7 +6870,7 @@
       },
       {
         "id": "POW-9.09/f28-01.2",
-        "prompt": "(a) Answer: 17\n(b) Work out 196^(3/2) − 27^(1/3).",
+        "prompt": "(a) Work out 196^(1/2) + 27^(1/3).\nAnswer: 17\n(b) Work out 196^(3/2) − 27^(1/3).",
         "context": null,
         "answer": "2741",
         "accepted": [
@@ -6970,7 +6970,7 @@
       },
       {
         "id": "POW-9.09/f38-01.2",
-        "prompt": "A square field has an area of 196 m^2. Next to it stands a cube-shaped water tank that holds 216 m^3.\n(a) Answer: 14\n(b) Find the length of one edge of the tank in m. Use 216^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 196 m^2. Next to it stands a cube-shaped water tank that holds 216 m^3.\n(a) Find the length of one side of the field in m. Use 196^(1/2).\nAnswer: 14\n(b) Find the length of one edge of the tank in m. Use 216^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "6",
         "accepted": [
@@ -7062,7 +7062,7 @@
       },
       {
         "id": "POW-9.09/f39-01.2",
-        "prompt": "(a) Answer: 16\n(b) Work out 169^(3/2) − 27^(1/3).",
+        "prompt": "(a) Work out 169^(1/2) + 27^(1/3).\nAnswer: 16\n(b) Work out 169^(3/2) − 27^(1/3).",
         "context": null,
         "answer": "2194",
         "accepted": [
@@ -7161,7 +7161,7 @@
       },
       {
         "id": "POW-9.09/f42-01.2",
-        "prompt": "(a) Answer: 19\n(b) Work out 196^(3/2) − 125^(1/3).",
+        "prompt": "(a) Work out 196^(1/2) + 125^(1/3).\nAnswer: 19\n(b) Work out 196^(3/2) − 125^(1/3).",
         "context": null,
         "answer": "2739",
         "accepted": [
@@ -7261,7 +7261,7 @@
       },
       {
         "id": "POW-9.09/f46-01.2",
-        "prompt": "A square field has an area of 256 m^2. Next to it stands a cube-shaped water tank that holds 27 m^3.\n(a) Answer: 16\n(b) Find the length of one edge of the tank in m. Use 27^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 256 m^2. Next to it stands a cube-shaped water tank that holds 27 m^3.\n(a) Find the length of one side of the field in m. Use 256^(1/2).\nAnswer: 16\n(b) Find the length of one edge of the tank in m. Use 27^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "3",
         "accepted": [
@@ -7354,7 +7354,7 @@
       },
       {
         "id": "POW-9.09/f47-01.2",
-        "prompt": "A square field has an area of 196 m^2. Next to it stands a cube-shaped water tank that holds 343 m^3.\n(a) Answer: 14\n(b) Find the length of one edge of the tank in m. Use 343^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 196 m^2. Next to it stands a cube-shaped water tank that holds 343 m^3.\n(a) Find the length of one side of the field in m. Use 196^(1/2).\nAnswer: 14\n(b) Find the length of one edge of the tank in m. Use 343^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "7",
         "accepted": [
@@ -7446,7 +7446,7 @@
       },
       {
         "id": "POW-9.09/f48-01.2",
-        "prompt": "(a) Answer: 15\n(b) Work out 144^(3/2) − 27^(1/3).",
+        "prompt": "(a) Work out 144^(1/2) + 27^(1/3).\nAnswer: 15\n(b) Work out 144^(3/2) − 27^(1/3).",
         "context": null,
         "answer": "1725",
         "accepted": [
@@ -7545,7 +7545,7 @@
       },
       {
         "id": "POW-9.09/f50-01.2",
-        "prompt": "(a) Answer: 20\n(b) Work out 196^(3/2) − 216^(1/3).",
+        "prompt": "(a) Work out 196^(1/2) + 216^(1/3).\nAnswer: 20\n(b) Work out 196^(3/2) − 216^(1/3).",
         "context": null,
         "answer": "2738",
         "accepted": [
@@ -7645,7 +7645,7 @@
       },
       {
         "id": "POW-9.09/f52-01.2",
-        "prompt": "A square field has an area of 144 m^2. Next to it stands a cube-shaped water tank that holds 343 m^3.\n(a) Answer: 12\n(b) Find the length of one edge of the tank in m. Use 343^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 144 m^2. Next to it stands a cube-shaped water tank that holds 343 m^3.\n(a) Find the length of one side of the field in m. Use 144^(1/2).\nAnswer: 12\n(b) Find the length of one edge of the tank in m. Use 343^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "7",
         "accepted": [
@@ -7737,7 +7737,7 @@
       },
       {
         "id": "POW-9.09/f59-01.2",
-        "prompt": "(a) Answer: 13\n(b) Work out 100^(3/2) − 27^(1/3).",
+        "prompt": "(a) Work out 100^(1/2) + 27^(1/3).\nAnswer: 13\n(b) Work out 100^(3/2) − 27^(1/3).",
         "context": null,
         "answer": "997",
         "accepted": [
@@ -7837,7 +7837,7 @@
       },
       {
         "id": "POW-9.09/f60-01.2",
-        "prompt": "A square field has an area of 256 m^2. Next to it stands a cube-shaped water tank that holds 343 m^3.\n(a) Answer: 16\n(b) Find the length of one edge of the tank in m. Use 343^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 256 m^2. Next to it stands a cube-shaped water tank that holds 343 m^3.\n(a) Find the length of one side of the field in m. Use 256^(1/2).\nAnswer: 16\n(b) Find the length of one edge of the tank in m. Use 343^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "7",
         "accepted": [
@@ -7930,7 +7930,7 @@
       },
       {
         "id": "POW-9.09/f71-01.2",
-        "prompt": "A square field has an area of 144 m^2. Next to it stands a cube-shaped water tank that holds 125 m^3.\n(a) Answer: 12\n(b) Find the length of one edge of the tank in m. Use 125^(1/3). (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 144 m^2. Next to it stands a cube-shaped water tank that holds 125 m^3.\n(a) Find the length of one side of the field in m. Use 144^(1/2).\nAnswer: 12\n(b) Find the length of one edge of the tank in m. Use 125^(1/3). (Leave out the units when you type.)",
         "context": "field-and-tank",
         "answer": "5",
         "accepted": [

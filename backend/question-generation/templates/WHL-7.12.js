@@ -41,13 +41,13 @@ function sumPart(n, kind, extra = {}) {
     answer: rat(A), check: rat(chk),
     why: kind === 'alt'
       ? {
-        [S(1)]: `You gave the digits their turns from the left: plus ${p}, minus ${m}.`,
-        [S(3)]: `You subtracted the two totals: ${p} − ${m} = ${a}.`,
+        [S(1)]: `From the left the digits go plus, minus, plus, minus. Plus total ${p}, minus total ${m}.`,
+        [S(3)]: `The plus digits add to ${p} and the minus digits to ${m}: ${p} − ${m} = ${a}.`,
         [S(4)]: `${a} ${div11(n) ? 'is a multiple of 11, so ' + fmt(n) + ' divides by 11' : 'is not 0 or a multiple of 11'}.`,
       }
       : {
-        [S(1)]: `You marked the digits ${kind} in turns from the left.`,
-        [S(2)]: `You added the digits in the ${ask}: ${A}.`,
+        [S(1)]: `From the left the digits go plus, minus, plus, minus. You need the ${kind} ones.`,
+        [S(2)]: `From the left the digits go plus, minus, plus, minus. The ${kind} ones add to ${A}.`,
       },
     distractors: take(rat(A), wrong),
     ...extra,
@@ -82,10 +82,10 @@ function digitPart(mask, extra = {}) {
     prompt: extra.prompt || `The number ${shown(mask)} is divisible by 11. Write the digit ■ can be.`,
     answer: rat(A), check: rat(ints(0, 9).find((d) => !(mask[0] === 'x' && d === 0) && fill(mask, d) % 11 === 0)),
     why: {
-      [S(1)]: `You gave the digits their plus and minus turns from the left.`,
-      [S(2)]: `You added the digits you can see: plus ${visPlus(mask)}, minus ${visMinus(mask)}.`,
-      [S(3)]: `You subtracted the totals: ${plusS(n)} − ${minusS(n)} = ${altSum(n)}.`,
-      [S(4)]: `The difference ${altSum(n)} is a multiple of 11, so ${fmt(n)} divides by 11.`,
+      [S(1)]: 'From the left the digits go plus, minus, plus, minus.',
+      [S(2)]: `The digits you can see: the plus ones add to ${visPlus(mask)}, the minus ones to ${visMinus(mask)}.`,
+      [S(3)]: `The plus digits add to ${plusS(n)} and the minus digits to ${minusS(n)}: ${plusS(n)} − ${minusS(n)} = ${altSum(n)}.`,
+      [S(4)]: `Plus digits take away minus digits: ${plusS(n)} − ${minusS(n)} = ${altSum(n)}, and 11 divides that exactly.`,
     },
     distractors: take(rat(A), wrong),
     ...extra,
@@ -113,7 +113,7 @@ function whichPart(nums, traps, extra = {}) {
     answer: rat(A), check: rat(nums.find((n) => plusS(n) - minusS(n) === 0 || (plusS(n) - minusS(n)) % 11 === 0)),
     why: {
       [S(2)]: `The plus digits of ${fmt(A)} give ${plusS(A)}, the minus digits give ${minusS(A)}.`,
-      [S(3)]: `You subtracted the totals: ${plusS(A)} − ${minusS(A)} = ${altSum(A)}.`,
+      [S(3)]: `The plus digits add to ${plusS(A)} and the minus digits to ${minusS(A)}: ${plusS(A)} − ${minusS(A)} = ${altSum(A)}.`,
       [S(4)]: `${altSum(A)} is a multiple of 11, so ${fmt(A)} divides by 11 (${fmt(A)} ÷ 11 = ${fmt(A / 11)}).`,
     },
     distractors: take(rat(A), traps.map((tr) => dm(tr.k, tr.n))),
@@ -145,6 +145,8 @@ function remPart(n, extra = {}) {
   // The turns point along the number for an odd count of digits and against it for an even one.
   const A = ((((even ? -a : a) % 11) + 11) % 11);
   const back = n - 11 * Math.floor(n / 11);
+  // the difference of the two totals, then the small step that reaches a multiple of 11
+  const diff = `${plusS(n)} − ${minusS(n)} = ${a}`;
   const fit = even
     ? `${a} + ${A} = ${a + A}, a multiple of 11, so the remainder is ${A}.`
     : `${a} − ${A} = ${a - A}, a multiple of 11, so the remainder is ${A}.`;
@@ -152,10 +154,10 @@ function remPart(n, extra = {}) {
     prompt: extra.prompt || `Write the remainder when ${fmt(n)} is divided by 11.`,
     answer: rat(A), check: rat(back),
     why: {
-      [S(3)]: `You subtracted the two totals: ${plusS(n)} − ${minusS(n)} = ${a}.`,
+      [S(3)]: `The plus digits add to ${plusS(n)} and the minus digits to ${minusS(n)}: ${diff}.`,
       [S(4)]: A === 0
-        ? `The difference ${a} is a multiple of 11, so nothing is left over: the remainder is 0.`
-        : `The turns ${even ? 'go against' : 'go along'} the number: ${fit}`,
+        ? `${diff}, and 11 divides that exactly, so the remainder is 0.`
+        : `Plus digits take away minus digits: ${diff}. Then ${fit}`,
     },
     distractors: take(rat(A), [
       dm(1, digitSum(n) % 11),                                   // added every digit instead

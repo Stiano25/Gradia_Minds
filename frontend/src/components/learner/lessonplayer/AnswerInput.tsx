@@ -18,6 +18,10 @@ interface Props {
   disabled?: boolean
   submitLabel?: string
   prompt?: string
+  /** Passed to the keypad: only letters the answer needs get a key. */
+  needs?: string[]
+  /** The answer just marked: stays in the box beside a wrong or close verdict until the learner tries again. */
+  wrote?: string
   feedback?: ReactNode
   collapse?: boolean
   onRetry?: () => void
@@ -35,7 +39,8 @@ interface Props {
 const LABEL: Record<AnswerStatus, string> = { right: 'Correct', close: 'Close', wrong: 'Wrong' }
 
 /** Close: the learner's own answer with a yellow pen circle drawn round the slip and a small ink caret under it. */
-function SlipView({ value, slip }: { value: string; slip?: { start: number; end: number } }) {
+function SlipView({ value, slip, kept }: { value: string; slip?: { start: number; end: number }; kept?: boolean }) {
+  const box = kept ? 'tl-slipv kept' : 'tl-slipv'
   const ring = (
     <svg className="tl-cir" viewBox="0 0 64 58" preserveAspectRatio="none" aria-hidden="true">
       <path pathLength={1} d="M40 5C18 0 4 14 5 30c1 17 20 26 40 20 15-5 18-22 8-33-5-5-12-8-22-8" />
@@ -49,7 +54,7 @@ function SlipView({ value, slip }: { value: string; slip?: { start: number; end:
   const valid = slip && slip.start >= 0 && slip.end >= slip.start && slip.end <= value.length
   if (!valid) {
     return (
-      <span className="tl-slipv" aria-hidden="true">
+      <span className={box} aria-hidden="true">
         <span className="tl-slp">
           {ring}
           {value}
@@ -59,7 +64,7 @@ function SlipView({ value, slip }: { value: string; slip?: { start: number; end:
   }
   const gap = slip.start === slip.end
   return (
-    <span className="tl-slipv" aria-hidden="true">
+    <span className={box} aria-hidden="true">
       {value.slice(0, slip.start)}
       <span className={`tl-slp ${gap ? 'gap' : ''}`}>
         {ring}
@@ -71,8 +76,10 @@ function SlipView({ value, slip }: { value: string; slip?: { start: number; end:
   )
 }
 
-export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, submitLabel = 'Check', prompt, feedback, collapse, onRetry, dockEl = null, hideKeys = false, status = null, slip, saving = false }: Props) {
+export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, submitLabel = 'Check', prompt, feedback, collapse, onRetry, dockEl = null, hideKeys = false, status = null, slip, saving = false, needs, wrote }: Props) {
   const money = isMoneyForm(form)
+  // Some answers are cleared from the input once marked; keep showing them over the empty box.
+  const kept = !value && (status === 'wrong' || status === 'close') ? wrote ?? '' : ''
   return (
     <div>
       <div className="flex items-center gap-3">
@@ -103,7 +110,12 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
                 <StatusIcon status={status} size={22} />
               </i>
               <b className="tl-stab">{LABEL[status]}</b>
-              {status === 'close' && <SlipView value={value} slip={slip} />}
+              {status === 'close' && <SlipView value={value || kept} slip={slip} kept={!!kept} />}
+              {status === 'wrong' && kept && (
+                <span className="tl-slipv kept" aria-hidden="true">
+                  {kept}
+                </span>
+              )}
             </>
           )}
           {saving && !status && <SavingMark />}
@@ -119,7 +131,7 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
         )}
         {!hideKeys && (
           <div className={collapse ? 'hidden md:block' : ''}>
-            <Keypad keys={keys} value={value} onChange={onChange} disabled={disabled} prompt={prompt} />
+            <Keypad keys={keys} value={value} onChange={onChange} disabled={disabled} prompt={prompt} needs={needs} />
             <button type="button" disabled={disabled || !value.trim()} onClick={onSubmit} className="tl-enter">
               {submitLabel}
               <CornerDownLeft size={20} strokeWidth={2.5} aria-hidden="true" />

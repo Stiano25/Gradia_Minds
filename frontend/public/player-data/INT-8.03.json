@@ -6796,7 +6796,7 @@
       },
       {
         "id": "INT-8.03/f1-01.2",
-        "prompt": "Peter's lift starts on floor −3, a basement. Floors below the ground floor have a minus sign.\n(a) Answer: 3\n(b) From there it goes down 2 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+        "prompt": "Peter's lift starts on floor −3, a basement. Floors below the ground floor have a minus sign.\n(a) The lift goes up 6 floors. Write a sum and find the floor it reaches.\nAnswer: 3\n(b) From there it goes down 2 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
         "context": "basement-lift",
         "answer": "1",
         "accepted": [
@@ -6889,7 +6889,7 @@
       },
       {
         "id": "INT-8.03/f2-01.2",
-        "prompt": "Peter's lift starts on floor −3, a basement. Floors below the ground floor have a minus sign.\n(a) Answer: 2\n(b) From there it goes down 6 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+        "prompt": "Peter's lift starts on floor −3, a basement. Floors below the ground floor have a minus sign.\n(a) The lift goes up 5 floors. Write a sum and find the floor it reaches.\nAnswer: 2\n(b) From there it goes down 6 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
         "context": "basement-lift",
         "answer": "-4",
         "accepted": [
@@ -6993,7 +6993,7 @@
       },
       {
         "id": "INT-8.03/f3-01.2",
-        "prompt": "The temperature at night is −8 °C. By midday it rises by 14 degrees. In the evening it falls by 7 degrees.\n(a) Answer: 6\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
+        "prompt": "The temperature at night is −8 °C. By midday it rises by 14 degrees. In the evening it falls by 7 degrees.\n(a) Find the midday temperature.\nAnswer: 6\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "-1",
         "accepted": [
@@ -7047,7 +7047,7 @@
       },
       {
         "id": "INT-8.03/f3-01.3",
-        "prompt": "The temperature at night is −8 °C. By midday it rises by 14 degrees. In the evening it falls by 7 degrees.\n(a) Answer: 6\n(b) Answer: -1\n(c) Find the total change in temperature from midday to evening, that is 14 + (−7). Leave out the units when you type.",
+        "prompt": "The temperature at night is −8 °C. By midday it rises by 14 degrees. In the evening it falls by 7 degrees.\n(a) Find the midday temperature.\nAnswer: 6\n(b) Find the evening temperature. Use your answer to (a).\nAnswer: -1\n(c) Find the total change in temperature from midday to evening, that is 14 + (−7). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "7",
         "accepted": [
@@ -7144,7 +7144,7 @@
       },
       {
         "id": "INT-8.03/f4-01.2",
-        "prompt": "David's lift starts on floor −2, a basement. Floors below the ground floor have a minus sign.\n(a) Answer: 1\n(b) From there it goes down 5 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+        "prompt": "David's lift starts on floor −2, a basement. Floors below the ground floor have a minus sign.\n(a) The lift goes up 3 floors. Write a sum and find the floor it reaches.\nAnswer: 1\n(b) From there it goes down 5 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
         "context": "basement-lift",
         "answer": "-4",
         "accepted": [
@@ -7250,7 +7250,7 @@
       },
       {
         "id": "INT-8.03/f5-01.2",
-        "prompt": "A diver is at −17 m, which is 17 m below sea level.\n(a) Answer: -6\n(b) She then rises another 4 m. Find her position now. Use your answer to (a). Leave out the units when you type.",
+        "prompt": "A diver is at −17 m, which is 17 m below sea level.\n(a) She rises 11 m. Find her new position as an integer.\nAnswer: -6\n(b) She then rises another 4 m. Find her position now. Use your answer to (a). Leave out the units when you type.",
         "context": "diver-rise",
         "answer": "-2",
         "accepted": [
@@ -7355,7 +7355,7 @@
       },
       {
         "id": "INT-8.03/f6-01.2",
-        "prompt": "The temperature at night is −5 °C. By midday it rises by 7 degrees. In the evening it falls by 2 degrees.\n(a) Answer: 2\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
+        "prompt": "The temperature at night is −5 °C. By midday it rises by 7 degrees. In the evening it falls by 2 degrees.\n(a) Find the midday temperature.\nAnswer: 2\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "0",
         "accepted": [
@@ -7398,7 +7398,7 @@
       },
       {
         "id": "INT-8.03/f6-01.3",
-        "prompt": "The temperature at night is −5 °C. By midday it rises by 7 degrees. In the evening it falls by 2 degrees.\n(a) Answer: 2\n(b) Answer: 0\n(c) Find the total change in temperature from midday to evening, that is 7 + (−2). Leave out the units when you type.",
+        "prompt": "The temperature at night is −5 °C. By midday it rises by 7 degrees. In the evening it falls by 2 degrees.\n(a) Find the midday temperature.\nAnswer: 2\n(b) Find the evening temperature. Use your answer to (a).\nAnswer: 0\n(c) Find the total change in temperature from midday to evening, that is 7 + (−2). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "5",
         "accepted": [
@@ -7495,7 +7495,7 @@
       },
       {
         "id": "INT-8.03/f7-01.2",
-        "prompt": "John's lift starts on floor −3, a basement. Floors below the ground floor have a minus sign.\n(a) Answer: 1\n(b) From there it goes down 4 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+        "prompt": "John's lift starts on floor −3, a basement. Floors below the ground floor have a minus sign.\n(a) The lift goes up 4 floors. Write a sum and find the floor it reaches.\nAnswer: 1\n(b) From there it goes down 4 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
         "context": "basement-lift",
         "answer": "-3",
         "accepted": [
@@ -7599,7 +7599,7 @@
       },
       {
         "id": "INT-8.03/f8-01.2",
-        "prompt": "The temperature at night is −6 °C. By midday it rises by 11 degrees. In the evening it falls by 4 degrees.\n(a) Answer: 5\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
+        "prompt": "The temperature at night is −6 °C. By midday it rises by 11 degrees. In the evening it falls by 4 degrees.\n(a) Find the midday temperature.\nAnswer: 5\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "1",
         "accepted": [
@@ -7643,7 +7643,7 @@
       },
       {
         "id": "INT-8.03/f8-01.3",
-        "prompt": "The temperature at night is −6 °C. By midday it rises by 11 degrees. In the evening it falls by 4 degrees.\n(a) Answer: 5\n(b) Answer: 1\n(c) Find the total change in temperature from midday to evening, that is 11 + (−4). Leave out the units when you type.",
+        "prompt": "The temperature at night is −6 °C. By midday it rises by 11 degrees. In the evening it falls by 4 degrees.\n(a) Find the midday temperature.\nAnswer: 5\n(b) Find the evening temperature. Use your answer to (a).\nAnswer: 1\n(c) Find the total change in temperature from midday to evening, that is 11 + (−4). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "7",
         "accepted": [
@@ -7740,7 +7740,7 @@
       },
       {
         "id": "INT-8.03/f9-01.2",
-        "prompt": "David's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.\n(a) Answer: 2\n(b) From there it goes down 6 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+        "prompt": "David's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.\n(a) The lift goes up 6 floors. Write a sum and find the floor it reaches.\nAnswer: 2\n(b) From there it goes down 6 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
         "context": "basement-lift",
         "answer": "-4",
         "accepted": [
@@ -7843,7 +7843,7 @@
       },
       {
         "id": "INT-8.03/f10-01.2",
-        "prompt": "Sarah sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 70. On Tuesday she makes a profit of KSh 140.\n(a) Answer: 70\n(b) On Wednesday she makes a loss of KSh 50. Find her total for the three days. Use your answer to (a). Type it as an integer.",
+        "prompt": "Sarah sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 70. On Tuesday she makes a profit of KSh 140.\n(a) Find her total profit or loss for Monday and Tuesday.\nAnswer: 70\n(b) On Wednesday she makes a loss of KSh 50. Find her total for the three days. Use your answer to (a). Type it as an integer.",
         "context": "trader-week",
         "answer": "20",
         "accepted": [
@@ -7937,7 +7937,7 @@
       },
       {
         "id": "INT-8.03/f11-01.2",
-        "prompt": "David's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.\n(a) Answer: 3\n(b) From there it goes down 8 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+        "prompt": "David's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.\n(a) The lift goes up 7 floors. Write a sum and find the floor it reaches.\nAnswer: 3\n(b) From there it goes down 8 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
         "context": "basement-lift",
         "answer": "-5",
         "accepted": [
@@ -8043,7 +8043,7 @@
       },
       {
         "id": "INT-8.03/f12-01.2",
-        "prompt": "A diver is at −23 m, which is 23 m below sea level.\n(a) Answer: -15\n(b) She then rises another 11 m. Find her position now. Use your answer to (a). Leave out the units when you type.",
+        "prompt": "A diver is at −23 m, which is 23 m below sea level.\n(a) She rises 8 m. Find her new position as an integer.\nAnswer: -15\n(b) She then rises another 11 m. Find her position now. Use your answer to (a). Leave out the units when you type.",
         "context": "diver-rise",
         "answer": "-4",
         "accepted": [
@@ -8147,7 +8147,7 @@
       },
       {
         "id": "INT-8.03/f13-01.2",
-        "prompt": "Faith sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 80. On Tuesday she makes a profit of KSh 150.\n(a) Answer: 70\n(b) On Wednesday she makes a loss of KSh 20. Find her total for the three days. Use your answer to (a). Type it as an integer.",
+        "prompt": "Faith sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 80. On Tuesday she makes a profit of KSh 150.\n(a) Find her total profit or loss for Monday and Tuesday.\nAnswer: 70\n(b) On Wednesday she makes a loss of KSh 20. Find her total for the three days. Use your answer to (a). Type it as an integer.",
         "context": "trader-week",
         "answer": "50",
         "accepted": [
@@ -8242,7 +8242,7 @@
       },
       {
         "id": "INT-8.03/f14-01.2",
-        "prompt": "The temperature at night is −8 °C. By midday it rises by 12 degrees. In the evening it falls by 9 degrees.\n(a) Answer: 4\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
+        "prompt": "The temperature at night is −8 °C. By midday it rises by 12 degrees. In the evening it falls by 9 degrees.\n(a) Find the midday temperature.\nAnswer: 4\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "-5",
         "accepted": [
@@ -8296,7 +8296,7 @@
       },
       {
         "id": "INT-8.03/f14-01.3",
-        "prompt": "The temperature at night is −8 °C. By midday it rises by 12 degrees. In the evening it falls by 9 degrees.\n(a) Answer: 4\n(b) Answer: -5\n(c) Find the total change in temperature from midday to evening, that is 12 + (−9). Leave out the units when you type.",
+        "prompt": "The temperature at night is −8 °C. By midday it rises by 12 degrees. In the evening it falls by 9 degrees.\n(a) Find the midday temperature.\nAnswer: 4\n(b) Find the evening temperature. Use your answer to (a).\nAnswer: -5\n(c) Find the total change in temperature from midday to evening, that is 12 + (−9). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "3",
         "accepted": [
@@ -8393,7 +8393,7 @@
       },
       {
         "id": "INT-8.03/f15-01.2",
-        "prompt": "Daniel's lift starts on floor −2, a basement. Floors below the ground floor have a minus sign.\n(a) Answer: 5\n(b) From there it goes down 2 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+        "prompt": "Daniel's lift starts on floor −2, a basement. Floors below the ground floor have a minus sign.\n(a) The lift goes up 7 floors. Write a sum and find the floor it reaches.\nAnswer: 5\n(b) From there it goes down 2 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
         "context": "basement-lift",
         "answer": "3",
         "accepted": [
@@ -8486,7 +8486,7 @@
       },
       {
         "id": "INT-8.03/f16-01.2",
-        "prompt": "James's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.\n(a) Answer: 5\n(b) From there it goes down 5 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+        "prompt": "James's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.\n(a) The lift goes up 9 floors. Write a sum and find the floor it reaches.\nAnswer: 5\n(b) From there it goes down 5 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
         "context": "basement-lift",
         "answer": "0",
         "accepted": [
@@ -8528,7 +8528,7 @@
       },
       {
         "id": "INT-8.03/f17-01.2",
-        "prompt": "James's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.\n(a) Answer: 3\n(b) From there it goes down 6 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+        "prompt": "James's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.\n(a) The lift goes up 7 floors. Write a sum and find the floor it reaches.\nAnswer: 3\n(b) From there it goes down 6 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
         "context": "basement-lift",
         "answer": "-3",
         "accepted": [
@@ -8631,7 +8631,7 @@
       },
       {
         "id": "INT-8.03/f18-01.2",
-        "prompt": "Grace sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 30. On Tuesday she makes a profit of KSh 60.\n(a) Answer: 30\n(b) On Wednesday she makes a loss of KSh 20. Find her total for the three days. Use your answer to (a). Type it as an integer.",
+        "prompt": "Grace sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 30. On Tuesday she makes a profit of KSh 60.\n(a) Find her total profit or loss for Monday and Tuesday.\nAnswer: 30\n(b) On Wednesday she makes a loss of KSh 20. Find her total for the three days. Use your answer to (a). Type it as an integer.",
         "context": "trader-week",
         "answer": "10",
         "accepted": [
@@ -8675,7 +8675,7 @@
       },
       {
         "id": "INT-8.03/f19-01.2",
-        "prompt": "David's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.\n(a) Answer: 3\n(b) From there it goes down 7 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+        "prompt": "David's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.\n(a) The lift goes up 7 floors. Write a sum and find the floor it reaches.\nAnswer: 3\n(b) From there it goes down 7 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
         "context": "basement-lift",
         "answer": "-4",
         "accepted": [
@@ -8779,7 +8779,7 @@
       },
       {
         "id": "INT-8.03/f20-01.2",
-        "prompt": "The temperature at night is −7 °C. By midday it rises by 13 degrees. In the evening it falls by 3 degrees.\n(a) Answer: 6\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
+        "prompt": "The temperature at night is −7 °C. By midday it rises by 13 degrees. In the evening it falls by 3 degrees.\n(a) Find the midday temperature.\nAnswer: 6\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "3",
         "accepted": [
@@ -8823,7 +8823,7 @@
       },
       {
         "id": "INT-8.03/f20-01.3",
-        "prompt": "The temperature at night is −7 °C. By midday it rises by 13 degrees. In the evening it falls by 3 degrees.\n(a) Answer: 6\n(b) Answer: 3\n(c) Find the total change in temperature from midday to evening, that is 13 + (−3). Leave out the units when you type.",
+        "prompt": "The temperature at night is −7 °C. By midday it rises by 13 degrees. In the evening it falls by 3 degrees.\n(a) Find the midday temperature.\nAnswer: 6\n(b) Find the evening temperature. Use your answer to (a).\nAnswer: 3\n(c) Find the total change in temperature from midday to evening, that is 13 + (−3). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "10",
         "accepted": [
@@ -8921,7 +8921,7 @@
       },
       {
         "id": "INT-8.03/f21-01.2",
-        "prompt": "The temperature at night is −7 °C. By midday it rises by 12 degrees. In the evening it falls by 3 degrees.\n(a) Answer: 5\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
+        "prompt": "The temperature at night is −7 °C. By midday it rises by 12 degrees. In the evening it falls by 3 degrees.\n(a) Find the midday temperature.\nAnswer: 5\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "2",
         "accepted": [
@@ -8965,7 +8965,7 @@
       },
       {
         "id": "INT-8.03/f21-01.3",
-        "prompt": "The temperature at night is −7 °C. By midday it rises by 12 degrees. In the evening it falls by 3 degrees.\n(a) Answer: 5\n(b) Answer: 2\n(c) Find the total change in temperature from midday to evening, that is 12 + (−3). Leave out the units when you type.",
+        "prompt": "The temperature at night is −7 °C. By midday it rises by 12 degrees. In the evening it falls by 3 degrees.\n(a) Find the midday temperature.\nAnswer: 5\n(b) Find the evening temperature. Use your answer to (a).\nAnswer: 2\n(c) Find the total change in temperature from midday to evening, that is 12 + (−3). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "9",
         "accepted": [
@@ -9062,7 +9062,7 @@
       },
       {
         "id": "INT-8.03/f22-01.2",
-        "prompt": "Esther sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 70. On Tuesday she makes a profit of KSh 110.\n(a) Answer: 40\n(b) On Wednesday she makes a loss of KSh 60. Find her total for the three days. Use your answer to (a). Type it as an integer.",
+        "prompt": "Esther sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 70. On Tuesday she makes a profit of KSh 110.\n(a) Find her total profit or loss for Monday and Tuesday.\nAnswer: 40\n(b) On Wednesday she makes a loss of KSh 60. Find her total for the three days. Use your answer to (a). Type it as an integer.",
         "context": "trader-week",
         "answer": "-20",
         "accepted": [
@@ -9166,7 +9166,7 @@
       },
       {
         "id": "INT-8.03/f23-01.2",
-        "prompt": "Grace sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 80. On Tuesday she makes a profit of KSh 140.\n(a) Answer: 60\n(b) On Wednesday she makes a loss of KSh 30. Find her total for the three days. Use your answer to (a). Type it as an integer.",
+        "prompt": "Grace sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 80. On Tuesday she makes a profit of KSh 140.\n(a) Find her total profit or loss for Monday and Tuesday.\nAnswer: 60\n(b) On Wednesday she makes a loss of KSh 30. Find her total for the three days. Use your answer to (a). Type it as an integer.",
         "context": "trader-week",
         "answer": "30",
         "accepted": [
@@ -9210,7 +9210,7 @@
       },
       {
         "id": "INT-8.03/f24-01.2",
-        "prompt": "Daniel's lift starts on floor −2, a basement. Floors below the ground floor have a minus sign.\n(a) Answer: 5\n(b) From there it goes down 3 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+        "prompt": "Daniel's lift starts on floor −2, a basement. Floors below the ground floor have a minus sign.\n(a) The lift goes up 7 floors. Write a sum and find the floor it reaches.\nAnswer: 5\n(b) From there it goes down 3 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
         "context": "basement-lift",
         "answer": "2",
         "accepted": [
@@ -9303,7 +9303,7 @@
       },
       {
         "id": "INT-8.03/f25-01.2",
-        "prompt": "David's lift starts on floor −2, a basement. Floors below the ground floor have a minus sign.\n(a) Answer: 4\n(b) From there it goes down 5 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+        "prompt": "David's lift starts on floor −2, a basement. Floors below the ground floor have a minus sign.\n(a) The lift goes up 6 floors. Write a sum and find the floor it reaches.\nAnswer: 4\n(b) From there it goes down 5 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
         "context": "basement-lift",
         "answer": "-1",
         "accepted": [
@@ -9406,7 +9406,7 @@
       },
       {
         "id": "INT-8.03/f26-01.2",
-        "prompt": "Esther sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 30. On Tuesday she makes a profit of KSh 40.\n(a) Answer: 10\n(b) On Wednesday she makes a loss of KSh 90. Find her total for the three days. Use your answer to (a). Type it as an integer.",
+        "prompt": "Esther sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 30. On Tuesday she makes a profit of KSh 40.\n(a) Find her total profit or loss for Monday and Tuesday.\nAnswer: 10\n(b) On Wednesday she makes a loss of KSh 90. Find her total for the three days. Use your answer to (a). Type it as an integer.",
         "context": "trader-week",
         "answer": "-80",
         "accepted": [
@@ -9510,7 +9510,7 @@
       },
       {
         "id": "INT-8.03/f27-01.2",
-        "prompt": "David's lift starts on floor −5, a basement. Floors below the ground floor have a minus sign.\n(a) Answer: 1\n(b) From there it goes down 4 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+        "prompt": "David's lift starts on floor −5, a basement. Floors below the ground floor have a minus sign.\n(a) The lift goes up 6 floors. Write a sum and find the floor it reaches.\nAnswer: 1\n(b) From there it goes down 4 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
         "context": "basement-lift",
         "answer": "-3",
         "accepted": [
@@ -9614,7 +9614,7 @@
       },
       {
         "id": "INT-8.03/f28-01.2",
-        "prompt": "The temperature at night is −5 °C. By midday it rises by 12 degrees. In the evening it falls by 5 degrees.\n(a) Answer: 7\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
+        "prompt": "The temperature at night is −5 °C. By midday it rises by 12 degrees. In the evening it falls by 5 degrees.\n(a) Find the midday temperature.\nAnswer: 7\n(b) Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "2",
         "accepted": [
@@ -9658,7 +9658,7 @@
       },
       {
         "id": "INT-8.03/f28-01.3",
-        "prompt": "The temperature at night is −5 °C. By midday it rises by 12 degrees. In the evening it falls by 5 degrees.\n(a) Answer: 7\n(b) Answer: 2\n(c) Find the total change in temperature from midday to evening, that is 12 + (−5). Leave out the units when you type.",
+        "prompt": "The temperature at night is −5 °C. By midday it rises by 12 degrees. In the evening it falls by 5 degrees.\n(a) Find the midday temperature.\nAnswer: 7\n(b) Find the evening temperature. Use your answer to (a).\nAnswer: 2\n(c) Find the total change in temperature from midday to evening, that is 12 + (−5). Leave out the units when you type.",
         "context": "day-temperature",
         "answer": "7",
         "accepted": [

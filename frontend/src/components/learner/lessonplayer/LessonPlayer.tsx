@@ -14,6 +14,7 @@ import { MathText } from './MathText'
 import { SignedMath } from './signedMath'
 import { IDoScreens } from './IDoScreens'
 import { RouteLine } from './RouteLine'
+import { RoundStopStage } from './RoundStopStage'
 import { GlossLine } from './ReadAid'
 import './tile.css'
 import './player.css'
@@ -45,13 +46,12 @@ interface Cta {
   extra?: { label: string; onClick: () => void }
 }
 
-/** Put the cursor back in the answer box, at the slip when it is known. */
-function reopenAnswer(at?: number) {
+/** Put the cursor back in the answer box. */
+function reopenAnswer() {
   const el = document.querySelector<HTMLInputElement>('.tl-answer')
   if (!el) return
   el.focus()
-  const pos = at !== undefined && at <= el.value.length ? at : el.value.length
-  el.setSelectionRange(pos, pos)
+  el.setSelectionRange(el.value.length, el.value.length)
 }
 
 /**
@@ -59,7 +59,7 @@ function reopenAnswer(at?: number) {
  * Right: the green bottom sheet (Teacher's mark) with the Next button inside it. Close: the yellow "So close!" sheet.
  * Wrong: the teacher's note, plain on the page with no sheet.
  */
-export function FeedbackBox({ f, cta, answer }: { f: Feedback | null; cta: Cta | null; answer?: string }) {
+export function FeedbackBox({ f, cta, answer, onRetry }: { f: Feedback | null; cta: Cta | null; answer?: string; onRetry?: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const [fixed, setFixed] = useState<Feedback | null>(null)
   useEffect(() => {
@@ -86,10 +86,11 @@ export function FeedbackBox({ f, cta, answer }: { f: Feedback | null; cta: Cta |
       <div ref={ref}>
         <CloseSheet
           hint={f.hint ?? f.text}
-          picture={f.picture}
+          line={f.line}
           onFix={() => {
             setFixed(f)
-            reopenAnswer(f.slip?.end)
+            onRetry?.()
+            reopenAnswer()
           }}
         />
       </div>
@@ -122,7 +123,14 @@ export function FeedbackBox({ f, cta, answer }: { f: Feedback | null; cta: Cta |
           </div>
         )}
         <p className="tl-w-line"><MathText text={L.nudge} /></p>
-        <button type="button" className="tl-btn tl-another" onClick={() => reopenAnswer()}>
+        <button
+          type="button"
+          className="tl-btn tl-another"
+          onClick={() => {
+            onRetry?.()
+            reopenAnswer()
+          }}
+        >
           <Pencil size={22} strokeWidth={2.6} aria-hidden />
           Have another go
         </button>
@@ -144,6 +152,10 @@ export function FeedbackBox({ f, cta, answer }: { f: Feedback | null; cta: Cta |
     </div>
   )
 }
+
+/** Everything a learner may need to type for a question, used to choose the letter keys. */
+const answerForms = (q: { answer: string | null; accepted?: string[]; distractors?: { value: string }[] }): string[] =>
+  [q.answer ?? '', ...(q.accepted ?? []), ...(q.distractors ?? []).map((d) => d.value)]
 
 /** "Let's fix it": the lesson steps one at a time in handwriting, the slipped step highlighted, the answer only on the last screen. */
 function FixWalk({ fix }: { fix: Fix }) {
@@ -384,6 +396,22 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         : 'Next'
   const roundNextLabel = p.round && p.round.idx + 1 >= p.roundSize ? 'See results' : 'Next'
 
+  // What the step-back says; used mid-round and on the end-of-round screen.
+  const earlierTitle = p.prereqId
+    ? friendly(prereqEntry(p.prereqId)?.title ?? (p.prereqId === node.prereqNodeId ? node.prereqTitle : null), null) ?? ''
+    : ''
+  const stepBackLine = !p.prereqId ? (
+    'Take a short break from this one and try again later.'
+  ) : prereqEntry(p.prereqId) ? (
+    <>
+      This one builds on <strong>{pp(earlierTitle)}</strong>. A quick look there will help.
+    </>
+  ) : (
+    <>
+      <strong>{pp(earlierTitle.replace(/^./, (c) => c.toUpperCase()))}</strong> is coming soon. Keep practising here for now.
+    </>
+  )
+
   // Counter lessons work with signed numbers, so their corrections set those in the maths pill too.
   const signedMath = !!node.iDoScreens?.some((sc) => sc.counters)
 
@@ -415,7 +443,6 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             <button type="button" className="tl-exit" aria-label="Exit lesson" title="Exit" onClick={() => setLeaving(true)}>
               <X size={30} strokeWidth={3.6} aria-hidden="true" />
             </button>
-            <span className="tl-nodeid">{node.nodeId}</span>
           </div>
           {routeLine}
         </>
@@ -439,7 +466,6 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
                 <X size={30} strokeWidth={3.6} aria-hidden="true" />
               </Link>
               <div className="tl-band-text">
-                <span className="tl-band-kicker">{node.nodeId}</span>
                 <FitTitle text={pp(node.title)} />
               </div>
             </div>
@@ -605,9 +631,11 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             form={node.youDoCheck.form}
             disabled={p.locked}
             prompt={node.youDoCheck.prompt}
-            feedback={<FeedbackBox f={p.feedback} cta={null} answer={p.input} />}
+            needs={answerForms(node.youDoCheck)}
+            wrote={p.feedback?.wrote}
+            feedback={<FeedbackBox f={p.feedback} cta={null} answer={p.input} onRetry={p.retry} />}
             collapse={collapseKeys}
-            onRetry={() => p.setInput(p.input)}
+            onRetry={p.retry}
             dockEl={dockEl}
             status={answerStatus(p.feedback)}
             slip={p.feedback?.slip}
@@ -685,10 +713,12 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
                 keys={node.keys}
                 disabled={p.locked}
                 prompt={weItem.prompt}
-                feedback={<FeedbackBox f={p.feedback} answer={p.input} cta={{ label: weNextLabel, onClick: p.next }} />}
+                needs={answerForms(weItem)}
+                wrote={p.feedback?.wrote}
+                feedback={<FeedbackBox f={p.feedback} answer={p.input} cta={{ label: weNextLabel, onClick: p.next }} onRetry={p.retry} />}
                 collapse={collapseKeys}
                 hideKeys={sheetUp}
-                onRetry={() => p.setInput(p.input)}
+                onRetry={p.retry}
                 dockEl={dockEl}
                 status={answerStatus(p.feedback)}
                 slip={p.feedback?.slip}
@@ -729,10 +759,12 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               form={curQ.form}
               disabled={p.locked}
               prompt={curQ.prompt}
-              feedback={<FeedbackBox f={p.feedback} answer={p.input} cta={{ label: roundNextLabel, onClick: p.next, extra: p.practiceAvailable ? { label: 'Practise this step', onClick: p.startPractice } : undefined }} />}
+              needs={answerForms(curQ)}
+              wrote={p.feedback?.wrote}
+              feedback={<FeedbackBox f={p.feedback} answer={p.input} onRetry={p.retry} cta={{ label: roundNextLabel, onClick: p.next, extra: p.practiceAvailable ? { label: 'Practise this step', onClick: p.startPractice } : undefined }} />}
               collapse={collapseKeys}
               hideKeys={sheetUp}
-              onRetry={() => p.setInput(p.input)}
+              onRetry={p.retry}
               dockEl={dockEl}
               status={answerStatus(p.feedback)}
               slip={p.feedback?.slip}
@@ -763,25 +795,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       {p.phase === 'stepDown' && (
         <section className="border-t-4 border-[#14111F] bg-[#FFF4CF] p-4">
           <h2 className="font-heading text-2xl font-bold leading-snug">Let us go back a step</h2>
-          {p.prereqId ? (
-            (() => {
-              const title = friendly(
-                prereqEntry(p.prereqId)?.title ?? (p.prereqId === node.prereqNodeId ? node.prereqTitle : null),
-                null
-              )
-              return prereqEntry(p.prereqId) ? (
-                <p className="mt-2">
-                  This one builds on <strong>{pp(title ?? '')}</strong>. A quick look there will help.
-                </p>
-              ) : (
-                <p className="mt-2">
-                  <strong>{pp(title!.replace(/^./, (c) => c.toUpperCase()))}</strong> is coming soon. Keep practising here for now.
-                </p>
-              )
-            })()
-          ) : (
-            <p className="mt-2">Take a short break from this one and try again later.</p>
-          )}
+          <p className="mt-2">{stepBackLine}</p>
           <Dock el={dockEl}>
             {p.prereqId && prereqEntry(p.prereqId) && (
               <Link to={`/learner/player/${p.prereqId}`} className={primary + ' flex items-center justify-center'}>
@@ -795,7 +809,22 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         </section>
       )}
 
-      {p.phase === 'summary' && (
+      {p.phase === 'summary' && p.round?.stepBackAtEnd && (
+        <RoundStopStage
+          score={p.round.score}
+          total={p.round.total}
+          marks={p.round.marks}
+          line={stepBackLine}
+          onOpenEarlier={p.prereqId && prereqEntry(p.prereqId) ? () => navigateOut(`/learner/player/${p.prereqId}`) : undefined}
+          askCheckin={p.visitRoundCount === 1 && !p.roundCheckinAsked}
+          onRate={p.submitRoundCheckin}
+          onKeepPractising={p.another}
+          onShowAgain={() => window.location.reload()}
+          onBack={() => navigateOut('/learner/player')}
+        />
+      )}
+
+      {p.phase === 'summary' && !p.round?.stepBackAtEnd && (
         <SummaryView
           score={p.round ? p.round.score : 0}
           total={p.round ? p.round.total : p.roundSize}

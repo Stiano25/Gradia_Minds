@@ -63,7 +63,7 @@ export const LearnerDashboard = () => {
       if (nodeGrade) {
         catalog = extra.value as LearnerNodeCatalog
         const list = catalog.lessons ?? []
-        flags = { finished: list.some((l) => l.mastered), started: list.some((l) => l.mastered || l.inProgress) }
+        flags = { finished: list.some((l) => l.mastered), started: list.some((l) => l.mastered || l.inProgress || l.started) }
       } else {
         const sum = (extra.value as { summary?: { completed?: number; stepsFinished?: number; inProgress?: number; lessonsTracked?: number } }).summary
         if (sum) {

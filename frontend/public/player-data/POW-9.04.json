@@ -7024,7 +7024,7 @@
       },
       {
         "id": "POW-9.04/f1-01.2",
-        "prompt": "(a) Answer: 6y^4\n(b) Find the value of your answer to (a) when y = 2.",
+        "prompt": "(a) Simplify 3y × 2y^2 × y.\nAnswer: 6y^4\n(b) Find the value of your answer to (a) when y = 2.",
         "context": null,
         "answer": "96",
         "accepted": [
@@ -7113,7 +7113,7 @@
       },
       {
         "id": "POW-9.04/f2-01.2",
-        "prompt": "(a) Answer: 12a^7\n(b) Given that 2^n × 2^2 = 2^7, find the value of n.",
+        "prompt": "(a) Simplify 4a^4 × 3a^2 × a.\nAnswer: 12a^7\n(b) Given that 2^n × 2^2 = 2^7, find the value of n.",
         "context": null,
         "answer": "5",
         "accepted": [
@@ -7204,7 +7204,7 @@
       },
       {
         "id": "POW-9.04/f3-01.2",
-        "prompt": "(a) Answer: 12y^3\n(b) Find the value of your answer to (a) when y = 2.",
+        "prompt": "(a) Simplify 4y × 3y × y.\nAnswer: 12y^3\n(b) Find the value of your answer to (a) when y = 2.",
         "context": null,
         "answer": "96",
         "accepted": [
@@ -7441,7 +7441,7 @@
       },
       {
         "id": "POW-9.04/f8-01.2",
-        "prompt": "A photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size.\n(a) Answer: 2^6\n(b) Work out the total memory in KB.",
+        "prompt": "A photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.\n(a) Answer: 2^6\n(b) Work out the total memory in KB.",
         "context": "photos",
         "answer": "64",
         "accepted": [
@@ -7533,7 +7533,7 @@
       },
       {
         "id": "POW-9.04/f10-01.2",
-        "prompt": "(a) Answer: 12y^8\n(b) Given that 2^n × 2^4 = 2^10, find the value of n.",
+        "prompt": "(a) Simplify 3y^3 × 4y^4 × y.\nAnswer: 12y^8\n(b) Given that 2^n × 2^4 = 2^10, find the value of n.",
         "context": null,
         "answer": "6",
         "accepted": [
@@ -7676,7 +7676,7 @@
       },
       {
         "id": "POW-9.04/f16-01.2",
-        "prompt": "A photo on a phone takes up 2^2 KB of memory. A folder holds 2^3 photos of this size.\n(a) Answer: 2^5\n(b) Work out the total memory in KB.",
+        "prompt": "A photo on a phone takes up 2^2 KB of memory. A folder holds 2^3 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.\n(a) Answer: 2^5\n(b) Work out the total memory in KB.",
         "context": "photos",
         "answer": "32",
         "accepted": [
@@ -7766,7 +7766,7 @@
       },
       {
         "id": "POW-9.04/f18-01.2",
-        "prompt": "(a) Answer: 9x^3\n(b) Find the value of your answer to (a) when x = 2.",
+        "prompt": "(a) Simplify 3x × 3x × x.\nAnswer: 9x^3\n(b) Find the value of your answer to (a) when x = 2.",
         "context": null,
         "answer": "72",
         "accepted": [
@@ -7855,7 +7855,7 @@
       },
       {
         "id": "POW-9.04/f20-01.2",
-        "prompt": "(a) Answer: 6y^8\n(b) Given that 2^n × 2^2 = 2^11, find the value of n.",
+        "prompt": "(a) Simplify 3y^3 × 2y^4 × y.\nAnswer: 6y^8\n(b) Given that 2^n × 2^2 = 2^11, find the value of n.",
         "context": null,
         "answer": "9",
         "accepted": [
@@ -8144,7 +8144,7 @@
       },
       {
         "id": "POW-9.04/f31-01.2",
-        "prompt": "(a) Answer: 9a^8\n(b) Given that 2^n × 2^2 = 2^12, find the value of n.",
+        "prompt": "(a) Simplify 3a^4 × 3a^3 × a.\nAnswer: 9a^8\n(b) Given that 2^n × 2^2 = 2^12, find the value of n.",
         "context": null,
         "answer": "10",
         "accepted": [
@@ -8238,7 +8238,7 @@
       },
       {
         "id": "POW-9.04/f34-01.2",
-        "prompt": "A photo on a phone takes up 2^3 KB of memory. A folder holds 2^3 photos of this size.\n(a) Answer: 2^6\n(b) Work out the total memory in KB.",
+        "prompt": "A photo on a phone takes up 2^3 KB of memory. A folder holds 2^3 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.\n(a) Answer: 2^6\n(b) Work out the total memory in KB.",
         "context": "photos",
         "answer": "64",
         "accepted": [
@@ -8475,7 +8475,7 @@
       },
       {
         "id": "POW-9.04/f41-01.2",
-        "prompt": "(a) Answer: 6y^3\n(b) Find the value of your answer to (a) when y = 2.",
+        "prompt": "(a) Simplify 2y × 3y × y.\nAnswer: 6y^3\n(b) Find the value of your answer to (a) when y = 2.",
         "context": null,
         "answer": "48",
         "accepted": [
@@ -8613,7 +8613,7 @@
       },
       {
         "id": "POW-9.04/f49-01.2",
-        "prompt": "(a) Answer: 16y^8\n(b) Given that 2^n × 2^4 = 2^9, find the value of n.",
+        "prompt": "(a) Simplify 4y^3 × 4y^4 × y.\nAnswer: 16y^8\n(b) Given that 2^n × 2^4 = 2^9, find the value of n.",
         "context": null,
         "answer": "5",
         "accepted": [
@@ -8704,7 +8704,7 @@
       },
       {
         "id": "POW-9.04/f50-01.2",
-        "prompt": "(a) Answer: 15y^3\n(b) Find the value of your answer to (a) when y = 2.",
+        "prompt": "(a) Simplify 5y × 3y × y.\nAnswer: 15y^3\n(b) Find the value of your answer to (a) when y = 2.",
         "context": null,
         "answer": "120",
         "accepted": [
@@ -8793,7 +8793,7 @@
       },
       {
         "id": "POW-9.04/f51-01.2",
-        "prompt": "(a) Answer: 6x^7\n(b) Given that 2^n × 2^4 = 2^12, find the value of n.",
+        "prompt": "(a) Simplify 2x^3 × 3x^3 × x.\nAnswer: 6x^7\n(b) Given that 2^n × 2^4 = 2^12, find the value of n.",
         "context": null,
         "answer": "8",
         "accepted": [
@@ -8842,7 +8842,7 @@
       },
       {
         "id": "POW-9.04/f53-01.2",
-        "prompt": "(a) Answer: 12a^8\n(b) Given that 2^n × 2^2 = 2^11, find the value of n.",
+        "prompt": "(a) Simplify 3a^4 × 4a^3 × a.\nAnswer: 12a^8\n(b) Given that 2^n × 2^2 = 2^11, find the value of n.",
         "context": null,
         "answer": "9",
         "accepted": [
@@ -8940,7 +8940,7 @@
       },
       {
         "id": "POW-9.04/f56-01.2",
-        "prompt": "(a) Answer: 6x^7\n(b) Given that 2^n × 2^2 = 2^12, find the value of n.",
+        "prompt": "(a) Simplify 2x^3 × 3x^3 × x.\nAnswer: 6x^7\n(b) Given that 2^n × 2^2 = 2^12, find the value of n.",
         "context": null,
         "answer": "10",
         "accepted": [
@@ -8989,7 +8989,7 @@
       },
       {
         "id": "POW-9.04/f57-01.2",
-        "prompt": "(a) Answer: 6x^8\n(b) Given that 2^n × 2^4 = 2^9, find the value of n.",
+        "prompt": "(a) Simplify 2x^3 × 3x^4 × x.\nAnswer: 6x^8\n(b) Given that 2^n × 2^4 = 2^9, find the value of n.",
         "context": null,
         "answer": "5",
         "accepted": [
@@ -9038,7 +9038,7 @@
       },
       {
         "id": "POW-9.04/f59-01.2",
-        "prompt": "(a) Answer: 12x^8\n(b) Given that 2^n × 2^3 = 2^8, find the value of n.",
+        "prompt": "(a) Simplify 3x^3 × 4x^4 × x.\nAnswer: 12x^8\n(b) Given that 2^n × 2^3 = 2^8, find the value of n.",
         "context": null,
         "answer": "5",
         "accepted": [
@@ -9129,7 +9129,7 @@
       },
       {
         "id": "POW-9.04/f61-01.2",
-        "prompt": "(a) Answer: 8y^3\n(b) Find the value of your answer to (a) when y = 2.",
+        "prompt": "(a) Simplify 4y × 2y × y.\nAnswer: 8y^3\n(b) Find the value of your answer to (a) when y = 2.",
         "context": null,
         "answer": "64",
         "accepted": [
@@ -9218,7 +9218,7 @@
       },
       {
         "id": "POW-9.04/f62-01.2",
-        "prompt": "(a) Answer: 6x^7\n(b) Given that 2^n × 2^4 = 2^7, find the value of n.",
+        "prompt": "(a) Simplify 3x^2 × 2x^4 × x.\nAnswer: 6x^7\n(b) Given that 2^n × 2^4 = 2^7, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -9267,7 +9267,7 @@
       },
       {
         "id": "POW-9.04/f67-01.2",
-        "prompt": "(a) Answer: 9x^8\n(b) Given that 2^n × 2^4 = 2^7, find the value of n.",
+        "prompt": "(a) Simplify 3x^4 × 3x^3 × x.\nAnswer: 9x^8\n(b) Given that 2^n × 2^4 = 2^7, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -9409,7 +9409,7 @@
       },
       {
         "id": "POW-9.04/f73-01.2",
-        "prompt": "(a) Answer: 8y^7\n(b) Given that 2^n × 2^3 = 2^11, find the value of n.",
+        "prompt": "(a) Simplify 4y^2 × 2y^4 × y.\nAnswer: 8y^7\n(b) Given that 2^n × 2^3 = 2^11, find the value of n.",
         "context": null,
         "answer": "8",
         "accepted": [
@@ -9647,7 +9647,7 @@
       },
       {
         "id": "POW-9.04/f81-01.2",
-        "prompt": "(a) Answer: 10x^3\n(b) Find the value of your answer to (a) when x = 2.",
+        "prompt": "(a) Simplify 5x × 2x × x.\nAnswer: 10x^3\n(b) Find the value of your answer to (a) when x = 2.",
         "context": null,
         "answer": "80",
         "accepted": [
@@ -9741,7 +9741,7 @@
       },
       {
         "id": "POW-9.04/f88-01.2",
-        "prompt": "(a) Answer: 12y^9\n(b) Given that 2^n × 2^3 = 2^12, find the value of n.",
+        "prompt": "(a) Simplify 3y^4 × 4y^4 × y.\nAnswer: 12y^9\n(b) Given that 2^n × 2^3 = 2^12, find the value of n.",
         "context": null,
         "answer": "9",
         "accepted": [

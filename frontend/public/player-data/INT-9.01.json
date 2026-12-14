@@ -923,8 +923,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 12 - 10 = 2.",
-          "INT-9.01/s4": "The bigger size was 12 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 12. Above zero: 10. 12 - 10 = 2, so -2.",
+          "INT-9.01/s3": "Below zero: 12. Above zero: 10. 12 - 10 = 2, so -2.",
+          "INT-9.01/s4": "Below zero: 12. Above zero: 10. 12 - 10 = 2, so -2."
         },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
@@ -965,8 +966,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 13 - 6 = 7.",
-          "INT-9.01/s4": "The bigger size was 13 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 13. Above zero: 6. 13 - 6 = 7, so -7.",
+          "INT-9.01/s3": "Below zero: 13. Above zero: 6. 13 - 6 = 7, so -7.",
+          "INT-9.01/s4": "Below zero: 13. Above zero: 6. 13 - 6 = 7, so -7."
         },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
@@ -1005,9 +1007,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-5) into + 5.",
-          "INT-9.01/s3": "You took the sizes away: 5 - 2 = 3.",
-          "INT-9.01/s4": "The bigger size was 5 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 2. Above zero: 5. 5 - 2 = 3, so 3.",
+          "INT-9.01/s3": "Below zero: 2. Above zero: 5. 5 - 2 = 3, so 3.",
+          "INT-9.01/s4": "Below zero: 2. Above zero: 5. 5 - 2 = 3, so 3.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -1048,8 +1051,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 15 - 3 = 12.",
-          "INT-9.01/s4": "The bigger size was 15 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 15. Above zero: 3. 15 - 3 = 12, so -12.",
+          "INT-9.01/s3": "Below zero: 15. Above zero: 3. 15 - 3 = 12, so -12.",
+          "INT-9.01/s4": "Below zero: 15. Above zero: 3. 15 - 3 = 12, so -12."
         },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
@@ -1090,9 +1094,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 9 + 7 = 16.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 9 + 7 = 16, so -16.",
+          "INT-9.01/s3": "Both are below zero: 9 + 7 = 16, so -16.",
+          "INT-9.01/s4": "Both are below zero: 9 + 7 = 16, so -16."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -1131,10 +1135,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-11) into + 11.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 11 = 16.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 5 + 11 = 16, so 16.",
+          "INT-9.01/s3": "Both are above zero: 5 + 11 = 16, so 16.",
+          "INT-9.01/s4": "Both are above zero: 5 + 11 = 16, so 16.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-11) is + 11."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -1175,9 +1179,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 9 + 9 = 18.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 9 + 9 = 18, so -18.",
+          "INT-9.01/s3": "Both are below zero: 9 + 9 = 18, so -18.",
+          "INT-9.01/s4": "Both are below zero: 9 + 9 = 18, so -18."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -1218,8 +1222,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 11 - 3 = 8.",
-          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 11. Above zero: 3. 11 - 3 = 8, so -8.",
+          "INT-9.01/s3": "Below zero: 11. Above zero: 3. 11 - 3 = 8, so -8.",
+          "INT-9.01/s4": "Below zero: 11. Above zero: 3. 11 - 3 = 8, so -8."
         },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
@@ -1260,8 +1265,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 9 - 3 = 6.",
-          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 9. Above zero: 3. 9 - 3 = 6, so -6.",
+          "INT-9.01/s3": "Below zero: 9. Above zero: 3. 9 - 3 = 6, so -6.",
+          "INT-9.01/s4": "Below zero: 9. Above zero: 3. 9 - 3 = 6, so -6."
         },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
@@ -1300,9 +1306,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s3": "You took the sizes away: 7 - 5 = 2.",
-          "INT-9.01/s4": "The bigger size was 7 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 5. Above zero: 7. 7 - 5 = 2, so 2.",
+          "INT-9.01/s3": "Below zero: 5. Above zero: 7. 7 - 5 = 2, so 2.",
+          "INT-9.01/s4": "Below zero: 5. Above zero: 7. 7 - 5 = 2, so 2.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -1341,9 +1348,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s3": "You took the sizes away: 8 - 4 = 4.",
-          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 4. Above zero: 8. 8 - 4 = 4, so 4.",
+          "INT-9.01/s3": "Below zero: 4. Above zero: 8. 8 - 4 = 4, so 4.",
+          "INT-9.01/s4": "Below zero: 4. Above zero: 8. 8 - 4 = 4, so 4.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -1382,10 +1390,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 7 = 11.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 4 + 7 = 11, so 11.",
+          "INT-9.01/s3": "Both are above zero: 4 + 7 = 11, so 11.",
+          "INT-9.01/s4": "Both are above zero: 4 + 7 = 11, so 11.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -1426,9 +1434,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 9 = 17.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 8 + 9 = 17, so -17.",
+          "INT-9.01/s3": "Both are below zero: 8 + 9 = 17, so -17.",
+          "INT-9.01/s4": "Both are below zero: 8 + 9 = 17, so -17."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -1469,8 +1477,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 6 - 2 = 4.",
-          "INT-9.01/s4": "The bigger size was 6 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 6. Above zero: 2. 6 - 2 = 4, so -4.",
+          "INT-9.01/s3": "Below zero: 6. Above zero: 2. 6 - 2 = 4, so -4.",
+          "INT-9.01/s4": "Below zero: 6. Above zero: 2. 6 - 2 = 4, so -4."
         },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
@@ -1509,10 +1518,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-11) into + 11.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 11 = 17.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 6 + 11 = 17, so 17.",
+          "INT-9.01/s3": "Both are above zero: 6 + 11 = 17, so 17.",
+          "INT-9.01/s4": "Both are above zero: 6 + 11 = 17, so 17.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-11) is + 11."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -1553,8 +1562,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 7 - 5 = 2.",
-          "INT-9.01/s4": "The bigger size was 7 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 7. Above zero: 5. 7 - 5 = 2, so -2.",
+          "INT-9.01/s3": "Below zero: 7. Above zero: 5. 7 - 5 = 2, so -2.",
+          "INT-9.01/s4": "Below zero: 7. Above zero: 5. 7 - 5 = 2, so -2."
         },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
@@ -1595,9 +1605,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 4 = 7.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 3 + 4 = 7, so -7.",
+          "INT-9.01/s3": "Both are below zero: 3 + 4 = 7, so -7.",
+          "INT-9.01/s4": "Both are below zero: 3 + 4 = 7, so -7."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -1636,10 +1646,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-11) into + 11.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 11 = 13.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 2 + 11 = 13, so 13.",
+          "INT-9.01/s3": "Both are above zero: 2 + 11 = 13, so 13.",
+          "INT-9.01/s4": "Both are above zero: 2 + 11 = 13, so 13.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-11) is + 11."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -1680,9 +1690,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 5 = 13.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 8 + 5 = 13, so -13.",
+          "INT-9.01/s3": "Both are below zero: 8 + 5 = 13, so -13.",
+          "INT-9.01/s4": "Both are below zero: 8 + 5 = 13, so -13."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -1721,9 +1731,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s3": "You took the sizes away: 8 - 3 = 5.",
-          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 3. Above zero: 8. 8 - 3 = 5, so 5.",
+          "INT-9.01/s3": "Below zero: 3. Above zero: 8. 8 - 3 = 5, so 5.",
+          "INT-9.01/s4": "Below zero: 3. Above zero: 8. 8 - 3 = 5, so 5.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -1762,9 +1773,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-5) into + 5.",
-          "INT-9.01/s3": "You took the sizes away: 5 - 4 = 1.",
-          "INT-9.01/s4": "The bigger size was 5 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 4. Above zero: 5. 5 - 4 = 1, so 1.",
+          "INT-9.01/s3": "Below zero: 4. Above zero: 5. 5 - 4 = 1, so 1.",
+          "INT-9.01/s4": "Below zero: 4. Above zero: 5. 5 - 4 = 1, so 1.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -1803,9 +1815,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s3": "You took the sizes away: 8 - 2 = 6.",
-          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 2. Above zero: 8. 8 - 2 = 6, so 6.",
+          "INT-9.01/s3": "Below zero: 2. Above zero: 8. 8 - 2 = 6, so 6.",
+          "INT-9.01/s4": "Below zero: 2. Above zero: 8. 8 - 2 = 6, so 6.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -1846,9 +1859,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 6 = 11.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 5 + 6 = 11, so -11.",
+          "INT-9.01/s3": "Both are below zero: 5 + 6 = 11, so -11.",
+          "INT-9.01/s4": "Both are below zero: 5 + 6 = 11, so -11."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -1889,9 +1902,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 9 = 15.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 6 + 9 = 15, so -15.",
+          "INT-9.01/s3": "Both are below zero: 6 + 9 = 15, so -15.",
+          "INT-9.01/s4": "Both are below zero: 6 + 9 = 15, so -15."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -1930,10 +1943,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-11) into + 11.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 11 = 14.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 3 + 11 = 14, so 14.",
+          "INT-9.01/s3": "Both are above zero: 3 + 11 = 14, so 14.",
+          "INT-9.01/s4": "Both are above zero: 3 + 11 = 14, so 14.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-11) is + 11."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -1972,9 +1985,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-9) into + 9.",
-          "INT-9.01/s3": "You took the sizes away: 9 - 2 = 7.",
-          "INT-9.01/s4": "The bigger size was 9 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 2. Above zero: 9. 9 - 2 = 7, so 7.",
+          "INT-9.01/s3": "Below zero: 2. Above zero: 9. 9 - 2 = 7, so 7.",
+          "INT-9.01/s4": "Below zero: 2. Above zero: 9. 9 - 2 = 7, so 7.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -2015,9 +2029,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 4 = 10.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 6 + 4 = 10, so -10.",
+          "INT-9.01/s3": "Both are below zero: 6 + 4 = 10, so -10.",
+          "INT-9.01/s4": "Both are below zero: 6 + 4 = 10, so -10."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -2058,8 +2072,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 10 - 3 = 7.",
-          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 10. Above zero: 3. 10 - 3 = 7, so -7.",
+          "INT-9.01/s3": "Below zero: 10. Above zero: 3. 10 - 3 = 7, so -7.",
+          "INT-9.01/s4": "Below zero: 10. Above zero: 3. 10 - 3 = 7, so -7."
         },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
@@ -2100,9 +2115,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 7 = 15.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 8 + 7 = 15, so -15.",
+          "INT-9.01/s3": "Both are below zero: 8 + 7 = 15, so -15.",
+          "INT-9.01/s4": "Both are below zero: 8 + 7 = 15, so -15."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -2143,8 +2158,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 12 - 5 = 7.",
-          "INT-9.01/s4": "The bigger size was 12 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 12. Above zero: 5. 12 - 5 = 7, so -7.",
+          "INT-9.01/s3": "Below zero: 12. Above zero: 5. 12 - 5 = 7, so -7.",
+          "INT-9.01/s4": "Below zero: 12. Above zero: 5. 12 - 5 = 7, so -7."
         },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
@@ -2183,9 +2199,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s3": "You took the sizes away: 7 - 4 = 3.",
-          "INT-9.01/s4": "The bigger size was 7 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 4. Above zero: 7. 7 - 4 = 3, so 3.",
+          "INT-9.01/s3": "Below zero: 4. Above zero: 7. 7 - 4 = 3, so 3.",
+          "INT-9.01/s4": "Below zero: 4. Above zero: 7. 7 - 4 = 3, so 3.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -2224,9 +2241,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-9) into + 9.",
-          "INT-9.01/s3": "You took the sizes away: 9 - 5 = 4.",
-          "INT-9.01/s4": "The bigger size was 9 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 5. Above zero: 9. 9 - 5 = 4, so 4.",
+          "INT-9.01/s3": "Below zero: 5. Above zero: 9. 9 - 5 = 4, so 4.",
+          "INT-9.01/s4": "Below zero: 5. Above zero: 9. 9 - 5 = 4, so 4.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -2267,9 +2285,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 4 = 12.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 8 + 4 = 12, so -12.",
+          "INT-9.01/s3": "Both are below zero: 8 + 4 = 12, so -12.",
+          "INT-9.01/s4": "Both are below zero: 8 + 4 = 12, so -12."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -2308,9 +2326,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-9) into + 9.",
-          "INT-9.01/s3": "You took the sizes away: 9 - 6 = 3.",
-          "INT-9.01/s4": "The bigger size was 9 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 6. Above zero: 9. 9 - 6 = 3, so 3.",
+          "INT-9.01/s3": "Below zero: 6. Above zero: 9. 9 - 6 = 3, so 3.",
+          "INT-9.01/s4": "Below zero: 6. Above zero: 9. 9 - 6 = 3, so 3.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -2349,9 +2368,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-6) into + 6.",
-          "INT-9.01/s3": "You took the sizes away: 6 - 4 = 2.",
-          "INT-9.01/s4": "The bigger size was 6 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 4. Above zero: 6. 6 - 4 = 2, so 2.",
+          "INT-9.01/s3": "Below zero: 4. Above zero: 6. 6 - 4 = 2, so 2.",
+          "INT-9.01/s4": "Below zero: 4. Above zero: 6. 6 - 4 = 2, so 2.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -2392,9 +2412,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 2 = 6.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 4 + 2 = 6, so -6.",
+          "INT-9.01/s3": "Both are below zero: 4 + 2 = 6, so -6.",
+          "INT-9.01/s4": "Both are below zero: 4 + 2 = 6, so -6."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -2435,8 +2455,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 11 - 9 = 2.",
-          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 11. Above zero: 9. 11 - 9 = 2, so -2.",
+          "INT-9.01/s3": "Below zero: 11. Above zero: 9. 11 - 9 = 2, so -2.",
+          "INT-9.01/s4": "Below zero: 11. Above zero: 9. 11 - 9 = 2, so -2."
         },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
@@ -2475,10 +2496,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-6) into + 6.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 6 = 11.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 5 + 6 = 11, so 11.",
+          "INT-9.01/s3": "Both are above zero: 5 + 6 = 11, so 11.",
+          "INT-9.01/s4": "Both are above zero: 5 + 6 = 11, so 11.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -2519,8 +2540,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 10 - 7 = 3.",
-          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 10. Above zero: 7. 10 - 7 = 3, so -3.",
+          "INT-9.01/s3": "Below zero: 10. Above zero: 7. 10 - 7 = 3, so -3.",
+          "INT-9.01/s4": "Below zero: 10. Above zero: 7. 10 - 7 = 3, so -3."
         },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
@@ -2559,9 +2581,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s3": "You took the sizes away: 7 - 6 = 1.",
-          "INT-9.01/s4": "The bigger size was 7 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 6. Above zero: 7. 7 - 6 = 1, so 1.",
+          "INT-9.01/s3": "Below zero: 6. Above zero: 7. 7 - 6 = 1, so 1.",
+          "INT-9.01/s4": "Below zero: 6. Above zero: 7. 7 - 6 = 1, so 1.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -2602,9 +2625,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 3 = 9.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 6 + 3 = 9, so -9.",
+          "INT-9.01/s3": "Both are below zero: 6 + 3 = 9, so -9.",
+          "INT-9.01/s4": "Both are below zero: 6 + 3 = 9, so -9."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -2643,10 +2666,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 8 = 13.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 5 + 8 = 13, so 13.",
+          "INT-9.01/s3": "Both are above zero: 5 + 8 = 13, so 13.",
+          "INT-9.01/s4": "Both are above zero: 5 + 8 = 13, so 13.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -2685,10 +2708,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-12) into + 12.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 12 = 15.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 3 + 12 = 15, so 15.",
+          "INT-9.01/s3": "Both are above zero: 3 + 12 = 15, so 15.",
+          "INT-9.01/s4": "Both are above zero: 3 + 12 = 15, so 15.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-12) is + 12."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -2727,9 +2750,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-6) into + 6.",
-          "INT-9.01/s3": "You took the sizes away: 6 - 3 = 3.",
-          "INT-9.01/s4": "The bigger size was 6 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 3. Above zero: 6. 6 - 3 = 3, so 3.",
+          "INT-9.01/s3": "Below zero: 3. Above zero: 6. 6 - 3 = 3, so 3.",
+          "INT-9.01/s4": "Below zero: 3. Above zero: 6. 6 - 3 = 3, so 3.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -2768,10 +2792,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 7 = 10.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 3 + 7 = 10, so 10.",
+          "INT-9.01/s3": "Both are above zero: 3 + 7 = 10, so 10.",
+          "INT-9.01/s4": "Both are above zero: 3 + 7 = 10, so 10.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -2810,10 +2834,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-12) into + 12.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 12 = 17.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 5 + 12 = 17, so 17.",
+          "INT-9.01/s3": "Both are above zero: 5 + 12 = 17, so 17.",
+          "INT-9.01/s4": "Both are above zero: 5 + 12 = 17, so 17.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-12) is + 12."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -2852,9 +2876,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-4) into + 4.",
-          "INT-9.01/s3": "You took the sizes away: 4 - 2 = 2.",
-          "INT-9.01/s4": "The bigger size was 4 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 2. Above zero: 4. 4 - 2 = 2, so 2.",
+          "INT-9.01/s3": "Below zero: 2. Above zero: 4. 4 - 2 = 2, so 2.",
+          "INT-9.01/s4": "Below zero: 2. Above zero: 4. 4 - 2 = 2, so 2.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-4) is + 4."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -2893,9 +2918,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s3": "You took the sizes away: 8 - 6 = 2.",
-          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 6. Above zero: 8. 8 - 6 = 2, so 2.",
+          "INT-9.01/s3": "Below zero: 6. Above zero: 8. 8 - 6 = 2, so 2.",
+          "INT-9.01/s4": "Below zero: 6. Above zero: 8. 8 - 6 = 2, so 2.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -2936,9 +2962,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 9 = 13.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 4 + 9 = 13, so -13.",
+          "INT-9.01/s3": "Both are below zero: 4 + 9 = 13, so -13.",
+          "INT-9.01/s4": "Both are below zero: 4 + 9 = 13, so -13."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -2977,10 +3003,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-12) into + 12.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 12 = 16.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 4 + 12 = 16, so 16.",
+          "INT-9.01/s3": "Both are above zero: 4 + 12 = 16, so 16.",
+          "INT-9.01/s4": "Both are above zero: 4 + 12 = 16, so 16.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-12) is + 12."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -3019,9 +3045,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s3": "You took the sizes away: 7 - 3 = 4.",
-          "INT-9.01/s4": "The bigger size was 7 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 3. Above zero: 7. 7 - 3 = 4, so 4.",
+          "INT-9.01/s3": "Below zero: 3. Above zero: 7. 7 - 3 = 4, so 4.",
+          "INT-9.01/s4": "Below zero: 3. Above zero: 7. 7 - 3 = 4, so 4.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -3062,8 +3089,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 15 - 11 = 4.",
-          "INT-9.01/s4": "The bigger size was 15 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 15. Above zero: 11. 15 - 11 = 4, so -4.",
+          "INT-9.01/s3": "Below zero: 15. Above zero: 11. 15 - 11 = 4, so -4.",
+          "INT-9.01/s4": "Below zero: 15. Above zero: 11. 15 - 11 = 4, so -4."
         },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
@@ -3104,9 +3132,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 9 + 5 = 14.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 9 + 5 = 14, so -14.",
+          "INT-9.01/s3": "Both are below zero: 9 + 5 = 14, so -14.",
+          "INT-9.01/s4": "Both are below zero: 9 + 5 = 14, so -14."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -3145,10 +3173,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-9) into + 9.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 9 = 13.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 4 + 9 = 13, so 13.",
+          "INT-9.01/s3": "Both are above zero: 4 + 9 = 13, so 13.",
+          "INT-9.01/s4": "Both are above zero: 4 + 9 = 13, so 13.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -3189,8 +3217,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 8 - 6 = 2.",
-          "INT-9.01/s4": "The bigger size was 8 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 8. Above zero: 6. 8 - 6 = 2, so -2.",
+          "INT-9.01/s3": "Below zero: 8. Above zero: 6. 8 - 6 = 2, so -2.",
+          "INT-9.01/s4": "Below zero: 8. Above zero: 6. 8 - 6 = 2, so -2."
         },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
@@ -3229,10 +3258,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 8 = 10.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 2 + 8 = 10, so 10.",
+          "INT-9.01/s3": "Both are above zero: 2 + 8 = 10, so 10.",
+          "INT-9.01/s4": "Both are above zero: 2 + 8 = 10, so 10.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -3271,10 +3300,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-10) into + 10.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 10 = 14.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 4 + 10 = 14, so 14.",
+          "INT-9.01/s3": "Both are above zero: 4 + 10 = 14, so 14.",
+          "INT-9.01/s4": "Both are above zero: 4 + 10 = 14, so 14.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-10) is + 10."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
@@ -3315,9 +3344,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-3) into + 3.",
-          "INT-9.01/s3": "You took the sizes away: 5 - 3 = 2.",
-          "INT-9.01/s4": "The bigger size was 5 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 5. Above zero: 3. 5 - 3 = 2, so -2.",
+          "INT-9.01/s3": "Below zero: 5. Above zero: 3. 5 - 3 = 2, so -2.",
+          "INT-9.01/s4": "Below zero: 5. Above zero: 3. 5 - 3 = 2, so -2.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
@@ -3366,9 +3396,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 9 + 3 = 12.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 9 + 3 = 12, so -12.",
+          "INT-9.01/s3": "Both are below zero: 9 + 3 = 12, so -12.",
+          "INT-9.01/s4": "Both are below zero: 9 + 3 = 12, so -12."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -3409,9 +3439,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 4 = 8.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 4 + 4 = 8, so -8.",
+          "INT-9.01/s3": "Both are below zero: 4 + 4 = 8, so -8.",
+          "INT-9.01/s4": "Both are below zero: 4 + 4 = 8, so -8."
         },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
@@ -3452,10 +3482,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 7 = 15.",
-          "INT-9.01/s3": "You took the sizes away: 15 - 10 = 5.",
-          "INT-9.01/s4": "The bigger size was 15 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 10. Above zero: 8 + 7 = 15. 15 - 10 = 5, so 5.",
+          "INT-9.01/s3": "Below zero: 10. Above zero: 8 + 7 = 15. 15 - 10 = 5, so 5.",
+          "INT-9.01/s4": "Below zero: 10. Above zero: 8 + 7 = 15. 15 - 10 = 5, so 5.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
@@ -3505,9 +3535,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 3 = 5.",
-          "INT-9.01/s3": "You took the sizes away: 7 - 5 = 2.",
-          "INT-9.01/s4": "The bigger size was 7 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 7. Above zero: 2 + 3 = 5. 7 - 5 = 2, so -2.",
+          "INT-9.01/s3": "Below zero: 7. Above zero: 2 + 3 = 5. 7 - 5 = 2, so -2.",
+          "INT-9.01/s4": "Below zero: 7. Above zero: 2 + 3 = 5. 7 - 5 = 2, so -2."
         },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
@@ -3549,9 +3579,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 5 = 12.",
-          "INT-9.01/s3": "You took the sizes away: 12 - 3 = 9.",
-          "INT-9.01/s4": "The bigger size was 12 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 7 + 5 = 12. Above zero: 3. 12 - 3 = 9, so -9.",
+          "INT-9.01/s3": "Below zero: 7 + 5 = 12. Above zero: 3. 12 - 3 = 9, so -9.",
+          "INT-9.01/s4": "Below zero: 7 + 5 = 12. Above zero: 3. 12 - 3 = 9, so -9."
         },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
@@ -3593,9 +3623,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 9 = 17.",
-          "INT-9.01/s3": "You took the sizes away: 17 - 5 = 12.",
-          "INT-9.01/s4": "The bigger size was 17 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 8 + 9 = 17. Above zero: 5. 17 - 5 = 12, so -12.",
+          "INT-9.01/s3": "Below zero: 8 + 9 = 17. Above zero: 5. 17 - 5 = 12, so -12.",
+          "INT-9.01/s4": "Below zero: 8 + 9 = 17. Above zero: 5. 17 - 5 = 12, so -12."
         },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
@@ -3637,10 +3667,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-2) into + 2.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 2 = 4.",
-          "INT-9.01/s3": "You took the sizes away: 10 - 4 = 6.",
-          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 10. Above zero: 2 + 2 = 4. 10 - 4 = 6, so -6.",
+          "INT-9.01/s3": "Below zero: 10. Above zero: 2 + 2 = 4. 10 - 4 = 6, so -6.",
+          "INT-9.01/s4": "Below zero: 10. Above zero: 2 + 2 = 4. 10 - 4 = 6, so -6.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
@@ -3690,10 +3720,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-18) into + 18.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 21 + 29 = 50.",
-          "INT-9.01/s3": "You took the sizes away: 50 - 18 = 32.",
-          "INT-9.01/s4": "The bigger size was 50 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 21 + 29 = 50. Above zero: 18. 50 - 18 = 32, so -32.",
+          "INT-9.01/s3": "Below zero: 21 + 29 = 50. Above zero: 18. 50 - 18 = 32, so -32.",
+          "INT-9.01/s4": "Below zero: 21 + 29 = 50. Above zero: 18. 50 - 18 = 32, so -32.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-18) is + 18."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -3748,9 +3778,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 1 = 5.",
-          "INT-9.01/s3": "You took the sizes away: 6 - 5 = 1.",
-          "INT-9.01/s4": "The bigger size was 6 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 6. Above zero: 4 + 1 = 5. 6 - 5 = 1, so -1.",
+          "INT-9.01/s3": "Below zero: 6. Above zero: 4 + 1 = 5. 6 - 5 = 1, so -1.",
+          "INT-9.01/s4": "Below zero: 6. Above zero: 4 + 1 = 5. 6 - 5 = 1, so -1."
         },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
@@ -3792,9 +3822,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 9 + 2 = 11.",
-          "INT-9.01/s3": "You took the sizes away: 11 - 4 = 7.",
-          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 9 + 2 = 11. Above zero: 4. 11 - 4 = 7, so -7.",
+          "INT-9.01/s3": "Below zero: 9 + 2 = 11. Above zero: 4. 11 - 4 = 7, so -7.",
+          "INT-9.01/s4": "Below zero: 9 + 2 = 11. Above zero: 4. 11 - 4 = 7, so -7."
         },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
@@ -3836,10 +3866,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-16) into + 16.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 26 + 47 = 73.",
-          "INT-9.01/s3": "You took the sizes away: 73 - 16 = 57.",
-          "INT-9.01/s4": "The bigger size was 73 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 26 + 47 = 73. Above zero: 16. 73 - 16 = 57, so -57.",
+          "INT-9.01/s3": "Below zero: 26 + 47 = 73. Above zero: 16. 73 - 16 = 57, so -57.",
+          "INT-9.01/s4": "Below zero: 26 + 47 = 73. Above zero: 16. 73 - 16 = 57, so -57.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-16) is + 16."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -3894,9 +3924,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-3) into + 3.",
-          "INT-9.01/s3": "You took the sizes away: 18 - 3 = 15.",
-          "INT-9.01/s4": "The bigger size was 18 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 18. Above zero: 3. 18 - 3 = 15, so -15.",
+          "INT-9.01/s3": "Below zero: 18. Above zero: 3. 18 - 3 = 15, so -15.",
+          "INT-9.01/s4": "Below zero: 18. Above zero: 3. 18 - 3 = 15, so -15.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
@@ -3945,9 +3976,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-3) into + 3.",
-          "INT-9.01/s3": "You took the sizes away: 15 - 3 = 12.",
-          "INT-9.01/s4": "The bigger size was 15 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 15. Above zero: 3. 15 - 3 = 12, so -12.",
+          "INT-9.01/s3": "Below zero: 15. Above zero: 3. 15 - 3 = 12, so -12.",
+          "INT-9.01/s4": "Below zero: 15. Above zero: 3. 15 - 3 = 12, so -12.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
@@ -3996,9 +4028,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 11 + 2 = 13.",
-          "INT-9.01/s3": "You took the sizes away: 13 - 6 = 7.",
-          "INT-9.01/s4": "The bigger size was 13 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 11 + 2 = 13. Above zero: 6. 13 - 6 = 7, so -7.",
+          "INT-9.01/s3": "Below zero: 11 + 2 = 13. Above zero: 6. 13 - 6 = 7, so -7.",
+          "INT-9.01/s4": "Below zero: 11 + 2 = 13. Above zero: 6. 13 - 6 = 7, so -7."
         },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
@@ -4038,10 +4070,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 7 = 10.",
-          "INT-9.01/s3": "You took the sizes away: 10 - 8 = 2.",
-          "INT-9.01/s4": "The bigger size was 10 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 8. Above zero: 3 + 7 = 10. 10 - 8 = 2, so 2.",
+          "INT-9.01/s3": "Below zero: 8. Above zero: 3 + 7 = 10. 10 - 8 = 2, so 2.",
+          "INT-9.01/s4": "Below zero: 8. Above zero: 3 + 7 = 10. 10 - 8 = 2, so 2.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
@@ -4091,9 +4123,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 1 = 6.",
-          "INT-9.01/s3": "You took the sizes away: 7 - 6 = 1.",
-          "INT-9.01/s4": "The bigger size was 7 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 7. Above zero: 5 + 1 = 6. 7 - 6 = 1, so -1.",
+          "INT-9.01/s3": "Below zero: 7. Above zero: 5 + 1 = 6. 7 - 6 = 1, so -1.",
+          "INT-9.01/s4": "Below zero: 7. Above zero: 5 + 1 = 6. 7 - 6 = 1, so -1."
         },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
@@ -4135,9 +4167,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-6) into + 6.",
-          "INT-9.01/s3": "You took the sizes away: 20 - 6 = 14.",
-          "INT-9.01/s4": "The bigger size was 20 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 20. Above zero: 6. 20 - 6 = 14, so -14.",
+          "INT-9.01/s3": "Below zero: 20. Above zero: 6. 20 - 6 = 14, so -14.",
+          "INT-9.01/s4": "Below zero: 20. Above zero: 6. 20 - 6 = 14, so -14.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
@@ -4186,9 +4219,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 1 = 5.",
-          "INT-9.01/s3": "You took the sizes away: 7 - 5 = 2.",
-          "INT-9.01/s4": "The bigger size was 7 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 7. Above zero: 4 + 1 = 5. 7 - 5 = 2, so -2.",
+          "INT-9.01/s3": "Below zero: 7. Above zero: 4 + 1 = 5. 7 - 5 = 2, so -2.",
+          "INT-9.01/s4": "Below zero: 7. Above zero: 4 + 1 = 5. 7 - 5 = 2, so -2."
         },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
@@ -4230,9 +4263,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 1 = 4.",
-          "INT-9.01/s3": "You took the sizes away: 8 - 4 = 4.",
-          "INT-9.01/s4": "The bigger size was 8 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 8. Above zero: 3 + 1 = 4. 8 - 4 = 4, so -4.",
+          "INT-9.01/s3": "Below zero: 8. Above zero: 3 + 1 = 4. 8 - 4 = 4, so -4.",
+          "INT-9.01/s4": "Below zero: 8. Above zero: 3 + 1 = 4. 8 - 4 = 4, so -4."
         },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
@@ -4274,10 +4307,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-9) into + 9.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 29 + 41 = 70.",
-          "INT-9.01/s3": "You took the sizes away: 70 - 9 = 61.",
-          "INT-9.01/s4": "The bigger size was 70 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 29 + 41 = 70. Above zero: 9. 70 - 9 = 61, so -61.",
+          "INT-9.01/s3": "Below zero: 29 + 41 = 70. Above zero: 9. 70 - 9 = 61, so -61.",
+          "INT-9.01/s4": "Below zero: 29 + 41 = 70. Above zero: 9. 70 - 9 = 61, so -61.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -4332,10 +4365,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-18) into + 18.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 25 + 29 = 54.",
-          "INT-9.01/s3": "You took the sizes away: 54 - 18 = 36.",
-          "INT-9.01/s4": "The bigger size was 54 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 25 + 29 = 54. Above zero: 18. 54 - 18 = 36, so -36.",
+          "INT-9.01/s3": "Below zero: 25 + 29 = 54. Above zero: 18. 54 - 18 = 36, so -36.",
+          "INT-9.01/s4": "Below zero: 25 + 29 = 54. Above zero: 18. 54 - 18 = 36, so -36.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-18) is + 18."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -4390,9 +4423,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7.",
-          "INT-9.01/s3": "You took the sizes away: 8 - 7 = 1.",
-          "INT-9.01/s4": "The bigger size was 8 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 8. Above zero: 4 + 3 = 7. 8 - 7 = 1, so -1.",
+          "INT-9.01/s3": "Below zero: 8. Above zero: 4 + 3 = 7. 8 - 7 = 1, so -1.",
+          "INT-9.01/s4": "Below zero: 8. Above zero: 4 + 3 = 7. 8 - 7 = 1, so -1."
         },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
@@ -4434,9 +4467,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 1 = 3.",
-          "INT-9.01/s3": "You took the sizes away: 4 - 3 = 1.",
-          "INT-9.01/s4": "The bigger size was 4 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 4. Above zero: 2 + 1 = 3. 4 - 3 = 1, so -1.",
+          "INT-9.01/s3": "Below zero: 4. Above zero: 2 + 1 = 3. 4 - 3 = 1, so -1.",
+          "INT-9.01/s4": "Below zero: 4. Above zero: 2 + 1 = 3. 4 - 3 = 1, so -1."
         },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
@@ -4476,10 +4509,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-6) into + 6.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 6 = 8.",
-          "INT-9.01/s3": "You took the sizes away: 8 - 7 = 1.",
-          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 7. Above zero: 2 + 6 = 8. 8 - 7 = 1, so 1.",
+          "INT-9.01/s3": "Below zero: 7. Above zero: 2 + 6 = 8. 8 - 7 = 1, so 1.",
+          "INT-9.01/s4": "Below zero: 7. Above zero: 2 + 6 = 8. 8 - 7 = 1, so 1.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
@@ -4527,10 +4560,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 8 = 16.",
-          "INT-9.01/s3": "You took the sizes away: 16 - 12 = 4.",
-          "INT-9.01/s4": "The bigger size was 16 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 12. Above zero: 8 + 8 = 16. 16 - 12 = 4, so 4.",
+          "INT-9.01/s3": "Below zero: 12. Above zero: 8 + 8 = 16. 16 - 12 = 4, so 4.",
+          "INT-9.01/s4": "Below zero: 12. Above zero: 8 + 8 = 16. 16 - 12 = 4, so 4.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
@@ -4580,10 +4613,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-12) into + 12.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 38 + 55 = 93.",
-          "INT-9.01/s3": "You took the sizes away: 93 - 12 = 81.",
-          "INT-9.01/s4": "The bigger size was 93 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 38 + 55 = 93. Above zero: 12. 93 - 12 = 81, so -81.",
+          "INT-9.01/s3": "Below zero: 38 + 55 = 93. Above zero: 12. 93 - 12 = 81, so -81.",
+          "INT-9.01/s4": "Below zero: 38 + 55 = 93. Above zero: 12. 93 - 12 = 81, so -81.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-12) is + 12."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -4638,10 +4671,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 45 + 54 = 99.",
-          "INT-9.01/s3": "You took the sizes away: 99 - 8 = 91.",
-          "INT-9.01/s4": "The bigger size was 99 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 45 + 54 = 99. Above zero: 8. 99 - 8 = 91, so -91.",
+          "INT-9.01/s3": "Below zero: 45 + 54 = 99. Above zero: 8. 99 - 8 = 91, so -91.",
+          "INT-9.01/s4": "Below zero: 45 + 54 = 99. Above zero: 8. 99 - 8 = 91, so -91.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -4696,9 +4729,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 9 = 15.",
-          "INT-9.01/s3": "You took the sizes away: 15 - 3 = 12.",
-          "INT-9.01/s4": "The bigger size was 15 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 6 + 9 = 15. Above zero: 3. 15 - 3 = 12, so -12.",
+          "INT-9.01/s3": "Below zero: 6 + 9 = 15. Above zero: 3. 15 - 3 = 12, so -12.",
+          "INT-9.01/s4": "Below zero: 6 + 9 = 15. Above zero: 3. 15 - 3 = 12, so -12."
         },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
@@ -4740,9 +4773,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-9) into + 9.",
-          "INT-9.01/s3": "You took the sizes away: 16 - 9 = 7.",
-          "INT-9.01/s4": "The bigger size was 16 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 16. Above zero: 9. 16 - 9 = 7, so -7.",
+          "INT-9.01/s3": "Below zero: 16. Above zero: 9. 16 - 9 = 7, so -7.",
+          "INT-9.01/s4": "Below zero: 16. Above zero: 9. 16 - 9 = 7, so -7.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
@@ -4791,10 +4825,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-9) into + 9.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 27 + 17 = 44.",
-          "INT-9.01/s3": "You took the sizes away: 44 - 9 = 35.",
-          "INT-9.01/s4": "The bigger size was 44 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 27 + 17 = 44. Above zero: 9. 44 - 9 = 35, so -35.",
+          "INT-9.01/s3": "Below zero: 27 + 17 = 44. Above zero: 9. 44 - 9 = 35, so -35.",
+          "INT-9.01/s4": "Below zero: 27 + 17 = 44. Above zero: 9. 44 - 9 = 35, so -35.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -4849,10 +4883,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 45 + 63 = 108.",
-          "INT-9.01/s3": "You took the sizes away: 108 - 8 = 100.",
-          "INT-9.01/s4": "The bigger size was 108 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 45 + 63 = 108. Above zero: 8. 108 - 8 = 100, so -100.",
+          "INT-9.01/s3": "Below zero: 45 + 63 = 108. Above zero: 8. 108 - 8 = 100, so -100.",
+          "INT-9.01/s4": "Below zero: 45 + 63 = 108. Above zero: 8. 108 - 8 = 100, so -100.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -4907,9 +4941,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-5) into + 5.",
-          "INT-9.01/s3": "You took the sizes away: 10 - 5 = 5.",
-          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 10. Above zero: 5. 10 - 5 = 5, so -5.",
+          "INT-9.01/s3": "Below zero: 10. Above zero: 5. 10 - 5 = 5, so -5.",
+          "INT-9.01/s4": "Below zero: 10. Above zero: 5. 10 - 5 = 5, so -5.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
@@ -4956,10 +4991,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-5) into + 5.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 5 = 10.",
-          "INT-9.01/s3": "You took the sizes away: 10 - 9 = 1.",
-          "INT-9.01/s4": "The bigger size was 10 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 9. Above zero: 5 + 5 = 10. 10 - 9 = 1, so 1.",
+          "INT-9.01/s3": "Below zero: 9. Above zero: 5 + 5 = 10. 10 - 9 = 1, so 1.",
+          "INT-9.01/s4": "Below zero: 9. Above zero: 5 + 5 = 10. 10 - 9 = 1, so 1.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
@@ -5009,10 +5044,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 44 + 45 = 89.",
-          "INT-9.01/s3": "You took the sizes away: 89 - 7 = 82.",
-          "INT-9.01/s4": "The bigger size was 89 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 44 + 45 = 89. Above zero: 7. 89 - 7 = 82, so -82.",
+          "INT-9.01/s3": "Below zero: 44 + 45 = 89. Above zero: 7. 89 - 7 = 82, so -82.",
+          "INT-9.01/s4": "Below zero: 44 + 45 = 89. Above zero: 7. 89 - 7 = 82, so -82.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -5067,10 +5102,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-18) into + 18.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 39 + 50 = 89.",
-          "INT-9.01/s3": "You took the sizes away: 89 - 18 = 71.",
-          "INT-9.01/s4": "The bigger size was 89 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 39 + 50 = 89. Above zero: 18. 89 - 18 = 71, so -71.",
+          "INT-9.01/s3": "Below zero: 39 + 50 = 89. Above zero: 18. 89 - 18 = 71, so -71.",
+          "INT-9.01/s4": "Below zero: 39 + 50 = 89. Above zero: 18. 89 - 18 = 71, so -71.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-18) is + 18."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -5123,10 +5158,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 7 = 14.",
-          "INT-9.01/s3": "You took the sizes away: 14 - 11 = 3.",
-          "INT-9.01/s4": "The bigger size was 14 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 11. Above zero: 7 + 7 = 14. 14 - 11 = 3, so 3.",
+          "INT-9.01/s3": "Below zero: 11. Above zero: 7 + 7 = 14. 14 - 11 = 3, so 3.",
+          "INT-9.01/s4": "Below zero: 11. Above zero: 7 + 7 = 14. 14 - 11 = 3, so 3.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
@@ -5176,9 +5211,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 12 + 6 = 18.",
-          "INT-9.01/s3": "You took the sizes away: 18 - 10 = 8.",
-          "INT-9.01/s4": "The bigger size was 18 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 12 + 6 = 18. Above zero: 10. 18 - 10 = 8, so -8.",
+          "INT-9.01/s3": "Below zero: 12 + 6 = 18. Above zero: 10. 18 - 10 = 8, so -8.",
+          "INT-9.01/s4": "Below zero: 12 + 6 = 18. Above zero: 10. 18 - 10 = 8, so -8."
         },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
@@ -5220,9 +5255,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 1 = 4.",
-          "INT-9.01/s3": "You took the sizes away: 5 - 4 = 1.",
-          "INT-9.01/s4": "The bigger size was 5 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 5. Above zero: 3 + 1 = 4. 5 - 4 = 1, so -1.",
+          "INT-9.01/s3": "Below zero: 5. Above zero: 3 + 1 = 4. 5 - 4 = 1, so -1.",
+          "INT-9.01/s4": "Below zero: 5. Above zero: 3 + 1 = 4. 5 - 4 = 1, so -1."
         },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
@@ -5264,10 +5299,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-13) into + 13.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 26 + 37 = 63.",
-          "INT-9.01/s3": "You took the sizes away: 63 - 13 = 50.",
-          "INT-9.01/s4": "The bigger size was 63 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 26 + 37 = 63. Above zero: 13. 63 - 13 = 50, so -50.",
+          "INT-9.01/s3": "Below zero: 26 + 37 = 63. Above zero: 13. 63 - 13 = 50, so -50.",
+          "INT-9.01/s4": "Below zero: 26 + 37 = 63. Above zero: 13. 63 - 13 = 50, so -50.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-13) is + 13."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -5322,10 +5357,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-3) into + 3.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7.",
-          "INT-9.01/s3": "You took the sizes away: 8 - 7 = 1.",
-          "INT-9.01/s4": "The bigger size was 8 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 8. Above zero: 4 + 3 = 7. 8 - 7 = 1, so -1.",
+          "INT-9.01/s3": "Below zero: 8. Above zero: 4 + 3 = 7. 8 - 7 = 1, so -1.",
+          "INT-9.01/s4": "Below zero: 8. Above zero: 4 + 3 = 7. 8 - 7 = 1, so -1.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
@@ -5375,9 +5410,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-3) into + 3.",
-          "INT-9.01/s3": "You took the sizes away: 19 - 3 = 16.",
-          "INT-9.01/s4": "The bigger size was 19 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 19. Above zero: 3. 19 - 3 = 16, so -16.",
+          "INT-9.01/s3": "Below zero: 19. Above zero: 3. 19 - 3 = 16, so -16.",
+          "INT-9.01/s4": "Below zero: 19. Above zero: 3. 19 - 3 = 16, so -16.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
@@ -5426,10 +5462,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-16) into + 16.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 34 + 33 = 67.",
-          "INT-9.01/s3": "You took the sizes away: 67 - 16 = 51.",
-          "INT-9.01/s4": "The bigger size was 67 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 34 + 33 = 67. Above zero: 16. 67 - 16 = 51, so -51.",
+          "INT-9.01/s3": "Below zero: 34 + 33 = 67. Above zero: 16. 67 - 16 = 51, so -51.",
+          "INT-9.01/s4": "Below zero: 34 + 33 = 67. Above zero: 16. 67 - 16 = 51, so -51.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-16) is + 16."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -5484,9 +5520,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 2 = 4.",
-          "INT-9.01/s3": "You took the sizes away: 5 - 4 = 1.",
-          "INT-9.01/s4": "The bigger size was 5 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 5. Above zero: 2 + 2 = 4. 5 - 4 = 1, so -1.",
+          "INT-9.01/s3": "Below zero: 5. Above zero: 2 + 2 = 4. 5 - 4 = 1, so -1.",
+          "INT-9.01/s4": "Below zero: 5. Above zero: 2 + 2 = 4. 5 - 4 = 1, so -1."
         },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
@@ -5528,9 +5564,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 12 + 6 = 18.",
-          "INT-9.01/s3": "You took the sizes away: 18 - 7 = 11.",
-          "INT-9.01/s4": "The bigger size was 18 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 12 + 6 = 18. Above zero: 7. 18 - 7 = 11, so -11.",
+          "INT-9.01/s3": "Below zero: 12 + 6 = 18. Above zero: 7. 18 - 7 = 11, so -11.",
+          "INT-9.01/s4": "Below zero: 12 + 6 = 18. Above zero: 7. 18 - 7 = 11, so -11."
         },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
@@ -5572,9 +5608,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 7 = 14.",
-          "INT-9.01/s3": "You took the sizes away: 14 - 3 = 11.",
-          "INT-9.01/s4": "The bigger size was 14 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 7 + 7 = 14. Above zero: 3. 14 - 3 = 11, so -11.",
+          "INT-9.01/s3": "Below zero: 7 + 7 = 14. Above zero: 3. 14 - 3 = 11, so -11.",
+          "INT-9.01/s4": "Below zero: 7 + 7 = 14. Above zero: 3. 14 - 3 = 11, so -11."
         },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
@@ -5614,10 +5650,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-6) into + 6.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 6 = 12.",
-          "INT-9.01/s3": "You took the sizes away: 12 - 8 = 4.",
-          "INT-9.01/s4": "The bigger size was 12 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 8. Above zero: 6 + 6 = 12. 12 - 8 = 4, so 4.",
+          "INT-9.01/s3": "Below zero: 8. Above zero: 6 + 6 = 12. 12 - 8 = 4, so 4.",
+          "INT-9.01/s4": "Below zero: 8. Above zero: 6 + 6 = 12. 12 - 8 = 4, so 4.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
@@ -5667,10 +5703,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-3) into + 3.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7.",
-          "INT-9.01/s3": "You took the sizes away: 11 - 7 = 4.",
-          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 11. Above zero: 4 + 3 = 7. 11 - 7 = 4, so -4.",
+          "INT-9.01/s3": "Below zero: 11. Above zero: 4 + 3 = 7. 11 - 7 = 4, so -4.",
+          "INT-9.01/s4": "Below zero: 11. Above zero: 4 + 3 = 7. 11 - 7 = 4, so -4.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
@@ -5718,10 +5754,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 8 = 12.",
-          "INT-9.01/s3": "You took the sizes away: 12 - 7 = 5.",
-          "INT-9.01/s4": "The bigger size was 12 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 7. Above zero: 4 + 8 = 12. 12 - 7 = 5, so 5.",
+          "INT-9.01/s3": "Below zero: 7. Above zero: 4 + 8 = 12. 12 - 7 = 5, so 5.",
+          "INT-9.01/s4": "Below zero: 7. Above zero: 4 + 8 = 12. 12 - 7 = 5, so 5.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
@@ -5771,10 +5807,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 25 + 29 = 54.",
-          "INT-9.01/s3": "You took the sizes away: 54 - 7 = 47.",
-          "INT-9.01/s4": "The bigger size was 54 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 25 + 29 = 54. Above zero: 7. 54 - 7 = 47, so -47.",
+          "INT-9.01/s3": "Below zero: 25 + 29 = 54. Above zero: 7. 54 - 7 = 47, so -47.",
+          "INT-9.01/s4": "Below zero: 25 + 29 = 54. Above zero: 7. 54 - 7 = 47, so -47.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -5829,9 +5865,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 3 = 5.",
-          "INT-9.01/s3": "You took the sizes away: 9 - 5 = 4.",
-          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 9. Above zero: 2 + 3 = 5. 9 - 5 = 4, so -4.",
+          "INT-9.01/s3": "Below zero: 9. Above zero: 2 + 3 = 5. 9 - 5 = 4, so -4.",
+          "INT-9.01/s4": "Below zero: 9. Above zero: 2 + 3 = 5. 9 - 5 = 4, so -4."
         },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
@@ -5873,9 +5909,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s3": "You took the sizes away: 11 - 7 = 4.",
-          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 11. Above zero: 7. 11 - 7 = 4, so -4.",
+          "INT-9.01/s3": "Below zero: 11. Above zero: 7. 11 - 7 = 4, so -4.",
+          "INT-9.01/s4": "Below zero: 11. Above zero: 7. 11 - 7 = 4, so -4.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
@@ -5924,10 +5961,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 31 + 31 = 62.",
-          "INT-9.01/s3": "You took the sizes away: 62 - 8 = 54.",
-          "INT-9.01/s4": "The bigger size was 62 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 31 + 31 = 62. Above zero: 8. 62 - 8 = 54, so -54.",
+          "INT-9.01/s3": "Below zero: 31 + 31 = 62. Above zero: 8. 62 - 8 = 54, so -54.",
+          "INT-9.01/s4": "Below zero: 31 + 31 = 62. Above zero: 8. 62 - 8 = 54, so -54.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -5982,10 +6019,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-13) into + 13.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 33 + 56 = 89.",
-          "INT-9.01/s3": "You took the sizes away: 89 - 13 = 76.",
-          "INT-9.01/s4": "The bigger size was 89 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 33 + 56 = 89. Above zero: 13. 89 - 13 = 76, so -76.",
+          "INT-9.01/s3": "Below zero: 33 + 56 = 89. Above zero: 13. 89 - 13 = 76, so -76.",
+          "INT-9.01/s4": "Below zero: 33 + 56 = 89. Above zero: 13. 89 - 13 = 76, so -76.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-13) is + 13."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -6040,10 +6077,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-5) into + 5.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 45 + 36 = 81.",
-          "INT-9.01/s3": "You took the sizes away: 81 - 5 = 76.",
-          "INT-9.01/s4": "The bigger size was 81 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 45 + 36 = 81. Above zero: 5. 81 - 5 = 76, so -76.",
+          "INT-9.01/s3": "Below zero: 45 + 36 = 81. Above zero: 5. 81 - 5 = 76, so -76.",
+          "INT-9.01/s4": "Below zero: 45 + 36 = 81. Above zero: 5. 81 - 5 = 76, so -76.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -6096,10 +6133,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-6) into + 6.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 6 = 8.",
-          "INT-9.01/s3": "You took the sizes away: 8 - 5 = 3.",
-          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 5. Above zero: 2 + 6 = 8. 8 - 5 = 3, so 3.",
+          "INT-9.01/s3": "Below zero: 5. Above zero: 2 + 6 = 8. 8 - 5 = 3, so 3.",
+          "INT-9.01/s4": "Below zero: 5. Above zero: 2 + 6 = 8. 8 - 5 = 3, so 3.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
@@ -6149,9 +6186,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-9) into + 9.",
-          "INT-9.01/s3": "You took the sizes away: 12 - 9 = 3.",
-          "INT-9.01/s4": "The bigger size was 12 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 12. Above zero: 9. 12 - 9 = 3, so -3.",
+          "INT-9.01/s3": "Below zero: 12. Above zero: 9. 12 - 9 = 3, so -3.",
+          "INT-9.01/s4": "Below zero: 12. Above zero: 9. 12 - 9 = 3, so -3.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
@@ -6200,9 +6238,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-9) into + 9.",
-          "INT-9.01/s3": "You took the sizes away: 14 - 9 = 5.",
-          "INT-9.01/s4": "The bigger size was 14 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 14. Above zero: 9. 14 - 9 = 5, so -5.",
+          "INT-9.01/s3": "Below zero: 14. Above zero: 9. 14 - 9 = 5, so -5.",
+          "INT-9.01/s4": "Below zero: 14. Above zero: 9. 14 - 9 = 5, so -5.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
@@ -6251,10 +6290,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-11) into + 11.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 39 + 59 = 98.",
-          "INT-9.01/s3": "You took the sizes away: 98 - 11 = 87.",
-          "INT-9.01/s4": "The bigger size was 98 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 39 + 59 = 98. Above zero: 11. 98 - 11 = 87, so -87.",
+          "INT-9.01/s3": "Below zero: 39 + 59 = 98. Above zero: 11. 98 - 11 = 87, so -87.",
+          "INT-9.01/s4": "Below zero: 39 + 59 = 98. Above zero: 11. 98 - 11 = 87, so -87.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-11) is + 11."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -6309,10 +6348,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-14) into + 14.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 36 + 56 = 92.",
-          "INT-9.01/s3": "You took the sizes away: 92 - 14 = 78.",
-          "INT-9.01/s4": "The bigger size was 92 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 36 + 56 = 92. Above zero: 14. 92 - 14 = 78, so -78.",
+          "INT-9.01/s3": "Below zero: 36 + 56 = 92. Above zero: 14. 92 - 14 = 78, so -78.",
+          "INT-9.01/s4": "Below zero: 36 + 56 = 92. Above zero: 14. 92 - 14 = 78, so -78.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-14) is + 14."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -6367,10 +6406,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 23 + 29 = 52.",
-          "INT-9.01/s3": "You took the sizes away: 52 - 8 = 44.",
-          "INT-9.01/s4": "The bigger size was 52 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 23 + 29 = 52. Above zero: 8. 52 - 8 = 44, so -44.",
+          "INT-9.01/s3": "Below zero: 23 + 29 = 52. Above zero: 8. 52 - 8 = 44, so -44.",
+          "INT-9.01/s4": "Below zero: 23 + 29 = 52. Above zero: 8. 52 - 8 = 44, so -44.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -6425,9 +6464,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 10 + 8 = 18.",
-          "INT-9.01/s3": "You took the sizes away: 18 - 6 = 12.",
-          "INT-9.01/s4": "The bigger size was 18 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 10 + 8 = 18. Above zero: 6. 18 - 6 = 12, so -12.",
+          "INT-9.01/s3": "Below zero: 10 + 8 = 18. Above zero: 6. 18 - 6 = 12, so -12.",
+          "INT-9.01/s4": "Below zero: 10 + 8 = 18. Above zero: 6. 18 - 6 = 12, so -12."
         },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
@@ -6469,10 +6508,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-5) into + 5.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 29 + 50 = 79.",
-          "INT-9.01/s3": "You took the sizes away: 79 - 5 = 74.",
-          "INT-9.01/s4": "The bigger size was 79 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 29 + 50 = 79. Above zero: 5. 79 - 5 = 74, so -74.",
+          "INT-9.01/s3": "Below zero: 29 + 50 = 79. Above zero: 5. 79 - 5 = 74, so -74.",
+          "INT-9.01/s4": "Below zero: 29 + 50 = 79. Above zero: 5. 79 - 5 = 74, so -74.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
@@ -6529,9 +6568,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 6 = 13.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 7 + 6 = 13, so -13.",
+          "INT-9.01/s3": "Both are below zero: 7 + 6 = 13, so -13.",
+          "INT-9.01/s4": "Both are below zero: 7 + 6 = 13, so -13."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -6561,7 +6600,7 @@
       },
       {
         "id": "INT-9.01/f1-01.2",
-        "prompt": "The temperature in a town at midnight is -7 °C.\n(a) Answer: -13\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -7 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m.\nAnswer: -13\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "1",
         "accepted": [
@@ -6572,8 +6611,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 14 - 13 = 1.",
-          "INT-9.01/s4": "The bigger size was 14 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 13. Above zero: 14. 14 - 13 = 1, so 1.",
+          "INT-9.01/s3": "Below zero: 13. Above zero: 14. 14 - 13 = 1, so 1.",
+          "INT-9.01/s4": "Below zero: 13. Above zero: 14. 14 - 13 = 1, so 1."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -6602,7 +6642,7 @@
       },
       {
         "id": "INT-9.01/f1-01.3",
-        "prompt": "The temperature in a town at midnight is -7 °C.\n(a) Answer: -13\n(b) Answer: 1\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -7 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m.\nAnswer: -13\n(b) By noon it has risen by 14 °C. Find the temperature at noon.\nAnswer: 1\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "8",
         "accepted": [
@@ -6613,10 +6653,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 1 + 7 = 8.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 1 + 7 = 8, so 8.",
+          "INT-9.01/s3": "Both are above zero: 1 + 7 = 8, so 8.",
+          "INT-9.01/s4": "Both are above zero: 1 + 7 = 8, so 8.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -6666,8 +6706,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 6 - 4 = 2.",
-          "INT-9.01/s4": "The bigger size was 6 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 6. Above zero: 4. 6 - 4 = 2, so -2.",
+          "INT-9.01/s3": "Below zero: 6. Above zero: 4. 6 - 4 = 2, so -2.",
+          "INT-9.01/s4": "Below zero: 6. Above zero: 4. 6 - 4 = 2, so -2."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
@@ -6695,7 +6736,7 @@
       },
       {
         "id": "INT-9.01/f2-01.2",
-        "prompt": "(a) Answer: -2\n(b) Use your answer to (a) to find the value of -6 + 4 - (-4).",
+        "prompt": "(a) Find the value of -6 + 4.\nAnswer: -2\n(b) Use your answer to (a) to find the value of -6 + 4 - (-4).",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -6706,10 +6747,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-4) into + 4.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 4 = 8.",
-          "INT-9.01/s3": "You took the sizes away: 8 - 6 = 2.",
-          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 6. Above zero: 4 + 4 = 8. 8 - 6 = 2, so 2.",
+          "INT-9.01/s3": "Below zero: 6. Above zero: 4 + 4 = 8. 8 - 6 = 2, so 2.",
+          "INT-9.01/s4": "Below zero: 6. Above zero: 4 + 4 = 8. 8 - 6 = 2, so 2.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-4) is + 4."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
@@ -6760,8 +6801,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 10 - 5 = 5.",
-          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 10. Above zero: 5. 10 - 5 = 5, so -5.",
+          "INT-9.01/s3": "Below zero: 10. Above zero: 5. 10 - 5 = 5, so -5.",
+          "INT-9.01/s4": "Below zero: 10. Above zero: 5. 10 - 5 = 5, so -5."
         },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
@@ -6803,9 +6845,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 6 = 9.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 3 + 6 = 9, so -9.",
+          "INT-9.01/s3": "Both are below zero: 3 + 6 = 9, so -9.",
+          "INT-9.01/s4": "Both are below zero: 3 + 6 = 9, so -9."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -6835,7 +6877,7 @@
       },
       {
         "id": "INT-9.01/f4-01.2",
-        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) Answer: -9\n(b) By noon it has risen by 13 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m.\nAnswer: -9\n(b) By noon it has risen by 13 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "4",
         "accepted": [
@@ -6846,8 +6888,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 13 - 9 = 4.",
-          "INT-9.01/s4": "The bigger size was 13 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 9. Above zero: 13. 13 - 9 = 4, so 4.",
+          "INT-9.01/s3": "Below zero: 9. Above zero: 13. 13 - 9 = 4, so 4.",
+          "INT-9.01/s4": "Below zero: 9. Above zero: 13. 13 - 9 = 4, so 4."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -6876,7 +6919,7 @@
       },
       {
         "id": "INT-9.01/f4-01.3",
-        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) Answer: -9\n(b) Answer: 4\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m.\nAnswer: -9\n(b) By noon it has risen by 13 °C. Find the temperature at noon.\nAnswer: 4\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "7",
         "accepted": [
@@ -6887,10 +6930,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-3) into + 3.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 4 + 3 = 7, so 7.",
+          "INT-9.01/s3": "Both are above zero: 4 + 3 = 7, so 7.",
+          "INT-9.01/s4": "Both are above zero: 4 + 3 = 7, so 7.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -6932,8 +6975,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 9 - 5 = 4.",
-          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 9. Above zero: 5. 9 - 5 = 4, so -4.",
+          "INT-9.01/s3": "Below zero: 9. Above zero: 5. 9 - 5 = 4, so -4.",
+          "INT-9.01/s4": "Below zero: 9. Above zero: 5. 9 - 5 = 4, so -4."
         },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
@@ -6962,7 +7006,7 @@
       },
       {
         "id": "INT-9.01/f5-01.2",
-        "prompt": "A diving robot is at -9 m. The sea bed is at -22 m.\n(a) Answer: -4\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "prompt": "A diving robot is at -9 m. The sea bed is at -22 m.\n(a) The robot rises 5 m. Find its new depth. Use a negative number for below the surface.\nAnswer: -4\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
         "context": "robot",
         "answer": "18",
         "accepted": [
@@ -6973,9 +7017,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-22) into + 22.",
-          "INT-9.01/s3": "You took the sizes away: 22 - 4 = 18.",
-          "INT-9.01/s4": "The bigger size was 22 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 4. Above zero: 22. 22 - 4 = 18, so 18.",
+          "INT-9.01/s3": "Below zero: 4. Above zero: 22. 22 - 4 = 18, so 18.",
+          "INT-9.01/s4": "Below zero: 4. Above zero: 22. 22 - 4 = 18, so 18.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-22) is + 22."
         },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
@@ -7015,10 +7060,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-5) into + 5.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 5 = 7.",
-          "INT-9.01/s3": "You took the sizes away: 7 - 4 = 3.",
-          "INT-9.01/s4": "The bigger size was 7 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 4. Above zero: 2 + 5 = 7. 7 - 4 = 3, so 3.",
+          "INT-9.01/s3": "Below zero: 4. Above zero: 2 + 5 = 7. 7 - 4 = 3, so 3.",
+          "INT-9.01/s4": "Below zero: 4. Above zero: 2 + 5 = 7. 7 - 4 = 3, so 3.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -7055,7 +7100,7 @@
       },
       {
         "id": "INT-9.01/f6-01.2",
-        "prompt": "(a) Answer: 3\n(b) Use your answer to (a) to work out 2 - 4 - (-5) - 8.",
+        "prompt": "(a) Work out 2 - 4 - (-5).\nAnswer: 3\n(b) Use your answer to (a) to work out 2 - 4 - (-5) - 8.",
         "context": null,
         "answer": "-5",
         "accepted": [
@@ -7068,10 +7113,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-5) into + 5.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 5 = 7 and 4 + 8 = 12.",
-          "INT-9.01/s3": "You took the sizes away: 12 - 7 = 5.",
-          "INT-9.01/s4": "The bigger size was 12 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 4 + 8 = 12. Above zero: 2 + 5 = 7. 12 - 7 = 5, so -5.",
+          "INT-9.01/s3": "Below zero: 4 + 8 = 12. Above zero: 2 + 5 = 7. 12 - 7 = 5, so -5.",
+          "INT-9.01/s4": "Below zero: 4 + 8 = 12. Above zero: 2 + 5 = 7. 12 - 7 = 5, so -5.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -7123,9 +7168,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 5 = 8.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 3 + 5 = 8, so -8.",
+          "INT-9.01/s3": "Both are below zero: 3 + 5 = 8, so -8.",
+          "INT-9.01/s4": "Both are below zero: 3 + 5 = 8, so -8."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -7155,7 +7200,7 @@
       },
       {
         "id": "INT-9.01/f7-01.2",
-        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) Answer: -8\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m.\nAnswer: -8\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "6",
         "accepted": [
@@ -7166,8 +7211,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 14 - 8 = 6.",
-          "INT-9.01/s4": "The bigger size was 14 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 8. Above zero: 14. 14 - 8 = 6, so 6.",
+          "INT-9.01/s3": "Below zero: 8. Above zero: 14. 14 - 8 = 6, so 6.",
+          "INT-9.01/s4": "Below zero: 8. Above zero: 14. 14 - 8 = 6, so 6."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -7196,7 +7242,7 @@
       },
       {
         "id": "INT-9.01/f7-01.3",
-        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) Answer: -8\n(b) Answer: 6\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m.\nAnswer: -8\n(b) By noon it has risen by 14 °C. Find the temperature at noon.\nAnswer: 6\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "9",
         "accepted": [
@@ -7207,10 +7253,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-3) into + 3.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 3 = 9.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 6 + 3 = 9, so 9.",
+          "INT-9.01/s3": "Both are above zero: 6 + 3 = 9, so 9.",
+          "INT-9.01/s4": "Both are above zero: 6 + 3 = 9, so 9.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -7250,10 +7296,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-3) into + 3.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 3 = 8.",
-          "INT-9.01/s3": "You took the sizes away: 8 - 7 = 1.",
-          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 7. Above zero: 5 + 3 = 8. 8 - 7 = 1, so 1.",
+          "INT-9.01/s3": "Below zero: 7. Above zero: 5 + 3 = 8. 8 - 7 = 1, so 1.",
+          "INT-9.01/s4": "Below zero: 7. Above zero: 5 + 3 = 8. 8 - 7 = 1, so 1.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -7290,7 +7336,7 @@
       },
       {
         "id": "INT-9.01/f8-01.2",
-        "prompt": "(a) Answer: 1\n(b) Use your answer to (a) to work out 5 - 7 - (-3) - 9.",
+        "prompt": "(a) Work out 5 - 7 - (-3).\nAnswer: 1\n(b) Use your answer to (a) to work out 5 - 7 - (-3) - 9.",
         "context": null,
         "answer": "-8",
         "accepted": [
@@ -7303,10 +7349,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-3) into + 3.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 3 = 8 and 7 + 9 = 16.",
-          "INT-9.01/s3": "You took the sizes away: 16 - 8 = 8.",
-          "INT-9.01/s4": "The bigger size was 16 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 7 + 9 = 16. Above zero: 5 + 3 = 8. 16 - 8 = 8, so -8.",
+          "INT-9.01/s3": "Below zero: 7 + 9 = 16. Above zero: 5 + 3 = 8. 16 - 8 = 8, so -8.",
+          "INT-9.01/s4": "Below zero: 7 + 9 = 16. Above zero: 5 + 3 = 8. 16 - 8 = 8, so -8.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -7356,10 +7402,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 8 = 13.",
-          "INT-9.01/s3": "You took the sizes away: 13 - 8 = 5.",
-          "INT-9.01/s4": "The bigger size was 13 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 8. Above zero: 5 + 8 = 13. 13 - 8 = 5, so 5.",
+          "INT-9.01/s3": "Below zero: 8. Above zero: 5 + 8 = 13. 13 - 8 = 5, so 5.",
+          "INT-9.01/s4": "Below zero: 8. Above zero: 5 + 8 = 13. 13 - 8 = 5, so 5.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -7396,7 +7442,7 @@
       },
       {
         "id": "INT-9.01/f9-01.2",
-        "prompt": "(a) Answer: 5\n(b) Use your answer to (a) to work out 5 - 8 - (-8) - 9.",
+        "prompt": "(a) Work out 5 - 8 - (-8).\nAnswer: 5\n(b) Use your answer to (a) to work out 5 - 8 - (-8) - 9.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -7409,10 +7455,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 8 = 13 and 8 + 9 = 17.",
-          "INT-9.01/s3": "You took the sizes away: 17 - 13 = 4.",
-          "INT-9.01/s4": "The bigger size was 17 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 8 + 9 = 17. Above zero: 5 + 8 = 13. 17 - 13 = 4, so -4.",
+          "INT-9.01/s3": "Below zero: 8 + 9 = 17. Above zero: 5 + 8 = 13. 17 - 13 = 4, so -4.",
+          "INT-9.01/s4": "Below zero: 8 + 9 = 17. Above zero: 5 + 8 = 13. 17 - 13 = 4, so -4.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -7464,10 +7510,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-2) into + 2.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 2 = 9.",
-          "INT-9.01/s3": "You took the sizes away: 11 - 9 = 2.",
-          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 11. Above zero: 7 + 2 = 9. 11 - 9 = 2, so -2.",
+          "INT-9.01/s3": "Below zero: 11. Above zero: 7 + 2 = 9. 11 - 9 = 2, so -2.",
+          "INT-9.01/s4": "Below zero: 11. Above zero: 7 + 2 = 9. 11 - 9 = 2, so -2.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -7504,7 +7550,7 @@
       },
       {
         "id": "INT-9.01/f10-01.2",
-        "prompt": "(a) Answer: -2\n(b) Use your answer to (a) to work out 7 - 11 - (-2) - 7.",
+        "prompt": "(a) Work out 7 - 11 - (-2).\nAnswer: -2\n(b) Use your answer to (a) to work out 7 - 11 - (-2) - 7.",
         "context": null,
         "answer": "-9",
         "accepted": [
@@ -7517,10 +7563,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-2) into + 2.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 2 = 9 and 11 + 7 = 18.",
-          "INT-9.01/s3": "You took the sizes away: 18 - 9 = 9.",
-          "INT-9.01/s4": "The bigger size was 18 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 11 + 7 = 18. Above zero: 7 + 2 = 9. 18 - 9 = 9, so -9.",
+          "INT-9.01/s3": "Below zero: 11 + 7 = 18. Above zero: 7 + 2 = 9. 18 - 9 = 9, so -9.",
+          "INT-9.01/s4": "Below zero: 11 + 7 = 18. Above zero: 7 + 2 = 9. 18 - 9 = 9, so -9.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -7572,9 +7618,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 4 + 3 = 7, so -7.",
+          "INT-9.01/s3": "Both are below zero: 4 + 3 = 7, so -7.",
+          "INT-9.01/s4": "Both are below zero: 4 + 3 = 7, so -7."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -7604,7 +7650,7 @@
       },
       {
         "id": "INT-9.01/f11-01.2",
-        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) Answer: -7\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.\nAnswer: -7\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "7",
         "accepted": [
@@ -7615,8 +7661,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 14 - 7 = 7.",
-          "INT-9.01/s4": "The bigger size was 14 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 7. Above zero: 14. 14 - 7 = 7, so 7.",
+          "INT-9.01/s3": "Below zero: 7. Above zero: 14. 14 - 7 = 7, so 7.",
+          "INT-9.01/s4": "Below zero: 7. Above zero: 14. 14 - 7 = 7, so 7."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -7645,7 +7692,7 @@
       },
       {
         "id": "INT-9.01/f11-01.3",
-        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) Answer: -7\n(b) Answer: 7\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.\nAnswer: -7\n(b) By noon it has risen by 14 °C. Find the temperature at noon.\nAnswer: 7\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "11",
         "accepted": [
@@ -7656,10 +7703,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-4) into + 4.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 4 = 11.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 7 + 4 = 11, so 11.",
+          "INT-9.01/s3": "Both are above zero: 7 + 4 = 11, so 11.",
+          "INT-9.01/s4": "Both are above zero: 7 + 4 = 11, so 11.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-4) is + 4."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -7701,8 +7748,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 15 - 2 = 13.",
-          "INT-9.01/s4": "The bigger size was 15 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 15. Above zero: 2. 15 - 2 = 13, so -13.",
+          "INT-9.01/s3": "Below zero: 15. Above zero: 2. 15 - 2 = 13, so -13.",
+          "INT-9.01/s4": "Below zero: 15. Above zero: 2. 15 - 2 = 13, so -13."
         },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
@@ -7731,7 +7779,7 @@
       },
       {
         "id": "INT-9.01/f12-01.2",
-        "prompt": "A diving robot is at -15 m. The sea bed is at -25 m.\n(a) Answer: -13\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "prompt": "A diving robot is at -15 m. The sea bed is at -25 m.\n(a) The robot rises 2 m. Find its new depth. Use a negative number for below the surface.\nAnswer: -13\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
         "context": "robot",
         "answer": "12",
         "accepted": [
@@ -7742,9 +7790,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-25) into + 25.",
-          "INT-9.01/s3": "You took the sizes away: 25 - 13 = 12.",
-          "INT-9.01/s4": "The bigger size was 25 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 13. Above zero: 25. 25 - 13 = 12, so 12.",
+          "INT-9.01/s3": "Below zero: 13. Above zero: 25. 25 - 13 = 12, so 12.",
+          "INT-9.01/s4": "Below zero: 13. Above zero: 25. 25 - 13 = 12, so 12.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-25) is + 25."
         },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
@@ -7786,8 +7835,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 11 - 9 = 2.",
-          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 11. Above zero: 9. 11 - 9 = 2, so -2.",
+          "INT-9.01/s3": "Below zero: 11. Above zero: 9. 11 - 9 = 2, so -2.",
+          "INT-9.01/s4": "Below zero: 11. Above zero: 9. 11 - 9 = 2, so -2."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
@@ -7815,7 +7865,7 @@
       },
       {
         "id": "INT-9.01/f13-01.2",
-        "prompt": "(a) Answer: -2\n(b) Use your answer to (a) to find the value of -11 + 9 - (-8).",
+        "prompt": "(a) Find the value of -11 + 9.\nAnswer: -2\n(b) Use your answer to (a) to find the value of -11 + 9 - (-8).",
         "context": null,
         "answer": "6",
         "accepted": [
@@ -7826,10 +7876,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 9 + 8 = 17.",
-          "INT-9.01/s3": "You took the sizes away: 17 - 11 = 6.",
-          "INT-9.01/s4": "The bigger size was 17 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 11. Above zero: 9 + 8 = 17. 17 - 11 = 6, so 6.",
+          "INT-9.01/s3": "Below zero: 11. Above zero: 9 + 8 = 17. 17 - 11 = 6, so 6.",
+          "INT-9.01/s4": "Below zero: 11. Above zero: 9 + 8 = 17. 17 - 11 = 6, so 6.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
@@ -7880,10 +7930,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-3) into + 3.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7.",
-          "INT-9.01/s3": "You took the sizes away: 10 - 7 = 3.",
-          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 10. Above zero: 4 + 3 = 7. 10 - 7 = 3, so -3.",
+          "INT-9.01/s3": "Below zero: 10. Above zero: 4 + 3 = 7. 10 - 7 = 3, so -3.",
+          "INT-9.01/s4": "Below zero: 10. Above zero: 4 + 3 = 7. 10 - 7 = 3, so -3.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -7920,7 +7970,7 @@
       },
       {
         "id": "INT-9.01/f14-01.2",
-        "prompt": "(a) Answer: -3\n(b) Use your answer to (a) to work out 4 - 10 - (-3) - 7.",
+        "prompt": "(a) Work out 4 - 10 - (-3).\nAnswer: -3\n(b) Use your answer to (a) to work out 4 - 10 - (-3) - 7.",
         "context": null,
         "answer": "-10",
         "accepted": [
@@ -7933,10 +7983,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-3) into + 3.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7 and 10 + 7 = 17.",
-          "INT-9.01/s3": "You took the sizes away: 17 - 7 = 10.",
-          "INT-9.01/s4": "The bigger size was 17 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 10 + 7 = 17. Above zero: 4 + 3 = 7. 17 - 7 = 10, so -10.",
+          "INT-9.01/s3": "Below zero: 10 + 7 = 17. Above zero: 4 + 3 = 7. 17 - 7 = 10, so -10.",
+          "INT-9.01/s4": "Below zero: 10 + 7 = 17. Above zero: 4 + 3 = 7. 17 - 7 = 10, so -10.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -7975,7 +8025,7 @@
       },
       {
         "id": "INT-9.01/f15-01.2",
-        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) Answer: -8\n(b) By noon it has risen by 11 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m.\nAnswer: -8\n(b) By noon it has risen by 11 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "3",
         "accepted": [
@@ -7986,8 +8036,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 11 - 8 = 3.",
-          "INT-9.01/s4": "The bigger size was 11 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 8. Above zero: 11. 11 - 8 = 3, so 3.",
+          "INT-9.01/s3": "Below zero: 8. Above zero: 11. 11 - 8 = 3, so 3.",
+          "INT-9.01/s4": "Below zero: 8. Above zero: 11. 11 - 8 = 3, so 3."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -8016,7 +8067,7 @@
       },
       {
         "id": "INT-9.01/f15-01.3",
-        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) Answer: -8\n(b) Answer: 3\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m.\nAnswer: -8\n(b) By noon it has risen by 11 °C. Find the temperature at noon.\nAnswer: 3\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "6",
         "accepted": [
@@ -8027,10 +8078,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-3) into + 3.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 3 = 6.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 3 + 3 = 6, so 6.",
+          "INT-9.01/s3": "Both are above zero: 3 + 3 = 6, so 6.",
+          "INT-9.01/s4": "Both are above zero: 3 + 3 = 6, so 6.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -8072,10 +8123,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-2) into + 2.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 2 = 4.",
-          "INT-9.01/s3": "You took the sizes away: 10 - 4 = 6.",
-          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 10. Above zero: 2 + 2 = 4. 10 - 4 = 6, so -6.",
+          "INT-9.01/s3": "Below zero: 10. Above zero: 2 + 2 = 4. 10 - 4 = 6, so -6.",
+          "INT-9.01/s4": "Below zero: 10. Above zero: 2 + 2 = 4. 10 - 4 = 6, so -6.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -8112,7 +8163,7 @@
       },
       {
         "id": "INT-9.01/f16-01.2",
-        "prompt": "(a) Answer: -6\n(b) Use your answer to (a) to work out 2 - 10 - (-2) - 6.",
+        "prompt": "(a) Work out 2 - 10 - (-2).\nAnswer: -6\n(b) Use your answer to (a) to work out 2 - 10 - (-2) - 6.",
         "context": null,
         "answer": "-12",
         "accepted": [
@@ -8125,10 +8176,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-2) into + 2.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 2 = 4 and 10 + 6 = 16.",
-          "INT-9.01/s3": "You took the sizes away: 16 - 4 = 12.",
-          "INT-9.01/s4": "The bigger size was 16 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 10 + 6 = 16. Above zero: 2 + 2 = 4. 16 - 4 = 12, so -12.",
+          "INT-9.01/s3": "Below zero: 10 + 6 = 16. Above zero: 2 + 2 = 4. 16 - 4 = 12, so -12.",
+          "INT-9.01/s4": "Below zero: 10 + 6 = 16. Above zero: 2 + 2 = 4. 16 - 4 = 12, so -12.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -8180,9 +8231,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 2 = 4.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+          "INT-9.01/s2": "Both are below zero: 2 + 2 = 4, so -4.",
+          "INT-9.01/s3": "Both are below zero: 2 + 2 = 4, so -4.",
+          "INT-9.01/s4": "Both are below zero: 2 + 2 = 4, so -4."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -8212,7 +8263,7 @@
       },
       {
         "id": "INT-9.01/f17-01.2",
-        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) Answer: -4\n(b) By noon it has risen by 12 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m.\nAnswer: -4\n(b) By noon it has risen by 12 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "8",
         "accepted": [
@@ -8223,8 +8274,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 12 - 4 = 8.",
-          "INT-9.01/s4": "The bigger size was 12 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 4. Above zero: 12. 12 - 4 = 8, so 8.",
+          "INT-9.01/s3": "Below zero: 4. Above zero: 12. 12 - 4 = 8, so 8.",
+          "INT-9.01/s4": "Below zero: 4. Above zero: 12. 12 - 4 = 8, so 8."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -8253,7 +8305,7 @@
       },
       {
         "id": "INT-9.01/f17-01.3",
-        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) Answer: -4\n(b) Answer: 8\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m.\nAnswer: -4\n(b) By noon it has risen by 12 °C. Find the temperature at noon.\nAnswer: 8\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "10",
         "accepted": [
@@ -8264,10 +8316,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-2) into + 2.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 2 = 10.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 8 + 2 = 10, so 10.",
+          "INT-9.01/s3": "Both are above zero: 8 + 2 = 10, so 10.",
+          "INT-9.01/s4": "Both are above zero: 8 + 2 = 10, so 10.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -8309,10 +8361,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-5) into + 5.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 5 = 8.",
-          "INT-9.01/s3": "You took the sizes away: 9 - 8 = 1.",
-          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 9. Above zero: 3 + 5 = 8. 9 - 8 = 1, so -1.",
+          "INT-9.01/s3": "Below zero: 9. Above zero: 3 + 5 = 8. 9 - 8 = 1, so -1.",
+          "INT-9.01/s4": "Below zero: 9. Above zero: 3 + 5 = 8. 9 - 8 = 1, so -1.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -8349,7 +8401,7 @@
       },
       {
         "id": "INT-9.01/f18-01.2",
-        "prompt": "(a) Answer: -1\n(b) Use your answer to (a) to work out 3 - 9 - (-5) - 3.",
+        "prompt": "(a) Work out 3 - 9 - (-5).\nAnswer: -1\n(b) Use your answer to (a) to work out 3 - 9 - (-5) - 3.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -8362,10 +8414,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-5) into + 5.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 5 = 8 and 9 + 3 = 12.",
-          "INT-9.01/s3": "You took the sizes away: 12 - 8 = 4.",
-          "INT-9.01/s4": "The bigger size was 12 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 9 + 3 = 12. Above zero: 3 + 5 = 8. 12 - 8 = 4, so -4.",
+          "INT-9.01/s3": "Below zero: 9 + 3 = 12. Above zero: 3 + 5 = 8. 12 - 8 = 4, so -4.",
+          "INT-9.01/s4": "Below zero: 9 + 3 = 12. Above zero: 3 + 5 = 8. 12 - 8 = 4, so -4.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -8417,8 +8469,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 9 - 6 = 3.",
-          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 9. Above zero: 6. 9 - 6 = 3, so -3.",
+          "INT-9.01/s3": "Below zero: 9. Above zero: 6. 9 - 6 = 3, so -3.",
+          "INT-9.01/s4": "Below zero: 9. Above zero: 6. 9 - 6 = 3, so -3."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
@@ -8446,7 +8499,7 @@
       },
       {
         "id": "INT-9.01/f19-01.2",
-        "prompt": "(a) Answer: -3\n(b) Use your answer to (a) to find the value of -9 + 6 - (-4).",
+        "prompt": "(a) Find the value of -9 + 6.\nAnswer: -3\n(b) Use your answer to (a) to find the value of -9 + 6 - (-4).",
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8457,10 +8510,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-4) into + 4.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 4 = 10.",
-          "INT-9.01/s3": "You took the sizes away: 10 - 9 = 1.",
-          "INT-9.01/s4": "The bigger size was 10 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 9. Above zero: 6 + 4 = 10. 10 - 9 = 1, so 1.",
+          "INT-9.01/s3": "Below zero: 9. Above zero: 6 + 4 = 10. 10 - 9 = 1, so 1.",
+          "INT-9.01/s4": "Below zero: 9. Above zero: 6 + 4 = 10. 10 - 9 = 1, so 1.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-4) is + 4."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
@@ -8511,8 +8564,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 11 - 8 = 3.",
-          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 11. Above zero: 8. 11 - 8 = 3, so -3.",
+          "INT-9.01/s3": "Below zero: 11. Above zero: 8. 11 - 8 = 3, so -3.",
+          "INT-9.01/s4": "Below zero: 11. Above zero: 8. 11 - 8 = 3, so -3."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
@@ -8540,7 +8594,7 @@
       },
       {
         "id": "INT-9.01/f20-01.2",
-        "prompt": "(a) Answer: -3\n(b) Use your answer to (a) to find the value of -11 + 8 - (-4).",
+        "prompt": "(a) Find the value of -11 + 8.\nAnswer: -3\n(b) Use your answer to (a) to find the value of -11 + 8 - (-4).",
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8551,10 +8605,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-4) into + 4.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 4 = 12.",
-          "INT-9.01/s3": "You took the sizes away: 12 - 11 = 1.",
-          "INT-9.01/s4": "The bigger size was 12 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 11. Above zero: 8 + 4 = 12. 12 - 11 = 1, so 1.",
+          "INT-9.01/s3": "Below zero: 11. Above zero: 8 + 4 = 12. 12 - 11 = 1, so 1.",
+          "INT-9.01/s4": "Below zero: 11. Above zero: 8 + 4 = 12. 12 - 11 = 1, so 1.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-4) is + 4."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
@@ -8605,8 +8659,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 9 - 2 = 7.",
-          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 9. Above zero: 2. 9 - 2 = 7, so -7.",
+          "INT-9.01/s3": "Below zero: 9. Above zero: 2. 9 - 2 = 7, so -7.",
+          "INT-9.01/s4": "Below zero: 9. Above zero: 2. 9 - 2 = 7, so -7."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
@@ -8634,7 +8689,7 @@
       },
       {
         "id": "INT-9.01/f21-01.2",
-        "prompt": "(a) Answer: -7\n(b) Use your answer to (a) to find the value of -9 + 2 - (-8).",
+        "prompt": "(a) Find the value of -9 + 2.\nAnswer: -7\n(b) Use your answer to (a) to find the value of -9 + 2 - (-8).",
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8645,10 +8700,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-8) into + 8.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 8 = 10.",
-          "INT-9.01/s3": "You took the sizes away: 10 - 9 = 1.",
-          "INT-9.01/s4": "The bigger size was 10 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 9. Above zero: 2 + 8 = 10. 10 - 9 = 1, so 1.",
+          "INT-9.01/s3": "Below zero: 9. Above zero: 2 + 8 = 10. 10 - 9 = 1, so 1.",
+          "INT-9.01/s4": "Below zero: 9. Above zero: 2 + 8 = 10. 10 - 9 = 1, so 1.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
@@ -8699,8 +8754,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 9 - 4 = 5.",
-          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 9. Above zero: 4. 9 - 4 = 5, so -5.",
+          "INT-9.01/s3": "Below zero: 9. Above zero: 4. 9 - 4 = 5, so -5.",
+          "INT-9.01/s4": "Below zero: 9. Above zero: 4. 9 - 4 = 5, so -5."
         },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
@@ -8729,7 +8785,7 @@
       },
       {
         "id": "INT-9.01/f22-01.2",
-        "prompt": "A diving robot is at -9 m. The sea bed is at -14 m.\n(a) Answer: -5\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "prompt": "A diving robot is at -9 m. The sea bed is at -14 m.\n(a) The robot rises 4 m. Find its new depth. Use a negative number for below the surface.\nAnswer: -5\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
         "context": "robot",
         "answer": "9",
         "accepted": [
@@ -8740,9 +8796,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-14) into + 14.",
-          "INT-9.01/s3": "You took the sizes away: 14 - 5 = 9.",
-          "INT-9.01/s4": "The bigger size was 14 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 5. Above zero: 14. 14 - 5 = 9, so 9.",
+          "INT-9.01/s3": "Below zero: 5. Above zero: 14. 14 - 5 = 9, so 9.",
+          "INT-9.01/s4": "Below zero: 5. Above zero: 14. 14 - 5 = 9, so 9.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-14) is + 14."
         },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
@@ -8784,8 +8841,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 15 - 9 = 6.",
-          "INT-9.01/s4": "The bigger size was 15 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 15. Above zero: 9. 15 - 9 = 6, so -6.",
+          "INT-9.01/s3": "Below zero: 15. Above zero: 9. 15 - 9 = 6, so -6.",
+          "INT-9.01/s4": "Below zero: 15. Above zero: 9. 15 - 9 = 6, so -6."
         },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
@@ -8814,7 +8872,7 @@
       },
       {
         "id": "INT-9.01/f23-01.2",
-        "prompt": "A diving robot is at -15 m. The sea bed is at -24 m.\n(a) Answer: -6\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "prompt": "A diving robot is at -15 m. The sea bed is at -24 m.\n(a) The robot rises 9 m. Find its new depth. Use a negative number for below the surface.\nAnswer: -6\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
         "context": "robot",
         "answer": "18",
         "accepted": [
@@ -8825,9 +8883,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-24) into + 24.",
-          "INT-9.01/s3": "You took the sizes away: 24 - 6 = 18.",
-          "INT-9.01/s4": "The bigger size was 24 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 6. Above zero: 24. 24 - 6 = 18, so 18.",
+          "INT-9.01/s3": "Below zero: 6. Above zero: 24. 24 - 6 = 18, so 18.",
+          "INT-9.01/s4": "Below zero: 6. Above zero: 24. 24 - 6 = 18, so 18.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-24) is + 24."
         },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
@@ -8869,8 +8928,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 8 - 6 = 2.",
-          "INT-9.01/s4": "The bigger size was 8 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 8. Above zero: 6. 8 - 6 = 2, so -2.",
+          "INT-9.01/s3": "Below zero: 8. Above zero: 6. 8 - 6 = 2, so -2.",
+          "INT-9.01/s4": "Below zero: 8. Above zero: 6. 8 - 6 = 2, so -2."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
@@ -8898,7 +8958,7 @@
       },
       {
         "id": "INT-9.01/f24-01.2",
-        "prompt": "(a) Answer: -2\n(b) Use your answer to (a) to find the value of -8 + 6 - (-5).",
+        "prompt": "(a) Find the value of -8 + 6.\nAnswer: -2\n(b) Use your answer to (a) to find the value of -8 + 6 - (-5).",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8909,10 +8969,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-5) into + 5.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 5 = 11.",
-          "INT-9.01/s3": "You took the sizes away: 11 - 8 = 3.",
-          "INT-9.01/s4": "The bigger size was 11 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 8. Above zero: 6 + 5 = 11. 11 - 8 = 3, so 3.",
+          "INT-9.01/s3": "Below zero: 8. Above zero: 6 + 5 = 11. 11 - 8 = 3, so 3.",
+          "INT-9.01/s4": "Below zero: 8. Above zero: 6 + 5 = 11. 11 - 8 = 3, so 3.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
@@ -8950,7 +9010,7 @@
       },
       {
         "id": "INT-9.01/f25-01.2",
-        "prompt": "The temperature in a town at midnight is -5 °C.\n(a) Answer: -8\n(b) By noon it has risen by 7 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -5 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.\nAnswer: -8\n(b) By noon it has risen by 7 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "-1",
         "accepted": [
@@ -8963,8 +9023,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 8 - 7 = 1.",
-          "INT-9.01/s4": "The bigger size was 8 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 8. Above zero: 7. 8 - 7 = 1, so -1.",
+          "INT-9.01/s3": "Below zero: 8. Above zero: 7. 8 - 7 = 1, so -1.",
+          "INT-9.01/s4": "Below zero: 8. Above zero: 7. 8 - 7 = 1, so -1."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -9001,7 +9062,7 @@
       },
       {
         "id": "INT-9.01/f25-01.3",
-        "prompt": "The temperature in a town at midnight is -5 °C.\n(a) Answer: -8\n(b) Answer: -1\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -5 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.\nAnswer: -8\n(b) By noon it has risen by 7 °C. Find the temperature at noon.\nAnswer: -1\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "4",
         "accepted": [
@@ -9012,9 +9073,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-5) into + 5.",
-          "INT-9.01/s3": "You took the sizes away: 5 - 1 = 4.",
-          "INT-9.01/s4": "The bigger size was 5 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 1. Above zero: 5. 5 - 1 = 4, so 4.",
+          "INT-9.01/s3": "Below zero: 1. Above zero: 5. 5 - 1 = 4, so 4.",
+          "INT-9.01/s4": "Below zero: 1. Above zero: 5. 5 - 1 = 4, so 4.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -9062,10 +9124,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 7 = 14.",
-          "INT-9.01/s3": "You took the sizes away: 14 - 12 = 2.",
-          "INT-9.01/s4": "The bigger size was 14 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 12. Above zero: 7 + 7 = 14. 14 - 12 = 2, so 2.",
+          "INT-9.01/s3": "Below zero: 12. Above zero: 7 + 7 = 14. 14 - 12 = 2, so 2.",
+          "INT-9.01/s4": "Below zero: 12. Above zero: 7 + 7 = 14. 14 - 12 = 2, so 2.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -9102,7 +9164,7 @@
       },
       {
         "id": "INT-9.01/f26-01.2",
-        "prompt": "(a) Answer: 2\n(b) Use your answer to (a) to work out 7 - 12 - (-7) - 9.",
+        "prompt": "(a) Work out 7 - 12 - (-7).\nAnswer: 2\n(b) Use your answer to (a) to work out 7 - 12 - (-7) - 9.",
         "context": null,
         "answer": "-7",
         "accepted": [
@@ -9115,10 +9177,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-7) into + 7.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 7 = 14 and 12 + 9 = 21.",
-          "INT-9.01/s3": "You took the sizes away: 21 - 14 = 7.",
-          "INT-9.01/s4": "The bigger size was 21 and it was negative, so the answer is negative."
+          "INT-9.01/s2": "Below zero: 12 + 9 = 21. Above zero: 7 + 7 = 14. 21 - 14 = 7, so -7.",
+          "INT-9.01/s3": "Below zero: 12 + 9 = 21. Above zero: 7 + 7 = 14. 21 - 14 = 7, so -7.",
+          "INT-9.01/s4": "Below zero: 12 + 9 = 21. Above zero: 7 + 7 = 14. 21 - 14 = 7, so -7.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
@@ -9157,7 +9219,7 @@
       },
       {
         "id": "INT-9.01/f27-01.2",
-        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) Answer: -4\n(b) By noon it has risen by 9 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m.\nAnswer: -4\n(b) By noon it has risen by 9 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "5",
         "accepted": [
@@ -9168,8 +9230,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 9 - 4 = 5.",
-          "INT-9.01/s4": "The bigger size was 9 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 4. Above zero: 9. 9 - 4 = 5, so 5.",
+          "INT-9.01/s3": "Below zero: 4. Above zero: 9. 9 - 4 = 5, so 5.",
+          "INT-9.01/s4": "Below zero: 4. Above zero: 9. 9 - 4 = 5, so 5."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -9198,7 +9261,7 @@
       },
       {
         "id": "INT-9.01/f27-01.3",
-        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) Answer: -4\n(b) Answer: 5\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m.\nAnswer: -4\n(b) By noon it has risen by 9 °C. Find the temperature at noon.\nAnswer: 5\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "7",
         "accepted": [
@@ -9209,10 +9272,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-2) into + 2.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 2 = 7.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 5 + 2 = 7, so 7.",
+          "INT-9.01/s3": "Both are above zero: 5 + 2 = 7, so 7.",
+          "INT-9.01/s4": "Both are above zero: 5 + 2 = 7, so 7.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -9241,7 +9304,7 @@
       },
       {
         "id": "INT-9.01/f28-01.2",
-        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) Answer: -7\n(b) By noon it has risen by 11 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.\nAnswer: -7\n(b) By noon it has risen by 11 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "4",
         "accepted": [
@@ -9252,8 +9315,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s3": "You took the sizes away: 11 - 7 = 4.",
-          "INT-9.01/s4": "The bigger size was 11 and it was positive, so the answer is positive."
+          "INT-9.01/s2": "Below zero: 7. Above zero: 11. 11 - 7 = 4, so 4.",
+          "INT-9.01/s3": "Below zero: 7. Above zero: 11. 11 - 7 = 4, so 4.",
+          "INT-9.01/s4": "Below zero: 7. Above zero: 11. 11 - 7 = 4, so 4."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
@@ -9282,7 +9346,7 @@
       },
       {
         "id": "INT-9.01/f28-01.3",
-        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) Answer: -7\n(b) Answer: 4\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.\nAnswer: -7\n(b) By noon it has risen by 11 °C. Find the temperature at noon.\nAnswer: 4\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "8",
         "accepted": [
@@ -9293,10 +9357,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s1": "You turned - (-4) into + 4.",
-          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 4 = 8.",
-          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
-          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+          "INT-9.01/s2": "Both are above zero: 4 + 4 = 8, so 8.",
+          "INT-9.01/s3": "Both are above zero: 4 + 4 = 8, so 8.",
+          "INT-9.01/s4": "Both are above zero: 4 + 4 = 8, so 8.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-4) is + 4."
         },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [

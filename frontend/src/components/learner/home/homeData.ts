@@ -165,7 +165,7 @@ export function toHomeLesson(
       data.reason === 'next_new' &&
       idx === 0 &&
       siblings.length > 0 &&
-      siblings.every((l) => !l.mastered && !l.inProgress)
+      siblings.every((l) => !l.mastered && !l.inProgress && !l.started)
     // A saved stopping point on this phone means the lesson was started: resume it at its real step.
     const saved = peekResume(data.nodeId) ?? (data.step ? { step: data.step } : null)
     const status: HomeStatus =
