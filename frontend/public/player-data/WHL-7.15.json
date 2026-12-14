@@ -322,7 +322,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Baraka took the lowest powers instead: 2 × 3 = 6. What is wrong with 6?",
+        "question": "David took the lowest powers instead: 2 × 3 = 6. What is wrong with 6?",
         "choices": [
           {
             "t": "6 is not a multiple of 12 or of 18",
@@ -3015,7 +3015,7 @@
     "standard": [
       {
         "id": "WHL-7.15/f1-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 12 minutes and the other every 8 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 12 minutes and the other every 8 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "24",
         "accepted": [
@@ -3111,7 +3111,7 @@
       },
       {
         "id": "WHL-7.15/f3-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 9 minutes and the other every 15 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 9 minutes and the other every 15 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "45",
         "accepted": [
@@ -3255,7 +3255,7 @@
       },
       {
         "id": "WHL-7.15/f6-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 20 minutes and the other every 14 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 20 minutes and the other every 14 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "140",
         "accepted": [
@@ -3304,7 +3304,7 @@
       },
       {
         "id": "WHL-7.15/f7-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 8 minutes and the other every 18 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 8 minutes and the other every 18 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "72",
         "accepted": [
@@ -3353,7 +3353,7 @@
       },
       {
         "id": "WHL-7.15/f8-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 16 minutes and the other every 10 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 16 minutes and the other every 10 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "80",
         "accepted": [
@@ -3725,7 +3725,7 @@
       },
       {
         "id": "WHL-7.15/f18-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 6 minutes and the other every 20 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 6 minutes and the other every 20 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "60",
         "accepted": [
@@ -4233,7 +4233,7 @@
       },
       {
         "id": "WHL-7.15/f30-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 15 minutes and the other every 20 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 15 minutes and the other every 20 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "60",
         "accepted": [
@@ -4282,7 +4282,7 @@
       },
       {
         "id": "WHL-7.15/f31-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 15 minutes and the other every 12 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 15 minutes and the other every 12 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "60",
         "accepted": [
@@ -4802,7 +4802,7 @@
       },
       {
         "id": "WHL-7.15/f48-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 8 minutes and the other every 6 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 8 minutes and the other every 6 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "24",
         "accepted": [
@@ -4939,7 +4939,7 @@
       },
       {
         "id": "WHL-7.15/f52-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 12 minutes and the other every 20 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 12 minutes and the other every 20 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "60",
         "accepted": [
@@ -5036,7 +5036,7 @@
       },
       {
         "id": "WHL-7.15/f55-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 6 minutes and the other every 9 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 6 minutes and the other every 9 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "18",
         "accepted": [
@@ -5316,7 +5316,7 @@
       },
       {
         "id": "WHL-7.15/f67-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 10 minutes and the other every 12 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 10 minutes and the other every 12 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "60",
         "accepted": [
@@ -5508,7 +5508,7 @@
       },
       {
         "id": "WHL-7.15/f74-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 16 minutes and the other every 20 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 16 minutes and the other every 20 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "80",
         "accepted": [
@@ -5597,7 +5597,7 @@
       },
       {
         "id": "WHL-7.15/f77-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 18 minutes and the other every 15 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 18 minutes and the other every 15 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "90",
         "accepted": [
@@ -5789,7 +5789,7 @@
       },
       {
         "id": "WHL-7.15/f84-01",
-        "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 18 minutes and the other every 20 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+        "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 18 minutes and the other every 20 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
         "context": "matatus",
         "answer": "180",
         "accepted": [

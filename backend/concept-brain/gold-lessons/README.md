@@ -29,7 +29,7 @@ One lesson per pilot family, drafted by AI for Stiano to fix. They are the templ
 1. Handwriting-style font and the minus, superscript and fraction symbols: not tested yet. Typed answers need a minus key and a ^ key (INT-9.02, POW-9.04).
 2. RATIO-8.05 needs two typed boxes for one question. Acceptable for the first player?
 3. FRAC-7.02: teach "multiply the bottoms" as a fallback, or LCM only?
-4. Names greyed as "Not useful" (Akinyi, Baraka) even though names label who gets what: right?
+4. Names greyed as "Not useful" (Grace, David) even though names label who gets what: right?
 5. POW-9.04 p¹² feedback avoids mentioning (a³)² until POW-9.06. Agree?
 6. Diagram templates named in the lessons that do not exist yet: primeVenn, fractionBars, decimalGrid, numberLineJumps, powerChain, barModel.
 7. Pilot children start at the first node of their grade, so none of these mid-ladder nodes may be seen on day one for Grade 7 learners (WHL-7.15, FRAC-7.02, DEC-7.03 are Grade 7; INT-9.02 and POW-9.04 are Grade 9; RATIO-8.05 is Grade 8). Fine for the template, flag for the player.

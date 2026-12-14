@@ -4,8 +4,8 @@ import { rat } from '../lib/answers.js';
 
 const N = 'INT-9.04';
 const M = (n) => `${N}/m${n}`;
-const GIRLS = ['Akinyi', 'Wanjiru', 'Njeri', 'Wanjiku'];
-const BOYS = ['Otieno', 'Kamau', 'Mutua', 'Kiprono'];
+const GIRLS = ['Sarah', 'Grace', 'Ruth', 'Mary'];
+const BOYS = ['David', 'Daniel', 'James', 'Peter'];
 const abs = (x) => Math.abs(x);
 
 // ---- independent route: evaluate the printed sum text ----
@@ -205,7 +205,7 @@ export default {
         return {
           wording: 'Write a calculation and work out',
           context: 'quiz-points',
-          stem: `Imagine a quiz game gives ${pts} points for each right answer and takes away ${pen} points for each wrong answer. ${name} gets ${c} right and ${w} wrong.`,
+          stem: `A quiz game gives ${pts} points for each right answer and takes away ${pen} points for each wrong answer. ${name} gets ${c} right and ${w} wrong.`,
           parts: [{
             prompt: `Write a calculation and work out ${name}'s total points. Leave out the units when you type.`,
             answer: rat(ans), check: rat(ev(`${c} × ${pts} + ${w} × (-${pen})`)),
@@ -229,7 +229,7 @@ export default {
         return {
           wording: 'Write a calculation and work out',
           context: 'shared-bill',
-          stem: `Imagine ${n} friends share a bill of KSh ${D} equally. ${name} had KSh ${a} in his mobile-money account before paying his share.`,
+          stem: `${n} friends share a bill of KSh ${D} equally. ${name} had KSh ${a} in his mobile-money account before paying his share.`,
           parts: [{
             prompt: `Write a calculation and work out ${name}'s balance after paying his share. A payment is a negative amount. Leave out the units when you type.`,
             answer: rat(ans), check: rat(ev(`${a} + (-${D}) ÷ ${n}`)), why: firstWhy(`(-${D}) ÷ ${n}`, -q, `${a} + (-${q})`, a, -q),
@@ -251,7 +251,7 @@ export default {
         return {
           wording: 'Write a calculation and work out',
           context: 'mountain',
-          stem: `Imagine the temperature on a mountain at 3 p.m. is ${T} °C. It falls ${f} °C every hour for ${h} hours.`,
+          stem: `The temperature on a mountain at 3 p.m. is ${T} °C. It falls ${f} °C every hour for ${h} hours.`,
           parts: [
             {
               label: '(a)', marks: 2,
@@ -296,7 +296,7 @@ export default {
         return {
           wording: 'Write a calculation and work out',
           context: 'account',
-          stem: `Imagine ${name}'s mobile-money account holds KSh ${B}. She pays ${n} bills of KSh ${p} each. The bank also charges KSh ${C} in total, split equally over ${e} months, and takes one part now.`,
+          stem: `${name}'s mobile-money account holds KSh ${B}. She pays ${n} bills of KSh ${p} each. The bank also charges KSh ${C} in total, split equally over ${e} months, and takes one part now.`,
           parts: [
             {
               label: '(a)', marks: 2,
@@ -369,7 +369,7 @@ export default {
         return {
           wording: 'Write a calculation and work out',
           context: 'diver',
-          stem: `Imagine ${name} is a diver at -${s} m, which is ${s} m below the surface. He swims up ${r} m every minute for ${t} minutes.`,
+          stem: `${name} is a diver at -${s} m, which is ${s} m below the surface. He swims up ${r} m every minute for ${t} minutes.`,
           parts: [
             {
               label: '(a)', marks: 2,

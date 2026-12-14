@@ -638,7 +638,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine the temperature falls by 2 °C every hour for 4 hours. Find the total change in temperature as a number (a fall is negative). Leave out the units when you type.",
+          "prompt": "The temperature falls by 2 °C every hour for 4 hours. Find the total change in temperature as a number (a fall is negative). Leave out the units when you type.",
           "why": {
             "INT-9.02/s1": "You multiplied the sizes: 2 x 4 = 8.",
             "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -711,7 +711,7 @@
       "wording": "Work out the total",
       "context": "debts",
       "params": {
-        "name": "Njeri",
+        "name": "Ruth",
         "a": 22,
         "b": 3
       },
@@ -719,7 +719,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Njeri owes KSh 22 to each of 3 friends. A debt counts as a negative amount, so each debt is (-22). Work out 3 × (-22) to find her total in debts. Leave out the units when you type.",
+          "prompt": "Ruth owes KSh 22 to each of 3 friends. A debt counts as a negative amount, so each debt is (-22). Work out 3 × (-22) to find her total in debts. Leave out the units when you type.",
           "why": {
             "INT-9.02/s1": "You multiplied the sizes: 3 x 22 = 66.",
             "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -792,12 +792,12 @@
       "wording": "Write down the total change, then find the final depth",
       "context": "diver",
       "params": {
-        "name": "Akinyi",
+        "name": "Sarah",
         "s": 5,
         "r": 4,
         "t": 4
       },
-      "stem": "Imagine Akinyi is a diver at -5 m, which is 5 m below the surface. She descends 4 m each minute for 4 minutes.",
+      "stem": "Sarah is a diver at -5 m, which is 5 m below the surface. She descends 4 m each minute for 4 minutes.",
       "parts": [
         {
           "label": "(a)",
@@ -1164,12 +1164,12 @@
       "wording": "Find the total change in her balance",
       "context": "fees",
       "params": {
-        "name": "Njeri",
+        "name": "Ruth",
         "f": 15,
         "w": 6,
         "bal": 106
       },
-      "stem": "Imagine each mobile-money transfer costs Njeri KSh 15 in fees. She makes 6 transfers this week.",
+      "stem": "Each mobile-money transfer costs Ruth KSh 15 in fees. She makes 6 transfers this week.",
       "parts": [
         {
           "label": "(a)",

@@ -409,7 +409,7 @@
   {
    "instruction": "When is the answer not below zero?",
    "check": {
-    "question": "Imagine Kamau has KSh 8 and owes KSh 3. Is his position below zero?",
+    "question": "Imagine Peter has KSh 8 and owes KSh 3. Is his position below zero?",
     "choices": [
      {
       "t": "No. He has more than he owes: +5",
@@ -433,7 +433,7 @@
   {
    "instruction": "Try one with money.",
    "check": {
-    "question": "Imagine Amina has KSh 4 and owes KSh 9. What is her money position?",
+    "question": "Imagine Grace has KSh 4 and owes KSh 9. What is her money position?",
     "choices": [
      {
       "t": "−5",

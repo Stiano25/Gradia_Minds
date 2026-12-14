@@ -231,7 +231,7 @@ export default {
       build({ xs }) {
         return {
           wording: 'Which is the lowest?', context: 'hotel',
-          parts: [smallestPart(xs, `Imagine a hotel in Mombasa has these floors in use: ${asList(xs)}. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?`, [3, 1, 4, 2])],
+          parts: [smallestPart(xs, `A hotel in Mombasa has these floors in use: ${asList(xs)}. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?`, [3, 1, 4, 2])],
         };
       },
     },
@@ -275,7 +275,7 @@ export default {
         return {
           wording: 'Arrange the money positions, then find the gap',
           context: 'shopkeepers',
-          stem: `Imagine the money positions of three shopkeepers, in KSh, are: Awino ${mn(-x)}, Baraka ${y}, Chebet ${mn(-z)}. A minus sign means the shopkeeper owes money.`,
+          stem: `The money positions of three shopkeepers, in KSh, are: Mary ${mn(-x)}, David ${y}, Grace ${mn(-z)}. A minus sign means the shopkeeper owes money.`,
           parts: [
             orderPart(ps, 'asc', 'Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.', [3, 1, 2], { label: '(a)', marks: 2 }),
             gapPart(asc[0], asc[2], 'How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).', { label: '(b)', marks: 2 }),
@@ -292,7 +292,7 @@ export default {
         return {
           wording: 'Arrange from highest to lowest, then find the distance',
           context: 'sea',
-          stem: `Imagine sea level is 0 m. A diver is at ${mn(-d)} m, a bird is at ${b} m, a fish is at ${mn(-f)} m and a boat is at 0 m.`,
+          stem: `Sea level is 0 m. A diver is at ${mn(-d)} m, a bird is at ${b} m, a fish is at ${mn(-f)} m and a boat is at 0 m.`,
           parts: [
             orderPart(hs, 'desc', 'Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.', [3, 1, 2], { label: '(a)', marks: 2 }),
             gapPart(desc[3], desc[0], 'How many metres is it from the lowest of them to the highest? Use your list in (a).', { label: '(b)', marks: 2 }),

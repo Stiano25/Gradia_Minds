@@ -37,7 +37,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.3 · Hard prere
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 - Easy: which is bigger, 1 : 2 or 2 : 3? (2 : 3)
 - Standard: which is bigger, 7 : 9 or 5 : 7? (7 : 9)
-- Exam-style: "Kamau mixes 3 litres of paint with 7 litres of thinner. Atieno mixes 2 litres of paint with 5 litres of thinner. (a) Write each ratio paint : thinner as a fraction. [1 mark] (b) Rewrite both fractions with the same bottom number. [2 marks] (c) Whose mix has more paint for its thinner? [1 mark]" (3/7 and 2/5; 15/35 and 14/35; Kamau). [4 marks]
+- Exam-style: "David mixes 3 litres of paint with 7 litres of thinner. Grace mixes 2 litres of paint with 5 litres of thinner. (a) Write each ratio paint : thinner as a fraction. [1 mark] (b) Rewrite both fractions with the same bottom number. [2 marks] (c) Whose mix has more paint for its thinner? [1 mark]" (3/7 and 2/5; 15/35 and 14/35; David). [4 marks]
 
 ## Re-teach
 - **Diagram (for the "bigger numbers" answers): two bars of equal length.** Split one bar in 3 and one in 5 (for 2/3 and 3/5), shade 2 and 3. Redraw both in 15 equal parts to see 10 against 9. Template: `fractionBars`.

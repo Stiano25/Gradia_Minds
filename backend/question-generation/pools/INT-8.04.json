@@ -597,7 +597,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a freezer is at 2 °C. The temperature drops by 4 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
+          "prompt": "A freezer is at 2 °C. The temperature drops by 4 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
           "why": {
             "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
             "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
@@ -665,7 +665,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine the top of a hill is 14 m above sea level and the bottom of a pit is −8 m. How many metres higher is the hill than the pit? Work out 14 − (−8). Leave out the units when you type.",
+          "prompt": "The top of a hill is 14 m above sea level and the bottom of a pit is −8 m. How many metres higher is the hill than the pit? Work out 14 − (−8). Leave out the units when you type.",
           "why": {
             "INT-8.04/s1": "You put the dot at 14, on the right side of zero.",
             "INT-8.04/s2": "You took away a negative, −8, so you moved right.",
@@ -1127,12 +1127,12 @@
       "wording": "Take away a debt, then take away another",
       "context": "cancelled-debt",
       "params": {
-        "name": "Wanjiru",
+        "name": "Grace",
         "a": 40,
         "b": 50,
         "c": 30
       },
-      "stem": "Imagine Wanjiru's money position is −40 (she owes KSh 40). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+      "stem": "Grace's money position is −40 (she owes KSh 40). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
       "parts": [
         {
           "label": "(a)",

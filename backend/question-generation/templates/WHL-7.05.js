@@ -106,7 +106,7 @@ export default {
         const t = shown(a, d, 3);
         return {
           wording: 'Continue the pattern', context: 'savings',
-          parts: [nextPart(a, d, 3, `Imagine Wanjiru saves KSh ${t[0]} in week 1, KSh ${t[1]} in week 2 and KSh ${t[2]} in week 3, and keeps the same pattern. How much does she save in week 4? (Leave out the units when you type.)`)],
+          parts: [nextPart(a, d, 3, `Grace saves KSh ${t[0]} in week 1, KSh ${t[1]} in week 2 and KSh ${t[2]} in week 3, and keeps the same pattern. How much does she save in week 4? (Leave out the units when you type.)`)],
         };
       },
     },
@@ -163,7 +163,7 @@ export default {
         const t = shown(a, d, 3);
         return {
           wording: 'Continue the pattern', context: 'rover',
-          parts: [nthPart(a, d, n, `Imagine a rover travels ${t[0]} km on day 1, ${t[1]} km on day 2 and ${t[2]} km on day 3. It keeps the same pattern. How many kilometres does it travel on day ${n}? (Leave out the units when you type.)`)],
+          parts: [nthPart(a, d, n, `A rover travels ${t[0]} km on day 1, ${t[1]} km on day 2 and ${t[2]} km on day 3. It keeps the same pattern. How many kilometres does it travel on day ${n}? (Leave out the units when you type.)`)],
         };
       },
     },
@@ -210,7 +210,7 @@ export default {
         const X = a + (m - 1) * d;
         return {
           wording: 'Find the number of seats', context: 'seats',
-          stem: `Imagine a hall has rows of seats. Row 1 has ${t[0]} seats, row 2 has ${t[1]} seats and row 3 has ${t[2]} seats. The pattern carries on.`,
+          stem: `A hall has rows of seats. Row 1 has ${t[0]} seats, row 2 has ${t[1]} seats and row 3 has ${t[2]} seats. The pattern carries on.`,
           parts: [
             nextPart(a, d, 3, 'How many seats are in row 4?', { label: '(a)', marks: 1 }),
             nthPart(a, d, 12, 'Hence find how many seats are in row 12.', { label: '(b)', marks: 2 }),
@@ -226,7 +226,7 @@ export default {
         const t = shown(a, d, 4);
         return {
           wording: 'Find the house number', context: 'house-numbers',
-          stem: `Imagine the houses on one side of a street are numbered ${showSeq(t)}`,
+          stem: `The houses on one side of a street are numbered ${showSeq(t)}`,
           parts: [
             nthPart(a, d, 6, 'What is the number of the 6th house?', { label: '(a)', marks: 2 }),
             nthPart(a, d, n, `Hence find the number of the ${ord(n)} house.`, { label: '(b)', marks: 2 }),
@@ -240,7 +240,7 @@ export default {
       build({ a, d, n }) {
         return {
           wording: 'Continue the pattern', context: 'battery',
-          stem: `Imagine a rover's battery reads ${shown(a, d, 4).join('%, ')}% at the end of each hour, and the pattern carries on.`,
+          stem: `A rover's battery reads ${shown(a, d, 4).join('%, ')}% at the end of each hour, and the pattern carries on.`,
           parts: [
             nextTwoPart(a, d, 4, 'Write the next two readings. (Leave out the % sign when you type.)', { label: '(a)', marks: 2 }),
             nthPart(a, d, n, `Hence find the reading at the end of hour ${n}. (Leave out the % sign when you type.)`, { label: '(b)', marks: 2 }),

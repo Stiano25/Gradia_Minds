@@ -189,12 +189,12 @@ export default {
     },
     {
       id: `${N}/t-exam-walk-word`, band: 'exam', kind: 'word', wording: 'How much altogether',
-      sample: () => ({ name: 'Wanjiru', x: { w: 0, n: 3, d: 4 }, y: { w: 0, n: 2, d: 3 } }),
+      sample: () => ({ name: 'Grace', x: { w: 0, n: 3, d: 4 }, y: { w: 0, n: 2, d: 3 } }),
       build({ name, x, y }) {
         return {
           wording: 'How much altogether',
           context: 'walk',
-          parts: [sumPart([x, y], `Imagine ${name} walks ${show(x)} km to school, then ${show(y)} km to the shop. How far does ${name} walk altogether? (Leave out the units when you type.)`, { marks: 2 })],
+          parts: [sumPart([x, y], `${name} walks ${show(x)} km to school, then ${show(y)} km to the shop. How far does ${name} walk altogether? (Leave out the units when you type.)`, { marks: 2 })],
         };
       },
     },

@@ -752,7 +752,7 @@
       "wording": "Find the cost",
       "context": "ribbon",
       "params": {
-        "name": "Akinyi",
+        "name": "Ruth",
         "rate": {
           "n": 125,
           "p": 1
@@ -766,7 +766,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine ribbon costs KSh 12.50 per metre. Akinyi buys 0.6 m. Find the cost in KSh. (Leave out the units when you type.)",
+          "prompt": "Imagine ribbon costs KSh 12.50 per metre. Ruth buys 0.6 m. Find the cost in KSh. (Leave out the units when you type.)",
           "answer": {
             "value": {
               "t": "rat",

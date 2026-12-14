@@ -267,7 +267,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Wanjiru saves KSh 120 in week 1, KSh 140 in week 2 and KSh 160 in week 3, and keeps the same pattern. How much does she save in week 4? (Leave out the units when you type.)",
+          "prompt": "Grace saves KSh 120 in week 1, KSh 140 in week 2 and KSh 160 in week 3, and keeps the same pattern. How much does she save in week 4? (Leave out the units when you type.)",
           "answer": {
             "value": {
               "t": "rat",
@@ -649,7 +649,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a rover travels 13 km on day 1, 17 km on day 2 and 21 km on day 3. It keeps the same pattern. How many kilometres does it travel on day 8? (Leave out the units when you type.)",
+          "prompt": "A rover travels 13 km on day 1, 17 km on day 2 and 21 km on day 3. It keeps the same pattern. How many kilometres does it travel on day 8? (Leave out the units when you type.)",
           "answer": {
             "value": {
               "t": "rat",
@@ -1034,7 +1034,7 @@
         "d": 4,
         "m": 15
       },
-      "stem": "Imagine a hall has rows of seats. Row 1 has 19 seats, row 2 has 23 seats and row 3 has 27 seats. The pattern carries on.",
+      "stem": "A hall has rows of seats. Row 1 has 19 seats, row 2 has 23 seats and row 3 has 27 seats. The pattern carries on.",
       "parts": [
         {
           "label": "(a)",
@@ -1235,7 +1235,7 @@
         "d": 4,
         "n": 24
       },
-      "stem": "Imagine the houses on one side of a street are numbered 7, 11, 15, 19, ...",
+      "stem": "The houses on one side of a street are numbered 7, 11, 15, 19, ...",
       "parts": [
         {
           "label": "(a)",
@@ -1375,7 +1375,7 @@
         "d": -8,
         "n": 8
       },
-      "stem": "Imagine a rover's battery reads 97%, 89%, 81%, 73% at the end of each hour, and the pattern carries on.",
+      "stem": "A rover's battery reads 97%, 89%, 81%, 73% at the end of each hour, and the pattern carries on.",
       "parts": [
         {
           "label": "(a)",

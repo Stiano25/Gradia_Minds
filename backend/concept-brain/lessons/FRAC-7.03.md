@@ -37,7 +37,7 @@ Family: Fractions (FRAC) · Level 7.03 · Hard prerequisites: FRAC-7.02 (add fra
 ## You do — rounds of 5 (illustration)
 - Easy: 5/7 − 2/7 (3/7), then 3/4 − 1/2 (1/4).
 - Standard: 7/8 − 2/3 (5/24), 3 1/2 − 1 3/4 (1 3/4).
-- Exam-style: "Imagine a tank has 6 1/4 litres of water. (a) Njeri uses 2 1/2 litres to water the plants. How much is left? [2 marks] (b) She then uses 1 2/3 litres to wash clothes. How much is left now? [2 marks]" (3 3/4 litres; 2 1/12 litres). [4 marks]
+- Exam-style: "Imagine a tank has 6 1/4 litres of water. (a) Grace uses 2 1/2 litres to water the plants. How much is left? [2 marks] (b) She then uses 1 2/3 litres to wash clothes. How much is left now? [2 marks]" (3 3/4 litres; 2 1/12 litres). [4 marks]
 
 ## Re-teach
 - **Diagram (for "subtracted the bottoms" and "did not rescale" answers): fraction bars.** A bar cut in sixths, then in twelfths so it matches a bar cut in quarters. Shade 10/12, cross out 3/12, count what is left. Template: `fractionBars`.

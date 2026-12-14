@@ -33,11 +33,11 @@
     }
   ],
   "iDo": {
-    "heading": "Example A (plain): \"Wanjiru can paint a wall in 3 hours. Otieno can paint it in 6 hours. How long do they take together?\"",
+    "heading": "Example A (plain): \"Grace can paint a wall in 3 hours. David can paint it in 6 hours. How long do they take together?\"",
     "lines": [
       {
         "kind": "say",
-        "text": "Wanjiru: 1/3 of the wall each hour. Otieno: 1/6 of the wall each hour."
+        "text": "Grace: 1/3 of the wall each hour. David: 1/6 of the wall each hour."
       },
       {
         "kind": "work",
@@ -49,12 +49,12 @@
       },
       {
         "kind": "say",
-        "text": "Check: 2 hours is less than 3 hours, the quickest alone ✓. In 2 hours Wanjiru does 2/3 and Otieno 1/3, total 1 wall ✓"
+        "text": "Check: 2 hours is less than 3 hours, the quickest alone ✓. In 2 hours Grace does 2/3 and David 1/3, total 1 wall ✓"
       }
     ],
     "mistake": {
       "wrong": "3 + 6 = 9 hours",
-      "note": "Wanjiru alone takes 3 hours. Two people together cannot take longer than one person alone. Add what they do in an hour, not how long they take."
+      "note": "Grace alone takes 3 hours. Two people together cannot take longer than one person alone. Add what they do in an hour, not how long they take."
     }
   },
   "youDoCheck": {
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "prompt": "\"Musa weeds a farm in 6 days. Musa and Chebet together take 4 days. How long would Chebet take alone?\"",
+      "prompt": "\"Musa weeds a farm in 6 days. Musa and Mary together take 4 days. How long would Mary take alone?\"",
       "stepId": "RATIO-9.03/s2",
       "answer": "12 days",
       "accepted": [

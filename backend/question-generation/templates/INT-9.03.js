@@ -4,8 +4,8 @@ import { rat } from '../lib/answers.js';
 
 const N = 'INT-9.03';
 const M = (n) => `${N}/m${n}`;
-const GIRLS = ['Akinyi', 'Wanjiru', 'Njeri', 'Wanjiku'];
-const BOYS = ['Otieno', 'Kamau', 'Mutua', 'Kiprono'];
+const GIRLS = ['Sarah', 'Grace', 'Ruth', 'Mary'];
+const BOYS = ['David', 'Daniel', 'James', 'Peter'];
 const abs = (x) => Math.abs(x);
 const br = (x) => (x < 0 ? `(${x})` : `${x}`);
 
@@ -213,7 +213,7 @@ export default {
         return {
           wording: 'Write a division and work out',
           context: 'shared-debt',
-          stem: `Imagine ${n} friends, including ${name}, share a debt of KSh ${D} equally.`,
+          stem: `${n} friends, including ${name}, share a debt of KSh ${D} equally.`,
           parts: [{
             prompt: 'Write a division and work out each friend\'s share. A debt is a negative amount. Leave out the units when you type.',
             answer: rat(quot(a, n)), check: rat(mulBack(a, n)), why: divWhy(a, n),
@@ -230,7 +230,7 @@ export default {
         return {
           wording: 'Write a division and work out',
           context: 'tank',
-          stem: `Imagine a water tank loses ${D} litres in total, so its change is -${D} litres. It loses ${b} litres every hour, a change of -${b} litres each hour.`,
+          stem: `A water tank loses ${D} litres in total, so its change is -${D} litres. It loses ${b} litres every hour, a change of -${b} litres each hour.`,
           parts: [{
             prompt: 'Write a division and work out the number of hours. Leave out the units when you type.',
             answer: rat(quot(a, d)), check: rat(mulBack(a, d)), why: divWhy(a, d),
@@ -250,7 +250,7 @@ export default {
         return {
           wording: 'Find the change each hour, then the time',
           context: 'freezer',
-          stem: `Imagine the temperature in a freezer falls by ${T} °C in ${h} hours, at an even rate. A fall is a negative change.`,
+          stem: `The temperature in a freezer falls by ${T} °C in ${h} hours, at an even rate. A fall is a negative change.`,
           parts: [
             {
               label: '(a)', marks: 2,
@@ -276,7 +276,7 @@ export default {
         return {
           wording: 'Find the fee each month, then the time',
           context: 'fees',
-          stem: `Imagine bank fees take KSh ${F} from ${name}'s account in total, spread over ${e} equal months. Each fee is a negative change.`,
+          stem: `Bank fees take KSh ${F} from ${name}'s account in total, spread over ${e} equal months. Each fee is a negative change.`,
           parts: [
             {
               label: '(a)', marks: 2,

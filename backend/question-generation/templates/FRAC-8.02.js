@@ -214,7 +214,7 @@ function good(spec, { maxAns = 8, maxDen = 60, minAns = 0, whole: needWhole = fa
   try { return take(ans, wrongAnswers(terms, ops)).length >= 3; } catch { return false; }
 }
 
-const NAMES = ['Wanjiru', 'Otieno', 'Achieng', 'Kiprono', 'Mwajuma', 'Njoroge', 'Chebet', 'Barasa'];
+const NAMES = ['Grace', 'David', 'Sarah', 'Peter', 'Ruth', 'Daniel', 'Mary', 'James'];
 const PER_UNIT = [{ n: 3, d: 4 }, { n: 2, d: 3 }, { n: 3, d: 5 }, { n: 3, d: 8 }, { n: 5, d: 6 }, { n: 2, d: 5 }];
 const SMALL = [{ w: 0, n: 1, d: 2 }, { w: 0, n: 1, d: 4 }, { w: 0, n: 1, d: 3 }, { w: 0, n: 2, d: 5 }];
 const BASE = [{ w: 1, n: 1, d: 2 }, { w: 2, n: 1, d: 2 }, { w: 1, n: 1, d: 4 }, { w: 2, n: 1, d: 4 }, { w: 3, n: 1, d: 2 }, { w: 2, n: 3, d: 4 }, { w: 3, n: 1, d: 4 }];
@@ -352,7 +352,7 @@ export default {
         return {
           wording: 'How much flour',
           context: 'scones',
-          stem: `Imagine ${name} has ${milk} cups of milk. One batch of scones needs ${per.n}/${per.d} cup of milk and ${show(f)} kg of flour. ${name} also needs ${show(a)} kg of flour for a cake. (Leave out the units when you type.)`,
+          stem: `${name} has ${milk} cups of milk. One batch of scones needs ${per.n}/${per.d} cup of milk and ${show(f)} kg of flour. ${name} also needs ${show(a)} kg of flour for a cake. (Leave out the units when you type.)`,
           parts: [
             pairPart(whole(milk), '÷', { w: 0, n: per.n, d: per.d }, `How many batches of scones can ${name} make with the milk?`, { label: '(a)', marks: 2 }),
             exprPart([a, whole(nBatches), f], ['+', '×'], `Use your answer to (a) to find how many kg of flour ${name} needs for all the batches and the cake.`, { label: '(b)', marks: 3 }),
@@ -370,14 +370,14 @@ export default {
           const a = { w: rng.int(2, 9), ...rng.pick([{ n: 1, d: 2 }, { n: 1, d: 4 }, { n: 3, d: 4 }, { n: 1, d: 3 }]) };
           if (val(a).n / val(a).d > (nB * f.n) / f.d + 0.3) return { name: rng.pick(NAMES), per, metres: per.n * t, f, a };
         }
-        return { name: 'Wanjiru', per: { n: 3, d: 4 }, metres: 3, f: { w: 0, n: 1, d: 4 }, a: { w: 3, n: 1, d: 2 } };
+        return { name: 'Grace', per: { n: 3, d: 4 }, metres: 3, f: { w: 0, n: 1, d: 4 }, a: { w: 3, n: 1, d: 2 } };
       },
       build({ name, per, metres, f, a }) {
         const nB = div(val(whole(metres)), val({ w: 0, n: per.n, d: per.d })).n;
         return {
           wording: 'How many are left',
           context: 'bracelets',
-          stem: `Imagine ${name} has ${metres} m of string. One bracelet needs ${per.n}/${per.d} m of string and ${show(f)} kg of beads. ${name} has ${show(a)} kg of beads. (Leave out the units when you type.)`,
+          stem: `${name} has ${metres} m of string. One bracelet needs ${per.n}/${per.d} m of string and ${show(f)} kg of beads. ${name} has ${show(a)} kg of beads. (Leave out the units when you type.)`,
           parts: [
             pairPart(whole(metres), '÷', { w: 0, n: per.n, d: per.d }, `How many bracelets can ${name} make with the string?`, { label: '(a)', marks: 2 }),
             exprPart([a, whole(nB), f], ['-', '×'], `Use your answer to (a) to find how many kg of beads are left after making all the bracelets.`, { label: '(b)', marks: 3 }),

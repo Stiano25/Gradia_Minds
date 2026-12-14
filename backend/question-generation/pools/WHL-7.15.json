@@ -655,7 +655,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 14 minutes and the other every 12 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+          "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 14 minutes and the other every 12 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
           "why": {
             "WHL-7.15/s4": "The LCM of 14 and 12 is 84."
           },

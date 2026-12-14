@@ -13,13 +13,13 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.05 · Hard prer
 | RATIO-8.05/s4 | Check the shares add up to the quantity | stay (RATIO-8.05) | You checked that the shares added up to the total. |
 
 ## I do
-**Example A: "Akinyi and Baraka share KES 500 in the ratio 2 : 3. How much does each get?"**
-- Marks one at a time: "how much does each get" circled (Asked), "KES 500" boxed (Total), "ratio 2 : 3" wavy underline (Connecting words), "Akinyi" and "Baraka" greyed (Not useful).
+**Example A: "Mary and Peter share KES 500 in the ratio 2 : 3. How much does each get?"**
+- Marks one at a time: "how much does each get" circled (Asked), "KES 500" boxed (Total), "ratio 2 : 3" wavy underline (Connecting words), "Mary" and "Peter" greyed (Not useful).
 1. Parts: 2 + 3 = 5
 2. One part: 500 ÷ 5 = 100
-3. Akinyi: 2 × 100 = 200. Baraka: 3 × 100 = 300.
+3. Mary: 2 × 100 = 200. Peter: 3 × 100 = 300.
 4. Check: 200 + 300 = 500 ✓
-5. ~~Akinyi 2, Baraka 3~~ (margin note: "2 + 3 is 5, not 500. The ratio says how many parts, not how many shillings.")
+5. ~~Mary 2, Peter 3~~ (margin note: "2 + 3 is 5, not 500. The ratio says how many parts, not how many shillings.")
 
 **Example B (three shares): "A farmer plants maize, beans and sukuma wiki on 360 m² in the ratio 1 : 2 : 3."**
 1. Parts: 1 + 2 + 3 = 6. One part: 360 ÷ 6 = 60.
@@ -32,7 +32,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.05 · Hard prer
 ## We do
 1. Share 90 in the ratio 2 : 1 → 3 parts, one part 30 → **60 and 30**.
 2. Share KES 1,200 in the ratio 1 : 2 : 5 → 8 parts, one part 150 → **150, 300 and 750**.
-3. "Njeri and Otieno share a profit of KES 4,500 in the ratio 5 : 4. How much more does Njeri get?" → 9 parts, one part 500 → 2,500 and 2,000 → **KES 500 more**. (The Asked changes: re-read before answering.)
+3. "Grace and David share a profit of KES 4,500 in the ratio 5 : 4. How much more does Grace get?" → 9 parts, one part 500 → 2,500 and 2,000 → **KES 500 more**. (The Asked changes: re-read before answering.)
 
 ## You do — rounds of 5 (illustration)
 - Easy: share 50 in the ratio 2 : 3 (20 and 30)
@@ -41,16 +41,16 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.05 · Hard prer
 
 
 ## Re-teach
-- **Diagram: bar model.** One bar split into 5 equal blocks, 2 coloured for Akinyi, 3 for Baraka. 500 ÷ 5 per block. Template: `barModel`.
-- **Analogy: handing out in rounds.** Each round gives Akinyi 2 and Baraka 3, so 5 shillings per round. 500 ÷ 5 = 100 rounds.
-- **Other method: fractions.** Akinyi gets 2/5 of 500 = 200 and Baraka 3/5 of 500 = 300 (uses FRAC-7.04).
+- **Diagram: bar model.** One bar split into 5 equal blocks, 2 coloured for Mary, 3 for Peter. 500 ÷ 5 per block. Template: `barModel`.
+- **Analogy: handing out in rounds.** Each round gives Mary 2 and Peter 3, so 5 shillings per round. 500 ÷ 5 = 100 rounds.
+- **Other method: fractions.** Mary gets 2/5 of 500 = 200 and Peter 3/5 of 500 = 300 (uses FRAC-7.04).
 
 ## Mistake map
 | Wrong answer (for 84 in the ratio 3 : 4) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|
 | 3 and 4 | gave the ratio numbers as the shares | s1 | RATIO-8.02 | "3 + 4 = 7 parts. Do the shares add up to 84?" |
 | 28 and 21 | divided by each ratio number | s1/s2 | RATIO-8.05 | "Find the value of one part first." |
-| 12 | stopped at one part | s3 | FRAC-7.04 | "12 is one part. Akinyi has 3 parts." |
+| 12 | stopped at one part | s3 | FRAC-7.04 | "12 is one part. Mary has 3 parts." |
 | 42 and 42 | shared equally | s1 | RATIO-8.02 | re-read the ratio |
 | sum ≠ 84 | arithmetic slip | s4 | ROOT-long-division | "Check: add your shares." |
 

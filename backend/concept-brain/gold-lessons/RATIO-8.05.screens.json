@@ -8,7 +8,7 @@
    "big": [
     [
      {
-      "t": "Akinyi and Baraka share KES 500 in the ratio 2 : 3."
+      "t": "Mary and Peter share KES 500 in the ratio 2 : 3."
      }
     ]
    ]
@@ -18,7 +18,7 @@
    "big": [
     [
      {
-      "t": "Akinyi and Baraka share KES "
+      "t": "Mary and Peter share KES "
      },
      {
       "t": "500",
@@ -39,7 +39,7 @@
    "big": [
     [
      {
-      "t": "Akinyi and Baraka share KES 500 in the ratio "
+      "t": "Mary and Peter share KES 500 in the ratio "
      },
      {
       "t": "2",
@@ -65,7 +65,7 @@
   {
    "instruction": "Quick check.",
    "check": {
-    "question": "Does the ratio 2 : 3 mean Akinyi gets KES 2?",
+    "question": "Does the ratio 2 : 3 mean Mary gets KES 2?",
     "choices": [
      {
       "t": "No. It means 2 parts.",
@@ -92,7 +92,7 @@
       ]
      ],
      "lines": [
-      "Akinyi gets 2 parts (A). Baraka gets 3 parts (B). All the parts are the same size."
+      "Mary gets 2 parts (A). Peter gets 3 parts (B). All the parts are the same size."
      ]
     }
    ]
@@ -143,7 +143,7 @@
    "instruction": "Now give each person their parts. Press the buttons.",
    "reveal": [
     {
-     "button": "Akinyi: 2 parts",
+     "button": "Mary: 2 parts",
      "rows": [
       [
        {
@@ -153,7 +153,7 @@
      ]
     },
     {
-     "button": "Baraka: 3 parts",
+     "button": "Peter: 3 parts",
      "rows": [
       [
        {
@@ -183,18 +183,18 @@
     "question": "Which pair of shares is right?",
     "choices": [
      {
-      "t": "Akinyi KES 2, Baraka KES 3",
+      "t": "Mary KES 2, Peter KES 3",
       "why": "2 + 3 = 5, not 500. The ratio says how many parts, not how many shillings."
      },
      {
-      "t": "Akinyi KES 200, Baraka KES 300",
+      "t": "Mary KES 200, Peter KES 300",
       "ok": true,
       "why": "Yes. They add up to 500."
      }
     ]
    },
    "mistake": {
-    "wrong": "Akinyi 2, Baraka 3",
+    "wrong": "Mary 2, Peter 3",
     "note": "2 + 3 is 5, not 500. The ratio says how many parts, not how many shillings."
    }
   },

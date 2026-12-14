@@ -5,8 +5,8 @@ import { rat } from '../lib/answers.js';
 const N = 'INT-8.03';
 const M = (n) => `${N}/m${n}`;
 const S = (n) => `${N}/s${n}`;
-const GIRLS = ['Wanjiku', 'Akinyi', 'Njeri', 'Zawadi', 'Wanjiru', 'Amina'];
-const BOYS = ['Wekesa', 'Mwangi', 'Kamau', 'Otieno', 'Baraka'];
+const GIRLS = ['Mary', 'Sarah', 'Ruth', 'Faith', 'Grace', 'Esther'];
+const BOYS = ['James', 'John', 'Peter', 'David', 'Daniel'];
 
 const abs = Math.abs;
 const mn = (x) => (x < 0 ? `−${-x}` : `${x}`);
@@ -111,7 +111,7 @@ export default {
       build({ name, a, b }) {
         return {
           wording: 'What is her money position now?', context: 'debt',
-          parts: [part(-a, b, `Imagine ${name} owes KSh ${a}, so her money position is ${mn(-a)}. A friend gives her KSh ${b}. Write her money position now as an integer. Leave out the units when you type.`, [1, 2, 3, 4])],
+          parts: [part(-a, b, `${name} owes KSh ${a}, so her money position is ${mn(-a)}. A friend gives her KSh ${b}. Write her money position now as an integer. Leave out the units when you type.`, [1, 2, 3, 4])],
         };
       },
     },
@@ -121,7 +121,7 @@ export default {
       build({ a, b }) {
         return {
           wording: 'Find the new depth', context: 'submarine',
-          parts: [part(-a, b, `Imagine a submarine is at ${mn(-a)} m, which is ${a} m below sea level. It rises ${b} m. Find its new position as an integer. Leave out the units when you type.`, [1, 4, 2, 3])],
+          parts: [part(-a, b, `A submarine is at ${mn(-a)} m, which is ${a} m below sea level. It rises ${b} m. Find its new position as an integer. Leave out the units when you type.`, [1, 4, 2, 3])],
         };
       },
     },
@@ -144,7 +144,7 @@ export default {
         return {
           wording: 'Write the sum and find the floor, then use it',
           context: 'basement-lift',
-          stem: `Imagine ${name}'s lift starts on floor ${mn(-a)}, a basement. Floors below the ground floor have a minus sign.`,
+          stem: `${name}'s lift starts on floor ${mn(-a)}, a basement. Floors below the ground floor have a minus sign.`,
           parts: [
             part(-a, u, `The lift goes up ${u} floors. Write a sum and find the floor it reaches. Type the floor.`, [1, 2, 4], { label: '(a)', marks: 2 }),
             part(r1, -d, `From there it goes down ${d} floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.`, [2, 3, 4, 1], { label: '(b)', marks: 2 }),
@@ -160,7 +160,7 @@ export default {
         return {
           wording: 'Find each temperature, then the total change',
           context: 'day-temperature',
-          stem: `Imagine the temperature at night is ${mn(-n)} °C. By midday it rises by ${r} degrees. In the evening it falls by ${f} degrees.`,
+          stem: `The temperature at night is ${mn(-n)} °C. By midday it rises by ${r} degrees. In the evening it falls by ${f} degrees.`,
           parts: [
             part(-n, r, 'Find the midday temperature. Leave out the units when you type.', [1, 2, 4], { label: '(a)', marks: 1 }),
             part(mid, -f, 'Find the evening temperature. Use your answer to (a). Leave out the units when you type.', [2, 3, 4, 1], { label: '(b)', marks: 2 }),
@@ -177,7 +177,7 @@ export default {
         return {
           wording: 'Find the profit or loss, then add the next day',
           context: 'trader-week',
-          stem: `Imagine ${name} sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh ${a}. On Tuesday she makes a profit of KSh ${b}.`,
+          stem: `${name} sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh ${a}. On Tuesday she makes a profit of KSh ${b}.`,
           parts: [
             part(-a, b, 'Find her total profit or loss for Monday and Tuesday. Type it as an integer, without the units.', [1, 2, 4], { label: '(a)', marks: 2 }),
             part(r1, -c, `On Wednesday she makes a loss of KSh ${c}. Find her total for the three days. Use your answer to (a). Type it as an integer.`, [2, 3, 4, 1], { label: '(b)', marks: 2 }),
@@ -193,7 +193,7 @@ export default {
         return {
           wording: 'Find the depth after each rise',
           context: 'diver-rise',
-          stem: `Imagine a diver is at ${mn(-m)} m, which is ${m} m below sea level.`,
+          stem: `A diver is at ${mn(-m)} m, which is ${m} m below sea level.`,
           parts: [
             part(-m, r, `She rises ${r} m. Find her new position as an integer. Leave out the units when you type.`, [1, 4, 2], { label: '(a)', marks: 2 }),
             part(r1, s, `She then rises another ${s} m. Find her position now. Use your answer to (a). Leave out the units when you type.`, [1, 4, 2, 3], { label: '(b)', marks: 2 }),

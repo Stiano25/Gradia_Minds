@@ -33,11 +33,11 @@
     }
   ],
   "iDo": {
-    "heading": "Example A (GCD story): \"Imagine Wanjiru has 48 mangoes and 60 oranges. She packs them into identical bags with no fruit left over. She wants as many bags as possible. How many bags can she make?\"",
+    "heading": "Example A (GCD story): \"Imagine Grace has 48 mangoes and 60 oranges. She packs them into identical bags with no fruit left over. She wants as many bags as possible. How many bags can she make?\"",
     "lines": [
       {
         "kind": "say",
-        "text": "Marks one at a time: \"How many bags\" circled (Asked), \"48 mangoes\" and \"60 oranges\" boxed (Given amount), \"identical bags\" and \"no fruit left over\" dotted underline (Condition), \"as many bags as possible\" wavy underline (Connecting words: it points to GCD), \"Wanjiru\" greyed (Not useful)."
+        "text": "Marks one at a time: \"How many bags\" circled (Asked), \"48 mangoes\" and \"60 oranges\" boxed (Given amount), \"identical bags\" and \"no fruit left over\" dotted underline (Condition), \"as many bags as possible\" wavy underline (Connecting words: it points to GCD), \"Grace\" greyed (Not useful)."
       },
       {
         "kind": "result",
@@ -66,7 +66,7 @@
     }
   },
   "youDoCheck": {
-    "prompt": "\"Imagine Odhiambo has 72 red beads and 108 blue beads. He makes identical bracelets with no beads left over, and he wants as many bracelets as possible. How many bracelets can he make?\"",
+    "prompt": "\"Imagine David has 72 red beads and 108 blue beads. He makes identical bracelets with no beads left over, and he wants as many bracelets as possible. How many bracelets can he make?\"",
     "answer": "36",
     "accepted": [
       "36",
@@ -127,7 +127,7 @@
       ]
     },
     {
-      "prompt": "\"Imagine Chebet runs round a track in 40 seconds and Ali in 50 seconds. They start together. After how many laps by Chebet do they next meet at the start line?\"",
+      "prompt": "\"Imagine Mary runs round a track in 40 seconds and Ali in 50 seconds. They start together. After how many laps by Mary do they next meet at the start line?\"",
       "stepId": "WHL-7.16/s4",
       "answer": "5",
       "accepted": [

@@ -76,7 +76,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a hall has 5,000 seats and every seat is used in each of 18 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+          "prompt": "A hall has 5,000 seats and every seat is used in each of 18 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
           "why": {
             "WHL-7.04/s1": "You underlined 5,000 and 18 and multiplied."
           },
@@ -155,7 +155,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine KSh 216,000 is shared equally among 9 groups. How much does each group get? (Leave out the commas and units when you type.)",
+          "prompt": "KSh 216,000 is shared equally among 9 groups. How much does each group get? (Leave out the commas and units when you type.)",
           "why": {
             "WHL-7.04/s1": "You underlined 216,000 and 9 and divided.",
             "WHL-7.04/s3": "You shared 216,000 into 9 groups: 24,000 in each."
@@ -395,7 +395,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a cooperative collects 3,600 kg of maize each day for 13 days. It then packs all of it into bags of 60 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
+          "prompt": "A cooperative collects 3,600 kg of maize each day for 13 days. It then packs all of it into bags of 60 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
           "why": {
             "WHL-7.04/s1": "You used all three numbers: 3,600, 13 and 60.",
             "WHL-7.04/s3": "You multiplied 3,600 by 13 and divided by 60: 780."
@@ -476,7 +476,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a matatu earns KSh 18,000 a day for 28 days and then spends KSh 120,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+          "prompt": "A matatu earns KSh 18,000 a day for 28 days and then spends KSh 120,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
           "why": {
             "WHL-7.04/s1": "You multiplied 18,000 by 28, then took away 120,000.",
             "WHL-7.04/s3": "You did not stop at 504,000: the 120,000 for fuel and repairs came off."
@@ -557,7 +557,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine 16,000 litres of water is shared equally among 8 villages. Each village fills tanks of 500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
+          "prompt": "16,000 litres of water is shared equally among 8 villages. Each village fills tanks of 500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
           "why": {
             "WHL-7.04/s1": "You used all three numbers: 16,000, 8 and 500.",
             "WHL-7.04/s3": "You shared 16,000 litres among 8 villages, then by 500: 4 tanks."
@@ -720,7 +720,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a school has 1,600 learners and each needs 8 exercise books. The store already has 10,300 books. The rest come in cartons of 100. How many cartons must be ordered?",
+          "prompt": "A school has 1,600 learners and each needs 8 exercise books. The store already has 10,300 books. The rest come in cartons of 100. How many cartons must be ordered?",
           "why": {
             "WHL-7.04/s1": "You used the 1,600 learners, 8 books each and 10,300 in the store.",
             "WHL-7.04/s3": "You took 10,300 from 12,800 and divided by 100: 25 cartons."
@@ -798,7 +798,7 @@
         "R": 40,
         "D": 16300
       },
-      "stem": "Imagine a nursery has 23 trays with 1,500 seedlings in each tray.",
+      "stem": "A nursery has 23 trays with 1,500 seedlings in each tray.",
       "parts": [
         {
           "label": "(a)",
@@ -1224,7 +1224,7 @@
         "w": 200,
         "cap": 150
       },
-      "stem": "Imagine a solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.",
+      "stem": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.",
       "parts": [
         {
           "label": "(a)",
@@ -1372,7 +1372,7 @@
         "per": 150,
         "truck": 4
       },
-      "stem": "Imagine 18 ships arrive at a port and each carries 150 containers.",
+      "stem": "18 ships arrive at a port and each carries 150 containers.",
       "parts": [
         {
           "label": "(a)",

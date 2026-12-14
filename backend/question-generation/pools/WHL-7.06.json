@@ -348,7 +348,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Wanjiru numbers 993 match tickets. Write the next even ticket number.",
+          "prompt": "Grace numbers 993 match tickets. Write the next even ticket number.",
           "why": {
             "WHL-7.06/s1": "You looked at the ones digit only: 993 ends in 3.",
             "WHL-7.06/s2": "You checked the ones digit: 994 ends in 4.",
@@ -761,7 +761,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 67 + 38, 42 + 70, 58 + 45?",
+          "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 67 + 38, 42 + 70, 58 + 45?",
           "why": {
             "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
           },
@@ -1227,7 +1227,7 @@
       "params": {
         "n": 4325
       },
-      "stem": "Imagine a match sells 4325 tickets.",
+      "stem": "A match sells 4325 tickets.",
       "parts": [
         {
           "label": "(a)",
@@ -1376,7 +1376,7 @@
         "a": 607,
         "b": 6043
       },
-      "stem": "Imagine 607 learners line up in twos and 6043 more are waiting.",
+      "stem": "607 learners line up in twos and 6043 more are waiting.",
       "parts": [
         {
           "label": "(a)",

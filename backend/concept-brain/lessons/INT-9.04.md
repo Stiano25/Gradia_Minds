@@ -19,7 +19,7 @@ Family: Integers (INT) · Level 9.04 · Hard prerequisites: INT-9.01 (add and su
 5. Check: 3 × (−2) takes away from 5, so the answer must be smaller than 5.
 6. ~~5 + 3 = 8, then 8 × (−2) = −16~~ (margin note: "This goes left to right. But × goes before +, and −16 is far below 5 although we only took away 6. The answer must be 5 less 6.")
 
-**Example B (real life, two layers): Imagine Wanjiru's account holds KSh 600. She pays 3 bills of KSh 90 each. The bank also charges KSh 60 in total, split equally over 2 months, and takes one part now. Work out 600 + 3 × (−90) + (−60) ÷ 2.**
+**Example B (real life, two layers): Imagine Grace's account holds KSh 600. She pays 3 bills of KSh 90 each. The bank also charges KSh 60 in total, split equally over 2 months, and takes one part now. Work out 600 + 3 × (−90) + (−60) ÷ 2.**
 1. Underline both × and ÷: 3 × (−90) and (−60) ÷ 2.
 2. 3 × (−90) = −270 and (−60) ÷ 2 = −30.
 3. Write again: 600 + (−270) + (−30).

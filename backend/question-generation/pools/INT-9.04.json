@@ -584,17 +584,17 @@
       "wording": "Write a calculation and work out",
       "context": "quiz-points",
       "params": {
-        "name": "Akinyi",
+        "name": "Sarah",
         "c": 6,
         "pts": 4,
         "w": 4,
         "pen": 4
       },
-      "stem": "Imagine a quiz game gives 4 points for each right answer and takes away 4 points for each wrong answer. Akinyi gets 6 right and 4 wrong.",
+      "stem": "A quiz game gives 4 points for each right answer and takes away 4 points for each wrong answer. Sarah gets 6 right and 4 wrong.",
       "parts": [
         {
           "label": null,
-          "prompt": "Write a calculation and work out Akinyi's total points. Leave out the units when you type.",
+          "prompt": "Write a calculation and work out Sarah's total points. Leave out the units when you type.",
           "why": {
             "INT-9.04/s1": "You did both × jobs before the +: 6 × 4, then 4 × (-4).",
             "INT-9.04/s2": "Same signs: 6 × 4 = 24. Different signs: 4 × (-4) = (-16).",
@@ -669,16 +669,16 @@
       "wording": "Write a calculation and work out",
       "context": "shared-bill",
       "params": {
-        "name": "Kiprono",
+        "name": "Peter",
         "n": 4,
         "q": 8,
         "k": 5
       },
-      "stem": "Imagine 4 friends share a bill of KSh 32 equally. Kiprono had KSh 20 in his mobile-money account before paying his share.",
+      "stem": "4 friends share a bill of KSh 32 equally. Peter had KSh 20 in his mobile-money account before paying his share.",
       "parts": [
         {
           "label": null,
-          "prompt": "Write a calculation and work out Kiprono's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+          "prompt": "Write a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
           "why": {
             "INT-9.04/s1": "You did (-32) ÷ 4 before the last + or -.",
             "INT-9.04/s2": "You used the sign rule: (-32) ÷ 4 = (-8).",
@@ -758,7 +758,7 @@
         "h": 6,
         "g": 19
       },
-      "stem": "Imagine the temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 6 hours.",
+      "stem": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 6 hours.",
       "parts": [
         {
           "label": "(a)",
@@ -969,14 +969,14 @@
       "wording": "Write a calculation and work out",
       "context": "account",
       "params": {
-        "name": "Wanjiku",
+        "name": "Mary",
         "e": 2,
         "n": 4,
         "p": 40,
         "C": 70,
         "B": 256
       },
-      "stem": "Imagine Wanjiku's mobile-money account holds KSh 256. She pays 4 bills of KSh 40 each. The bank also charges KSh 70 in total, split equally over 2 months, and takes one part now.",
+      "stem": "Mary's mobile-money account holds KSh 256. She pays 4 bills of KSh 40 each. The bank also charges KSh 70 in total, split equally over 2 months, and takes one part now.",
       "parts": [
         {
           "label": "(a)",
@@ -1221,13 +1221,13 @@
       "wording": "Write a calculation and work out",
       "context": "diver",
       "params": {
-        "name": "Otieno",
+        "name": "David",
         "s": 12,
         "r": 3,
         "t": 2,
         "v": 2
       },
-      "stem": "Imagine Otieno is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 2 minutes.",
+      "stem": "David is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 2 minutes.",
       "parts": [
         {
           "label": "(a)",

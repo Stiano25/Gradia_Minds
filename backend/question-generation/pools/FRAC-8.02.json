@@ -1298,7 +1298,7 @@
       "wording": "How much flour",
       "context": "scones",
       "params": {
-        "name": "Wanjiru",
+        "name": "Grace",
         "per": {
           "n": 3,
           "d": 5
@@ -1315,11 +1315,11 @@
           "d": 4
         }
       },
-      "stem": "Imagine Wanjiru has 3 cups of milk. One batch of scones needs 3/5 cup of milk and 2/5 kg of flour. Wanjiru also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)",
+      "stem": "Grace has 3 cups of milk. One batch of scones needs 3/5 cup of milk and 2/5 kg of flour. Grace also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)",
       "parts": [
         {
           "label": "(a)",
-          "prompt": "How many batches of scones can Wanjiru make with the milk?",
+          "prompt": "How many batches of scones can Grace make with the milk?",
           "marks": 2,
           "why": {
             "FRAC-8.02/s2": "You flipped only 3/5 to 5/3 and multiplied: 5.",
@@ -1371,7 +1371,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Use your answer to (a) to find how many kg of flour Wanjiru needs for all the batches and the cake.",
+          "prompt": "Use your answer to (a) to find how many kg of flour Grace needs for all the batches and the cake.",
           "marks": 3,
           "why": {
             "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
@@ -1448,7 +1448,7 @@
       "wording": "How many are left",
       "context": "bracelets",
       "params": {
-        "name": "Kiprono",
+        "name": "Peter",
         "per": {
           "n": 5,
           "d": 6
@@ -1465,11 +1465,11 @@
           "d": 4
         }
       },
-      "stem": "Imagine Kiprono has 10 m of string. One bracelet needs 5/6 m of string and 1/4 kg of beads. Kiprono has 7 1/4 kg of beads. (Leave out the units when you type.)",
+      "stem": "Peter has 10 m of string. One bracelet needs 5/6 m of string and 1/4 kg of beads. Peter has 7 1/4 kg of beads. (Leave out the units when you type.)",
       "parts": [
         {
           "label": "(a)",
-          "prompt": "How many bracelets can Kiprono make with the string?",
+          "prompt": "How many bracelets can Peter make with the string?",
           "marks": 2,
           "why": {
             "FRAC-8.02/s2": "You flipped only 5/6 to 6/5 and multiplied: 12.",

@@ -53,7 +53,7 @@
   {
    "instruction": "Spot the mistake.",
    "check": {
-    "question": "Wanjiru wrote 17 + 5 = 22. What is wrong?",
+    "question": "Grace wrote 17 + 5 = 22. What is wrong?",
     "choices": [
      { "t": "The gap is 4, not 5", "ok": true, "why": "17 − 13 = 4, so the next term is 17 + 4." },
      { "t": "It is right", "why": "It is not. The gap between neighbours is 4." },

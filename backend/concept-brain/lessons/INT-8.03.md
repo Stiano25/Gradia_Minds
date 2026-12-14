@@ -40,7 +40,7 @@ Family: Integers (INT) · Level 8.03 · Hard prerequisites: INT-8.02 (represent 
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 - Easy: (−2) + 5 (3). A number line is shown.
 - Standard: 6 + (−9) (−3), and (−4) + (−3) (−7).
-- Exam-style: "Imagine Wekesa's lift starts on floor −3, a basement. (a) It goes up 5 floors. Write the sum and find the floor. [2 marks] (b) From there it goes down 6 floors. Write a sum starting from your answer to (a) and find the floor. [2 marks]" ((−3) + 5 = 2; 2 + (−6) = −4). [4 marks]
+- Exam-style: "Imagine David's lift starts on floor −3, a basement. (a) It goes up 5 floors. Write the sum and find the floor. [2 marks] (b) From there it goes down 6 floors. Write a sum starting from your answer to (a) and find the floor. [2 marks]" ((−3) + 5 = 2; 2 + (−6) = −4). [4 marks]
 
 ## Re-teach
 - **Diagram (for answers that ignore the minus): number line with a jump arrow.** Start dot at the first number, arrow right for +, arrow left for −. Learner drags the arrow, then reads the landing. Template: `numberLineJumps`.

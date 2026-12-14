@@ -17,7 +17,7 @@ Family: Decimals (DEC) · Level R.1 · Hard prerequisites: none (refresher) · B
 3. Sense check: 3.4 is a bit more than 3, and ten 3s make about 30. 34 fits.
 4. ~~3.4 × 10 = 3.40~~ (margin note: "Adding a zero after the point does not change the value. 3.40 is still 3.4, and ten lots of 3.4 must be much bigger.")
 
-**Example B (word): "Imagine Achieng has 25 g of spice. Write this in kg. (1 kg = 1000 g)"**
+**Example B (word): "Imagine Grace has 25 g of spice. Write this in kg. (1 kg = 1000 g)"**
 1. Grams to kilograms is smaller units into bigger units, so divide by 1000. The answer must be much smaller than 25.
 2. 1000 has 3 zeros. Move the point 3 places left: 25 = 25.0, so write 0.025 (zeros fill the gaps).
 3. 25 ÷ 1000 = **0.025 kg**
@@ -58,11 +58,11 @@ Family: Decimals (DEC) · Level R.1 · Hard prerequisites: none (refresher) · B
 Kenya-ambitious (metres to centimetres on a tailor's tape, grams to kilograms for maize flour), world (millimetres to metres in sports measures), future/imagination (a robot arm moves 0.15 m per step, how many cm in 100 steps).
 
 ## Word-question marks
-Example B: "Imagine Achieng has 25 g of spice. Write this in kg. (1 kg = 1000 g)"
+Example B: "Imagine Grace has 25 g of spice. Write this in kg. (1 kg = 1000 g)"
 - "Write this in kg": Asked (circle).
 - "25 g": Given amount (solid underline).
 - "1 kg = 1000 g": Rate (double underline).
-- "Achieng" and "spice": Not useful (greyed).
+- "Grace" and "spice": Not useful (greyed).
 
 ## Checked sums
 ```sums

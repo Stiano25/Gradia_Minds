@@ -606,9 +606,9 @@
       }
     },
     {
-      "instruction": "@point Is Brian right? [[Pick]] one.",
+      "instruction": "@point Is David right? [[Pick]] one.",
       "check": {
-        "question": "Brian wrote 4 − 9 − (−3) = 2.",
+        "question": "David wrote 4 − 9 − (−3) = 2.",
         "choices": [
           {
             "t": "Right",
@@ -627,7 +627,7 @@
       }
     },
     {
-      "instruction": "@point [[Pick]] what Brian missed.",
+      "instruction": "@point [[Pick]] what David missed.",
       "size": "sm",
       "big": [
         [
@@ -3492,7 +3492,7 @@
       },
       {
         "id": "INT-9.01/f2-01",
-        "prompt": "Imagine a lift is on floor 2 of a building with basement floors below the ground. It goes down 7 floors, then up 3 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 2 of a building with basement floors below the ground. It goes down 7 floors, then up 3 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-2",
         "accepted": [
@@ -3677,7 +3677,7 @@
       },
       {
         "id": "INT-9.01/f6-01",
-        "prompt": "Imagine Wanjiru's account owes KSh 21, so her balance is -21. A shop cancels a debt of KSh 18, which takes away -18. She then pays out KSh 29.\nWork out -21 - (-18) - 29 to find her balance. Leave out the units when you type.",
+        "prompt": "Grace's account owes KSh 21, so her balance is -21. A shop cancels a debt of KSh 18, which takes away -18. She then pays out KSh 29.\nWork out -21 - (-18) - 29 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-32",
         "accepted": [
@@ -3735,7 +3735,7 @@
       },
       {
         "id": "INT-9.01/f7-01",
-        "prompt": "Imagine a lift is on floor 4 of a building with basement floors below the ground. It goes down 6 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 4 of a building with basement floors below the ground. It goes down 6 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-1",
         "accepted": [
@@ -3823,7 +3823,7 @@
       },
       {
         "id": "INT-9.01/f9-01",
-        "prompt": "Imagine Njeri's account owes KSh 26, so her balance is -26. A shop cancels a debt of KSh 16, which takes away -16. She then pays out KSh 47.\nWork out -26 - (-16) - 47 to find her balance. Leave out the units when you type.",
+        "prompt": "Ruth's account owes KSh 26, so her balance is -26. A shop cancels a debt of KSh 16, which takes away -16. She then pays out KSh 47.\nWork out -26 - (-16) - 47 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-57",
         "accepted": [
@@ -4078,7 +4078,7 @@
       },
       {
         "id": "INT-9.01/f14-01",
-        "prompt": "Imagine a lift is on floor 5 of a building with basement floors below the ground. It goes down 7 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 5 of a building with basement floors below the ground. It goes down 7 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-1",
         "accepted": [
@@ -4173,7 +4173,7 @@
       },
       {
         "id": "INT-9.01/f16-01",
-        "prompt": "Imagine a lift is on floor 4 of a building with basement floors below the ground. It goes down 7 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 4 of a building with basement floors below the ground. It goes down 7 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-2",
         "accepted": [
@@ -4217,7 +4217,7 @@
       },
       {
         "id": "INT-9.01/f17-01",
-        "prompt": "Imagine a lift is on floor 3 of a building with basement floors below the ground. It goes down 8 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 3 of a building with basement floors below the ground. It goes down 8 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-4",
         "accepted": [
@@ -4261,7 +4261,7 @@
       },
       {
         "id": "INT-9.01/f18-01",
-        "prompt": "Imagine Wanjiku's account owes KSh 29, so her balance is -29. A shop cancels a debt of KSh 9, which takes away -9. She then pays out KSh 41.\nWork out -29 - (-9) - 41 to find her balance. Leave out the units when you type.",
+        "prompt": "Mary's account owes KSh 29, so her balance is -29. A shop cancels a debt of KSh 9, which takes away -9. She then pays out KSh 41.\nWork out -29 - (-9) - 41 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-61",
         "accepted": [
@@ -4319,7 +4319,7 @@
       },
       {
         "id": "INT-9.01/f19-01",
-        "prompt": "Imagine Akinyi's account owes KSh 25, so her balance is -25. A shop cancels a debt of KSh 18, which takes away -18. She then pays out KSh 29.\nWork out -25 - (-18) - 29 to find her balance. Leave out the units when you type.",
+        "prompt": "Sarah's account owes KSh 25, so her balance is -25. A shop cancels a debt of KSh 18, which takes away -18. She then pays out KSh 29.\nWork out -25 - (-18) - 29 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-36",
         "accepted": [
@@ -4377,7 +4377,7 @@
       },
       {
         "id": "INT-9.01/f20-01",
-        "prompt": "Imagine a lift is on floor 4 of a building with basement floors below the ground. It goes down 8 floors, then up 3 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 4 of a building with basement floors below the ground. It goes down 8 floors, then up 3 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-1",
         "accepted": [
@@ -4421,7 +4421,7 @@
       },
       {
         "id": "INT-9.01/f21-01",
-        "prompt": "Imagine a lift is on floor 2 of a building with basement floors below the ground. It goes down 4 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 2 of a building with basement floors below the ground. It goes down 4 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-1",
         "accepted": [
@@ -4567,7 +4567,7 @@
       },
       {
         "id": "INT-9.01/f24-01",
-        "prompt": "Imagine Njeri's account owes KSh 38, so her balance is -38. A shop cancels a debt of KSh 12, which takes away -12. She then pays out KSh 55.\nWork out -38 - (-12) - 55 to find her balance. Leave out the units when you type.",
+        "prompt": "Ruth's account owes KSh 38, so her balance is -38. A shop cancels a debt of KSh 12, which takes away -12. She then pays out KSh 55.\nWork out -38 - (-12) - 55 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-81",
         "accepted": [
@@ -4625,7 +4625,7 @@
       },
       {
         "id": "INT-9.01/f25-01",
-        "prompt": "Imagine Wanjiru's account owes KSh 45, so her balance is -45. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 54.\nWork out -45 - (-8) - 54 to find her balance. Leave out the units when you type.",
+        "prompt": "Grace's account owes KSh 45, so her balance is -45. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 54.\nWork out -45 - (-8) - 54 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-91",
         "accepted": [
@@ -4778,7 +4778,7 @@
       },
       {
         "id": "INT-9.01/f28-01",
-        "prompt": "Imagine Akinyi's account owes KSh 27, so her balance is -27. A shop cancels a debt of KSh 9, which takes away -9. She then pays out KSh 17.\nWork out -27 - (-9) - 17 to find her balance. Leave out the units when you type.",
+        "prompt": "Sarah's account owes KSh 27, so her balance is -27. A shop cancels a debt of KSh 9, which takes away -9. She then pays out KSh 17.\nWork out -27 - (-9) - 17 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-35",
         "accepted": [
@@ -4836,7 +4836,7 @@
       },
       {
         "id": "INT-9.01/f29-01",
-        "prompt": "Imagine Akinyi's account owes KSh 45, so her balance is -45. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 63.\nWork out -45 - (-8) - 63 to find her balance. Leave out the units when you type.",
+        "prompt": "Sarah's account owes KSh 45, so her balance is -45. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 63.\nWork out -45 - (-8) - 63 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-100",
         "accepted": [
@@ -4996,7 +4996,7 @@
       },
       {
         "id": "INT-9.01/f32-01",
-        "prompt": "Imagine Njeri's account owes KSh 44, so her balance is -44. A shop cancels a debt of KSh 7, which takes away -7. She then pays out KSh 45.\nWork out -44 - (-7) - 45 to find her balance. Leave out the units when you type.",
+        "prompt": "Ruth's account owes KSh 44, so her balance is -44. A shop cancels a debt of KSh 7, which takes away -7. She then pays out KSh 45.\nWork out -44 - (-7) - 45 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-82",
         "accepted": [
@@ -5054,7 +5054,7 @@
       },
       {
         "id": "INT-9.01/f33-01",
-        "prompt": "Imagine Wanjiku's account owes KSh 39, so her balance is -39. A shop cancels a debt of KSh 18, which takes away -18. She then pays out KSh 50.\nWork out -39 - (-18) - 50 to find her balance. Leave out the units when you type.",
+        "prompt": "Mary's account owes KSh 39, so her balance is -39. A shop cancels a debt of KSh 18, which takes away -18. She then pays out KSh 50.\nWork out -39 - (-18) - 50 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-71",
         "accepted": [
@@ -5207,7 +5207,7 @@
       },
       {
         "id": "INT-9.01/f36-01",
-        "prompt": "Imagine a lift is on floor 3 of a building with basement floors below the ground. It goes down 5 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 3 of a building with basement floors below the ground. It goes down 5 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-1",
         "accepted": [
@@ -5251,7 +5251,7 @@
       },
       {
         "id": "INT-9.01/f37-01",
-        "prompt": "Imagine Njeri's account owes KSh 26, so her balance is -26. A shop cancels a debt of KSh 13, which takes away -13. She then pays out KSh 37.\nWork out -26 - (-13) - 37 to find her balance. Leave out the units when you type.",
+        "prompt": "Ruth's account owes KSh 26, so her balance is -26. A shop cancels a debt of KSh 13, which takes away -13. She then pays out KSh 37.\nWork out -26 - (-13) - 37 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-50",
         "accepted": [
@@ -5413,7 +5413,7 @@
       },
       {
         "id": "INT-9.01/f41-01",
-        "prompt": "Imagine Wanjiku's account owes KSh 34, so her balance is -34. A shop cancels a debt of KSh 16, which takes away -16. She then pays out KSh 33.\nWork out -34 - (-16) - 33 to find her balance. Leave out the units when you type.",
+        "prompt": "Mary's account owes KSh 34, so her balance is -34. A shop cancels a debt of KSh 16, which takes away -16. She then pays out KSh 33.\nWork out -34 - (-16) - 33 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-51",
         "accepted": [
@@ -5471,7 +5471,7 @@
       },
       {
         "id": "INT-9.01/f42-01",
-        "prompt": "Imagine a lift is on floor 2 of a building with basement floors below the ground. It goes down 5 floors, then up 2 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 2 of a building with basement floors below the ground. It goes down 5 floors, then up 2 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-1",
         "accepted": [
@@ -5758,7 +5758,7 @@
       },
       {
         "id": "INT-9.01/f48-01",
-        "prompt": "Imagine Wanjiru's account owes KSh 25, so her balance is -25. A shop cancels a debt of KSh 7, which takes away -7. She then pays out KSh 29.\nWork out -25 - (-7) - 29 to find her balance. Leave out the units when you type.",
+        "prompt": "Grace's account owes KSh 25, so her balance is -25. A shop cancels a debt of KSh 7, which takes away -7. She then pays out KSh 29.\nWork out -25 - (-7) - 29 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-47",
         "accepted": [
@@ -5816,7 +5816,7 @@
       },
       {
         "id": "INT-9.01/f49-01",
-        "prompt": "Imagine a lift is on floor 2 of a building with basement floors below the ground. It goes down 9 floors, then up 3 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 2 of a building with basement floors below the ground. It goes down 9 floors, then up 3 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-4",
         "accepted": [
@@ -5911,7 +5911,7 @@
       },
       {
         "id": "INT-9.01/f51-01",
-        "prompt": "Imagine Akinyi's account owes KSh 31, so her balance is -31. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 31.\nWork out -31 - (-8) - 31 to find her balance. Leave out the units when you type.",
+        "prompt": "Sarah's account owes KSh 31, so her balance is -31. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 31.\nWork out -31 - (-8) - 31 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-54",
         "accepted": [
@@ -5969,7 +5969,7 @@
       },
       {
         "id": "INT-9.01/f52-01",
-        "prompt": "Imagine Wanjiku's account owes KSh 33, so her balance is -33. A shop cancels a debt of KSh 13, which takes away -13. She then pays out KSh 56.\nWork out -33 - (-13) - 56 to find her balance. Leave out the units when you type.",
+        "prompt": "Mary's account owes KSh 33, so her balance is -33. A shop cancels a debt of KSh 13, which takes away -13. She then pays out KSh 56.\nWork out -33 - (-13) - 56 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-76",
         "accepted": [
@@ -6027,7 +6027,7 @@
       },
       {
         "id": "INT-9.01/f53-01",
-        "prompt": "Imagine Wanjiru's account owes KSh 45, so her balance is -45. A shop cancels a debt of KSh 5, which takes away -5. She then pays out KSh 36.\nWork out -45 - (-5) - 36 to find her balance. Leave out the units when you type.",
+        "prompt": "Grace's account owes KSh 45, so her balance is -45. A shop cancels a debt of KSh 5, which takes away -5. She then pays out KSh 36.\nWork out -45 - (-5) - 36 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-76",
         "accepted": [
@@ -6238,7 +6238,7 @@
       },
       {
         "id": "INT-9.01/f57-01",
-        "prompt": "Imagine Njeri's account owes KSh 39, so her balance is -39. A shop cancels a debt of KSh 11, which takes away -11. She then pays out KSh 59.\nWork out -39 - (-11) - 59 to find her balance. Leave out the units when you type.",
+        "prompt": "Ruth's account owes KSh 39, so her balance is -39. A shop cancels a debt of KSh 11, which takes away -11. She then pays out KSh 59.\nWork out -39 - (-11) - 59 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-87",
         "accepted": [
@@ -6296,7 +6296,7 @@
       },
       {
         "id": "INT-9.01/f58-01",
-        "prompt": "Imagine Njeri's account owes KSh 36, so her balance is -36. A shop cancels a debt of KSh 14, which takes away -14. She then pays out KSh 56.\nWork out -36 - (-14) - 56 to find her balance. Leave out the units when you type.",
+        "prompt": "Ruth's account owes KSh 36, so her balance is -36. A shop cancels a debt of KSh 14, which takes away -14. She then pays out KSh 56.\nWork out -36 - (-14) - 56 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-78",
         "accepted": [
@@ -6354,7 +6354,7 @@
       },
       {
         "id": "INT-9.01/f60-01",
-        "prompt": "Imagine Wanjiku's account owes KSh 23, so her balance is -23. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 29.\nWork out -23 - (-8) - 29 to find her balance. Leave out the units when you type.",
+        "prompt": "Mary's account owes KSh 23, so her balance is -23. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 29.\nWork out -23 - (-8) - 29 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-44",
         "accepted": [
@@ -6456,7 +6456,7 @@
       },
       {
         "id": "INT-9.01/f63-01",
-        "prompt": "Imagine Akinyi's account owes KSh 29, so her balance is -29. A shop cancels a debt of KSh 5, which takes away -5. She then pays out KSh 50.\nWork out -29 - (-5) - 50 to find her balance. Leave out the units when you type.",
+        "prompt": "Sarah's account owes KSh 29, so her balance is -29. A shop cancels a debt of KSh 5, which takes away -5. She then pays out KSh 50.\nWork out -29 - (-5) - 50 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-74",
         "accepted": [
@@ -6516,7 +6516,7 @@
     "exam": [
       {
         "id": "INT-9.01/f1-01.1",
-        "prompt": "Imagine the temperature in a town at midnight is -7 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -7 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
         "context": "temperature",
         "answer": "-13",
         "accepted": [
@@ -6561,7 +6561,7 @@
       },
       {
         "id": "INT-9.01/f1-01.2",
-        "prompt": "Imagine the temperature in a town at midnight is -7 °C.\n(a) Answer: -13\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -7 °C.\n(a) Answer: -13\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "1",
         "accepted": [
@@ -6602,7 +6602,7 @@
       },
       {
         "id": "INT-9.01/f1-01.3",
-        "prompt": "Imagine the temperature in a town at midnight is -7 °C.\n(a) Answer: -13\n(b) Answer: 1\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -7 °C.\n(a) Answer: -13\n(b) Answer: 1\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "8",
         "accepted": [
@@ -6747,7 +6747,7 @@
       },
       {
         "id": "INT-9.01/f3-01.1",
-        "prompt": "Imagine a diving robot is at -10 m. The sea bed is at -17 m.\n(a) The robot rises 5 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "A diving robot is at -10 m. The sea bed is at -17 m.\n(a) The robot rises 5 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "robot",
         "answer": "-5",
         "accepted": [
@@ -6790,7 +6790,7 @@
       },
       {
         "id": "INT-9.01/f4-01.1",
-        "prompt": "Imagine the temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
         "context": "temperature",
         "answer": "-9",
         "accepted": [
@@ -6835,7 +6835,7 @@
       },
       {
         "id": "INT-9.01/f4-01.2",
-        "prompt": "Imagine the temperature in a town at midnight is -3 °C.\n(a) Answer: -9\n(b) By noon it has risen by 13 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) Answer: -9\n(b) By noon it has risen by 13 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "4",
         "accepted": [
@@ -6876,7 +6876,7 @@
       },
       {
         "id": "INT-9.01/f4-01.3",
-        "prompt": "Imagine the temperature in a town at midnight is -3 °C.\n(a) Answer: -9\n(b) Answer: 4\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) Answer: -9\n(b) Answer: 4\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "7",
         "accepted": [
@@ -6919,7 +6919,7 @@
       },
       {
         "id": "INT-9.01/f5-01.1",
-        "prompt": "Imagine a diving robot is at -9 m. The sea bed is at -22 m.\n(a) The robot rises 5 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "A diving robot is at -9 m. The sea bed is at -22 m.\n(a) The robot rises 5 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "robot",
         "answer": "-4",
         "accepted": [
@@ -6962,7 +6962,7 @@
       },
       {
         "id": "INT-9.01/f5-01.2",
-        "prompt": "Imagine a diving robot is at -9 m. The sea bed is at -22 m.\n(a) Answer: -4\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "prompt": "A diving robot is at -9 m. The sea bed is at -22 m.\n(a) Answer: -4\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
         "context": "robot",
         "answer": "18",
         "accepted": [
@@ -7110,7 +7110,7 @@
       },
       {
         "id": "INT-9.01/f7-01.1",
-        "prompt": "Imagine the temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
         "context": "temperature",
         "answer": "-8",
         "accepted": [
@@ -7155,7 +7155,7 @@
       },
       {
         "id": "INT-9.01/f7-01.2",
-        "prompt": "Imagine the temperature in a town at midnight is -3 °C.\n(a) Answer: -8\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) Answer: -8\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "6",
         "accepted": [
@@ -7196,7 +7196,7 @@
       },
       {
         "id": "INT-9.01/f7-01.3",
-        "prompt": "Imagine the temperature in a town at midnight is -3 °C.\n(a) Answer: -8\n(b) Answer: 6\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) Answer: -8\n(b) Answer: 6\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "9",
         "accepted": [
@@ -7559,7 +7559,7 @@
       },
       {
         "id": "INT-9.01/f11-01.1",
-        "prompt": "Imagine the temperature in a town at midnight is -4 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
         "context": "temperature",
         "answer": "-7",
         "accepted": [
@@ -7604,7 +7604,7 @@
       },
       {
         "id": "INT-9.01/f11-01.2",
-        "prompt": "Imagine the temperature in a town at midnight is -4 °C.\n(a) Answer: -7\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) Answer: -7\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "7",
         "accepted": [
@@ -7645,7 +7645,7 @@
       },
       {
         "id": "INT-9.01/f11-01.3",
-        "prompt": "Imagine the temperature in a town at midnight is -4 °C.\n(a) Answer: -7\n(b) Answer: 7\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) Answer: -7\n(b) Answer: 7\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "11",
         "accepted": [
@@ -7688,7 +7688,7 @@
       },
       {
         "id": "INT-9.01/f12-01.1",
-        "prompt": "Imagine a diving robot is at -15 m. The sea bed is at -25 m.\n(a) The robot rises 2 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "A diving robot is at -15 m. The sea bed is at -25 m.\n(a) The robot rises 2 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "robot",
         "answer": "-13",
         "accepted": [
@@ -7731,7 +7731,7 @@
       },
       {
         "id": "INT-9.01/f12-01.2",
-        "prompt": "Imagine a diving robot is at -15 m. The sea bed is at -25 m.\n(a) Answer: -13\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "prompt": "A diving robot is at -15 m. The sea bed is at -25 m.\n(a) Answer: -13\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
         "context": "robot",
         "answer": "12",
         "accepted": [
@@ -7975,7 +7975,7 @@
       },
       {
         "id": "INT-9.01/f15-01.2",
-        "prompt": "Imagine the temperature in a town at midnight is -3 °C.\n(a) Answer: -8\n(b) By noon it has risen by 11 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) Answer: -8\n(b) By noon it has risen by 11 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "3",
         "accepted": [
@@ -8016,7 +8016,7 @@
       },
       {
         "id": "INT-9.01/f15-01.3",
-        "prompt": "Imagine the temperature in a town at midnight is -3 °C.\n(a) Answer: -8\n(b) Answer: 3\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) Answer: -8\n(b) Answer: 3\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "6",
         "accepted": [
@@ -8167,7 +8167,7 @@
       },
       {
         "id": "INT-9.01/f17-01.1",
-        "prompt": "Imagine the temperature in a town at midnight is -2 °C.\n(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
         "context": "temperature",
         "answer": "-4",
         "accepted": [
@@ -8212,7 +8212,7 @@
       },
       {
         "id": "INT-9.01/f17-01.2",
-        "prompt": "Imagine the temperature in a town at midnight is -2 °C.\n(a) Answer: -4\n(b) By noon it has risen by 12 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) Answer: -4\n(b) By noon it has risen by 12 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "8",
         "accepted": [
@@ -8253,7 +8253,7 @@
       },
       {
         "id": "INT-9.01/f17-01.3",
-        "prompt": "Imagine the temperature in a town at midnight is -2 °C.\n(a) Answer: -4\n(b) Answer: 8\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) Answer: -4\n(b) Answer: 8\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "10",
         "accepted": [
@@ -8686,7 +8686,7 @@
       },
       {
         "id": "INT-9.01/f22-01.1",
-        "prompt": "Imagine a diving robot is at -9 m. The sea bed is at -14 m.\n(a) The robot rises 4 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "A diving robot is at -9 m. The sea bed is at -14 m.\n(a) The robot rises 4 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "robot",
         "answer": "-5",
         "accepted": [
@@ -8729,7 +8729,7 @@
       },
       {
         "id": "INT-9.01/f22-01.2",
-        "prompt": "Imagine a diving robot is at -9 m. The sea bed is at -14 m.\n(a) Answer: -5\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "prompt": "A diving robot is at -9 m. The sea bed is at -14 m.\n(a) Answer: -5\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
         "context": "robot",
         "answer": "9",
         "accepted": [
@@ -8771,7 +8771,7 @@
       },
       {
         "id": "INT-9.01/f23-01.1",
-        "prompt": "Imagine a diving robot is at -15 m. The sea bed is at -24 m.\n(a) The robot rises 9 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "A diving robot is at -15 m. The sea bed is at -24 m.\n(a) The robot rises 9 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "robot",
         "answer": "-6",
         "accepted": [
@@ -8814,7 +8814,7 @@
       },
       {
         "id": "INT-9.01/f23-01.2",
-        "prompt": "Imagine a diving robot is at -15 m. The sea bed is at -24 m.\n(a) Answer: -6\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "prompt": "A diving robot is at -15 m. The sea bed is at -24 m.\n(a) Answer: -6\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
         "context": "robot",
         "answer": "18",
         "accepted": [
@@ -8950,7 +8950,7 @@
       },
       {
         "id": "INT-9.01/f25-01.2",
-        "prompt": "Imagine the temperature in a town at midnight is -5 °C.\n(a) Answer: -8\n(b) By noon it has risen by 7 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -5 °C.\n(a) Answer: -8\n(b) By noon it has risen by 7 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "-1",
         "accepted": [
@@ -9001,7 +9001,7 @@
       },
       {
         "id": "INT-9.01/f25-01.3",
-        "prompt": "Imagine the temperature in a town at midnight is -5 °C.\n(a) Answer: -8\n(b) Answer: -1\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -5 °C.\n(a) Answer: -8\n(b) Answer: -1\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "4",
         "accepted": [
@@ -9157,7 +9157,7 @@
       },
       {
         "id": "INT-9.01/f27-01.2",
-        "prompt": "Imagine the temperature in a town at midnight is -2 °C.\n(a) Answer: -4\n(b) By noon it has risen by 9 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) Answer: -4\n(b) By noon it has risen by 9 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "5",
         "accepted": [
@@ -9198,7 +9198,7 @@
       },
       {
         "id": "INT-9.01/f27-01.3",
-        "prompt": "Imagine the temperature in a town at midnight is -2 °C.\n(a) Answer: -4\n(b) Answer: 5\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) Answer: -4\n(b) Answer: 5\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "7",
         "accepted": [
@@ -9241,7 +9241,7 @@
       },
       {
         "id": "INT-9.01/f28-01.2",
-        "prompt": "Imagine the temperature in a town at midnight is -4 °C.\n(a) Answer: -7\n(b) By noon it has risen by 11 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) Answer: -7\n(b) By noon it has risen by 11 °C. Find the temperature at noon. Leave out the units when you type.",
         "context": "temperature",
         "answer": "4",
         "accepted": [
@@ -9282,7 +9282,7 @@
       },
       {
         "id": "INT-9.01/f28-01.3",
-        "prompt": "Imagine the temperature in a town at midnight is -4 °C.\n(a) Answer: -7\n(b) Answer: 4\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) Answer: -7\n(b) Answer: 4\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
         "context": "temperature",
         "answer": "8",
         "accepted": [

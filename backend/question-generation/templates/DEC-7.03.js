@@ -123,7 +123,7 @@ export default {
     },
     {
       id: `${N}/t-std-ribbon-word`, band: 'standard', kind: 'word', wording: 'Find the cost',
-      sample: (rng) => ({ name: rng.pick(['Wanjiku', 'Akinyi', 'Njeri']), rate: { n: rng.pick([75, 85, 125, 135, 185, 245]), p: 1 }, len: { n: rng.int(2, 9), p: 1 } }),
+      sample: (rng) => ({ name: rng.pick(['Grace', 'Ruth', 'Mary']), rate: { n: rng.pick([75, 85, 125, 135, 185, 245]), p: 1 }, len: { n: rng.int(2, 9), p: 1 } }),
       build({ name, rate, len }) {
         const part = productPart(rate, len, `Imagine ribbon costs KSh ${Number(dec(rate)).toFixed(2)} per metre. ${name} buys ${dec(len)} m. Find the cost in KSh. (Leave out the units when you type.)`, [1, 3, 4]);
         // The prompt writes the rate as KSh 7.50 (2 places), not dec(rate); the generic why line would not match the written digits.

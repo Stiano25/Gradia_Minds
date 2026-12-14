@@ -19,7 +19,7 @@
       "reveals": [
         "INT-8.01"
       ],
-      "feedback": "Does Amina have more than she owes, or less? Which side of zero is that?"
+      "feedback": "Does Esther have more than she owes, or less? Which side of zero is that?"
     },
     {
       "id": "INT-8.01/m2",
@@ -68,8 +68,8 @@
       "wording": "Write it as an integer",
       "context": "money",
       "params": {
-        "name": "Zawadi",
-        "other": "Wekesa",
+        "name": "Faith",
+        "other": "James",
         "has": 60,
         "owes": 70
       },
@@ -77,7 +77,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Zawadi has KSh 60 and owes Wekesa KSh 70. Her money position is the money she has minus the money she owes. Write it as an integer. Leave out the units when you type.",
+          "prompt": "Faith has KSh 60 and owes James KSh 70. Her money position is the money she has minus the money she owes. Write it as an integer. Leave out the units when you type.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 70 − 60 = 10.",
             "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
@@ -307,8 +307,8 @@
       "wording": "What number shows ...",
       "context": "purse",
       "params": {
-        "name": "Zawadi",
-        "other": "Mwangi",
+        "name": "Faith",
+        "other": "John",
         "owes": 60,
         "has": 90
       },
@@ -316,7 +316,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Zawadi has KSh 90 in her purse and owes Mwangi KSh 60. What number shows her money position? Leave out the units when you type.",
+          "prompt": "Faith has KSh 90 in her purse and owes John KSh 60. What number shows her money position? Leave out the units when you type.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 60 = 30.",
             "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 30."
@@ -468,7 +468,7 @@
       "wording": "Write her position as an integer",
       "context": "hawker",
       "params": {
-        "name": "Wanjiru",
+        "name": "Grace",
         "t": 280,
         "o": 380
       },
@@ -476,7 +476,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Wanjiru, a hawker, sold goods worth KSh 280 today. She owes her supplier KSh 380. Her position is what she has minus what she owes. Write her position as an integer. Leave out the units when you type.",
+          "prompt": "Grace, a hawker, sold goods worth KSh 280 today. She owes her supplier KSh 380. Her position is what she has minus what she owes. Write her position as an integer. Leave out the units when you type.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 380 − 280 = 100.",
             "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −100."
@@ -548,7 +548,7 @@
       "wording": "Represent using a positive or negative number",
       "context": "diver",
       "params": {
-        "name": "Wanjiku",
+        "name": "Mary",
         "s": 3,
         "d": 13
       },
@@ -556,7 +556,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Wanjiku is on a boat 3 m above sea level. She then dives down 13 m. Represent her new position, compared with sea level, using a positive or negative number. Leave out the units when you type.",
+          "prompt": "Mary is on a boat 3 m above sea level. She then dives down 13 m. Represent her new position, compared with sea level, using a positive or negative number. Leave out the units when you type.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 13 − 3 = 10.",
             "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
@@ -707,7 +707,7 @@
       "wording": "Write the balance as an integer",
       "context": "overdrawn",
       "params": {
-        "name": "Zawadi",
+        "name": "Faith",
         "bal": 50,
         "send": 90
       },
@@ -715,7 +715,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Zawadi's mobile-money account shows KSh 50. She sends KSh 90, so the account is overdrawn. The balance is what she had minus what she sent. Write the balance as an integer. Leave out the units when you type.",
+          "prompt": "Faith's mobile-money account shows KSh 50. She sends KSh 90, so the account is overdrawn. The balance is what she had minus what she sent. Write the balance as an integer. Leave out the units when you type.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 50 = 40.",
             "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −40."
@@ -787,17 +787,17 @@
       "wording": "Write her money position, then compare",
       "context": "debts",
       "params": {
-        "a": "Wanjiru",
-        "b": "Otieno",
+        "a": "Grace",
+        "b": "David",
         "has": 70,
         "owes": 140,
         "P": 60
       },
-      "stem": "Imagine Wanjiru has KSh 70 and owes KSh 140. A money position is the money a person has minus the money they owe.",
+      "stem": "Grace has KSh 70 and owes KSh 140. A money position is the money a person has minus the money they owe.",
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Write Wanjiru's money position as an integer. Leave out the units when you type.",
+          "prompt": "Write Grace's money position as an integer. Leave out the units when you type.",
           "marks": 2,
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 70 = 70.",
@@ -861,7 +861,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Imagine Otieno owes KSh 60 and has no money. Write his money position as an integer.",
+          "prompt": "David owes KSh 60 and has no money. Write his money position as an integer.",
           "marks": 1,
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 60 − 0 = 60.",
@@ -912,7 +912,7 @@
         },
         {
           "label": "(c)",
-          "prompt": "By how many shillings is Wanjiru's position lower than Otieno's? Use your answers to (a) and (b).",
+          "prompt": "By how many shillings is Grace's position lower than David's? Use your answers to (a) and (b).",
           "marks": 1,
           "why": {
             "INT-8.01/s2": "You found the gap between the two positions: 70 − 60 = 10.",
@@ -987,12 +987,12 @@
       "wording": "Find her money position, then use it",
       "context": "kiosk",
       "params": {
-        "name": "Zawadi",
+        "name": "Faith",
         "has": 90,
         "owes": 170,
         "G": 90
       },
-      "stem": "Imagine Zawadi runs a kiosk. She has KSh 90 in the till and owes her supplier KSh 170.",
+      "stem": "Faith runs a kiosk. She has KSh 90 in the till and owes her supplier KSh 170.",
       "parts": [
         {
           "label": "(a)",
@@ -1282,12 +1282,12 @@
       "wording": "Find the floor, then use it",
       "context": "basement-lift",
       "params": {
-        "name": "Kamau",
+        "name": "Peter",
         "s": 4,
         "d": 7,
         "G": 4
       },
-      "stem": "The ground floor of a building is 0. Floors below it have a minus sign. Kamau's lift starts on floor 4 and goes down 7 floors.",
+      "stem": "The ground floor of a building is 0. Floors below it have a minus sign. Peter's lift starts on floor 4 and goes down 7 floors.",
       "parts": [
         {
           "label": "(a)",
@@ -1355,7 +1355,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Kamau then goes up 4 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+          "prompt": "Peter then goes up 4 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
           "marks": 2,
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 4 − 3 = 1.",

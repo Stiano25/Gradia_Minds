@@ -565,7 +565,7 @@
         "down": 9,
         "up": 1
       },
-      "stem": "Imagine a lift is on floor 4 of a building with basement floors below the ground. It goes down 9 floors, then up 1 floors.",
+      "stem": "A lift is on floor 4 of a building with basement floors below the ground. It goes down 9 floors, then up 1 floors.",
       "parts": [
         {
           "label": null,
@@ -629,12 +629,12 @@
       "wording": "Work out the balance",
       "context": "cancelled-debt",
       "params": {
-        "name": "Wanjiku",
+        "name": "Mary",
         "a": 28,
         "b": 17,
         "c": 53
       },
-      "stem": "Imagine Wanjiku's account owes KSh 28, so her balance is -28. A shop cancels a debt of KSh 17, which takes away -17. She then pays out KSh 53.",
+      "stem": "Mary's account owes KSh 28, so her balance is -28. A shop cancels a debt of KSh 17, which takes away -17. She then pays out KSh 53.",
       "parts": [
         {
           "label": null,
@@ -716,7 +716,7 @@
         "f": 6,
         "r": 13
       },
-      "stem": "Imagine the temperature in a town at midnight is -6 °C.",
+      "stem": "The temperature in a town at midnight is -6 °C.",
       "parts": [
         {
           "label": "(a)",
@@ -905,7 +905,7 @@
         "u": 2,
         "s": 28
       },
-      "stem": "Imagine a diving robot is at -12 m. The sea bed is at -28 m.",
+      "stem": "A diving robot is at -12 m. The sea bed is at -28 m.",
       "parts": [
         {
           "label": "(a)",

@@ -151,7 +151,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Wanjiru says 6,513 is even because it starts with 6. What is wrong?",
+        "question": "Grace says 6,513 is even because it starts with 6. What is wrong?",
         "choices": [
           {
             "t": "Only the ones digit decides",
@@ -294,7 +294,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Baraka wrote the next even after 4,837 as 4,839. What is wrong?",
+        "question": "David wrote the next even after 4,837 as 4,839. What is wrong?",
         "choices": [
           {
             "t": "Adding 2 to an odd gives another odd",
@@ -867,7 +867,7 @@
       },
       {
         "id": "WHL-7.06/f9-01",
-        "prompt": "Imagine Wanjiru numbers 237 match tickets. Write the next even ticket number.",
+        "prompt": "Grace numbers 237 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "238",
         "accepted": [
@@ -917,7 +917,7 @@
       },
       {
         "id": "WHL-7.06/f10-01",
-        "prompt": "Imagine Wanjiru numbers 325 match tickets. Write the next even ticket number.",
+        "prompt": "Grace numbers 325 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "326",
         "accepted": [
@@ -1316,7 +1316,7 @@
       },
       {
         "id": "WHL-7.06/f18-01",
-        "prompt": "Imagine Wanjiru numbers 635 match tickets. Write the next even ticket number.",
+        "prompt": "Grace numbers 635 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "636",
         "accepted": [
@@ -1705,7 +1705,7 @@
       },
       {
         "id": "WHL-7.06/f26-01",
-        "prompt": "Imagine Wanjiru numbers 111 match tickets. Write the next even ticket number.",
+        "prompt": "Grace numbers 111 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "112",
         "accepted": [
@@ -1755,7 +1755,7 @@
       },
       {
         "id": "WHL-7.06/f27-01",
-        "prompt": "Imagine Wanjiru numbers 187 match tickets. Write the next even ticket number.",
+        "prompt": "Grace numbers 187 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "188",
         "accepted": [
@@ -1805,7 +1805,7 @@
       },
       {
         "id": "WHL-7.06/f28-01",
-        "prompt": "Imagine Wanjiru numbers 577 match tickets. Write the next even ticket number.",
+        "prompt": "Grace numbers 577 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "578",
         "accepted": [
@@ -2584,7 +2584,7 @@
       },
       {
         "id": "WHL-7.06/f45-01",
-        "prompt": "Imagine Wanjiru numbers 575 match tickets. Write the next even ticket number.",
+        "prompt": "Grace numbers 575 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "576",
         "accepted": [
@@ -2634,7 +2634,7 @@
       },
       {
         "id": "WHL-7.06/f46-01",
-        "prompt": "Imagine Wanjiru numbers 495 match tickets. Write the next even ticket number.",
+        "prompt": "Grace numbers 495 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "496",
         "accepted": [
@@ -2684,7 +2684,7 @@
       },
       {
         "id": "WHL-7.06/f48-01",
-        "prompt": "Imagine Wanjiru numbers 517 match tickets. Write the next even ticket number.",
+        "prompt": "Grace numbers 517 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "518",
         "accepted": [
@@ -2824,7 +2824,7 @@
       },
       {
         "id": "WHL-7.06/f51-01",
-        "prompt": "Imagine Wanjiru numbers 327 match tickets. Write the next even ticket number.",
+        "prompt": "Grace numbers 327 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "328",
         "accepted": [
@@ -3173,7 +3173,7 @@
       },
       {
         "id": "WHL-7.06/f59-01",
-        "prompt": "Imagine Wanjiru numbers 483 match tickets. Write the next even ticket number.",
+        "prompt": "Grace numbers 483 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "484",
         "accepted": [
@@ -3223,7 +3223,7 @@
       },
       {
         "id": "WHL-7.06/f60-01",
-        "prompt": "Imagine Wanjiru numbers 659 match tickets. Write the next even ticket number.",
+        "prompt": "Grace numbers 659 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "660",
         "accepted": [
@@ -3322,7 +3322,7 @@
       },
       {
         "id": "WHL-7.06/f63-01",
-        "prompt": "Imagine Wanjiru numbers 235 match tickets. Write the next even ticket number.",
+        "prompt": "Grace numbers 235 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "236",
         "accepted": [
@@ -3944,7 +3944,7 @@
       },
       {
         "id": "WHL-7.06/f12-01",
-        "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 64 + 26, 27 + 42, 89 + 31?",
+        "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 64 + 26, 27 + 42, 89 + 31?",
         "context": "crates",
         "answer": "2",
         "accepted": [
@@ -3995,7 +3995,7 @@
       },
       {
         "id": "WHL-7.06/f13-01",
-        "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 24 + 67, 65 + 65, 46 + 99?",
+        "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 24 + 67, 65 + 65, 46 + 99?",
         "context": "crates",
         "answer": "1",
         "accepted": [
@@ -4334,7 +4334,7 @@
       },
       {
         "id": "WHL-7.06/f20-01",
-        "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 96 + 73, 42 + 87, 27 + 28?",
+        "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 96 + 73, 42 + 87, 27 + 28?",
         "context": "crates",
         "answer": "0",
         "accepted": [
@@ -4515,7 +4515,7 @@
       },
       {
         "id": "WHL-7.06/f24-01",
-        "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 84 + 20, 23 + 25, 77 + 38?",
+        "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 84 + 20, 23 + 25, 77 + 38?",
         "context": "crates",
         "answer": "2",
         "accepted": [
@@ -4857,7 +4857,7 @@
       },
       {
         "id": "WHL-7.06/f31-01",
-        "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 45 + 66, 90 + 23, 87 + 26?",
+        "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 45 + 66, 90 + 23, 87 + 26?",
         "context": "crates",
         "answer": "0",
         "accepted": [
@@ -4899,7 +4899,7 @@
       },
       {
         "id": "WHL-7.06/f32-01",
-        "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 20 + 25, 53 + 40, 55 + 83?",
+        "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 20 + 25, 53 + 40, 55 + 83?",
         "context": "crates",
         "answer": "1",
         "accepted": [
@@ -5235,7 +5235,7 @@
       },
       {
         "id": "WHL-7.06/f39-01",
-        "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 46 + 13, 87 + 66, 76 + 88?",
+        "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 46 + 13, 87 + 66, 76 + 88?",
         "context": "crates",
         "answer": "1",
         "accepted": [
@@ -5570,7 +5570,7 @@
       },
       {
         "id": "WHL-7.06/f46-01",
-        "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 78 + 24, 61 + 44, 14 + 76?",
+        "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 78 + 24, 61 + 44, 14 + 76?",
         "context": "crates",
         "answer": "2",
         "accepted": [
@@ -5761,7 +5761,7 @@
       },
       {
         "id": "WHL-7.06/f50-01",
-        "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 64 + 51, 13 + 68, 41 + 56?",
+        "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 64 + 51, 13 + 68, 41 + 56?",
         "context": "crates",
         "answer": "0",
         "accepted": [
@@ -5901,7 +5901,7 @@
       },
       {
         "id": "WHL-7.06/f53-01",
-        "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 65 + 87, 93 + 62, 91 + 76?",
+        "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 65 + 87, 93 + 62, 91 + 76?",
         "context": "crates",
         "answer": "1",
         "accepted": [
@@ -5952,7 +5952,7 @@
       },
       {
         "id": "WHL-7.06/f54-01",
-        "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 27 + 20, 92 + 20, 14 + 33?",
+        "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 27 + 20, 92 + 20, 14 + 33?",
         "context": "crates",
         "answer": "1",
         "accepted": [
@@ -6003,7 +6003,7 @@
       },
       {
         "id": "WHL-7.06/f55-01",
-        "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 68 + 21, 83 + 33, 71 + 13?",
+        "prompt": "A robot sorts crates. Without adding, how many of these sums are even: 68 + 21, 83 + 33, 71 + 13?",
         "context": "crates",
         "answer": "2",
         "accepted": [
@@ -6297,7 +6297,7 @@
     "exam": [
       {
         "id": "WHL-7.06/f1-01.1",
-        "prompt": "Imagine a match sells 8549 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
+        "prompt": "A match sells 8549 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
         "context": "match",
         "answer": "8548",
         "accepted": [
@@ -6344,7 +6344,7 @@
       },
       {
         "id": "WHL-7.06/f1-01.2",
-        "prompt": "Imagine a match sells 8549 tickets.\n(a) Answer: 8548\n(b) Hence write the next even number after your answer.",
+        "prompt": "A match sells 8549 tickets.\n(a) Answer: 8548\n(b) Hence write the next even number after your answer.",
         "context": "match",
         "answer": "8550",
         "accepted": [
@@ -6497,7 +6497,7 @@
       },
       {
         "id": "WHL-7.06/f3-01.1",
-        "prompt": "Imagine a match sells 5743 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
+        "prompt": "A match sells 5743 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
         "context": "match",
         "answer": "5742",
         "accepted": [
@@ -6544,7 +6544,7 @@
       },
       {
         "id": "WHL-7.06/f3-01.2",
-        "prompt": "Imagine a match sells 5743 tickets.\n(a) Answer: 5742\n(b) Hence write the next even number after your answer.",
+        "prompt": "A match sells 5743 tickets.\n(a) Answer: 5742\n(b) Hence write the next even number after your answer.",
         "context": "match",
         "answer": "5744",
         "accepted": [
@@ -6594,7 +6594,7 @@
       },
       {
         "id": "WHL-7.06/f4-01.1",
-        "prompt": "Imagine a match sells 9979 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
+        "prompt": "A match sells 9979 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
         "context": "match",
         "answer": "9978",
         "accepted": [
@@ -6641,7 +6641,7 @@
       },
       {
         "id": "WHL-7.06/f4-01.2",
-        "prompt": "Imagine a match sells 9979 tickets.\n(a) Answer: 9978\n(b) Hence write the next even number after your answer.",
+        "prompt": "A match sells 9979 tickets.\n(a) Answer: 9978\n(b) Hence write the next even number after your answer.",
         "context": "match",
         "answer": "9980",
         "accepted": [
@@ -7088,7 +7088,7 @@
       },
       {
         "id": "WHL-7.06/f8-01.1",
-        "prompt": "Imagine 675 learners line up in twos and 6695 more are waiting.\n(a) Write the next even number after 675.",
+        "prompt": "675 learners line up in twos and 6695 more are waiting.\n(a) Write the next even number after 675.",
         "context": "pairs",
         "answer": "676",
         "accepted": [
@@ -7140,7 +7140,7 @@
       },
       {
         "id": "WHL-7.06/f8-01.2",
-        "prompt": "Imagine 675 learners line up in twos and 6695 more are waiting.\n(a) Answer: 676\n(b) Write the largest even number smaller than 6695.",
+        "prompt": "675 learners line up in twos and 6695 more are waiting.\n(a) Answer: 676\n(b) Write the largest even number smaller than 6695.",
         "context": "pairs",
         "answer": "6694",
         "accepted": [
@@ -7190,7 +7190,7 @@
       },
       {
         "id": "WHL-7.06/f9-01.1",
-        "prompt": "Imagine 283 learners line up in twos and 6129 more are waiting.\n(a) Write the next even number after 283.",
+        "prompt": "283 learners line up in twos and 6129 more are waiting.\n(a) Write the next even number after 283.",
         "context": "pairs",
         "answer": "284",
         "accepted": [
@@ -7242,7 +7242,7 @@
       },
       {
         "id": "WHL-7.06/f9-01.2",
-        "prompt": "Imagine 283 learners line up in twos and 6129 more are waiting.\n(a) Answer: 284\n(b) Write the largest even number smaller than 6129.",
+        "prompt": "283 learners line up in twos and 6129 more are waiting.\n(a) Answer: 284\n(b) Write the largest even number smaller than 6129.",
         "context": "pairs",
         "answer": "6128",
         "accepted": [
@@ -7292,7 +7292,7 @@
       },
       {
         "id": "WHL-7.06/f10-01.1",
-        "prompt": "Imagine 391 learners line up in twos and 1709 more are waiting.\n(a) Write the next even number after 391.",
+        "prompt": "391 learners line up in twos and 1709 more are waiting.\n(a) Write the next even number after 391.",
         "context": "pairs",
         "answer": "392",
         "accepted": [
@@ -7344,7 +7344,7 @@
       },
       {
         "id": "WHL-7.06/f10-01.2",
-        "prompt": "Imagine 391 learners line up in twos and 1709 more are waiting.\n(a) Answer: 392\n(b) Write the largest even number smaller than 1709.",
+        "prompt": "391 learners line up in twos and 1709 more are waiting.\n(a) Answer: 392\n(b) Write the largest even number smaller than 1709.",
         "context": "pairs",
         "answer": "1708",
         "accepted": [
@@ -7394,7 +7394,7 @@
       },
       {
         "id": "WHL-7.06/f11-01.1",
-        "prompt": "Imagine 729 learners line up in twos and 2385 more are waiting.\n(a) Write the next even number after 729.",
+        "prompt": "729 learners line up in twos and 2385 more are waiting.\n(a) Write the next even number after 729.",
         "context": "pairs",
         "answer": "730",
         "accepted": [
@@ -7445,7 +7445,7 @@
       },
       {
         "id": "WHL-7.06/f11-01.2",
-        "prompt": "Imagine 729 learners line up in twos and 2385 more are waiting.\n(a) Answer: 730\n(b) Write the largest even number smaller than 2385.",
+        "prompt": "729 learners line up in twos and 2385 more are waiting.\n(a) Answer: 730\n(b) Write the largest even number smaller than 2385.",
         "context": "pairs",
         "answer": "2384",
         "accepted": [
@@ -7834,7 +7834,7 @@
       },
       {
         "id": "WHL-7.06/f15-01.1",
-        "prompt": "Imagine 937 learners line up in twos and 5475 more are waiting.\n(a) Write the next even number after 937.",
+        "prompt": "937 learners line up in twos and 5475 more are waiting.\n(a) Write the next even number after 937.",
         "context": "pairs",
         "answer": "938",
         "accepted": [
@@ -7886,7 +7886,7 @@
       },
       {
         "id": "WHL-7.06/f15-01.2",
-        "prompt": "Imagine 937 learners line up in twos and 5475 more are waiting.\n(a) Answer: 938\n(b) Write the largest even number smaller than 5475.",
+        "prompt": "937 learners line up in twos and 5475 more are waiting.\n(a) Answer: 938\n(b) Write the largest even number smaller than 5475.",
         "context": "pairs",
         "answer": "5474",
         "accepted": [
@@ -8039,7 +8039,7 @@
       },
       {
         "id": "WHL-7.06/f17-01.1",
-        "prompt": "Imagine 455 learners line up in twos and 3193 more are waiting.\n(a) Write the next even number after 455.",
+        "prompt": "455 learners line up in twos and 3193 more are waiting.\n(a) Write the next even number after 455.",
         "context": "pairs",
         "answer": "456",
         "accepted": [
@@ -8091,7 +8091,7 @@
       },
       {
         "id": "WHL-7.06/f17-01.2",
-        "prompt": "Imagine 455 learners line up in twos and 3193 more are waiting.\n(a) Answer: 456\n(b) Write the largest even number smaller than 3193.",
+        "prompt": "455 learners line up in twos and 3193 more are waiting.\n(a) Answer: 456\n(b) Write the largest even number smaller than 3193.",
         "context": "pairs",
         "answer": "3192",
         "accepted": [
@@ -8292,7 +8292,7 @@
       },
       {
         "id": "WHL-7.06/f19-01.1",
-        "prompt": "Imagine a match sells 4789 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
+        "prompt": "A match sells 4789 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
         "context": "match",
         "answer": "4788",
         "accepted": [
@@ -8339,7 +8339,7 @@
       },
       {
         "id": "WHL-7.06/f19-01.2",
-        "prompt": "Imagine a match sells 4789 tickets.\n(a) Answer: 4788\n(b) Hence write the next even number after your answer.",
+        "prompt": "A match sells 4789 tickets.\n(a) Answer: 4788\n(b) Hence write the next even number after your answer.",
         "context": "match",
         "answer": "4790",
         "accepted": [
@@ -8389,7 +8389,7 @@
       },
       {
         "id": "WHL-7.06/f20-01.1",
-        "prompt": "Imagine 443 learners line up in twos and 3143 more are waiting.\n(a) Write the next even number after 443.",
+        "prompt": "443 learners line up in twos and 3143 more are waiting.\n(a) Write the next even number after 443.",
         "context": "pairs",
         "answer": "444",
         "accepted": [
@@ -8441,7 +8441,7 @@
       },
       {
         "id": "WHL-7.06/f20-01.2",
-        "prompt": "Imagine 443 learners line up in twos and 3143 more are waiting.\n(a) Answer: 444\n(b) Write the largest even number smaller than 3143.",
+        "prompt": "443 learners line up in twos and 3143 more are waiting.\n(a) Answer: 444\n(b) Write the largest even number smaller than 3143.",
         "context": "pairs",
         "answer": "3142",
         "accepted": [
@@ -8585,7 +8585,7 @@
       },
       {
         "id": "WHL-7.06/f22-01.1",
-        "prompt": "Imagine 435 learners line up in twos and 1099 more are waiting.\n(a) Write the next even number after 435.",
+        "prompt": "435 learners line up in twos and 1099 more are waiting.\n(a) Write the next even number after 435.",
         "context": "pairs",
         "answer": "436",
         "accepted": [
@@ -8637,7 +8637,7 @@
       },
       {
         "id": "WHL-7.06/f22-01.2",
-        "prompt": "Imagine 435 learners line up in twos and 1099 more are waiting.\n(a) Answer: 436\n(b) Write the largest even number smaller than 1099.",
+        "prompt": "435 learners line up in twos and 1099 more are waiting.\n(a) Answer: 436\n(b) Write the largest even number smaller than 1099.",
         "context": "pairs",
         "answer": "1098",
         "accepted": [
@@ -8687,7 +8687,7 @@
       },
       {
         "id": "WHL-7.06/f23-01.1",
-        "prompt": "Imagine a match sells 8903 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
+        "prompt": "A match sells 8903 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
         "context": "match",
         "answer": "8902",
         "accepted": [
@@ -8734,7 +8734,7 @@
       },
       {
         "id": "WHL-7.06/f23-01.2",
-        "prompt": "Imagine a match sells 8903 tickets.\n(a) Answer: 8902\n(b) Hence write the next even number after your answer.",
+        "prompt": "A match sells 8903 tickets.\n(a) Answer: 8902\n(b) Hence write the next even number after your answer.",
         "context": "match",
         "answer": "8904",
         "accepted": [

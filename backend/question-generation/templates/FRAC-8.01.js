@@ -110,7 +110,7 @@ function improperPart(op, prompt, extra = {}) {
   return { ...extra, prompt, answer: ans, check, why: improperWhy(op), distractors: take(ans, cands) };
 }
 
-const NAMES = ['Wanjiru', 'Otieno', 'Achieng', 'Kiprono', 'Mwajuma', 'Njoroge', 'Chebet', 'Barasa'];
+const NAMES = ['Grace', 'David', 'Sarah', 'Peter', 'Ruth', 'Daniel', 'Mary', 'James'];
 // mixed numbers with a small top once improper, so a whole number of items divides cleanly
 const SMALL_MIXED = [
   { w: 1, n: 1, d: 2 }, { w: 1, n: 1, d: 4 }, { w: 2, n: 1, d: 2 }, { w: 1, n: 3, d: 4 },
@@ -237,7 +237,7 @@ export default {
         return {
           wording: 'How long does it take',
           context: 'printer',
-          stem: `Imagine ${name}'s printer prints ${show(x)} pages every second. (Leave out the units when you type.)`,
+          stem: `${name}'s printer prints ${show(x)} pages every second. (Leave out the units when you type.)`,
           parts: [
             recipPart(x, 'How many seconds does it take to print 1 page?', { label: '(a)', marks: 2 }),
             divPart(whole(k), x, `Use your answer to (a) to find how many seconds it takes to print ${k} pages.`, { label: '(b)', marks: 2 }),
@@ -255,7 +255,7 @@ export default {
         return {
           wording: 'How many can be made',
           context: 'cloth',
-          stem: `Imagine ${name} has ${k} metres of cloth. One dress needs ${show(x)} metres of cloth. (Leave out the units when you type.)`,
+          stem: `${name} has ${k} metres of cloth. One dress needs ${show(x)} metres of cloth. (Leave out the units when you type.)`,
           parts: [
             recipPart(x, `Write down the reciprocal of ${show(x)}.`, { label: '(a)', marks: 2 }),
             divPart(whole(k), x, `Use your answer to (a) to find how many dresses ${name} can make.`, { label: '(b)', marks: 2 }),

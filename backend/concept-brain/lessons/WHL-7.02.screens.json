@@ -64,7 +64,7 @@
   {
    "instruction": "Spot the mistake.",
    "check": {
-    "question": "Wanjiru wrote 3,000,805. What went wrong?",
+    "question": "Grace wrote 3,000,805. What went wrong?",
     "choices": [
      { "t": "She added 205 instead of 205 thousand", "ok": true, "why": "Thousand means times 1,000, so it is 205,000, not 205." },
      { "t": "It is right", "why": "It is not. Check the number of digits: a millions number has seven digits." },

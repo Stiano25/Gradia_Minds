@@ -36,7 +36,7 @@ Family: Fractions (FRAC) · Level 7.01 · Hard prerequisites: ROOT-equivalent-fr
 ## You do — rounds of 5 (illustration)
 - Easy: 1/2 or 3/8? (4/8 against 3/8, so 1/2). Then 2/5 or 7/10? (4/10 against 7/10, so 7/10).
 - Standard: Which is bigger, 5/6 or 7/8? (20/24 against 21/24, so 7/8). Order 2/3, 3/4, 5/8, smallest first (5/8, 2/3, 3/4).
-- Exam-style: "Imagine Wanjiru ate 3/5 of a loaf and Otieno ate 5/8 of an identical loaf. (a) Write both fractions with denominator 40. [1 mark] (b) Hence say who ate more bread. [1 mark] (c) What fraction of a loaf more did that person eat? [1 mark]" (24/40 and 25/40; Otieno; 1/40). [3 marks]
+- Exam-style: "Imagine Grace ate 3/5 of a loaf and David ate 5/8 of an identical loaf. (a) Write both fractions with denominator 40. [1 mark] (b) Hence say who ate more bread. [1 mark] (c) What fraction of a loaf more did that person eat? [1 mark]" (24/40 and 25/40; David; 1/40). [3 marks]
 
 ## Re-teach
 - **Diagram (for "bigger top wins" answers): fraction bars.** Two bars the same length, one cut in thirds and one in fifths. Cut both into 15ths so the pieces match, then shade and compare. Template: `fractionBars`.
@@ -60,8 +60,8 @@ Kenya-ambitious (shares of a chapati or a loaf, portions of a farm plot, who ran
 ## Word-question marks
 | Phrase | Role |
 |---|---|
-| "Wanjiru ate 3/5 of a loaf" | Given amount |
-| "Otieno ate 5/8 of an identical loaf" | Given amount |
+| "Grace ate 3/5 of a loaf" | Given amount |
+| "David ate 5/8 of an identical loaf" | Given amount |
 | "identical" | Condition |
 | "who ate more bread" | Asked |
 | "Hence" | Connecting words |

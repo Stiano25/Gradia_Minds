@@ -87,7 +87,7 @@ export default {
       build({ p, c }) {
         return {
           wording: 'Find the total', context: 'hall',
-          parts: [multPart(p, c, `Imagine a hall has ${num(p)} seats and every seat is used in each of ${c} matches. How many seats are used in all? ${NOTE}`)],
+          parts: [multPart(p, c, `A hall has ${num(p)} seats and every seat is used in each of ${c} matches. How many seats are used in all? ${NOTE}`)],
         };
       },
     },
@@ -97,7 +97,7 @@ export default {
       build({ s, q }) {
         return {
           wording: 'Share equally', context: 'prize',
-          parts: [shareOnly(q * s, s, `Imagine KSh ${num(q * s)} is shared equally among ${s} groups. How much does each group get? ${NOTE}`)],
+          parts: [shareOnly(q * s, s, `KSh ${num(q * s)} is shared equally among ${s} groups. How much does each group get? ${NOTE}`)],
         };
       },
     },
@@ -125,7 +125,7 @@ export default {
       build({ s, p, c }) {
         return {
           wording: 'Work out the number of bags that can be filled', context: 'maize',
-          parts: [twoStep(p, c, s, `Imagine a cooperative collects ${num(p)} kg of maize each day for ${c} days. It then packs all of it into bags of ${s} kg. How many bags does it fill? ${NOTE}`)],
+          parts: [twoStep(p, c, s, `A cooperative collects ${num(p)} kg of maize each day for ${c} days. It then packs all of it into bags of ${s} kg. How many bags does it fill? ${NOTE}`)],
         };
       },
     },
@@ -140,7 +140,7 @@ export default {
         return {
           wording: 'How much is left', context: 'matatu',
           parts: [{
-            prompt: `Imagine a matatu earns KSh ${num(e)} a day for ${c} days and then spends KSh ${num(x)} on fuel and repairs. How much is left? ${NOTE}`,
+            prompt: `A matatu earns KSh ${num(e)} a day for ${c} days and then spends KSh ${num(x)} on fuel and repairs. How much is left? ${NOTE}`,
             answer: rat(A), check: rat(addUp(e, c) - x),
             why: {
               [S(1)]: `You multiplied ${num(e)} by ${c}, then took away ${num(x)}.`,
@@ -164,7 +164,7 @@ export default {
         return {
           wording: 'How many are needed', context: 'tanks',
           parts: [{
-            prompt: `Imagine ${num(V)} litres of water is shared equally among ${n} villages. Each village fills tanks of ${num(t)} litres. How many tanks does one village fill? ${NOTE}`,
+            prompt: `${num(V)} litres of water is shared equally among ${n} villages. Each village fills tanks of ${num(t)} litres. How many tanks does one village fill? ${NOTE}`,
             answer: rat(A), check: rat(fits(V / n, t)),
             why: {
               [S(1)]: `You used all three numbers: ${num(V)}, ${n} and ${num(t)}.`,
@@ -200,7 +200,7 @@ export default {
         return {
           wording: 'How many cartons must be ordered', context: 'books',
           parts: [{
-            prompt: `Imagine a school has ${num(l)} learners and each needs ${b} exercise books. The store already has ${num(stock)} books. The rest come in cartons of ${carton}. How many cartons must be ordered?`,
+            prompt: `A school has ${num(l)} learners and each needs ${b} exercise books. The store already has ${num(stock)} books. The rest come in cartons of ${carton}. How many cartons must be ordered?`,
             answer: rat(A), check: rat(fits(addUp(l, b) - stock, carton)),
             why: {
               [S(1)]: `You used the ${num(l)} learners, ${b} books each and ${num(stock)} in the store.`,
@@ -226,7 +226,7 @@ export default {
         const total = T * P, left = total - D;
         return {
           wording: 'Find the total', context: 'nursery',
-          stem: `Imagine a nursery has ${T} trays with ${num(P)} seedlings in each tray.`,
+          stem: `A nursery has ${T} trays with ${num(P)} seedlings in each tray.`,
           parts: [
             multPart(P, T, `How many seedlings are there altogether? ${NOTE}`, { label: '(a)', marks: 1 }),
             {
@@ -301,7 +301,7 @@ export default {
         const total = e * c, stored = (e - w) * c;
         return {
           wording: 'Find the number of batteries', context: 'solar-farm',
-          stem: `Imagine a solar farm makes ${num(e)} kWh of energy every day. A village uses ${num(w)} kWh of it each day.`,
+          stem: `A solar farm makes ${num(e)} kWh of energy every day. A village uses ${num(w)} kWh of it each day.`,
           parts: [
             {
               label: '(a)', marks: 2,
@@ -340,7 +340,7 @@ export default {
         const total = ships * per;
         return {
           wording: 'Work out the number of trucks', context: 'port',
-          stem: `Imagine ${ships} ships arrive at a port and each carries ${per} containers.`,
+          stem: `${ships} ships arrive at a port and each carries ${per} containers.`,
           parts: [
             multPart(per, ships, 'How many containers arrive altogether?', { label: '(a)', marks: 1 }),
             {

@@ -377,7 +377,7 @@
     {
       "instruction": "A word question.",
       "check": {
-        "question": "Ribbon costs KES 12.50 per metre. Wanjiku buys 0.4 m. Which sum finds the cost?",
+        "question": "Ribbon costs KES 12.50 per metre. Grace buys 0.4 m. Which sum finds the cost?",
         "choices": [
           {
             "t": "12.5 × 0.4",
@@ -3526,7 +3526,7 @@
       },
       {
         "id": "DEC-7.03/f5-01",
-        "prompt": "Imagine ribbon costs KSh 8.50 per metre. Njeri buys 0.4 m. Find the cost in KSh. (Leave out the units when you type.)",
+        "prompt": "Imagine ribbon costs KSh 8.50 per metre. Mary buys 0.4 m. Find the cost in KSh. (Leave out the units when you type.)",
         "context": "ribbon",
         "answer": "3.4",
         "accepted": [
@@ -3618,7 +3618,7 @@
       },
       {
         "id": "DEC-7.03/f7-01",
-        "prompt": "Imagine ribbon costs KSh 8.50 per metre. Akinyi buys 0.9 m. Find the cost in KSh. (Leave out the units when you type.)",
+        "prompt": "Imagine ribbon costs KSh 8.50 per metre. Ruth buys 0.9 m. Find the cost in KSh. (Leave out the units when you type.)",
         "context": "ribbon",
         "answer": "7.65",
         "accepted": [
@@ -4517,7 +4517,7 @@
       },
       {
         "id": "DEC-7.03/f27-01",
-        "prompt": "Imagine ribbon costs KSh 12.50 per metre. Akinyi buys 0.5 m. Find the cost in KSh. (Leave out the units when you type.)",
+        "prompt": "Imagine ribbon costs KSh 12.50 per metre. Ruth buys 0.5 m. Find the cost in KSh. (Leave out the units when you type.)",
         "context": "ribbon",
         "answer": "6.25",
         "accepted": [
@@ -4609,7 +4609,7 @@
       },
       {
         "id": "DEC-7.03/f29-01",
-        "prompt": "Imagine ribbon costs KSh 12.50 per metre. Wanjiku buys 0.3 m. Find the cost in KSh. (Leave out the units when you type.)",
+        "prompt": "Imagine ribbon costs KSh 12.50 per metre. Grace buys 0.3 m. Find the cost in KSh. (Leave out the units when you type.)",
         "context": "ribbon",
         "answer": "3.75",
         "accepted": [
@@ -4653,7 +4653,7 @@
       },
       {
         "id": "DEC-7.03/f30-01",
-        "prompt": "Imagine ribbon costs KSh 18.50 per metre. Wanjiku buys 0.9 m. Find the cost in KSh. (Leave out the units when you type.)",
+        "prompt": "Imagine ribbon costs KSh 18.50 per metre. Grace buys 0.9 m. Find the cost in KSh. (Leave out the units when you type.)",
         "context": "ribbon",
         "answer": "16.65",
         "accepted": [
@@ -5029,7 +5029,7 @@
       },
       {
         "id": "DEC-7.03/f38-01",
-        "prompt": "Imagine ribbon costs KSh 18.50 per metre. Akinyi buys 0.2 m. Find the cost in KSh. (Leave out the units when you type.)",
+        "prompt": "Imagine ribbon costs KSh 18.50 per metre. Ruth buys 0.2 m. Find the cost in KSh. (Leave out the units when you type.)",
         "context": "ribbon",
         "answer": "3.7",
         "accepted": [
@@ -5073,7 +5073,7 @@
       },
       {
         "id": "DEC-7.03/f39-01",
-        "prompt": "Imagine ribbon costs KSh 18.50 per metre. Njeri buys 0.6 m. Find the cost in KSh. (Leave out the units when you type.)",
+        "prompt": "Imagine ribbon costs KSh 18.50 per metre. Mary buys 0.6 m. Find the cost in KSh. (Leave out the units when you type.)",
         "context": "ribbon",
         "answer": "11.1",
         "accepted": [
@@ -5117,7 +5117,7 @@
       },
       {
         "id": "DEC-7.03/f40-01",
-        "prompt": "Imagine ribbon costs KSh 18.50 per metre. Akinyi buys 0.8 m. Find the cost in KSh. (Leave out the units when you type.)",
+        "prompt": "Imagine ribbon costs KSh 18.50 per metre. Ruth buys 0.8 m. Find the cost in KSh. (Leave out the units when you type.)",
         "context": "ribbon",
         "answer": "14.8",
         "accepted": [
@@ -5161,7 +5161,7 @@
       },
       {
         "id": "DEC-7.03/f41-01",
-        "prompt": "Imagine ribbon costs KSh 24.50 per metre. Njeri buys 0.5 m. Find the cost in KSh. (Leave out the units when you type.)",
+        "prompt": "Imagine ribbon costs KSh 24.50 per metre. Mary buys 0.5 m. Find the cost in KSh. (Leave out the units when you type.)",
         "context": "ribbon",
         "answer": "12.25",
         "accepted": [
@@ -5300,7 +5300,7 @@
       },
       {
         "id": "DEC-7.03/f44-01",
-        "prompt": "Imagine ribbon costs KSh 7.50 per metre. Wanjiku buys 0.6 m. Find the cost in KSh. (Leave out the units when you type.)",
+        "prompt": "Imagine ribbon costs KSh 7.50 per metre. Grace buys 0.6 m. Find the cost in KSh. (Leave out the units when you type.)",
         "context": "ribbon",
         "answer": "4.5",
         "accepted": [
@@ -5721,7 +5721,7 @@
       },
       {
         "id": "DEC-7.03/f55-01",
-        "prompt": "Imagine ribbon costs KSh 7.50 per metre. Wanjiku buys 0.4 m. Find the cost in KSh. (Leave out the units when you type.)",
+        "prompt": "Imagine ribbon costs KSh 7.50 per metre. Grace buys 0.4 m. Find the cost in KSh. (Leave out the units when you type.)",
         "context": "ribbon",
         "answer": "3",
         "accepted": [

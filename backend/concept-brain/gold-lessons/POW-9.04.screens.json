@@ -638,7 +638,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Wanjiru wrote a^3 × a^2 = a^6. Is she right?",
+        "question": "Grace wrote a^3 × a^2 = a^6. Is she right?",
         "choices": [
           {
             "t": "Right",
@@ -659,7 +659,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "What did Wanjiru do wrong?",
+        "question": "What did Grace do wrong?",
         "choices": [
           {
             "t": "She multiplied 3 × 2 instead of adding",
