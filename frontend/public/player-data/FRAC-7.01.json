@@ -6757,6 +6757,9 @@
       {
         "id": "FRAC-7.01/f2-01.1",
         "prompt": "(a) Which is bigger, 2 1/3 or 2 1/2? Type the bigger fraction.",
+        "group": "FRAC-7.01/f2-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 1/2",
         "accepted": [
@@ -6810,6 +6813,10 @@
       {
         "id": "FRAC-7.01/f3-01.1",
         "prompt": "Imagine two rovers: one has used 1/6 of its battery and the other has used 1/4 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 1/6 of its battery and the other has used 1/4 of its battery.",
         "context": "rover-battery-1/6-1/4",
         "answer": "1/4",
         "accepted": [
@@ -6859,7 +6866,17 @@
       },
       {
         "id": "FRAC-7.01/f3-01.2",
-        "prompt": "Imagine two rovers: one has used 1/6 of its battery and the other has used 1/4 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 1/4\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 1/6 of its battery and the other has used 1/4 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 1/6 of its battery and the other has used 1/4 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "1/4"
+          }
+        ],
         "context": "rover-battery-1/6-1/4",
         "answer": "1/12",
         "accepted": [
@@ -6902,6 +6919,10 @@
       {
         "id": "FRAC-7.01/f4-01.1",
         "prompt": "Imagine two rovers: one has used 5/6 of its battery and the other has used 1/3 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 5/6 of its battery and the other has used 1/3 of its battery.",
         "context": "rover-battery-5/6-1/3",
         "answer": "5/6",
         "accepted": [
@@ -6949,7 +6970,17 @@
       },
       {
         "id": "FRAC-7.01/f4-01.2",
-        "prompt": "Imagine two rovers: one has used 5/6 of its battery and the other has used 1/3 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 5/6\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 5/6 of its battery and the other has used 1/3 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 5/6 of its battery and the other has used 1/3 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "5/6"
+          }
+        ],
         "context": "rover-battery-5/6-1/3",
         "answer": "1/2",
         "accepted": [
@@ -7038,6 +7069,9 @@
       {
         "id": "FRAC-7.01/f6-01.1",
         "prompt": "(a) Which is bigger, 2 1/4 or 2 1/2? Type the bigger fraction.",
+        "group": "FRAC-7.01/f6-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 1/2",
         "accepted": [
@@ -7091,6 +7125,10 @@
       {
         "id": "FRAC-7.01/f7-01.1",
         "prompt": "Imagine two rovers: one has used 2/5 of its battery and the other has used 5/8 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 2/5 of its battery and the other has used 5/8 of its battery.",
         "context": "rover-battery-2/5-5/8",
         "answer": "5/8",
         "accepted": [
@@ -7140,7 +7178,17 @@
       },
       {
         "id": "FRAC-7.01/f7-01.2",
-        "prompt": "Imagine two rovers: one has used 2/5 of its battery and the other has used 5/8 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 5/8\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 2/5 of its battery and the other has used 5/8 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 2/5 of its battery and the other has used 5/8 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "5/8"
+          }
+        ],
         "context": "rover-battery-2/5-5/8",
         "answer": "9/40",
         "accepted": [
@@ -7185,6 +7233,9 @@
       {
         "id": "FRAC-7.01/f8-01.1",
         "prompt": "(a) Which is bigger, 1 1/2 or 2 2/5? Type the bigger fraction.",
+        "group": "FRAC-7.01/f8-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 2/5",
         "accepted": [
@@ -7238,6 +7289,9 @@
       {
         "id": "FRAC-7.01/f9-01.1",
         "prompt": "(a) Which is bigger, 1 1/5 or 1 2/3? Type the bigger fraction.",
+        "group": "FRAC-7.01/f9-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1 2/3",
         "accepted": [
@@ -7547,6 +7601,10 @@
       {
         "id": "FRAC-7.01/f13-01.1",
         "prompt": "Imagine two rovers: one has used 1/8 of its battery and the other has used 1/3 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 1/8 of its battery and the other has used 1/3 of its battery.",
         "context": "rover-battery-1/8-1/3",
         "answer": "1/3",
         "accepted": [
@@ -7594,7 +7652,17 @@
       },
       {
         "id": "FRAC-7.01/f13-01.2",
-        "prompt": "Imagine two rovers: one has used 1/8 of its battery and the other has used 1/3 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 1/3\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 1/8 of its battery and the other has used 1/3 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 1/8 of its battery and the other has used 1/3 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "1/3"
+          }
+        ],
         "context": "rover-battery-1/8-1/3",
         "answer": "5/24",
         "accepted": [
@@ -7637,6 +7705,10 @@
       {
         "id": "FRAC-7.01/f14-01.1",
         "prompt": "Imagine two rovers: one has used 3/4 of its battery and the other has used 1/8 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 3/4 of its battery and the other has used 1/8 of its battery.",
         "context": "rover-battery-3/4-1/8",
         "answer": "3/4",
         "accepted": [
@@ -7686,7 +7758,17 @@
       },
       {
         "id": "FRAC-7.01/f14-01.2",
-        "prompt": "Imagine two rovers: one has used 3/4 of its battery and the other has used 1/8 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 3/4\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 3/4 of its battery and the other has used 1/8 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 3/4 of its battery and the other has used 1/8 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "3/4"
+          }
+        ],
         "context": "rover-battery-3/4-1/8",
         "answer": "5/8",
         "accepted": [
@@ -7731,6 +7813,9 @@
       {
         "id": "FRAC-7.01/f15-01.1",
         "prompt": "(a) Which is bigger, 1 1/4 or 2 4/5? Type the bigger fraction.",
+        "group": "FRAC-7.01/f15-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 4/5",
         "accepted": [
@@ -7834,6 +7919,10 @@
       {
         "id": "FRAC-7.01/f17-01.1",
         "prompt": "Imagine two rovers: one has used 2/3 of its battery and the other has used 1/4 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 2/3 of its battery and the other has used 1/4 of its battery.",
         "context": "rover-battery-2/3-1/4",
         "answer": "2/3",
         "accepted": [
@@ -7881,7 +7970,17 @@
       },
       {
         "id": "FRAC-7.01/f17-01.2",
-        "prompt": "Imagine two rovers: one has used 2/3 of its battery and the other has used 1/4 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 2/3\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 2/3 of its battery and the other has used 1/4 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 2/3 of its battery and the other has used 1/4 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "2/3"
+          }
+        ],
         "context": "rover-battery-2/3-1/4",
         "answer": "5/12",
         "accepted": [
@@ -7924,6 +8023,10 @@
       {
         "id": "FRAC-7.01/f18-01.1",
         "prompt": "Imagine two rovers: one has used 1/4 of its battery and the other has used 4/5 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 1/4 of its battery and the other has used 4/5 of its battery.",
         "context": "rover-battery-1/4-4/5",
         "answer": "4/5",
         "accepted": [
@@ -7973,7 +8076,17 @@
       },
       {
         "id": "FRAC-7.01/f18-01.2",
-        "prompt": "Imagine two rovers: one has used 1/4 of its battery and the other has used 4/5 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 4/5\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 1/4 of its battery and the other has used 4/5 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 1/4 of its battery and the other has used 4/5 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "4/5"
+          }
+        ],
         "context": "rover-battery-1/4-4/5",
         "answer": "11/20",
         "accepted": [
@@ -8204,6 +8317,10 @@
       {
         "id": "FRAC-7.01/f22-01.1",
         "prompt": "Imagine two rovers: one has used 2/3 of its battery and the other has used 5/8 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 2/3 of its battery and the other has used 5/8 of its battery.",
         "context": "rover-battery-2/3-5/8",
         "answer": "2/3",
         "accepted": [
@@ -8251,7 +8368,17 @@
       },
       {
         "id": "FRAC-7.01/f22-01.2",
-        "prompt": "Imagine two rovers: one has used 2/3 of its battery and the other has used 5/8 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 2/3\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 2/3 of its battery and the other has used 5/8 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 2/3 of its battery and the other has used 5/8 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "2/3"
+          }
+        ],
         "context": "rover-battery-2/3-5/8",
         "answer": "1/24",
         "accepted": [
@@ -8394,6 +8521,9 @@
       {
         "id": "FRAC-7.01/f25-01.1",
         "prompt": "(a) Which is bigger, 2 3/4 or 2 3/5? Type the bigger fraction.",
+        "group": "FRAC-7.01/f25-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 3/4",
         "accepted": [
@@ -8447,6 +8577,9 @@
       {
         "id": "FRAC-7.01/f26-01.1",
         "prompt": "(a) Which is bigger, 2 4/5 or 2 1/2? Type the bigger fraction.",
+        "group": "FRAC-7.01/f26-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 4/5",
         "accepted": [
@@ -8500,6 +8633,10 @@
       {
         "id": "FRAC-7.01/f27-01.1",
         "prompt": "Imagine two rovers: one has used 5/6 of its battery and the other has used 1/4 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 5/6 of its battery and the other has used 1/4 of its battery.",
         "context": "rover-battery-5/6-1/4",
         "answer": "5/6",
         "accepted": [
@@ -8547,7 +8684,17 @@
       },
       {
         "id": "FRAC-7.01/f27-01.2",
-        "prompt": "Imagine two rovers: one has used 5/6 of its battery and the other has used 1/4 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 5/6\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 5/6 of its battery and the other has used 1/4 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 5/6 of its battery and the other has used 1/4 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "5/6"
+          }
+        ],
         "context": "rover-battery-5/6-1/4",
         "answer": "7/12",
         "accepted": [
@@ -8590,6 +8737,10 @@
       {
         "id": "FRAC-7.01/f28-01.1",
         "prompt": "Imagine two rovers: one has used 3/8 of its battery and the other has used 1/5 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f28-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 3/8 of its battery and the other has used 1/5 of its battery.",
         "context": "rover-battery-3/8-1/5",
         "answer": "3/8",
         "accepted": [
@@ -8639,7 +8790,17 @@
       },
       {
         "id": "FRAC-7.01/f28-01.2",
-        "prompt": "Imagine two rovers: one has used 3/8 of its battery and the other has used 1/5 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 3/8\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 3/8 of its battery and the other has used 1/5 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f28-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 3/8 of its battery and the other has used 1/5 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "3/8"
+          }
+        ],
         "context": "rover-battery-3/8-1/5",
         "answer": "7/40",
         "accepted": [
@@ -8684,6 +8845,9 @@
       {
         "id": "FRAC-7.01/f29-01.1",
         "prompt": "(a) Which is bigger, 1 4/5 or 1 1/2? Type the bigger fraction.",
+        "group": "FRAC-7.01/f29-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1 4/5",
         "accepted": [
@@ -8737,6 +8901,10 @@
       {
         "id": "FRAC-7.01/f30-01.1",
         "prompt": "Imagine two rovers: one has used 1/4 of its battery and the other has used 1/8 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f30-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 1/4 of its battery and the other has used 1/8 of its battery.",
         "context": "rover-battery-1/4-1/8",
         "answer": "1/4",
         "accepted": [
@@ -8778,7 +8946,17 @@
       },
       {
         "id": "FRAC-7.01/f30-01.2",
-        "prompt": "Imagine two rovers: one has used 1/4 of its battery and the other has used 1/8 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 1/4\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 1/4 of its battery and the other has used 1/8 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f30-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 1/4 of its battery and the other has used 1/8 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "1/4"
+          }
+        ],
         "context": "rover-battery-1/4-1/8",
         "answer": "1/8",
         "accepted": [
@@ -8823,6 +9001,9 @@
       {
         "id": "FRAC-7.01/f31-01.1",
         "prompt": "(a) Which is bigger, 2 1/3 or 2 3/4? Type the bigger fraction.",
+        "group": "FRAC-7.01/f31-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 3/4",
         "accepted": [
@@ -8944,6 +9125,10 @@
       {
         "id": "FRAC-7.01/f33-01.1",
         "prompt": "Imagine two rovers: one has used 1/3 of its battery and the other has used 7/8 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f33-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 1/3 of its battery and the other has used 7/8 of its battery.",
         "context": "rover-battery-1/3-7/8",
         "answer": "7/8",
         "accepted": [
@@ -8993,7 +9178,17 @@
       },
       {
         "id": "FRAC-7.01/f33-01.2",
-        "prompt": "Imagine two rovers: one has used 1/3 of its battery and the other has used 7/8 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 7/8\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 1/3 of its battery and the other has used 7/8 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f33-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 1/3 of its battery and the other has used 7/8 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "7/8"
+          }
+        ],
         "context": "rover-battery-1/3-7/8",
         "answer": "13/24",
         "accepted": [
@@ -9103,7 +9298,17 @@
       },
       {
         "id": "FRAC-7.01/f35-01.2",
-        "prompt": "Imagine two rovers: one has used 1/8 of its battery and the other has used 3/5 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 3/5\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 1/8 of its battery and the other has used 3/5 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f35-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 1/8 of its battery and the other has used 3/5 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "3/5"
+          }
+        ],
         "context": "rover-battery-1/8-3/5",
         "answer": "19/40",
         "accepted": [
@@ -9148,6 +9353,10 @@
       {
         "id": "FRAC-7.01/f37-01.1",
         "prompt": "Imagine two rovers: one has used 5/8 of its battery and the other has used 5/6 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f37-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 5/8 of its battery and the other has used 5/6 of its battery.",
         "context": "rover-battery-5/8-5/6",
         "answer": "5/6",
         "accepted": [
@@ -9195,7 +9404,17 @@
       },
       {
         "id": "FRAC-7.01/f37-01.2",
-        "prompt": "Imagine two rovers: one has used 5/8 of its battery and the other has used 5/6 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 5/6\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 5/8 of its battery and the other has used 5/6 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f37-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 5/8 of its battery and the other has used 5/6 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "5/6"
+          }
+        ],
         "context": "rover-battery-5/8-5/6",
         "answer": "5/24",
         "accepted": [
@@ -9288,6 +9507,9 @@
       {
         "id": "FRAC-7.01/f41-01.1",
         "prompt": "(a) Which is bigger, 1 1/4 or 1 4/5? Type the bigger fraction.",
+        "group": "FRAC-7.01/f41-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1 4/5",
         "accepted": [
@@ -9341,6 +9563,9 @@
       {
         "id": "FRAC-7.01/f43-01.1",
         "prompt": "(a) Which is bigger, 2 1/2 or 2 3/4? Type the bigger fraction.",
+        "group": "FRAC-7.01/f43-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 3/4",
         "accepted": [
@@ -9394,6 +9619,9 @@
       {
         "id": "FRAC-7.01/f44-01.1",
         "prompt": "(a) Which is bigger, 1 1/3 or 1 1/2? Type the bigger fraction.",
+        "group": "FRAC-7.01/f44-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1 1/2",
         "accepted": [
@@ -9447,6 +9675,10 @@
       {
         "id": "FRAC-7.01/f45-01.1",
         "prompt": "Imagine two rovers: one has used 4/5 of its battery and the other has used 1/3 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f45-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 4/5 of its battery and the other has used 1/3 of its battery.",
         "context": "rover-battery-4/5-1/3",
         "answer": "4/5",
         "accepted": [
@@ -9496,7 +9728,17 @@
       },
       {
         "id": "FRAC-7.01/f45-01.2",
-        "prompt": "Imagine two rovers: one has used 4/5 of its battery and the other has used 1/3 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 4/5\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 4/5 of its battery and the other has used 1/3 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f45-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 4/5 of its battery and the other has used 1/3 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "4/5"
+          }
+        ],
         "context": "rover-battery-4/5-1/3",
         "answer": "7/15",
         "accepted": [
@@ -9707,6 +9949,10 @@
       {
         "id": "FRAC-7.01/f50-01.1",
         "prompt": "Imagine two rovers: one has used 5/6 of its battery and the other has used 4/5 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f50-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 5/6 of its battery and the other has used 4/5 of its battery.",
         "context": "rover-battery-5/6-4/5",
         "answer": "5/6",
         "accepted": [
@@ -9754,7 +10000,17 @@
       },
       {
         "id": "FRAC-7.01/f50-01.2",
-        "prompt": "Imagine two rovers: one has used 5/6 of its battery and the other has used 4/5 of its battery.\n(a) Which rover used more of its battery?\nAnswer: 5/6\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "prompt": "Imagine two rovers: one has used 5/6 of its battery and the other has used 4/5 of its battery.\n(b) How much more of its battery did that rover use? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f50-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 5/6 of its battery and the other has used 4/5 of its battery.",
+        "earlier": [
+          {
+            "prompt": "(a) Which rover used more of its battery?",
+            "answer": "5/6"
+          }
+        ],
         "context": "rover-battery-5/6-4/5",
         "answer": "1/30",
         "accepted": [
@@ -9778,6 +10034,695 @@
         "distractors": [
           {
             "value": "5/6",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "FRAC-7.01/f2-01.2",
+        "prompt": "(b) How much more is the bigger one than 2 1/3? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f2-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which is bigger, 2 1/3 or 2 1/2?",
+            "answer": "2 1/2"
+          }
+        ],
+        "context": null,
+        "answer": "1/6",
+        "accepted": [
+          "1/6"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 3 and 2 is 6.",
+          "FRAC-7.01/s2": "2 1/2 = 15/6 and 2 1/3 = 14/6. Now take 14/6 from 15/6.",
+          "FRAC-7.01/s4": "The gap is 15/6 - 14/6 = 1/6."
+        },
+        "templateId": "FRAC-7.01/t-exam-mixed-more",
+        "numbers": [
+          "2",
+          "1",
+          "2",
+          "2",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2 1/2",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f6-01.2",
+        "prompt": "(b) How much more is the bigger one than 2 1/4? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f6-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which is bigger, 2 1/4 or 2 1/2?",
+            "answer": "2 1/2"
+          }
+        ],
+        "context": null,
+        "answer": "1/4",
+        "accepted": [
+          "1/4",
+          "0.25",
+          "0.250"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 4 and 2 is 4.",
+          "FRAC-7.01/s2": "2 1/2 = 10/4 and 2 1/4 = 9/4. Now take 9/4 from 10/4.",
+          "FRAC-7.01/s4": "The gap is 10/4 - 9/4 = 1/4."
+        },
+        "templateId": "FRAC-7.01/t-exam-mixed-more",
+        "numbers": [
+          "2",
+          "1",
+          "2",
+          "2",
+          "1",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "2 1/2",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f8-01.2",
+        "prompt": "(b) How much more is the bigger one than 1 1/2? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f8-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which is bigger, 1 1/2 or 2 2/5?",
+            "answer": "2 2/5"
+          }
+        ],
+        "context": null,
+        "answer": "9/10",
+        "accepted": [
+          "9/10",
+          "0.9",
+          "0.90"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 2 and 5 is 10.",
+          "FRAC-7.01/s2": "2 2/5 = 24/10 and 1 1/2 = 15/10. Now take 15/10 from 24/10.",
+          "FRAC-7.01/s4": "The gap is 24/10 - 15/10 = 9/10."
+        },
+        "templateId": "FRAC-7.01/t-exam-mixed-more",
+        "numbers": [
+          "2",
+          "2",
+          "5",
+          "1",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "2 2/5",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "9",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f9-01.2",
+        "prompt": "(b) How much more is the bigger one than 1 1/5? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f9-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which is bigger, 1 1/5 or 1 2/3?",
+            "answer": "1 2/3"
+          }
+        ],
+        "context": null,
+        "answer": "7/15",
+        "accepted": [
+          "7/15"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 5 and 3 is 15.",
+          "FRAC-7.01/s2": "1 2/3 = 25/15 and 1 1/5 = 18/15. Now take 18/15 from 25/15.",
+          "FRAC-7.01/s4": "The gap is 25/15 - 18/15 = 7/15."
+        },
+        "templateId": "FRAC-7.01/t-exam-mixed-more",
+        "numbers": [
+          "1",
+          "2",
+          "3",
+          "1",
+          "1",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "1 2/3",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f15-01.2",
+        "prompt": "(b) How much more is the bigger one than 1 1/4? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f15-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which is bigger, 1 1/4 or 2 4/5?",
+            "answer": "2 4/5"
+          }
+        ],
+        "context": null,
+        "answer": "1 11/20",
+        "accepted": [
+          "31/20",
+          "1 11/20",
+          "1.55",
+          "1.550"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 4 and 5 is 20.",
+          "FRAC-7.01/s2": "2 4/5 = 56/20 and 1 1/4 = 25/20. Now take 25/20 from 56/20.",
+          "FRAC-7.01/s4": "The gap is 56/20 - 25/20 = 31/20, which is 1 11/20."
+        },
+        "templateId": "FRAC-7.01/t-exam-mixed-more",
+        "numbers": [
+          "2",
+          "4",
+          "5",
+          "1",
+          "1",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "2 4/5",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "9",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f25-01.2",
+        "prompt": "(b) How much more is the bigger one than 2 3/5? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f25-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which is bigger, 2 3/4 or 2 3/5?",
+            "answer": "2 3/4"
+          }
+        ],
+        "context": null,
+        "answer": "3/20",
+        "accepted": [
+          "3/20",
+          "0.15",
+          "0.150"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 4 and 5 is 20.",
+          "FRAC-7.01/s2": "2 3/4 = 55/20 and 2 3/5 = 52/20. Now take 52/20 from 55/20.",
+          "FRAC-7.01/s4": "The gap is 55/20 - 52/20 = 3/20."
+        },
+        "templateId": "FRAC-7.01/t-exam-mixed-more",
+        "numbers": [
+          "2",
+          "3",
+          "4",
+          "2",
+          "3",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "2 3/4",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f26-01.2",
+        "prompt": "(b) How much more is the bigger one than 2 1/2? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f26-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which is bigger, 2 4/5 or 2 1/2?",
+            "answer": "2 4/5"
+          }
+        ],
+        "context": null,
+        "answer": "3/10",
+        "accepted": [
+          "3/10",
+          "0.3",
+          "0.30"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 5 and 2 is 10.",
+          "FRAC-7.01/s2": "2 4/5 = 28/10 and 2 1/2 = 25/10. Now take 25/10 from 28/10.",
+          "FRAC-7.01/s4": "The gap is 28/10 - 25/10 = 3/10."
+        },
+        "templateId": "FRAC-7.01/t-exam-mixed-more",
+        "numbers": [
+          "2",
+          "4",
+          "5",
+          "2",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "2 4/5",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "9",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f29-01.2",
+        "prompt": "(b) How much more is the bigger one than 1 1/2? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f29-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which is bigger, 1 4/5 or 1 1/2?",
+            "answer": "1 4/5"
+          }
+        ],
+        "context": null,
+        "answer": "3/10",
+        "accepted": [
+          "3/10",
+          "0.3",
+          "0.30"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 5 and 2 is 10.",
+          "FRAC-7.01/s2": "1 4/5 = 18/10 and 1 1/2 = 15/10. Now take 15/10 from 18/10.",
+          "FRAC-7.01/s4": "The gap is 18/10 - 15/10 = 3/10."
+        },
+        "templateId": "FRAC-7.01/t-exam-mixed-more",
+        "numbers": [
+          "1",
+          "4",
+          "5",
+          "1",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "1 4/5",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f31-01.2",
+        "prompt": "(b) How much more is the bigger one than 2 1/3? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f31-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which is bigger, 2 1/3 or 2 3/4?",
+            "answer": "2 3/4"
+          }
+        ],
+        "context": null,
+        "answer": "5/12",
+        "accepted": [
+          "5/12"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 3 and 4 is 12.",
+          "FRAC-7.01/s2": "2 3/4 = 33/12 and 2 1/3 = 28/12. Now take 28/12 from 33/12.",
+          "FRAC-7.01/s4": "The gap is 33/12 - 28/12 = 5/12."
+        },
+        "templateId": "FRAC-7.01/t-exam-mixed-more",
+        "numbers": [
+          "2",
+          "3",
+          "4",
+          "2",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2 3/4",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f35-01.1",
+        "prompt": "Imagine two rovers: one has used 1/8 of its battery and the other has used 3/5 of its battery.\n(a) Which rover used more of its battery? Type the bigger fraction.",
+        "group": "FRAC-7.01/f35-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine two rovers: one has used 1/8 of its battery and the other has used 3/5 of its battery.",
+        "context": "rover-battery-1/8-3/5",
+        "answer": "3/5",
+        "accepted": [
+          "3/5",
+          "0.6",
+          "0.60"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 8 and 5 is 40.",
+          "FRAC-7.01/s3": "1/8 = 5/40 and 3/5 = 24/40. 24 is the bigger top.",
+          "FRAC-7.01/s4": "24/40 is the same as 3/5. Give it the way the question wrote it: 3/5."
+        },
+        "templateId": "FRAC-7.01/t-exam-rover-word",
+        "numbers": [
+          "1",
+          "8",
+          "3",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "1/8",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "19/40",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "24",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f41-01.2",
+        "prompt": "(b) How much more is the bigger one than 1 1/4? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f41-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which is bigger, 1 1/4 or 1 4/5?",
+            "answer": "1 4/5"
+          }
+        ],
+        "context": null,
+        "answer": "11/20",
+        "accepted": [
+          "11/20",
+          "0.55",
+          "0.550"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 4 and 5 is 20.",
+          "FRAC-7.01/s2": "1 4/5 = 36/20 and 1 1/4 = 25/20. Now take 25/20 from 36/20.",
+          "FRAC-7.01/s4": "The gap is 36/20 - 25/20 = 11/20."
+        },
+        "templateId": "FRAC-7.01/t-exam-mixed-more",
+        "numbers": [
+          "1",
+          "4",
+          "5",
+          "1",
+          "1",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "1 4/5",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f43-01.2",
+        "prompt": "(b) How much more is the bigger one than 2 1/2? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f43-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which is bigger, 2 1/2 or 2 3/4?",
+            "answer": "2 3/4"
+          }
+        ],
+        "context": null,
+        "answer": "1/4",
+        "accepted": [
+          "1/4",
+          "0.25",
+          "0.250"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 2 and 4 is 4.",
+          "FRAC-7.01/s2": "2 3/4 = 11/4 and 2 1/2 = 10/4. Now take 10/4 from 11/4.",
+          "FRAC-7.01/s4": "The gap is 11/4 - 10/4 = 1/4."
+        },
+        "templateId": "FRAC-7.01/t-exam-mixed-more",
+        "numbers": [
+          "2",
+          "3",
+          "4",
+          "2",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "2 3/4",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f44-01.2",
+        "prompt": "(b) How much more is the bigger one than 1 1/3? Give your answer as a fraction.",
+        "group": "FRAC-7.01/f44-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which is bigger, 1 1/3 or 1 1/2?",
+            "answer": "1 1/2"
+          }
+        ],
+        "context": null,
+        "answer": "1/6",
+        "accepted": [
+          "1/6"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 3 and 2 is 6.",
+          "FRAC-7.01/s2": "1 1/2 = 9/6 and 1 1/3 = 8/6. Now take 8/6 from 9/6.",
+          "FRAC-7.01/s4": "The gap is 9/6 - 8/6 = 1/6."
+        },
+        "templateId": "FRAC-7.01/t-exam-mixed-more",
+        "numbers": [
+          "1",
+          "1",
+          "2",
+          "1",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1 1/2",
             "mistakeId": "FRAC-7.01/m3",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [

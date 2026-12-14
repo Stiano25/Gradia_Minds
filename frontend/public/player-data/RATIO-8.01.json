@@ -10775,6 +10775,10 @@
       {
         "id": "RATIO-8.01/f1-01.1",
         "prompt": "Imagine Daniel mixes 2 litres of juice, 200 ml of water and 500 ml of lemon for Grace.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Daniel mixes 2 litres of juice, 200 ml of water and 500 ml of lemon for Grace.",
         "context": "party-drinks",
         "answer": "20 and 2 and 5",
         "accepted": [
@@ -10844,7 +10848,17 @@
       },
       {
         "id": "RATIO-8.01/f1-01.2",
-        "prompt": "Imagine Daniel mixes 2 litres of juice, 200 ml of water and 500 ml of lemon for Grace.\n(a) Write juice : water : lemon in its simplest form.\nAnswer: 20 and 2 and 5\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Daniel mixes 2 litres of juice, 200 ml of water and 500 ml of lemon for Grace.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Daniel mixes 2 litres of juice, 200 ml of water and 500 ml of lemon for Grace.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water : lemon in its simplest form.",
+            "answer": "20 and 2 and 5"
+          }
+        ],
         "context": "party-drinks",
         "answer": "5 and 2 and 20",
         "accepted": [
@@ -10918,6 +10932,10 @@
       {
         "id": "RATIO-8.01/f2-01.1",
         "prompt": "Imagine Esther mixes 3 litres of juice, 250 ml of water and 100 ml of lemon for James.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Esther mixes 3 litres of juice, 250 ml of water and 100 ml of lemon for James.",
         "context": "party-drinks",
         "answer": "60 and 5 and 2",
         "accepted": [
@@ -10987,7 +11005,17 @@
       },
       {
         "id": "RATIO-8.01/f2-01.2",
-        "prompt": "Imagine Esther mixes 3 litres of juice, 250 ml of water and 100 ml of lemon for James.\n(a) Write juice : water : lemon in its simplest form.\nAnswer: 60 and 5 and 2\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Esther mixes 3 litres of juice, 250 ml of water and 100 ml of lemon for James.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Esther mixes 3 litres of juice, 250 ml of water and 100 ml of lemon for James.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water : lemon in its simplest form.",
+            "answer": "60 and 5 and 2"
+          }
+        ],
         "context": "party-drinks",
         "answer": "2 and 5 and 60",
         "accepted": [
@@ -11061,6 +11089,10 @@
       {
         "id": "RATIO-8.01/f3-01.1",
         "prompt": "Joseph cleans one room in 50 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Joseph cleans one room in 50 minutes and washes the windows in 5 hours.",
         "context": "two-rooms-to-clean",
         "answer": "1 and 6",
         "accepted": [
@@ -11154,7 +11186,17 @@
       },
       {
         "id": "RATIO-8.01/f3-01.2",
-        "prompt": "Joseph cleans one room in 50 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form.\nAnswer: 1 and 6\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Joseph cleans one room in 50 minutes and washes the windows in 5 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Joseph cleans one room in 50 minutes and washes the windows in 5 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the cleaning time to the window time as a ratio in its simplest form.",
+            "answer": "1 and 6"
+          }
+        ],
         "context": "two-rooms-to-clean",
         "answer": "6 and 1",
         "accepted": [
@@ -11251,6 +11293,10 @@
       {
         "id": "RATIO-8.01/f4-01.1",
         "prompt": "Imagine Anna stores 900 g of maize and 4 kg of beans for Daniel.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Anna stores 900 g of maize and 4 kg of beans for Daniel.",
         "context": "sacks-in-a-store",
         "answer": "9 and 40",
         "accepted": [
@@ -11344,7 +11390,17 @@
       },
       {
         "id": "RATIO-8.01/f4-01.2",
-        "prompt": "Imagine Anna stores 900 g of maize and 4 kg of beans for Daniel.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.\nAnswer: 9 and 40\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Anna stores 900 g of maize and 4 kg of beans for Daniel.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Anna stores 900 g of maize and 4 kg of beans for Daniel.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.",
+            "answer": "9 and 40"
+          }
+        ],
         "context": "sacks-in-a-store",
         "answer": "40 and 9",
         "accepted": [
@@ -11441,6 +11497,10 @@
       {
         "id": "RATIO-8.01/f5-01.1",
         "prompt": "David cleans one room in 45 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "David cleans one room in 45 minutes and washes the windows in 5 hours.",
         "context": "two-rooms-to-clean",
         "answer": "3 and 20",
         "accepted": [
@@ -11534,7 +11594,17 @@
       },
       {
         "id": "RATIO-8.01/f5-01.2",
-        "prompt": "David cleans one room in 45 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form.\nAnswer: 3 and 20\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "David cleans one room in 45 minutes and washes the windows in 5 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "David cleans one room in 45 minutes and washes the windows in 5 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the cleaning time to the window time as a ratio in its simplest form.",
+            "answer": "3 and 20"
+          }
+        ],
         "context": "two-rooms-to-clean",
         "answer": "20 and 3",
         "accepted": [
@@ -11631,6 +11701,10 @@
       {
         "id": "RATIO-8.01/f6-01.1",
         "prompt": "Faith cleans one room in 90 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Faith cleans one room in 90 minutes and washes the windows in 5 hours.",
         "context": "two-rooms-to-clean",
         "answer": "3 and 10",
         "accepted": [
@@ -11724,7 +11798,17 @@
       },
       {
         "id": "RATIO-8.01/f6-01.2",
-        "prompt": "Faith cleans one room in 90 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form.\nAnswer: 3 and 10\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Faith cleans one room in 90 minutes and washes the windows in 5 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Faith cleans one room in 90 minutes and washes the windows in 5 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the cleaning time to the window time as a ratio in its simplest form.",
+            "answer": "3 and 10"
+          }
+        ],
         "context": "two-rooms-to-clean",
         "answer": "10 and 3",
         "accepted": [
@@ -11821,6 +11905,10 @@
       {
         "id": "RATIO-8.01/f8-01.1",
         "prompt": "Imagine Sarah stores 600 g of maize and 4 kg of beans for Peter.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Sarah stores 600 g of maize and 4 kg of beans for Peter.",
         "context": "sacks-in-a-store",
         "answer": "3 and 20",
         "accepted": [
@@ -11914,7 +12002,17 @@
       },
       {
         "id": "RATIO-8.01/f8-01.2",
-        "prompt": "Imagine Sarah stores 600 g of maize and 4 kg of beans for Peter.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.\nAnswer: 3 and 20\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Sarah stores 600 g of maize and 4 kg of beans for Peter.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Sarah stores 600 g of maize and 4 kg of beans for Peter.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.",
+            "answer": "3 and 20"
+          }
+        ],
         "context": "sacks-in-a-store",
         "answer": "20 and 3",
         "accepted": [
@@ -12011,6 +12109,10 @@
       {
         "id": "RATIO-8.01/f9-01.1",
         "prompt": "Imagine Anna mixes 5 litres of juice with 500 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Anna mixes 5 litres of juice with 500 ml of water in a jug.",
         "context": "jug-of-juice",
         "answer": "10 and 1",
         "accepted": [
@@ -12104,7 +12206,17 @@
       },
       {
         "id": "RATIO-8.01/f9-01.2",
-        "prompt": "Imagine Anna mixes 5 litres of juice with 500 ml of water in a jug.\n(a) Write juice : water in its simplest form.\nAnswer: 10 and 1\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Anna mixes 5 litres of juice with 500 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Anna mixes 5 litres of juice with 500 ml of water in a jug.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water in its simplest form.",
+            "answer": "10 and 1"
+          }
+        ],
         "context": "jug-of-juice",
         "answer": "1 and 10",
         "accepted": [
@@ -12201,6 +12313,10 @@
       {
         "id": "RATIO-8.01/f10-01.1",
         "prompt": "Imagine Faith stores 600 g of maize and 3 kg of beans for David.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Faith stores 600 g of maize and 3 kg of beans for David.",
         "context": "sacks-in-a-store",
         "answer": "1 and 5",
         "accepted": [
@@ -12294,7 +12410,17 @@
       },
       {
         "id": "RATIO-8.01/f10-01.2",
-        "prompt": "Imagine Faith stores 600 g of maize and 3 kg of beans for David.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.\nAnswer: 1 and 5\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Faith stores 600 g of maize and 3 kg of beans for David.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Faith stores 600 g of maize and 3 kg of beans for David.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.",
+            "answer": "1 and 5"
+          }
+        ],
         "context": "sacks-in-a-store",
         "answer": "5 and 1",
         "accepted": [
@@ -12391,6 +12517,10 @@
       {
         "id": "RATIO-8.01/f11-01.1",
         "prompt": "Samuel cleans one room in 20 minutes and washes the windows in 3 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Samuel cleans one room in 20 minutes and washes the windows in 3 hours.",
         "context": "two-rooms-to-clean",
         "answer": "1 and 9",
         "accepted": [
@@ -12484,7 +12614,17 @@
       },
       {
         "id": "RATIO-8.01/f11-01.2",
-        "prompt": "Samuel cleans one room in 20 minutes and washes the windows in 3 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form.\nAnswer: 1 and 9\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Samuel cleans one room in 20 minutes and washes the windows in 3 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Samuel cleans one room in 20 minutes and washes the windows in 3 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the cleaning time to the window time as a ratio in its simplest form.",
+            "answer": "1 and 9"
+          }
+        ],
         "context": "two-rooms-to-clean",
         "answer": "9 and 1",
         "accepted": [
@@ -12581,6 +12721,10 @@
       {
         "id": "RATIO-8.01/f12-01.1",
         "prompt": "Imagine Joseph mixes 2 litres of juice, 750 ml of water and 100 ml of lemon for David.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Joseph mixes 2 litres of juice, 750 ml of water and 100 ml of lemon for David.",
         "context": "party-drinks",
         "answer": "40 and 15 and 2",
         "accepted": [
@@ -12650,7 +12794,17 @@
       },
       {
         "id": "RATIO-8.01/f12-01.2",
-        "prompt": "Imagine Joseph mixes 2 litres of juice, 750 ml of water and 100 ml of lemon for David.\n(a) Write juice : water : lemon in its simplest form.\nAnswer: 40 and 15 and 2\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Joseph mixes 2 litres of juice, 750 ml of water and 100 ml of lemon for David.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Joseph mixes 2 litres of juice, 750 ml of water and 100 ml of lemon for David.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water : lemon in its simplest form.",
+            "answer": "40 and 15 and 2"
+          }
+        ],
         "context": "party-drinks",
         "answer": "2 and 15 and 40",
         "accepted": [
@@ -12724,6 +12878,10 @@
       {
         "id": "RATIO-8.01/f13-01.1",
         "prompt": "Imagine John stores 500 g of maize and 5 kg of beans for Ruth.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine John stores 500 g of maize and 5 kg of beans for Ruth.",
         "context": "sacks-in-a-store",
         "answer": "1 and 10",
         "accepted": [
@@ -12817,7 +12975,17 @@
       },
       {
         "id": "RATIO-8.01/f13-01.2",
-        "prompt": "Imagine John stores 500 g of maize and 5 kg of beans for Ruth.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.\nAnswer: 1 and 10\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine John stores 500 g of maize and 5 kg of beans for Ruth.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine John stores 500 g of maize and 5 kg of beans for Ruth.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.",
+            "answer": "1 and 10"
+          }
+        ],
         "context": "sacks-in-a-store",
         "answer": "10 and 1",
         "accepted": [
@@ -12914,6 +13082,10 @@
       {
         "id": "RATIO-8.01/f14-01.1",
         "prompt": "Imagine James mixes 2 litres of juice with 1500 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine James mixes 2 litres of juice with 1500 ml of water in a jug.",
         "context": "jug-of-juice",
         "answer": "4 and 3",
         "accepted": [
@@ -13007,7 +13179,17 @@
       },
       {
         "id": "RATIO-8.01/f14-01.2",
-        "prompt": "Imagine James mixes 2 litres of juice with 1500 ml of water in a jug.\n(a) Write juice : water in its simplest form.\nAnswer: 4 and 3\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine James mixes 2 litres of juice with 1500 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine James mixes 2 litres of juice with 1500 ml of water in a jug.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water in its simplest form.",
+            "answer": "4 and 3"
+          }
+        ],
         "context": "jug-of-juice",
         "answer": "3 and 4",
         "accepted": [
@@ -13104,6 +13286,10 @@
       {
         "id": "RATIO-8.01/f15-01.1",
         "prompt": "James cleans one room in 20 minutes and washes the windows in 4 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "James cleans one room in 20 minutes and washes the windows in 4 hours.",
         "context": "two-rooms-to-clean",
         "answer": "1 and 12",
         "accepted": [
@@ -13197,7 +13383,17 @@
       },
       {
         "id": "RATIO-8.01/f15-01.2",
-        "prompt": "James cleans one room in 20 minutes and washes the windows in 4 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form.\nAnswer: 1 and 12\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "James cleans one room in 20 minutes and washes the windows in 4 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "James cleans one room in 20 minutes and washes the windows in 4 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the cleaning time to the window time as a ratio in its simplest form.",
+            "answer": "1 and 12"
+          }
+        ],
         "context": "two-rooms-to-clean",
         "answer": "12 and 1",
         "accepted": [
@@ -13294,6 +13490,10 @@
       {
         "id": "RATIO-8.01/f16-01.1",
         "prompt": "Imagine Ruth stores 750 g of maize and 3 kg of beans for Esther.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Ruth stores 750 g of maize and 3 kg of beans for Esther.",
         "context": "sacks-in-a-store",
         "answer": "1 and 4",
         "accepted": [
@@ -13387,7 +13587,17 @@
       },
       {
         "id": "RATIO-8.01/f16-01.2",
-        "prompt": "Imagine Ruth stores 750 g of maize and 3 kg of beans for Esther.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.\nAnswer: 1 and 4\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Ruth stores 750 g of maize and 3 kg of beans for Esther.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Ruth stores 750 g of maize and 3 kg of beans for Esther.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.",
+            "answer": "1 and 4"
+          }
+        ],
         "context": "sacks-in-a-store",
         "answer": "4 and 1",
         "accepted": [
@@ -13484,6 +13694,10 @@
       {
         "id": "RATIO-8.01/f17-01.1",
         "prompt": "Faith cleans one room in 45 minutes and washes the windows in 4 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Faith cleans one room in 45 minutes and washes the windows in 4 hours.",
         "context": "two-rooms-to-clean",
         "answer": "3 and 16",
         "accepted": [
@@ -13577,7 +13791,17 @@
       },
       {
         "id": "RATIO-8.01/f17-01.2",
-        "prompt": "Faith cleans one room in 45 minutes and washes the windows in 4 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form.\nAnswer: 3 and 16\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Faith cleans one room in 45 minutes and washes the windows in 4 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Faith cleans one room in 45 minutes and washes the windows in 4 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the cleaning time to the window time as a ratio in its simplest form.",
+            "answer": "3 and 16"
+          }
+        ],
         "context": "two-rooms-to-clean",
         "answer": "16 and 3",
         "accepted": [
@@ -13674,6 +13898,10 @@
       {
         "id": "RATIO-8.01/f18-01.1",
         "prompt": "Imagine Samuel mixes 4 litres of juice with 250 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Samuel mixes 4 litres of juice with 250 ml of water in a jug.",
         "context": "jug-of-juice",
         "answer": "16 and 1",
         "accepted": [
@@ -13767,7 +13995,17 @@
       },
       {
         "id": "RATIO-8.01/f18-01.2",
-        "prompt": "Imagine Samuel mixes 4 litres of juice with 250 ml of water in a jug.\n(a) Write juice : water in its simplest form.\nAnswer: 16 and 1\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Samuel mixes 4 litres of juice with 250 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Samuel mixes 4 litres of juice with 250 ml of water in a jug.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water in its simplest form.",
+            "answer": "16 and 1"
+          }
+        ],
         "context": "jug-of-juice",
         "answer": "1 and 16",
         "accepted": [
@@ -13864,6 +14102,10 @@
       {
         "id": "RATIO-8.01/f19-01.1",
         "prompt": "Esther cleans one room in 20 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Esther cleans one room in 20 minutes and washes the windows in 5 hours.",
         "context": "two-rooms-to-clean",
         "answer": "1 and 15",
         "accepted": [
@@ -13957,7 +14199,17 @@
       },
       {
         "id": "RATIO-8.01/f19-01.2",
-        "prompt": "Esther cleans one room in 20 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form.\nAnswer: 1 and 15\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Esther cleans one room in 20 minutes and washes the windows in 5 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Esther cleans one room in 20 minutes and washes the windows in 5 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the cleaning time to the window time as a ratio in its simplest form.",
+            "answer": "1 and 15"
+          }
+        ],
         "context": "two-rooms-to-clean",
         "answer": "15 and 1",
         "accepted": [
@@ -14054,6 +14306,10 @@
       {
         "id": "RATIO-8.01/f21-01.1",
         "prompt": "Imagine Grace stores 900 g of maize and 2 kg of beans for David.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Grace stores 900 g of maize and 2 kg of beans for David.",
         "context": "sacks-in-a-store",
         "answer": "9 and 20",
         "accepted": [
@@ -14147,7 +14403,17 @@
       },
       {
         "id": "RATIO-8.01/f21-01.2",
-        "prompt": "Imagine Grace stores 900 g of maize and 2 kg of beans for David.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.\nAnswer: 9 and 20\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Grace stores 900 g of maize and 2 kg of beans for David.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Grace stores 900 g of maize and 2 kg of beans for David.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.",
+            "answer": "9 and 20"
+          }
+        ],
         "context": "sacks-in-a-store",
         "answer": "20 and 9",
         "accepted": [
@@ -14244,6 +14510,10 @@
       {
         "id": "RATIO-8.01/f22-01.1",
         "prompt": "Imagine Daniel mixes 3 litres of juice, 200 ml of water and 500 ml of lemon for Sarah.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Daniel mixes 3 litres of juice, 200 ml of water and 500 ml of lemon for Sarah.",
         "context": "party-drinks",
         "answer": "30 and 2 and 5",
         "accepted": [
@@ -14313,7 +14583,17 @@
       },
       {
         "id": "RATIO-8.01/f22-01.2",
-        "prompt": "Imagine Daniel mixes 3 litres of juice, 200 ml of water and 500 ml of lemon for Sarah.\n(a) Write juice : water : lemon in its simplest form.\nAnswer: 30 and 2 and 5\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Daniel mixes 3 litres of juice, 200 ml of water and 500 ml of lemon for Sarah.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Daniel mixes 3 litres of juice, 200 ml of water and 500 ml of lemon for Sarah.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water : lemon in its simplest form.",
+            "answer": "30 and 2 and 5"
+          }
+        ],
         "context": "party-drinks",
         "answer": "5 and 2 and 30",
         "accepted": [
@@ -14387,6 +14667,10 @@
       {
         "id": "RATIO-8.01/f23-01.1",
         "prompt": "Imagine Faith mixes 6 litres of juice with 1250 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Faith mixes 6 litres of juice with 1250 ml of water in a jug.",
         "context": "jug-of-juice",
         "answer": "24 and 5",
         "accepted": [
@@ -14480,7 +14764,17 @@
       },
       {
         "id": "RATIO-8.01/f23-01.2",
-        "prompt": "Imagine Faith mixes 6 litres of juice with 1250 ml of water in a jug.\n(a) Write juice : water in its simplest form.\nAnswer: 24 and 5\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Faith mixes 6 litres of juice with 1250 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Faith mixes 6 litres of juice with 1250 ml of water in a jug.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water in its simplest form.",
+            "answer": "24 and 5"
+          }
+        ],
         "context": "jug-of-juice",
         "answer": "5 and 24",
         "accepted": [
@@ -14577,6 +14871,10 @@
       {
         "id": "RATIO-8.01/f24-01.1",
         "prompt": "Imagine Joseph mixes 2 litres of juice, 250 ml of water and 250 ml of lemon for Mary.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Joseph mixes 2 litres of juice, 250 ml of water and 250 ml of lemon for Mary.",
         "context": "party-drinks",
         "answer": "8 and 1 and 1",
         "accepted": [
@@ -14646,7 +14944,17 @@
       },
       {
         "id": "RATIO-8.01/f24-01.2",
-        "prompt": "Imagine Joseph mixes 2 litres of juice, 250 ml of water and 250 ml of lemon for Mary.\n(a) Write juice : water : lemon in its simplest form.\nAnswer: 8 and 1 and 1\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Joseph mixes 2 litres of juice, 250 ml of water and 250 ml of lemon for Mary.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Joseph mixes 2 litres of juice, 250 ml of water and 250 ml of lemon for Mary.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water : lemon in its simplest form.",
+            "answer": "8 and 1 and 1"
+          }
+        ],
         "context": "party-drinks",
         "answer": "1 and 1 and 8",
         "accepted": [
@@ -14720,6 +15028,10 @@
       {
         "id": "RATIO-8.01/f25-01.1",
         "prompt": "Daniel cleans one room in 50 minutes and washes the windows in 4 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Daniel cleans one room in 50 minutes and washes the windows in 4 hours.",
         "context": "two-rooms-to-clean",
         "answer": "5 and 24",
         "accepted": [
@@ -14813,7 +15125,17 @@
       },
       {
         "id": "RATIO-8.01/f25-01.2",
-        "prompt": "Daniel cleans one room in 50 minutes and washes the windows in 4 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form.\nAnswer: 5 and 24\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Daniel cleans one room in 50 minutes and washes the windows in 4 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Daniel cleans one room in 50 minutes and washes the windows in 4 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the cleaning time to the window time as a ratio in its simplest form.",
+            "answer": "5 and 24"
+          }
+        ],
         "context": "two-rooms-to-clean",
         "answer": "24 and 5",
         "accepted": [
@@ -14910,6 +15232,10 @@
       {
         "id": "RATIO-8.01/f26-01.1",
         "prompt": "Imagine Anna stores 900 g of maize and 3 kg of beans for Ruth.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f26-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Anna stores 900 g of maize and 3 kg of beans for Ruth.",
         "context": "sacks-in-a-store",
         "answer": "3 and 10",
         "accepted": [
@@ -15003,7 +15329,17 @@
       },
       {
         "id": "RATIO-8.01/f26-01.2",
-        "prompt": "Imagine Anna stores 900 g of maize and 3 kg of beans for Ruth.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.\nAnswer: 3 and 10\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Anna stores 900 g of maize and 3 kg of beans for Ruth.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f26-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Anna stores 900 g of maize and 3 kg of beans for Ruth.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.",
+            "answer": "3 and 10"
+          }
+        ],
         "context": "sacks-in-a-store",
         "answer": "10 and 3",
         "accepted": [
@@ -15100,6 +15436,10 @@
       {
         "id": "RATIO-8.01/f27-01.1",
         "prompt": "Imagine Faith mixes 6 litres of juice with 500 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Faith mixes 6 litres of juice with 500 ml of water in a jug.",
         "context": "jug-of-juice",
         "answer": "12 and 1",
         "accepted": [
@@ -15193,7 +15533,17 @@
       },
       {
         "id": "RATIO-8.01/f27-01.2",
-        "prompt": "Imagine Faith mixes 6 litres of juice with 500 ml of water in a jug.\n(a) Write juice : water in its simplest form.\nAnswer: 12 and 1\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Faith mixes 6 litres of juice with 500 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Faith mixes 6 litres of juice with 500 ml of water in a jug.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water in its simplest form.",
+            "answer": "12 and 1"
+          }
+        ],
         "context": "jug-of-juice",
         "answer": "1 and 12",
         "accepted": [
@@ -15290,6 +15640,10 @@
       {
         "id": "RATIO-8.01/f28-01.1",
         "prompt": "Imagine Peter mixes 4 litres of juice with 750 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f28-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Peter mixes 4 litres of juice with 750 ml of water in a jug.",
         "context": "jug-of-juice",
         "answer": "16 and 3",
         "accepted": [
@@ -15383,7 +15737,17 @@
       },
       {
         "id": "RATIO-8.01/f28-01.2",
-        "prompt": "Imagine Peter mixes 4 litres of juice with 750 ml of water in a jug.\n(a) Write juice : water in its simplest form.\nAnswer: 16 and 3\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Peter mixes 4 litres of juice with 750 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f28-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Peter mixes 4 litres of juice with 750 ml of water in a jug.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water in its simplest form.",
+            "answer": "16 and 3"
+          }
+        ],
         "context": "jug-of-juice",
         "answer": "3 and 16",
         "accepted": [
@@ -15480,6 +15844,10 @@
       {
         "id": "RATIO-8.01/f29-01.1",
         "prompt": "Imagine Sarah mixes 3 litres of juice, 500 ml of water and 125 ml of lemon for James.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f29-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Sarah mixes 3 litres of juice, 500 ml of water and 125 ml of lemon for James.",
         "context": "party-drinks",
         "answer": "24 and 4 and 1",
         "accepted": [
@@ -15549,7 +15917,17 @@
       },
       {
         "id": "RATIO-8.01/f29-01.2",
-        "prompt": "Imagine Sarah mixes 3 litres of juice, 500 ml of water and 125 ml of lemon for James.\n(a) Write juice : water : lemon in its simplest form.\nAnswer: 24 and 4 and 1\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Sarah mixes 3 litres of juice, 500 ml of water and 125 ml of lemon for James.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f29-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Sarah mixes 3 litres of juice, 500 ml of water and 125 ml of lemon for James.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water : lemon in its simplest form.",
+            "answer": "24 and 4 and 1"
+          }
+        ],
         "context": "party-drinks",
         "answer": "1 and 4 and 24",
         "accepted": [
@@ -15623,6 +16001,10 @@
       {
         "id": "RATIO-8.01/f30-01.1",
         "prompt": "Imagine David mixes 2 litres of juice with 250 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f30-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine David mixes 2 litres of juice with 250 ml of water in a jug.",
         "context": "jug-of-juice",
         "answer": "8 and 1",
         "accepted": [
@@ -15716,7 +16098,17 @@
       },
       {
         "id": "RATIO-8.01/f30-01.2",
-        "prompt": "Imagine David mixes 2 litres of juice with 250 ml of water in a jug.\n(a) Write juice : water in its simplest form.\nAnswer: 8 and 1\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine David mixes 2 litres of juice with 250 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f30-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine David mixes 2 litres of juice with 250 ml of water in a jug.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water in its simplest form.",
+            "answer": "8 and 1"
+          }
+        ],
         "context": "jug-of-juice",
         "answer": "1 and 8",
         "accepted": [
@@ -15813,6 +16205,10 @@
       {
         "id": "RATIO-8.01/f31-01.1",
         "prompt": "Imagine Samuel stores 1200 g of maize and 4 kg of beans for Daniel.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f31-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Samuel stores 1200 g of maize and 4 kg of beans for Daniel.",
         "context": "sacks-in-a-store",
         "answer": "3 and 10",
         "accepted": [
@@ -15906,7 +16302,17 @@
       },
       {
         "id": "RATIO-8.01/f31-01.2",
-        "prompt": "Imagine Samuel stores 1200 g of maize and 4 kg of beans for Daniel.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.\nAnswer: 3 and 10\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Samuel stores 1200 g of maize and 4 kg of beans for Daniel.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f31-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Samuel stores 1200 g of maize and 4 kg of beans for Daniel.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of maize to the mass of beans as a ratio in its simplest form.",
+            "answer": "3 and 10"
+          }
+        ],
         "context": "sacks-in-a-store",
         "answer": "10 and 3",
         "accepted": [
@@ -16003,6 +16409,10 @@
       {
         "id": "RATIO-8.01/f32-01.1",
         "prompt": "Imagine Samuel mixes 3 litres of juice, 200 ml of water and 100 ml of lemon for Grace.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f32-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Samuel mixes 3 litres of juice, 200 ml of water and 100 ml of lemon for Grace.",
         "context": "party-drinks",
         "answer": "30 and 2 and 1",
         "accepted": [
@@ -16072,7 +16482,17 @@
       },
       {
         "id": "RATIO-8.01/f32-01.2",
-        "prompt": "Imagine Samuel mixes 3 litres of juice, 200 ml of water and 100 ml of lemon for Grace.\n(a) Write juice : water : lemon in its simplest form.\nAnswer: 30 and 2 and 1\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Samuel mixes 3 litres of juice, 200 ml of water and 100 ml of lemon for Grace.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "group": "RATIO-8.01/f32-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Samuel mixes 3 litres of juice, 200 ml of water and 100 ml of lemon for Grace.",
+        "earlier": [
+          {
+            "prompt": "(a) Write juice : water : lemon in its simplest form.",
+            "answer": "30 and 2 and 1"
+          }
+        ],
         "context": "party-drinks",
         "answer": "1 and 2 and 30",
         "accepted": [
@@ -16144,6 +16564,11 @@
         ]
       }
     ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": []
   },
   "keys": []
 }

@@ -53,14 +53,15 @@ export function stripTypingInstructions(s) {
     .trim();
 }
 
-// An earlier part of a multi-part question, as the learner reads it: its own question, then its answer.
-function answeredPart(e) {
+// An earlier part of a multi-part question: its own question and answer. The player shows the
+// answer only after that part has been attempted, so it is never written into a prompt.
+function earlierPart(e) {
   const label = e.label ? e.label + ' ' : '';
   const text = stripTypingInstructions(e.label && e.prompt.startsWith(e.label) ? e.prompt.slice(e.label.length) : e.prompt);
-  // The player's photo walkthrough (workedSteps.ts) reads "(a) Answer: 2^6", so a power keeps its label.
-  const answer = `${/^\d+\^\d+$/.test(e.answer.display) ? label : ''}Answer: ${e.answer.display}`;
-  return [`${label}${text}`, answer];
+  return { prompt: onceLabelled(`${label}${text}`), answer: e.answer.display };
 }
+// "(b) (b) ...": the part's own wording sometimes repeats its label.
+const onceLabelled = (s) => s.replace(/(\([a-h]\))(?: \1)+/g, '$1');
 
 // ---------- accepted-form helpers ----------
 function cartesian(boxes, sep) {
@@ -250,23 +251,29 @@ function parseCheckDistractors(body, mod, warnings) {
 function flatten(q) {
   const out = [];
   q.parts.forEach((p, i) => {
-    // `bits` is the short form (earlier parts as answers only). It stays the source of `numbers` (the why
-    // placeholders {n1..n4} count along it) and of the duplicate check. `shown` is what the learner reads:
-    // each earlier part's own question, then its answer.
-    const bits = [], shown = [];
-    if (q.stem) { bits.push(q.stem); shown.push(q.stem); }
+    // `bits` is the short form (earlier parts as answers only). It is only the source of `numbers` (the why
+    // placeholders {n1..n4} count along it) and of the duplicate check. The learner reads `prompt`: the
+    // shared context and this part; the player adds the earlier parts once they are settled.
+    const bits = [];
+    if (q.stem) bits.push(q.stem);
     for (const e of q.parts.slice(0, i)) {
       bits.push(`${e.label ? e.label + ' ' : ''}Answer: ${e.answer.display}`);
     }
     bits.push(`${p.label ? p.label + ' ' : ''}${p.prompt}`);
-    // "(b) (b) ...": the part's own wording sometimes repeats its label.
-    const prompt = [...shown, ...q.parts.slice(0, i).flatMap(answeredPart), bits.at(-1)].join('\n')
-      .replace(/(\([a-h]\))(?: \1)+/g, '$1');
+    const stem = q.stem ? onceLabelled(q.stem) : null;
+    const prompt = [...(stem ? [stem] : []), onceLabelled(bits.at(-1))].join('\n');
     const accepted = withVariants(flattenAccepted(p.accepted));
     if (!accepted.includes(p.answer.display)) accepted.unshift(p.answer.display);
     out.push({
       id: q.parts.length > 1 ? `${q.id}.${i + 1}` : q.id,
       prompt,
+      ...(q.parts.length > 1 ? {
+        group: q.id,
+        part: i + 1,
+        parts: q.parts.length,
+        ...(stem ? { stem } : {}),
+        ...(i ? { earlier: q.parts.slice(0, i).map(earlierPart) } : {}),
+      } : {}),
       dedupeKey: bits.join('\n'),
       context: q.context ?? null,
       answer: p.answer.display,
@@ -283,13 +290,14 @@ function flatten(q) {
 }
 
 function makeBands(mod, node) {
-  const bands = {};
+  const bands = {}, partners = {};
   for (const band of BAND_NAMES) {
-    const list = [], seen = new Set(), sigs = new Set();
+    const list = [], seen = new Set(), sigs = new Set(), groups = new Map();
     for (let salt = 1; salt <= SALT_CAP && list.length < TARGET; salt++) {
       let batch;
       try { batch = freshQuestions(mod, node, band, 1, salt); } catch { continue; }
       for (const q of batch) for (const { dedupeKey, ...pq } of flatten(q)) {
+        if (pq.group) groups.set(pq.group, [...(groups.get(pq.group) || []), pq]);
         if (seen.has(dedupeKey) || list.length >= TARGET) continue;
         const sig = `${pq.templateId}|${[...pq.numbers].sort().join(',')}`;
         if (sigs.has(sig)) continue;
@@ -297,14 +305,37 @@ function makeBands(mod, node) {
       }
     }
     bands[band] = list;
+    // The duplicate check and the cap can leave out one part of a question. Its other parts
+    // cannot be asked without it, so it goes beside the band.
+    const kept = new Set(list.map((pq) => pq.id));
+    partners[band] = [...new Set(list.map((pq) => pq.group).filter(Boolean))]
+      .flatMap((g) => groups.get(g).filter((pq) => !kept.has(pq.id)));
   }
-  return bands;
+  return { bands, partners };
+}
+
+// A band's questions plus the parts kept beside it.
+const allOf = (b, band) => [...(b.bands?.[band] || []), ...(b.partners?.[band] || [])];
+const MAX_PARTS = 5; // one round; the player never splits a question over two rounds
+
+// Parts of one question: all present, in order, and no prompt gives an answer away.
+function validateParts(qs, id) {
+  const groups = new Map();
+  for (const q of qs) {
+    must(!/Answer:/.test(q.prompt), `${id}: PQ ${q.id} prompt prints an answer`);
+    if (q.group) groups.set(q.group, [...(groups.get(q.group) || []), q]);
+  }
+  for (const [g, parts] of groups) {
+    parts.sort((a, b) => a.part - b.part);
+    must(parts.length <= MAX_PARTS && parts.every((q, i) => q.part === i + 1 && q.parts === parts.length), `${id}: ${g} parts are incomplete or out of order`);
+    must(parts.every((q, i) => (q.earlier?.length ?? 0) === i && (q.earlier || []).every((e, j) => isStr(e.prompt) && e.answer === parts[j].answer)), `${id}: ${g} earlier parts do not match`);
+  }
 }
 
 // ---------- keys ----------
 function keysFor(bundle) {
   const answers = [bundle.youDoCheck.answer, ...bundle.weDo.map((w) => w.answer).filter(Boolean)];
-  for (const b of BAND_NAMES) for (const q of bundle.bands[b]) answers.push(q.answer);
+  for (const b of BAND_NAMES) for (const q of allOf(bundle, b)) answers.push(q.answer);
   const keys = new Set();
   for (const a of answers) {
     if (/[-−]/.test(a)) keys.add('minus');
@@ -338,7 +369,7 @@ function validateStepWhy(why, minLen, id, sid) {
 }
 function minNumbersLength(b) {
   let min = Infinity;
-  for (const band of BAND_NAMES) for (const q of b.bands?.[band] || []) min = Math.min(min, (q.numbers || []).length);
+  for (const band of BAND_NAMES) for (const q of allOf(b, band)) min = Math.min(min, (q.numbers || []).length);
   return min;
 }
 // ---------- tile lesson style (see concept-brain/gold-lessons/UNDERSTAND-FIRST-SCREENS.md) ----------
@@ -482,7 +513,7 @@ export function validateBundle(b, warnings = []) {
     if (typeof s.why === 'string') validateStepWhy(s.why, minLen, id, s.id);
   });
   // A line written for one exact question: a known step, plain text, no placeholders left over.
-  for (const band of BAND_NAMES) for (const q of b.bands?.[band] || []) {
+  for (const band of BAND_NAMES) for (const q of allOf(b, band)) {
     for (const [sid, line] of Object.entries(q.whys || {})) {
       must(b.steps.some((s) => s.id === sid), `${id}: ${q.id} whys names unknown step ${sid}`);
       must(typeof line === 'string' && line.length >= 3 && line.length <= 120 && !/[{}]/.test(line), `${id}: ${q.id} whys line for ${sid} is not plain text of 3..120 characters`);
@@ -534,13 +565,15 @@ export function validateBundle(b, warnings = []) {
     const qs = b.bands?.[band];
     must(Array.isArray(qs) && qs.length >= MIN, `${id}: band ${band} has ${qs?.length ?? 0} questions (need ${MIN})`);
     const ids = new Set(), sigs = new Set();
-    for (const q of qs) {
+    const beside = b.partners?.[band] || [];
+    validateParts(allOf(b, band), id);
+    for (const q of [...qs, ...beside]) {
       must(isStr(q.id) && isStr(q.prompt) && isStr(q.answer) && Array.isArray(q.accepted) && 'form' in q && 'context' in q, `${id}: bad PQ ${q.id}`);
       must(q.accepted.includes(q.answer), `${id}: PQ ${q.id} answer "${q.answer}" not in accepted`);
       must(!ids.has(q.id), `${id}: duplicate PQ id ${q.id}`); ids.add(q.id);
       must(Array.isArray(q.numbers) && q.numbers.every(isStr), `${id}: PQ ${q.id} numbers`);
       const sig = `${q.templateId}|${[...q.numbers].sort().join(',')}`;
-      must(!sigs.has(sig), `${id}: near-duplicate PQ ${q.id} in ${band}`); sigs.add(sig);
+      must(beside.includes(q) || !sigs.has(sig), `${id}: near-duplicate PQ ${q.id} in ${band}`); sigs.add(sig);
       q.distractors.forEach((d) => must(isStr(d.value) && mids.has(d.mistakeId) && isStr(d.failingStep) && Array.isArray(d.reveals) && d.reveals.every(isStr), `${id}: bad distractor in ${q.id}`));
     }
   }
@@ -592,6 +625,7 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
     if (sc.youDoInstruction) youDoCheck.instruction = sc.youDoInstruction;
     (sc.weDoInstructions || []).forEach((t, i) => { if (weDo[i]) weDo[i].instruction = t; });
   } else warnings.push(`${mod.nodeId}: no understand-first screens (legacy watch-only I do)`);
+  const { bands, partners } = makeBands(mod, node);
   const bundle = {
     nodeId: mod.nodeId,
     title: title || byId.get(mod.nodeId).name,
@@ -607,7 +641,8 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
     weDo,
     mistakes,
     nudges,
-    bands: makeBands(mod, node),
+    bands,
+    partners,
     keys: [],
   };
   bundle.keys = keysFor(bundle);

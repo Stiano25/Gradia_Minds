@@ -6451,6 +6451,10 @@
       {
         "id": "RATIO-8.06/f4-01.1",
         "prompt": "Imagine a phone costs KSh 13,552.\n(a) The price is reduced in the ratio 4 : 7. Find the new price. Type the number only.",
+        "group": "RATIO-8.06/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 13,552.",
         "context": "phone-price-cut-twice",
         "answer": "7744",
         "accepted": [
@@ -6502,7 +6506,17 @@
       },
       {
         "id": "RATIO-8.06/f4-01.2",
-        "prompt": "Imagine a phone costs KSh 13,552.\n(a) The price is reduced in the ratio 4 : 7. Find the new price.\nAnswer: 7744\n(b) The price in (a) is then reduced again in the ratio 8 : 11. Find the final price. Type the number only.",
+        "prompt": "Imagine a phone costs KSh 13,552.\n(b) The price in (a) is then reduced again in the ratio 8 : 11. Find the final price. Type the number only.",
+        "group": "RATIO-8.06/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 13,552.",
+        "earlier": [
+          {
+            "prompt": "(a) The price is reduced in the ratio 4 : 7. Find the new price.",
+            "answer": "7744"
+          }
+        ],
         "context": "phone-price-cut-twice",
         "answer": "5632",
         "accepted": [
@@ -6607,6 +6621,10 @@
       {
         "id": "RATIO-8.06/f6-01.1",
         "prompt": "Imagine a phone costs KSh 3,500.\n(a) The price is reduced in the ratio 2 : 5. Find the new price. Type the number only.",
+        "group": "RATIO-8.06/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 3,500.",
         "context": "phone-price-cut-twice",
         "answer": "1400",
         "accepted": [
@@ -6658,7 +6676,17 @@
       },
       {
         "id": "RATIO-8.06/f6-01.2",
-        "prompt": "Imagine a phone costs KSh 3,500.\n(a) The price is reduced in the ratio 2 : 5. Find the new price.\nAnswer: 1400\n(b) The price in (a) is then reduced again in the ratio 4 : 5. Find the final price. Type the number only.",
+        "prompt": "Imagine a phone costs KSh 3,500.\n(b) The price in (a) is then reduced again in the ratio 4 : 5. Find the final price. Type the number only.",
+        "group": "RATIO-8.06/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 3,500.",
+        "earlier": [
+          {
+            "prompt": "(a) The price is reduced in the ratio 2 : 5. Find the new price.",
+            "answer": "1400"
+          }
+        ],
         "context": "phone-price-cut-twice",
         "answer": "1120",
         "accepted": [
@@ -6763,6 +6791,10 @@
       {
         "id": "RATIO-8.06/f8-01.1",
         "prompt": "Imagine a phone costs KSh 6,700.\n(a) The price is reduced in the ratio 4 : 5. Find the new price. Type the number only.",
+        "group": "RATIO-8.06/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 6,700.",
         "context": "phone-price-cut-twice",
         "answer": "5360",
         "accepted": [
@@ -6814,7 +6846,17 @@
       },
       {
         "id": "RATIO-8.06/f8-01.2",
-        "prompt": "Imagine a phone costs KSh 6,700.\n(a) The price is reduced in the ratio 4 : 5. Find the new price.\nAnswer: 5360\n(b) The price in (a) is then reduced again in the ratio 5 : 8. Find the final price. Type the number only.",
+        "prompt": "Imagine a phone costs KSh 6,700.\n(b) The price in (a) is then reduced again in the ratio 5 : 8. Find the final price. Type the number only.",
+        "group": "RATIO-8.06/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 6,700.",
+        "earlier": [
+          {
+            "prompt": "(a) The price is reduced in the ratio 4 : 5. Find the new price.",
+            "answer": "5360"
+          }
+        ],
         "context": "phone-price-cut-twice",
         "answer": "3350",
         "accepted": [
@@ -6970,6 +7012,10 @@
       {
         "id": "RATIO-8.06/f11-01.1",
         "prompt": "Imagine a farmer harvested 180 bags of maize last year.\n(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year. Type the number only.",
+        "group": "RATIO-8.06/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 180 bags of maize last year.",
         "context": "maize-harvest-three-seasons",
         "answer": "216",
         "accepted": [
@@ -7020,7 +7066,17 @@
       },
       {
         "id": "RATIO-8.06/f11-01.2",
-        "prompt": "Imagine a farmer harvested 180 bags of maize last year.\n(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year.\nAnswer: 216\n(b) Next year the harvest in (a) decreases in the ratio 2 : 3. Find the harvest next year. Type the number only.",
+        "prompt": "Imagine a farmer harvested 180 bags of maize last year.\n(b) Next year the harvest in (a) decreases in the ratio 2 : 3. Find the harvest next year. Type the number only.",
+        "group": "RATIO-8.06/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 180 bags of maize last year.",
+        "earlier": [
+          {
+            "prompt": "(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year.",
+            "answer": "216"
+          }
+        ],
         "context": "maize-harvest-three-seasons",
         "answer": "144",
         "accepted": [
@@ -7124,6 +7180,10 @@
       {
         "id": "RATIO-8.06/f13-01.1",
         "prompt": "Imagine a farmer harvested 80 bags of maize last year.\n(a) This year the harvest increases in the ratio 5 : 4. Find the harvest this year. Type the number only.",
+        "group": "RATIO-8.06/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 80 bags of maize last year.",
         "context": "maize-harvest-three-seasons",
         "answer": "100",
         "accepted": [
@@ -7174,7 +7234,17 @@
       },
       {
         "id": "RATIO-8.06/f13-01.2",
-        "prompt": "Imagine a farmer harvested 80 bags of maize last year.\n(a) This year the harvest increases in the ratio 5 : 4. Find the harvest this year.\nAnswer: 100\n(b) Next year the harvest in (a) decreases in the ratio 4 : 5. Find the harvest next year. Type the number only.",
+        "prompt": "Imagine a farmer harvested 80 bags of maize last year.\n(b) Next year the harvest in (a) decreases in the ratio 4 : 5. Find the harvest next year. Type the number only.",
+        "group": "RATIO-8.06/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 80 bags of maize last year.",
+        "earlier": [
+          {
+            "prompt": "(a) This year the harvest increases in the ratio 5 : 4. Find the harvest this year.",
+            "answer": "100"
+          }
+        ],
         "context": "maize-harvest-three-seasons",
         "answer": "80",
         "accepted": [
@@ -7227,6 +7297,10 @@
       {
         "id": "RATIO-8.06/f14-01.1",
         "prompt": "Imagine a farmer harvested 105 bags of maize last year.\n(a) This year the harvest increases in the ratio 7 : 5. Find the harvest this year. Type the number only.",
+        "group": "RATIO-8.06/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 105 bags of maize last year.",
         "context": "maize-harvest-three-seasons",
         "answer": "147",
         "accepted": [
@@ -7277,7 +7351,17 @@
       },
       {
         "id": "RATIO-8.06/f14-01.2",
-        "prompt": "Imagine a farmer harvested 105 bags of maize last year.\n(a) This year the harvest increases in the ratio 7 : 5. Find the harvest this year.\nAnswer: 147\n(b) Next year the harvest in (a) decreases in the ratio 3 : 7. Find the harvest next year. Type the number only.",
+        "prompt": "Imagine a farmer harvested 105 bags of maize last year.\n(b) Next year the harvest in (a) decreases in the ratio 3 : 7. Find the harvest next year. Type the number only.",
+        "group": "RATIO-8.06/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 105 bags of maize last year.",
+        "earlier": [
+          {
+            "prompt": "(a) This year the harvest increases in the ratio 7 : 5. Find the harvest this year.",
+            "answer": "147"
+          }
+        ],
         "context": "maize-harvest-three-seasons",
         "answer": "63",
         "accepted": [
@@ -7330,6 +7414,10 @@
       {
         "id": "RATIO-8.06/f15-01.1",
         "prompt": "Imagine a farmer harvested 120 bags of maize last year.\n(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year. Type the number only.",
+        "group": "RATIO-8.06/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 120 bags of maize last year.",
         "context": "maize-harvest-three-seasons",
         "answer": "144",
         "accepted": [
@@ -7380,7 +7468,17 @@
       },
       {
         "id": "RATIO-8.06/f15-01.2",
-        "prompt": "Imagine a farmer harvested 120 bags of maize last year.\n(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year.\nAnswer: 144\n(b) Next year the harvest in (a) decreases in the ratio 3 : 4. Find the harvest next year. Type the number only.",
+        "prompt": "Imagine a farmer harvested 120 bags of maize last year.\n(b) Next year the harvest in (a) decreases in the ratio 3 : 4. Find the harvest next year. Type the number only.",
+        "group": "RATIO-8.06/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 120 bags of maize last year.",
+        "earlier": [
+          {
+            "prompt": "(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year.",
+            "answer": "144"
+          }
+        ],
         "context": "maize-harvest-three-seasons",
         "answer": "108",
         "accepted": [
@@ -7535,6 +7633,10 @@
       {
         "id": "RATIO-8.06/f18-01.1",
         "prompt": "Imagine a phone costs KSh 12,152.\n(a) The price is reduced in the ratio 4 : 7. Find the new price. Type the number only.",
+        "group": "RATIO-8.06/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 12,152.",
         "context": "phone-price-cut-twice",
         "answer": "6944",
         "accepted": [
@@ -7586,7 +7688,17 @@
       },
       {
         "id": "RATIO-8.06/f18-01.2",
-        "prompt": "Imagine a phone costs KSh 12,152.\n(a) The price is reduced in the ratio 4 : 7. Find the new price.\nAnswer: 6944\n(b) The price in (a) is then reduced again in the ratio 2 : 7. Find the final price. Type the number only.",
+        "prompt": "Imagine a phone costs KSh 12,152.\n(b) The price in (a) is then reduced again in the ratio 2 : 7. Find the final price. Type the number only.",
+        "group": "RATIO-8.06/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 12,152.",
+        "earlier": [
+          {
+            "prompt": "(a) The price is reduced in the ratio 4 : 7. Find the new price.",
+            "answer": "6944"
+          }
+        ],
         "context": "phone-price-cut-twice",
         "answer": "1984",
         "accepted": [
@@ -7640,6 +7752,10 @@
       {
         "id": "RATIO-8.06/f19-01.1",
         "prompt": "Imagine a phone costs KSh 14,560.\n(a) The price is reduced in the ratio 4 : 7. Find the new price. Type the number only.",
+        "group": "RATIO-8.06/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 14,560.",
         "context": "phone-price-cut-twice",
         "answer": "8320",
         "accepted": [
@@ -7691,7 +7807,17 @@
       },
       {
         "id": "RATIO-8.06/f19-01.2",
-        "prompt": "Imagine a phone costs KSh 14,560.\n(a) The price is reduced in the ratio 4 : 7. Find the new price.\nAnswer: 8320\n(b) The price in (a) is then reduced again in the ratio 2 : 5. Find the final price. Type the number only.",
+        "prompt": "Imagine a phone costs KSh 14,560.\n(b) The price in (a) is then reduced again in the ratio 2 : 5. Find the final price. Type the number only.",
+        "group": "RATIO-8.06/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 14,560.",
+        "earlier": [
+          {
+            "prompt": "(a) The price is reduced in the ratio 4 : 7. Find the new price.",
+            "answer": "8320"
+          }
+        ],
         "context": "phone-price-cut-twice",
         "answer": "3328",
         "accepted": [
@@ -7796,6 +7922,10 @@
       {
         "id": "RATIO-8.06/f21-01.1",
         "prompt": "Imagine a farmer harvested 210 bags of maize last year.\n(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year. Type the number only.",
+        "group": "RATIO-8.06/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 210 bags of maize last year.",
         "context": "maize-harvest-three-seasons",
         "answer": "252",
         "accepted": [
@@ -7846,7 +7976,17 @@
       },
       {
         "id": "RATIO-8.06/f21-01.2",
-        "prompt": "Imagine a farmer harvested 210 bags of maize last year.\n(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year.\nAnswer: 252\n(b) Next year the harvest in (a) decreases in the ratio 2 : 3. Find the harvest next year. Type the number only.",
+        "prompt": "Imagine a farmer harvested 210 bags of maize last year.\n(b) Next year the harvest in (a) decreases in the ratio 2 : 3. Find the harvest next year. Type the number only.",
+        "group": "RATIO-8.06/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 210 bags of maize last year.",
+        "earlier": [
+          {
+            "prompt": "(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year.",
+            "answer": "252"
+          }
+        ],
         "context": "maize-harvest-three-seasons",
         "answer": "168",
         "accepted": [
@@ -7950,6 +8090,10 @@
       {
         "id": "RATIO-8.06/f23-01.1",
         "prompt": "Imagine a phone costs KSh 5,400.\n(a) The price is reduced in the ratio 2 : 5. Find the new price. Type the number only.",
+        "group": "RATIO-8.06/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 5,400.",
         "context": "phone-price-cut-twice",
         "answer": "2160",
         "accepted": [
@@ -8001,7 +8145,17 @@
       },
       {
         "id": "RATIO-8.06/f23-01.2",
-        "prompt": "Imagine a phone costs KSh 5,400.\n(a) The price is reduced in the ratio 2 : 5. Find the new price.\nAnswer: 2160\n(b) The price in (a) is then reduced again in the ratio 2 : 3. Find the final price. Type the number only.",
+        "prompt": "Imagine a phone costs KSh 5,400.\n(b) The price in (a) is then reduced again in the ratio 2 : 3. Find the final price. Type the number only.",
+        "group": "RATIO-8.06/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 5,400.",
+        "earlier": [
+          {
+            "prompt": "(a) The price is reduced in the ratio 2 : 5. Find the new price.",
+            "answer": "2160"
+          }
+        ],
         "context": "phone-price-cut-twice",
         "answer": "1440",
         "accepted": [
@@ -8157,6 +8311,10 @@
       {
         "id": "RATIO-8.06/f26-01.1",
         "prompt": "Imagine a farmer harvested 280 bags of maize last year.\n(a) This year the harvest increases in the ratio 7 : 5. Find the harvest this year. Type the number only.",
+        "group": "RATIO-8.06/f26-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 280 bags of maize last year.",
         "context": "maize-harvest-three-seasons",
         "answer": "392",
         "accepted": [
@@ -8207,7 +8365,17 @@
       },
       {
         "id": "RATIO-8.06/f26-01.2",
-        "prompt": "Imagine a farmer harvested 280 bags of maize last year.\n(a) This year the harvest increases in the ratio 7 : 5. Find the harvest this year.\nAnswer: 392\n(b) Next year the harvest in (a) decreases in the ratio 4 : 7. Find the harvest next year. Type the number only.",
+        "prompt": "Imagine a farmer harvested 280 bags of maize last year.\n(b) Next year the harvest in (a) decreases in the ratio 4 : 7. Find the harvest next year. Type the number only.",
+        "group": "RATIO-8.06/f26-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 280 bags of maize last year.",
+        "earlier": [
+          {
+            "prompt": "(a) This year the harvest increases in the ratio 7 : 5. Find the harvest this year.",
+            "answer": "392"
+          }
+        ],
         "context": "maize-harvest-three-seasons",
         "answer": "224",
         "accepted": [
@@ -8260,6 +8428,10 @@
       {
         "id": "RATIO-8.06/f27-01.1",
         "prompt": "Imagine a phone costs KSh 11,200.\n(a) The price is reduced in the ratio 4 : 5. Find the new price. Type the number only.",
+        "group": "RATIO-8.06/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 11,200.",
         "context": "phone-price-cut-twice",
         "answer": "8960",
         "accepted": [
@@ -8311,7 +8483,17 @@
       },
       {
         "id": "RATIO-8.06/f27-01.2",
-        "prompt": "Imagine a phone costs KSh 11,200.\n(a) The price is reduced in the ratio 4 : 5. Find the new price.\nAnswer: 8960\n(b) The price in (a) is then reduced again in the ratio 2 : 7. Find the final price. Type the number only.",
+        "prompt": "Imagine a phone costs KSh 11,200.\n(b) The price in (a) is then reduced again in the ratio 2 : 7. Find the final price. Type the number only.",
+        "group": "RATIO-8.06/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 11,200.",
+        "earlier": [
+          {
+            "prompt": "(a) The price is reduced in the ratio 4 : 5. Find the new price.",
+            "answer": "8960"
+          }
+        ],
         "context": "phone-price-cut-twice",
         "answer": "2560",
         "accepted": [
@@ -8365,6 +8547,10 @@
       {
         "id": "RATIO-8.06/f28-01.1",
         "prompt": "Imagine a farmer harvested 240 bags of maize last year.\n(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year. Type the number only.",
+        "group": "RATIO-8.06/f28-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 240 bags of maize last year.",
         "context": "maize-harvest-three-seasons",
         "answer": "288",
         "accepted": [
@@ -8415,7 +8601,17 @@
       },
       {
         "id": "RATIO-8.06/f28-01.2",
-        "prompt": "Imagine a farmer harvested 240 bags of maize last year.\n(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year.\nAnswer: 288\n(b) Next year the harvest in (a) decreases in the ratio 3 : 4. Find the harvest next year. Type the number only.",
+        "prompt": "Imagine a farmer harvested 240 bags of maize last year.\n(b) Next year the harvest in (a) decreases in the ratio 3 : 4. Find the harvest next year. Type the number only.",
+        "group": "RATIO-8.06/f28-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 240 bags of maize last year.",
+        "earlier": [
+          {
+            "prompt": "(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year.",
+            "answer": "288"
+          }
+        ],
         "context": "maize-harvest-three-seasons",
         "answer": "216",
         "accepted": [
@@ -8468,6 +8664,10 @@
       {
         "id": "RATIO-8.06/f29-01.1",
         "prompt": "Imagine a farmer harvested 336 bags of maize last year.\n(a) This year the harvest increases in the ratio 7 : 6. Find the harvest this year. Type the number only.",
+        "group": "RATIO-8.06/f29-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 336 bags of maize last year.",
         "context": "maize-harvest-three-seasons",
         "answer": "392",
         "accepted": [
@@ -8518,7 +8718,17 @@
       },
       {
         "id": "RATIO-8.06/f29-01.2",
-        "prompt": "Imagine a farmer harvested 336 bags of maize last year.\n(a) This year the harvest increases in the ratio 7 : 6. Find the harvest this year.\nAnswer: 392\n(b) Next year the harvest in (a) decreases in the ratio 4 : 7. Find the harvest next year. Type the number only.",
+        "prompt": "Imagine a farmer harvested 336 bags of maize last year.\n(b) Next year the harvest in (a) decreases in the ratio 4 : 7. Find the harvest next year. Type the number only.",
+        "group": "RATIO-8.06/f29-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 336 bags of maize last year.",
+        "earlier": [
+          {
+            "prompt": "(a) This year the harvest increases in the ratio 7 : 6. Find the harvest this year.",
+            "answer": "392"
+          }
+        ],
         "context": "maize-harvest-three-seasons",
         "answer": "224",
         "accepted": [
@@ -8672,7 +8882,17 @@
       },
       {
         "id": "RATIO-8.06/f32-01.2",
-        "prompt": "Imagine a farmer harvested 240 bags of maize last year.\n(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year.\nAnswer: 288\n(b) Next year the harvest in (a) decreases in the ratio 2 : 3. Find the harvest next year. Type the number only.",
+        "prompt": "Imagine a farmer harvested 240 bags of maize last year.\n(b) Next year the harvest in (a) decreases in the ratio 2 : 3. Find the harvest next year. Type the number only.",
+        "group": "RATIO-8.06/f32-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 240 bags of maize last year.",
+        "earlier": [
+          {
+            "prompt": "(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year.",
+            "answer": "288"
+          }
+        ],
         "context": "maize-harvest-three-seasons",
         "answer": "192",
         "accepted": [
@@ -8724,7 +8944,17 @@
       },
       {
         "id": "RATIO-8.06/f33-01.2",
-        "prompt": "Imagine a farmer harvested 180 bags of maize last year.\n(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year.\nAnswer: 216\n(b) Next year the harvest in (a) decreases in the ratio 3 : 4. Find the harvest next year. Type the number only.",
+        "prompt": "Imagine a farmer harvested 180 bags of maize last year.\n(b) Next year the harvest in (a) decreases in the ratio 3 : 4. Find the harvest next year. Type the number only.",
+        "group": "RATIO-8.06/f33-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 180 bags of maize last year.",
+        "earlier": [
+          {
+            "prompt": "(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year.",
+            "answer": "216"
+          }
+        ],
         "context": "maize-harvest-three-seasons",
         "answer": "162",
         "accepted": [
@@ -8828,6 +9058,10 @@
       {
         "id": "RATIO-8.06/f35-01.1",
         "prompt": "Imagine a phone costs KSh 9,000.\n(a) The price is reduced in the ratio 3 : 5. Find the new price. Type the number only.",
+        "group": "RATIO-8.06/f35-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 9,000.",
         "context": "phone-price-cut-twice",
         "answer": "5400",
         "accepted": [
@@ -8879,7 +9113,17 @@
       },
       {
         "id": "RATIO-8.06/f35-01.2",
-        "prompt": "Imagine a phone costs KSh 9,000.\n(a) The price is reduced in the ratio 3 : 5. Find the new price.\nAnswer: 5400\n(b) The price in (a) is then reduced again in the ratio 3 : 5. Find the final price. Type the number only.",
+        "prompt": "Imagine a phone costs KSh 9,000.\n(b) The price in (a) is then reduced again in the ratio 3 : 5. Find the final price. Type the number only.",
+        "group": "RATIO-8.06/f35-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 9,000.",
+        "earlier": [
+          {
+            "prompt": "(a) The price is reduced in the ratio 3 : 5. Find the new price.",
+            "answer": "5400"
+          }
+        ],
         "context": "phone-price-cut-twice",
         "answer": "3240",
         "accepted": [
@@ -8984,6 +9228,10 @@
       {
         "id": "RATIO-8.06/f37-01.1",
         "prompt": "Imagine a farmer harvested 210 bags of maize last year.\n(a) This year the harvest increases in the ratio 7 : 5. Find the harvest this year. Type the number only.",
+        "group": "RATIO-8.06/f37-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 210 bags of maize last year.",
         "context": "maize-harvest-three-seasons",
         "answer": "294",
         "accepted": [
@@ -9034,7 +9282,17 @@
       },
       {
         "id": "RATIO-8.06/f37-01.2",
-        "prompt": "Imagine a farmer harvested 210 bags of maize last year.\n(a) This year the harvest increases in the ratio 7 : 5. Find the harvest this year.\nAnswer: 294\n(b) Next year the harvest in (a) decreases in the ratio 2 : 3. Find the harvest next year. Type the number only.",
+        "prompt": "Imagine a farmer harvested 210 bags of maize last year.\n(b) Next year the harvest in (a) decreases in the ratio 2 : 3. Find the harvest next year. Type the number only.",
+        "group": "RATIO-8.06/f37-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 210 bags of maize last year.",
+        "earlier": [
+          {
+            "prompt": "(a) This year the harvest increases in the ratio 7 : 5. Find the harvest this year.",
+            "answer": "294"
+          }
+        ],
         "context": "maize-harvest-three-seasons",
         "answer": "196",
         "accepted": [
@@ -9138,6 +9396,10 @@
       {
         "id": "RATIO-8.06/f39-01.1",
         "prompt": "Imagine a phone costs KSh 5,970.\n(a) The price is reduced in the ratio 2 : 5. Find the new price. Type the number only.",
+        "group": "RATIO-8.06/f39-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 5,970.",
         "context": "phone-price-cut-twice",
         "answer": "2388",
         "accepted": [
@@ -9189,7 +9451,17 @@
       },
       {
         "id": "RATIO-8.06/f39-01.2",
-        "prompt": "Imagine a phone costs KSh 5,970.\n(a) The price is reduced in the ratio 2 : 5. Find the new price.\nAnswer: 2388\n(b) The price in (a) is then reduced again in the ratio 2 : 3. Find the final price. Type the number only.",
+        "prompt": "Imagine a phone costs KSh 5,970.\n(b) The price in (a) is then reduced again in the ratio 2 : 3. Find the final price. Type the number only.",
+        "group": "RATIO-8.06/f39-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a phone costs KSh 5,970.",
+        "earlier": [
+          {
+            "prompt": "(a) The price is reduced in the ratio 2 : 5. Find the new price.",
+            "answer": "2388"
+          }
+        ],
         "context": "phone-price-cut-twice",
         "answer": "1592",
         "accepted": [
@@ -9243,6 +9515,10 @@
       {
         "id": "RATIO-8.06/f40-01.1",
         "prompt": "Imagine a farmer harvested 252 bags of maize last year.\n(a) This year the harvest increases in the ratio 7 : 6. Find the harvest this year. Type the number only.",
+        "group": "RATIO-8.06/f40-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 252 bags of maize last year.",
         "context": "maize-harvest-three-seasons",
         "answer": "294",
         "accepted": [
@@ -9293,7 +9569,17 @@
       },
       {
         "id": "RATIO-8.06/f40-01.2",
-        "prompt": "Imagine a farmer harvested 252 bags of maize last year.\n(a) This year the harvest increases in the ratio 7 : 6. Find the harvest this year.\nAnswer: 294\n(b) Next year the harvest in (a) decreases in the ratio 2 : 3. Find the harvest next year. Type the number only.",
+        "prompt": "Imagine a farmer harvested 252 bags of maize last year.\n(b) Next year the harvest in (a) decreases in the ratio 2 : 3. Find the harvest next year. Type the number only.",
+        "group": "RATIO-8.06/f40-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 252 bags of maize last year.",
+        "earlier": [
+          {
+            "prompt": "(a) This year the harvest increases in the ratio 7 : 6. Find the harvest this year.",
+            "answer": "294"
+          }
+        ],
         "context": "maize-harvest-three-seasons",
         "answer": "196",
         "accepted": [
@@ -9388,6 +9674,122 @@
             "value": "1800",
             "mistakeId": "RATIO-8.06/m3",
             "failingStep": "RATIO-8.06/s3",
+            "reveals": [
+              "RATIO-8.06"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "RATIO-8.06/f32-01.1",
+        "prompt": "Imagine a farmer harvested 240 bags of maize last year.\n(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year. Type the number only.",
+        "group": "RATIO-8.06/f32-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 240 bags of maize last year.",
+        "context": "maize-harvest-three-seasons",
+        "answer": "288",
+        "accepted": [
+          "288",
+          "288.0",
+          "+288",
+          "288.00"
+        ],
+        "form": null,
+        "whys": {
+          "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 5.",
+          "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/5.",
+          "RATIO-8.06/s3": "You multiplied 240 by 6/5: 240 ÷ 5 = 48, then 48 × 6 = 288.",
+          "RATIO-8.06/s4": "You checked that 288 is bigger than 240, and 288 ÷ 240 = 6/5."
+        },
+        "templateId": "RATIO-8.06/t-exam-harvest",
+        "numbers": [
+          "240",
+          "6",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "1440",
+            "mistakeId": "RATIO-8.06/m3",
+            "failingStep": "RATIO-8.06/s3",
+            "reveals": [
+              "RATIO-8.06"
+            ]
+          },
+          {
+            "value": "48",
+            "mistakeId": "RATIO-8.06/m4",
+            "failingStep": "RATIO-8.06/s3",
+            "reveals": [
+              "FRAC-7.04"
+            ]
+          },
+          {
+            "value": "200",
+            "mistakeId": "RATIO-8.06/m1",
+            "failingStep": "RATIO-8.06/s2",
+            "reveals": [
+              "RATIO-8.06"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "RATIO-8.06/f33-01.1",
+        "prompt": "Imagine a farmer harvested 180 bags of maize last year.\n(a) This year the harvest increases in the ratio 6 : 5. Find the harvest this year. Type the number only.",
+        "group": "RATIO-8.06/f33-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer harvested 180 bags of maize last year.",
+        "context": "maize-harvest-three-seasons",
+        "answer": "216",
+        "accepted": [
+          "216",
+          "216.0",
+          "+216",
+          "216.00"
+        ],
+        "form": null,
+        "whys": {
+          "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 5.",
+          "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/5.",
+          "RATIO-8.06/s3": "You multiplied 180 by 6/5: 180 ÷ 5 = 36, then 36 × 6 = 216.",
+          "RATIO-8.06/s4": "You checked that 216 is bigger than 180, and 216 ÷ 180 = 6/5."
+        },
+        "templateId": "RATIO-8.06/t-exam-harvest",
+        "numbers": [
+          "180",
+          "6",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "1080",
+            "mistakeId": "RATIO-8.06/m3",
+            "failingStep": "RATIO-8.06/s3",
+            "reveals": [
+              "RATIO-8.06"
+            ]
+          },
+          {
+            "value": "36",
+            "mistakeId": "RATIO-8.06/m4",
+            "failingStep": "RATIO-8.06/s3",
+            "reveals": [
+              "FRAC-7.04"
+            ]
+          },
+          {
+            "value": "150",
+            "mistakeId": "RATIO-8.06/m1",
+            "failingStep": "RATIO-8.06/s2",
             "reveals": [
               "RATIO-8.06"
             ]

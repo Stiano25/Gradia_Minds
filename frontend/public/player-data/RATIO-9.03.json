@@ -5334,6 +5334,10 @@
       {
         "id": "RATIO-9.03/f1-01.1",
         "prompt": "Three weavers work on mats. Alone, the first weaver needs 18 days for a mat, the second needs 9 days and the third needs 6 days.\n(a) If all three work together, what fraction of a mat do they weave in one day? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f1-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 18 days for a mat, the second needs 9 days and the third needs 6 days.",
         "context": null,
         "answer": "1/3",
         "accepted": [
@@ -5382,7 +5386,17 @@
       },
       {
         "id": "RATIO-9.03/f1-01.2",
-        "prompt": "Three weavers work on mats. Alone, the first weaver needs 18 days for a mat, the second needs 9 days and the third needs 6 days.\n(a) If all three work together, what fraction of a mat do they weave in one day?\nAnswer: 1/3\n(b) How many days do all three need for one mat? Type the number only.",
+        "prompt": "Three weavers work on mats. Alone, the first weaver needs 18 days for a mat, the second needs 9 days and the third needs 6 days.\n(b) How many days do all three need for one mat? Type the number only.",
+        "group": "RATIO-9.03/f1-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 18 days for a mat, the second needs 9 days and the third needs 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) If all three work together, what fraction of a mat do they weave in one day?",
+            "answer": "1/3"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -5435,7 +5449,21 @@
       },
       {
         "id": "RATIO-9.03/f1-01.3",
-        "prompt": "Three weavers work on mats. Alone, the first weaver needs 18 days for a mat, the second needs 9 days and the third needs 6 days.\n(a) If all three work together, what fraction of a mat do they weave in one day?\nAnswer: 1/3\n(b) How many days do all three need for one mat?\nAnswer: 3\n(c) The weaver who needs 6 days falls sick, so only the other two work. How many days do those two need for one mat? Type the number only.",
+        "prompt": "Three weavers work on mats. Alone, the first weaver needs 18 days for a mat, the second needs 9 days and the third needs 6 days.\n(c) The weaver who needs 6 days falls sick, so only the other two work. How many days do those two need for one mat? Type the number only.",
+        "group": "RATIO-9.03/f1-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 18 days for a mat, the second needs 9 days and the third needs 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) If all three work together, what fraction of a mat do they weave in one day?",
+            "answer": "1/3"
+          },
+          {
+            "prompt": "(b) How many days do all three need for one mat?",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -5491,6 +5519,10 @@
       {
         "id": "RATIO-9.03/f2-01.1",
         "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 10 hours. Tap B fills the empty tank on its own in 15 hours.\n(a) What fraction of the tank do the two taps fill in one hour? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f2-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 10 hours. Tap B fills the empty tank on its own in 15 hours.",
         "context": null,
         "answer": "1/6",
         "accepted": [
@@ -5538,7 +5570,17 @@
       },
       {
         "id": "RATIO-9.03/f2-01.2",
-        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 10 hours. Tap B fills the empty tank on its own in 15 hours.\n(a) What fraction of the tank do the two taps fill in one hour?\nAnswer: 1/6\n(b) How many hours do the two taps need to fill the empty tank together? Type the number only.",
+        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 10 hours. Tap B fills the empty tank on its own in 15 hours.\n(b) How many hours do the two taps need to fill the empty tank together? Type the number only.",
+        "group": "RATIO-9.03/f2-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 10 hours. Tap B fills the empty tank on its own in 15 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) What fraction of the tank do the two taps fill in one hour?",
+            "answer": "1/6"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -5590,7 +5632,21 @@
       },
       {
         "id": "RATIO-9.03/f2-01.3",
-        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 10 hours. Tap B fills the empty tank on its own in 15 hours.\n(a) What fraction of the tank do the two taps fill in one hour?\nAnswer: 1/6\n(b) How many hours do the two taps need to fill the empty tank together?\nAnswer: 6\n(c) There is also a drain pipe that empties a full tank in 12 hours. Both taps and the drain are open. How many hours does the tank take to fill? Type the number only.",
+        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 10 hours. Tap B fills the empty tank on its own in 15 hours.\n(c) There is also a drain pipe that empties a full tank in 12 hours. Both taps and the drain are open. How many hours does the tank take to fill? Type the number only.",
+        "group": "RATIO-9.03/f2-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 10 hours. Tap B fills the empty tank on its own in 15 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) What fraction of the tank do the two taps fill in one hour?",
+            "answer": "1/6"
+          },
+          {
+            "prompt": "(b) How many hours do the two taps need to fill the empty tank together?",
+            "answer": "6"
+          }
+        ],
         "context": null,
         "answer": "12",
         "accepted": [
@@ -5645,6 +5701,10 @@
       {
         "id": "RATIO-9.03/f3-01.1",
         "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 24 hours, the second needs 8 hours and the third needs 12 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f3-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 24 hours, the second needs 8 hours and the third needs 12 hours.",
         "context": null,
         "answer": "1/4",
         "accepted": [
@@ -5695,7 +5755,17 @@
       },
       {
         "id": "RATIO-9.03/f3-01.2",
-        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 24 hours, the second needs 8 hours and the third needs 12 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour?\nAnswer: 1/4\n(b) How many hours do the three robots need for the whole wall? Type the number only.",
+        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 24 hours, the second needs 8 hours and the third needs 12 hours.\n(b) How many hours do the three robots need for the whole wall? Type the number only.",
+        "group": "RATIO-9.03/f3-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 24 hours, the second needs 8 hours and the third needs 12 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) With all three robots working, what fraction of the wall is built in one hour?",
+            "answer": "1/4"
+          }
+        ],
         "context": null,
         "answer": "4",
         "accepted": [
@@ -5748,7 +5818,21 @@
       },
       {
         "id": "RATIO-9.03/f3-01.3",
-        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 24 hours, the second needs 8 hours and the third needs 12 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour?\nAnswer: 1/4\n(b) How many hours do the three robots need for the whole wall?\nAnswer: 4\n(c) The wall that has to be built is only half the usual size. How many hours do the three robots need for it? Type the number only.",
+        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 24 hours, the second needs 8 hours and the third needs 12 hours.\n(c) The wall that has to be built is only half the usual size. How many hours do the three robots need for it? Type the number only.",
+        "group": "RATIO-9.03/f3-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 24 hours, the second needs 8 hours and the third needs 12 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) With all three robots working, what fraction of the wall is built in one hour?",
+            "answer": "1/4"
+          },
+          {
+            "prompt": "(b) How many hours do the three robots need for the whole wall?",
+            "answer": "4"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -5803,6 +5887,10 @@
       {
         "id": "RATIO-9.03/f5-01.1",
         "prompt": "Three weavers work on mats. Alone, the first weaver needs 24 days for a mat, the second needs 8 days and the third needs 12 days.\n(a) If all three work together, what fraction of a mat do they weave in one day? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f5-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 24 days for a mat, the second needs 8 days and the third needs 12 days.",
         "context": null,
         "answer": "1/4",
         "accepted": [
@@ -5853,7 +5941,17 @@
       },
       {
         "id": "RATIO-9.03/f5-01.2",
-        "prompt": "Three weavers work on mats. Alone, the first weaver needs 24 days for a mat, the second needs 8 days and the third needs 12 days.\n(a) If all three work together, what fraction of a mat do they weave in one day?\nAnswer: 1/4\n(b) How many days do all three need for one mat? Type the number only.",
+        "prompt": "Three weavers work on mats. Alone, the first weaver needs 24 days for a mat, the second needs 8 days and the third needs 12 days.\n(b) How many days do all three need for one mat? Type the number only.",
+        "group": "RATIO-9.03/f5-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 24 days for a mat, the second needs 8 days and the third needs 12 days.",
+        "earlier": [
+          {
+            "prompt": "(a) If all three work together, what fraction of a mat do they weave in one day?",
+            "answer": "1/4"
+          }
+        ],
         "context": null,
         "answer": "4",
         "accepted": [
@@ -5906,7 +6004,21 @@
       },
       {
         "id": "RATIO-9.03/f5-01.3",
-        "prompt": "Three weavers work on mats. Alone, the first weaver needs 24 days for a mat, the second needs 8 days and the third needs 12 days.\n(a) If all three work together, what fraction of a mat do they weave in one day?\nAnswer: 1/4\n(b) How many days do all three need for one mat?\nAnswer: 4\n(c) The weaver who needs 8 days falls sick, so only the other two work. How many days do those two need for one mat? Type the number only.",
+        "prompt": "Three weavers work on mats. Alone, the first weaver needs 24 days for a mat, the second needs 8 days and the third needs 12 days.\n(c) The weaver who needs 8 days falls sick, so only the other two work. How many days do those two need for one mat? Type the number only.",
+        "group": "RATIO-9.03/f5-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 24 days for a mat, the second needs 8 days and the third needs 12 days.",
+        "earlier": [
+          {
+            "prompt": "(a) If all three work together, what fraction of a mat do they weave in one day?",
+            "answer": "1/4"
+          },
+          {
+            "prompt": "(b) How many days do all three need for one mat?",
+            "answer": "4"
+          }
+        ],
         "context": null,
         "answer": "8",
         "accepted": [
@@ -5962,6 +6074,10 @@
       {
         "id": "RATIO-9.03/f6-01.1",
         "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 6 hours. Tap B fills the empty tank on its own in 30 hours.\n(a) What fraction of the tank do the two taps fill in one hour? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f6-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 6 hours. Tap B fills the empty tank on its own in 30 hours.",
         "context": null,
         "answer": "1/5",
         "accepted": [
@@ -6011,7 +6127,17 @@
       },
       {
         "id": "RATIO-9.03/f6-01.2",
-        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 6 hours. Tap B fills the empty tank on its own in 30 hours.\n(a) What fraction of the tank do the two taps fill in one hour?\nAnswer: 1/5\n(b) How many hours do the two taps need to fill the empty tank together? Type the number only.",
+        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 6 hours. Tap B fills the empty tank on its own in 30 hours.\n(b) How many hours do the two taps need to fill the empty tank together? Type the number only.",
+        "group": "RATIO-9.03/f6-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 6 hours. Tap B fills the empty tank on its own in 30 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) What fraction of the tank do the two taps fill in one hour?",
+            "answer": "1/5"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -6063,7 +6189,21 @@
       },
       {
         "id": "RATIO-9.03/f6-01.3",
-        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 6 hours. Tap B fills the empty tank on its own in 30 hours.\n(a) What fraction of the tank do the two taps fill in one hour?\nAnswer: 1/5\n(b) How many hours do the two taps need to fill the empty tank together?\nAnswer: 5\n(c) There is also a drain pipe that empties a full tank in 10 hours. Both taps and the drain are open. How many hours does the tank take to fill? Type the number only.",
+        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 6 hours. Tap B fills the empty tank on its own in 30 hours.\n(c) There is also a drain pipe that empties a full tank in 10 hours. Both taps and the drain are open. How many hours does the tank take to fill? Type the number only.",
+        "group": "RATIO-9.03/f6-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 6 hours. Tap B fills the empty tank on its own in 30 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) What fraction of the tank do the two taps fill in one hour?",
+            "answer": "1/5"
+          },
+          {
+            "prompt": "(b) How many hours do the two taps need to fill the empty tank together?",
+            "answer": "5"
+          }
+        ],
         "context": null,
         "answer": "10",
         "accepted": [
@@ -6118,6 +6258,10 @@
       {
         "id": "RATIO-9.03/f7-01.1",
         "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 5 hours. Tap B fills the empty tank on its own in 20 hours.\n(a) What fraction of the tank do the two taps fill in one hour? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f7-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 5 hours. Tap B fills the empty tank on its own in 20 hours.",
         "context": null,
         "answer": "1/4",
         "accepted": [
@@ -6167,7 +6311,17 @@
       },
       {
         "id": "RATIO-9.03/f7-01.2",
-        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 5 hours. Tap B fills the empty tank on its own in 20 hours.\n(a) What fraction of the tank do the two taps fill in one hour?\nAnswer: 1/4\n(b) How many hours do the two taps need to fill the empty tank together? Type the number only.",
+        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 5 hours. Tap B fills the empty tank on its own in 20 hours.\n(b) How many hours do the two taps need to fill the empty tank together? Type the number only.",
+        "group": "RATIO-9.03/f7-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 5 hours. Tap B fills the empty tank on its own in 20 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) What fraction of the tank do the two taps fill in one hour?",
+            "answer": "1/4"
+          }
+        ],
         "context": null,
         "answer": "4",
         "accepted": [
@@ -6219,7 +6373,21 @@
       },
       {
         "id": "RATIO-9.03/f7-01.3",
-        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 5 hours. Tap B fills the empty tank on its own in 20 hours.\n(a) What fraction of the tank do the two taps fill in one hour?\nAnswer: 1/4\n(b) How many hours do the two taps need to fill the empty tank together?\nAnswer: 4\n(c) There is also a drain pipe that empties a full tank in 8 hours. Both taps and the drain are open. How many hours does the tank take to fill? Type the number only.",
+        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 5 hours. Tap B fills the empty tank on its own in 20 hours.\n(c) There is also a drain pipe that empties a full tank in 8 hours. Both taps and the drain are open. How many hours does the tank take to fill? Type the number only.",
+        "group": "RATIO-9.03/f7-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 5 hours. Tap B fills the empty tank on its own in 20 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) What fraction of the tank do the two taps fill in one hour?",
+            "answer": "1/4"
+          },
+          {
+            "prompt": "(b) How many hours do the two taps need to fill the empty tank together?",
+            "answer": "4"
+          }
+        ],
         "context": null,
         "answer": "8",
         "accepted": [
@@ -6274,6 +6442,10 @@
       {
         "id": "RATIO-9.03/f8-01.1",
         "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 25 hours, the second needs 100 hours and the third needs 20 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f8-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 25 hours, the second needs 100 hours and the third needs 20 hours.",
         "context": null,
         "answer": "1/10",
         "accepted": [
@@ -6324,7 +6496,17 @@
       },
       {
         "id": "RATIO-9.03/f8-01.2",
-        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 25 hours, the second needs 100 hours and the third needs 20 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour?\nAnswer: 1/10\n(b) How many hours do the three robots need for the whole wall? Type the number only.",
+        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 25 hours, the second needs 100 hours and the third needs 20 hours.\n(b) How many hours do the three robots need for the whole wall? Type the number only.",
+        "group": "RATIO-9.03/f8-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 25 hours, the second needs 100 hours and the third needs 20 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) With all three robots working, what fraction of the wall is built in one hour?",
+            "answer": "1/10"
+          }
+        ],
         "context": null,
         "answer": "10",
         "accepted": [
@@ -6377,7 +6559,21 @@
       },
       {
         "id": "RATIO-9.03/f8-01.3",
-        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 25 hours, the second needs 100 hours and the third needs 20 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour?\nAnswer: 1/10\n(b) How many hours do the three robots need for the whole wall?\nAnswer: 10\n(c) The wall that has to be built is only half the usual size. How many hours do the three robots need for it? Type the number only.",
+        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 25 hours, the second needs 100 hours and the third needs 20 hours.\n(c) The wall that has to be built is only half the usual size. How many hours do the three robots need for it? Type the number only.",
+        "group": "RATIO-9.03/f8-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 25 hours, the second needs 100 hours and the third needs 20 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) With all three robots working, what fraction of the wall is built in one hour?",
+            "answer": "1/10"
+          },
+          {
+            "prompt": "(b) How many hours do the three robots need for the whole wall?",
+            "answer": "10"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -6432,6 +6628,10 @@
       {
         "id": "RATIO-9.03/f9-01.1",
         "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 5 hours, the second needs 20 hours and the third needs 4 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f9-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 5 hours, the second needs 20 hours and the third needs 4 hours.",
         "context": null,
         "answer": "1/2",
         "accepted": [
@@ -6482,7 +6682,17 @@
       },
       {
         "id": "RATIO-9.03/f9-01.2",
-        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 5 hours, the second needs 20 hours and the third needs 4 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour?\nAnswer: 1/2\n(b) How many hours do the three robots need for the whole wall? Type the number only.",
+        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 5 hours, the second needs 20 hours and the third needs 4 hours.\n(b) How many hours do the three robots need for the whole wall? Type the number only.",
+        "group": "RATIO-9.03/f9-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 5 hours, the second needs 20 hours and the third needs 4 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) With all three robots working, what fraction of the wall is built in one hour?",
+            "answer": "1/2"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -6535,7 +6745,21 @@
       },
       {
         "id": "RATIO-9.03/f9-01.3",
-        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 5 hours, the second needs 20 hours and the third needs 4 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour?\nAnswer: 1/2\n(b) How many hours do the three robots need for the whole wall?\nAnswer: 2\n(c) The wall that has to be built is only half the usual size. How many hours do the three robots need for it? Type the number only.",
+        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 5 hours, the second needs 20 hours and the third needs 4 hours.\n(c) The wall that has to be built is only half the usual size. How many hours do the three robots need for it? Type the number only.",
+        "group": "RATIO-9.03/f9-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 5 hours, the second needs 20 hours and the third needs 4 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) With all three robots working, what fraction of the wall is built in one hour?",
+            "answer": "1/2"
+          },
+          {
+            "prompt": "(b) How many hours do the three robots need for the whole wall?",
+            "answer": "2"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6590,6 +6814,10 @@
       {
         "id": "RATIO-9.03/f12-01.1",
         "prompt": "Joseph can dig over a shamba alone in 40 days. Peter can dig over the same shamba alone in 10 days.\n(a) Working together, what fraction of the shamba do they dig over in one day? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f12-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Joseph can dig over a shamba alone in 40 days. Peter can dig over the same shamba alone in 10 days.",
         "context": null,
         "answer": "1/8",
         "accepted": [
@@ -6639,7 +6867,17 @@
       },
       {
         "id": "RATIO-9.03/f12-01.2",
-        "prompt": "Joseph can dig over a shamba alone in 40 days. Peter can dig over the same shamba alone in 10 days.\n(a) Working together, what fraction of the shamba do they dig over in one day?\nAnswer: 1/8\n(b) How many days do they need to dig over the whole shamba together? Type the number only.",
+        "prompt": "Joseph can dig over a shamba alone in 40 days. Peter can dig over the same shamba alone in 10 days.\n(b) How many days do they need to dig over the whole shamba together? Type the number only.",
+        "group": "RATIO-9.03/f12-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Joseph can dig over a shamba alone in 40 days. Peter can dig over the same shamba alone in 10 days.",
+        "earlier": [
+          {
+            "prompt": "(a) Working together, what fraction of the shamba do they dig over in one day?",
+            "answer": "1/8"
+          }
+        ],
         "context": null,
         "answer": "8",
         "accepted": [
@@ -6691,7 +6929,21 @@
       },
       {
         "id": "RATIO-9.03/f12-01.3",
-        "prompt": "Joseph can dig over a shamba alone in 40 days. Peter can dig over the same shamba alone in 10 days.\n(a) Working together, what fraction of the shamba do they dig over in one day?\nAnswer: 1/8\n(b) How many days do they need to dig over the whole shamba together?\nAnswer: 8\n(c) They work together for 2 days and then stop. What fraction of the shamba is still to be dug? Type a fraction in its simplest form, like 3/8.",
+        "prompt": "Joseph can dig over a shamba alone in 40 days. Peter can dig over the same shamba alone in 10 days.\n(c) They work together for 2 days and then stop. What fraction of the shamba is still to be dug? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f12-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Joseph can dig over a shamba alone in 40 days. Peter can dig over the same shamba alone in 10 days.",
+        "earlier": [
+          {
+            "prompt": "(a) Working together, what fraction of the shamba do they dig over in one day?",
+            "answer": "1/8"
+          },
+          {
+            "prompt": "(b) How many days do they need to dig over the whole shamba together?",
+            "answer": "8"
+          }
+        ],
         "context": null,
         "answer": "3/4",
         "accepted": [
@@ -6747,6 +6999,10 @@
       {
         "id": "RATIO-9.03/f13-01.1",
         "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 12 hours, the second needs 15 hours and the third needs 10 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f13-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 12 hours, the second needs 15 hours and the third needs 10 hours.",
         "context": null,
         "answer": "1/4",
         "accepted": [
@@ -6797,7 +7053,17 @@
       },
       {
         "id": "RATIO-9.03/f13-01.2",
-        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 12 hours, the second needs 15 hours and the third needs 10 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour?\nAnswer: 1/4\n(b) How many hours do the three robots need for the whole wall? Type the number only.",
+        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 12 hours, the second needs 15 hours and the third needs 10 hours.\n(b) How many hours do the three robots need for the whole wall? Type the number only.",
+        "group": "RATIO-9.03/f13-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 12 hours, the second needs 15 hours and the third needs 10 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) With all three robots working, what fraction of the wall is built in one hour?",
+            "answer": "1/4"
+          }
+        ],
         "context": null,
         "answer": "4",
         "accepted": [
@@ -6850,7 +7116,21 @@
       },
       {
         "id": "RATIO-9.03/f13-01.3",
-        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 12 hours, the second needs 15 hours and the third needs 10 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour?\nAnswer: 1/4\n(b) How many hours do the three robots need for the whole wall?\nAnswer: 4\n(c) The wall that has to be built is only half the usual size. How many hours do the three robots need for it? Type the number only.",
+        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 12 hours, the second needs 15 hours and the third needs 10 hours.\n(c) The wall that has to be built is only half the usual size. How many hours do the three robots need for it? Type the number only.",
+        "group": "RATIO-9.03/f13-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 12 hours, the second needs 15 hours and the third needs 10 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) With all three robots working, what fraction of the wall is built in one hour?",
+            "answer": "1/4"
+          },
+          {
+            "prompt": "(b) How many hours do the three robots need for the whole wall?",
+            "answer": "4"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -6905,6 +7185,10 @@
       {
         "id": "RATIO-9.03/f14-01.1",
         "prompt": "Grace can dig over a shamba alone in 6 days. Sarah can dig over the same shamba alone in 30 days.\n(a) Working together, what fraction of the shamba do they dig over in one day? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f14-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Grace can dig over a shamba alone in 6 days. Sarah can dig over the same shamba alone in 30 days.",
         "context": null,
         "answer": "1/5",
         "accepted": [
@@ -6954,7 +7238,17 @@
       },
       {
         "id": "RATIO-9.03/f14-01.2",
-        "prompt": "Grace can dig over a shamba alone in 6 days. Sarah can dig over the same shamba alone in 30 days.\n(a) Working together, what fraction of the shamba do they dig over in one day?\nAnswer: 1/5\n(b) How many days do they need to dig over the whole shamba together? Type the number only.",
+        "prompt": "Grace can dig over a shamba alone in 6 days. Sarah can dig over the same shamba alone in 30 days.\n(b) How many days do they need to dig over the whole shamba together? Type the number only.",
+        "group": "RATIO-9.03/f14-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Grace can dig over a shamba alone in 6 days. Sarah can dig over the same shamba alone in 30 days.",
+        "earlier": [
+          {
+            "prompt": "(a) Working together, what fraction of the shamba do they dig over in one day?",
+            "answer": "1/5"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -7006,7 +7300,21 @@
       },
       {
         "id": "RATIO-9.03/f14-01.3",
-        "prompt": "Grace can dig over a shamba alone in 6 days. Sarah can dig over the same shamba alone in 30 days.\n(a) Working together, what fraction of the shamba do they dig over in one day?\nAnswer: 1/5\n(b) How many days do they need to dig over the whole shamba together?\nAnswer: 5\n(c) They work together for 2 days and then stop. What fraction of the shamba is still to be dug? Type a fraction in its simplest form, like 3/8.",
+        "prompt": "Grace can dig over a shamba alone in 6 days. Sarah can dig over the same shamba alone in 30 days.\n(c) They work together for 2 days and then stop. What fraction of the shamba is still to be dug? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f14-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Grace can dig over a shamba alone in 6 days. Sarah can dig over the same shamba alone in 30 days.",
+        "earlier": [
+          {
+            "prompt": "(a) Working together, what fraction of the shamba do they dig over in one day?",
+            "answer": "1/5"
+          },
+          {
+            "prompt": "(b) How many days do they need to dig over the whole shamba together?",
+            "answer": "5"
+          }
+        ],
         "context": null,
         "answer": "3/5",
         "accepted": [
@@ -7062,6 +7370,10 @@
       {
         "id": "RATIO-9.03/f15-01.1",
         "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 12 hours. Tap B fills the empty tank on its own in 4 hours.\n(a) What fraction of the tank do the two taps fill in one hour? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 12 hours. Tap B fills the empty tank on its own in 4 hours.",
         "context": null,
         "answer": "1/3",
         "accepted": [
@@ -7109,7 +7421,17 @@
       },
       {
         "id": "RATIO-9.03/f15-01.2",
-        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 12 hours. Tap B fills the empty tank on its own in 4 hours.\n(a) What fraction of the tank do the two taps fill in one hour?\nAnswer: 1/3\n(b) How many hours do the two taps need to fill the empty tank together? Type the number only.",
+        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 12 hours. Tap B fills the empty tank on its own in 4 hours.\n(b) How many hours do the two taps need to fill the empty tank together? Type the number only.",
+        "group": "RATIO-9.03/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 12 hours. Tap B fills the empty tank on its own in 4 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) What fraction of the tank do the two taps fill in one hour?",
+            "answer": "1/3"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -7161,7 +7483,21 @@
       },
       {
         "id": "RATIO-9.03/f15-01.3",
-        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 12 hours. Tap B fills the empty tank on its own in 4 hours.\n(a) What fraction of the tank do the two taps fill in one hour?\nAnswer: 1/3\n(b) How many hours do the two taps need to fill the empty tank together?\nAnswer: 3\n(c) There is also a drain pipe that empties a full tank in 6 hours. Both taps and the drain are open. How many hours does the tank take to fill? Type the number only.",
+        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 12 hours. Tap B fills the empty tank on its own in 4 hours.\n(c) There is also a drain pipe that empties a full tank in 6 hours. Both taps and the drain are open. How many hours does the tank take to fill? Type the number only.",
+        "group": "RATIO-9.03/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 12 hours. Tap B fills the empty tank on its own in 4 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) What fraction of the tank do the two taps fill in one hour?",
+            "answer": "1/3"
+          },
+          {
+            "prompt": "(b) How many hours do the two taps need to fill the empty tank together?",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -7216,6 +7552,10 @@
       {
         "id": "RATIO-9.03/f24-01.1",
         "prompt": "Samuel can dig over a shamba alone in 6 days. Esther can dig over the same shamba alone in 12 days.\n(a) Working together, what fraction of the shamba do they dig over in one day? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f24-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Samuel can dig over a shamba alone in 6 days. Esther can dig over the same shamba alone in 12 days.",
         "context": null,
         "answer": "1/4",
         "accepted": [
@@ -7265,7 +7605,17 @@
       },
       {
         "id": "RATIO-9.03/f24-01.2",
-        "prompt": "Samuel can dig over a shamba alone in 6 days. Esther can dig over the same shamba alone in 12 days.\n(a) Working together, what fraction of the shamba do they dig over in one day?\nAnswer: 1/4\n(b) How many days do they need to dig over the whole shamba together? Type the number only.",
+        "prompt": "Samuel can dig over a shamba alone in 6 days. Esther can dig over the same shamba alone in 12 days.\n(b) How many days do they need to dig over the whole shamba together? Type the number only.",
+        "group": "RATIO-9.03/f24-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Samuel can dig over a shamba alone in 6 days. Esther can dig over the same shamba alone in 12 days.",
+        "earlier": [
+          {
+            "prompt": "(a) Working together, what fraction of the shamba do they dig over in one day?",
+            "answer": "1/4"
+          }
+        ],
         "context": null,
         "answer": "4",
         "accepted": [
@@ -7317,7 +7667,21 @@
       },
       {
         "id": "RATIO-9.03/f24-01.3",
-        "prompt": "Samuel can dig over a shamba alone in 6 days. Esther can dig over the same shamba alone in 12 days.\n(a) Working together, what fraction of the shamba do they dig over in one day?\nAnswer: 1/4\n(b) How many days do they need to dig over the whole shamba together?\nAnswer: 4\n(c) They work together for 2 days and then stop. What fraction of the shamba is still to be dug? Type a fraction in its simplest form, like 3/8.",
+        "prompt": "Samuel can dig over a shamba alone in 6 days. Esther can dig over the same shamba alone in 12 days.\n(c) They work together for 2 days and then stop. What fraction of the shamba is still to be dug? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f24-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Samuel can dig over a shamba alone in 6 days. Esther can dig over the same shamba alone in 12 days.",
+        "earlier": [
+          {
+            "prompt": "(a) Working together, what fraction of the shamba do they dig over in one day?",
+            "answer": "1/4"
+          },
+          {
+            "prompt": "(b) How many days do they need to dig over the whole shamba together?",
+            "answer": "4"
+          }
+        ],
         "context": null,
         "answer": "1/2",
         "accepted": [
@@ -7373,6 +7737,10 @@
       {
         "id": "RATIO-9.03/f25-01.1",
         "prompt": "Faith can dig over a shamba alone in 24 days. Mary can dig over the same shamba alone in 12 days.\n(a) Working together, what fraction of the shamba do they dig over in one day? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f25-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Faith can dig over a shamba alone in 24 days. Mary can dig over the same shamba alone in 12 days.",
         "context": null,
         "answer": "1/8",
         "accepted": [
@@ -7422,7 +7790,17 @@
       },
       {
         "id": "RATIO-9.03/f25-01.2",
-        "prompt": "Faith can dig over a shamba alone in 24 days. Mary can dig over the same shamba alone in 12 days.\n(a) Working together, what fraction of the shamba do they dig over in one day?\nAnswer: 1/8\n(b) How many days do they need to dig over the whole shamba together? Type the number only.",
+        "prompt": "Faith can dig over a shamba alone in 24 days. Mary can dig over the same shamba alone in 12 days.\n(b) How many days do they need to dig over the whole shamba together? Type the number only.",
+        "group": "RATIO-9.03/f25-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Faith can dig over a shamba alone in 24 days. Mary can dig over the same shamba alone in 12 days.",
+        "earlier": [
+          {
+            "prompt": "(a) Working together, what fraction of the shamba do they dig over in one day?",
+            "answer": "1/8"
+          }
+        ],
         "context": null,
         "answer": "8",
         "accepted": [
@@ -7474,7 +7852,21 @@
       },
       {
         "id": "RATIO-9.03/f25-01.3",
-        "prompt": "Faith can dig over a shamba alone in 24 days. Mary can dig over the same shamba alone in 12 days.\n(a) Working together, what fraction of the shamba do they dig over in one day?\nAnswer: 1/8\n(b) How many days do they need to dig over the whole shamba together?\nAnswer: 8\n(c) They work together for 2 days and then stop. What fraction of the shamba is still to be dug? Type a fraction in its simplest form, like 3/8.",
+        "prompt": "Faith can dig over a shamba alone in 24 days. Mary can dig over the same shamba alone in 12 days.\n(c) They work together for 2 days and then stop. What fraction of the shamba is still to be dug? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f25-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Faith can dig over a shamba alone in 24 days. Mary can dig over the same shamba alone in 12 days.",
+        "earlier": [
+          {
+            "prompt": "(a) Working together, what fraction of the shamba do they dig over in one day?",
+            "answer": "1/8"
+          },
+          {
+            "prompt": "(b) How many days do they need to dig over the whole shamba together?",
+            "answer": "8"
+          }
+        ],
         "context": null,
         "answer": "3/4",
         "accepted": [
@@ -7530,6 +7922,10 @@
       {
         "id": "RATIO-9.03/f28-01.1",
         "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 16 hours, the second needs 48 hours and the third needs 24 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f28-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 16 hours, the second needs 48 hours and the third needs 24 hours.",
         "context": null,
         "answer": "1/8",
         "accepted": [
@@ -7580,7 +7976,17 @@
       },
       {
         "id": "RATIO-9.03/f28-01.2",
-        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 16 hours, the second needs 48 hours and the third needs 24 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour?\nAnswer: 1/8\n(b) How many hours do the three robots need for the whole wall? Type the number only.",
+        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 16 hours, the second needs 48 hours and the third needs 24 hours.\n(b) How many hours do the three robots need for the whole wall? Type the number only.",
+        "group": "RATIO-9.03/f28-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 16 hours, the second needs 48 hours and the third needs 24 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) With all three robots working, what fraction of the wall is built in one hour?",
+            "answer": "1/8"
+          }
+        ],
         "context": null,
         "answer": "8",
         "accepted": [
@@ -7633,7 +8039,21 @@
       },
       {
         "id": "RATIO-9.03/f28-01.3",
-        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 16 hours, the second needs 48 hours and the third needs 24 hours.\n(a) With all three robots working, what fraction of the wall is built in one hour?\nAnswer: 1/8\n(b) How many hours do the three robots need for the whole wall?\nAnswer: 8\n(c) The wall that has to be built is only half the usual size. How many hours do the three robots need for it? Type the number only.",
+        "prompt": "A workshop has three robots that build a brick wall. Alone, the first robot needs 16 hours, the second needs 48 hours and the third needs 24 hours.\n(c) The wall that has to be built is only half the usual size. How many hours do the three robots need for it? Type the number only.",
+        "group": "RATIO-9.03/f28-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 16 hours, the second needs 48 hours and the third needs 24 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) With all three robots working, what fraction of the wall is built in one hour?",
+            "answer": "1/8"
+          },
+          {
+            "prompt": "(b) How many hours do the three robots need for the whole wall?",
+            "answer": "8"
+          }
+        ],
         "context": null,
         "answer": "4",
         "accepted": [
@@ -7680,6 +8100,10 @@
       {
         "id": "RATIO-9.03/f29-01.1",
         "prompt": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 20 days and the third needs 20 days.\n(a) If all three work together, what fraction of a mat do they weave in one day? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f29-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 20 days and the third needs 20 days.",
         "context": null,
         "answer": "1/5",
         "accepted": [
@@ -7730,7 +8154,17 @@
       },
       {
         "id": "RATIO-9.03/f29-01.2",
-        "prompt": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 20 days and the third needs 20 days.\n(a) If all three work together, what fraction of a mat do they weave in one day?\nAnswer: 1/5\n(b) How many days do all three need for one mat? Type the number only.",
+        "prompt": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 20 days and the third needs 20 days.\n(b) How many days do all three need for one mat? Type the number only.",
+        "group": "RATIO-9.03/f29-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 20 days and the third needs 20 days.",
+        "earlier": [
+          {
+            "prompt": "(a) If all three work together, what fraction of a mat do they weave in one day?",
+            "answer": "1/5"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -7783,7 +8217,21 @@
       },
       {
         "id": "RATIO-9.03/f29-01.3",
-        "prompt": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 20 days and the third needs 20 days.\n(a) If all three work together, what fraction of a mat do they weave in one day?\nAnswer: 1/5\n(b) How many days do all three need for one mat?\nAnswer: 5\n(c) The weaver who needs 10 days falls sick, so only the other two work. How many days do those two need for one mat? Type the number only.",
+        "prompt": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 20 days and the third needs 20 days.\n(c) The weaver who needs 10 days falls sick, so only the other two work. How many days do those two need for one mat? Type the number only.",
+        "group": "RATIO-9.03/f29-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 20 days and the third needs 20 days.",
+        "earlier": [
+          {
+            "prompt": "(a) If all three work together, what fraction of a mat do they weave in one day?",
+            "answer": "1/5"
+          },
+          {
+            "prompt": "(b) How many days do all three need for one mat?",
+            "answer": "5"
+          }
+        ],
         "context": null,
         "answer": "10",
         "accepted": [
@@ -7839,6 +8287,10 @@
       {
         "id": "RATIO-9.03/f33-01.1",
         "prompt": "Anna can dig over a shamba alone in 42 days. Sarah can dig over the same shamba alone in 7 days.\n(a) Working together, what fraction of the shamba do they dig over in one day? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f33-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Anna can dig over a shamba alone in 42 days. Sarah can dig over the same shamba alone in 7 days.",
         "context": null,
         "answer": "1/6",
         "accepted": [
@@ -7886,7 +8338,17 @@
       },
       {
         "id": "RATIO-9.03/f33-01.2",
-        "prompt": "Anna can dig over a shamba alone in 42 days. Sarah can dig over the same shamba alone in 7 days.\n(a) Working together, what fraction of the shamba do they dig over in one day?\nAnswer: 1/6\n(b) How many days do they need to dig over the whole shamba together? Type the number only.",
+        "prompt": "Anna can dig over a shamba alone in 42 days. Sarah can dig over the same shamba alone in 7 days.\n(b) How many days do they need to dig over the whole shamba together? Type the number only.",
+        "group": "RATIO-9.03/f33-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Anna can dig over a shamba alone in 42 days. Sarah can dig over the same shamba alone in 7 days.",
+        "earlier": [
+          {
+            "prompt": "(a) Working together, what fraction of the shamba do they dig over in one day?",
+            "answer": "1/6"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -7938,7 +8400,21 @@
       },
       {
         "id": "RATIO-9.03/f33-01.3",
-        "prompt": "Anna can dig over a shamba alone in 42 days. Sarah can dig over the same shamba alone in 7 days.\n(a) Working together, what fraction of the shamba do they dig over in one day?\nAnswer: 1/6\n(b) How many days do they need to dig over the whole shamba together?\nAnswer: 6\n(c) They work together for 2 days and then stop. What fraction of the shamba is still to be dug? Type a fraction in its simplest form, like 3/8.",
+        "prompt": "Anna can dig over a shamba alone in 42 days. Sarah can dig over the same shamba alone in 7 days.\n(c) They work together for 2 days and then stop. What fraction of the shamba is still to be dug? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f33-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Anna can dig over a shamba alone in 42 days. Sarah can dig over the same shamba alone in 7 days.",
+        "earlier": [
+          {
+            "prompt": "(a) Working together, what fraction of the shamba do they dig over in one day?",
+            "answer": "1/6"
+          },
+          {
+            "prompt": "(b) How many days do they need to dig over the whole shamba together?",
+            "answer": "6"
+          }
+        ],
         "context": null,
         "answer": "2/3",
         "accepted": [
@@ -7992,6 +8468,10 @@
       {
         "id": "RATIO-9.03/f34-01.1",
         "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 40 hours. Tap B fills the empty tank on its own in 10 hours.\n(a) What fraction of the tank do the two taps fill in one hour? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f34-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 40 hours. Tap B fills the empty tank on its own in 10 hours.",
         "context": null,
         "answer": "1/8",
         "accepted": [
@@ -8041,7 +8521,17 @@
       },
       {
         "id": "RATIO-9.03/f34-01.2",
-        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 40 hours. Tap B fills the empty tank on its own in 10 hours.\n(a) What fraction of the tank do the two taps fill in one hour?\nAnswer: 1/8\n(b) How many hours do the two taps need to fill the empty tank together? Type the number only.",
+        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 40 hours. Tap B fills the empty tank on its own in 10 hours.\n(b) How many hours do the two taps need to fill the empty tank together? Type the number only.",
+        "group": "RATIO-9.03/f34-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 40 hours. Tap B fills the empty tank on its own in 10 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) What fraction of the tank do the two taps fill in one hour?",
+            "answer": "1/8"
+          }
+        ],
         "context": null,
         "answer": "8",
         "accepted": [
@@ -8093,7 +8583,21 @@
       },
       {
         "id": "RATIO-9.03/f34-01.3",
-        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 40 hours. Tap B fills the empty tank on its own in 10 hours.\n(a) What fraction of the tank do the two taps fill in one hour?\nAnswer: 1/8\n(b) How many hours do the two taps need to fill the empty tank together?\nAnswer: 8\n(c) There is also a drain pipe that empties a full tank in 16 hours. Both taps and the drain are open. How many hours does the tank take to fill? Type the number only.",
+        "prompt": "A water tank has two taps. Tap A fills the empty tank on its own in 40 hours. Tap B fills the empty tank on its own in 10 hours.\n(c) There is also a drain pipe that empties a full tank in 16 hours. Both taps and the drain are open. How many hours does the tank take to fill? Type the number only.",
+        "group": "RATIO-9.03/f34-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 40 hours. Tap B fills the empty tank on its own in 10 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) What fraction of the tank do the two taps fill in one hour?",
+            "answer": "1/8"
+          },
+          {
+            "prompt": "(b) How many hours do the two taps need to fill the empty tank together?",
+            "answer": "8"
+          }
+        ],
         "context": null,
         "answer": "16",
         "accepted": [
@@ -8148,6 +8652,10 @@
       {
         "id": "RATIO-9.03/f35-01.1",
         "prompt": "Three weavers work on mats. Alone, the first weaver needs 25 days for a mat, the second needs 100 days and the third needs 20 days.\n(a) If all three work together, what fraction of a mat do they weave in one day? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f35-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 25 days for a mat, the second needs 100 days and the third needs 20 days.",
         "context": null,
         "answer": "1/10",
         "accepted": [
@@ -8198,7 +8706,17 @@
       },
       {
         "id": "RATIO-9.03/f35-01.2",
-        "prompt": "Three weavers work on mats. Alone, the first weaver needs 25 days for a mat, the second needs 100 days and the third needs 20 days.\n(a) If all three work together, what fraction of a mat do they weave in one day?\nAnswer: 1/10\n(b) How many days do all three need for one mat? Type the number only.",
+        "prompt": "Three weavers work on mats. Alone, the first weaver needs 25 days for a mat, the second needs 100 days and the third needs 20 days.\n(b) How many days do all three need for one mat? Type the number only.",
+        "group": "RATIO-9.03/f35-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 25 days for a mat, the second needs 100 days and the third needs 20 days.",
+        "earlier": [
+          {
+            "prompt": "(a) If all three work together, what fraction of a mat do they weave in one day?",
+            "answer": "1/10"
+          }
+        ],
         "context": null,
         "answer": "10",
         "accepted": [
@@ -8251,7 +8769,21 @@
       },
       {
         "id": "RATIO-9.03/f35-01.3",
-        "prompt": "Three weavers work on mats. Alone, the first weaver needs 25 days for a mat, the second needs 100 days and the third needs 20 days.\n(a) If all three work together, what fraction of a mat do they weave in one day?\nAnswer: 1/10\n(b) How many days do all three need for one mat?\nAnswer: 10\n(c) The weaver who needs 20 days falls sick, so only the other two work. How many days do those two need for one mat? Type the number only.",
+        "prompt": "Three weavers work on mats. Alone, the first weaver needs 25 days for a mat, the second needs 100 days and the third needs 20 days.\n(c) The weaver who needs 20 days falls sick, so only the other two work. How many days do those two need for one mat? Type the number only.",
+        "group": "RATIO-9.03/f35-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 25 days for a mat, the second needs 100 days and the third needs 20 days.",
+        "earlier": [
+          {
+            "prompt": "(a) If all three work together, what fraction of a mat do they weave in one day?",
+            "answer": "1/10"
+          },
+          {
+            "prompt": "(b) How many days do all three need for one mat?",
+            "answer": "10"
+          }
+        ],
         "context": null,
         "answer": "20",
         "accepted": [
@@ -8307,6 +8839,10 @@
       {
         "id": "RATIO-9.03/f36-01.1",
         "prompt": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 15 days and the third needs 30 days.\n(a) If all three work together, what fraction of a mat do they weave in one day? Type a fraction in its simplest form, like 3/8.",
+        "group": "RATIO-9.03/f36-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 15 days and the third needs 30 days.",
         "context": null,
         "answer": "1/5",
         "accepted": [
@@ -8357,7 +8893,17 @@
       },
       {
         "id": "RATIO-9.03/f36-01.2",
-        "prompt": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 15 days and the third needs 30 days.\n(a) If all three work together, what fraction of a mat do they weave in one day?\nAnswer: 1/5\n(b) How many days do all three need for one mat? Type the number only.",
+        "prompt": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 15 days and the third needs 30 days.\n(b) How many days do all three need for one mat? Type the number only.",
+        "group": "RATIO-9.03/f36-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 15 days and the third needs 30 days.",
+        "earlier": [
+          {
+            "prompt": "(a) If all three work together, what fraction of a mat do they weave in one day?",
+            "answer": "1/5"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -8410,7 +8956,21 @@
       },
       {
         "id": "RATIO-9.03/f36-01.3",
-        "prompt": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 15 days and the third needs 30 days.\n(a) If all three work together, what fraction of a mat do they weave in one day?\nAnswer: 1/5\n(b) How many days do all three need for one mat?\nAnswer: 5\n(c) The weaver who needs 10 days falls sick, so only the other two work. How many days do those two need for one mat? Type the number only.",
+        "prompt": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 15 days and the third needs 30 days.\n(c) The weaver who needs 10 days falls sick, so only the other two work. How many days do those two need for one mat? Type the number only.",
+        "group": "RATIO-9.03/f36-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Three weavers work on mats. Alone, the first weaver needs 10 days for a mat, the second needs 15 days and the third needs 30 days.",
+        "earlier": [
+          {
+            "prompt": "(a) If all three work together, what fraction of a mat do they weave in one day?",
+            "answer": "1/5"
+          },
+          {
+            "prompt": "(b) How many days do all three need for one mat?",
+            "answer": "5"
+          }
+        ],
         "context": null,
         "answer": "10",
         "accepted": [
@@ -8464,6 +9024,11 @@
         ]
       }
     ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": []
   },
   "keys": [
     "fraction"

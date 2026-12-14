@@ -2173,6 +2173,9 @@
       {
         "id": "DEC-8.03/f7-01.1",
         "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f7-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "7/9",
         "accepted": [
@@ -2219,7 +2222,16 @@
       },
       {
         "id": "DEC-8.03/f7-01.2",
-        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.\nAnswer: 7/9\n(b) Now write 0.(21) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(21) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f7-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+            "answer": "7/9"
+          }
+        ],
         "context": null,
         "answer": "7/33",
         "accepted": [
@@ -2317,7 +2329,16 @@
       },
       {
         "id": "DEC-8.03/f9-01.2",
-        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.\nAnswer: 7/9\n(b) Now write 0.(42) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(42) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f9-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+            "answer": "7/9"
+          }
+        ],
         "context": null,
         "answer": "14/33",
         "accepted": [
@@ -2748,7 +2769,16 @@
       },
       {
         "id": "DEC-8.03/f23-01.2",
-        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.\nAnswer: 7/9\n(b) Now write 0.(45) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(45) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f23-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+            "answer": "7/9"
+          }
+        ],
         "context": null,
         "answer": "5/11",
         "accepted": [
@@ -3182,6 +3212,9 @@
       {
         "id": "DEC-8.03/f35-01.1",
         "prompt": "(a) Write 0.(4) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f35-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "4/9",
         "accepted": [
@@ -3228,7 +3261,16 @@
       },
       {
         "id": "DEC-8.03/f35-01.2",
-        "prompt": "(a) Write 0.(4) as a fraction in its simplest form.\nAnswer: 4/9\n(b) Now write 0.(63) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(63) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f35-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(4) as a fraction in its simplest form.",
+            "answer": "4/9"
+          }
+        ],
         "context": null,
         "answer": "7/11",
         "accepted": [
@@ -3616,6 +3658,9 @@
       {
         "id": "DEC-8.03/f50-01.1",
         "prompt": "(a) Write 0.(2) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f50-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2/9",
         "accepted": [
@@ -3662,7 +3707,16 @@
       },
       {
         "id": "DEC-8.03/f50-01.2",
-        "prompt": "(a) Write 0.(2) as a fraction in its simplest form.\nAnswer: 2/9\n(b) Now write 0.(81) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(81) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f50-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(2) as a fraction in its simplest form.",
+            "answer": "2/9"
+          }
+        ],
         "context": null,
         "answer": "9/11",
         "accepted": [
@@ -3711,7 +3765,16 @@
       },
       {
         "id": "DEC-8.03/f51-01.2",
-        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.\nAnswer: 7/9\n(b) Now write 0.(81) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(81) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f51-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+            "answer": "7/9"
+          }
+        ],
         "context": null,
         "answer": "9/11",
         "accepted": [
@@ -3760,7 +3823,16 @@
       },
       {
         "id": "DEC-8.03/f52-01.2",
-        "prompt": "(a) Write 0.(2) as a fraction in its simplest form.\nAnswer: 2/9\n(b) Now write 0.(27) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(27) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f52-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(2) as a fraction in its simplest form.",
+            "answer": "2/9"
+          }
+        ],
         "context": null,
         "answer": "3/11",
         "accepted": [
@@ -3953,7 +4025,16 @@
       },
       {
         "id": "DEC-8.03/f57-01.2",
-        "prompt": "(a) Write 0.(4) as a fraction in its simplest form.\nAnswer: 4/9\n(b) Now write 0.(51) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(51) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f57-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(4) as a fraction in its simplest form.",
+            "answer": "4/9"
+          }
+        ],
         "context": null,
         "answer": "17/33",
         "accepted": [
@@ -4002,7 +4083,16 @@
       },
       {
         "id": "DEC-8.03/f59-01.2",
-        "prompt": "(a) Write 0.(4) as a fraction in its simplest form.\nAnswer: 4/9\n(b) Now write 0.(09) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(09) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f59-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(4) as a fraction in its simplest form.",
+            "answer": "4/9"
+          }
+        ],
         "context": null,
         "answer": "1/11",
         "accepted": [
@@ -4100,7 +4190,16 @@
       },
       {
         "id": "DEC-8.03/f63-01.2",
-        "prompt": "(a) Write 0.(2) as a fraction in its simplest form.\nAnswer: 2/9\n(b) Now write 0.(42) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(42) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f63-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(2) as a fraction in its simplest form.",
+            "answer": "2/9"
+          }
+        ],
         "context": null,
         "answer": "14/33",
         "accepted": [
@@ -4149,7 +4248,16 @@
       },
       {
         "id": "DEC-8.03/f64-01.2",
-        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.\nAnswer: 7/9\n(b) Now write 0.(48) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(48) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f64-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+            "answer": "7/9"
+          }
+        ],
         "context": null,
         "answer": "16/33",
         "accepted": [
@@ -4536,7 +4644,16 @@
       },
       {
         "id": "DEC-8.03/f88-01.2",
-        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.\nAnswer: 7/9\n(b) Now write 0.(27) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(27) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f88-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+            "answer": "7/9"
+          }
+        ],
         "context": null,
         "answer": "3/11",
         "accepted": [
@@ -4585,7 +4702,16 @@
       },
       {
         "id": "DEC-8.03/f91-01.2",
-        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.\nAnswer: 7/9\n(b) Now write 0.(30) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(30) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f91-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+            "answer": "7/9"
+          }
+        ],
         "context": null,
         "answer": "10/33",
         "accepted": [
@@ -4634,7 +4760,16 @@
       },
       {
         "id": "DEC-8.03/f93-01.2",
-        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.\nAnswer: 7/9\n(b) Now write 0.(18) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(18) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f93-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+            "answer": "7/9"
+          }
+        ],
         "context": null,
         "answer": "2/11",
         "accepted": [
@@ -4683,7 +4818,16 @@
       },
       {
         "id": "DEC-8.03/f98-01.2",
-        "prompt": "(a) Write 0.(2) as a fraction in its simplest form.\nAnswer: 2/9\n(b) Now write 0.(84) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(84) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f98-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(2) as a fraction in its simplest form.",
+            "answer": "2/9"
+          }
+        ],
         "context": null,
         "answer": "28/33",
         "accepted": [
@@ -4732,7 +4876,16 @@
       },
       {
         "id": "DEC-8.03/f99-01.2",
-        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.\nAnswer: 7/9\n(b) Now write 0.(24) as a fraction in its simplest form.",
+        "prompt": "(b) Now write 0.(24) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f99-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+            "answer": "7/9"
+          }
+        ],
         "context": null,
         "answer": "8/33",
         "accepted": [
@@ -4784,6 +4937,9 @@
       {
         "id": "DEC-8.03/f1-01.1",
         "prompt": "(a) Write 1.(12) as an improper fraction.",
+        "group": "DEC-8.03/f1-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "37/33",
         "accepted": [
@@ -4831,7 +4987,16 @@
       },
       {
         "id": "DEC-8.03/f1-01.2",
-        "prompt": "(a) Write 1.(12) as an improper fraction.\nAnswer: 37/33\n(b) Write 3.(42) as an improper fraction.",
+        "prompt": "(b) Write 3.(42) as an improper fraction.",
+        "group": "DEC-8.03/f1-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 1.(12) as an improper fraction.",
+            "answer": "37/33"
+          }
+        ],
         "context": null,
         "answer": "113/33",
         "accepted": [
@@ -4882,6 +5047,9 @@
       {
         "id": "DEC-8.03/f2-01.1",
         "prompt": "(a) Write 2.(45) as an improper fraction.",
+        "group": "DEC-8.03/f2-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "27/11",
         "accepted": [
@@ -4929,7 +5097,16 @@
       },
       {
         "id": "DEC-8.03/f2-01.2",
-        "prompt": "(a) Write 2.(45) as an improper fraction.\nAnswer: 27/11\n(b) Write 2.(15) as an improper fraction.",
+        "prompt": "(b) Write 2.(15) as an improper fraction.",
+        "group": "DEC-8.03/f2-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 2.(45) as an improper fraction.",
+            "answer": "27/11"
+          }
+        ],
         "context": null,
         "answer": "71/33",
         "accepted": [
@@ -4980,6 +5157,9 @@
       {
         "id": "DEC-8.03/f3-01.1",
         "prompt": "(a) Write 0.(5) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f3-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "5/9",
         "accepted": [
@@ -5026,7 +5206,16 @@
       },
       {
         "id": "DEC-8.03/f3-01.2",
-        "prompt": "(a) Write 0.(5) as a fraction in its simplest form.\nAnswer: 5/9\n(b) Hence write 0.0(5) as a fraction.",
+        "prompt": "(b) Hence write 0.0(5) as a fraction.",
+        "group": "DEC-8.03/f3-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(5) as a fraction in its simplest form.",
+            "answer": "5/9"
+          }
+        ],
         "context": null,
         "answer": "1/18",
         "accepted": [
@@ -5075,7 +5264,20 @@
       },
       {
         "id": "DEC-8.03/f3-01.3",
-        "prompt": "(a) Write 0.(5) as a fraction in its simplest form.\nAnswer: 5/9\n(b) Hence write 0.0(5) as a fraction.\nAnswer: 1/18\n(c) Hence write 0.1(5) as a fraction in its simplest form.",
+        "prompt": "(c) Hence write 0.1(5) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f3-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(5) as a fraction in its simplest form.",
+            "answer": "5/9"
+          },
+          {
+            "prompt": "(b) Hence write 0.0(5) as a fraction.",
+            "answer": "1/18"
+          }
+        ],
         "context": null,
         "answer": "7/45",
         "accepted": [
@@ -5127,6 +5329,10 @@
       {
         "id": "DEC-8.03/f4-01.1",
         "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.27, 0.2727, ...\n(a) Write 0.(27) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.27, 0.2727, ...",
         "context": "laps",
         "answer": "3/11",
         "accepted": [
@@ -5175,7 +5381,17 @@
       },
       {
         "id": "DEC-8.03/f4-01.2",
-        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.27, 0.2727, ...\n(a) Write 0.(27) as a fraction in its simplest form.\nAnswer: 3/11\n(b) On the next lap Baraka has covered 0.2 of a lap and then the 7 repeats from there, giving 0.2(7). Write 0.2(7) as a fraction in its simplest form.",
+        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.27, 0.2727, ...\n(b) On the next lap Baraka has covered 0.2 of a lap and then the 7 repeats from there, giving 0.2(7). Write 0.2(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.27, 0.2727, ...",
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(27) as a fraction in its simplest form.",
+            "answer": "3/11"
+          }
+        ],
         "context": "laps",
         "answer": "5/18",
         "accepted": [
@@ -5231,6 +5447,9 @@
       {
         "id": "DEC-8.03/f5-01.1",
         "prompt": "(a) Write 0.2(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f5-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "5/18",
         "accepted": [
@@ -5277,7 +5496,16 @@
       },
       {
         "id": "DEC-8.03/f5-01.2",
-        "prompt": "(a) Write 0.2(7) as a fraction in its simplest form.\nAnswer: 5/18\n(b) Write 0.2(36) as a fraction in its simplest form.",
+        "prompt": "(b) Write 0.2(36) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f5-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.2(7) as a fraction in its simplest form.",
+            "answer": "5/18"
+          }
+        ],
         "context": null,
         "answer": "13/55",
         "accepted": [
@@ -5327,6 +5555,9 @@
       {
         "id": "DEC-8.03/f6-01.1",
         "prompt": "(a) Write 0.1(6) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f6-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1/6",
         "accepted": [
@@ -5373,7 +5604,16 @@
       },
       {
         "id": "DEC-8.03/f6-01.2",
-        "prompt": "(a) Write 0.1(6) as a fraction in its simplest form.\nAnswer: 1/6\n(b) Write 0.1(09) as a fraction in its simplest form.",
+        "prompt": "(b) Write 0.1(09) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f6-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.1(6) as a fraction in its simplest form.",
+            "answer": "1/6"
+          }
+        ],
         "context": null,
         "answer": "6/55",
         "accepted": [
@@ -5423,6 +5663,9 @@
       {
         "id": "DEC-8.03/f7-01.1",
         "prompt": "(a) Write 1.(63) as an improper fraction.",
+        "group": "DEC-8.03/f7-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "18/11",
         "accepted": [
@@ -5470,7 +5713,16 @@
       },
       {
         "id": "DEC-8.03/f7-01.2",
-        "prompt": "(a) Write 1.(63) as an improper fraction.\nAnswer: 18/11\n(b) Write 3.(57) as an improper fraction.",
+        "prompt": "(b) Write 3.(57) as an improper fraction.",
+        "group": "DEC-8.03/f7-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 1.(63) as an improper fraction.",
+            "answer": "18/11"
+          }
+        ],
         "context": null,
         "answer": "118/33",
         "accepted": [
@@ -5521,6 +5773,10 @@
       {
         "id": "DEC-8.03/f8-01.1",
         "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.18, 0.1818, ...\n(a) Write 0.(18) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.18, 0.1818, ...",
         "context": "laps",
         "answer": "2/11",
         "accepted": [
@@ -5569,7 +5825,17 @@
       },
       {
         "id": "DEC-8.03/f8-01.2",
-        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.18, 0.1818, ...\n(a) Write 0.(18) as a fraction in its simplest form.\nAnswer: 2/11\n(b) On the next lap Baraka has covered 0.1 of a lap and then the 8 repeats from there, giving 0.1(8). Write 0.1(8) as a fraction in its simplest form.",
+        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.18, 0.1818, ...\n(b) On the next lap Baraka has covered 0.1 of a lap and then the 8 repeats from there, giving 0.1(8). Write 0.1(8) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.18, 0.1818, ...",
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(18) as a fraction in its simplest form.",
+            "answer": "2/11"
+          }
+        ],
         "context": "laps",
         "answer": "17/90",
         "accepted": [
@@ -5625,6 +5891,9 @@
       {
         "id": "DEC-8.03/f12-01.1",
         "prompt": "(a) Write 0.(4) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f12-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "4/9",
         "accepted": [
@@ -5671,7 +5940,16 @@
       },
       {
         "id": "DEC-8.03/f12-01.2",
-        "prompt": "(a) Write 0.(4) as a fraction in its simplest form.\nAnswer: 4/9\n(b) Hence write 0.0(4) as a fraction.",
+        "prompt": "(b) Hence write 0.0(4) as a fraction.",
+        "group": "DEC-8.03/f12-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(4) as a fraction in its simplest form.",
+            "answer": "4/9"
+          }
+        ],
         "context": null,
         "answer": "2/45",
         "accepted": [
@@ -5720,7 +5998,20 @@
       },
       {
         "id": "DEC-8.03/f12-01.3",
-        "prompt": "(a) Write 0.(4) as a fraction in its simplest form.\nAnswer: 4/9\n(b) Hence write 0.0(4) as a fraction.\nAnswer: 2/45\n(c) Hence write 0.1(4) as a fraction in its simplest form.",
+        "prompt": "(c) Hence write 0.1(4) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f12-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(4) as a fraction in its simplest form.",
+            "answer": "4/9"
+          },
+          {
+            "prompt": "(b) Hence write 0.0(4) as a fraction.",
+            "answer": "2/45"
+          }
+        ],
         "context": null,
         "answer": "13/90",
         "accepted": [
@@ -5772,6 +6063,9 @@
       {
         "id": "DEC-8.03/f14-01.1",
         "prompt": "(a) Write 0.4(5) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f14-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "41/90",
         "accepted": [
@@ -5818,7 +6112,16 @@
       },
       {
         "id": "DEC-8.03/f14-01.2",
-        "prompt": "(a) Write 0.4(5) as a fraction in its simplest form.\nAnswer: 41/90\n(b) Write 0.1(45) as a fraction in its simplest form.",
+        "prompt": "(b) Write 0.1(45) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f14-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.4(5) as a fraction in its simplest form.",
+            "answer": "41/90"
+          }
+        ],
         "context": null,
         "answer": "8/55",
         "accepted": [
@@ -5868,6 +6171,9 @@
       {
         "id": "DEC-8.03/f15-01.1",
         "prompt": "(a) Write 0.6(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f15-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "61/90",
         "accepted": [
@@ -5914,7 +6220,16 @@
       },
       {
         "id": "DEC-8.03/f15-01.2",
-        "prompt": "(a) Write 0.6(7) as a fraction in its simplest form.\nAnswer: 61/90\n(b) Write 0.1(09) as a fraction in its simplest form.",
+        "prompt": "(b) Write 0.1(09) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f15-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.6(7) as a fraction in its simplest form.",
+            "answer": "61/90"
+          }
+        ],
         "context": null,
         "answer": "6/55",
         "accepted": [
@@ -5964,6 +6279,9 @@
       {
         "id": "DEC-8.03/f16-01.1",
         "prompt": "(a) Write 1.(90) as an improper fraction.",
+        "group": "DEC-8.03/f16-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "21/11",
         "accepted": [
@@ -6011,7 +6329,16 @@
       },
       {
         "id": "DEC-8.03/f16-01.2",
-        "prompt": "(a) Write 1.(90) as an improper fraction.\nAnswer: 21/11\n(b) Write 3.(36) as an improper fraction.",
+        "prompt": "(b) Write 3.(36) as an improper fraction.",
+        "group": "DEC-8.03/f16-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 1.(90) as an improper fraction.",
+            "answer": "21/11"
+          }
+        ],
         "context": null,
         "answer": "37/11",
         "accepted": [
@@ -6062,6 +6389,9 @@
       {
         "id": "DEC-8.03/f17-01.1",
         "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f17-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "7/9",
         "accepted": [
@@ -6108,7 +6438,16 @@
       },
       {
         "id": "DEC-8.03/f17-01.2",
-        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.\nAnswer: 7/9\n(b) Hence write 0.0(7) as a fraction.",
+        "prompt": "(b) Hence write 0.0(7) as a fraction.",
+        "group": "DEC-8.03/f17-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+            "answer": "7/9"
+          }
+        ],
         "context": null,
         "answer": "7/90",
         "accepted": [
@@ -6157,7 +6496,20 @@
       },
       {
         "id": "DEC-8.03/f17-01.3",
-        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.\nAnswer: 7/9\n(b) Hence write 0.0(7) as a fraction.\nAnswer: 7/90\n(c) Hence write 0.1(7) as a fraction in its simplest form.",
+        "prompt": "(c) Hence write 0.1(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f17-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+            "answer": "7/9"
+          },
+          {
+            "prompt": "(b) Hence write 0.0(7) as a fraction.",
+            "answer": "7/90"
+          }
+        ],
         "context": null,
         "answer": "8/45",
         "accepted": [
@@ -6209,6 +6561,10 @@
       {
         "id": "DEC-8.03/f18-01.1",
         "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.45, 0.4545, ...\n(a) Write 0.(45) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.45, 0.4545, ...",
         "context": "laps",
         "answer": "5/11",
         "accepted": [
@@ -6257,7 +6613,17 @@
       },
       {
         "id": "DEC-8.03/f18-01.2",
-        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.45, 0.4545, ...\n(a) Write 0.(45) as a fraction in its simplest form.\nAnswer: 5/11\n(b) On the next lap Baraka has covered 0.4 of a lap and then the 5 repeats from there, giving 0.4(5). Write 0.4(5) as a fraction in its simplest form.",
+        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.45, 0.4545, ...\n(b) On the next lap Baraka has covered 0.4 of a lap and then the 5 repeats from there, giving 0.4(5). Write 0.4(5) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.45, 0.4545, ...",
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(45) as a fraction in its simplest form.",
+            "answer": "5/11"
+          }
+        ],
         "context": "laps",
         "answer": "41/90",
         "accepted": [
@@ -6312,7 +6678,16 @@
       },
       {
         "id": "DEC-8.03/f23-01.2",
-        "prompt": "(a) Write 0.1(6) as a fraction in its simplest form.\nAnswer: 1/6\n(b) Write 0.5(18) as a fraction in its simplest form.",
+        "prompt": "(b) Write 0.5(18) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f23-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.1(6) as a fraction in its simplest form.",
+            "answer": "1/6"
+          }
+        ],
         "context": null,
         "answer": "57/110",
         "accepted": [
@@ -6362,6 +6737,10 @@
       {
         "id": "DEC-8.03/f25-01.1",
         "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.36, 0.3636, ...\n(a) Write 0.(36) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.36, 0.3636, ...",
         "context": "laps",
         "answer": "4/11",
         "accepted": [
@@ -6410,7 +6789,17 @@
       },
       {
         "id": "DEC-8.03/f25-01.2",
-        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.36, 0.3636, ...\n(a) Write 0.(36) as a fraction in its simplest form.\nAnswer: 4/11\n(b) On the next lap Baraka has covered 0.3 of a lap and then the 6 repeats from there, giving 0.3(6). Write 0.3(6) as a fraction in its simplest form.",
+        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.36, 0.3636, ...\n(b) On the next lap Baraka has covered 0.3 of a lap and then the 6 repeats from there, giving 0.3(6). Write 0.3(6) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.36, 0.3636, ...",
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(36) as a fraction in its simplest form.",
+            "answer": "4/11"
+          }
+        ],
         "context": "laps",
         "answer": "11/30",
         "accepted": [
@@ -6466,6 +6855,9 @@
       {
         "id": "DEC-8.03/f26-01.1",
         "prompt": "(a) Write 1.(09) as an improper fraction.",
+        "group": "DEC-8.03/f26-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "12/11",
         "accepted": [
@@ -6513,7 +6905,16 @@
       },
       {
         "id": "DEC-8.03/f26-01.2",
-        "prompt": "(a) Write 1.(09) as an improper fraction.\nAnswer: 12/11\n(b) Write 2.(48) as an improper fraction.",
+        "prompt": "(b) Write 2.(48) as an improper fraction.",
+        "group": "DEC-8.03/f26-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 1.(09) as an improper fraction.",
+            "answer": "12/11"
+          }
+        ],
         "context": null,
         "answer": "82/33",
         "accepted": [
@@ -6563,7 +6964,16 @@
       },
       {
         "id": "DEC-8.03/f27-01.2",
-        "prompt": "(a) Write 0.6(7) as a fraction in its simplest form.\nAnswer: 61/90\n(b) Write 0.2(36) as a fraction in its simplest form.",
+        "prompt": "(b) Write 0.2(36) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f27-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.6(7) as a fraction in its simplest form.",
+            "answer": "61/90"
+          }
+        ],
         "context": null,
         "answer": "13/55",
         "accepted": [
@@ -6613,6 +7023,9 @@
       {
         "id": "DEC-8.03/f28-01.1",
         "prompt": "(a) Write 2.(54) as an improper fraction.",
+        "group": "DEC-8.03/f28-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "28/11",
         "accepted": [
@@ -6660,7 +7073,16 @@
       },
       {
         "id": "DEC-8.03/f28-01.2",
-        "prompt": "(a) Write 2.(54) as an improper fraction.\nAnswer: 28/11\n(b) Write 3.(84) as an improper fraction.",
+        "prompt": "(b) Write 3.(84) as an improper fraction.",
+        "group": "DEC-8.03/f28-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 2.(54) as an improper fraction.",
+            "answer": "28/11"
+          }
+        ],
         "context": null,
         "answer": "127/33",
         "accepted": [
@@ -6710,7 +7132,16 @@
       },
       {
         "id": "DEC-8.03/f29-01.2",
-        "prompt": "(a) Write 2.(54) as an improper fraction.\nAnswer: 28/11\n(b) Write 3.(90) as an improper fraction.",
+        "prompt": "(b) Write 3.(90) as an improper fraction.",
+        "group": "DEC-8.03/f29-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 2.(54) as an improper fraction.",
+            "answer": "28/11"
+          }
+        ],
         "context": null,
         "answer": "43/11",
         "accepted": [
@@ -6760,7 +7191,16 @@
       },
       {
         "id": "DEC-8.03/f31-01.2",
-        "prompt": "(a) Write 0.2(7) as a fraction in its simplest form.\nAnswer: 5/18\n(b) Write 0.1(09) as a fraction in its simplest form.",
+        "prompt": "(b) Write 0.1(09) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f31-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.2(7) as a fraction in its simplest form.",
+            "answer": "5/18"
+          }
+        ],
         "context": null,
         "answer": "6/55",
         "accepted": [
@@ -6810,6 +7250,9 @@
       {
         "id": "DEC-8.03/f32-01.1",
         "prompt": "(a) Write 0.1(3) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f32-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2/15",
         "accepted": [
@@ -6856,7 +7299,16 @@
       },
       {
         "id": "DEC-8.03/f32-01.2",
-        "prompt": "(a) Write 0.1(3) as a fraction in its simplest form.\nAnswer: 2/15\n(b) Write 0.1(45) as a fraction in its simplest form.",
+        "prompt": "(b) Write 0.1(45) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f32-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.1(3) as a fraction in its simplest form.",
+            "answer": "2/15"
+          }
+        ],
         "context": null,
         "answer": "8/55",
         "accepted": [
@@ -6906,6 +7358,9 @@
       {
         "id": "DEC-8.03/f33-01.1",
         "prompt": "(a) Write 2.(72) as an improper fraction.",
+        "group": "DEC-8.03/f33-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "30/11",
         "accepted": [
@@ -6953,7 +7408,16 @@
       },
       {
         "id": "DEC-8.03/f33-01.2",
-        "prompt": "(a) Write 2.(72) as an improper fraction.\nAnswer: 30/11\n(b) Write 2.(24) as an improper fraction.",
+        "prompt": "(b) Write 2.(24) as an improper fraction.",
+        "group": "DEC-8.03/f33-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 2.(72) as an improper fraction.",
+            "answer": "30/11"
+          }
+        ],
         "context": null,
         "answer": "74/33",
         "accepted": [
@@ -7004,6 +7468,9 @@
       {
         "id": "DEC-8.03/f35-01.1",
         "prompt": "(a) Write 0.3(8) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f35-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "7/18",
         "accepted": [
@@ -7050,7 +7517,16 @@
       },
       {
         "id": "DEC-8.03/f35-01.2",
-        "prompt": "(a) Write 0.3(8) as a fraction in its simplest form.\nAnswer: 7/18\n(b) Write 0.2(36) as a fraction in its simplest form.",
+        "prompt": "(b) Write 0.2(36) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f35-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.3(8) as a fraction in its simplest form.",
+            "answer": "7/18"
+          }
+        ],
         "context": null,
         "answer": "13/55",
         "accepted": [
@@ -7100,6 +7576,9 @@
       {
         "id": "DEC-8.03/f36-01.1",
         "prompt": "(a) Write 2.(36) as an improper fraction.",
+        "group": "DEC-8.03/f36-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "26/11",
         "accepted": [
@@ -7147,7 +7626,16 @@
       },
       {
         "id": "DEC-8.03/f36-01.2",
-        "prompt": "(a) Write 2.(36) as an improper fraction.\nAnswer: 26/11\n(b) Write 3.(27) as an improper fraction.",
+        "prompt": "(b) Write 3.(27) as an improper fraction.",
+        "group": "DEC-8.03/f36-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 2.(36) as an improper fraction.",
+            "answer": "26/11"
+          }
+        ],
         "context": null,
         "answer": "36/11",
         "accepted": [
@@ -7197,7 +7685,16 @@
       },
       {
         "id": "DEC-8.03/f38-01.2",
-        "prompt": "(a) Write 0.4(5) as a fraction in its simplest form.\nAnswer: 41/90\n(b) Write 0.2(36) as a fraction in its simplest form.",
+        "prompt": "(b) Write 0.2(36) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f38-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.4(5) as a fraction in its simplest form.",
+            "answer": "41/90"
+          }
+        ],
         "context": null,
         "answer": "13/55",
         "accepted": [
@@ -7247,6 +7744,9 @@
       {
         "id": "DEC-8.03/f39-01.1",
         "prompt": "(a) Write 0.(2) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f39-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "2/9",
         "accepted": [
@@ -7293,7 +7793,16 @@
       },
       {
         "id": "DEC-8.03/f39-01.2",
-        "prompt": "(a) Write 0.(2) as a fraction in its simplest form.\nAnswer: 2/9\n(b) Hence write 0.0(2) as a fraction.",
+        "prompt": "(b) Hence write 0.0(2) as a fraction.",
+        "group": "DEC-8.03/f39-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(2) as a fraction in its simplest form.",
+            "answer": "2/9"
+          }
+        ],
         "context": null,
         "answer": "1/45",
         "accepted": [
@@ -7342,7 +7851,20 @@
       },
       {
         "id": "DEC-8.03/f39-01.3",
-        "prompt": "(a) Write 0.(2) as a fraction in its simplest form.\nAnswer: 2/9\n(b) Hence write 0.0(2) as a fraction.\nAnswer: 1/45\n(c) Hence write 0.1(2) as a fraction in its simplest form.",
+        "prompt": "(c) Hence write 0.1(2) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f39-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.(2) as a fraction in its simplest form.",
+            "answer": "2/9"
+          },
+          {
+            "prompt": "(b) Hence write 0.0(2) as a fraction.",
+            "answer": "1/45"
+          }
+        ],
         "context": null,
         "answer": "11/90",
         "accepted": [
@@ -7394,6 +7916,9 @@
       {
         "id": "DEC-8.03/f40-01.1",
         "prompt": "(a) Write 2.(09) as an improper fraction.",
+        "group": "DEC-8.03/f40-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "23/11",
         "accepted": [
@@ -7441,7 +7966,16 @@
       },
       {
         "id": "DEC-8.03/f40-01.2",
-        "prompt": "(a) Write 2.(09) as an improper fraction.\nAnswer: 23/11\n(b) Write 2.(45) as an improper fraction.",
+        "prompt": "(b) Write 2.(45) as an improper fraction.",
+        "group": "DEC-8.03/f40-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 2.(09) as an improper fraction.",
+            "answer": "23/11"
+          }
+        ],
         "context": null,
         "answer": "27/11",
         "accepted": [
@@ -7492,6 +8026,9 @@
       {
         "id": "DEC-8.03/f41-01.1",
         "prompt": "(a) Write 1.(42) as an improper fraction.",
+        "group": "DEC-8.03/f41-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "47/33",
         "accepted": [
@@ -7539,7 +8076,16 @@
       },
       {
         "id": "DEC-8.03/f41-01.2",
-        "prompt": "(a) Write 1.(42) as an improper fraction.\nAnswer: 47/33\n(b) Write 3.(45) as an improper fraction.",
+        "prompt": "(b) Write 3.(45) as an improper fraction.",
+        "group": "DEC-8.03/f41-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 1.(42) as an improper fraction.",
+            "answer": "47/33"
+          }
+        ],
         "context": null,
         "answer": "38/11",
         "accepted": [
@@ -7590,6 +8136,9 @@
       {
         "id": "DEC-8.03/f42-01.1",
         "prompt": "(a) Write 2.(12) as an improper fraction.",
+        "group": "DEC-8.03/f42-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "70/33",
         "accepted": [
@@ -7637,7 +8186,16 @@
       },
       {
         "id": "DEC-8.03/f42-01.2",
-        "prompt": "(a) Write 2.(12) as an improper fraction.\nAnswer: 70/33\n(b) Write 2.(84) as an improper fraction.",
+        "prompt": "(b) Write 2.(84) as an improper fraction.",
+        "group": "DEC-8.03/f42-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 2.(12) as an improper fraction.",
+            "answer": "70/33"
+          }
+        ],
         "context": null,
         "answer": "94/33",
         "accepted": [
@@ -7688,6 +8246,9 @@
       {
         "id": "DEC-8.03/f43-01.1",
         "prompt": "(a) Write 2.(81) as an improper fraction.",
+        "group": "DEC-8.03/f43-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "31/11",
         "accepted": [
@@ -7729,6 +8290,973 @@
             "failingStep": "DEC-8.03/s1",
             "reveals": [
               "DEC-8.02"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [
+      {
+        "id": "DEC-8.03/f9-01.1",
+        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f9-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "7/9",
+        "accepted": [
+          "7/9"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.(7) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+          "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "s-pair",
+        "numbers": [
+          "0",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "9/7",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "7/10",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "7/99",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f23-01.1",
+        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f23-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "7/9",
+        "accepted": [
+          "7/9"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.(7) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+          "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "s-pair",
+        "numbers": [
+          "0",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "9/7",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "7/10",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "7/99",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f51-01.1",
+        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f51-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "7/9",
+        "accepted": [
+          "7/9"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.(7) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+          "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "s-pair",
+        "numbers": [
+          "0",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "9/7",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "7/10",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "7/99",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f52-01.1",
+        "prompt": "(a) Write 0.(2) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f52-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "2/9",
+        "accepted": [
+          "2/9"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.(2) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+          "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "s-pair",
+        "numbers": [
+          "0",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "9/2",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "1/5",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "2/99",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f57-01.1",
+        "prompt": "(a) Write 0.(4) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f57-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "4/9",
+        "accepted": [
+          "4/9"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.(4) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+          "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "s-pair",
+        "numbers": [
+          "0",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "9/4",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "2/5",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "4/99",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f59-01.1",
+        "prompt": "(a) Write 0.(4) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f59-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "4/9",
+        "accepted": [
+          "4/9"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.(4) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+          "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "s-pair",
+        "numbers": [
+          "0",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "9/4",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "2/5",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "4/99",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f63-01.1",
+        "prompt": "(a) Write 0.(2) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f63-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "2/9",
+        "accepted": [
+          "2/9"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.(2) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+          "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "s-pair",
+        "numbers": [
+          "0",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "9/2",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "1/5",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "2/99",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f64-01.1",
+        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f64-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "7/9",
+        "accepted": [
+          "7/9"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.(7) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+          "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "s-pair",
+        "numbers": [
+          "0",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "9/7",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "7/10",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "7/99",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f88-01.1",
+        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f88-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "7/9",
+        "accepted": [
+          "7/9"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.(7) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+          "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "s-pair",
+        "numbers": [
+          "0",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "9/7",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "7/10",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "7/99",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f91-01.1",
+        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f91-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "7/9",
+        "accepted": [
+          "7/9"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.(7) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+          "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "s-pair",
+        "numbers": [
+          "0",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "9/7",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "7/10",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "7/99",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f93-01.1",
+        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f93-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "7/9",
+        "accepted": [
+          "7/9"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.(7) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+          "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "s-pair",
+        "numbers": [
+          "0",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "9/7",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "7/10",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "7/99",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f98-01.1",
+        "prompt": "(a) Write 0.(2) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f98-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "2/9",
+        "accepted": [
+          "2/9"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.(2) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+          "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "s-pair",
+        "numbers": [
+          "0",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "9/2",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "1/5",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "2/99",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f99-01.1",
+        "prompt": "(a) Write 0.(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f99-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "7/9",
+        "accepted": [
+          "7/9"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.(7) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "1 digit repeats, so you multiplied by 10. Then the repeating parts line up.",
+          "DEC-8.03/s3": "10x - x = 9x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "s-pair",
+        "numbers": [
+          "0",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "9/7",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "7/10",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "7/99",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          }
+        ]
+      }
+    ],
+    "exam": [
+      {
+        "id": "DEC-8.03/f23-01.1",
+        "prompt": "(a) Write 0.1(6) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f23-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "1/6",
+        "accepted": [
+          "1/6"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.1(6) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "You multiplied by 10 and by 100, so the repeating parts lined up.",
+          "DEC-8.03/s3": "100x - 10x = 90x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "x-late",
+        "numbers": [
+          "0.1",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "1/66",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          },
+          {
+            "value": "1/90",
+            "mistakeId": "DEC-8.03/m4",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "ROOT-fractions-simplify-fractions"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f27-01.1",
+        "prompt": "(a) Write 0.6(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f27-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "61/90",
+        "accepted": [
+          "61/90"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.6(7) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "You multiplied by 10 and by 100, so the repeating parts lined up.",
+          "DEC-8.03/s3": "100x - 10x = 90x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "x-late",
+        "numbers": [
+          "0.6",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "61/990",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          },
+          {
+            "value": "90/61",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "67/100",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f29-01.1",
+        "prompt": "(a) Write 2.(54) as an improper fraction.",
+        "group": "DEC-8.03/f29-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "28/11",
+        "accepted": [
+          "28/11",
+          "2 6/11"
+        ],
+        "form": "improper",
+        "whys": {
+          "DEC-8.03/s1": "You called 2.(54) x and counted 2 digits in the repeat.",
+          "DEC-8.03/s2": "2 digits repeat, so you multiplied by 100. Then the repeating parts line up.",
+          "DEC-8.03/s3": "100x - x = 99x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "x-whole",
+        "numbers": [
+          "2",
+          "54"
+        ],
+        "distractors": [
+          {
+            "value": "28/99",
+            "mistakeId": "DEC-8.03/m4",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "ROOT-fractions-simplify-fractions"
+            ]
+          },
+          {
+            "value": "11/28",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "229/90",
+            "mistakeId": "DEC-8.03/m6",
+            "failingStep": "DEC-8.03/s1",
+            "reveals": [
+              "DEC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f31-01.1",
+        "prompt": "(a) Write 0.2(7) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f31-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "5/18",
+        "accepted": [
+          "5/18"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.2(7) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "You multiplied by 10 and by 100, so the repeating parts lined up.",
+          "DEC-8.03/s3": "100x - 10x = 90x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "x-late",
+        "numbers": [
+          "0.2",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "5/198",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          },
+          {
+            "value": "1/18",
+            "mistakeId": "DEC-8.03/m4",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "ROOT-fractions-simplify-fractions"
+            ]
+          },
+          {
+            "value": "18/5",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f38-01.1",
+        "prompt": "(a) Write 0.4(5) as a fraction in its simplest form.",
+        "group": "DEC-8.03/f38-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "41/90",
+        "accepted": [
+          "41/90"
+        ],
+        "form": null,
+        "whys": {
+          "DEC-8.03/s1": "You called 0.4(5) x and counted 1 digit in the repeat.",
+          "DEC-8.03/s2": "You multiplied by 10 and by 100, so the repeating parts lined up.",
+          "DEC-8.03/s3": "100x - 10x = 90x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "x-late",
+        "numbers": [
+          "0.4",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "41/990",
+            "mistakeId": "DEC-8.03/m3",
+            "failingStep": "DEC-8.03/s3",
+            "reveals": [
+              "DEC-8.03"
+            ]
+          },
+          {
+            "value": "90/41",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "9/20",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.03/f43-01.2",
+        "prompt": "(b) Write 2.(48) as an improper fraction.",
+        "group": "DEC-8.03/f43-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 2.(81) as an improper fraction.",
+            "answer": "31/11"
+          }
+        ],
+        "context": null,
+        "answer": "82/33",
+        "accepted": [
+          "82/33",
+          "2 16/33"
+        ],
+        "form": "improper",
+        "whys": {
+          "DEC-8.03/s1": "You called 2.(48) x and counted 2 digits in the repeat.",
+          "DEC-8.03/s2": "2 digits repeat, so you multiplied by 100. Then the repeating parts line up.",
+          "DEC-8.03/s3": "100x - x = 99x, so the repeating part cancelled.",
+          "DEC-8.03/s4": "You solved for x and wrote the fraction in its simplest form."
+        },
+        "templateId": "x-whole",
+        "numbers": [
+          "31",
+          "11",
+          "2",
+          "48"
+        ],
+        "distractors": [
+          {
+            "value": "33/82",
+            "mistakeId": "DEC-8.03/m5",
+            "failingStep": "DEC-8.03/s4",
+            "reveals": [
+              "LINEQ-7.02"
+            ]
+          },
+          {
+            "value": "112/45",
+            "mistakeId": "DEC-8.03/m6",
+            "failingStep": "DEC-8.03/s1",
+            "reveals": [
+              "DEC-8.02"
+            ]
+          },
+          {
+            "value": "62/25",
+            "mistakeId": "DEC-8.03/m1",
+            "failingStep": "DEC-8.03/s2",
+            "reveals": [
+              "DEC-7.01"
             ]
           }
         ]

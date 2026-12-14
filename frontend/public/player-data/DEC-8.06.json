@@ -5936,6 +5936,10 @@
       {
         "id": "DEC-8.06/f1-01.1",
         "prompt": "Imagine one sheet of paper is 0.00072 m thick. A stack is made from 41000 sheets.\n(a) Write the thickness of one sheet in standard form.",
+        "group": "DEC-8.06/f1-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.00072 m thick. A stack is made from 41000 sheets.",
         "context": null,
         "answer": "7.2 x 10^-4",
         "accepted": [
@@ -5977,7 +5981,17 @@
       },
       {
         "id": "DEC-8.06/f1-01.2",
-        "prompt": "Imagine one sheet of paper is 0.00072 m thick. A stack is made from 41000 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 7.2 x 10^-4\n(b) Write the number of sheets in standard form.",
+        "prompt": "Imagine one sheet of paper is 0.00072 m thick. A stack is made from 41000 sheets.\n(b) Write the number of sheets in standard form.",
+        "group": "DEC-8.06/f1-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.00072 m thick. A stack is made from 41000 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "7.2 x 10^-4"
+          }
+        ],
         "context": null,
         "answer": "4.1 x 10^4",
         "accepted": [
@@ -6021,7 +6035,21 @@
       },
       {
         "id": "DEC-8.06/f1-01.3",
-        "prompt": "Imagine one sheet of paper is 0.00072 m thick. A stack is made from 41000 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 7.2 x 10^-4\n(b) Write the number of sheets in standard form.\nAnswer: 4.1 x 10^4\n(c) Work out the height of the stack in metres, in standard form. (You may use 7.2 x 4.1 = 29.52.)",
+        "prompt": "Imagine one sheet of paper is 0.00072 m thick. A stack is made from 41000 sheets.\n(c) Work out the height of the stack in metres, in standard form. (You may use 7.2 x 4.1 = 29.52.)",
+        "group": "DEC-8.06/f1-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.00072 m thick. A stack is made from 41000 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "7.2 x 10^-4"
+          },
+          {
+            "prompt": "(b) Write the number of sheets in standard form.",
+            "answer": "4.1 x 10^4"
+          }
+        ],
         "context": null,
         "answer": "2.952 x 10^1",
         "accepted": [
@@ -6072,6 +6100,9 @@
       {
         "id": "DEC-8.06/f2-01.1",
         "prompt": "(a) Write 0.000046 in standard form.",
+        "group": "DEC-8.06/f2-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "4.6 x 10^-5",
         "accepted": [
@@ -6112,7 +6143,16 @@
       },
       {
         "id": "DEC-8.06/f2-01.2",
-        "prompt": "(a) Write 0.000046 in standard form.\nAnswer: 4.6 x 10^-5\n(b) Hence, write 0.000046 x 1000 in standard form.",
+        "prompt": "(b) Hence, write 0.000046 x 1000 in standard form.",
+        "group": "DEC-8.06/f2-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.000046 in standard form.",
+            "answer": "4.6 x 10^-5"
+          }
+        ],
         "context": null,
         "answer": "4.6 x 10^-2",
         "accepted": [
@@ -6158,6 +6198,10 @@
       {
         "id": "DEC-8.06/f3-01.1",
         "prompt": "Imagine one sheet of paper is 0.00096 m thick. A stack is made from 80000 sheets.\n(a) Write the thickness of one sheet in standard form.",
+        "group": "DEC-8.06/f3-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.00096 m thick. A stack is made from 80000 sheets.",
         "context": null,
         "answer": "9.6 x 10^-4",
         "accepted": [
@@ -6199,7 +6243,17 @@
       },
       {
         "id": "DEC-8.06/f3-01.2",
-        "prompt": "Imagine one sheet of paper is 0.00096 m thick. A stack is made from 80000 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 9.6 x 10^-4\n(b) Write the number of sheets in standard form.",
+        "prompt": "Imagine one sheet of paper is 0.00096 m thick. A stack is made from 80000 sheets.\n(b) Write the number of sheets in standard form.",
+        "group": "DEC-8.06/f3-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.00096 m thick. A stack is made from 80000 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "9.6 x 10^-4"
+          }
+        ],
         "context": null,
         "answer": "8 x 10^4",
         "accepted": [
@@ -6243,7 +6297,21 @@
       },
       {
         "id": "DEC-8.06/f3-01.3",
-        "prompt": "Imagine one sheet of paper is 0.00096 m thick. A stack is made from 80000 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 9.6 x 10^-4\n(b) Write the number of sheets in standard form.\nAnswer: 8 x 10^4\n(c) Work out the height of the stack in metres, in standard form. (You may use 9.6 x 8 = 76.8.)",
+        "prompt": "Imagine one sheet of paper is 0.00096 m thick. A stack is made from 80000 sheets.\n(c) Work out the height of the stack in metres, in standard form. (You may use 9.6 x 8 = 76.8.)",
+        "group": "DEC-8.06/f3-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.00096 m thick. A stack is made from 80000 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "9.6 x 10^-4"
+          },
+          {
+            "prompt": "(b) Write the number of sheets in standard form.",
+            "answer": "8 x 10^4"
+          }
+        ],
         "context": null,
         "answer": "7.68 x 10^1",
         "accepted": [
@@ -6294,6 +6362,10 @@
       {
         "id": "DEC-8.06/f4-01.1",
         "prompt": "Imagine Chebet reads that a school fund raised 220000000 shillings.\n(a) Write the amount in standard form.",
+        "group": "DEC-8.06/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Chebet reads that a school fund raised 220000000 shillings.",
         "context": null,
         "answer": "2.2 x 10^8",
         "accepted": [
@@ -6333,7 +6405,17 @@
       },
       {
         "id": "DEC-8.06/f4-01.2",
-        "prompt": "Imagine Chebet reads that a school fund raised 220000000 shillings.\n(a) Write the amount in standard form.\nAnswer: 2.2 x 10^8\n(b) Write the amount in millions of shillings.",
+        "prompt": "Imagine Chebet reads that a school fund raised 220000000 shillings.\n(b) Write the amount in millions of shillings.",
+        "group": "DEC-8.06/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Chebet reads that a school fund raised 220000000 shillings.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the amount in standard form.",
+            "answer": "2.2 x 10^8"
+          }
+        ],
         "context": null,
         "answer": "220",
         "accepted": [
@@ -6380,6 +6462,10 @@
       {
         "id": "DEC-8.06/f5-01.1",
         "prompt": "Imagine one sheet of paper is 0.000059 m thick. A stack is made from 2000 sheets.\n(a) Write the thickness of one sheet in standard form.",
+        "group": "DEC-8.06/f5-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000059 m thick. A stack is made from 2000 sheets.",
         "context": null,
         "answer": "5.9 x 10^-5",
         "accepted": [
@@ -6421,7 +6507,17 @@
       },
       {
         "id": "DEC-8.06/f5-01.2",
-        "prompt": "Imagine one sheet of paper is 0.000059 m thick. A stack is made from 2000 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 5.9 x 10^-5\n(b) Write the number of sheets in standard form.",
+        "prompt": "Imagine one sheet of paper is 0.000059 m thick. A stack is made from 2000 sheets.\n(b) Write the number of sheets in standard form.",
+        "group": "DEC-8.06/f5-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000059 m thick. A stack is made from 2000 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "5.9 x 10^-5"
+          }
+        ],
         "context": null,
         "answer": "2 x 10^3",
         "accepted": [
@@ -6465,7 +6561,21 @@
       },
       {
         "id": "DEC-8.06/f5-01.3",
-        "prompt": "Imagine one sheet of paper is 0.000059 m thick. A stack is made from 2000 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 5.9 x 10^-5\n(b) Write the number of sheets in standard form.\nAnswer: 2 x 10^3\n(c) Work out the height of the stack in metres, in standard form. (You may use 5.9 x 2 = 11.8.)",
+        "prompt": "Imagine one sheet of paper is 0.000059 m thick. A stack is made from 2000 sheets.\n(c) Work out the height of the stack in metres, in standard form. (You may use 5.9 x 2 = 11.8.)",
+        "group": "DEC-8.06/f5-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000059 m thick. A stack is made from 2000 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "5.9 x 10^-5"
+          },
+          {
+            "prompt": "(b) Write the number of sheets in standard form.",
+            "answer": "2 x 10^3"
+          }
+        ],
         "context": null,
         "answer": "1.18 x 10^-1",
         "accepted": [
@@ -6517,6 +6627,10 @@
       {
         "id": "DEC-8.06/f6-01.1",
         "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(a) The width of one switch is 0.00002 m. Write this width in standard form.",
+        "group": "DEC-8.06/f6-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine one switch inside a phone chip is a rectangle.",
         "context": null,
         "answer": "2 x 10^-5",
         "accepted": [
@@ -6557,7 +6671,17 @@
       },
       {
         "id": "DEC-8.06/f6-01.2",
-        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(a) The width of one switch is 0.00002 m. Write this width in standard form.\nAnswer: 2 x 10^-5\n(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+        "group": "DEC-8.06/f6-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine one switch inside a phone chip is a rectangle.",
+        "earlier": [
+          {
+            "prompt": "(a) The width of one switch is 0.00002 m. Write this width in standard form.",
+            "answer": "2 x 10^-5"
+          }
+        ],
         "context": null,
         "answer": "2 x 10^-2",
         "accepted": [
@@ -6601,7 +6725,21 @@
       },
       {
         "id": "DEC-8.06/f6-01.3",
-        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(a) The width of one switch is 0.00002 m. Write this width in standard form.\nAnswer: 2 x 10^-5\n(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.\nAnswer: 2 x 10^-2\n(c) Write your answer to part (b) as an ordinary number.",
+        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(c) Write your answer to part (b) as an ordinary number.",
+        "group": "DEC-8.06/f6-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine one switch inside a phone chip is a rectangle.",
+        "earlier": [
+          {
+            "prompt": "(a) The width of one switch is 0.00002 m. Write this width in standard form.",
+            "answer": "2 x 10^-5"
+          },
+          {
+            "prompt": "(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+            "answer": "2 x 10^-2"
+          }
+        ],
         "context": null,
         "answer": "0.02",
         "accepted": [
@@ -6649,6 +6787,9 @@
       {
         "id": "DEC-8.06/f7-01.1",
         "prompt": "(a) Write 0.0095 in standard form.",
+        "group": "DEC-8.06/f7-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "9.5 x 10^-3",
         "accepted": [
@@ -6689,7 +6830,16 @@
       },
       {
         "id": "DEC-8.06/f7-01.2",
-        "prompt": "(a) Write 0.0095 in standard form.\nAnswer: 9.5 x 10^-3\n(b) Hence, write 0.0095 x 1000 in standard form.",
+        "prompt": "(b) Hence, write 0.0095 x 1000 in standard form.",
+        "group": "DEC-8.06/f7-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.0095 in standard form.",
+            "answer": "9.5 x 10^-3"
+          }
+        ],
         "context": null,
         "answer": "9.5 x 10^0",
         "accepted": [
@@ -6734,6 +6884,10 @@
       {
         "id": "DEC-8.06/f8-01.1",
         "prompt": "Imagine Baraka reads that a school fund raised 288000000 shillings.\n(a) Write the amount in standard form.",
+        "group": "DEC-8.06/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Baraka reads that a school fund raised 288000000 shillings.",
         "context": null,
         "answer": "2.88 x 10^8",
         "accepted": [
@@ -6773,7 +6927,17 @@
       },
       {
         "id": "DEC-8.06/f8-01.2",
-        "prompt": "Imagine Baraka reads that a school fund raised 288000000 shillings.\n(a) Write the amount in standard form.\nAnswer: 2.88 x 10^8\n(b) Write the amount in millions of shillings.",
+        "prompt": "Imagine Baraka reads that a school fund raised 288000000 shillings.\n(b) Write the amount in millions of shillings.",
+        "group": "DEC-8.06/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Baraka reads that a school fund raised 288000000 shillings.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the amount in standard form.",
+            "answer": "2.88 x 10^8"
+          }
+        ],
         "context": null,
         "answer": "288",
         "accepted": [
@@ -6820,6 +6984,10 @@
       {
         "id": "DEC-8.06/f9-01.1",
         "prompt": "Imagine one sheet of paper is 0.00016 m thick. A stack is made from 4800 sheets.\n(a) Write the thickness of one sheet in standard form.",
+        "group": "DEC-8.06/f9-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.00016 m thick. A stack is made from 4800 sheets.",
         "context": null,
         "answer": "1.6 x 10^-4",
         "accepted": [
@@ -6861,7 +7029,17 @@
       },
       {
         "id": "DEC-8.06/f9-01.2",
-        "prompt": "Imagine one sheet of paper is 0.00016 m thick. A stack is made from 4800 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 1.6 x 10^-4\n(b) Write the number of sheets in standard form.",
+        "prompt": "Imagine one sheet of paper is 0.00016 m thick. A stack is made from 4800 sheets.\n(b) Write the number of sheets in standard form.",
+        "group": "DEC-8.06/f9-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.00016 m thick. A stack is made from 4800 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "1.6 x 10^-4"
+          }
+        ],
         "context": null,
         "answer": "4.8 x 10^3",
         "accepted": [
@@ -6905,7 +7083,21 @@
       },
       {
         "id": "DEC-8.06/f9-01.3",
-        "prompt": "Imagine one sheet of paper is 0.00016 m thick. A stack is made from 4800 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 1.6 x 10^-4\n(b) Write the number of sheets in standard form.\nAnswer: 4.8 x 10^3\n(c) Work out the height of the stack in metres, in standard form. (You may use 1.6 x 4.8 = 7.68.)",
+        "prompt": "Imagine one sheet of paper is 0.00016 m thick. A stack is made from 4800 sheets.\n(c) Work out the height of the stack in metres, in standard form. (You may use 1.6 x 4.8 = 7.68.)",
+        "group": "DEC-8.06/f9-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.00016 m thick. A stack is made from 4800 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "1.6 x 10^-4"
+          },
+          {
+            "prompt": "(b) Write the number of sheets in standard form.",
+            "answer": "4.8 x 10^3"
+          }
+        ],
         "context": null,
         "answer": "7.68 x 10^-1",
         "accepted": [
@@ -6957,6 +7149,10 @@
       {
         "id": "DEC-8.06/f10-01.1",
         "prompt": "Imagine Achieng reads that a school fund raised 394000000 shillings.\n(a) Write the amount in standard form.",
+        "group": "DEC-8.06/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Achieng reads that a school fund raised 394000000 shillings.",
         "context": null,
         "answer": "3.94 x 10^8",
         "accepted": [
@@ -6996,7 +7192,17 @@
       },
       {
         "id": "DEC-8.06/f10-01.2",
-        "prompt": "Imagine Achieng reads that a school fund raised 394000000 shillings.\n(a) Write the amount in standard form.\nAnswer: 3.94 x 10^8\n(b) Write the amount in millions of shillings.",
+        "prompt": "Imagine Achieng reads that a school fund raised 394000000 shillings.\n(b) Write the amount in millions of shillings.",
+        "group": "DEC-8.06/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Achieng reads that a school fund raised 394000000 shillings.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the amount in standard form.",
+            "answer": "3.94 x 10^8"
+          }
+        ],
         "context": null,
         "answer": "394",
         "accepted": [
@@ -7043,6 +7249,10 @@
       {
         "id": "DEC-8.06/f11-01.1",
         "prompt": "Imagine Kiptoo reads that a school fund raised 2470000 shillings.\n(a) Write the amount in standard form.",
+        "group": "DEC-8.06/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Kiptoo reads that a school fund raised 2470000 shillings.",
         "context": null,
         "answer": "2.47 x 10^6",
         "accepted": [
@@ -7082,7 +7292,17 @@
       },
       {
         "id": "DEC-8.06/f11-01.2",
-        "prompt": "Imagine Kiptoo reads that a school fund raised 2470000 shillings.\n(a) Write the amount in standard form.\nAnswer: 2.47 x 10^6\n(b) Write the amount in millions of shillings.",
+        "prompt": "Imagine Kiptoo reads that a school fund raised 2470000 shillings.\n(b) Write the amount in millions of shillings.",
+        "group": "DEC-8.06/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Kiptoo reads that a school fund raised 2470000 shillings.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the amount in standard form.",
+            "answer": "2.47 x 10^6"
+          }
+        ],
         "context": null,
         "answer": "2.47",
         "accepted": [
@@ -7129,6 +7349,10 @@
       {
         "id": "DEC-8.06/f12-01.1",
         "prompt": "Imagine Kiptoo reads that a school fund raised 7200000 shillings.\n(a) Write the amount in standard form.",
+        "group": "DEC-8.06/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Kiptoo reads that a school fund raised 7200000 shillings.",
         "context": null,
         "answer": "7.2 x 10^6",
         "accepted": [
@@ -7168,7 +7392,17 @@
       },
       {
         "id": "DEC-8.06/f12-01.2",
-        "prompt": "Imagine Kiptoo reads that a school fund raised 7200000 shillings.\n(a) Write the amount in standard form.\nAnswer: 7.2 x 10^6\n(b) Write the amount in millions of shillings.",
+        "prompt": "Imagine Kiptoo reads that a school fund raised 7200000 shillings.\n(b) Write the amount in millions of shillings.",
+        "group": "DEC-8.06/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Kiptoo reads that a school fund raised 7200000 shillings.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the amount in standard form.",
+            "answer": "7.2 x 10^6"
+          }
+        ],
         "context": null,
         "answer": "7.2",
         "accepted": [
@@ -7215,6 +7449,9 @@
       {
         "id": "DEC-8.06/f13-01.1",
         "prompt": "(a) Write 0.000093 in standard form.",
+        "group": "DEC-8.06/f13-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "9.3 x 10^-5",
         "accepted": [
@@ -7255,7 +7492,16 @@
       },
       {
         "id": "DEC-8.06/f13-01.2",
-        "prompt": "(a) Write 0.000093 in standard form.\nAnswer: 9.3 x 10^-5\n(b) Hence, write 0.000093 x 1000 in standard form.",
+        "prompt": "(b) Hence, write 0.000093 x 1000 in standard form.",
+        "group": "DEC-8.06/f13-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.000093 in standard form.",
+            "answer": "9.3 x 10^-5"
+          }
+        ],
         "context": null,
         "answer": "9.3 x 10^-2",
         "accepted": [
@@ -7301,6 +7547,10 @@
       {
         "id": "DEC-8.06/f14-01.1",
         "prompt": "Imagine one sheet of paper is 0.000048 m thick. A stack is made from 3000 sheets.\n(a) Write the thickness of one sheet in standard form.",
+        "group": "DEC-8.06/f14-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000048 m thick. A stack is made from 3000 sheets.",
         "context": null,
         "answer": "4.8 x 10^-5",
         "accepted": [
@@ -7342,7 +7592,17 @@
       },
       {
         "id": "DEC-8.06/f14-01.2",
-        "prompt": "Imagine one sheet of paper is 0.000048 m thick. A stack is made from 3000 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 4.8 x 10^-5\n(b) Write the number of sheets in standard form.",
+        "prompt": "Imagine one sheet of paper is 0.000048 m thick. A stack is made from 3000 sheets.\n(b) Write the number of sheets in standard form.",
+        "group": "DEC-8.06/f14-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000048 m thick. A stack is made from 3000 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "4.8 x 10^-5"
+          }
+        ],
         "context": null,
         "answer": "3 x 10^3",
         "accepted": [
@@ -7386,7 +7646,21 @@
       },
       {
         "id": "DEC-8.06/f14-01.3",
-        "prompt": "Imagine one sheet of paper is 0.000048 m thick. A stack is made from 3000 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 4.8 x 10^-5\n(b) Write the number of sheets in standard form.\nAnswer: 3 x 10^3\n(c) Work out the height of the stack in metres, in standard form. (You may use 4.8 x 3 = 14.4.)",
+        "prompt": "Imagine one sheet of paper is 0.000048 m thick. A stack is made from 3000 sheets.\n(c) Work out the height of the stack in metres, in standard form. (You may use 4.8 x 3 = 14.4.)",
+        "group": "DEC-8.06/f14-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000048 m thick. A stack is made from 3000 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "4.8 x 10^-5"
+          },
+          {
+            "prompt": "(b) Write the number of sheets in standard form.",
+            "answer": "3 x 10^3"
+          }
+        ],
         "context": null,
         "answer": "1.44 x 10^-1",
         "accepted": [
@@ -7438,6 +7712,10 @@
       {
         "id": "DEC-8.06/f15-01.1",
         "prompt": "Imagine one sheet of paper is 0.000025 m thick. A stack is made from 2000 sheets.\n(a) Write the thickness of one sheet in standard form.",
+        "group": "DEC-8.06/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000025 m thick. A stack is made from 2000 sheets.",
         "context": null,
         "answer": "2.5 x 10^-5",
         "accepted": [
@@ -7479,7 +7757,17 @@
       },
       {
         "id": "DEC-8.06/f15-01.2",
-        "prompt": "Imagine one sheet of paper is 0.000025 m thick. A stack is made from 2000 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 2.5 x 10^-5\n(b) Write the number of sheets in standard form.",
+        "prompt": "Imagine one sheet of paper is 0.000025 m thick. A stack is made from 2000 sheets.\n(b) Write the number of sheets in standard form.",
+        "group": "DEC-8.06/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000025 m thick. A stack is made from 2000 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "2.5 x 10^-5"
+          }
+        ],
         "context": null,
         "answer": "2 x 10^3",
         "accepted": [
@@ -7523,7 +7811,21 @@
       },
       {
         "id": "DEC-8.06/f15-01.3",
-        "prompt": "Imagine one sheet of paper is 0.000025 m thick. A stack is made from 2000 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 2.5 x 10^-5\n(b) Write the number of sheets in standard form.\nAnswer: 2 x 10^3\n(c) Work out the height of the stack in metres, in standard form. (You may use 2.5 x 2 = 5.)",
+        "prompt": "Imagine one sheet of paper is 0.000025 m thick. A stack is made from 2000 sheets.\n(c) Work out the height of the stack in metres, in standard form. (You may use 2.5 x 2 = 5.)",
+        "group": "DEC-8.06/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000025 m thick. A stack is made from 2000 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "2.5 x 10^-5"
+          },
+          {
+            "prompt": "(b) Write the number of sheets in standard form.",
+            "answer": "2 x 10^3"
+          }
+        ],
         "context": null,
         "answer": "5 x 10^-2",
         "accepted": [
@@ -7575,6 +7877,9 @@
       {
         "id": "DEC-8.06/f16-01.1",
         "prompt": "(a) Write 0.00094 in standard form.",
+        "group": "DEC-8.06/f16-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "9.4 x 10^-4",
         "accepted": [
@@ -7615,7 +7920,16 @@
       },
       {
         "id": "DEC-8.06/f16-01.2",
-        "prompt": "(a) Write 0.00094 in standard form.\nAnswer: 9.4 x 10^-4\n(b) Hence, write 0.00094 x 1000 in standard form.",
+        "prompt": "(b) Hence, write 0.00094 x 1000 in standard form.",
+        "group": "DEC-8.06/f16-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.00094 in standard form.",
+            "answer": "9.4 x 10^-4"
+          }
+        ],
         "context": null,
         "answer": "9.4 x 10^-1",
         "accepted": [
@@ -7661,6 +7975,9 @@
       {
         "id": "DEC-8.06/f17-01.1",
         "prompt": "(a) Write 0.00363 in standard form.",
+        "group": "DEC-8.06/f17-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3.63 x 10^-3",
         "accepted": [
@@ -7701,7 +8018,16 @@
       },
       {
         "id": "DEC-8.06/f17-01.2",
-        "prompt": "(a) Write 0.00363 in standard form.\nAnswer: 3.63 x 10^-3\n(b) Hence, write 0.00363 x 1000 in standard form.",
+        "prompt": "(b) Hence, write 0.00363 x 1000 in standard form.",
+        "group": "DEC-8.06/f17-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.00363 in standard form.",
+            "answer": "3.63 x 10^-3"
+          }
+        ],
         "context": null,
         "answer": "3.63 x 10^0",
         "accepted": [
@@ -7746,6 +8072,10 @@
       {
         "id": "DEC-8.06/f18-01.1",
         "prompt": "Imagine Zawadi reads that a school fund raised 530000000 shillings.\n(a) Write the amount in standard form.",
+        "group": "DEC-8.06/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Zawadi reads that a school fund raised 530000000 shillings.",
         "context": null,
         "answer": "5.3 x 10^8",
         "accepted": [
@@ -7785,7 +8115,17 @@
       },
       {
         "id": "DEC-8.06/f18-01.2",
-        "prompt": "Imagine Zawadi reads that a school fund raised 530000000 shillings.\n(a) Write the amount in standard form.\nAnswer: 5.3 x 10^8\n(b) Write the amount in millions of shillings.",
+        "prompt": "Imagine Zawadi reads that a school fund raised 530000000 shillings.\n(b) Write the amount in millions of shillings.",
+        "group": "DEC-8.06/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Zawadi reads that a school fund raised 530000000 shillings.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the amount in standard form.",
+            "answer": "5.3 x 10^8"
+          }
+        ],
         "context": null,
         "answer": "530",
         "accepted": [
@@ -7832,6 +8172,9 @@
       {
         "id": "DEC-8.06/f19-01.1",
         "prompt": "(a) Write 0.0000908 in standard form.",
+        "group": "DEC-8.06/f19-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "9.08 x 10^-5",
         "accepted": [
@@ -7872,7 +8215,16 @@
       },
       {
         "id": "DEC-8.06/f19-01.2",
-        "prompt": "(a) Write 0.0000908 in standard form.\nAnswer: 9.08 x 10^-5\n(b) Hence, write 0.0000908 x 1000 in standard form.",
+        "prompt": "(b) Hence, write 0.0000908 x 1000 in standard form.",
+        "group": "DEC-8.06/f19-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.0000908 in standard form.",
+            "answer": "9.08 x 10^-5"
+          }
+        ],
         "context": null,
         "answer": "9.08 x 10^-2",
         "accepted": [
@@ -7918,6 +8270,10 @@
       {
         "id": "DEC-8.06/f20-01.1",
         "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(a) The width of one switch is 0.000004 m. Write this width in standard form.",
+        "group": "DEC-8.06/f20-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine one switch inside a phone chip is a rectangle.",
         "context": null,
         "answer": "4 x 10^-6",
         "accepted": [
@@ -7958,7 +8314,17 @@
       },
       {
         "id": "DEC-8.06/f20-01.2",
-        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(a) The width of one switch is 0.000004 m. Write this width in standard form.\nAnswer: 4 x 10^-6\n(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+        "group": "DEC-8.06/f20-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine one switch inside a phone chip is a rectangle.",
+        "earlier": [
+          {
+            "prompt": "(a) The width of one switch is 0.000004 m. Write this width in standard form.",
+            "answer": "4 x 10^-6"
+          }
+        ],
         "context": null,
         "answer": "4 x 10^-3",
         "accepted": [
@@ -8002,7 +8368,21 @@
       },
       {
         "id": "DEC-8.06/f20-01.3",
-        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(a) The width of one switch is 0.000004 m. Write this width in standard form.\nAnswer: 4 x 10^-6\n(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.\nAnswer: 4 x 10^-3\n(c) Write your answer to part (b) as an ordinary number.",
+        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(c) Write your answer to part (b) as an ordinary number.",
+        "group": "DEC-8.06/f20-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine one switch inside a phone chip is a rectangle.",
+        "earlier": [
+          {
+            "prompt": "(a) The width of one switch is 0.000004 m. Write this width in standard form.",
+            "answer": "4 x 10^-6"
+          },
+          {
+            "prompt": "(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+            "answer": "4 x 10^-3"
+          }
+        ],
         "context": null,
         "answer": "0.004",
         "accepted": [
@@ -8050,6 +8430,10 @@
       {
         "id": "DEC-8.06/f21-01.1",
         "prompt": "Imagine one sheet of paper is 0.000024 m thick. A stack is made from 7300 sheets.\n(a) Write the thickness of one sheet in standard form.",
+        "group": "DEC-8.06/f21-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000024 m thick. A stack is made from 7300 sheets.",
         "context": null,
         "answer": "2.4 x 10^-5",
         "accepted": [
@@ -8091,7 +8475,17 @@
       },
       {
         "id": "DEC-8.06/f21-01.2",
-        "prompt": "Imagine one sheet of paper is 0.000024 m thick. A stack is made from 7300 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 2.4 x 10^-5\n(b) Write the number of sheets in standard form.",
+        "prompt": "Imagine one sheet of paper is 0.000024 m thick. A stack is made from 7300 sheets.\n(b) Write the number of sheets in standard form.",
+        "group": "DEC-8.06/f21-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000024 m thick. A stack is made from 7300 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "2.4 x 10^-5"
+          }
+        ],
         "context": null,
         "answer": "7.3 x 10^3",
         "accepted": [
@@ -8135,7 +8529,21 @@
       },
       {
         "id": "DEC-8.06/f21-01.3",
-        "prompt": "Imagine one sheet of paper is 0.000024 m thick. A stack is made from 7300 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 2.4 x 10^-5\n(b) Write the number of sheets in standard form.\nAnswer: 7.3 x 10^3\n(c) Work out the height of the stack in metres, in standard form. (You may use 2.4 x 7.3 = 17.52.)",
+        "prompt": "Imagine one sheet of paper is 0.000024 m thick. A stack is made from 7300 sheets.\n(c) Work out the height of the stack in metres, in standard form. (You may use 2.4 x 7.3 = 17.52.)",
+        "group": "DEC-8.06/f21-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000024 m thick. A stack is made from 7300 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "2.4 x 10^-5"
+          },
+          {
+            "prompt": "(b) Write the number of sheets in standard form.",
+            "answer": "7.3 x 10^3"
+          }
+        ],
         "context": null,
         "answer": "1.752 x 10^-1",
         "accepted": [
@@ -8187,6 +8595,10 @@
       {
         "id": "DEC-8.06/f22-01.1",
         "prompt": "Imagine one sheet of paper is 0.00089 m thick. A stack is made from 39000 sheets.\n(a) Write the thickness of one sheet in standard form.",
+        "group": "DEC-8.06/f22-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.00089 m thick. A stack is made from 39000 sheets.",
         "context": null,
         "answer": "8.9 x 10^-4",
         "accepted": [
@@ -8228,7 +8640,17 @@
       },
       {
         "id": "DEC-8.06/f22-01.2",
-        "prompt": "Imagine one sheet of paper is 0.00089 m thick. A stack is made from 39000 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 8.9 x 10^-4\n(b) Write the number of sheets in standard form.",
+        "prompt": "Imagine one sheet of paper is 0.00089 m thick. A stack is made from 39000 sheets.\n(b) Write the number of sheets in standard form.",
+        "group": "DEC-8.06/f22-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.00089 m thick. A stack is made from 39000 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "8.9 x 10^-4"
+          }
+        ],
         "context": null,
         "answer": "3.9 x 10^4",
         "accepted": [
@@ -8272,7 +8694,21 @@
       },
       {
         "id": "DEC-8.06/f22-01.3",
-        "prompt": "Imagine one sheet of paper is 0.00089 m thick. A stack is made from 39000 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 8.9 x 10^-4\n(b) Write the number of sheets in standard form.\nAnswer: 3.9 x 10^4\n(c) Work out the height of the stack in metres, in standard form. (You may use 8.9 x 3.9 = 34.71.)",
+        "prompt": "Imagine one sheet of paper is 0.00089 m thick. A stack is made from 39000 sheets.\n(c) Work out the height of the stack in metres, in standard form. (You may use 8.9 x 3.9 = 34.71.)",
+        "group": "DEC-8.06/f22-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.00089 m thick. A stack is made from 39000 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "8.9 x 10^-4"
+          },
+          {
+            "prompt": "(b) Write the number of sheets in standard form.",
+            "answer": "3.9 x 10^4"
+          }
+        ],
         "context": null,
         "answer": "3.471 x 10^1",
         "accepted": [
@@ -8323,6 +8759,9 @@
       {
         "id": "DEC-8.06/f23-01.1",
         "prompt": "(a) Write 0.0089 in standard form.",
+        "group": "DEC-8.06/f23-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "8.9 x 10^-3",
         "accepted": [
@@ -8363,7 +8802,16 @@
       },
       {
         "id": "DEC-8.06/f23-01.2",
-        "prompt": "(a) Write 0.0089 in standard form.\nAnswer: 8.9 x 10^-3\n(b) Hence, write 0.0089 x 1000 in standard form.",
+        "prompt": "(b) Hence, write 0.0089 x 1000 in standard form.",
+        "group": "DEC-8.06/f23-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 0.0089 in standard form.",
+            "answer": "8.9 x 10^-3"
+          }
+        ],
         "context": null,
         "answer": "8.9 x 10^0",
         "accepted": [
@@ -8408,6 +8856,10 @@
       {
         "id": "DEC-8.06/f24-01.1",
         "prompt": "Imagine one sheet of paper is 0.000084 m thick. A stack is made from 5600 sheets.\n(a) Write the thickness of one sheet in standard form.",
+        "group": "DEC-8.06/f24-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000084 m thick. A stack is made from 5600 sheets.",
         "context": null,
         "answer": "8.4 x 10^-5",
         "accepted": [
@@ -8449,7 +8901,17 @@
       },
       {
         "id": "DEC-8.06/f24-01.2",
-        "prompt": "Imagine one sheet of paper is 0.000084 m thick. A stack is made from 5600 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 8.4 x 10^-5\n(b) Write the number of sheets in standard form.",
+        "prompt": "Imagine one sheet of paper is 0.000084 m thick. A stack is made from 5600 sheets.\n(b) Write the number of sheets in standard form.",
+        "group": "DEC-8.06/f24-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000084 m thick. A stack is made from 5600 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "8.4 x 10^-5"
+          }
+        ],
         "context": null,
         "answer": "5.6 x 10^3",
         "accepted": [
@@ -8493,7 +8955,21 @@
       },
       {
         "id": "DEC-8.06/f24-01.3",
-        "prompt": "Imagine one sheet of paper is 0.000084 m thick. A stack is made from 5600 sheets.\n(a) Write the thickness of one sheet in standard form.\nAnswer: 8.4 x 10^-5\n(b) Write the number of sheets in standard form.\nAnswer: 5.6 x 10^3\n(c) Work out the height of the stack in metres, in standard form. (You may use 8.4 x 5.6 = 47.04.)",
+        "prompt": "Imagine one sheet of paper is 0.000084 m thick. A stack is made from 5600 sheets.\n(c) Work out the height of the stack in metres, in standard form. (You may use 8.4 x 5.6 = 47.04.)",
+        "group": "DEC-8.06/f24-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000084 m thick. A stack is made from 5600 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "8.4 x 10^-5"
+          },
+          {
+            "prompt": "(b) Write the number of sheets in standard form.",
+            "answer": "5.6 x 10^3"
+          }
+        ],
         "context": null,
         "answer": "4.704 x 10^-1",
         "accepted": [
@@ -8545,6 +9021,10 @@
       {
         "id": "DEC-8.06/f25-01.1",
         "prompt": "Imagine one sheet of paper is 0.000033 m thick. A stack is made from 5600 sheets.\n(a) Write the thickness of one sheet in standard form.",
+        "group": "DEC-8.06/f25-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000033 m thick. A stack is made from 5600 sheets.",
         "context": null,
         "answer": "3.3 x 10^-5",
         "accepted": [
@@ -8580,6 +9060,131 @@
             "failingStep": "DEC-8.06/s1",
             "reveals": [
               "DEC-8.05"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "DEC-8.06/f25-01.2",
+        "prompt": "Imagine one sheet of paper is 0.000033 m thick. A stack is made from 5600 sheets.\n(b) Write the number of sheets in standard form.",
+        "group": "DEC-8.06/f25-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000033 m thick. A stack is made from 5600 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "3.3 x 10^-5"
+          }
+        ],
+        "context": null,
+        "answer": "5.6 x 10^3",
+        "accepted": [
+          "5.6 x 10^3"
+        ],
+        "form": null,
+        "templateId": "x-paper-stack",
+        "numbers": [
+          "0.000033",
+          "5600",
+          "3.3",
+          "10",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "56 x 10^2",
+            "mistakeId": "DEC-8.06/m4",
+            "failingStep": "DEC-8.06/s1",
+            "reveals": [
+              "DEC-8.06"
+            ]
+          },
+          {
+            "value": "5.6 x 10^-3",
+            "mistakeId": "DEC-8.06/m1",
+            "failingStep": "DEC-8.06/s3",
+            "reveals": [
+              "DEC-8.06"
+            ]
+          },
+          {
+            "value": "0.56 x 10^4",
+            "mistakeId": "DEC-8.06/m5",
+            "failingStep": "DEC-8.06/s1",
+            "reveals": [
+              "DEC-8.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-8.06/f25-01.3",
+        "prompt": "Imagine one sheet of paper is 0.000033 m thick. A stack is made from 5600 sheets.\n(c) Work out the height of the stack in metres, in standard form. (You may use 3.3 x 5.6 = 18.48.)",
+        "group": "DEC-8.06/f25-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine one sheet of paper is 0.000033 m thick. A stack is made from 5600 sheets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the thickness of one sheet in standard form.",
+            "answer": "3.3 x 10^-5"
+          },
+          {
+            "prompt": "(b) Write the number of sheets in standard form.",
+            "answer": "5.6 x 10^3"
+          }
+        ],
+        "context": null,
+        "answer": "1.848 x 10^-1",
+        "accepted": [
+          "1.848 x 10^-1",
+          "1.848 x 10^−1"
+        ],
+        "form": null,
+        "templateId": "x-paper-stack",
+        "numbers": [
+          "0.000033",
+          "5600",
+          "3.3",
+          "10",
+          "5",
+          "5.6",
+          "10",
+          "3",
+          "3.3",
+          "5.6",
+          "18.48"
+        ],
+        "distractors": [
+          {
+            "value": "1.848 x 10^1",
+            "mistakeId": "DEC-8.06/m1",
+            "failingStep": "DEC-8.06/s3",
+            "reveals": [
+              "DEC-8.06"
+            ]
+          },
+          {
+            "value": "1.848 x 10^0",
+            "mistakeId": "DEC-8.06/m2",
+            "failingStep": "DEC-8.06/s2",
+            "reveals": [
+              "DEC-R.01"
+            ]
+          },
+          {
+            "value": "18.48 x 10^-2",
+            "mistakeId": "DEC-8.06/m4",
+            "failingStep": "DEC-8.06/s1",
+            "reveals": [
+              "DEC-8.06"
             ]
           }
         ]

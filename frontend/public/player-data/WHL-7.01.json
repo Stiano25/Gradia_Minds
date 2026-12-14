@@ -6501,6 +6501,10 @@
       {
         "id": "WHL-7.01/f1-01.1",
         "prompt": "The number is 81,400,855.\n(a) Write the total value of the digit 1.",
+        "group": "WHL-7.01/f1-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 81,400,855.",
         "context": null,
         "answer": "1000000",
         "accepted": [
@@ -6551,7 +6555,17 @@
       },
       {
         "id": "WHL-7.01/f1-01.2",
-        "prompt": "The number is 81,400,855.\n(a) Write the total value of the digit 1.\nAnswer: 1000000\n(b) Write the total value of the digit 4.",
+        "prompt": "The number is 81,400,855.\n(b) Write the total value of the digit 4.",
+        "group": "WHL-7.01/f1-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 81,400,855.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 1.",
+            "answer": "1000000"
+          }
+        ],
         "context": null,
         "answer": "400000",
         "accepted": [
@@ -6603,7 +6617,21 @@
       },
       {
         "id": "WHL-7.01/f1-01.3",
-        "prompt": "The number is 81,400,855.\n(a) Write the total value of the digit 1.\nAnswer: 1000000\n(b) Write the total value of the digit 4.\nAnswer: 400000\n(c) Hence find the difference between your answers to (a) and (b).",
+        "prompt": "The number is 81,400,855.\n(c) Hence find the difference between your answers to (a) and (b).",
+        "group": "WHL-7.01/f1-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 81,400,855.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 1.",
+            "answer": "1000000"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 4.",
+            "answer": "400000"
+          }
+        ],
         "context": null,
         "answer": "600000",
         "accepted": [
@@ -6656,6 +6684,10 @@
       {
         "id": "WHL-7.01/f2-01.1",
         "prompt": "Imagine a city has 50,923,578 people.\n(a) Write the place value of the digit 3 in the number of people.",
+        "group": "WHL-7.01/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a city has 50,923,578 people.",
         "context": "city",
         "answer": "1000",
         "accepted": [
@@ -6706,7 +6738,17 @@
       },
       {
         "id": "WHL-7.01/f2-01.2",
-        "prompt": "Imagine a city has 50,923,578 people.\n(a) Write the place value of the digit 3 in the number of people.\nAnswer: 1000\n(b) Hence write the total value of the digit 3.",
+        "prompt": "Imagine a city has 50,923,578 people.\n(b) Hence write the total value of the digit 3.",
+        "group": "WHL-7.01/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a city has 50,923,578 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the place value of the digit 3 in the number of people.",
+            "answer": "1000"
+          }
+        ],
         "context": "city",
         "answer": "3000",
         "accepted": [
@@ -6759,6 +6801,10 @@
       {
         "id": "WHL-7.01/f3-01.1",
         "prompt": "Imagine a city has 2,381,256 people.\n(a) Write the place value of the digit 3 in the number of people.",
+        "group": "WHL-7.01/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a city has 2,381,256 people.",
         "context": "city",
         "answer": "100000",
         "accepted": [
@@ -6809,7 +6855,17 @@
       },
       {
         "id": "WHL-7.01/f3-01.2",
-        "prompt": "Imagine a city has 2,381,256 people.\n(a) Write the place value of the digit 3 in the number of people.\nAnswer: 100000\n(b) Hence write the total value of the digit 3.",
+        "prompt": "Imagine a city has 2,381,256 people.\n(b) Hence write the total value of the digit 3.",
+        "group": "WHL-7.01/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a city has 2,381,256 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the place value of the digit 3 in the number of people.",
+            "answer": "100000"
+          }
+        ],
         "context": "city",
         "answer": "300000",
         "accepted": [
@@ -6862,6 +6918,10 @@
       {
         "id": "WHL-7.01/f4-01.1",
         "prompt": "The number is 83,451,025.\n(a) Write the total value of the digit 4.",
+        "group": "WHL-7.01/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 83,451,025.",
         "context": null,
         "answer": "400000",
         "accepted": [
@@ -6912,7 +6972,17 @@
       },
       {
         "id": "WHL-7.01/f4-01.2",
-        "prompt": "The number is 83,451,025.\n(a) Write the total value of the digit 4.\nAnswer: 400000\n(b) Hence find the number that is left when the digit 4 is changed to 0.",
+        "prompt": "The number is 83,451,025.\n(b) Hence find the number that is left when the digit 4 is changed to 0.",
+        "group": "WHL-7.01/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 83,451,025.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 4.",
+            "answer": "400000"
+          }
+        ],
         "context": null,
         "answer": "83051025",
         "accepted": [
@@ -6966,6 +7036,10 @@
       {
         "id": "WHL-7.01/f5-01.1",
         "prompt": "The number is 40,562,777.\n(a) Write the total value of the digit 4.",
+        "group": "WHL-7.01/f5-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 40,562,777.",
         "context": null,
         "answer": "40000000",
         "accepted": [
@@ -7016,7 +7090,17 @@
       },
       {
         "id": "WHL-7.01/f5-01.2",
-        "prompt": "The number is 40,562,777.\n(a) Write the total value of the digit 4.\nAnswer: 40000000\n(b) Write the total value of the digit 6.",
+        "prompt": "The number is 40,562,777.\n(b) Write the total value of the digit 6.",
+        "group": "WHL-7.01/f5-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 40,562,777.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 4.",
+            "answer": "40000000"
+          }
+        ],
         "context": null,
         "answer": "60000",
         "accepted": [
@@ -7068,7 +7152,21 @@
       },
       {
         "id": "WHL-7.01/f5-01.3",
-        "prompt": "The number is 40,562,777.\n(a) Write the total value of the digit 4.\nAnswer: 40000000\n(b) Write the total value of the digit 6.\nAnswer: 60000\n(c) Hence find the difference between your answers to (a) and (b).",
+        "prompt": "The number is 40,562,777.\n(c) Hence find the difference between your answers to (a) and (b).",
+        "group": "WHL-7.01/f5-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 40,562,777.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 4.",
+            "answer": "40000000"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 6.",
+            "answer": "60000"
+          }
+        ],
         "context": null,
         "answer": "39940000",
         "accepted": [
@@ -7121,6 +7219,10 @@
       {
         "id": "WHL-7.01/f6-01.1",
         "prompt": "The number is 31,408,689.\n(a) Write the total value of the digit 3.",
+        "group": "WHL-7.01/f6-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 31,408,689.",
         "context": null,
         "answer": "30000000",
         "accepted": [
@@ -7171,7 +7273,17 @@
       },
       {
         "id": "WHL-7.01/f6-01.2",
-        "prompt": "The number is 31,408,689.\n(a) Write the total value of the digit 3.\nAnswer: 30000000\n(b) Write the total value of the digit 4.",
+        "prompt": "The number is 31,408,689.\n(b) Write the total value of the digit 4.",
+        "group": "WHL-7.01/f6-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 31,408,689.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 3.",
+            "answer": "30000000"
+          }
+        ],
         "context": null,
         "answer": "400000",
         "accepted": [
@@ -7223,7 +7335,21 @@
       },
       {
         "id": "WHL-7.01/f6-01.3",
-        "prompt": "The number is 31,408,689.\n(a) Write the total value of the digit 3.\nAnswer: 30000000\n(b) Write the total value of the digit 4.\nAnswer: 400000\n(c) Hence find the difference between your answers to (a) and (b).",
+        "prompt": "The number is 31,408,689.\n(c) Hence find the difference between your answers to (a) and (b).",
+        "group": "WHL-7.01/f6-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 31,408,689.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 3.",
+            "answer": "30000000"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 4.",
+            "answer": "400000"
+          }
+        ],
         "context": null,
         "answer": "29600000",
         "accepted": [
@@ -7276,6 +7402,10 @@
       {
         "id": "WHL-7.01/f7-01.1",
         "prompt": "Imagine a city has 2,160,991 people.\n(a) Write the place value of the digit 6 in the number of people.",
+        "group": "WHL-7.01/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a city has 2,160,991 people.",
         "context": "city",
         "answer": "10000",
         "accepted": [
@@ -7326,7 +7456,17 @@
       },
       {
         "id": "WHL-7.01/f7-01.2",
-        "prompt": "Imagine a city has 2,160,991 people.\n(a) Write the place value of the digit 6 in the number of people.\nAnswer: 10000\n(b) Hence write the total value of the digit 6.",
+        "prompt": "Imagine a city has 2,160,991 people.\n(b) Hence write the total value of the digit 6.",
+        "group": "WHL-7.01/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a city has 2,160,991 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the place value of the digit 6 in the number of people.",
+            "answer": "10000"
+          }
+        ],
         "context": "city",
         "answer": "60000",
         "accepted": [
@@ -7379,6 +7519,10 @@
       {
         "id": "WHL-7.01/f8-01.1",
         "prompt": "The number is 34,156,070.\n(a) Write the total value of the digit 3.",
+        "group": "WHL-7.01/f8-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 34,156,070.",
         "context": null,
         "answer": "30000000",
         "accepted": [
@@ -7429,7 +7573,17 @@
       },
       {
         "id": "WHL-7.01/f8-01.2",
-        "prompt": "The number is 34,156,070.\n(a) Write the total value of the digit 3.\nAnswer: 30000000\n(b) Write the total value of the digit 1.",
+        "prompt": "The number is 34,156,070.\n(b) Write the total value of the digit 1.",
+        "group": "WHL-7.01/f8-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 34,156,070.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 3.",
+            "answer": "30000000"
+          }
+        ],
         "context": null,
         "answer": "100000",
         "accepted": [
@@ -7481,7 +7635,21 @@
       },
       {
         "id": "WHL-7.01/f8-01.3",
-        "prompt": "The number is 34,156,070.\n(a) Write the total value of the digit 3.\nAnswer: 30000000\n(b) Write the total value of the digit 1.\nAnswer: 100000\n(c) Hence find the difference between your answers to (a) and (b).",
+        "prompt": "The number is 34,156,070.\n(c) Hence find the difference between your answers to (a) and (b).",
+        "group": "WHL-7.01/f8-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 34,156,070.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 3.",
+            "answer": "30000000"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 1.",
+            "answer": "100000"
+          }
+        ],
         "context": null,
         "answer": "29900000",
         "accepted": [
@@ -7534,6 +7702,10 @@
       {
         "id": "WHL-7.01/f9-01.1",
         "prompt": "The number is 94,532,727.\n(a) Write the total value of the digit 5.",
+        "group": "WHL-7.01/f9-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 94,532,727.",
         "context": null,
         "answer": "500000",
         "accepted": [
@@ -7584,7 +7756,17 @@
       },
       {
         "id": "WHL-7.01/f9-01.2",
-        "prompt": "The number is 94,532,727.\n(a) Write the total value of the digit 5.\nAnswer: 500000\n(b) Write the total value of the digit 3.",
+        "prompt": "The number is 94,532,727.\n(b) Write the total value of the digit 3.",
+        "group": "WHL-7.01/f9-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 94,532,727.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 5.",
+            "answer": "500000"
+          }
+        ],
         "context": null,
         "answer": "30000",
         "accepted": [
@@ -7636,7 +7818,21 @@
       },
       {
         "id": "WHL-7.01/f9-01.3",
-        "prompt": "The number is 94,532,727.\n(a) Write the total value of the digit 5.\nAnswer: 500000\n(b) Write the total value of the digit 3.\nAnswer: 30000\n(c) Hence find the difference between your answers to (a) and (b).",
+        "prompt": "The number is 94,532,727.\n(c) Hence find the difference between your answers to (a) and (b).",
+        "group": "WHL-7.01/f9-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 94,532,727.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 5.",
+            "answer": "500000"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 3.",
+            "answer": "30000"
+          }
+        ],
         "context": null,
         "answer": "470000",
         "accepted": [
@@ -7689,6 +7885,10 @@
       {
         "id": "WHL-7.01/f10-01.1",
         "prompt": "The number is 82,168,375.\n(a) Write the total value of the digit 2.",
+        "group": "WHL-7.01/f10-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 82,168,375.",
         "context": null,
         "answer": "2000000",
         "accepted": [
@@ -7739,7 +7939,17 @@
       },
       {
         "id": "WHL-7.01/f10-01.2",
-        "prompt": "The number is 82,168,375.\n(a) Write the total value of the digit 2.\nAnswer: 2000000\n(b) Write the total value of the digit 6.",
+        "prompt": "The number is 82,168,375.\n(b) Write the total value of the digit 6.",
+        "group": "WHL-7.01/f10-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 82,168,375.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 2.",
+            "answer": "2000000"
+          }
+        ],
         "context": null,
         "answer": "60000",
         "accepted": [
@@ -7791,7 +8001,21 @@
       },
       {
         "id": "WHL-7.01/f10-01.3",
-        "prompt": "The number is 82,168,375.\n(a) Write the total value of the digit 2.\nAnswer: 2000000\n(b) Write the total value of the digit 6.\nAnswer: 60000\n(c) Hence find the difference between your answers to (a) and (b).",
+        "prompt": "The number is 82,168,375.\n(c) Hence find the difference between your answers to (a) and (b).",
+        "group": "WHL-7.01/f10-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 82,168,375.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 2.",
+            "answer": "2000000"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 6.",
+            "answer": "60000"
+          }
+        ],
         "context": null,
         "answer": "1940000",
         "accepted": [
@@ -7844,6 +8068,10 @@
       {
         "id": "WHL-7.01/f11-01.1",
         "prompt": "The number is 70,640,661.\n(a) Write the total value of the digit 7.",
+        "group": "WHL-7.01/f11-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 70,640,661.",
         "context": null,
         "answer": "70000000",
         "accepted": [
@@ -7894,7 +8122,17 @@
       },
       {
         "id": "WHL-7.01/f11-01.2",
-        "prompt": "The number is 70,640,661.\n(a) Write the total value of the digit 7.\nAnswer: 70000000\n(b) Write the total value of the digit 4.",
+        "prompt": "The number is 70,640,661.\n(b) Write the total value of the digit 4.",
+        "group": "WHL-7.01/f11-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 70,640,661.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 7.",
+            "answer": "70000000"
+          }
+        ],
         "context": null,
         "answer": "40000",
         "accepted": [
@@ -7946,7 +8184,21 @@
       },
       {
         "id": "WHL-7.01/f11-01.3",
-        "prompt": "The number is 70,640,661.\n(a) Write the total value of the digit 7.\nAnswer: 70000000\n(b) Write the total value of the digit 4.\nAnswer: 40000\n(c) Hence find the difference between your answers to (a) and (b).",
+        "prompt": "The number is 70,640,661.\n(c) Hence find the difference between your answers to (a) and (b).",
+        "group": "WHL-7.01/f11-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 70,640,661.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 7.",
+            "answer": "70000000"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 4.",
+            "answer": "40000"
+          }
+        ],
         "context": null,
         "answer": "69960000",
         "accepted": [
@@ -7999,6 +8251,10 @@
       {
         "id": "WHL-7.01/f12-01.1",
         "prompt": "Imagine a city has 26,567,962 people.\n(a) Write the place value of the digit 7 in the number of people.",
+        "group": "WHL-7.01/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a city has 26,567,962 people.",
         "context": "city",
         "answer": "1000",
         "accepted": [
@@ -8049,7 +8305,17 @@
       },
       {
         "id": "WHL-7.01/f12-01.2",
-        "prompt": "Imagine a city has 26,567,962 people.\n(a) Write the place value of the digit 7 in the number of people.\nAnswer: 1000\n(b) Hence write the total value of the digit 7.",
+        "prompt": "Imagine a city has 26,567,962 people.\n(b) Hence write the total value of the digit 7.",
+        "group": "WHL-7.01/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a city has 26,567,962 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the place value of the digit 7 in the number of people.",
+            "answer": "1000"
+          }
+        ],
         "context": "city",
         "answer": "7000",
         "accepted": [
@@ -8102,6 +8368,10 @@
       {
         "id": "WHL-7.01/f13-01.1",
         "prompt": "Imagine a city has 8,374,560 people.\n(a) Write the place value of the digit 7 in the number of people.",
+        "group": "WHL-7.01/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a city has 8,374,560 people.",
         "context": "city",
         "answer": "10000",
         "accepted": [
@@ -8152,7 +8422,17 @@
       },
       {
         "id": "WHL-7.01/f13-01.2",
-        "prompt": "Imagine a city has 8,374,560 people.\n(a) Write the place value of the digit 7 in the number of people.\nAnswer: 10000\n(b) Hence write the total value of the digit 7.",
+        "prompt": "Imagine a city has 8,374,560 people.\n(b) Hence write the total value of the digit 7.",
+        "group": "WHL-7.01/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a city has 8,374,560 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the place value of the digit 7 in the number of people.",
+            "answer": "10000"
+          }
+        ],
         "context": "city",
         "answer": "70000",
         "accepted": [
@@ -8205,6 +8485,10 @@
       {
         "id": "WHL-7.01/f14-01.1",
         "prompt": "The number is 19,739,062.\n(a) Write the total value of the digit 7.",
+        "group": "WHL-7.01/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 19,739,062.",
         "context": null,
         "answer": "700000",
         "accepted": [
@@ -8255,7 +8539,17 @@
       },
       {
         "id": "WHL-7.01/f14-01.2",
-        "prompt": "The number is 19,739,062.\n(a) Write the total value of the digit 7.\nAnswer: 700000\n(b) Hence find the number that is left when the digit 7 is changed to 0.",
+        "prompt": "The number is 19,739,062.\n(b) Hence find the number that is left when the digit 7 is changed to 0.",
+        "group": "WHL-7.01/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 19,739,062.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 7.",
+            "answer": "700000"
+          }
+        ],
         "context": null,
         "answer": "19039062",
         "accepted": [
@@ -8309,6 +8603,10 @@
       {
         "id": "WHL-7.01/f15-01.1",
         "prompt": "The number is 13,987,066.\n(a) Write the total value of the digit 1.",
+        "group": "WHL-7.01/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 13,987,066.",
         "context": null,
         "answer": "10000000",
         "accepted": [
@@ -8359,7 +8657,17 @@
       },
       {
         "id": "WHL-7.01/f15-01.2",
-        "prompt": "The number is 13,987,066.\n(a) Write the total value of the digit 1.\nAnswer: 10000000\n(b) Write the total value of the digit 7.",
+        "prompt": "The number is 13,987,066.\n(b) Write the total value of the digit 7.",
+        "group": "WHL-7.01/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 13,987,066.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 1.",
+            "answer": "10000000"
+          }
+        ],
         "context": null,
         "answer": "7000",
         "accepted": [
@@ -8411,7 +8719,21 @@
       },
       {
         "id": "WHL-7.01/f15-01.3",
-        "prompt": "The number is 13,987,066.\n(a) Write the total value of the digit 1.\nAnswer: 10000000\n(b) Write the total value of the digit 7.\nAnswer: 7000\n(c) Hence find the difference between your answers to (a) and (b).",
+        "prompt": "The number is 13,987,066.\n(c) Hence find the difference between your answers to (a) and (b).",
+        "group": "WHL-7.01/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 13,987,066.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 1.",
+            "answer": "10000000"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 7.",
+            "answer": "7000"
+          }
+        ],
         "context": null,
         "answer": "9993000",
         "accepted": [
@@ -8464,6 +8786,10 @@
       {
         "id": "WHL-7.01/f16-01.1",
         "prompt": "Imagine a city has 73,244,047 people.\n(a) Write the place value of the digit 3 in the number of people.",
+        "group": "WHL-7.01/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a city has 73,244,047 people.",
         "context": "city",
         "answer": "1000000",
         "accepted": [
@@ -8514,7 +8840,17 @@
       },
       {
         "id": "WHL-7.01/f16-01.2",
-        "prompt": "Imagine a city has 73,244,047 people.\n(a) Write the place value of the digit 3 in the number of people.\nAnswer: 1000000\n(b) Hence write the total value of the digit 3.",
+        "prompt": "Imagine a city has 73,244,047 people.\n(b) Hence write the total value of the digit 3.",
+        "group": "WHL-7.01/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a city has 73,244,047 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the place value of the digit 3 in the number of people.",
+            "answer": "1000000"
+          }
+        ],
         "context": "city",
         "answer": "3000000",
         "accepted": [
@@ -8567,6 +8903,10 @@
       {
         "id": "WHL-7.01/f17-01.1",
         "prompt": "The number is 11,674,398.\n(a) Write the total value of the digit 6.",
+        "group": "WHL-7.01/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 11,674,398.",
         "context": null,
         "answer": "600000",
         "accepted": [
@@ -8617,7 +8957,17 @@
       },
       {
         "id": "WHL-7.01/f17-01.2",
-        "prompt": "The number is 11,674,398.\n(a) Write the total value of the digit 6.\nAnswer: 600000\n(b) Hence find the number that is left when the digit 6 is changed to 0.",
+        "prompt": "The number is 11,674,398.\n(b) Hence find the number that is left when the digit 6 is changed to 0.",
+        "group": "WHL-7.01/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 11,674,398.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 6.",
+            "answer": "600000"
+          }
+        ],
         "context": null,
         "answer": "11074398",
         "accepted": [
@@ -8671,6 +9021,10 @@
       {
         "id": "WHL-7.01/f18-01.1",
         "prompt": "Imagine a city has 2,386,111 people.\n(a) Write the place value of the digit 6 in the number of people.",
+        "group": "WHL-7.01/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a city has 2,386,111 people.",
         "context": "city",
         "answer": "1000",
         "accepted": [
@@ -8721,7 +9075,17 @@
       },
       {
         "id": "WHL-7.01/f18-01.2",
-        "prompt": "Imagine a city has 2,386,111 people.\n(a) Write the place value of the digit 6 in the number of people.\nAnswer: 1000\n(b) Hence write the total value of the digit 6.",
+        "prompt": "Imagine a city has 2,386,111 people.\n(b) Hence write the total value of the digit 6.",
+        "group": "WHL-7.01/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a city has 2,386,111 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the place value of the digit 6 in the number of people.",
+            "answer": "1000"
+          }
+        ],
         "context": "city",
         "answer": "6000",
         "accepted": [
@@ -8774,6 +9138,10 @@
       {
         "id": "WHL-7.01/f19-01.1",
         "prompt": "Imagine a space probe's counter reads 56,104,082 km.\n(a) Write the total value of the digit 6.",
+        "group": "WHL-7.01/f19-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a space probe's counter reads 56,104,082 km.",
         "context": "probe",
         "answer": "6000000",
         "accepted": [
@@ -8824,7 +9192,17 @@
       },
       {
         "id": "WHL-7.01/f19-01.2",
-        "prompt": "Imagine a space probe's counter reads 56,104,082 km.\n(a) Write the total value of the digit 6.\nAnswer: 6000000\n(b) Write the total value of the digit 4.",
+        "prompt": "Imagine a space probe's counter reads 56,104,082 km.\n(b) Write the total value of the digit 4.",
+        "group": "WHL-7.01/f19-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a space probe's counter reads 56,104,082 km.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 6.",
+            "answer": "6000000"
+          }
+        ],
         "context": "probe",
         "answer": "4000",
         "accepted": [
@@ -8876,7 +9254,21 @@
       },
       {
         "id": "WHL-7.01/f19-01.3",
-        "prompt": "Imagine a space probe's counter reads 56,104,082 km.\n(a) Write the total value of the digit 6.\nAnswer: 6000000\n(b) Write the total value of the digit 4.\nAnswer: 4000\n(c) Hence find the sum of your answers to (a) and (b).",
+        "prompt": "Imagine a space probe's counter reads 56,104,082 km.\n(c) Hence find the sum of your answers to (a) and (b).",
+        "group": "WHL-7.01/f19-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a space probe's counter reads 56,104,082 km.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 6.",
+            "answer": "6000000"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 4.",
+            "answer": "4000"
+          }
+        ],
         "context": "probe",
         "answer": "6004000",
         "accepted": [
@@ -8929,6 +9321,10 @@
       {
         "id": "WHL-7.01/f20-01.1",
         "prompt": "Imagine a space probe's counter reads 54,105,768 km.\n(a) Write the total value of the digit 1.",
+        "group": "WHL-7.01/f20-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a space probe's counter reads 54,105,768 km.",
         "context": "probe",
         "answer": "100000",
         "accepted": [
@@ -8979,7 +9375,17 @@
       },
       {
         "id": "WHL-7.01/f20-01.2",
-        "prompt": "Imagine a space probe's counter reads 54,105,768 km.\n(a) Write the total value of the digit 1.\nAnswer: 100000\n(b) Write the total value of the digit 7.",
+        "prompt": "Imagine a space probe's counter reads 54,105,768 km.\n(b) Write the total value of the digit 7.",
+        "group": "WHL-7.01/f20-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a space probe's counter reads 54,105,768 km.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 1.",
+            "answer": "100000"
+          }
+        ],
         "context": "probe",
         "answer": "700",
         "accepted": [
@@ -9031,7 +9437,21 @@
       },
       {
         "id": "WHL-7.01/f20-01.3",
-        "prompt": "Imagine a space probe's counter reads 54,105,768 km.\n(a) Write the total value of the digit 1.\nAnswer: 100000\n(b) Write the total value of the digit 7.\nAnswer: 700\n(c) Hence find the sum of your answers to (a) and (b).",
+        "prompt": "Imagine a space probe's counter reads 54,105,768 km.\n(c) Hence find the sum of your answers to (a) and (b).",
+        "group": "WHL-7.01/f20-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a space probe's counter reads 54,105,768 km.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 1.",
+            "answer": "100000"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 7.",
+            "answer": "700"
+          }
+        ],
         "context": "probe",
         "answer": "100700",
         "accepted": [
@@ -9084,6 +9504,10 @@
       {
         "id": "WHL-7.01/f21-01.1",
         "prompt": "Imagine a space probe's counter reads 38,696,574 km.\n(a) Write the total value of the digit 3.",
+        "group": "WHL-7.01/f21-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a space probe's counter reads 38,696,574 km.",
         "context": "probe",
         "answer": "30000000",
         "accepted": [
@@ -9134,7 +9558,17 @@
       },
       {
         "id": "WHL-7.01/f21-01.2",
-        "prompt": "Imagine a space probe's counter reads 38,696,574 km.\n(a) Write the total value of the digit 3.\nAnswer: 30000000\n(b) Write the total value of the digit 5.",
+        "prompt": "Imagine a space probe's counter reads 38,696,574 km.\n(b) Write the total value of the digit 5.",
+        "group": "WHL-7.01/f21-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a space probe's counter reads 38,696,574 km.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 3.",
+            "answer": "30000000"
+          }
+        ],
         "context": "probe",
         "answer": "500",
         "accepted": [
@@ -9186,7 +9620,21 @@
       },
       {
         "id": "WHL-7.01/f21-01.3",
-        "prompt": "Imagine a space probe's counter reads 38,696,574 km.\n(a) Write the total value of the digit 3.\nAnswer: 30000000\n(b) Write the total value of the digit 5.\nAnswer: 500\n(c) Hence find the sum of your answers to (a) and (b).",
+        "prompt": "Imagine a space probe's counter reads 38,696,574 km.\n(c) Hence find the sum of your answers to (a) and (b).",
+        "group": "WHL-7.01/f21-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a space probe's counter reads 38,696,574 km.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 3.",
+            "answer": "30000000"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 5.",
+            "answer": "500"
+          }
+        ],
         "context": "probe",
         "answer": "30000500",
         "accepted": [
@@ -9239,6 +9687,10 @@
       {
         "id": "WHL-7.01/f22-01.1",
         "prompt": "Imagine a city has 36,511,989 people.\n(a) Write the place value of the digit 6 in the number of people.",
+        "group": "WHL-7.01/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a city has 36,511,989 people.",
         "context": "city",
         "answer": "1000000",
         "accepted": [
@@ -9289,7 +9741,17 @@
       },
       {
         "id": "WHL-7.01/f22-01.2",
-        "prompt": "Imagine a city has 36,511,989 people.\n(a) Write the place value of the digit 6 in the number of people.\nAnswer: 1000000\n(b) Hence write the total value of the digit 6.",
+        "prompt": "Imagine a city has 36,511,989 people.\n(b) Hence write the total value of the digit 6.",
+        "group": "WHL-7.01/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a city has 36,511,989 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the place value of the digit 6 in the number of people.",
+            "answer": "1000000"
+          }
+        ],
         "context": "city",
         "answer": "6000000",
         "accepted": [
@@ -9342,6 +9804,10 @@
       {
         "id": "WHL-7.01/f23-01.1",
         "prompt": "Imagine a city has 2,506,877 people.\n(a) Write the place value of the digit 5 in the number of people.",
+        "group": "WHL-7.01/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a city has 2,506,877 people.",
         "context": "city",
         "answer": "100000",
         "accepted": [
@@ -9392,7 +9858,17 @@
       },
       {
         "id": "WHL-7.01/f23-01.2",
-        "prompt": "Imagine a city has 2,506,877 people.\n(a) Write the place value of the digit 5 in the number of people.\nAnswer: 100000\n(b) Hence write the total value of the digit 5.",
+        "prompt": "Imagine a city has 2,506,877 people.\n(b) Hence write the total value of the digit 5.",
+        "group": "WHL-7.01/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a city has 2,506,877 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the place value of the digit 5 in the number of people.",
+            "answer": "100000"
+          }
+        ],
         "context": "city",
         "answer": "500000",
         "accepted": [
@@ -9445,6 +9921,10 @@
       {
         "id": "WHL-7.01/f24-01.1",
         "prompt": "The number is 17,987,626.\n(a) Write the total value of the digit 9.",
+        "group": "WHL-7.01/f24-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 17,987,626.",
         "context": null,
         "answer": "900000",
         "accepted": [
@@ -9495,7 +9975,17 @@
       },
       {
         "id": "WHL-7.01/f24-01.2",
-        "prompt": "The number is 17,987,626.\n(a) Write the total value of the digit 9.\nAnswer: 900000\n(b) Write the total value of the digit 8.",
+        "prompt": "The number is 17,987,626.\n(b) Write the total value of the digit 8.",
+        "group": "WHL-7.01/f24-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 17,987,626.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 9.",
+            "answer": "900000"
+          }
+        ],
         "context": null,
         "answer": "80000",
         "accepted": [
@@ -9547,7 +10037,21 @@
       },
       {
         "id": "WHL-7.01/f24-01.3",
-        "prompt": "The number is 17,987,626.\n(a) Write the total value of the digit 9.\nAnswer: 900000\n(b) Write the total value of the digit 8.\nAnswer: 80000\n(c) Hence find the difference between your answers to (a) and (b).",
+        "prompt": "The number is 17,987,626.\n(c) Hence find the difference between your answers to (a) and (b).",
+        "group": "WHL-7.01/f24-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 17,987,626.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 9.",
+            "answer": "900000"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 8.",
+            "answer": "80000"
+          }
+        ],
         "context": null,
         "answer": "820000",
         "accepted": [
@@ -9598,6 +10102,11 @@
         ]
       }
     ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": []
   },
   "keys": []
 }

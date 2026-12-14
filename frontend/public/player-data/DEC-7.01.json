@@ -6042,6 +6042,10 @@
       {
         "id": "DEC-7.01/f1-01.1",
         "prompt": "Look at the number 8.5329.\n(a) Write the total value of the digit 9.",
+        "group": "DEC-7.01/f1-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Look at the number 8.5329.",
         "context": null,
         "answer": "0.0009",
         "accepted": [
@@ -6090,7 +6094,17 @@
       },
       {
         "id": "DEC-7.01/f1-01.2",
-        "prompt": "Look at the number 8.5329.\n(a) Write the total value of the digit 9.\nAnswer: 0.0009\n(b) Write the total value of the digit 3.",
+        "prompt": "Look at the number 8.5329.\n(b) Write the total value of the digit 3.",
+        "group": "DEC-7.01/f1-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Look at the number 8.5329.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 9.",
+            "answer": "0.0009"
+          }
+        ],
         "context": null,
         "answer": "0.03",
         "accepted": [
@@ -6140,7 +6154,21 @@
       },
       {
         "id": "DEC-7.01/f1-01.3",
-        "prompt": "Look at the number 8.5329.\n(a) Write the total value of the digit 9.\nAnswer: 0.0009\n(b) Write the total value of the digit 3.\nAnswer: 0.03\n(c) Hence, find the difference between your two total values.",
+        "prompt": "Look at the number 8.5329.\n(c) Hence, find the difference between your two total values.",
+        "group": "DEC-7.01/f1-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Look at the number 8.5329.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 9.",
+            "answer": "0.0009"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 3.",
+            "answer": "0.03"
+          }
+        ],
         "context": null,
         "answer": "0.0291",
         "accepted": [
@@ -6185,6 +6213,10 @@
       {
         "id": "DEC-7.01/f2-01.1",
         "prompt": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.\n(a) Write the total value of the digit 8, in kg.",
+        "group": "DEC-7.01/f2-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.",
         "context": "chapati",
         "answer": "0.008",
         "accepted": [
@@ -6233,7 +6265,17 @@
       },
       {
         "id": "DEC-7.01/f2-01.2",
-        "prompt": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.\n(a) Write the total value of the digit 8, in kg.\nAnswer: 0.008\n(b) Write the total value of the digit 3, in kg.",
+        "prompt": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.\n(b) Write the total value of the digit 3, in kg.",
+        "group": "DEC-7.01/f2-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 8, in kg.",
+            "answer": "0.008"
+          }
+        ],
         "context": "chapati",
         "answer": "0.03",
         "accepted": [
@@ -6283,7 +6325,21 @@
       },
       {
         "id": "DEC-7.01/f2-01.3",
-        "prompt": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.\n(a) Write the total value of the digit 8, in kg.\nAnswer: 0.008\n(b) Write the total value of the digit 3, in kg.\nAnswer: 0.03\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.\n(c) Hence, find how much bigger your first total value is than your second.",
+        "group": "DEC-7.01/f2-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 8, in kg.",
+            "answer": "0.008"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 3, in kg.",
+            "answer": "0.03"
+          }
+        ],
         "context": "chapati",
         "answer": "0.022",
         "accepted": [
@@ -6328,6 +6384,10 @@
       {
         "id": "DEC-7.01/f3-01.1",
         "prompt": "Look at the number 6.9125.\n(a) Write the total value of the digit 2.",
+        "group": "DEC-7.01/f3-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Look at the number 6.9125.",
         "context": null,
         "answer": "0.002",
         "accepted": [
@@ -6376,7 +6436,17 @@
       },
       {
         "id": "DEC-7.01/f3-01.2",
-        "prompt": "Look at the number 6.9125.\n(a) Write the total value of the digit 2.\nAnswer: 0.002\n(b) Write the total value of the digit 5.",
+        "prompt": "Look at the number 6.9125.\n(b) Write the total value of the digit 5.",
+        "group": "DEC-7.01/f3-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Look at the number 6.9125.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 2.",
+            "answer": "0.002"
+          }
+        ],
         "context": null,
         "answer": "0.0005",
         "accepted": [
@@ -6426,7 +6496,21 @@
       },
       {
         "id": "DEC-7.01/f3-01.3",
-        "prompt": "Look at the number 6.9125.\n(a) Write the total value of the digit 2.\nAnswer: 0.002\n(b) Write the total value of the digit 5.\nAnswer: 0.0005\n(c) Hence, find the difference between your two total values.",
+        "prompt": "Look at the number 6.9125.\n(c) Hence, find the difference between your two total values.",
+        "group": "DEC-7.01/f3-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Look at the number 6.9125.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 2.",
+            "answer": "0.002"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 5.",
+            "answer": "0.0005"
+          }
+        ],
         "context": null,
         "answer": "0.0015",
         "accepted": [
@@ -6471,6 +6555,10 @@
       {
         "id": "DEC-7.01/f4-01.1",
         "prompt": "The number is 4.0915.\n(a) Write the total value of the digit 5.",
+        "group": "DEC-7.01/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 4.0915.",
         "context": null,
         "answer": "0.0005",
         "accepted": [
@@ -6519,7 +6607,17 @@
       },
       {
         "id": "DEC-7.01/f4-01.2",
-        "prompt": "The number is 4.0915.\n(a) Write the total value of the digit 5.\nAnswer: 0.0005\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The number is 4.0915.\n(b) Hence, work out 100 × your answer to (a).",
+        "group": "DEC-7.01/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 4.0915.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 5.",
+            "answer": "0.0005"
+          }
+        ],
         "context": null,
         "answer": "0.05",
         "accepted": [
@@ -6564,6 +6662,10 @@
       {
         "id": "DEC-7.01/f5-01.1",
         "prompt": "The number is 8.0273.\n(a) Write the total value of the digit 2.",
+        "group": "DEC-7.01/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 8.0273.",
         "context": null,
         "answer": "0.02",
         "accepted": [
@@ -6612,7 +6714,17 @@
       },
       {
         "id": "DEC-7.01/f5-01.2",
-        "prompt": "The number is 8.0273.\n(a) Write the total value of the digit 2.\nAnswer: 0.02\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 8.0273.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.01/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 8.0273.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 2.",
+            "answer": "0.02"
+          }
+        ],
         "context": null,
         "answer": "0.2",
         "accepted": [
@@ -6657,6 +6769,10 @@
       {
         "id": "DEC-7.01/f6-01.1",
         "prompt": "The number is 8.9047.\n(a) Write the total value of the digit 7.",
+        "group": "DEC-7.01/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 8.9047.",
         "context": null,
         "answer": "0.0007",
         "accepted": [
@@ -6705,7 +6821,17 @@
       },
       {
         "id": "DEC-7.01/f6-01.2",
-        "prompt": "The number is 8.9047.\n(a) Write the total value of the digit 7.\nAnswer: 0.0007\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The number is 8.9047.\n(b) Hence, work out 100 × your answer to (a).",
+        "group": "DEC-7.01/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 8.9047.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 7.",
+            "answer": "0.0007"
+          }
+        ],
         "context": null,
         "answer": "0.07",
         "accepted": [
@@ -6750,6 +6876,10 @@
       {
         "id": "DEC-7.01/f7-01.1",
         "prompt": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.",
+        "group": "DEC-7.01/f7-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.",
         "context": "chapati",
         "answer": "0.001",
         "accepted": [
@@ -6798,7 +6928,17 @@
       },
       {
         "id": "DEC-7.01/f7-01.2",
-        "prompt": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.\nAnswer: 0.001\n(b) Write the total value of the digit 4, in kg.",
+        "prompt": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.\n(b) Write the total value of the digit 4, in kg.",
+        "group": "DEC-7.01/f7-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 1, in kg.",
+            "answer": "0.001"
+          }
+        ],
         "context": "chapati",
         "answer": "0.04",
         "accepted": [
@@ -6848,7 +6988,21 @@
       },
       {
         "id": "DEC-7.01/f7-01.3",
-        "prompt": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.\nAnswer: 0.001\n(b) Write the total value of the digit 4, in kg.\nAnswer: 0.04\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.\n(c) Hence, find how much bigger your first total value is than your second.",
+        "group": "DEC-7.01/f7-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 1, in kg.",
+            "answer": "0.001"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 4, in kg.",
+            "answer": "0.04"
+          }
+        ],
         "context": "chapati",
         "answer": "0.039",
         "accepted": [
@@ -6893,6 +7047,10 @@
       {
         "id": "DEC-7.01/f8-01.1",
         "prompt": "Look at the number 9.7936.\n(a) Write the total value of the digit 6.",
+        "group": "DEC-7.01/f8-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Look at the number 9.7936.",
         "context": null,
         "answer": "0.0006",
         "accepted": [
@@ -6941,7 +7099,17 @@
       },
       {
         "id": "DEC-7.01/f8-01.2",
-        "prompt": "Look at the number 9.7936.\n(a) Write the total value of the digit 6.\nAnswer: 0.0006\n(b) Write the total value of the digit 3.",
+        "prompt": "Look at the number 9.7936.\n(b) Write the total value of the digit 3.",
+        "group": "DEC-7.01/f8-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Look at the number 9.7936.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 6.",
+            "answer": "0.0006"
+          }
+        ],
         "context": null,
         "answer": "0.003",
         "accepted": [
@@ -6991,7 +7159,21 @@
       },
       {
         "id": "DEC-7.01/f8-01.3",
-        "prompt": "Look at the number 9.7936.\n(a) Write the total value of the digit 6.\nAnswer: 0.0006\n(b) Write the total value of the digit 3.\nAnswer: 0.003\n(c) Hence, find the difference between your two total values.",
+        "prompt": "Look at the number 9.7936.\n(c) Hence, find the difference between your two total values.",
+        "group": "DEC-7.01/f8-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Look at the number 9.7936.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 6.",
+            "answer": "0.0006"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 3.",
+            "answer": "0.003"
+          }
+        ],
         "context": null,
         "answer": "0.0024",
         "accepted": [
@@ -7036,6 +7218,10 @@
       {
         "id": "DEC-7.01/f9-01.1",
         "prompt": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.",
+        "group": "DEC-7.01/f9-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.",
         "context": "chapati",
         "answer": "0.001",
         "accepted": [
@@ -7084,7 +7270,17 @@
       },
       {
         "id": "DEC-7.01/f9-01.2",
-        "prompt": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.\nAnswer: 0.001\n(b) Write the total value of the digit 6, in kg.",
+        "prompt": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.\n(b) Write the total value of the digit 6, in kg.",
+        "group": "DEC-7.01/f9-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 1, in kg.",
+            "answer": "0.001"
+          }
+        ],
         "context": "chapati",
         "answer": "0.06",
         "accepted": [
@@ -7134,7 +7330,21 @@
       },
       {
         "id": "DEC-7.01/f9-01.3",
-        "prompt": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.\nAnswer: 0.001\n(b) Write the total value of the digit 6, in kg.\nAnswer: 0.06\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.\n(c) Hence, find how much bigger your first total value is than your second.",
+        "group": "DEC-7.01/f9-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 1, in kg.",
+            "answer": "0.001"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 6, in kg.",
+            "answer": "0.06"
+          }
+        ],
         "context": "chapati",
         "answer": "0.059",
         "accepted": [
@@ -7179,6 +7389,10 @@
       {
         "id": "DEC-7.01/f10-01.1",
         "prompt": "The number is 1.6890.\n(a) Write the total value of the digit 8.",
+        "group": "DEC-7.01/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 1.6890.",
         "context": null,
         "answer": "0.08",
         "accepted": [
@@ -7227,7 +7441,17 @@
       },
       {
         "id": "DEC-7.01/f10-01.2",
-        "prompt": "The number is 1.6890.\n(a) Write the total value of the digit 8.\nAnswer: 0.08\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 1.6890.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.01/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 1.6890.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 8.",
+            "answer": "0.08"
+          }
+        ],
         "context": null,
         "answer": "0.8",
         "accepted": [
@@ -7272,6 +7496,10 @@
       {
         "id": "DEC-7.01/f11-01.1",
         "prompt": "The number is 9.1070.\n(a) Write the total value of the digit 7.",
+        "group": "DEC-7.01/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 9.1070.",
         "context": null,
         "answer": "0.007",
         "accepted": [
@@ -7320,7 +7548,17 @@
       },
       {
         "id": "DEC-7.01/f11-01.2",
-        "prompt": "The number is 9.1070.\n(a) Write the total value of the digit 7.\nAnswer: 0.007\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The number is 9.1070.\n(b) Hence, work out 100 × your answer to (a).",
+        "group": "DEC-7.01/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 9.1070.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 7.",
+            "answer": "0.007"
+          }
+        ],
         "context": null,
         "answer": "0.7",
         "accepted": [
@@ -7365,6 +7603,10 @@
       {
         "id": "DEC-7.01/f12-01.1",
         "prompt": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.\n(a) Write the total value of the digit 6, in kg.",
+        "group": "DEC-7.01/f12-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.",
         "context": "chapati",
         "answer": "0.006",
         "accepted": [
@@ -7413,7 +7655,17 @@
       },
       {
         "id": "DEC-7.01/f12-01.2",
-        "prompt": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.\n(a) Write the total value of the digit 6, in kg.\nAnswer: 0.006\n(b) Write the total value of the digit 4, in kg.",
+        "prompt": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.\n(b) Write the total value of the digit 4, in kg.",
+        "group": "DEC-7.01/f12-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 6, in kg.",
+            "answer": "0.006"
+          }
+        ],
         "context": "chapati",
         "answer": "0.04",
         "accepted": [
@@ -7463,7 +7715,21 @@
       },
       {
         "id": "DEC-7.01/f12-01.3",
-        "prompt": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.\n(a) Write the total value of the digit 6, in kg.\nAnswer: 0.006\n(b) Write the total value of the digit 4, in kg.\nAnswer: 0.04\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.\n(c) Hence, find how much bigger your first total value is than your second.",
+        "group": "DEC-7.01/f12-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 6, in kg.",
+            "answer": "0.006"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 4, in kg.",
+            "answer": "0.04"
+          }
+        ],
         "context": "chapati",
         "answer": "0.034",
         "accepted": [
@@ -7508,6 +7774,10 @@
       {
         "id": "DEC-7.01/f13-01.1",
         "prompt": "The number is 2.0804.\n(a) Write the total value of the digit 4.",
+        "group": "DEC-7.01/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 2.0804.",
         "context": null,
         "answer": "0.0004",
         "accepted": [
@@ -7556,7 +7826,17 @@
       },
       {
         "id": "DEC-7.01/f13-01.2",
-        "prompt": "The number is 2.0804.\n(a) Write the total value of the digit 4.\nAnswer: 0.0004\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The number is 2.0804.\n(b) Hence, work out 100 × your answer to (a).",
+        "group": "DEC-7.01/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 2.0804.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 4.",
+            "answer": "0.0004"
+          }
+        ],
         "context": null,
         "answer": "0.04",
         "accepted": [
@@ -7601,6 +7881,10 @@
       {
         "id": "DEC-7.01/f14-01.1",
         "prompt": "The number is 1.0468.\n(a) Write the total value of the digit 6.",
+        "group": "DEC-7.01/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 1.0468.",
         "context": null,
         "answer": "0.006",
         "accepted": [
@@ -7649,7 +7933,17 @@
       },
       {
         "id": "DEC-7.01/f14-01.2",
-        "prompt": "The number is 1.0468.\n(a) Write the total value of the digit 6.\nAnswer: 0.006\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 1.0468.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.01/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 1.0468.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 6.",
+            "answer": "0.006"
+          }
+        ],
         "context": null,
         "answer": "0.06",
         "accepted": [
@@ -7694,6 +7988,10 @@
       {
         "id": "DEC-7.01/f15-01.1",
         "prompt": "Look at the number 6.3670.\n(a) Write the total value of the digit 3.",
+        "group": "DEC-7.01/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Look at the number 6.3670.",
         "context": null,
         "answer": "0.3",
         "accepted": [
@@ -7742,7 +8040,17 @@
       },
       {
         "id": "DEC-7.01/f15-01.2",
-        "prompt": "Look at the number 6.3670.\n(a) Write the total value of the digit 3.\nAnswer: 0.3\n(b) Write the total value of the digit 7.",
+        "prompt": "Look at the number 6.3670.\n(b) Write the total value of the digit 7.",
+        "group": "DEC-7.01/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Look at the number 6.3670.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 3.",
+            "answer": "0.3"
+          }
+        ],
         "context": null,
         "answer": "0.007",
         "accepted": [
@@ -7792,7 +8100,21 @@
       },
       {
         "id": "DEC-7.01/f15-01.3",
-        "prompt": "Look at the number 6.3670.\n(a) Write the total value of the digit 3.\nAnswer: 0.3\n(b) Write the total value of the digit 7.\nAnswer: 0.007\n(c) Hence, find the difference between your two total values.",
+        "prompt": "Look at the number 6.3670.\n(c) Hence, find the difference between your two total values.",
+        "group": "DEC-7.01/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Look at the number 6.3670.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 3.",
+            "answer": "0.3"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 7.",
+            "answer": "0.007"
+          }
+        ],
         "context": null,
         "answer": "0.293",
         "accepted": [
@@ -7837,6 +8159,10 @@
       {
         "id": "DEC-7.01/f16-01.1",
         "prompt": "The number is 2.6907.\n(a) Write the total value of the digit 7.",
+        "group": "DEC-7.01/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 2.6907.",
         "context": null,
         "answer": "0.0007",
         "accepted": [
@@ -7885,7 +8211,17 @@
       },
       {
         "id": "DEC-7.01/f16-01.2",
-        "prompt": "The number is 2.6907.\n(a) Write the total value of the digit 7.\nAnswer: 0.0007\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The number is 2.6907.\n(b) Hence, work out 100 × your answer to (a).",
+        "group": "DEC-7.01/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 2.6907.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 7.",
+            "answer": "0.0007"
+          }
+        ],
         "context": null,
         "answer": "0.07",
         "accepted": [
@@ -7930,6 +8266,10 @@
       {
         "id": "DEC-7.01/f17-01.1",
         "prompt": "The number is 5.0604.\n(a) Write the total value of the digit 6.",
+        "group": "DEC-7.01/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 5.0604.",
         "context": null,
         "answer": "0.06",
         "accepted": [
@@ -7978,7 +8318,17 @@
       },
       {
         "id": "DEC-7.01/f17-01.2",
-        "prompt": "The number is 5.0604.\n(a) Write the total value of the digit 6.\nAnswer: 0.06\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 5.0604.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.01/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 5.0604.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 6.",
+            "answer": "0.06"
+          }
+        ],
         "context": null,
         "answer": "0.6",
         "accepted": [
@@ -8023,6 +8373,10 @@
       {
         "id": "DEC-7.01/f18-01.1",
         "prompt": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.",
+        "group": "DEC-7.01/f18-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.",
         "context": "chapati",
         "answer": "0.01",
         "accepted": [
@@ -8071,7 +8425,17 @@
       },
       {
         "id": "DEC-7.01/f18-01.2",
-        "prompt": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.\nAnswer: 0.01\n(b) Write the total value of the digit 9, in kg.",
+        "prompt": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.\n(b) Write the total value of the digit 9, in kg.",
+        "group": "DEC-7.01/f18-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 1, in kg.",
+            "answer": "0.01"
+          }
+        ],
         "context": "chapati",
         "answer": "0.009",
         "accepted": [
@@ -8121,7 +8485,21 @@
       },
       {
         "id": "DEC-7.01/f18-01.3",
-        "prompt": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.\nAnswer: 0.01\n(b) Write the total value of the digit 9, in kg.\nAnswer: 0.009\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.\n(c) Hence, find how much bigger your first total value is than your second.",
+        "group": "DEC-7.01/f18-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 1, in kg.",
+            "answer": "0.01"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 9, in kg.",
+            "answer": "0.009"
+          }
+        ],
         "context": "chapati",
         "answer": "0.001",
         "accepted": [
@@ -8166,6 +8544,10 @@
       {
         "id": "DEC-7.01/f19-01.1",
         "prompt": "Look at the number 1.2685.\n(a) Write the total value of the digit 2.",
+        "group": "DEC-7.01/f19-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Look at the number 1.2685.",
         "context": null,
         "answer": "0.2",
         "accepted": [
@@ -8214,7 +8596,17 @@
       },
       {
         "id": "DEC-7.01/f19-01.2",
-        "prompt": "Look at the number 1.2685.\n(a) Write the total value of the digit 2.\nAnswer: 0.2\n(b) Write the total value of the digit 6.",
+        "prompt": "Look at the number 1.2685.\n(b) Write the total value of the digit 6.",
+        "group": "DEC-7.01/f19-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Look at the number 1.2685.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 2.",
+            "answer": "0.2"
+          }
+        ],
         "context": null,
         "answer": "0.06",
         "accepted": [
@@ -8264,7 +8656,21 @@
       },
       {
         "id": "DEC-7.01/f19-01.3",
-        "prompt": "Look at the number 1.2685.\n(a) Write the total value of the digit 2.\nAnswer: 0.2\n(b) Write the total value of the digit 6.\nAnswer: 0.06\n(c) Hence, find the difference between your two total values.",
+        "prompt": "Look at the number 1.2685.\n(c) Hence, find the difference between your two total values.",
+        "group": "DEC-7.01/f19-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Look at the number 1.2685.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 2.",
+            "answer": "0.2"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 6.",
+            "answer": "0.06"
+          }
+        ],
         "context": null,
         "answer": "0.14",
         "accepted": [
@@ -8309,6 +8715,10 @@
       {
         "id": "DEC-7.01/f20-01.1",
         "prompt": "The number is 9.2870.\n(a) Write the total value of the digit 8.",
+        "group": "DEC-7.01/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 9.2870.",
         "context": null,
         "answer": "0.08",
         "accepted": [
@@ -8357,7 +8767,17 @@
       },
       {
         "id": "DEC-7.01/f20-01.2",
-        "prompt": "The number is 9.2870.\n(a) Write the total value of the digit 8.\nAnswer: 0.08\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 9.2870.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.01/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 9.2870.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 8.",
+            "answer": "0.08"
+          }
+        ],
         "context": null,
         "answer": "0.8",
         "accepted": [
@@ -8402,6 +8822,10 @@
       {
         "id": "DEC-7.01/f21-01.1",
         "prompt": "The number is 3.6092.\n(a) Write the total value of the digit 9.",
+        "group": "DEC-7.01/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 3.6092.",
         "context": null,
         "answer": "0.009",
         "accepted": [
@@ -8450,7 +8874,17 @@
       },
       {
         "id": "DEC-7.01/f21-01.2",
-        "prompt": "The number is 3.6092.\n(a) Write the total value of the digit 9.\nAnswer: 0.009\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 3.6092.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.01/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 3.6092.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 9.",
+            "answer": "0.009"
+          }
+        ],
         "context": null,
         "answer": "0.09",
         "accepted": [
@@ -8495,6 +8929,10 @@
       {
         "id": "DEC-7.01/f22-01.1",
         "prompt": "The number is 9.4740.\n(a) Write the total value of the digit 7.",
+        "group": "DEC-7.01/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 9.4740.",
         "context": null,
         "answer": "0.07",
         "accepted": [
@@ -8543,7 +8981,17 @@
       },
       {
         "id": "DEC-7.01/f22-01.2",
-        "prompt": "The number is 9.4740.\n(a) Write the total value of the digit 7.\nAnswer: 0.07\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 9.4740.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.01/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 9.4740.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 7.",
+            "answer": "0.07"
+          }
+        ],
         "context": null,
         "answer": "0.7",
         "accepted": [
@@ -8588,6 +9036,10 @@
       {
         "id": "DEC-7.01/f23-01.1",
         "prompt": "The number is 6.0976.\n(a) Write the total value of the digit 7.",
+        "group": "DEC-7.01/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 6.0976.",
         "context": null,
         "answer": "0.007",
         "accepted": [
@@ -8636,7 +9088,17 @@
       },
       {
         "id": "DEC-7.01/f23-01.2",
-        "prompt": "The number is 6.0976.\n(a) Write the total value of the digit 7.\nAnswer: 0.007\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 6.0976.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.01/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 6.0976.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 7.",
+            "answer": "0.007"
+          }
+        ],
         "context": null,
         "answer": "0.07",
         "accepted": [
@@ -8681,6 +9143,10 @@
       {
         "id": "DEC-7.01/f24-01.1",
         "prompt": "Look at the number 8.3685.\n(a) Write the total value of the digit 6.",
+        "group": "DEC-7.01/f24-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Look at the number 8.3685.",
         "context": null,
         "answer": "0.06",
         "accepted": [
@@ -8729,7 +9195,17 @@
       },
       {
         "id": "DEC-7.01/f24-01.2",
-        "prompt": "Look at the number 8.3685.\n(a) Write the total value of the digit 6.\nAnswer: 0.06\n(b) Write the total value of the digit 3.",
+        "prompt": "Look at the number 8.3685.\n(b) Write the total value of the digit 3.",
+        "group": "DEC-7.01/f24-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Look at the number 8.3685.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 6.",
+            "answer": "0.06"
+          }
+        ],
         "context": null,
         "answer": "0.3",
         "accepted": [
@@ -8779,7 +9255,21 @@
       },
       {
         "id": "DEC-7.01/f24-01.3",
-        "prompt": "Look at the number 8.3685.\n(a) Write the total value of the digit 6.\nAnswer: 0.06\n(b) Write the total value of the digit 3.\nAnswer: 0.3\n(c) Hence, find the difference between your two total values.",
+        "prompt": "Look at the number 8.3685.\n(c) Hence, find the difference between your two total values.",
+        "group": "DEC-7.01/f24-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Look at the number 8.3685.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 6.",
+            "answer": "0.06"
+          },
+          {
+            "prompt": "(b) Write the total value of the digit 3.",
+            "answer": "0.3"
+          }
+        ],
         "context": null,
         "answer": "0.24",
         "accepted": [
@@ -8824,6 +9314,10 @@
       {
         "id": "DEC-7.01/f25-01.1",
         "prompt": "The number is 2.0540.\n(a) Write the total value of the digit 5.",
+        "group": "DEC-7.01/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 2.0540.",
         "context": null,
         "answer": "0.05",
         "accepted": [
@@ -8866,6 +9360,66 @@
             "failingStep": "DEC-7.01/s1",
             "reveals": [
               "ROOT-decimals-to-hundredths"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "DEC-7.01/f25-01.2",
+        "prompt": "The number is 2.0540.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.01/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 2.0540.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total value of the digit 5.",
+            "answer": "0.05"
+          }
+        ],
+        "context": null,
+        "answer": "0.5",
+        "accepted": [
+          "1/2",
+          "0.5",
+          "0.50"
+        ],
+        "form": null,
+        "templateId": "DEC-7.01/t-exam-times-ten",
+        "numbers": [
+          "2.0540",
+          "0.05",
+          "10"
+        ],
+        "distractors": [
+          {
+            "value": "5",
+            "mistakeId": "DEC-7.01/m1",
+            "failingStep": "DEC-7.01/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "0.05",
+            "mistakeId": "DEC-7.01/m2",
+            "failingStep": "DEC-7.01/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "50",
+            "mistakeId": "DEC-7.01/m3",
+            "failingStep": "DEC-7.01/s3",
+            "reveals": [
+              "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
         ]

@@ -6749,6 +6749,9 @@
       {
         "id": "INT-9.04/f1-01.1",
         "prompt": "(a) Work out (7 - 9) × (-5).",
+        "group": "INT-9.04/f1-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "10",
         "accepted": [
@@ -6789,7 +6792,16 @@
       },
       {
         "id": "INT-9.04/f1-01.2",
-        "prompt": "(a) Work out (7 - 9) × (-5).\nAnswer: 10\n(b) Use your answer to (a) to work out 18 - (7 - 9) × (-5).",
+        "prompt": "(b) Use your answer to (a) to work out 18 - (7 - 9) × (-5).",
+        "group": "INT-9.04/f1-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (7 - 9) × (-5).",
+            "answer": "10"
+          }
+        ],
         "context": null,
         "answer": "8",
         "accepted": [
@@ -6835,6 +6847,10 @@
       {
         "id": "INT-9.04/f2-01.1",
         "prompt": "Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "group": "INT-9.04/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.",
         "context": "diver",
         "answer": "-2",
         "accepted": [
@@ -6888,7 +6904,17 @@
       },
       {
         "id": "INT-9.04/f2-01.2",
-        "prompt": "Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface.\nAnswer: -2\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
+        "group": "INT-9.04/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out his depth now. Use a negative number for below the surface.",
+            "answer": "-2"
+          }
+        ],
         "context": "diver",
         "answer": "-8",
         "accepted": [
@@ -6944,6 +6970,10 @@
       {
         "id": "INT-9.04/f3-01.1",
         "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f3-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.",
         "context": "mountain",
         "answer": "-20",
         "accepted": [
@@ -6998,7 +7028,17 @@
       },
       {
         "id": "INT-9.04/f3-01.2",
-        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m.\nAnswer: -20\n(b) After that, the temperature falls a further 10 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.\n(b) After that, the temperature falls a further 10 °C. Find the new temperature. Leave out the units when you type.",
+        "group": "INT-9.04/f3-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 8 p.m.",
+            "answer": "-20"
+          }
+        ],
         "context": "mountain",
         "answer": "-30",
         "accepted": [
@@ -7053,7 +7093,21 @@
       },
       {
         "id": "INT-9.04/f3-01.3",
-        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m.\nAnswer: -20\n(b) After that, the temperature falls a further 10 °C. Find the new temperature.\nAnswer: -30\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f3-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 5 °C every hour for 5 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 8 p.m.",
+            "answer": "-20"
+          },
+          {
+            "prompt": "(b) After that, the temperature falls a further 10 °C. Find the new temperature.",
+            "answer": "-30"
+          }
+        ],
         "context": "mountain",
         "answer": "35",
         "accepted": [
@@ -7108,6 +7162,10 @@
       {
         "id": "INT-9.04/f4-01.1",
         "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.\n(a) Write a calculation and work out the temperature at 9 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f4-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.",
         "context": "mountain",
         "answer": "-10",
         "accepted": [
@@ -7162,7 +7220,17 @@
       },
       {
         "id": "INT-9.04/f4-01.2",
-        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.\n(a) Write a calculation and work out the temperature at 9 p.m.\nAnswer: -10\n(b) After that, the temperature falls a further 8 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.\n(b) After that, the temperature falls a further 8 °C. Find the new temperature. Leave out the units when you type.",
+        "group": "INT-9.04/f4-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 9 p.m.",
+            "answer": "-10"
+          }
+        ],
         "context": "mountain",
         "answer": "-18",
         "accepted": [
@@ -7217,7 +7285,21 @@
       },
       {
         "id": "INT-9.04/f4-01.3",
-        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.\n(a) Write a calculation and work out the temperature at 9 p.m.\nAnswer: -10\n(b) After that, the temperature falls a further 8 °C. Find the new temperature.\nAnswer: -18\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f4-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 6 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 9 p.m.",
+            "answer": "-10"
+          },
+          {
+            "prompt": "(b) After that, the temperature falls a further 8 °C. Find the new temperature.",
+            "answer": "-18"
+          }
+        ],
         "context": "mountain",
         "answer": "26",
         "accepted": [
@@ -7272,6 +7354,10 @@
       {
         "id": "INT-9.04/f5-01.1",
         "prompt": "Mary's mobile-money account holds KSh 480. She pays 3 bills of KSh 120 each. The bank also charges KSh 135 in total, split equally over 3 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
+        "group": "INT-9.04/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Mary's mobile-money account holds KSh 480. She pays 3 bills of KSh 120 each. The bank also charges KSh 135 in total, split equally over 3 months, and takes one part now.",
         "context": "account",
         "answer": "-405",
         "accepted": [
@@ -7318,7 +7404,17 @@
       },
       {
         "id": "INT-9.04/f5-01.2",
-        "prompt": "Mary's mobile-money account holds KSh 480. She pays 3 bills of KSh 120 each. The bank also charges KSh 135 in total, split equally over 3 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change.\nAnswer: -405\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "prompt": "Mary's mobile-money account holds KSh 480. She pays 3 bills of KSh 120 each. The bank also charges KSh 135 in total, split equally over 3 months, and takes one part now.\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "group": "INT-9.04/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Mary's mobile-money account holds KSh 480. She pays 3 bills of KSh 120 each. The bank also charges KSh 135 in total, split equally over 3 months, and takes one part now.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the total change in her balance. A payment is a negative change.",
+            "answer": "-405"
+          }
+        ],
         "context": "account",
         "answer": "75",
         "accepted": [
@@ -7364,6 +7460,10 @@
       {
         "id": "INT-9.04/f6-01.1",
         "prompt": "Ruth's mobile-money account holds KSh 425. She pays 4 bills of KSh 80 each. The bank also charges KSh 160 in total, split equally over 4 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
+        "group": "INT-9.04/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Ruth's mobile-money account holds KSh 425. She pays 4 bills of KSh 80 each. The bank also charges KSh 160 in total, split equally over 4 months, and takes one part now.",
         "context": "account",
         "answer": "-360",
         "accepted": [
@@ -7410,7 +7510,17 @@
       },
       {
         "id": "INT-9.04/f6-01.2",
-        "prompt": "Ruth's mobile-money account holds KSh 425. She pays 4 bills of KSh 80 each. The bank also charges KSh 160 in total, split equally over 4 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change.\nAnswer: -360\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "prompt": "Ruth's mobile-money account holds KSh 425. She pays 4 bills of KSh 80 each. The bank also charges KSh 160 in total, split equally over 4 months, and takes one part now.\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "group": "INT-9.04/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Ruth's mobile-money account holds KSh 425. She pays 4 bills of KSh 80 each. The bank also charges KSh 160 in total, split equally over 4 months, and takes one part now.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the total change in her balance. A payment is a negative change.",
+            "answer": "-360"
+          }
+        ],
         "context": "account",
         "answer": "65",
         "accepted": [
@@ -7456,6 +7566,10 @@
       {
         "id": "INT-9.04/f7-01.1",
         "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.\n(a) Write a calculation and work out the temperature at 7 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f7-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.",
         "context": "mountain",
         "answer": "-3",
         "accepted": [
@@ -7510,7 +7624,17 @@
       },
       {
         "id": "INT-9.04/f7-01.2",
-        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.\n(a) Write a calculation and work out the temperature at 7 p.m.\nAnswer: -3\n(b) After that, the temperature falls a further 12 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.\n(b) After that, the temperature falls a further 12 °C. Find the new temperature. Leave out the units when you type.",
+        "group": "INT-9.04/f7-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 7 p.m.",
+            "answer": "-3"
+          }
+        ],
         "context": "mountain",
         "answer": "-15",
         "accepted": [
@@ -7565,7 +7689,21 @@
       },
       {
         "id": "INT-9.04/f7-01.3",
-        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.\n(a) Write a calculation and work out the temperature at 7 p.m.\nAnswer: -3\n(b) After that, the temperature falls a further 12 °C. Find the new temperature.\nAnswer: -15\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f7-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 3 °C every hour for 4 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 7 p.m.",
+            "answer": "-3"
+          },
+          {
+            "prompt": "(b) After that, the temperature falls a further 12 °C. Find the new temperature.",
+            "answer": "-15"
+          }
+        ],
         "context": "mountain",
         "answer": "24",
         "accepted": [
@@ -7620,6 +7758,10 @@
       {
         "id": "INT-9.04/f8-01.1",
         "prompt": "James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "group": "INT-9.04/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.",
         "context": "diver",
         "answer": "-6",
         "accepted": [
@@ -7665,7 +7807,17 @@
       },
       {
         "id": "INT-9.04/f8-01.2",
-        "prompt": "James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface.\nAnswer: -6\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
+        "prompt": "James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
+        "group": "INT-9.04/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out his depth now. Use a negative number for below the surface.",
+            "answer": "-6"
+          }
+        ],
         "context": "diver",
         "answer": "-12",
         "accepted": [
@@ -7713,6 +7865,9 @@
       {
         "id": "INT-9.04/f9-01.1",
         "prompt": "(a) Work out (8 - 9) × (-4).",
+        "group": "INT-9.04/f9-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "4",
         "accepted": [
@@ -7753,7 +7908,16 @@
       },
       {
         "id": "INT-9.04/f9-01.2",
-        "prompt": "(a) Work out (8 - 9) × (-4).\nAnswer: 4\n(b) Use your answer to (a) to work out 28 - (8 - 9) × (-4).",
+        "prompt": "(b) Use your answer to (a) to work out 28 - (8 - 9) × (-4).",
+        "group": "INT-9.04/f9-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (8 - 9) × (-4).",
+            "answer": "4"
+          }
+        ],
         "context": null,
         "answer": "24",
         "accepted": [
@@ -7799,6 +7963,10 @@
       {
         "id": "INT-9.04/f10-01.1",
         "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.\n(a) Write a calculation and work out the temperature at 9 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f10-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.",
         "context": "mountain",
         "answer": "-21",
         "accepted": [
@@ -7853,7 +8021,17 @@
       },
       {
         "id": "INT-9.04/f10-01.2",
-        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.\n(a) Write a calculation and work out the temperature at 9 p.m.\nAnswer: -21\n(b) After that, the temperature falls a further 11 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.\n(b) After that, the temperature falls a further 11 °C. Find the new temperature. Leave out the units when you type.",
+        "group": "INT-9.04/f10-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 9 p.m.",
+            "answer": "-21"
+          }
+        ],
         "context": "mountain",
         "answer": "-32",
         "accepted": [
@@ -7908,7 +8086,21 @@
       },
       {
         "id": "INT-9.04/f10-01.3",
-        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.\n(a) Write a calculation and work out the temperature at 9 p.m.\nAnswer: -21\n(b) After that, the temperature falls a further 11 °C. Find the new temperature.\nAnswer: -32\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f10-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 9 °C. It falls 5 °C every hour for 6 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 9 p.m.",
+            "answer": "-21"
+          },
+          {
+            "prompt": "(b) After that, the temperature falls a further 11 °C. Find the new temperature.",
+            "answer": "-32"
+          }
+        ],
         "context": "mountain",
         "answer": "41",
         "accepted": [
@@ -7963,6 +8155,9 @@
       {
         "id": "INT-9.04/f11-01.1",
         "prompt": "(a) Work out (2 - 3) × (-4).",
+        "group": "INT-9.04/f11-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "4",
         "accepted": [
@@ -8003,7 +8198,16 @@
       },
       {
         "id": "INT-9.04/f11-01.2",
-        "prompt": "(a) Work out (2 - 3) × (-4).\nAnswer: 4\n(b) Use your answer to (a) to work out 14 - (2 - 3) × (-4).",
+        "prompt": "(b) Use your answer to (a) to work out 14 - (2 - 3) × (-4).",
+        "group": "INT-9.04/f11-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (2 - 3) × (-4).",
+            "answer": "4"
+          }
+        ],
         "context": null,
         "answer": "10",
         "accepted": [
@@ -8049,6 +8253,10 @@
       {
         "id": "INT-9.04/f12-01.1",
         "prompt": "Mary's mobile-money account holds KSh 215. She pays 2 bills of KSh 70 each. The bank also charges KSh 50 in total, split equally over 2 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
+        "group": "INT-9.04/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Mary's mobile-money account holds KSh 215. She pays 2 bills of KSh 70 each. The bank also charges KSh 50 in total, split equally over 2 months, and takes one part now.",
         "context": "account",
         "answer": "-165",
         "accepted": [
@@ -8095,7 +8303,17 @@
       },
       {
         "id": "INT-9.04/f12-01.2",
-        "prompt": "Mary's mobile-money account holds KSh 215. She pays 2 bills of KSh 70 each. The bank also charges KSh 50 in total, split equally over 2 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change.\nAnswer: -165\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "prompt": "Mary's mobile-money account holds KSh 215. She pays 2 bills of KSh 70 each. The bank also charges KSh 50 in total, split equally over 2 months, and takes one part now.\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "group": "INT-9.04/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Mary's mobile-money account holds KSh 215. She pays 2 bills of KSh 70 each. The bank also charges KSh 50 in total, split equally over 2 months, and takes one part now.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the total change in her balance. A payment is a negative change.",
+            "answer": "-165"
+          }
+        ],
         "context": "account",
         "answer": "50",
         "accepted": [
@@ -8141,6 +8359,10 @@
       {
         "id": "INT-9.04/f13-01.1",
         "prompt": "Ruth's mobile-money account holds KSh 283. She pays 4 bills of KSh 60 each. The bank also charges KSh 80 in total, split equally over 4 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
+        "group": "INT-9.04/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Ruth's mobile-money account holds KSh 283. She pays 4 bills of KSh 60 each. The bank also charges KSh 80 in total, split equally over 4 months, and takes one part now.",
         "context": "account",
         "answer": "-260",
         "accepted": [
@@ -8187,7 +8409,17 @@
       },
       {
         "id": "INT-9.04/f13-01.2",
-        "prompt": "Ruth's mobile-money account holds KSh 283. She pays 4 bills of KSh 60 each. The bank also charges KSh 80 in total, split equally over 4 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change.\nAnswer: -260\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "prompt": "Ruth's mobile-money account holds KSh 283. She pays 4 bills of KSh 60 each. The bank also charges KSh 80 in total, split equally over 4 months, and takes one part now.\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "group": "INT-9.04/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Ruth's mobile-money account holds KSh 283. She pays 4 bills of KSh 60 each. The bank also charges KSh 80 in total, split equally over 4 months, and takes one part now.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the total change in her balance. A payment is a negative change.",
+            "answer": "-260"
+          }
+        ],
         "context": "account",
         "answer": "23",
         "accepted": [
@@ -8233,6 +8465,10 @@
       {
         "id": "INT-9.04/f14-01.1",
         "prompt": "James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "group": "INT-9.04/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.",
         "context": "diver",
         "answer": "-1",
         "accepted": [
@@ -8286,7 +8522,17 @@
       },
       {
         "id": "INT-9.04/f14-01.2",
-        "prompt": "James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface.\nAnswer: -1\n(b) Then he dives 4 m. Find his depth. Leave out the units when you type.",
+        "prompt": "James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(b) Then he dives 4 m. Find his depth. Leave out the units when you type.",
+        "group": "INT-9.04/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out his depth now. Use a negative number for below the surface.",
+            "answer": "-1"
+          }
+        ],
         "context": "diver",
         "answer": "-5",
         "accepted": [
@@ -8342,6 +8588,9 @@
       {
         "id": "INT-9.04/f15-01.1",
         "prompt": "(a) Work out (6 - 9) × (-2).",
+        "group": "INT-9.04/f15-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "6",
         "accepted": [
@@ -8382,7 +8631,16 @@
       },
       {
         "id": "INT-9.04/f15-01.2",
-        "prompt": "(a) Work out (6 - 9) × (-2).\nAnswer: 6\n(b) Use your answer to (a) to work out 16 - (6 - 9) × (-2).",
+        "prompt": "(b) Use your answer to (a) to work out 16 - (6 - 9) × (-2).",
+        "group": "INT-9.04/f15-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (6 - 9) × (-2).",
+            "answer": "6"
+          }
+        ],
         "context": null,
         "answer": "10",
         "accepted": [
@@ -8428,6 +8686,10 @@
       {
         "id": "INT-9.04/f16-01.1",
         "prompt": "David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "group": "INT-9.04/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.",
         "context": "diver",
         "answer": "-3",
         "accepted": [
@@ -8481,7 +8743,17 @@
       },
       {
         "id": "INT-9.04/f16-01.2",
-        "prompt": "David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface.\nAnswer: -3\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
+        "prompt": "David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
+        "group": "INT-9.04/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out his depth now. Use a negative number for below the surface.",
+            "answer": "-3"
+          }
+        ],
         "context": "diver",
         "answer": "-8",
         "accepted": [
@@ -8537,6 +8809,10 @@
       {
         "id": "INT-9.04/f17-01.1",
         "prompt": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "group": "INT-9.04/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.",
         "context": "diver",
         "answer": "-3",
         "accepted": [
@@ -8590,7 +8866,17 @@
       },
       {
         "id": "INT-9.04/f17-01.2",
-        "prompt": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface.\nAnswer: -3\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
+        "group": "INT-9.04/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out his depth now. Use a negative number for below the surface.",
+            "answer": "-3"
+          }
+        ],
         "context": "diver",
         "answer": "-8",
         "accepted": [
@@ -8646,6 +8932,10 @@
       {
         "id": "INT-9.04/f18-01.1",
         "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f18-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.",
         "context": "mountain",
         "answer": "-12",
         "accepted": [
@@ -8700,7 +8990,17 @@
       },
       {
         "id": "INT-9.04/f18-01.2",
-        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m.\nAnswer: -12\n(b) After that, the temperature falls a further 19 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.\n(b) After that, the temperature falls a further 19 °C. Find the new temperature. Leave out the units when you type.",
+        "group": "INT-9.04/f18-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 8 p.m.",
+            "answer": "-12"
+          }
+        ],
         "context": "mountain",
         "answer": "-31",
         "accepted": [
@@ -8755,7 +9055,21 @@
       },
       {
         "id": "INT-9.04/f18-01.3",
-        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m.\nAnswer: -12\n(b) After that, the temperature falls a further 19 °C. Find the new temperature.\nAnswer: -31\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f18-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 4 °C every hour for 5 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 8 p.m.",
+            "answer": "-12"
+          },
+          {
+            "prompt": "(b) After that, the temperature falls a further 19 °C. Find the new temperature.",
+            "answer": "-31"
+          }
+        ],
         "context": "mountain",
         "answer": "39",
         "accepted": [
@@ -8810,6 +9124,10 @@
       {
         "id": "INT-9.04/f19-01.1",
         "prompt": "The temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.\n(a) Write a calculation and work out the temperature at 6 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f19-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.",
         "context": "mountain",
         "answer": "-11",
         "accepted": [
@@ -8864,7 +9182,17 @@
       },
       {
         "id": "INT-9.04/f19-01.2",
-        "prompt": "The temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.\n(a) Write a calculation and work out the temperature at 6 p.m.\nAnswer: -11\n(b) After that, the temperature falls a further 14 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.\n(b) After that, the temperature falls a further 14 °C. Find the new temperature. Leave out the units when you type.",
+        "group": "INT-9.04/f19-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 6 p.m.",
+            "answer": "-11"
+          }
+        ],
         "context": "mountain",
         "answer": "-25",
         "accepted": [
@@ -8919,7 +9247,21 @@
       },
       {
         "id": "INT-9.04/f19-01.3",
-        "prompt": "The temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.\n(a) Write a calculation and work out the temperature at 6 p.m.\nAnswer: -11\n(b) After that, the temperature falls a further 14 °C. Find the new temperature.\nAnswer: -25\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f19-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 4 °C. It falls 5 °C every hour for 3 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 6 p.m.",
+            "answer": "-11"
+          },
+          {
+            "prompt": "(b) After that, the temperature falls a further 14 °C. Find the new temperature.",
+            "answer": "-25"
+          }
+        ],
         "context": "mountain",
         "answer": "29",
         "accepted": [
@@ -8974,6 +9316,9 @@
       {
         "id": "INT-9.04/f20-01.1",
         "prompt": "(a) Work out (8 - 9) × (-3).",
+        "group": "INT-9.04/f20-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -9014,7 +9359,16 @@
       },
       {
         "id": "INT-9.04/f20-01.2",
-        "prompt": "(a) Work out (8 - 9) × (-3).\nAnswer: 3\n(b) Use your answer to (a) to work out 11 - (8 - 9) × (-3).",
+        "prompt": "(b) Use your answer to (a) to work out 11 - (8 - 9) × (-3).",
+        "group": "INT-9.04/f20-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (8 - 9) × (-3).",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "8",
         "accepted": [
@@ -9060,6 +9414,9 @@
       {
         "id": "INT-9.04/f21-01.1",
         "prompt": "(a) Work out (8 - 9) × (-5).",
+        "group": "INT-9.04/f21-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "5",
         "accepted": [
@@ -9100,7 +9457,16 @@
       },
       {
         "id": "INT-9.04/f21-01.2",
-        "prompt": "(a) Work out (8 - 9) × (-5).\nAnswer: 5\n(b) Use your answer to (a) to work out 22 - (8 - 9) × (-5).",
+        "prompt": "(b) Use your answer to (a) to work out 22 - (8 - 9) × (-5).",
+        "group": "INT-9.04/f21-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (8 - 9) × (-5).",
+            "answer": "5"
+          }
+        ],
         "context": null,
         "answer": "17",
         "accepted": [
@@ -9146,6 +9512,10 @@
       {
         "id": "INT-9.04/f22-01.1",
         "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f22-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.",
         "context": "mountain",
         "answer": "-10",
         "accepted": [
@@ -9200,7 +9570,17 @@
       },
       {
         "id": "INT-9.04/f22-01.2",
-        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m.\nAnswer: -10\n(b) After that, the temperature falls a further 13 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.\n(b) After that, the temperature falls a further 13 °C. Find the new temperature. Leave out the units when you type.",
+        "group": "INT-9.04/f22-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 8 p.m.",
+            "answer": "-10"
+          }
+        ],
         "context": "mountain",
         "answer": "-23",
         "accepted": [
@@ -9255,7 +9635,21 @@
       },
       {
         "id": "INT-9.04/f22-01.3",
-        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.\n(a) Write a calculation and work out the temperature at 8 p.m.\nAnswer: -10\n(b) After that, the temperature falls a further 13 °C. Find the new temperature.\nAnswer: -23\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f22-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 5 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 8 p.m.",
+            "answer": "-10"
+          },
+          {
+            "prompt": "(b) After that, the temperature falls a further 13 °C. Find the new temperature.",
+            "answer": "-23"
+          }
+        ],
         "context": "mountain",
         "answer": "28",
         "accepted": [
@@ -9310,6 +9704,9 @@
       {
         "id": "INT-9.04/f23-01.1",
         "prompt": "(a) Work out (5 - 8) × (-3).",
+        "group": "INT-9.04/f23-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "9",
         "accepted": [
@@ -9350,7 +9747,16 @@
       },
       {
         "id": "INT-9.04/f23-01.2",
-        "prompt": "(a) Work out (5 - 8) × (-3).\nAnswer: 9\n(b) Use your answer to (a) to work out 18 - (5 - 8) × (-3).",
+        "prompt": "(b) Use your answer to (a) to work out 18 - (5 - 8) × (-3).",
+        "group": "INT-9.04/f23-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (5 - 8) × (-3).",
+            "answer": "9"
+          }
+        ],
         "context": null,
         "answer": "9",
         "accepted": [
@@ -9395,7 +9801,17 @@
       },
       {
         "id": "INT-9.04/f24-01.2",
-        "prompt": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface.\nAnswer: -3\n(b) Then he dives 3 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(b) Then he dives 3 m. Find his depth. Leave out the units when you type.",
+        "group": "INT-9.04/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out his depth now. Use a negative number for below the surface.",
+            "answer": "-3"
+          }
+        ],
         "context": "diver",
         "answer": "-6",
         "accepted": [
@@ -9451,6 +9867,9 @@
       {
         "id": "INT-9.04/f25-01.1",
         "prompt": "(a) Work out (3 - 7) × (-2).",
+        "group": "INT-9.04/f25-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "8",
         "accepted": [
@@ -9491,7 +9910,16 @@
       },
       {
         "id": "INT-9.04/f25-01.2",
-        "prompt": "(a) Work out (3 - 7) × (-2).\nAnswer: 8\n(b) Use your answer to (a) to work out 10 - (3 - 7) × (-2).",
+        "prompt": "(b) Use your answer to (a) to work out 10 - (3 - 7) × (-2).",
+        "group": "INT-9.04/f25-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (3 - 7) × (-2).",
+            "answer": "8"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -9537,6 +9965,10 @@
       {
         "id": "INT-9.04/f26-01.1",
         "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.\n(a) Write a calculation and work out the temperature at 7 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f26-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.",
         "context": "mountain",
         "answer": "-4",
         "accepted": [
@@ -9591,7 +10023,17 @@
       },
       {
         "id": "INT-9.04/f26-01.2",
-        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.\n(a) Write a calculation and work out the temperature at 7 p.m.\nAnswer: -4\n(b) After that, the temperature falls a further 13 °C. Find the new temperature. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.\n(b) After that, the temperature falls a further 13 °C. Find the new temperature. Leave out the units when you type.",
+        "group": "INT-9.04/f26-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 7 p.m.",
+            "answer": "-4"
+          }
+        ],
         "context": "mountain",
         "answer": "-17",
         "accepted": [
@@ -9646,7 +10088,21 @@
       },
       {
         "id": "INT-9.04/f26-01.3",
-        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.\n(a) Write a calculation and work out the temperature at 7 p.m.\nAnswer: -4\n(b) After that, the temperature falls a further 13 °C. Find the new temperature.\nAnswer: -17\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "prompt": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.\n(c) Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+        "group": "INT-9.04/f26-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature on a mountain at 3 p.m. is 8 °C. It falls 3 °C every hour for 4 hours.",
+        "earlier": [
+          {
+            "prompt": "(a) Write a calculation and work out the temperature at 7 p.m.",
+            "answer": "-4"
+          },
+          {
+            "prompt": "(b) After that, the temperature falls a further 13 °C. Find the new temperature.",
+            "answer": "-17"
+          }
+        ],
         "context": "mountain",
         "answer": "25",
         "accepted": [
@@ -9701,6 +10157,9 @@
       {
         "id": "INT-9.04/f27-01.1",
         "prompt": "(a) Work out (1 - 5) × (-5).",
+        "group": "INT-9.04/f27-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "20",
         "accepted": [
@@ -9731,6 +10190,124 @@
           },
           {
             "value": "-20",
+            "mistakeId": "INT-9.04/m2",
+            "failingStep": "INT-9.04/s2",
+            "reveals": [
+              "INT-9.02"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "INT-9.04/f24-01.1",
+        "prompt": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "group": "INT-9.04/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.",
+        "context": "diver",
+        "answer": "-3",
+        "accepted": [
+          "-3",
+          "−3",
+          "-3.0",
+          "−3.0",
+          "-3.00",
+          "−3.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-9.04/s1": "Do 3 × 3 first, before the last + or -.",
+          "INT-9.04/s2": "Work out the signs: 3 × 3 = 9.",
+          "INT-9.04/s3": "3 × 3 = 9. Put it back: (-12) + 9.",
+          "INT-9.04/s4": "3 × 3 = 9, then (-12) + 9 = -3."
+        },
+        "templateId": "INT-9.04/t-exam-diver",
+        "numbers": [
+          "12",
+          "12",
+          "3",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "-27",
+            "mistakeId": "INT-9.04/m1",
+            "failingStep": "INT-9.04/s1",
+            "reveals": [
+              "INT-9.04"
+            ]
+          },
+          {
+            "value": "-21",
+            "mistakeId": "INT-9.04/m2",
+            "failingStep": "INT-9.04/s2",
+            "reveals": [
+              "INT-9.02"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "INT-9.04/m3",
+            "failingStep": "INT-9.04/s4",
+            "reveals": [
+              "INT-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-9.04/f27-01.2",
+        "prompt": "(b) Use your answer to (a) to work out 28 - (1 - 5) × (-5).",
+        "group": "INT-9.04/f27-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (1 - 5) × (-5).",
+            "answer": "20"
+          }
+        ],
+        "context": null,
+        "answer": "8",
+        "accepted": [
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket and the × before the -.",
+          "INT-9.04/s2": "1 - 5 = (-4), then (-4) × (-5) = 20.",
+          "INT-9.04/s3": "(1 - 5) × (-5) = 20. Put it back: 28 - 20.",
+          "INT-9.04/s4": "(1 - 5) × (-5) = 20, then 28 - 20 = 8."
+        },
+        "templateId": "INT-9.04/t-exam-chain",
+        "numbers": [
+          "20",
+          "28",
+          "1",
+          "5",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "INT-9.04/m1",
+            "failingStep": "INT-9.04/s1",
+            "reveals": [
+              "INT-9.04"
+            ]
+          },
+          {
+            "value": "48",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [

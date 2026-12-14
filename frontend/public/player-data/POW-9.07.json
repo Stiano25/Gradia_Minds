@@ -6066,6 +6066,9 @@
       {
         "id": "POW-9.07/f1-01.1",
         "prompt": "(a) Simplify 4x^0.",
+        "group": "POW-9.07/f1-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "4",
         "accepted": [
@@ -6106,7 +6109,16 @@
       },
       {
         "id": "POW-9.07/f1-01.2",
-        "prompt": "(a) Simplify 4x^0.\nAnswer: 4\n(b) Simplify 4x^0 + (4x)^0.",
+        "prompt": "(b) Simplify 4x^0 + (4x)^0.",
+        "group": "POW-9.07/f1-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 4x^0.",
+            "answer": "4"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -6159,6 +6171,9 @@
       {
         "id": "POW-9.07/f2-01.1",
         "prompt": "(a) Work out 5^2 ÷ 5^2.",
+        "group": "POW-9.07/f2-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6201,7 +6216,16 @@
       },
       {
         "id": "POW-9.07/f2-01.2",
-        "prompt": "(a) Work out 5^2 ÷ 5^2.\nAnswer: 1\n(b) Hence state the value of 5^0.",
+        "prompt": "(b) Hence state the value of 5^0.",
+        "group": "POW-9.07/f2-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5^2 ÷ 5^2.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6243,7 +6267,20 @@
       },
       {
         "id": "POW-9.07/f2-01.3",
-        "prompt": "(a) Work out 5^2 ÷ 5^2.\nAnswer: 1\n(b) Hence state the value of 5^0.\nAnswer: 1\n(c) Work out 6 × 5^0 + (6 × 5)^0.",
+        "prompt": "(c) Work out 6 × 5^0 + (6 × 5)^0.",
+        "group": "POW-9.07/f2-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5^2 ÷ 5^2.",
+            "answer": "1"
+          },
+          {
+            "prompt": "(b) Hence state the value of 5^0.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "7",
         "accepted": [
@@ -6299,6 +6336,9 @@
       {
         "id": "POW-9.07/f3-01.1",
         "prompt": "(a) Work out 4^0 + 5^0 + 4^0.",
+        "group": "POW-9.07/f3-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -6351,7 +6391,16 @@
       },
       {
         "id": "POW-9.07/f3-01.2",
-        "prompt": "(a) Work out 4^0 + 5^0 + 4^0.\nAnswer: 3\n(b) Work out 5^0 × 4^0 + 4.",
+        "prompt": "(b) Work out 5^0 × 4^0 + 4.",
+        "group": "POW-9.07/f3-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4^0 + 5^0 + 4^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -6405,6 +6454,9 @@
       {
         "id": "POW-9.07/f4-01.1",
         "prompt": "(a) Simplify 2a^0.",
+        "group": "POW-9.07/f4-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2",
         "accepted": [
@@ -6445,7 +6497,16 @@
       },
       {
         "id": "POW-9.07/f4-01.2",
-        "prompt": "(a) Simplify 2a^0.\nAnswer: 2\n(b) Simplify 2a^0 + (2a)^0.",
+        "prompt": "(b) Simplify 2a^0 + (2a)^0.",
+        "group": "POW-9.07/f4-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 2a^0.",
+            "answer": "2"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -6490,6 +6551,9 @@
       {
         "id": "POW-9.07/f5-01.1",
         "prompt": "(a) Simplify 5x^0.",
+        "group": "POW-9.07/f5-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "5",
         "accepted": [
@@ -6530,7 +6594,16 @@
       },
       {
         "id": "POW-9.07/f5-01.2",
-        "prompt": "(a) Simplify 5x^0.\nAnswer: 5\n(b) Simplify 5x^0 + (5x)^0.",
+        "prompt": "(b) Simplify 5x^0 + (5x)^0.",
+        "group": "POW-9.07/f5-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 5x^0.",
+            "answer": "5"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -6583,6 +6656,9 @@
       {
         "id": "POW-9.07/f6-01.1",
         "prompt": "(a) Work out 2^4 ÷ 2^4.",
+        "group": "POW-9.07/f6-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6625,7 +6701,16 @@
       },
       {
         "id": "POW-9.07/f6-01.2",
-        "prompt": "(a) Work out 2^4 ÷ 2^4.\nAnswer: 1\n(b) Hence state the value of 2^0.",
+        "prompt": "(b) Hence state the value of 2^0.",
+        "group": "POW-9.07/f6-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^4 ÷ 2^4.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6667,7 +6752,20 @@
       },
       {
         "id": "POW-9.07/f6-01.3",
-        "prompt": "(a) Work out 2^4 ÷ 2^4.\nAnswer: 1\n(b) Hence state the value of 2^0.\nAnswer: 1\n(c) Work out 4 × 2^0 + (4 × 2)^0.",
+        "prompt": "(c) Work out 4 × 2^0 + (4 × 2)^0.",
+        "group": "POW-9.07/f6-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^4 ÷ 2^4.",
+            "answer": "1"
+          },
+          {
+            "prompt": "(b) Hence state the value of 2^0.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -6723,6 +6821,10 @@
       {
         "id": "POW-9.07/f7-01.1",
         "prompt": "The row 3^3 = 27, 3^2 = 9, 3^1 = 3, where every step divides by 3.\n(a) Write the value of the next step in the row, 3^0.",
+        "group": "POW-9.07/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The row 3^3 = 27, 3^2 = 9, 3^1 = 3, where every step divides by 3.",
         "context": "shrinking-row",
         "answer": "1",
         "accepted": [
@@ -6773,7 +6875,17 @@
       },
       {
         "id": "POW-9.07/f7-01.2",
-        "prompt": "The row 3^3 = 27, 3^2 = 9, 3^1 = 3, where every step divides by 3.\n(a) Write the value of the next step in the row, 3^0.\nAnswer: 1\n(b) Work out 3^0 + 3^1.",
+        "prompt": "The row 3^3 = 27, 3^2 = 9, 3^1 = 3, where every step divides by 3.\n(b) Work out 3^0 + 3^1.",
+        "group": "POW-9.07/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The row 3^3 = 27, 3^2 = 9, 3^1 = 3, where every step divides by 3.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the value of the next step in the row, 3^0.",
+            "answer": "1"
+          }
+        ],
         "context": "shrinking-row",
         "answer": "4",
         "accepted": [
@@ -6828,6 +6940,9 @@
       {
         "id": "POW-9.07/f8-01.1",
         "prompt": "(a) Work out 5^4 ÷ 5^4.",
+        "group": "POW-9.07/f8-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6871,6 +6986,9 @@
       {
         "id": "POW-9.07/f9-01.1",
         "prompt": "(a) Work out 5^3 ÷ 5^3.",
+        "group": "POW-9.07/f9-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6914,6 +7032,9 @@
       {
         "id": "POW-9.07/f10-01.1",
         "prompt": "(a) Work out 4^0 + 5^0 + 9^0.",
+        "group": "POW-9.07/f10-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -6966,7 +7087,16 @@
       },
       {
         "id": "POW-9.07/f10-01.2",
-        "prompt": "(a) Work out 4^0 + 5^0 + 9^0.\nAnswer: 3\n(b) Work out 5^0 × 9^0 + 4.",
+        "prompt": "(b) Work out 5^0 × 9^0 + 4.",
+        "group": "POW-9.07/f10-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4^0 + 5^0 + 9^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -7020,6 +7150,9 @@
       {
         "id": "POW-9.07/f11-01.1",
         "prompt": "(a) Work out 4^0 + 7^0 + 8^0.",
+        "group": "POW-9.07/f11-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -7072,7 +7205,16 @@
       },
       {
         "id": "POW-9.07/f11-01.2",
-        "prompt": "(a) Work out 4^0 + 7^0 + 8^0.\nAnswer: 3\n(b) Work out 7^0 × 8^0 + 4.",
+        "prompt": "(b) Work out 7^0 × 8^0 + 4.",
+        "group": "POW-9.07/f11-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4^0 + 7^0 + 8^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -7126,6 +7268,9 @@
       {
         "id": "POW-9.07/f12-01.1",
         "prompt": "(a) Work out 3^4 ÷ 3^4.",
+        "group": "POW-9.07/f12-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7168,7 +7313,16 @@
       },
       {
         "id": "POW-9.07/f12-01.2",
-        "prompt": "(a) Work out 3^4 ÷ 3^4.\nAnswer: 1\n(b) Hence state the value of 3^0.",
+        "prompt": "(b) Hence state the value of 3^0.",
+        "group": "POW-9.07/f12-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^4 ÷ 3^4.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7210,7 +7364,20 @@
       },
       {
         "id": "POW-9.07/f12-01.3",
-        "prompt": "(a) Work out 3^4 ÷ 3^4.\nAnswer: 1\n(b) Hence state the value of 3^0.\nAnswer: 1\n(c) Work out 6 × 3^0 + (6 × 3)^0.",
+        "prompt": "(c) Work out 6 × 3^0 + (6 × 3)^0.",
+        "group": "POW-9.07/f12-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^4 ÷ 3^4.",
+            "answer": "1"
+          },
+          {
+            "prompt": "(b) Hence state the value of 3^0.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "7",
         "accepted": [
@@ -7266,6 +7433,10 @@
       {
         "id": "POW-9.07/f13-01.1",
         "prompt": "The row 2^3 = 8, 2^2 = 4, 2^1 = 2, where every step divides by 2.\n(a) Write the value of the next step in the row, 2^0.",
+        "group": "POW-9.07/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The row 2^3 = 8, 2^2 = 4, 2^1 = 2, where every step divides by 2.",
         "context": "shrinking-row",
         "answer": "1",
         "accepted": [
@@ -7316,7 +7487,17 @@
       },
       {
         "id": "POW-9.07/f13-01.2",
-        "prompt": "The row 2^3 = 8, 2^2 = 4, 2^1 = 2, where every step divides by 2.\n(a) Write the value of the next step in the row, 2^0.\nAnswer: 1\n(b) Work out 2^0 + 2^1.",
+        "prompt": "The row 2^3 = 8, 2^2 = 4, 2^1 = 2, where every step divides by 2.\n(b) Work out 2^0 + 2^1.",
+        "group": "POW-9.07/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The row 2^3 = 8, 2^2 = 4, 2^1 = 2, where every step divides by 2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the value of the next step in the row, 2^0.",
+            "answer": "1"
+          }
+        ],
         "context": "shrinking-row",
         "answer": "3",
         "accepted": [
@@ -7371,6 +7552,10 @@
       {
         "id": "POW-9.07/f17-01.1",
         "prompt": "The row 5^3 = 125, 5^2 = 25, 5^1 = 5, where every step divides by 5.\n(a) Write the value of the next step in the row, 5^0.",
+        "group": "POW-9.07/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The row 5^3 = 125, 5^2 = 25, 5^1 = 5, where every step divides by 5.",
         "context": "shrinking-row",
         "answer": "1",
         "accepted": [
@@ -7421,7 +7606,17 @@
       },
       {
         "id": "POW-9.07/f17-01.2",
-        "prompt": "The row 5^3 = 125, 5^2 = 25, 5^1 = 5, where every step divides by 5.\n(a) Write the value of the next step in the row, 5^0.\nAnswer: 1\n(b) Work out 5^0 + 5^1.",
+        "prompt": "The row 5^3 = 125, 5^2 = 25, 5^1 = 5, where every step divides by 5.\n(b) Work out 5^0 + 5^1.",
+        "group": "POW-9.07/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The row 5^3 = 125, 5^2 = 25, 5^1 = 5, where every step divides by 5.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the value of the next step in the row, 5^0.",
+            "answer": "1"
+          }
+        ],
         "context": "shrinking-row",
         "answer": "6",
         "accepted": [
@@ -7476,6 +7671,9 @@
       {
         "id": "POW-9.07/f23-01.1",
         "prompt": "(a) Work out 6^0 + 3^0 + 9^0.",
+        "group": "POW-9.07/f23-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -7528,7 +7726,16 @@
       },
       {
         "id": "POW-9.07/f23-01.2",
-        "prompt": "(a) Work out 6^0 + 3^0 + 9^0.\nAnswer: 3\n(b) Work out 3^0 × 9^0 + 6.",
+        "prompt": "(b) Work out 3^0 × 9^0 + 6.",
+        "group": "POW-9.07/f23-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 6^0 + 3^0 + 9^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "7",
         "accepted": [
@@ -7581,7 +7788,20 @@
       },
       {
         "id": "POW-9.07/f24-01.3",
-        "prompt": "(a) Work out 2^4 ÷ 2^4.\nAnswer: 1\n(b) Hence state the value of 2^0.\nAnswer: 1\n(c) Work out 6 × 2^0 + (6 × 2)^0.",
+        "prompt": "(c) Work out 6 × 2^0 + (6 × 2)^0.",
+        "group": "POW-9.07/f24-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^4 ÷ 2^4.",
+            "answer": "1"
+          },
+          {
+            "prompt": "(b) Hence state the value of 2^0.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "7",
         "accepted": [
@@ -7637,6 +7857,9 @@
       {
         "id": "POW-9.07/f26-01.1",
         "prompt": "(a) Work out 3^2 ÷ 3^2.",
+        "group": "POW-9.07/f26-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7679,7 +7902,20 @@
       },
       {
         "id": "POW-9.07/f26-01.3",
-        "prompt": "(a) Work out 3^2 ÷ 3^2.\nAnswer: 1\n(b) Hence state the value of 3^0.\nAnswer: 1\n(c) Work out 4 × 3^0 + (4 × 3)^0.",
+        "prompt": "(c) Work out 4 × 3^0 + (4 × 3)^0.",
+        "group": "POW-9.07/f26-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^2 ÷ 3^2.",
+            "answer": "1"
+          },
+          {
+            "prompt": "(b) Hence state the value of 3^0.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -7735,6 +7971,9 @@
       {
         "id": "POW-9.07/f27-01.1",
         "prompt": "(a) Work out 2^0 + 7^0 + 4^0.",
+        "group": "POW-9.07/f27-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -7787,7 +8026,16 @@
       },
       {
         "id": "POW-9.07/f27-01.2",
-        "prompt": "(a) Work out 2^0 + 7^0 + 4^0.\nAnswer: 3\n(b) Work out 7^0 × 4^0 + 2.",
+        "prompt": "(b) Work out 7^0 × 4^0 + 2.",
+        "group": "POW-9.07/f27-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^0 + 7^0 + 4^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -7841,6 +8089,9 @@
       {
         "id": "POW-9.07/f28-01.1",
         "prompt": "(a) Simplify 3x^0.",
+        "group": "POW-9.07/f28-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -7881,7 +8132,16 @@
       },
       {
         "id": "POW-9.07/f28-01.2",
-        "prompt": "(a) Simplify 3x^0.\nAnswer: 3\n(b) Simplify 3x^0 + (3x)^0.",
+        "prompt": "(b) Simplify 3x^0 + (3x)^0.",
+        "group": "POW-9.07/f28-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 3x^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "4",
         "accepted": [
@@ -7934,6 +8194,9 @@
       {
         "id": "POW-9.07/f32-01.1",
         "prompt": "(a) Work out 2^0 + 7^0 + 9^0.",
+        "group": "POW-9.07/f32-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -7986,7 +8249,16 @@
       },
       {
         "id": "POW-9.07/f32-01.2",
-        "prompt": "(a) Work out 2^0 + 7^0 + 9^0.\nAnswer: 3\n(b) Work out 7^0 × 9^0 + 2.",
+        "prompt": "(b) Work out 7^0 × 9^0 + 2.",
+        "group": "POW-9.07/f32-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^0 + 7^0 + 9^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8040,6 +8312,9 @@
       {
         "id": "POW-9.07/f33-01.1",
         "prompt": "(a) Work out 2^2 ÷ 2^2.",
+        "group": "POW-9.07/f33-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8082,7 +8357,20 @@
       },
       {
         "id": "POW-9.07/f33-01.3",
-        "prompt": "(a) Work out 2^2 ÷ 2^2.\nAnswer: 1\n(b) Hence state the value of 2^0.\nAnswer: 1\n(c) Work out 3 × 2^0 + (3 × 2)^0.",
+        "prompt": "(c) Work out 3 × 2^0 + (3 × 2)^0.",
+        "group": "POW-9.07/f33-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^2 ÷ 2^2.",
+            "answer": "1"
+          },
+          {
+            "prompt": "(b) Hence state the value of 2^0.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "4",
         "accepted": [
@@ -8138,6 +8426,9 @@
       {
         "id": "POW-9.07/f39-01.1",
         "prompt": "(a) Work out 2^0 + 5^0 + 8^0.",
+        "group": "POW-9.07/f39-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8190,7 +8481,16 @@
       },
       {
         "id": "POW-9.07/f39-01.2",
-        "prompt": "(a) Work out 2^0 + 5^0 + 8^0.\nAnswer: 3\n(b) Work out 5^0 × 8^0 + 2.",
+        "prompt": "(b) Work out 5^0 × 8^0 + 2.",
+        "group": "POW-9.07/f39-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^0 + 5^0 + 8^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8244,6 +8544,9 @@
       {
         "id": "POW-9.07/f42-01.1",
         "prompt": "(a) Work out 4^0 + 3^0 + 4^0.",
+        "group": "POW-9.07/f42-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8296,7 +8599,16 @@
       },
       {
         "id": "POW-9.07/f42-01.2",
-        "prompt": "(a) Work out 4^0 + 3^0 + 4^0.\nAnswer: 3\n(b) Work out 3^0 × 4^0 + 4.",
+        "prompt": "(b) Work out 3^0 × 4^0 + 4.",
+        "group": "POW-9.07/f42-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4^0 + 3^0 + 4^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -8350,6 +8662,9 @@
       {
         "id": "POW-9.07/f45-01.1",
         "prompt": "(a) Work out 3^3 ÷ 3^3.",
+        "group": "POW-9.07/f45-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8393,6 +8708,9 @@
       {
         "id": "POW-9.07/f47-01.1",
         "prompt": "(a) Work out 2^0 + 7^0 + 8^0.",
+        "group": "POW-9.07/f47-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8445,7 +8763,16 @@
       },
       {
         "id": "POW-9.07/f47-01.2",
-        "prompt": "(a) Work out 2^0 + 7^0 + 8^0.\nAnswer: 3\n(b) Work out 7^0 × 8^0 + 2.",
+        "prompt": "(b) Work out 7^0 × 8^0 + 2.",
+        "group": "POW-9.07/f47-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^0 + 7^0 + 8^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8499,6 +8826,9 @@
       {
         "id": "POW-9.07/f48-01.1",
         "prompt": "(a) Work out 4^0 + 5^0 + 8^0.",
+        "group": "POW-9.07/f48-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8551,7 +8881,16 @@
       },
       {
         "id": "POW-9.07/f48-01.2",
-        "prompt": "(a) Work out 4^0 + 5^0 + 8^0.\nAnswer: 3\n(b) Work out 5^0 × 8^0 + 4.",
+        "prompt": "(b) Work out 5^0 × 8^0 + 4.",
+        "group": "POW-9.07/f48-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4^0 + 5^0 + 8^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -8605,6 +8944,9 @@
       {
         "id": "POW-9.07/f54-01.1",
         "prompt": "(a) Work out 2^0 + 3^0 + 4^0.",
+        "group": "POW-9.07/f54-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8657,7 +8999,16 @@
       },
       {
         "id": "POW-9.07/f54-01.2",
-        "prompt": "(a) Work out 2^0 + 3^0 + 4^0.\nAnswer: 3\n(b) Work out 3^0 × 4^0 + 2.",
+        "prompt": "(b) Work out 3^0 × 4^0 + 2.",
+        "group": "POW-9.07/f54-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^0 + 3^0 + 4^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8710,7 +9061,20 @@
       },
       {
         "id": "POW-9.07/f56-01.3",
-        "prompt": "(a) Work out 5^3 ÷ 5^3.\nAnswer: 1\n(b) Hence state the value of 5^0.\nAnswer: 1\n(c) Work out 4 × 5^0 + (4 × 5)^0.",
+        "prompt": "(c) Work out 4 × 5^0 + (4 × 5)^0.",
+        "group": "POW-9.07/f56-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5^3 ÷ 5^3.",
+            "answer": "1"
+          },
+          {
+            "prompt": "(b) Hence state the value of 5^0.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -8766,6 +9130,9 @@
       {
         "id": "POW-9.07/f66-01.1",
         "prompt": "(a) Work out 2^0 + 5^0 + 4^0.",
+        "group": "POW-9.07/f66-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8818,7 +9185,16 @@
       },
       {
         "id": "POW-9.07/f66-01.2",
-        "prompt": "(a) Work out 2^0 + 5^0 + 4^0.\nAnswer: 3\n(b) Work out 5^0 × 4^0 + 2.",
+        "prompt": "(b) Work out 5^0 × 4^0 + 2.",
+        "group": "POW-9.07/f66-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^0 + 5^0 + 4^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8872,6 +9248,9 @@
       {
         "id": "POW-9.07/f87-01.1",
         "prompt": "(a) Work out 6^0 + 5^0 + 4^0.",
+        "group": "POW-9.07/f87-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8924,7 +9303,16 @@
       },
       {
         "id": "POW-9.07/f87-01.2",
-        "prompt": "(a) Work out 6^0 + 5^0 + 4^0.\nAnswer: 3\n(b) Work out 5^0 × 4^0 + 6.",
+        "prompt": "(b) Work out 5^0 × 4^0 + 6.",
+        "group": "POW-9.07/f87-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 6^0 + 5^0 + 4^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "7",
         "accepted": [
@@ -8978,6 +9366,9 @@
       {
         "id": "POW-9.07/f89-01.1",
         "prompt": "(a) Work out 6^0 + 7^0 + 4^0.",
+        "group": "POW-9.07/f89-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -9030,7 +9421,16 @@
       },
       {
         "id": "POW-9.07/f89-01.2",
-        "prompt": "(a) Work out 6^0 + 7^0 + 4^0.\nAnswer: 3\n(b) Work out 7^0 × 4^0 + 6.",
+        "prompt": "(b) Work out 7^0 × 4^0 + 6.",
+        "group": "POW-9.07/f89-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 6^0 + 7^0 + 4^0.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "7",
         "accepted": [
@@ -9077,6 +9477,665 @@
             "failingStep": "POW-9.07/s3",
             "reveals": [
               "POW-9.07"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "POW-9.07/f8-01.2",
+        "prompt": "(b) Hence state the value of 5^0.",
+        "group": "POW-9.07/f8-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5^4 ÷ 5^4.",
+            "answer": "1"
+          }
+        ],
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.07/s1": "The law gave the same sum the index 0.",
+          "POW-9.07/s2": "5^4 ÷ 5^4 = 5^0 and the plain division gave 1.",
+          "POW-9.07/s3": "So 5^0 = 1."
+        },
+        "templateId": "POW-9.07/t-exam-divide-then-zero",
+        "numbers": [
+          "1",
+          "5",
+          "0"
+        ],
+        "distractors": [
+          {
+            "value": "0",
+            "mistakeId": "POW-9.07/m1",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          },
+          {
+            "value": "5",
+            "mistakeId": "POW-9.07/m2",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.07/f8-01.3",
+        "prompt": "(c) Work out 6 × 5^0 + (6 × 5)^0.",
+        "group": "POW-9.07/f8-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5^4 ÷ 5^4.",
+            "answer": "1"
+          },
+          {
+            "prompt": "(b) Hence state the value of 5^0.",
+            "answer": "1"
+          }
+        ],
+        "context": null,
+        "answer": "7",
+        "accepted": [
+          "7",
+          "7.0",
+          "+7",
+          "7.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.07/s1": "In 6 × 5^0 the 0 touches only the 5. In (6 × 5)^0 it touches the whole bracket.",
+          "POW-9.07/s2": "5^0 = 1 and (6 × 5)^0 = 1.",
+          "POW-9.07/s3": "6 × 1 + 1 = 7."
+        },
+        "templateId": "POW-9.07/t-exam-divide-then-zero",
+        "numbers": [
+          "1",
+          "1",
+          "6",
+          "5",
+          "0",
+          "6",
+          "5",
+          "0"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.07/m3",
+            "failingStep": "POW-9.07/s1",
+            "reveals": [
+              "POW-9.07"
+            ]
+          },
+          {
+            "value": "0",
+            "mistakeId": "POW-9.07/m1",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.07/m4",
+            "failingStep": "POW-9.07/s3",
+            "reveals": [
+              "POW-9.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.07/f9-01.2",
+        "prompt": "(b) Hence state the value of 5^0.",
+        "group": "POW-9.07/f9-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5^3 ÷ 5^3.",
+            "answer": "1"
+          }
+        ],
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.07/s1": "The law gave the same sum the index 0.",
+          "POW-9.07/s2": "5^3 ÷ 5^3 = 5^0 and the plain division gave 1.",
+          "POW-9.07/s3": "So 5^0 = 1."
+        },
+        "templateId": "POW-9.07/t-exam-divide-then-zero",
+        "numbers": [
+          "1",
+          "5",
+          "0"
+        ],
+        "distractors": [
+          {
+            "value": "0",
+            "mistakeId": "POW-9.07/m1",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          },
+          {
+            "value": "5",
+            "mistakeId": "POW-9.07/m2",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.07/f9-01.3",
+        "prompt": "(c) Work out 6 × 5^0 + (6 × 5)^0.",
+        "group": "POW-9.07/f9-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5^3 ÷ 5^3.",
+            "answer": "1"
+          },
+          {
+            "prompt": "(b) Hence state the value of 5^0.",
+            "answer": "1"
+          }
+        ],
+        "context": null,
+        "answer": "7",
+        "accepted": [
+          "7",
+          "7.0",
+          "+7",
+          "7.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.07/s1": "In 6 × 5^0 the 0 touches only the 5. In (6 × 5)^0 it touches the whole bracket.",
+          "POW-9.07/s2": "5^0 = 1 and (6 × 5)^0 = 1.",
+          "POW-9.07/s3": "6 × 1 + 1 = 7."
+        },
+        "templateId": "POW-9.07/t-exam-divide-then-zero",
+        "numbers": [
+          "1",
+          "1",
+          "6",
+          "5",
+          "0",
+          "6",
+          "5",
+          "0"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.07/m3",
+            "failingStep": "POW-9.07/s1",
+            "reveals": [
+              "POW-9.07"
+            ]
+          },
+          {
+            "value": "0",
+            "mistakeId": "POW-9.07/m1",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.07/m4",
+            "failingStep": "POW-9.07/s3",
+            "reveals": [
+              "POW-9.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.07/f24-01.1",
+        "prompt": "(a) Work out 2^4 ÷ 2^4.",
+        "group": "POW-9.07/f24-01",
+        "part": 1,
+        "parts": 3,
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.07/s1": "The bases are the same and so are the indices.",
+          "POW-9.07/s2": "Subtract the indices: 4 − 4 = 0, so the answer is 2^0.",
+          "POW-9.07/s3": "A number divided by itself is 1, so 2^4 ÷ 2^4 = 1."
+        },
+        "templateId": "POW-9.07/t-exam-divide-then-zero",
+        "numbers": [
+          "2",
+          "4",
+          "2",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "0",
+            "mistakeId": "POW-9.07/m1",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          },
+          {
+            "value": "16",
+            "mistakeId": "POW-9.07/m2",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.07/f24-01.2",
+        "prompt": "(b) Hence state the value of 2^0.",
+        "group": "POW-9.07/f24-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^4 ÷ 2^4.",
+            "answer": "1"
+          }
+        ],
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.07/s1": "The law gave the same sum the index 0.",
+          "POW-9.07/s2": "2^4 ÷ 2^4 = 2^0 and the plain division gave 1.",
+          "POW-9.07/s3": "So 2^0 = 1."
+        },
+        "templateId": "POW-9.07/t-exam-divide-then-zero",
+        "numbers": [
+          "1",
+          "2",
+          "0"
+        ],
+        "distractors": [
+          {
+            "value": "0",
+            "mistakeId": "POW-9.07/m1",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-9.07/m2",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.07/f26-01.2",
+        "prompt": "(b) Hence state the value of 3^0.",
+        "group": "POW-9.07/f26-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^2 ÷ 3^2.",
+            "answer": "1"
+          }
+        ],
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.07/s1": "The law gave the same sum the index 0.",
+          "POW-9.07/s2": "3^2 ÷ 3^2 = 3^0 and the plain division gave 1.",
+          "POW-9.07/s3": "So 3^0 = 1."
+        },
+        "templateId": "POW-9.07/t-exam-divide-then-zero",
+        "numbers": [
+          "1",
+          "3",
+          "0"
+        ],
+        "distractors": [
+          {
+            "value": "0",
+            "mistakeId": "POW-9.07/m1",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.07/m2",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.07/f33-01.2",
+        "prompt": "(b) Hence state the value of 2^0.",
+        "group": "POW-9.07/f33-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^2 ÷ 2^2.",
+            "answer": "1"
+          }
+        ],
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.07/s1": "The law gave the same sum the index 0.",
+          "POW-9.07/s2": "2^2 ÷ 2^2 = 2^0 and the plain division gave 1.",
+          "POW-9.07/s3": "So 2^0 = 1."
+        },
+        "templateId": "POW-9.07/t-exam-divide-then-zero",
+        "numbers": [
+          "1",
+          "2",
+          "0"
+        ],
+        "distractors": [
+          {
+            "value": "0",
+            "mistakeId": "POW-9.07/m1",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-9.07/m2",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.07/f45-01.2",
+        "prompt": "(b) Hence state the value of 3^0.",
+        "group": "POW-9.07/f45-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^3 ÷ 3^3.",
+            "answer": "1"
+          }
+        ],
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.07/s1": "The law gave the same sum the index 0.",
+          "POW-9.07/s2": "3^3 ÷ 3^3 = 3^0 and the plain division gave 1.",
+          "POW-9.07/s3": "So 3^0 = 1."
+        },
+        "templateId": "POW-9.07/t-exam-divide-then-zero",
+        "numbers": [
+          "1",
+          "3",
+          "0"
+        ],
+        "distractors": [
+          {
+            "value": "0",
+            "mistakeId": "POW-9.07/m1",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.07/m2",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.07/f45-01.3",
+        "prompt": "(c) Work out 4 × 3^0 + (4 × 3)^0.",
+        "group": "POW-9.07/f45-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^3 ÷ 3^3.",
+            "answer": "1"
+          },
+          {
+            "prompt": "(b) Hence state the value of 3^0.",
+            "answer": "1"
+          }
+        ],
+        "context": null,
+        "answer": "5",
+        "accepted": [
+          "5",
+          "5.0",
+          "+5",
+          "5.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.07/s1": "In 4 × 3^0 the 0 touches only the 3. In (4 × 3)^0 it touches the whole bracket.",
+          "POW-9.07/s2": "3^0 = 1 and (4 × 3)^0 = 1.",
+          "POW-9.07/s3": "4 × 1 + 1 = 5."
+        },
+        "templateId": "POW-9.07/t-exam-divide-then-zero",
+        "numbers": [
+          "1",
+          "1",
+          "4",
+          "3",
+          "0",
+          "4",
+          "3",
+          "0"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.07/m3",
+            "failingStep": "POW-9.07/s1",
+            "reveals": [
+              "POW-9.07"
+            ]
+          },
+          {
+            "value": "0",
+            "mistakeId": "POW-9.07/m1",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.07/m4",
+            "failingStep": "POW-9.07/s3",
+            "reveals": [
+              "POW-9.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.07/f56-01.1",
+        "prompt": "(a) Work out 5^3 ÷ 5^3.",
+        "group": "POW-9.07/f56-01",
+        "part": 1,
+        "parts": 3,
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.07/s1": "The bases are the same and so are the indices.",
+          "POW-9.07/s2": "Subtract the indices: 3 − 3 = 0, so the answer is 5^0.",
+          "POW-9.07/s3": "A number divided by itself is 1, so 5^3 ÷ 5^3 = 1."
+        },
+        "templateId": "POW-9.07/t-exam-divide-then-zero",
+        "numbers": [
+          "5",
+          "3",
+          "5",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "0",
+            "mistakeId": "POW-9.07/m1",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          },
+          {
+            "value": "125",
+            "mistakeId": "POW-9.07/m2",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.07/f56-01.2",
+        "prompt": "(b) Hence state the value of 5^0.",
+        "group": "POW-9.07/f56-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5^3 ÷ 5^3.",
+            "answer": "1"
+          }
+        ],
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.07/s1": "The law gave the same sum the index 0.",
+          "POW-9.07/s2": "5^3 ÷ 5^3 = 5^0 and the plain division gave 1.",
+          "POW-9.07/s3": "So 5^0 = 1."
+        },
+        "templateId": "POW-9.07/t-exam-divide-then-zero",
+        "numbers": [
+          "1",
+          "5",
+          "0"
+        ],
+        "distractors": [
+          {
+            "value": "0",
+            "mistakeId": "POW-9.07/m1",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
+            ]
+          },
+          {
+            "value": "5",
+            "mistakeId": "POW-9.07/m2",
+            "failingStep": "POW-9.07/s2",
+            "reveals": [
+              "POW-9.05"
             ]
           }
         ]

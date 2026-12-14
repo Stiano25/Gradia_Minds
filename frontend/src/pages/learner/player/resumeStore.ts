@@ -2,7 +2,7 @@ import { useAuthStore } from '@/store/useAuthStore'
 
 // Resume point for a node lesson: this device only, never sent anywhere.
 // Kept apart from the player hook so the home card can read it without loading the player.
-export const RESUME_VERSION = 3
+export const RESUME_VERSION = 4
 
 export function resumeKey(nodeId: string): string {
   let uid = 'anon'

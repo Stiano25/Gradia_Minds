@@ -6104,6 +6104,10 @@
       {
         "id": "DEC-8.07/f1-01.1",
         "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.\n(a) Work out the cost of the rice.",
+        "group": "DEC-8.07/f1-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.",
         "context": "rice",
         "answer": "61.5",
         "accepted": [
@@ -6151,7 +6155,17 @@
       },
       {
         "id": "DEC-8.07/f1-01.2",
-        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 61.5\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "group": "DEC-8.07/f1-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "61.5"
+          }
+        ],
         "context": "rice",
         "answer": "38.5",
         "accepted": [
@@ -6201,7 +6215,21 @@
       },
       {
         "id": "DEC-8.07/f1-01.3",
-        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 61.5\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 38.5\n(c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.\n(c) Write her change correct to 1 significant figure.",
+        "group": "DEC-8.07/f1-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "61.5"
+          },
+          {
+            "prompt": "(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+            "answer": "38.5"
+          }
+        ],
         "context": "rice",
         "answer": "40",
         "accepted": [
@@ -6256,6 +6284,10 @@
       {
         "id": "DEC-8.07/f2-01.1",
         "prompt": "Imagine a tap drips 0.095 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
+        "group": "DEC-8.07/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.095 litres of water every minute.",
         "context": "tap",
         "answer": "5.7",
         "accepted": [
@@ -6302,7 +6334,17 @@
       },
       {
         "id": "DEC-8.07/f2-01.2",
-        "prompt": "Imagine a tap drips 0.095 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 5.7\n(b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.095 litres of water every minute.\n(b) Hence work out how much water drips away in one day.",
+        "group": "DEC-8.07/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.095 litres of water every minute.",
+        "earlier": [
+          {
+            "prompt": "(a) How much water drips away in one hour? Give your answer in litres.",
+            "answer": "5.7"
+          }
+        ],
         "context": "tap",
         "answer": "136.8",
         "accepted": [
@@ -6351,6 +6393,10 @@
       {
         "id": "DEC-8.07/f3-01.1",
         "prompt": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.\n(a) Work out the cost of the rice.",
+        "group": "DEC-8.07/f3-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.",
         "context": "rice",
         "answer": "78.3",
         "accepted": [
@@ -6398,7 +6444,17 @@
       },
       {
         "id": "DEC-8.07/f3-01.2",
-        "prompt": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 78.3\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "group": "DEC-8.07/f3-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "78.3"
+          }
+        ],
         "context": "rice",
         "answer": "21.7",
         "accepted": [
@@ -6448,7 +6504,21 @@
       },
       {
         "id": "DEC-8.07/f3-01.3",
-        "prompt": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 78.3\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 21.7\n(c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.\n(c) Write her change correct to 1 significant figure.",
+        "group": "DEC-8.07/f3-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "78.3"
+          },
+          {
+            "prompt": "(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+            "answer": "21.7"
+          }
+        ],
         "context": "rice",
         "answer": "20",
         "accepted": [
@@ -6503,6 +6573,9 @@
       {
         "id": "DEC-8.07/f4-01.1",
         "prompt": "(a) Work out 8.22 x 4.7 - 8.2.",
+        "group": "DEC-8.07/f4-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "30.434",
         "accepted": [
@@ -6544,7 +6617,16 @@
       },
       {
         "id": "DEC-8.07/f4-01.2",
-        "prompt": "(a) Work out 8.22 x 4.7 - 8.2.\nAnswer: 30.434\n(b) Write your answer to part (a) correct to 3 significant figures.",
+        "prompt": "(b) Write your answer to part (a) correct to 3 significant figures.",
+        "group": "DEC-8.07/f4-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 8.22 x 4.7 - 8.2.",
+            "answer": "30.434"
+          }
+        ],
         "context": null,
         "answer": "30.4",
         "accepted": [
@@ -6596,6 +6678,10 @@
       {
         "id": "DEC-8.07/f5-01.1",
         "prompt": "Imagine tomatoes cost KSh 16 each and onions KSh 7 each. Otieno buys 3 tomatoes and 6 onions.\n(a) Work out the total cost.",
+        "group": "DEC-8.07/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 16 each and onions KSh 7 each. Otieno buys 3 tomatoes and 6 onions.",
         "context": "market-exam",
         "answer": "90",
         "accepted": [
@@ -6646,7 +6732,17 @@
       },
       {
         "id": "DEC-8.07/f5-01.2",
-        "prompt": "Imagine tomatoes cost KSh 16 each and onions KSh 7 each. Otieno buys 3 tomatoes and 6 onions.\n(a) Work out the total cost.\nAnswer: 90\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 16 each and onions KSh 7 each. Otieno buys 3 tomatoes and 6 onions.\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "group": "DEC-8.07/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 16 each and onions KSh 7 each. Otieno buys 3 tomatoes and 6 onions.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total cost.",
+            "answer": "90"
+          }
+        ],
         "context": "market-exam",
         "answer": "410",
         "accepted": [
@@ -6699,6 +6795,10 @@
       {
         "id": "DEC-8.07/f6-01.1",
         "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.\n(a) Work out the cost of the rice.",
+        "group": "DEC-8.07/f6-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.",
         "context": "rice",
         "answer": "55.5",
         "accepted": [
@@ -6746,7 +6846,17 @@
       },
       {
         "id": "DEC-8.07/f6-01.2",
-        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 55.5\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "group": "DEC-8.07/f6-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "55.5"
+          }
+        ],
         "context": "rice",
         "answer": "44.5",
         "accepted": [
@@ -6796,7 +6906,21 @@
       },
       {
         "id": "DEC-8.07/f6-01.3",
-        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 55.5\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 44.5\n(c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.\n(c) Write her change correct to 1 significant figure.",
+        "group": "DEC-8.07/f6-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "55.5"
+          },
+          {
+            "prompt": "(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+            "answer": "44.5"
+          }
+        ],
         "context": "rice",
         "answer": "40",
         "accepted": [
@@ -6851,6 +6975,10 @@
       {
         "id": "DEC-8.07/f7-01.1",
         "prompt": "Imagine a tap drips 0.085 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
+        "group": "DEC-8.07/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.085 litres of water every minute.",
         "context": "tap",
         "answer": "5.1",
         "accepted": [
@@ -6897,7 +7025,17 @@
       },
       {
         "id": "DEC-8.07/f7-01.2",
-        "prompt": "Imagine a tap drips 0.085 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 5.1\n(b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.085 litres of water every minute.\n(b) Hence work out how much water drips away in one day.",
+        "group": "DEC-8.07/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.085 litres of water every minute.",
+        "earlier": [
+          {
+            "prompt": "(a) How much water drips away in one hour? Give your answer in litres.",
+            "answer": "5.1"
+          }
+        ],
         "context": "tap",
         "answer": "122.4",
         "accepted": [
@@ -6946,6 +7084,9 @@
       {
         "id": "DEC-8.07/f8-01.1",
         "prompt": "(a) Work out 3.92 x 3.3 - 3.",
+        "group": "DEC-8.07/f8-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "9.936",
         "accepted": [
@@ -6987,7 +7128,16 @@
       },
       {
         "id": "DEC-8.07/f8-01.2",
-        "prompt": "(a) Work out 3.92 x 3.3 - 3.\nAnswer: 9.936\n(b) Write your answer to part (a) correct to 3 significant figures.",
+        "prompt": "(b) Write your answer to part (a) correct to 3 significant figures.",
+        "group": "DEC-8.07/f8-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3.92 x 3.3 - 3.",
+            "answer": "9.936"
+          }
+        ],
         "context": null,
         "answer": "9.94",
         "accepted": [
@@ -7039,6 +7189,9 @@
       {
         "id": "DEC-8.07/f9-01.1",
         "prompt": "(a) Work out 1.06 x 2.8 - 0.6.",
+        "group": "DEC-8.07/f9-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2.368",
         "accepted": [
@@ -7080,7 +7233,16 @@
       },
       {
         "id": "DEC-8.07/f9-01.2",
-        "prompt": "(a) Work out 1.06 x 2.8 - 0.6.\nAnswer: 2.368\n(b) Write your answer to part (a) correct to 3 significant figures.",
+        "prompt": "(b) Write your answer to part (a) correct to 3 significant figures.",
+        "group": "DEC-8.07/f9-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 1.06 x 2.8 - 0.6.",
+            "answer": "2.368"
+          }
+        ],
         "context": null,
         "answer": "2.37",
         "accepted": [
@@ -7132,6 +7294,10 @@
       {
         "id": "DEC-8.07/f10-01.1",
         "prompt": "Imagine tomatoes cost KSh 12 each and onions KSh 10 each. Otieno buys 4 tomatoes and 6 onions.\n(a) Work out the total cost.",
+        "group": "DEC-8.07/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 12 each and onions KSh 10 each. Otieno buys 4 tomatoes and 6 onions.",
         "context": "market-exam",
         "answer": "108",
         "accepted": [
@@ -7182,7 +7348,17 @@
       },
       {
         "id": "DEC-8.07/f10-01.2",
-        "prompt": "Imagine tomatoes cost KSh 12 each and onions KSh 10 each. Otieno buys 4 tomatoes and 6 onions.\n(a) Work out the total cost.\nAnswer: 108\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 12 each and onions KSh 10 each. Otieno buys 4 tomatoes and 6 onions.\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "group": "DEC-8.07/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 12 each and onions KSh 10 each. Otieno buys 4 tomatoes and 6 onions.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total cost.",
+            "answer": "108"
+          }
+        ],
         "context": "market-exam",
         "answer": "392",
         "accepted": [
@@ -7235,6 +7411,10 @@
       {
         "id": "DEC-8.07/f11-01.1",
         "prompt": "Imagine a tap drips 0.045 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
+        "group": "DEC-8.07/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.045 litres of water every minute.",
         "context": "tap",
         "answer": "2.7",
         "accepted": [
@@ -7281,7 +7461,17 @@
       },
       {
         "id": "DEC-8.07/f11-01.2",
-        "prompt": "Imagine a tap drips 0.045 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 2.7\n(b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.045 litres of water every minute.\n(b) Hence work out how much water drips away in one day.",
+        "group": "DEC-8.07/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.045 litres of water every minute.",
+        "earlier": [
+          {
+            "prompt": "(a) How much water drips away in one hour? Give your answer in litres.",
+            "answer": "2.7"
+          }
+        ],
         "context": "tap",
         "answer": "64.8",
         "accepted": [
@@ -7330,6 +7520,10 @@
       {
         "id": "DEC-8.07/f12-01.1",
         "prompt": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.\n(a) Work out the cost of the rice.",
+        "group": "DEC-8.07/f12-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.",
         "context": "rice",
         "answer": "53.34",
         "accepted": [
@@ -7377,7 +7571,17 @@
       },
       {
         "id": "DEC-8.07/f12-01.2",
-        "prompt": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 53.34\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "group": "DEC-8.07/f12-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "53.34"
+          }
+        ],
         "context": "rice",
         "answer": "46.66",
         "accepted": [
@@ -7427,7 +7631,21 @@
       },
       {
         "id": "DEC-8.07/f12-01.3",
-        "prompt": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 53.34\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 46.66\n(c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.\n(c) Write her change correct to 1 significant figure.",
+        "group": "DEC-8.07/f12-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "53.34"
+          },
+          {
+            "prompt": "(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+            "answer": "46.66"
+          }
+        ],
         "context": "rice",
         "answer": "50",
         "accepted": [
@@ -7482,6 +7700,10 @@
       {
         "id": "DEC-8.07/f13-01.1",
         "prompt": "Imagine a tap drips 0.056 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
+        "group": "DEC-8.07/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.056 litres of water every minute.",
         "context": "tap",
         "answer": "3.36",
         "accepted": [
@@ -7528,7 +7750,17 @@
       },
       {
         "id": "DEC-8.07/f13-01.2",
-        "prompt": "Imagine a tap drips 0.056 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 3.36\n(b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.056 litres of water every minute.\n(b) Hence work out how much water drips away in one day.",
+        "group": "DEC-8.07/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.056 litres of water every minute.",
+        "earlier": [
+          {
+            "prompt": "(a) How much water drips away in one hour? Give your answer in litres.",
+            "answer": "3.36"
+          }
+        ],
         "context": "tap",
         "answer": "80.64",
         "accepted": [
@@ -7577,6 +7809,9 @@
       {
         "id": "DEC-8.07/f14-01.1",
         "prompt": "(a) Work out 5.63 x 3.5 - 2.3.",
+        "group": "DEC-8.07/f14-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "17.405",
         "accepted": [
@@ -7618,7 +7853,16 @@
       },
       {
         "id": "DEC-8.07/f14-01.2",
-        "prompt": "(a) Work out 5.63 x 3.5 - 2.3.\nAnswer: 17.405\n(b) Write your answer to part (a) correct to 3 significant figures.",
+        "prompt": "(b) Write your answer to part (a) correct to 3 significant figures.",
+        "group": "DEC-8.07/f14-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5.63 x 3.5 - 2.3.",
+            "answer": "17.405"
+          }
+        ],
         "context": null,
         "answer": "17.4",
         "accepted": [
@@ -7670,6 +7914,10 @@
       {
         "id": "DEC-8.07/f15-01.1",
         "prompt": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.\n(a) Work out the cost of the rice.",
+        "group": "DEC-8.07/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.",
         "context": "rice",
         "answer": "50.69",
         "accepted": [
@@ -7717,7 +7965,17 @@
       },
       {
         "id": "DEC-8.07/f15-01.2",
-        "prompt": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 50.69\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "group": "DEC-8.07/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "50.69"
+          }
+        ],
         "context": "rice",
         "answer": "49.31",
         "accepted": [
@@ -7767,7 +8025,21 @@
       },
       {
         "id": "DEC-8.07/f15-01.3",
-        "prompt": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 50.69\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 49.31\n(c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.\n(c) Write her change correct to 1 significant figure.",
+        "group": "DEC-8.07/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "50.69"
+          },
+          {
+            "prompt": "(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+            "answer": "49.31"
+          }
+        ],
         "context": "rice",
         "answer": "50",
         "accepted": [
@@ -7822,6 +8094,10 @@
       {
         "id": "DEC-8.07/f16-01.1",
         "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 8 each. Otieno buys 2 tomatoes and 3 onions.\n(a) Work out the total cost.",
+        "group": "DEC-8.07/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 23 each and onions KSh 8 each. Otieno buys 2 tomatoes and 3 onions.",
         "context": "market-exam",
         "answer": "70",
         "accepted": [
@@ -7872,7 +8148,17 @@
       },
       {
         "id": "DEC-8.07/f16-01.2",
-        "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 8 each. Otieno buys 2 tomatoes and 3 onions.\n(a) Work out the total cost.\nAnswer: 70\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 8 each. Otieno buys 2 tomatoes and 3 onions.\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "group": "DEC-8.07/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 23 each and onions KSh 8 each. Otieno buys 2 tomatoes and 3 onions.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total cost.",
+            "answer": "70"
+          }
+        ],
         "context": "market-exam",
         "answer": "430",
         "accepted": [
@@ -7925,6 +8211,10 @@
       {
         "id": "DEC-8.07/f17-01.1",
         "prompt": "Imagine a tap drips 0.087 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
+        "group": "DEC-8.07/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.087 litres of water every minute.",
         "context": "tap",
         "answer": "5.22",
         "accepted": [
@@ -7971,7 +8261,17 @@
       },
       {
         "id": "DEC-8.07/f17-01.2",
-        "prompt": "Imagine a tap drips 0.087 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 5.22\n(b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.087 litres of water every minute.\n(b) Hence work out how much water drips away in one day.",
+        "group": "DEC-8.07/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.087 litres of water every minute.",
+        "earlier": [
+          {
+            "prompt": "(a) How much water drips away in one hour? Give your answer in litres.",
+            "answer": "5.22"
+          }
+        ],
         "context": "tap",
         "answer": "125.28",
         "accepted": [
@@ -8020,6 +8320,10 @@
       {
         "id": "DEC-8.07/f18-01.1",
         "prompt": "Imagine tomatoes cost KSh 18 each and onions KSh 15 each. Otieno buys 2 tomatoes and 5 onions.\n(a) Work out the total cost.",
+        "group": "DEC-8.07/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 18 each and onions KSh 15 each. Otieno buys 2 tomatoes and 5 onions.",
         "context": "market-exam",
         "answer": "111",
         "accepted": [
@@ -8070,7 +8374,17 @@
       },
       {
         "id": "DEC-8.07/f18-01.2",
-        "prompt": "Imagine tomatoes cost KSh 18 each and onions KSh 15 each. Otieno buys 2 tomatoes and 5 onions.\n(a) Work out the total cost.\nAnswer: 111\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 18 each and onions KSh 15 each. Otieno buys 2 tomatoes and 5 onions.\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "group": "DEC-8.07/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 18 each and onions KSh 15 each. Otieno buys 2 tomatoes and 5 onions.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total cost.",
+            "answer": "111"
+          }
+        ],
         "context": "market-exam",
         "answer": "389",
         "accepted": [
@@ -8123,6 +8437,10 @@
       {
         "id": "DEC-8.07/f19-01.1",
         "prompt": "Imagine a tap drips 0.046 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
+        "group": "DEC-8.07/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.046 litres of water every minute.",
         "context": "tap",
         "answer": "2.76",
         "accepted": [
@@ -8169,7 +8487,17 @@
       },
       {
         "id": "DEC-8.07/f19-01.2",
-        "prompt": "Imagine a tap drips 0.046 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 2.76\n(b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.046 litres of water every minute.\n(b) Hence work out how much water drips away in one day.",
+        "group": "DEC-8.07/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.046 litres of water every minute.",
+        "earlier": [
+          {
+            "prompt": "(a) How much water drips away in one hour? Give your answer in litres.",
+            "answer": "2.76"
+          }
+        ],
         "context": "tap",
         "answer": "66.24",
         "accepted": [
@@ -8218,6 +8546,10 @@
       {
         "id": "DEC-8.07/f20-01.1",
         "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 6 each. Otieno buys 4 tomatoes and 2 onions.\n(a) Work out the total cost.",
+        "group": "DEC-8.07/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 23 each and onions KSh 6 each. Otieno buys 4 tomatoes and 2 onions.",
         "context": "market-exam",
         "answer": "104",
         "accepted": [
@@ -8268,7 +8600,17 @@
       },
       {
         "id": "DEC-8.07/f20-01.2",
-        "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 6 each. Otieno buys 4 tomatoes and 2 onions.\n(a) Work out the total cost.\nAnswer: 104\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 6 each. Otieno buys 4 tomatoes and 2 onions.\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "group": "DEC-8.07/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 23 each and onions KSh 6 each. Otieno buys 4 tomatoes and 2 onions.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total cost.",
+            "answer": "104"
+          }
+        ],
         "context": "market-exam",
         "answer": "396",
         "accepted": [
@@ -8321,6 +8663,10 @@
       {
         "id": "DEC-8.07/f21-01.1",
         "prompt": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.\n(a) Work out the cost of the rice.",
+        "group": "DEC-8.07/f21-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.",
         "context": "rice",
         "answer": "56",
         "accepted": [
@@ -8368,7 +8714,17 @@
       },
       {
         "id": "DEC-8.07/f21-01.2",
-        "prompt": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 56\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "group": "DEC-8.07/f21-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "56"
+          }
+        ],
         "context": "rice",
         "answer": "44",
         "accepted": [
@@ -8418,7 +8774,21 @@
       },
       {
         "id": "DEC-8.07/f21-01.3",
-        "prompt": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 56\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 44\n(c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.\n(c) Write her change correct to 1 significant figure.",
+        "group": "DEC-8.07/f21-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "56"
+          },
+          {
+            "prompt": "(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+            "answer": "44"
+          }
+        ],
         "context": "rice",
         "answer": "40",
         "accepted": [
@@ -8473,6 +8843,10 @@
       {
         "id": "DEC-8.07/f22-01.1",
         "prompt": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.\n(a) Work out the cost of the rice.",
+        "group": "DEC-8.07/f22-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.",
         "context": "rice",
         "answer": "57.6",
         "accepted": [
@@ -8520,7 +8894,17 @@
       },
       {
         "id": "DEC-8.07/f22-01.2",
-        "prompt": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 57.6\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "group": "DEC-8.07/f22-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "57.6"
+          }
+        ],
         "context": "rice",
         "answer": "42.4",
         "accepted": [
@@ -8570,7 +8954,21 @@
       },
       {
         "id": "DEC-8.07/f22-01.3",
-        "prompt": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 57.6\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 42.4\n(c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.\n(c) Write her change correct to 1 significant figure.",
+        "group": "DEC-8.07/f22-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "57.6"
+          },
+          {
+            "prompt": "(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+            "answer": "42.4"
+          }
+        ],
         "context": "rice",
         "answer": "40",
         "accepted": [
@@ -8625,6 +9023,10 @@
       {
         "id": "DEC-8.07/f23-01.1",
         "prompt": "Imagine tomatoes cost KSh 19 each and onions KSh 10 each. Otieno buys 5 tomatoes and 5 onions.\n(a) Work out the total cost.",
+        "group": "DEC-8.07/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 19 each and onions KSh 10 each. Otieno buys 5 tomatoes and 5 onions.",
         "context": "market-exam",
         "answer": "145",
         "accepted": [
@@ -8675,7 +9077,17 @@
       },
       {
         "id": "DEC-8.07/f23-01.2",
-        "prompt": "Imagine tomatoes cost KSh 19 each and onions KSh 10 each. Otieno buys 5 tomatoes and 5 onions.\n(a) Work out the total cost.\nAnswer: 145\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 19 each and onions KSh 10 each. Otieno buys 5 tomatoes and 5 onions.\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "group": "DEC-8.07/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 19 each and onions KSh 10 each. Otieno buys 5 tomatoes and 5 onions.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total cost.",
+            "answer": "145"
+          }
+        ],
         "context": "market-exam",
         "answer": "355",
         "accepted": [
@@ -8728,6 +9140,10 @@
       {
         "id": "DEC-8.07/f25-01.1",
         "prompt": "Imagine a tap drips 0.049 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
+        "group": "DEC-8.07/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.049 litres of water every minute.",
         "context": "tap",
         "answer": "2.94",
         "accepted": [
@@ -8774,7 +9190,17 @@
       },
       {
         "id": "DEC-8.07/f25-01.2",
-        "prompt": "Imagine a tap drips 0.049 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 2.94\n(b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.049 litres of water every minute.\n(b) Hence work out how much water drips away in one day.",
+        "group": "DEC-8.07/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tap drips 0.049 litres of water every minute.",
+        "earlier": [
+          {
+            "prompt": "(a) How much water drips away in one hour? Give your answer in litres.",
+            "answer": "2.94"
+          }
+        ],
         "context": "tap",
         "answer": "70.56",
         "accepted": [
@@ -8823,6 +9249,10 @@
       {
         "id": "DEC-8.07/f26-01.1",
         "prompt": "Imagine tomatoes cost KSh 25 each and onions KSh 15 each. Otieno buys 5 tomatoes and 6 onions.\n(a) Work out the total cost.",
+        "group": "DEC-8.07/f26-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 25 each and onions KSh 15 each. Otieno buys 5 tomatoes and 6 onions.",
         "context": "market-exam",
         "answer": "215",
         "accepted": [
@@ -8873,7 +9303,17 @@
       },
       {
         "id": "DEC-8.07/f26-01.2",
-        "prompt": "Imagine tomatoes cost KSh 25 each and onions KSh 15 each. Otieno buys 5 tomatoes and 6 onions.\n(a) Work out the total cost.\nAnswer: 215\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 25 each and onions KSh 15 each. Otieno buys 5 tomatoes and 6 onions.\n(b) He pays with a KSh 500 note. How much change does he get?",
+        "group": "DEC-8.07/f26-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine tomatoes cost KSh 25 each and onions KSh 15 each. Otieno buys 5 tomatoes and 6 onions.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total cost.",
+            "answer": "215"
+          }
+        ],
         "context": "market-exam",
         "answer": "285",
         "accepted": [
@@ -8926,6 +9366,10 @@
       {
         "id": "DEC-8.07/f27-01.1",
         "prompt": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.\n(a) Work out the cost of the rice.",
+        "group": "DEC-8.07/f27-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.",
         "context": "rice",
         "answer": "22.95",
         "accepted": [
@@ -8973,7 +9417,17 @@
       },
       {
         "id": "DEC-8.07/f27-01.2",
-        "prompt": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 22.95\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "group": "DEC-8.07/f27-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "22.95"
+          }
+        ],
         "context": "rice",
         "answer": "77.05",
         "accepted": [
@@ -9023,7 +9477,21 @@
       },
       {
         "id": "DEC-8.07/f27-01.3",
-        "prompt": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 22.95\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 77.05\n(c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.\n(c) Write her change correct to 1 significant figure.",
+        "group": "DEC-8.07/f27-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the cost of the rice.",
+            "answer": "22.95"
+          },
+          {
+            "prompt": "(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+            "answer": "77.05"
+          }
+        ],
         "context": "rice",
         "answer": "80",
         "accepted": [
@@ -9076,6 +9544,11 @@
         ]
       }
     ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": []
   },
   "keys": [
     "dot"

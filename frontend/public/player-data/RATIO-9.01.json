@@ -6556,6 +6556,10 @@
       {
         "id": "RATIO-9.01/f1-01.1",
         "prompt": "A road gang of 12 workers working 6 hours a day take 12 days to grade a road.\n(a) How many days would 18 workers take, still working 6 hours a day? Type the number only.",
+        "group": "RATIO-9.01/f1-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A road gang of 12 workers working 6 hours a day take 12 days to grade a road.",
         "context": "county-road-gang",
         "answer": "8",
         "accepted": [
@@ -6608,7 +6612,17 @@
       },
       {
         "id": "RATIO-9.01/f1-01.2",
-        "prompt": "A road gang of 12 workers working 6 hours a day take 12 days to grade a road.\n(a) How many days would 18 workers take, still working 6 hours a day?\nAnswer: 8\n(b) How many days would 12 workers take working 8 hours a day? Type the number only.",
+        "prompt": "A road gang of 12 workers working 6 hours a day take 12 days to grade a road.\n(b) How many days would 12 workers take working 8 hours a day? Type the number only.",
+        "group": "RATIO-9.01/f1-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A road gang of 12 workers working 6 hours a day take 12 days to grade a road.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 18 workers take, still working 6 hours a day?",
+            "answer": "8"
+          }
+        ],
         "context": "county-road-gang",
         "answer": "9",
         "accepted": [
@@ -6662,7 +6676,21 @@
       },
       {
         "id": "RATIO-9.01/f1-01.3",
-        "prompt": "A road gang of 12 workers working 6 hours a day take 12 days to grade a road.\n(a) How many days would 18 workers take, still working 6 hours a day?\nAnswer: 8\n(b) How many days would 12 workers take working 8 hours a day?\nAnswer: 9\n(c) How many days would 18 workers working 8 hours a day take? Type the number only.",
+        "prompt": "A road gang of 12 workers working 6 hours a day take 12 days to grade a road.\n(c) How many days would 18 workers working 8 hours a day take? Type the number only.",
+        "group": "RATIO-9.01/f1-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A road gang of 12 workers working 6 hours a day take 12 days to grade a road.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 18 workers take, still working 6 hours a day?",
+            "answer": "8"
+          },
+          {
+            "prompt": "(b) How many days would 12 workers take working 8 hours a day?",
+            "answer": "9"
+          }
+        ],
         "context": "county-road-gang",
         "answer": "6",
         "accepted": [
@@ -6718,6 +6746,10 @@
       {
         "id": "RATIO-9.01/f2-01.1",
         "prompt": "On a county farm 8 tractors ploughing 6 hours a day take 12 days to plough a field.\n(a) How many days would 4 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f2-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "On a county farm 8 tractors ploughing 6 hours a day take 12 days to plough a field.",
         "context": "county-farm-ploughing",
         "answer": "24",
         "accepted": [
@@ -6770,7 +6802,17 @@
       },
       {
         "id": "RATIO-9.01/f2-01.2",
-        "prompt": "On a county farm 8 tractors ploughing 6 hours a day take 12 days to plough a field.\n(a) How many days would 4 tractors ploughing 6 hours a day take on the same field?\nAnswer: 24\n(b) How many days would 8 tractors ploughing 8 hours a day take on the same field? Type the number only.",
+        "prompt": "On a county farm 8 tractors ploughing 6 hours a day take 12 days to plough a field.\n(b) How many days would 8 tractors ploughing 8 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f2-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "On a county farm 8 tractors ploughing 6 hours a day take 12 days to plough a field.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 4 tractors ploughing 6 hours a day take on the same field?",
+            "answer": "24"
+          }
+        ],
         "context": "county-farm-ploughing",
         "answer": "9",
         "accepted": [
@@ -6824,7 +6866,21 @@
       },
       {
         "id": "RATIO-9.01/f2-01.3",
-        "prompt": "On a county farm 8 tractors ploughing 6 hours a day take 12 days to plough a field.\n(a) How many days would 4 tractors ploughing 6 hours a day take on the same field?\nAnswer: 24\n(b) How many days would 8 tractors ploughing 8 hours a day take on the same field?\nAnswer: 9\n(c) How many days would 4 tractors ploughing 8 hours a day take on the same field? Type the number only.",
+        "prompt": "On a county farm 8 tractors ploughing 6 hours a day take 12 days to plough a field.\n(c) How many days would 4 tractors ploughing 8 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f2-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "On a county farm 8 tractors ploughing 6 hours a day take 12 days to plough a field.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 4 tractors ploughing 6 hours a day take on the same field?",
+            "answer": "24"
+          },
+          {
+            "prompt": "(b) How many days would 8 tractors ploughing 8 hours a day take on the same field?",
+            "answer": "9"
+          }
+        ],
         "context": "county-farm-ploughing",
         "answer": "18",
         "accepted": [
@@ -6880,6 +6936,10 @@
       {
         "id": "RATIO-9.01/f3-01.1",
         "prompt": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.\n(a) How many days would 4 tractors ploughing 9 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f3-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.",
         "context": "county-farm-ploughing",
         "answer": "24",
         "accepted": [
@@ -6932,7 +6992,17 @@
       },
       {
         "id": "RATIO-9.01/f3-01.2",
-        "prompt": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.\n(a) How many days would 4 tractors ploughing 9 hours a day take on the same field?\nAnswer: 24\n(b) How many days would 8 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "prompt": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.\n(b) How many days would 8 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f3-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 4 tractors ploughing 9 hours a day take on the same field?",
+            "answer": "24"
+          }
+        ],
         "context": "county-farm-ploughing",
         "answer": "18",
         "accepted": [
@@ -6986,7 +7056,21 @@
       },
       {
         "id": "RATIO-9.01/f3-01.3",
-        "prompt": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.\n(a) How many days would 4 tractors ploughing 9 hours a day take on the same field?\nAnswer: 24\n(b) How many days would 8 tractors ploughing 6 hours a day take on the same field?\nAnswer: 18\n(c) How many days would 4 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "prompt": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.\n(c) How many days would 4 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f3-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 4 tractors ploughing 9 hours a day take on the same field?",
+            "answer": "24"
+          },
+          {
+            "prompt": "(b) How many days would 8 tractors ploughing 6 hours a day take on the same field?",
+            "answer": "18"
+          }
+        ],
         "context": "county-farm-ploughing",
         "answer": "36",
         "accepted": [
@@ -7042,6 +7126,10 @@
       {
         "id": "RATIO-9.01/f4-01.1",
         "prompt": "On a county farm 4 tractors ploughing 8 hours a day take 12 days to plough a field.\n(a) How many days would 8 tractors ploughing 8 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f4-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "On a county farm 4 tractors ploughing 8 hours a day take 12 days to plough a field.",
         "context": "county-farm-ploughing",
         "answer": "6",
         "accepted": [
@@ -7094,7 +7182,17 @@
       },
       {
         "id": "RATIO-9.01/f4-01.2",
-        "prompt": "On a county farm 4 tractors ploughing 8 hours a day take 12 days to plough a field.\n(a) How many days would 8 tractors ploughing 8 hours a day take on the same field?\nAnswer: 6\n(b) How many days would 4 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "prompt": "On a county farm 4 tractors ploughing 8 hours a day take 12 days to plough a field.\n(b) How many days would 4 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f4-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "On a county farm 4 tractors ploughing 8 hours a day take 12 days to plough a field.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 8 tractors ploughing 8 hours a day take on the same field?",
+            "answer": "6"
+          }
+        ],
         "context": "county-farm-ploughing",
         "answer": "16",
         "accepted": [
@@ -7148,7 +7246,21 @@
       },
       {
         "id": "RATIO-9.01/f4-01.3",
-        "prompt": "On a county farm 4 tractors ploughing 8 hours a day take 12 days to plough a field.\n(a) How many days would 8 tractors ploughing 8 hours a day take on the same field?\nAnswer: 6\n(b) How many days would 4 tractors ploughing 6 hours a day take on the same field?\nAnswer: 16\n(c) How many days would 8 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "prompt": "On a county farm 4 tractors ploughing 8 hours a day take 12 days to plough a field.\n(c) How many days would 8 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f4-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "On a county farm 4 tractors ploughing 8 hours a day take 12 days to plough a field.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 8 tractors ploughing 8 hours a day take on the same field?",
+            "answer": "6"
+          },
+          {
+            "prompt": "(b) How many days would 4 tractors ploughing 6 hours a day take on the same field?",
+            "answer": "16"
+          }
+        ],
         "context": "county-farm-ploughing",
         "answer": "8",
         "accepted": [
@@ -7204,6 +7316,10 @@
       {
         "id": "RATIO-9.01/f5-01.1",
         "prompt": "On a county farm 4 tractors ploughing 6 hours a day take 12 days to plough a field.\n(a) How many days would 6 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f5-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "On a county farm 4 tractors ploughing 6 hours a day take 12 days to plough a field.",
         "context": "county-farm-ploughing",
         "answer": "8",
         "accepted": [
@@ -7256,7 +7372,17 @@
       },
       {
         "id": "RATIO-9.01/f5-01.2",
-        "prompt": "On a county farm 4 tractors ploughing 6 hours a day take 12 days to plough a field.\n(a) How many days would 6 tractors ploughing 6 hours a day take on the same field?\nAnswer: 8\n(b) How many days would 4 tractors ploughing 8 hours a day take on the same field? Type the number only.",
+        "prompt": "On a county farm 4 tractors ploughing 6 hours a day take 12 days to plough a field.\n(b) How many days would 4 tractors ploughing 8 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f5-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "On a county farm 4 tractors ploughing 6 hours a day take 12 days to plough a field.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 6 tractors ploughing 6 hours a day take on the same field?",
+            "answer": "8"
+          }
+        ],
         "context": "county-farm-ploughing",
         "answer": "9",
         "accepted": [
@@ -7310,7 +7436,21 @@
       },
       {
         "id": "RATIO-9.01/f5-01.3",
-        "prompt": "On a county farm 4 tractors ploughing 6 hours a day take 12 days to plough a field.\n(a) How many days would 6 tractors ploughing 6 hours a day take on the same field?\nAnswer: 8\n(b) How many days would 4 tractors ploughing 8 hours a day take on the same field?\nAnswer: 9\n(c) How many days would 6 tractors ploughing 8 hours a day take on the same field? Type the number only.",
+        "prompt": "On a county farm 4 tractors ploughing 6 hours a day take 12 days to plough a field.\n(c) How many days would 6 tractors ploughing 8 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f5-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "On a county farm 4 tractors ploughing 6 hours a day take 12 days to plough a field.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 6 tractors ploughing 6 hours a day take on the same field?",
+            "answer": "8"
+          },
+          {
+            "prompt": "(b) How many days would 4 tractors ploughing 8 hours a day take on the same field?",
+            "answer": "9"
+          }
+        ],
         "context": "county-farm-ploughing",
         "answer": "6",
         "accepted": [
@@ -7366,6 +7506,10 @@
       {
         "id": "RATIO-9.01/f6-01.1",
         "prompt": "A road gang of 16 workers working 6 hours a day take 12 days to grade a road.\n(a) How many days would 24 workers take, still working 6 hours a day? Type the number only.",
+        "group": "RATIO-9.01/f6-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A road gang of 16 workers working 6 hours a day take 12 days to grade a road.",
         "context": "county-road-gang",
         "answer": "8",
         "accepted": [
@@ -7418,7 +7562,17 @@
       },
       {
         "id": "RATIO-9.01/f6-01.2",
-        "prompt": "A road gang of 16 workers working 6 hours a day take 12 days to grade a road.\n(a) How many days would 24 workers take, still working 6 hours a day?\nAnswer: 8\n(b) How many days would 16 workers take working 8 hours a day? Type the number only.",
+        "prompt": "A road gang of 16 workers working 6 hours a day take 12 days to grade a road.\n(b) How many days would 16 workers take working 8 hours a day? Type the number only.",
+        "group": "RATIO-9.01/f6-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A road gang of 16 workers working 6 hours a day take 12 days to grade a road.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 24 workers take, still working 6 hours a day?",
+            "answer": "8"
+          }
+        ],
         "context": "county-road-gang",
         "answer": "9",
         "accepted": [
@@ -7472,7 +7626,21 @@
       },
       {
         "id": "RATIO-9.01/f6-01.3",
-        "prompt": "A road gang of 16 workers working 6 hours a day take 12 days to grade a road.\n(a) How many days would 24 workers take, still working 6 hours a day?\nAnswer: 8\n(b) How many days would 16 workers take working 8 hours a day?\nAnswer: 9\n(c) How many days would 24 workers working 8 hours a day take? Type the number only.",
+        "prompt": "A road gang of 16 workers working 6 hours a day take 12 days to grade a road.\n(c) How many days would 24 workers working 8 hours a day take? Type the number only.",
+        "group": "RATIO-9.01/f6-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A road gang of 16 workers working 6 hours a day take 12 days to grade a road.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 24 workers take, still working 6 hours a day?",
+            "answer": "8"
+          },
+          {
+            "prompt": "(b) How many days would 16 workers take working 8 hours a day?",
+            "answer": "9"
+          }
+        ],
         "context": "county-road-gang",
         "answer": "6",
         "accepted": [
@@ -7528,6 +7696,10 @@
       {
         "id": "RATIO-9.01/f8-01.1",
         "prompt": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.\n(a) How many days would 6 tractors ploughing 9 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f8-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.",
         "context": "county-farm-ploughing",
         "answer": "16",
         "accepted": [
@@ -7580,7 +7752,17 @@
       },
       {
         "id": "RATIO-9.01/f8-01.2",
-        "prompt": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.\n(a) How many days would 6 tractors ploughing 9 hours a day take on the same field?\nAnswer: 16\n(b) How many days would 8 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "prompt": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.\n(b) How many days would 8 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f8-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 6 tractors ploughing 9 hours a day take on the same field?",
+            "answer": "16"
+          }
+        ],
         "context": "county-farm-ploughing",
         "answer": "18",
         "accepted": [
@@ -7634,7 +7816,21 @@
       },
       {
         "id": "RATIO-9.01/f8-01.3",
-        "prompt": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.\n(a) How many days would 6 tractors ploughing 9 hours a day take on the same field?\nAnswer: 16\n(b) How many days would 8 tractors ploughing 6 hours a day take on the same field?\nAnswer: 18\n(c) How many days would 6 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "prompt": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.\n(c) How many days would 6 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f8-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "On a county farm 8 tractors ploughing 9 hours a day take 12 days to plough a field.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 6 tractors ploughing 9 hours a day take on the same field?",
+            "answer": "16"
+          },
+          {
+            "prompt": "(b) How many days would 8 tractors ploughing 6 hours a day take on the same field?",
+            "answer": "18"
+          }
+        ],
         "context": "county-farm-ploughing",
         "answer": "24",
         "accepted": [
@@ -7690,6 +7886,10 @@
       {
         "id": "RATIO-9.01/f9-01.1",
         "prompt": "A road gang of 10 workers working 8 hours a day take 12 days to grade a road.\n(a) How many days would 20 workers take, still working 8 hours a day? Type the number only.",
+        "group": "RATIO-9.01/f9-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A road gang of 10 workers working 8 hours a day take 12 days to grade a road.",
         "context": "county-road-gang",
         "answer": "6",
         "accepted": [
@@ -7742,7 +7942,17 @@
       },
       {
         "id": "RATIO-9.01/f9-01.2",
-        "prompt": "A road gang of 10 workers working 8 hours a day take 12 days to grade a road.\n(a) How many days would 20 workers take, still working 8 hours a day?\nAnswer: 6\n(b) How many days would 10 workers take working 6 hours a day? Type the number only.",
+        "prompt": "A road gang of 10 workers working 8 hours a day take 12 days to grade a road.\n(b) How many days would 10 workers take working 6 hours a day? Type the number only.",
+        "group": "RATIO-9.01/f9-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A road gang of 10 workers working 8 hours a day take 12 days to grade a road.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 20 workers take, still working 8 hours a day?",
+            "answer": "6"
+          }
+        ],
         "context": "county-road-gang",
         "answer": "16",
         "accepted": [
@@ -7796,7 +8006,21 @@
       },
       {
         "id": "RATIO-9.01/f9-01.3",
-        "prompt": "A road gang of 10 workers working 8 hours a day take 12 days to grade a road.\n(a) How many days would 20 workers take, still working 8 hours a day?\nAnswer: 6\n(b) How many days would 10 workers take working 6 hours a day?\nAnswer: 16\n(c) How many days would 20 workers working 6 hours a day take? Type the number only.",
+        "prompt": "A road gang of 10 workers working 8 hours a day take 12 days to grade a road.\n(c) How many days would 20 workers working 6 hours a day take? Type the number only.",
+        "group": "RATIO-9.01/f9-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A road gang of 10 workers working 8 hours a day take 12 days to grade a road.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 20 workers take, still working 8 hours a day?",
+            "answer": "6"
+          },
+          {
+            "prompt": "(b) How many days would 10 workers take working 6 hours a day?",
+            "answer": "16"
+          }
+        ],
         "context": "county-road-gang",
         "answer": "8",
         "accepted": [
@@ -7852,6 +8076,10 @@
       {
         "id": "RATIO-9.01/f10-01.1",
         "prompt": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.\n(a) How many days would 12 workers take, still working 8 hours a day? Type the number only.",
+        "group": "RATIO-9.01/f10-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.",
         "context": "county-road-gang",
         "answer": "24",
         "accepted": [
@@ -7904,7 +8132,17 @@
       },
       {
         "id": "RATIO-9.01/f10-01.2",
-        "prompt": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.\n(a) How many days would 12 workers take, still working 8 hours a day?\nAnswer: 24\n(b) How many days would 24 workers take working 6 hours a day? Type the number only.",
+        "prompt": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.\n(b) How many days would 24 workers take working 6 hours a day? Type the number only.",
+        "group": "RATIO-9.01/f10-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 12 workers take, still working 8 hours a day?",
+            "answer": "24"
+          }
+        ],
         "context": "county-road-gang",
         "answer": "16",
         "accepted": [
@@ -7958,7 +8196,21 @@
       },
       {
         "id": "RATIO-9.01/f10-01.3",
-        "prompt": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.\n(a) How many days would 12 workers take, still working 8 hours a day?\nAnswer: 24\n(b) How many days would 24 workers take working 6 hours a day?\nAnswer: 16\n(c) How many days would 12 workers working 6 hours a day take? Type the number only.",
+        "prompt": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.\n(c) How many days would 12 workers working 6 hours a day take? Type the number only.",
+        "group": "RATIO-9.01/f10-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 12 workers take, still working 8 hours a day?",
+            "answer": "24"
+          },
+          {
+            "prompt": "(b) How many days would 24 workers take working 6 hours a day?",
+            "answer": "16"
+          }
+        ],
         "context": "county-road-gang",
         "answer": "32",
         "accepted": [
@@ -8014,6 +8266,10 @@
       {
         "id": "RATIO-9.01/f12-01.1",
         "prompt": "In a warehouse 9 workers pack 240 boxes in 6 days.\n(a) How many days do 6 workers need to pack the same 240 boxes? Type the number only.",
+        "group": "RATIO-9.01/f12-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "In a warehouse 9 workers pack 240 boxes in 6 days.",
         "context": "warehouse-packing-boxes",
         "answer": "9",
         "accepted": [
@@ -8066,7 +8322,17 @@
       },
       {
         "id": "RATIO-9.01/f12-01.2",
-        "prompt": "In a warehouse 9 workers pack 240 boxes in 6 days.\n(a) How many days do 6 workers need to pack the same 240 boxes?\nAnswer: 9\n(b) How many days do 9 workers need to pack 80 boxes? Type the number only.",
+        "prompt": "In a warehouse 9 workers pack 240 boxes in 6 days.\n(b) How many days do 9 workers need to pack 80 boxes? Type the number only.",
+        "group": "RATIO-9.01/f12-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "In a warehouse 9 workers pack 240 boxes in 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days do 6 workers need to pack the same 240 boxes?",
+            "answer": "9"
+          }
+        ],
         "context": "warehouse-packing-boxes",
         "answer": "2",
         "accepted": [
@@ -8120,7 +8386,21 @@
       },
       {
         "id": "RATIO-9.01/f12-01.3",
-        "prompt": "In a warehouse 9 workers pack 240 boxes in 6 days.\n(a) How many days do 6 workers need to pack the same 240 boxes?\nAnswer: 9\n(b) How many days do 9 workers need to pack 80 boxes?\nAnswer: 2\n(c) How many days do 6 workers need to pack 80 boxes? Type the number only.",
+        "prompt": "In a warehouse 9 workers pack 240 boxes in 6 days.\n(c) How many days do 6 workers need to pack 80 boxes? Type the number only.",
+        "group": "RATIO-9.01/f12-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "In a warehouse 9 workers pack 240 boxes in 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days do 6 workers need to pack the same 240 boxes?",
+            "answer": "9"
+          },
+          {
+            "prompt": "(b) How many days do 9 workers need to pack 80 boxes?",
+            "answer": "2"
+          }
+        ],
         "context": "warehouse-packing-boxes",
         "answer": "3",
         "accepted": [
@@ -8176,6 +8456,10 @@
       {
         "id": "RATIO-9.01/f13-01.1",
         "prompt": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 30 learners eat in 6 days? Type the number only.",
+        "group": "RATIO-9.01/f13-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.",
         "context": "school-feeding-programme-rice",
         "answer": "72",
         "accepted": [
@@ -8228,7 +8512,17 @@
       },
       {
         "id": "RATIO-9.01/f13-01.2",
-        "prompt": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 30 learners eat in 6 days?\nAnswer: 72\n(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days? Type the number only.",
+        "prompt": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.\n(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days? Type the number only.",
+        "group": "RATIO-9.01/f13-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many kg of rice do 30 learners eat in 6 days?",
+            "answer": "72"
+          }
+        ],
         "context": "school-feeding-programme-rice",
         "answer": "108",
         "accepted": [
@@ -8282,7 +8576,21 @@
       },
       {
         "id": "RATIO-9.01/f13-01.3",
-        "prompt": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 30 learners eat in 6 days?\nAnswer: 72\n(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days?\nAnswer: 108\n(c) The store holds 96 kg of rice. For how many days can 30 learners eat from it? Type the number only.",
+        "prompt": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.\n(c) The store holds 96 kg of rice. For how many days can 30 learners eat from it? Type the number only.",
+        "group": "RATIO-9.01/f13-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many kg of rice do 30 learners eat in 6 days?",
+            "answer": "72"
+          },
+          {
+            "prompt": "(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days?",
+            "answer": "108"
+          }
+        ],
         "context": "school-feeding-programme-rice",
         "answer": "8",
         "accepted": [
@@ -8338,6 +8646,10 @@
       {
         "id": "RATIO-9.01/f15-01.1",
         "prompt": "In a warehouse 4 workers pack 80 boxes in 6 days.\n(a) How many days do 8 workers need to pack the same 80 boxes? Type the number only.",
+        "group": "RATIO-9.01/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "In a warehouse 4 workers pack 80 boxes in 6 days.",
         "context": "warehouse-packing-boxes",
         "answer": "3",
         "accepted": [
@@ -8390,7 +8702,17 @@
       },
       {
         "id": "RATIO-9.01/f15-01.2",
-        "prompt": "In a warehouse 4 workers pack 80 boxes in 6 days.\n(a) How many days do 8 workers need to pack the same 80 boxes?\nAnswer: 3\n(b) How many days do 4 workers need to pack 240 boxes? Type the number only.",
+        "prompt": "In a warehouse 4 workers pack 80 boxes in 6 days.\n(b) How many days do 4 workers need to pack 240 boxes? Type the number only.",
+        "group": "RATIO-9.01/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "In a warehouse 4 workers pack 80 boxes in 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days do 8 workers need to pack the same 80 boxes?",
+            "answer": "3"
+          }
+        ],
         "context": "warehouse-packing-boxes",
         "answer": "18",
         "accepted": [
@@ -8444,7 +8766,21 @@
       },
       {
         "id": "RATIO-9.01/f15-01.3",
-        "prompt": "In a warehouse 4 workers pack 80 boxes in 6 days.\n(a) How many days do 8 workers need to pack the same 80 boxes?\nAnswer: 3\n(b) How many days do 4 workers need to pack 240 boxes?\nAnswer: 18\n(c) How many days do 8 workers need to pack 240 boxes? Type the number only.",
+        "prompt": "In a warehouse 4 workers pack 80 boxes in 6 days.\n(c) How many days do 8 workers need to pack 240 boxes? Type the number only.",
+        "group": "RATIO-9.01/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "In a warehouse 4 workers pack 80 boxes in 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days do 8 workers need to pack the same 80 boxes?",
+            "answer": "3"
+          },
+          {
+            "prompt": "(b) How many days do 4 workers need to pack 240 boxes?",
+            "answer": "18"
+          }
+        ],
         "context": "warehouse-packing-boxes",
         "answer": "9",
         "accepted": [
@@ -8500,6 +8836,10 @@
       {
         "id": "RATIO-9.01/f16-01.1",
         "prompt": "In a warehouse 5 workers pack 240 boxes in 6 days.\n(a) How many days do 10 workers need to pack the same 240 boxes? Type the number only.",
+        "group": "RATIO-9.01/f16-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "In a warehouse 5 workers pack 240 boxes in 6 days.",
         "context": "warehouse-packing-boxes",
         "answer": "3",
         "accepted": [
@@ -8552,7 +8892,17 @@
       },
       {
         "id": "RATIO-9.01/f16-01.2",
-        "prompt": "In a warehouse 5 workers pack 240 boxes in 6 days.\n(a) How many days do 10 workers need to pack the same 240 boxes?\nAnswer: 3\n(b) How many days do 5 workers need to pack 80 boxes? Type the number only.",
+        "prompt": "In a warehouse 5 workers pack 240 boxes in 6 days.\n(b) How many days do 5 workers need to pack 80 boxes? Type the number only.",
+        "group": "RATIO-9.01/f16-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "In a warehouse 5 workers pack 240 boxes in 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days do 10 workers need to pack the same 240 boxes?",
+            "answer": "3"
+          }
+        ],
         "context": "warehouse-packing-boxes",
         "answer": "2",
         "accepted": [
@@ -8606,7 +8956,21 @@
       },
       {
         "id": "RATIO-9.01/f16-01.3",
-        "prompt": "In a warehouse 5 workers pack 240 boxes in 6 days.\n(a) How many days do 10 workers need to pack the same 240 boxes?\nAnswer: 3\n(b) How many days do 5 workers need to pack 80 boxes?\nAnswer: 2\n(c) How many days do 10 workers need to pack 80 boxes? Type the number only.",
+        "prompt": "In a warehouse 5 workers pack 240 boxes in 6 days.\n(c) How many days do 10 workers need to pack 80 boxes? Type the number only.",
+        "group": "RATIO-9.01/f16-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "In a warehouse 5 workers pack 240 boxes in 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days do 10 workers need to pack the same 240 boxes?",
+            "answer": "3"
+          },
+          {
+            "prompt": "(b) How many days do 5 workers need to pack 80 boxes?",
+            "answer": "2"
+          }
+        ],
         "context": "warehouse-packing-boxes",
         "answer": "1",
         "accepted": [
@@ -8662,6 +9026,10 @@
       {
         "id": "RATIO-9.01/f17-01.1",
         "prompt": "On a county farm 6 tractors ploughing 8 hours a day take 12 days to plough a field.\n(a) How many days would 4 tractors ploughing 8 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f17-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "On a county farm 6 tractors ploughing 8 hours a day take 12 days to plough a field.",
         "context": "county-farm-ploughing",
         "answer": "18",
         "accepted": [
@@ -8714,7 +9082,17 @@
       },
       {
         "id": "RATIO-9.01/f17-01.2",
-        "prompt": "On a county farm 6 tractors ploughing 8 hours a day take 12 days to plough a field.\n(a) How many days would 4 tractors ploughing 8 hours a day take on the same field?\nAnswer: 18\n(b) How many days would 6 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "prompt": "On a county farm 6 tractors ploughing 8 hours a day take 12 days to plough a field.\n(b) How many days would 6 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f17-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "On a county farm 6 tractors ploughing 8 hours a day take 12 days to plough a field.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 4 tractors ploughing 8 hours a day take on the same field?",
+            "answer": "18"
+          }
+        ],
         "context": "county-farm-ploughing",
         "answer": "16",
         "accepted": [
@@ -8768,7 +9146,21 @@
       },
       {
         "id": "RATIO-9.01/f17-01.3",
-        "prompt": "On a county farm 6 tractors ploughing 8 hours a day take 12 days to plough a field.\n(a) How many days would 4 tractors ploughing 8 hours a day take on the same field?\nAnswer: 18\n(b) How many days would 6 tractors ploughing 6 hours a day take on the same field?\nAnswer: 16\n(c) How many days would 4 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "prompt": "On a county farm 6 tractors ploughing 8 hours a day take 12 days to plough a field.\n(c) How many days would 4 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+        "group": "RATIO-9.01/f17-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "On a county farm 6 tractors ploughing 8 hours a day take 12 days to plough a field.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 4 tractors ploughing 8 hours a day take on the same field?",
+            "answer": "18"
+          },
+          {
+            "prompt": "(b) How many days would 6 tractors ploughing 6 hours a day take on the same field?",
+            "answer": "16"
+          }
+        ],
         "context": "county-farm-ploughing",
         "answer": "24",
         "accepted": [
@@ -8824,6 +9216,10 @@
       {
         "id": "RATIO-9.01/f18-01.1",
         "prompt": "In a warehouse 6 workers pack 80 boxes in 6 days.\n(a) How many days do 9 workers need to pack the same 80 boxes? Type the number only.",
+        "group": "RATIO-9.01/f18-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "In a warehouse 6 workers pack 80 boxes in 6 days.",
         "context": "warehouse-packing-boxes",
         "answer": "4",
         "accepted": [
@@ -8876,7 +9272,17 @@
       },
       {
         "id": "RATIO-9.01/f18-01.2",
-        "prompt": "In a warehouse 6 workers pack 80 boxes in 6 days.\n(a) How many days do 9 workers need to pack the same 80 boxes?\nAnswer: 4\n(b) How many days do 6 workers need to pack 160 boxes? Type the number only.",
+        "prompt": "In a warehouse 6 workers pack 80 boxes in 6 days.\n(b) How many days do 6 workers need to pack 160 boxes? Type the number only.",
+        "group": "RATIO-9.01/f18-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "In a warehouse 6 workers pack 80 boxes in 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days do 9 workers need to pack the same 80 boxes?",
+            "answer": "4"
+          }
+        ],
         "context": "warehouse-packing-boxes",
         "answer": "12",
         "accepted": [
@@ -8930,7 +9336,21 @@
       },
       {
         "id": "RATIO-9.01/f18-01.3",
-        "prompt": "In a warehouse 6 workers pack 80 boxes in 6 days.\n(a) How many days do 9 workers need to pack the same 80 boxes?\nAnswer: 4\n(b) How many days do 6 workers need to pack 160 boxes?\nAnswer: 12\n(c) How many days do 9 workers need to pack 160 boxes? Type the number only.",
+        "prompt": "In a warehouse 6 workers pack 80 boxes in 6 days.\n(c) How many days do 9 workers need to pack 160 boxes? Type the number only.",
+        "group": "RATIO-9.01/f18-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "In a warehouse 6 workers pack 80 boxes in 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days do 9 workers need to pack the same 80 boxes?",
+            "answer": "4"
+          },
+          {
+            "prompt": "(b) How many days do 6 workers need to pack 160 boxes?",
+            "answer": "12"
+          }
+        ],
         "context": "warehouse-packing-boxes",
         "answer": "8",
         "accepted": [
@@ -8985,7 +9405,21 @@
       },
       {
         "id": "RATIO-9.01/f19-01.3",
-        "prompt": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 30 learners eat in 6 days?\nAnswer: 72\n(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days?\nAnswer: 108\n(c) The store holds 120 kg of rice. For how many days can 30 learners eat from it? Type the number only.",
+        "prompt": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.\n(c) The store holds 120 kg of rice. For how many days can 30 learners eat from it? Type the number only.",
+        "group": "RATIO-9.01/f19-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many kg of rice do 30 learners eat in 6 days?",
+            "answer": "72"
+          },
+          {
+            "prompt": "(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days?",
+            "answer": "108"
+          }
+        ],
         "context": "school-feeding-programme-rice",
         "answer": "10",
         "accepted": [
@@ -9041,6 +9475,10 @@
       {
         "id": "RATIO-9.01/f20-01.1",
         "prompt": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 30 learners eat in 6 days? Type the number only.",
+        "group": "RATIO-9.01/f20-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.",
         "context": "school-feeding-programme-rice",
         "answer": "90",
         "accepted": [
@@ -9093,7 +9531,17 @@
       },
       {
         "id": "RATIO-9.01/f20-01.2",
-        "prompt": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 30 learners eat in 6 days?\nAnswer: 90\n(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days? Type the number only.",
+        "prompt": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.\n(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days? Type the number only.",
+        "group": "RATIO-9.01/f20-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many kg of rice do 30 learners eat in 6 days?",
+            "answer": "90"
+          }
+        ],
         "context": "school-feeding-programme-rice",
         "answer": "135",
         "accepted": [
@@ -9147,7 +9595,21 @@
       },
       {
         "id": "RATIO-9.01/f20-01.3",
-        "prompt": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 30 learners eat in 6 days?\nAnswer: 90\n(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days?\nAnswer: 135\n(c) The store holds 210 kg of rice. For how many days can 30 learners eat from it? Type the number only.",
+        "prompt": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.\n(c) The store holds 210 kg of rice. For how many days can 30 learners eat from it? Type the number only.",
+        "group": "RATIO-9.01/f20-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many kg of rice do 30 learners eat in 6 days?",
+            "answer": "90"
+          },
+          {
+            "prompt": "(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days?",
+            "answer": "135"
+          }
+        ],
         "context": "school-feeding-programme-rice",
         "answer": "14",
         "accepted": [
@@ -9202,7 +9664,21 @@
       },
       {
         "id": "RATIO-9.01/f21-01.3",
-        "prompt": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 30 learners eat in 6 days?\nAnswer: 90\n(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days?\nAnswer: 135\n(c) The store holds 150 kg of rice. For how many days can 30 learners eat from it? Type the number only.",
+        "prompt": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.\n(c) The store holds 150 kg of rice. For how many days can 30 learners eat from it? Type the number only.",
+        "group": "RATIO-9.01/f21-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many kg of rice do 30 learners eat in 6 days?",
+            "answer": "90"
+          },
+          {
+            "prompt": "(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days?",
+            "answer": "135"
+          }
+        ],
         "context": "school-feeding-programme-rice",
         "answer": "10",
         "accepted": [
@@ -9258,6 +9734,10 @@
       {
         "id": "RATIO-9.01/f22-01.1",
         "prompt": "A school feeding programme finds that 30 learners eat 72 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 40 learners eat in 6 days? Type the number only.",
+        "group": "RATIO-9.01/f22-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 30 learners eat 72 kg of rice in 6 days. Every learner eats the same amount every day.",
         "context": "school-feeding-programme-rice",
         "answer": "96",
         "accepted": [
@@ -9310,7 +9790,17 @@
       },
       {
         "id": "RATIO-9.01/f22-01.2",
-        "prompt": "A school feeding programme finds that 30 learners eat 72 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 40 learners eat in 6 days?\nAnswer: 96\n(b) Using your answer to (a), how many kg of rice do 40 learners eat in 9 days? Type the number only.",
+        "prompt": "A school feeding programme finds that 30 learners eat 72 kg of rice in 6 days. Every learner eats the same amount every day.\n(b) Using your answer to (a), how many kg of rice do 40 learners eat in 9 days? Type the number only.",
+        "group": "RATIO-9.01/f22-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 30 learners eat 72 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many kg of rice do 40 learners eat in 6 days?",
+            "answer": "96"
+          }
+        ],
         "context": "school-feeding-programme-rice",
         "answer": "144",
         "accepted": [
@@ -9364,7 +9854,21 @@
       },
       {
         "id": "RATIO-9.01/f22-01.3",
-        "prompt": "A school feeding programme finds that 30 learners eat 72 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 40 learners eat in 6 days?\nAnswer: 96\n(b) Using your answer to (a), how many kg of rice do 40 learners eat in 9 days?\nAnswer: 144\n(c) The store holds 192 kg of rice. For how many days can 40 learners eat from it? Type the number only.",
+        "prompt": "A school feeding programme finds that 30 learners eat 72 kg of rice in 6 days. Every learner eats the same amount every day.\n(c) The store holds 192 kg of rice. For how many days can 40 learners eat from it? Type the number only.",
+        "group": "RATIO-9.01/f22-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 30 learners eat 72 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many kg of rice do 40 learners eat in 6 days?",
+            "answer": "96"
+          },
+          {
+            "prompt": "(b) Using your answer to (a), how many kg of rice do 40 learners eat in 9 days?",
+            "answer": "144"
+          }
+        ],
         "context": "school-feeding-programme-rice",
         "answer": "12",
         "accepted": [
@@ -9420,6 +9924,10 @@
       {
         "id": "RATIO-9.01/f23-01.1",
         "prompt": "A road gang of 30 workers working 8 hours a day take 12 days to grade a road.\n(a) How many days would 20 workers take, still working 8 hours a day? Type the number only.",
+        "group": "RATIO-9.01/f23-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A road gang of 30 workers working 8 hours a day take 12 days to grade a road.",
         "context": "county-road-gang",
         "answer": "18",
         "accepted": [
@@ -9472,7 +9980,17 @@
       },
       {
         "id": "RATIO-9.01/f23-01.2",
-        "prompt": "A road gang of 30 workers working 8 hours a day take 12 days to grade a road.\n(a) How many days would 20 workers take, still working 8 hours a day?\nAnswer: 18\n(b) How many days would 30 workers take working 6 hours a day? Type the number only.",
+        "prompt": "A road gang of 30 workers working 8 hours a day take 12 days to grade a road.\n(b) How many days would 30 workers take working 6 hours a day? Type the number only.",
+        "group": "RATIO-9.01/f23-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A road gang of 30 workers working 8 hours a day take 12 days to grade a road.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 20 workers take, still working 8 hours a day?",
+            "answer": "18"
+          }
+        ],
         "context": "county-road-gang",
         "answer": "16",
         "accepted": [
@@ -9526,7 +10044,21 @@
       },
       {
         "id": "RATIO-9.01/f23-01.3",
-        "prompt": "A road gang of 30 workers working 8 hours a day take 12 days to grade a road.\n(a) How many days would 20 workers take, still working 8 hours a day?\nAnswer: 18\n(b) How many days would 30 workers take working 6 hours a day?\nAnswer: 16\n(c) How many days would 20 workers working 6 hours a day take? Type the number only.",
+        "prompt": "A road gang of 30 workers working 8 hours a day take 12 days to grade a road.\n(c) How many days would 20 workers working 6 hours a day take? Type the number only.",
+        "group": "RATIO-9.01/f23-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A road gang of 30 workers working 8 hours a day take 12 days to grade a road.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 20 workers take, still working 8 hours a day?",
+            "answer": "18"
+          },
+          {
+            "prompt": "(b) How many days would 30 workers take working 6 hours a day?",
+            "answer": "16"
+          }
+        ],
         "context": "county-road-gang",
         "answer": "24",
         "accepted": [
@@ -9582,6 +10114,10 @@
       {
         "id": "RATIO-9.01/f24-01.1",
         "prompt": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.\n(a) How many days would 16 workers take, still working 8 hours a day? Type the number only.",
+        "group": "RATIO-9.01/f24-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.",
         "context": "county-road-gang",
         "answer": "18",
         "accepted": [
@@ -9634,7 +10170,17 @@
       },
       {
         "id": "RATIO-9.01/f24-01.2",
-        "prompt": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.\n(a) How many days would 16 workers take, still working 8 hours a day?\nAnswer: 18\n(b) How many days would 24 workers take working 6 hours a day? Type the number only.",
+        "prompt": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.\n(b) How many days would 24 workers take working 6 hours a day? Type the number only.",
+        "group": "RATIO-9.01/f24-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 16 workers take, still working 8 hours a day?",
+            "answer": "18"
+          }
+        ],
         "context": "county-road-gang",
         "answer": "16",
         "accepted": [
@@ -9688,7 +10234,21 @@
       },
       {
         "id": "RATIO-9.01/f24-01.3",
-        "prompt": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.\n(a) How many days would 16 workers take, still working 8 hours a day?\nAnswer: 18\n(b) How many days would 24 workers take working 6 hours a day?\nAnswer: 16\n(c) How many days would 16 workers working 6 hours a day take? Type the number only.",
+        "prompt": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.\n(c) How many days would 16 workers working 6 hours a day take? Type the number only.",
+        "group": "RATIO-9.01/f24-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A road gang of 24 workers working 8 hours a day take 12 days to grade a road.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days would 16 workers take, still working 8 hours a day?",
+            "answer": "18"
+          },
+          {
+            "prompt": "(b) How many days would 24 workers take working 6 hours a day?",
+            "answer": "16"
+          }
+        ],
         "context": "county-road-gang",
         "answer": "24",
         "accepted": [
@@ -9744,6 +10304,10 @@
       {
         "id": "RATIO-9.01/f25-01.1",
         "prompt": "A school feeding programme finds that 40 learners eat 120 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 30 learners eat in 6 days? Type the number only.",
+        "group": "RATIO-9.01/f25-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 40 learners eat 120 kg of rice in 6 days. Every learner eats the same amount every day.",
         "context": "school-feeding-programme-rice",
         "answer": "90",
         "accepted": [
@@ -9790,6 +10354,387 @@
             "failingStep": "RATIO-9.01/s2",
             "reveals": [
               "RATIO-8.09"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "RATIO-9.01/f19-01.1",
+        "prompt": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 30 learners eat in 6 days? Type the number only.",
+        "group": "RATIO-9.01/f19-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "context": "school-feeding-programme-rice",
+        "answer": "72",
+        "accepted": [
+          "72",
+          "72.0",
+          "+72",
+          "72.00"
+        ],
+        "form": null,
+        "whys": {
+          "RATIO-9.01/s1": "You listed what changes here: the learners go from 20 to 30, and you want the kg (start at 48).",
+          "RATIO-9.01/s2": "More learners means more kg, so this quantity is directly proportional.",
+          "RATIO-9.01/s3": "You wrote the factor 30/20, because direct is new ÷ old.",
+          "RATIO-9.01/s4": "You multiplied the starting value by that factor: 48 × 30/20 = 72 kg."
+        },
+        "templateId": "RATIO-9.01/t-exam-rice",
+        "numbers": [
+          "20",
+          "48",
+          "6",
+          "30",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "1.5",
+            "mistakeId": "RATIO-9.01/m6",
+            "failingStep": "RATIO-9.01/s4",
+            "reveals": [
+              "RATIO-9.01"
+            ]
+          },
+          {
+            "value": "32",
+            "mistakeId": "RATIO-9.01/m4",
+            "failingStep": "RATIO-9.01/s2",
+            "reveals": [
+              "RATIO-8.09"
+            ]
+          },
+          {
+            "value": "48",
+            "mistakeId": "RATIO-9.01/m2",
+            "failingStep": "RATIO-9.01/s1",
+            "reveals": [
+              "RATIO-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "RATIO-9.01/f19-01.2",
+        "prompt": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.\n(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days? Type the number only.",
+        "group": "RATIO-9.01/f19-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 20 learners eat 48 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many kg of rice do 30 learners eat in 6 days?",
+            "answer": "72"
+          }
+        ],
+        "context": "school-feeding-programme-rice",
+        "answer": "108",
+        "accepted": [
+          "108",
+          "108.0",
+          "+108",
+          "108.00"
+        ],
+        "form": null,
+        "whys": {
+          "RATIO-9.01/s1": "You listed what changes here: the days go from 6 to 9, and you want the kg (start at 72).",
+          "RATIO-9.01/s2": "More days means more kg, so this quantity is directly proportional.",
+          "RATIO-9.01/s3": "You wrote the factor 9/6, because direct is new ÷ old.",
+          "RATIO-9.01/s4": "You multiplied the starting value by that factor: 72 × 9/6 = 108 kg."
+        },
+        "templateId": "RATIO-9.01/t-exam-rice",
+        "numbers": [
+          "20",
+          "48",
+          "6",
+          "72",
+          "30",
+          "9"
+        ],
+        "distractors": [
+          {
+            "value": "48",
+            "mistakeId": "RATIO-9.01/m4",
+            "failingStep": "RATIO-9.01/s2",
+            "reveals": [
+              "RATIO-8.09"
+            ]
+          },
+          {
+            "value": "72",
+            "mistakeId": "RATIO-9.01/m2",
+            "failingStep": "RATIO-9.01/s1",
+            "reveals": [
+              "RATIO-9.01"
+            ]
+          },
+          {
+            "value": "1.5",
+            "mistakeId": "RATIO-9.01/m6",
+            "failingStep": "RATIO-9.01/s4",
+            "reveals": [
+              "RATIO-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "RATIO-9.01/f21-01.1",
+        "prompt": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.\n(a) How many kg of rice do 30 learners eat in 6 days? Type the number only.",
+        "group": "RATIO-9.01/f21-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "context": "school-feeding-programme-rice",
+        "answer": "90",
+        "accepted": [
+          "90",
+          "90.0",
+          "+90",
+          "90.00"
+        ],
+        "form": null,
+        "whys": {
+          "RATIO-9.01/s1": "You listed what changes here: the learners go from 20 to 30, and you want the kg (start at 60).",
+          "RATIO-9.01/s2": "More learners means more kg, so this quantity is directly proportional.",
+          "RATIO-9.01/s3": "You wrote the factor 30/20, because direct is new ÷ old.",
+          "RATIO-9.01/s4": "You multiplied the starting value by that factor: 60 × 30/20 = 90 kg."
+        },
+        "templateId": "RATIO-9.01/t-exam-rice",
+        "numbers": [
+          "20",
+          "60",
+          "6",
+          "30",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "1.5",
+            "mistakeId": "RATIO-9.01/m6",
+            "failingStep": "RATIO-9.01/s4",
+            "reveals": [
+              "RATIO-9.01"
+            ]
+          },
+          {
+            "value": "40",
+            "mistakeId": "RATIO-9.01/m4",
+            "failingStep": "RATIO-9.01/s2",
+            "reveals": [
+              "RATIO-8.09"
+            ]
+          },
+          {
+            "value": "60",
+            "mistakeId": "RATIO-9.01/m2",
+            "failingStep": "RATIO-9.01/s1",
+            "reveals": [
+              "RATIO-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "RATIO-9.01/f21-01.2",
+        "prompt": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.\n(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days? Type the number only.",
+        "group": "RATIO-9.01/f21-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 20 learners eat 60 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many kg of rice do 30 learners eat in 6 days?",
+            "answer": "90"
+          }
+        ],
+        "context": "school-feeding-programme-rice",
+        "answer": "135",
+        "accepted": [
+          "135",
+          "135.0",
+          "+135",
+          "135.00"
+        ],
+        "form": null,
+        "whys": {
+          "RATIO-9.01/s1": "You listed what changes here: the days go from 6 to 9, and you want the kg (start at 90).",
+          "RATIO-9.01/s2": "More days means more kg, so this quantity is directly proportional.",
+          "RATIO-9.01/s3": "You wrote the factor 9/6, because direct is new ÷ old.",
+          "RATIO-9.01/s4": "You multiplied the starting value by that factor: 90 × 9/6 = 135 kg."
+        },
+        "templateId": "RATIO-9.01/t-exam-rice",
+        "numbers": [
+          "20",
+          "60",
+          "6",
+          "90",
+          "30",
+          "9"
+        ],
+        "distractors": [
+          {
+            "value": "60",
+            "mistakeId": "RATIO-9.01/m4",
+            "failingStep": "RATIO-9.01/s2",
+            "reveals": [
+              "RATIO-8.09"
+            ]
+          },
+          {
+            "value": "90",
+            "mistakeId": "RATIO-9.01/m2",
+            "failingStep": "RATIO-9.01/s1",
+            "reveals": [
+              "RATIO-9.01"
+            ]
+          },
+          {
+            "value": "1.5",
+            "mistakeId": "RATIO-9.01/m6",
+            "failingStep": "RATIO-9.01/s4",
+            "reveals": [
+              "RATIO-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "RATIO-9.01/f25-01.2",
+        "prompt": "A school feeding programme finds that 40 learners eat 120 kg of rice in 6 days. Every learner eats the same amount every day.\n(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days? Type the number only.",
+        "group": "RATIO-9.01/f25-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 40 learners eat 120 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many kg of rice do 30 learners eat in 6 days?",
+            "answer": "90"
+          }
+        ],
+        "context": "school-feeding-programme-rice",
+        "answer": "135",
+        "accepted": [
+          "135",
+          "135.0",
+          "+135",
+          "135.00"
+        ],
+        "form": null,
+        "whys": {
+          "RATIO-9.01/s1": "You listed what changes here: the days go from 6 to 9, and you want the kg (start at 90).",
+          "RATIO-9.01/s2": "More days means more kg, so this quantity is directly proportional.",
+          "RATIO-9.01/s3": "You wrote the factor 9/6, because direct is new ÷ old.",
+          "RATIO-9.01/s4": "You multiplied the starting value by that factor: 90 × 9/6 = 135 kg."
+        },
+        "templateId": "RATIO-9.01/t-exam-rice",
+        "numbers": [
+          "40",
+          "120",
+          "6",
+          "90",
+          "30",
+          "9"
+        ],
+        "distractors": [
+          {
+            "value": "60",
+            "mistakeId": "RATIO-9.01/m4",
+            "failingStep": "RATIO-9.01/s2",
+            "reveals": [
+              "RATIO-8.09"
+            ]
+          },
+          {
+            "value": "90",
+            "mistakeId": "RATIO-9.01/m2",
+            "failingStep": "RATIO-9.01/s1",
+            "reveals": [
+              "RATIO-9.01"
+            ]
+          },
+          {
+            "value": "1.5",
+            "mistakeId": "RATIO-9.01/m6",
+            "failingStep": "RATIO-9.01/s4",
+            "reveals": [
+              "RATIO-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "RATIO-9.01/f25-01.3",
+        "prompt": "A school feeding programme finds that 40 learners eat 120 kg of rice in 6 days. Every learner eats the same amount every day.\n(c) The store holds 120 kg of rice. For how many days can 30 learners eat from it? Type the number only.",
+        "group": "RATIO-9.01/f25-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A school feeding programme finds that 40 learners eat 120 kg of rice in 6 days. Every learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many kg of rice do 30 learners eat in 6 days?",
+            "answer": "90"
+          },
+          {
+            "prompt": "(b) Using your answer to (a), how many kg of rice do 30 learners eat in 9 days?",
+            "answer": "135"
+          }
+        ],
+        "context": "school-feeding-programme-rice",
+        "answer": "8",
+        "accepted": [
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
+        ],
+        "form": null,
+        "whys": {
+          "RATIO-9.01/s1": "The learners go 40 to 30 and the kg of rice 120 to 120; you want the days (start 6).",
+          "RATIO-9.01/s2": "For the days, the learners are indirect and the kg of rice are direct.",
+          "RATIO-9.01/s3": "You wrote one factor for each: learners 40/30 and kg of rice 120/120.",
+          "RATIO-9.01/s4": "You multiplied the starting value by both factors: 6 × 40/30 × 120/120 = 8 days."
+        },
+        "templateId": "RATIO-9.01/t-exam-rice",
+        "numbers": [
+          "40",
+          "120",
+          "6",
+          "90",
+          "135",
+          "120",
+          "30"
+        ],
+        "distractors": [
+          {
+            "value": "4/3",
+            "mistakeId": "RATIO-9.01/m6",
+            "failingStep": "RATIO-9.01/s4",
+            "reveals": [
+              "RATIO-9.01"
+            ]
+          },
+          {
+            "value": "4.5",
+            "mistakeId": "RATIO-9.01/m1",
+            "failingStep": "RATIO-9.01/s2",
+            "reveals": [
+              "RATIO-8.09"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "RATIO-9.01/m2",
+            "failingStep": "RATIO-9.01/s1",
+            "reveals": [
+              "RATIO-9.01"
             ]
           }
         ]

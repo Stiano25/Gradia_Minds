@@ -6509,6 +6509,10 @@
       {
         "id": "FRAC-7.10/f1-01.1",
         "prompt": "Imagine a plate holds 2/5 of a cake left over from a party. Portions of 1/4 of a cake are served.\na How many portions are served? Type the answer.",
+        "group": "FRAC-7.10/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a plate holds 2/5 of a cake left over from a party. Portions of 1/4 of a cake are served.",
         "context": "leftover-2-5-1-4-1-6",
         "answer": "1 3/5",
         "accepted": [
@@ -6568,7 +6572,17 @@
       },
       {
         "id": "FRAC-7.10/f1-01.2",
-        "prompt": "Imagine a plate holds 2/5 of a cake left over from a party. Portions of 1/4 of a cake are served.\na How many portions are served?\nAnswer: 1 3/5\nb If each portion were 1/6 of a cake instead, how many portions would be served?",
+        "prompt": "Imagine a plate holds 2/5 of a cake left over from a party. Portions of 1/4 of a cake are served.\nb If each portion were 1/6 of a cake instead, how many portions would be served?",
+        "group": "FRAC-7.10/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a plate holds 2/5 of a cake left over from a party. Portions of 1/4 of a cake are served.",
+        "earlier": [
+          {
+            "prompt": "a How many portions are served?",
+            "answer": "1 3/5"
+          }
+        ],
         "context": "leftover-2-5-1-4-1-6",
         "answer": "2 2/5",
         "accepted": [
@@ -6634,6 +6648,10 @@
       {
         "id": "FRAC-7.10/f2-01.1",
         "prompt": "Imagine Wafula has 3/5 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.\na How many bags does he fill? Type the answer.",
+        "group": "FRAC-7.10/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wafula has 3/5 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.",
         "context": "sugar-3-5-8-1-4",
         "answer": "4 4/5",
         "accepted": [
@@ -6693,7 +6711,17 @@
       },
       {
         "id": "FRAC-7.10/f2-01.2",
-        "prompt": "Imagine Wafula has 3/5 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.\na How many bags does he fill?\nAnswer: 4 4/5\nb If each bag held 1/4 kg instead, how many bags would he fill?",
+        "prompt": "Imagine Wafula has 3/5 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.\nb If each bag held 1/4 kg instead, how many bags would he fill?",
+        "group": "FRAC-7.10/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wafula has 3/5 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.",
+        "earlier": [
+          {
+            "prompt": "a How many bags does he fill?",
+            "answer": "4 4/5"
+          }
+        ],
         "context": "sugar-3-5-8-1-4",
         "answer": "2 2/5",
         "accepted": [
@@ -6759,6 +6787,10 @@
       {
         "id": "FRAC-7.10/f3-01.1",
         "prompt": "Imagine a rover has 3/5 of a battery charge left. Each task uses 2/5 of a charge.\na How many tasks can the rover still do? Type the answer.",
+        "group": "FRAC-7.10/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 3/5 of a battery charge left. Each task uses 2/5 of a charge.",
         "context": "tasks-3-5-2-5-1-6",
         "answer": "1 1/2",
         "accepted": [
@@ -6810,7 +6842,17 @@
       },
       {
         "id": "FRAC-7.10/f3-01.2",
-        "prompt": "Imagine a rover has 3/5 of a battery charge left. Each task uses 2/5 of a charge.\na How many tasks can the rover still do?\nAnswer: 1 1/2\nb How many tasks could it do if each task used 1/6 of a charge?",
+        "prompt": "Imagine a rover has 3/5 of a battery charge left. Each task uses 2/5 of a charge.\nb How many tasks could it do if each task used 1/6 of a charge?",
+        "group": "FRAC-7.10/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 3/5 of a battery charge left. Each task uses 2/5 of a charge.",
+        "earlier": [
+          {
+            "prompt": "a How many tasks can the rover still do?",
+            "answer": "1 1/2"
+          }
+        ],
         "context": "tasks-3-5-2-5-1-6",
         "answer": "3 3/5",
         "accepted": [
@@ -6876,6 +6918,10 @@
       {
         "id": "FRAC-7.10/f4-01.1",
         "prompt": "Imagine Wafula has 1/4 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.\na How many bags does he fill? Type the answer.",
+        "group": "FRAC-7.10/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wafula has 1/4 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.",
         "context": "sugar-1-4-8-1-5",
         "answer": "2",
         "accepted": [
@@ -6935,7 +6981,17 @@
       },
       {
         "id": "FRAC-7.10/f4-01.2",
-        "prompt": "Imagine Wafula has 1/4 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.\na How many bags does he fill?\nAnswer: 2\nb If each bag held 1/5 kg instead, how many bags would he fill?",
+        "prompt": "Imagine Wafula has 1/4 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.\nb If each bag held 1/5 kg instead, how many bags would he fill?",
+        "group": "FRAC-7.10/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wafula has 1/4 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.",
+        "earlier": [
+          {
+            "prompt": "a How many bags does he fill?",
+            "answer": "2"
+          }
+        ],
         "context": "sugar-1-4-8-1-5",
         "answer": "1 1/4",
         "accepted": [
@@ -6999,6 +7055,10 @@
       {
         "id": "FRAC-7.10/f5-01.1",
         "prompt": "Imagine a plate holds 2/3 of a cake left over from a party. Portions of 1/6 of a cake are served.\na How many portions are served? Type the answer.",
+        "group": "FRAC-7.10/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a plate holds 2/3 of a cake left over from a party. Portions of 1/6 of a cake are served.",
         "context": "leftover-2-3-1-6-1-5",
         "answer": "4",
         "accepted": [
@@ -7058,7 +7118,17 @@
       },
       {
         "id": "FRAC-7.10/f5-01.2",
-        "prompt": "Imagine a plate holds 2/3 of a cake left over from a party. Portions of 1/6 of a cake are served.\na How many portions are served?\nAnswer: 4\nb If each portion were 1/5 of a cake instead, how many portions would be served?",
+        "prompt": "Imagine a plate holds 2/3 of a cake left over from a party. Portions of 1/6 of a cake are served.\nb If each portion were 1/5 of a cake instead, how many portions would be served?",
+        "group": "FRAC-7.10/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a plate holds 2/3 of a cake left over from a party. Portions of 1/6 of a cake are served.",
+        "earlier": [
+          {
+            "prompt": "a How many portions are served?",
+            "answer": "4"
+          }
+        ],
         "context": "leftover-2-3-1-6-1-5",
         "answer": "3 1/3",
         "accepted": [
@@ -7120,6 +7190,10 @@
       {
         "id": "FRAC-7.10/f6-01.1",
         "prompt": "Imagine a plate holds 3/5 of a cake left over from a party. Portions of 1/6 of a cake are served.\na How many portions are served? Type the answer.",
+        "group": "FRAC-7.10/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a plate holds 3/5 of a cake left over from a party. Portions of 1/6 of a cake are served.",
         "context": "leftover-3-5-1-6-5-9",
         "answer": "3 3/5",
         "accepted": [
@@ -7179,7 +7253,17 @@
       },
       {
         "id": "FRAC-7.10/f6-01.2",
-        "prompt": "Imagine a plate holds 3/5 of a cake left over from a party. Portions of 1/6 of a cake are served.\na How many portions are served?\nAnswer: 3 3/5\nb If each portion were 5/9 of a cake instead, how many portions would be served?",
+        "prompt": "Imagine a plate holds 3/5 of a cake left over from a party. Portions of 1/6 of a cake are served.\nb If each portion were 5/9 of a cake instead, how many portions would be served?",
+        "group": "FRAC-7.10/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a plate holds 3/5 of a cake left over from a party. Portions of 1/6 of a cake are served.",
+        "earlier": [
+          {
+            "prompt": "a How many portions are served?",
+            "answer": "3 3/5"
+          }
+        ],
         "context": "leftover-3-5-1-6-5-9",
         "answer": "1 2/25",
         "accepted": [
@@ -7245,6 +7329,10 @@
       {
         "id": "FRAC-7.10/f7-01.1",
         "prompt": "Imagine Wafula has 2/3 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.\na How many bags does he fill? Type the answer.",
+        "group": "FRAC-7.10/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wafula has 2/3 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.",
         "context": "sugar-2-3-8-2-5",
         "answer": "5 1/3",
         "accepted": [
@@ -7302,7 +7390,17 @@
       },
       {
         "id": "FRAC-7.10/f7-01.2",
-        "prompt": "Imagine Wafula has 2/3 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.\na How many bags does he fill?\nAnswer: 5 1/3\nb If each bag held 2/5 kg instead, how many bags would he fill?",
+        "prompt": "Imagine Wafula has 2/3 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.\nb If each bag held 2/5 kg instead, how many bags would he fill?",
+        "group": "FRAC-7.10/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wafula has 2/3 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.",
+        "earlier": [
+          {
+            "prompt": "a How many bags does he fill?",
+            "answer": "5 1/3"
+          }
+        ],
         "context": "sugar-2-3-8-2-5",
         "answer": "1 2/3",
         "accepted": [
@@ -7366,6 +7464,10 @@
       {
         "id": "FRAC-7.10/f8-01.1",
         "prompt": "Imagine a rover has 2/3 of a battery charge left. Each task uses 1/4 of a charge.\na How many tasks can the rover still do? Type the answer.",
+        "group": "FRAC-7.10/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 2/3 of a battery charge left. Each task uses 1/4 of a charge.",
         "context": "tasks-2-3-1-4-1-8",
         "answer": "2 2/3",
         "accepted": [
@@ -7423,7 +7525,17 @@
       },
       {
         "id": "FRAC-7.10/f8-01.2",
-        "prompt": "Imagine a rover has 2/3 of a battery charge left. Each task uses 1/4 of a charge.\na How many tasks can the rover still do?\nAnswer: 2 2/3\nb How many tasks could it do if each task used 1/8 of a charge?",
+        "prompt": "Imagine a rover has 2/3 of a battery charge left. Each task uses 1/4 of a charge.\nb How many tasks could it do if each task used 1/8 of a charge?",
+        "group": "FRAC-7.10/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 2/3 of a battery charge left. Each task uses 1/4 of a charge.",
+        "earlier": [
+          {
+            "prompt": "a How many tasks can the rover still do?",
+            "answer": "2 2/3"
+          }
+        ],
         "context": "tasks-2-3-1-4-1-8",
         "answer": "5 1/3",
         "accepted": [
@@ -7487,6 +7599,10 @@
       {
         "id": "FRAC-7.10/f9-01.1",
         "prompt": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/4 of a cake are served.\na How many portions are served? Type the answer.",
+        "group": "FRAC-7.10/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/4 of a cake are served.",
         "context": "leftover-3-4-1-4-7-10",
         "answer": "3",
         "accepted": [
@@ -7546,7 +7662,17 @@
       },
       {
         "id": "FRAC-7.10/f9-01.2",
-        "prompt": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/4 of a cake are served.\na How many portions are served?\nAnswer: 3\nb If each portion were 7/10 of a cake instead, how many portions would be served?",
+        "prompt": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/4 of a cake are served.\nb If each portion were 7/10 of a cake instead, how many portions would be served?",
+        "group": "FRAC-7.10/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/4 of a cake are served.",
+        "earlier": [
+          {
+            "prompt": "a How many portions are served?",
+            "answer": "3"
+          }
+        ],
         "context": "leftover-3-4-1-4-7-10",
         "answer": "1 1/14",
         "accepted": [
@@ -7608,6 +7734,10 @@
       {
         "id": "FRAC-7.10/f10-01.1",
         "prompt": "Imagine a plate holds 1/4 of a cake left over from a party. Portions of 1/6 of a cake are served.\na How many portions are served? Type the answer.",
+        "group": "FRAC-7.10/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a plate holds 1/4 of a cake left over from a party. Portions of 1/6 of a cake are served.",
         "context": "leftover-1-4-1-6-1-6",
         "answer": "1 1/2",
         "accepted": [
@@ -7667,7 +7797,17 @@
       },
       {
         "id": "FRAC-7.10/f10-01.2",
-        "prompt": "Imagine a plate holds 1/4 of a cake left over from a party. Portions of 1/6 of a cake are served.\na How many portions are served?\nAnswer: 1 1/2\nb If each portion were 1/6 of a cake instead, how many portions would be served?",
+        "prompt": "Imagine a plate holds 1/4 of a cake left over from a party. Portions of 1/6 of a cake are served.\nb If each portion were 1/6 of a cake instead, how many portions would be served?",
+        "group": "FRAC-7.10/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a plate holds 1/4 of a cake left over from a party. Portions of 1/6 of a cake are served.",
+        "earlier": [
+          {
+            "prompt": "a How many portions are served?",
+            "answer": "1 1/2"
+          }
+        ],
         "context": "leftover-1-4-1-6-1-6",
         "answer": "1 1/2",
         "accepted": [
@@ -7733,6 +7873,10 @@
       {
         "id": "FRAC-7.10/f11-01.1",
         "prompt": "Imagine a plate holds 3/5 of a cake left over from a party. Portions of 1/3 of a cake are served.\na How many portions are served? Type the answer.",
+        "group": "FRAC-7.10/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a plate holds 3/5 of a cake left over from a party. Portions of 1/3 of a cake are served.",
         "context": "leftover-3-5-1-3-1-6",
         "answer": "1 4/5",
         "accepted": [
@@ -7792,7 +7936,17 @@
       },
       {
         "id": "FRAC-7.10/f11-01.2",
-        "prompt": "Imagine a plate holds 3/5 of a cake left over from a party. Portions of 1/3 of a cake are served.\na How many portions are served?\nAnswer: 1 4/5\nb If each portion were 1/6 of a cake instead, how many portions would be served?",
+        "prompt": "Imagine a plate holds 3/5 of a cake left over from a party. Portions of 1/3 of a cake are served.\nb If each portion were 1/6 of a cake instead, how many portions would be served?",
+        "group": "FRAC-7.10/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a plate holds 3/5 of a cake left over from a party. Portions of 1/3 of a cake are served.",
+        "earlier": [
+          {
+            "prompt": "a How many portions are served?",
+            "answer": "1 4/5"
+          }
+        ],
         "context": "leftover-3-5-1-3-1-6",
         "answer": "3 3/5",
         "accepted": [
@@ -7858,6 +8012,10 @@
       {
         "id": "FRAC-7.10/f12-01.1",
         "prompt": "Imagine a plate holds 6/7 of a cake left over from a party. Portions of 1/6 of a cake are served.\na How many portions are served? Type the answer.",
+        "group": "FRAC-7.10/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a plate holds 6/7 of a cake left over from a party. Portions of 1/6 of a cake are served.",
         "context": "leftover-6-7-1-6-1-9",
         "answer": "5 1/7",
         "accepted": [
@@ -7915,7 +8073,17 @@
       },
       {
         "id": "FRAC-7.10/f12-01.2",
-        "prompt": "Imagine a plate holds 6/7 of a cake left over from a party. Portions of 1/6 of a cake are served.\na How many portions are served?\nAnswer: 5 1/7\nb If each portion were 1/9 of a cake instead, how many portions would be served?",
+        "prompt": "Imagine a plate holds 6/7 of a cake left over from a party. Portions of 1/6 of a cake are served.\nb If each portion were 1/9 of a cake instead, how many portions would be served?",
+        "group": "FRAC-7.10/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a plate holds 6/7 of a cake left over from a party. Portions of 1/6 of a cake are served.",
+        "earlier": [
+          {
+            "prompt": "a How many portions are served?",
+            "answer": "5 1/7"
+          }
+        ],
         "context": "leftover-6-7-1-6-1-9",
         "answer": "7 5/7",
         "accepted": [
@@ -7979,6 +8147,10 @@
       {
         "id": "FRAC-7.10/f13-01.1",
         "prompt": "Imagine a jug holds 3/5 of a litre of milk. A cup holds 1/5 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.10/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 3/5 of a litre of milk. A cup holds 1/5 of a litre.",
         "context": "jugcups-3-5-1-5-5-9",
         "answer": "3",
         "accepted": [
@@ -8038,7 +8210,17 @@
       },
       {
         "id": "FRAC-7.10/f13-01.2",
-        "prompt": "Imagine a jug holds 3/5 of a litre of milk. A cup holds 1/5 of a litre.\na How many cups can be filled from the jug?\nAnswer: 3\nb How many cups could be filled if each cup held 5/9 of a litre?",
+        "prompt": "Imagine a jug holds 3/5 of a litre of milk. A cup holds 1/5 of a litre.\nb How many cups could be filled if each cup held 5/9 of a litre?",
+        "group": "FRAC-7.10/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 3/5 of a litre of milk. A cup holds 1/5 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "3"
+          }
+        ],
         "context": "jugcups-3-5-1-5-5-9",
         "answer": "1 2/25",
         "accepted": [
@@ -8102,6 +8284,10 @@
       {
         "id": "FRAC-7.10/f14-01.1",
         "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/3 of a charge.\na How many tasks can the rover still do? Type the answer.",
+        "group": "FRAC-7.10/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/3 of a charge.",
         "context": "tasks-3-4-1-3-4-9",
         "answer": "2 1/4",
         "accepted": [
@@ -8161,7 +8347,17 @@
       },
       {
         "id": "FRAC-7.10/f14-01.2",
-        "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/3 of a charge.\na How many tasks can the rover still do?\nAnswer: 2 1/4\nb How many tasks could it do if each task used 4/9 of a charge?",
+        "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/3 of a charge.\nb How many tasks could it do if each task used 4/9 of a charge?",
+        "group": "FRAC-7.10/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/3 of a charge.",
+        "earlier": [
+          {
+            "prompt": "a How many tasks can the rover still do?",
+            "answer": "2 1/4"
+          }
+        ],
         "context": "tasks-3-4-1-3-4-9",
         "answer": "1 11/16",
         "accepted": [
@@ -8227,6 +8423,10 @@
       {
         "id": "FRAC-7.10/f15-01.1",
         "prompt": "Imagine a rover has 5/6 of a battery charge left. Each task uses 2/3 of a charge.\na How many tasks can the rover still do? Type the answer.",
+        "group": "FRAC-7.10/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 5/6 of a battery charge left. Each task uses 2/3 of a charge.",
         "context": "tasks-5-6-2-3-1-6",
         "answer": "1 1/4",
         "accepted": [
@@ -8286,7 +8486,17 @@
       },
       {
         "id": "FRAC-7.10/f15-01.2",
-        "prompt": "Imagine a rover has 5/6 of a battery charge left. Each task uses 2/3 of a charge.\na How many tasks can the rover still do?\nAnswer: 1 1/4\nb How many tasks could it do if each task used 1/6 of a charge?",
+        "prompt": "Imagine a rover has 5/6 of a battery charge left. Each task uses 2/3 of a charge.\nb How many tasks could it do if each task used 1/6 of a charge?",
+        "group": "FRAC-7.10/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 5/6 of a battery charge left. Each task uses 2/3 of a charge.",
+        "earlier": [
+          {
+            "prompt": "a How many tasks can the rover still do?",
+            "answer": "1 1/4"
+          }
+        ],
         "context": "tasks-5-6-2-3-1-6",
         "answer": "5",
         "accepted": [
@@ -8352,6 +8562,10 @@
       {
         "id": "FRAC-7.10/f16-01.1",
         "prompt": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 2/3 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.10/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 2/3 of a litre.",
         "context": "jugcups-5-6-2-3-1-6",
         "answer": "1 1/4",
         "accepted": [
@@ -8411,7 +8625,17 @@
       },
       {
         "id": "FRAC-7.10/f16-01.2",
-        "prompt": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 2/3 of a litre.\na How many cups can be filled from the jug?\nAnswer: 1 1/4\nb How many cups could be filled if each cup held 1/6 of a litre?",
+        "prompt": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 2/3 of a litre.\nb How many cups could be filled if each cup held 1/6 of a litre?",
+        "group": "FRAC-7.10/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 2/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "1 1/4"
+          }
+        ],
         "context": "jugcups-5-6-2-3-1-6",
         "answer": "5",
         "accepted": [
@@ -8477,6 +8701,10 @@
       {
         "id": "FRAC-7.10/f17-01.1",
         "prompt": "Imagine a rover has 4/5 of a battery charge left. Each task uses 1/5 of a charge.\na How many tasks can the rover still do? Type the answer.",
+        "group": "FRAC-7.10/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 4/5 of a battery charge left. Each task uses 1/5 of a charge.",
         "context": "tasks-4-5-1-5-1-6",
         "answer": "4",
         "accepted": [
@@ -8536,7 +8764,17 @@
       },
       {
         "id": "FRAC-7.10/f17-01.2",
-        "prompt": "Imagine a rover has 4/5 of a battery charge left. Each task uses 1/5 of a charge.\na How many tasks can the rover still do?\nAnswer: 4\nb How many tasks could it do if each task used 1/6 of a charge?",
+        "prompt": "Imagine a rover has 4/5 of a battery charge left. Each task uses 1/5 of a charge.\nb How many tasks could it do if each task used 1/6 of a charge?",
+        "group": "FRAC-7.10/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 4/5 of a battery charge left. Each task uses 1/5 of a charge.",
+        "earlier": [
+          {
+            "prompt": "a How many tasks can the rover still do?",
+            "answer": "4"
+          }
+        ],
         "context": "tasks-4-5-1-5-1-6",
         "answer": "4 4/5",
         "accepted": [
@@ -8600,6 +8838,10 @@
       {
         "id": "FRAC-7.10/f18-01.1",
         "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/4 of a charge.\na How many tasks can the rover still do? Type the answer.",
+        "group": "FRAC-7.10/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/4 of a charge.",
         "context": "tasks-3-4-1-4-5-8",
         "answer": "3",
         "accepted": [
@@ -8659,7 +8901,17 @@
       },
       {
         "id": "FRAC-7.10/f18-01.2",
-        "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/4 of a charge.\na How many tasks can the rover still do?\nAnswer: 3\nb How many tasks could it do if each task used 5/8 of a charge?",
+        "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/4 of a charge.\nb How many tasks could it do if each task used 5/8 of a charge?",
+        "group": "FRAC-7.10/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/4 of a charge.",
+        "earlier": [
+          {
+            "prompt": "a How many tasks can the rover still do?",
+            "answer": "3"
+          }
+        ],
         "context": "tasks-3-4-1-4-5-8",
         "answer": "1 1/5",
         "accepted": [
@@ -8723,6 +8975,10 @@
       {
         "id": "FRAC-7.10/f19-01.1",
         "prompt": "Imagine Wafula has 3/4 of a kilogram of sugar and packs it into bags that each hold 1/12 kg.\na How many bags does he fill? Type the answer.",
+        "group": "FRAC-7.10/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wafula has 3/4 of a kilogram of sugar and packs it into bags that each hold 1/12 kg.",
         "context": "sugar-3-4-12-2-3",
         "answer": "9",
         "accepted": [
@@ -8782,7 +9038,17 @@
       },
       {
         "id": "FRAC-7.10/f19-01.2",
-        "prompt": "Imagine Wafula has 3/4 of a kilogram of sugar and packs it into bags that each hold 1/12 kg.\na How many bags does he fill?\nAnswer: 9\nb If each bag held 2/3 kg instead, how many bags would he fill?",
+        "prompt": "Imagine Wafula has 3/4 of a kilogram of sugar and packs it into bags that each hold 1/12 kg.\nb If each bag held 2/3 kg instead, how many bags would he fill?",
+        "group": "FRAC-7.10/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wafula has 3/4 of a kilogram of sugar and packs it into bags that each hold 1/12 kg.",
+        "earlier": [
+          {
+            "prompt": "a How many bags does he fill?",
+            "answer": "9"
+          }
+        ],
         "context": "sugar-3-4-12-2-3",
         "answer": "1 1/8",
         "accepted": [
@@ -8845,7 +9111,17 @@
       },
       {
         "id": "FRAC-7.10/f20-01.2",
-        "prompt": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 2/3 of a litre.\na How many cups can be filled from the jug?\nAnswer: 1 1/4\nb How many cups could be filled if each cup held 7/10 of a litre?",
+        "prompt": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 2/3 of a litre.\nb How many cups could be filled if each cup held 7/10 of a litre?",
+        "group": "FRAC-7.10/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 2/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "1 1/4"
+          }
+        ],
         "context": "jugcups-5-6-2-3-7-10",
         "answer": "1 4/21",
         "accepted": [
@@ -8909,6 +9185,10 @@
       {
         "id": "FRAC-7.10/f21-01.1",
         "prompt": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/8 of a cake are served.\na How many portions are served? Type the answer.",
+        "group": "FRAC-7.10/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/8 of a cake are served.",
         "context": "leftover-3-4-1-8-1-10",
         "answer": "6",
         "accepted": [
@@ -8968,7 +9248,17 @@
       },
       {
         "id": "FRAC-7.10/f21-01.2",
-        "prompt": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/8 of a cake are served.\na How many portions are served?\nAnswer: 6\nb If each portion were 1/10 of a cake instead, how many portions would be served?",
+        "prompt": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/8 of a cake are served.\nb If each portion were 1/10 of a cake instead, how many portions would be served?",
+        "group": "FRAC-7.10/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/8 of a cake are served.",
+        "earlier": [
+          {
+            "prompt": "a How many portions are served?",
+            "answer": "6"
+          }
+        ],
         "context": "leftover-3-4-1-8-1-10",
         "answer": "7 1/2",
         "accepted": [
@@ -9032,6 +9322,10 @@
       {
         "id": "FRAC-7.10/f22-01.1",
         "prompt": "Imagine Wafula has 5/6 of a kilogram of sugar and packs it into bags that each hold 1/10 kg.\na How many bags does he fill? Type the answer.",
+        "group": "FRAC-7.10/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wafula has 5/6 of a kilogram of sugar and packs it into bags that each hold 1/10 kg.",
         "context": "sugar-5-6-10-1-6",
         "answer": "8 1/3",
         "accepted": [
@@ -9089,7 +9383,17 @@
       },
       {
         "id": "FRAC-7.10/f22-01.2",
-        "prompt": "Imagine Wafula has 5/6 of a kilogram of sugar and packs it into bags that each hold 1/10 kg.\na How many bags does he fill?\nAnswer: 8 1/3\nb If each bag held 1/6 kg instead, how many bags would he fill?",
+        "prompt": "Imagine Wafula has 5/6 of a kilogram of sugar and packs it into bags that each hold 1/10 kg.\nb If each bag held 1/6 kg instead, how many bags would he fill?",
+        "group": "FRAC-7.10/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wafula has 5/6 of a kilogram of sugar and packs it into bags that each hold 1/10 kg.",
+        "earlier": [
+          {
+            "prompt": "a How many bags does he fill?",
+            "answer": "8 1/3"
+          }
+        ],
         "context": "sugar-5-6-10-1-6",
         "answer": "5",
         "accepted": [
@@ -9155,6 +9459,10 @@
       {
         "id": "FRAC-7.10/f23-01.1",
         "prompt": "Imagine a plate holds 5/7 of a cake left over from a party. Portions of 1/4 of a cake are served.\na How many portions are served? Type the answer.",
+        "group": "FRAC-7.10/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a plate holds 5/7 of a cake left over from a party. Portions of 1/4 of a cake are served.",
         "context": "leftover-5-7-1-4-1-10",
         "answer": "2 6/7",
         "accepted": [
@@ -9212,7 +9520,17 @@
       },
       {
         "id": "FRAC-7.10/f23-01.2",
-        "prompt": "Imagine a plate holds 5/7 of a cake left over from a party. Portions of 1/4 of a cake are served.\na How many portions are served?\nAnswer: 2 6/7\nb If each portion were 1/10 of a cake instead, how many portions would be served?",
+        "prompt": "Imagine a plate holds 5/7 of a cake left over from a party. Portions of 1/4 of a cake are served.\nb If each portion were 1/10 of a cake instead, how many portions would be served?",
+        "group": "FRAC-7.10/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a plate holds 5/7 of a cake left over from a party. Portions of 1/4 of a cake are served.",
+        "earlier": [
+          {
+            "prompt": "a How many portions are served?",
+            "answer": "2 6/7"
+          }
+        ],
         "context": "leftover-5-7-1-4-1-10",
         "answer": "7 1/7",
         "accepted": [
@@ -9275,7 +9593,17 @@
       },
       {
         "id": "FRAC-7.10/f25-01.2",
-        "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/3 of a charge.\na How many tasks can the rover still do?\nAnswer: 2 1/4\nb How many tasks could it do if each task used 5/9 of a charge?",
+        "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/3 of a charge.\nb How many tasks could it do if each task used 5/9 of a charge?",
+        "group": "FRAC-7.10/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/3 of a charge.",
+        "earlier": [
+          {
+            "prompt": "a How many tasks can the rover still do?",
+            "answer": "2 1/4"
+          }
+        ],
         "context": "tasks-3-4-1-3-5-9",
         "answer": "1 7/20",
         "accepted": [
@@ -9341,6 +9669,10 @@
       {
         "id": "FRAC-7.10/f26-01.1",
         "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 2/3 of a charge.\na How many tasks can the rover still do? Type the answer.",
+        "group": "FRAC-7.10/f26-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 3/4 of a battery charge left. Each task uses 2/3 of a charge.",
         "context": "tasks-3-4-2-3-2-9",
         "answer": "1 1/8",
         "accepted": [
@@ -9400,7 +9732,17 @@
       },
       {
         "id": "FRAC-7.10/f26-01.2",
-        "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 2/3 of a charge.\na How many tasks can the rover still do?\nAnswer: 1 1/8\nb How many tasks could it do if each task used 2/9 of a charge?",
+        "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 2/3 of a charge.\nb How many tasks could it do if each task used 2/9 of a charge?",
+        "group": "FRAC-7.10/f26-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 3/4 of a battery charge left. Each task uses 2/3 of a charge.",
+        "earlier": [
+          {
+            "prompt": "a How many tasks can the rover still do?",
+            "answer": "1 1/8"
+          }
+        ],
         "context": "tasks-3-4-2-3-2-9",
         "answer": "3 3/8",
         "accepted": [
@@ -9466,6 +9808,10 @@
       {
         "id": "FRAC-7.10/f27-01.1",
         "prompt": "Imagine a plate holds 4/5 of a cake left over from a party. Portions of 3/4 of a cake are served.\na How many portions are served? Type the answer.",
+        "group": "FRAC-7.10/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a plate holds 4/5 of a cake left over from a party. Portions of 3/4 of a cake are served.",
         "context": "leftover-4-5-3-4-2-9",
         "answer": "1 1/15",
         "accepted": [
@@ -9523,7 +9869,17 @@
       },
       {
         "id": "FRAC-7.10/f27-01.2",
-        "prompt": "Imagine a plate holds 4/5 of a cake left over from a party. Portions of 3/4 of a cake are served.\na How many portions are served?\nAnswer: 1 1/15\nb If each portion were 2/9 of a cake instead, how many portions would be served?",
+        "prompt": "Imagine a plate holds 4/5 of a cake left over from a party. Portions of 3/4 of a cake are served.\nb If each portion were 2/9 of a cake instead, how many portions would be served?",
+        "group": "FRAC-7.10/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a plate holds 4/5 of a cake left over from a party. Portions of 3/4 of a cake are served.",
+        "earlier": [
+          {
+            "prompt": "a How many portions are served?",
+            "answer": "1 1/15"
+          }
+        ],
         "context": "leftover-4-5-3-4-2-9",
         "answer": "3 3/5",
         "accepted": [
@@ -9589,6 +9945,10 @@
       {
         "id": "FRAC-7.10/f28-01.1",
         "prompt": "Imagine Wafula has 3/4 of a kilogram of sugar and packs it into bags that each hold 1/10 kg.\na How many bags does he fill? Type the answer.",
+        "group": "FRAC-7.10/f28-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wafula has 3/4 of a kilogram of sugar and packs it into bags that each hold 1/10 kg.",
         "context": "sugar-3-4-10-2-3",
         "answer": "7 1/2",
         "accepted": [
@@ -9648,7 +10008,17 @@
       },
       {
         "id": "FRAC-7.10/f28-01.2",
-        "prompt": "Imagine Wafula has 3/4 of a kilogram of sugar and packs it into bags that each hold 1/10 kg.\na How many bags does he fill?\nAnswer: 7 1/2\nb If each bag held 2/3 kg instead, how many bags would he fill?",
+        "prompt": "Imagine Wafula has 3/4 of a kilogram of sugar and packs it into bags that each hold 1/10 kg.\nb If each bag held 2/3 kg instead, how many bags would he fill?",
+        "group": "FRAC-7.10/f28-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wafula has 3/4 of a kilogram of sugar and packs it into bags that each hold 1/10 kg.",
+        "earlier": [
+          {
+            "prompt": "a How many bags does he fill?",
+            "answer": "7 1/2"
+          }
+        ],
         "context": "sugar-3-4-10-2-3",
         "answer": "1 1/8",
         "accepted": [
@@ -9714,6 +10084,10 @@
       {
         "id": "FRAC-7.10/f29-01.1",
         "prompt": "Imagine Wafula has 4/5 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.\na How many bags does he fill? Type the answer.",
+        "group": "FRAC-7.10/f29-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wafula has 4/5 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.",
         "context": "sugar-4-5-8-1-6",
         "answer": "6 2/5",
         "accepted": [
@@ -9773,7 +10147,17 @@
       },
       {
         "id": "FRAC-7.10/f29-01.2",
-        "prompt": "Imagine Wafula has 4/5 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.\na How many bags does he fill?\nAnswer: 6 2/5\nb If each bag held 1/6 kg instead, how many bags would he fill?",
+        "prompt": "Imagine Wafula has 4/5 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.\nb If each bag held 1/6 kg instead, how many bags would he fill?",
+        "group": "FRAC-7.10/f29-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wafula has 4/5 of a kilogram of sugar and packs it into bags that each hold 1/8 kg.",
+        "earlier": [
+          {
+            "prompt": "a How many bags does he fill?",
+            "answer": "6 2/5"
+          }
+        ],
         "context": "sugar-4-5-8-1-6",
         "answer": "4 4/5",
         "accepted": [
@@ -9838,7 +10222,17 @@
       },
       {
         "id": "FRAC-7.10/f30-01.2",
-        "prompt": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/4 of a cake are served.\na How many portions are served?\nAnswer: 3\nb If each portion were 3/5 of a cake instead, how many portions would be served?",
+        "prompt": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/4 of a cake are served.\nb If each portion were 3/5 of a cake instead, how many portions would be served?",
+        "group": "FRAC-7.10/f30-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/4 of a cake are served.",
+        "earlier": [
+          {
+            "prompt": "a How many portions are served?",
+            "answer": "3"
+          }
+        ],
         "context": "leftover-3-4-1-4-3-5",
         "answer": "1 1/4",
         "accepted": [
@@ -9902,6 +10296,10 @@
       {
         "id": "FRAC-7.10/f31-01.1",
         "prompt": "Imagine a rover has 5/6 of a battery charge left. Each task uses 3/4 of a charge.\na How many tasks can the rover still do? Type the answer.",
+        "group": "FRAC-7.10/f31-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 5/6 of a battery charge left. Each task uses 3/4 of a charge.",
         "context": "tasks-5-6-3-4-4-9",
         "answer": "1 1/9",
         "accepted": [
@@ -9959,7 +10357,17 @@
       },
       {
         "id": "FRAC-7.10/f31-01.2",
-        "prompt": "Imagine a rover has 5/6 of a battery charge left. Each task uses 3/4 of a charge.\na How many tasks can the rover still do?\nAnswer: 1 1/9\nb How many tasks could it do if each task used 4/9 of a charge?",
+        "prompt": "Imagine a rover has 5/6 of a battery charge left. Each task uses 3/4 of a charge.\nb How many tasks could it do if each task used 4/9 of a charge?",
+        "group": "FRAC-7.10/f31-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 5/6 of a battery charge left. Each task uses 3/4 of a charge.",
+        "earlier": [
+          {
+            "prompt": "a How many tasks can the rover still do?",
+            "answer": "1 1/9"
+          }
+        ],
         "context": "tasks-5-6-3-4-4-9",
         "answer": "1 7/8",
         "accepted": [
@@ -10025,6 +10433,10 @@
       {
         "id": "FRAC-7.10/f32-01.1",
         "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/5 of a charge.\na How many tasks can the rover still do? Type the answer.",
+        "group": "FRAC-7.10/f32-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/5 of a charge.",
         "context": "tasks-3-4-1-5-3-8",
         "answer": "3 3/4",
         "accepted": [
@@ -10084,7 +10496,17 @@
       },
       {
         "id": "FRAC-7.10/f32-01.2",
-        "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/5 of a charge.\na How many tasks can the rover still do?\nAnswer: 3 3/4\nb How many tasks could it do if each task used 3/8 of a charge?",
+        "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/5 of a charge.\nb How many tasks could it do if each task used 3/8 of a charge?",
+        "group": "FRAC-7.10/f32-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/5 of a charge.",
+        "earlier": [
+          {
+            "prompt": "a How many tasks can the rover still do?",
+            "answer": "3 3/4"
+          }
+        ],
         "context": "tasks-3-4-1-5-3-8",
         "answer": "2",
         "accepted": [
@@ -10142,6 +10564,10 @@
       {
         "id": "FRAC-7.10/f33-01.1",
         "prompt": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 3/5 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.10/f33-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 3/5 of a litre.",
         "context": "jugcups-5-6-3-5-1-8",
         "answer": "1 7/18",
         "accepted": [
@@ -10189,6 +10615,277 @@
           },
           {
             "value": "2 3/11",
+            "mistakeId": "FRAC-7.10/m4",
+            "failingStep": "FRAC-7.10/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "FRAC-7.10/f20-01.1",
+        "prompt": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 2/3 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.10/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 2/3 of a litre.",
+        "context": "jugcups-5-6-2-3-7-10",
+        "answer": "1 1/4",
+        "accepted": [
+          "5/4",
+          "1 1/4",
+          "1.25",
+          "1.250"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
+          "FRAC-7.10/s2": "You flipped only 2/3 to 3/2 and changed ÷ to ×.",
+          "FRAC-7.10/s3": "You multiplied the tops (5 × 3 = 15) and the bottoms (6 × 2 = 12).",
+          "FRAC-7.10/s4": "You simplified to 5/4, which is 1 1/4 as a mixed number."
+        },
+        "templateId": "FRAC-7.10/t-exam-jug",
+        "numbers": [
+          "5",
+          "6",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "5/9",
+            "mistakeId": "FRAC-7.10/m1",
+            "failingStep": "FRAC-7.10/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "4/5",
+            "mistakeId": "FRAC-7.10/m2",
+            "failingStep": "FRAC-7.10/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1 4/5",
+            "mistakeId": "FRAC-7.10/m3",
+            "failingStep": "FRAC-7.10/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1 2/3",
+            "mistakeId": "FRAC-7.10/m4",
+            "failingStep": "FRAC-7.10/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.10/f25-01.1",
+        "prompt": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/3 of a charge.\na How many tasks can the rover still do? Type the answer.",
+        "group": "FRAC-7.10/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 3/4 of a battery charge left. Each task uses 1/3 of a charge.",
+        "context": "tasks-3-4-1-3-5-9",
+        "answer": "2 1/4",
+        "accepted": [
+          "9/4",
+          "2 1/4",
+          "2.25",
+          "2.250"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
+          "FRAC-7.10/s2": "You flipped only 1/3 to 3/1 and changed ÷ to ×.",
+          "FRAC-7.10/s3": "You multiplied the tops (3 × 3 = 9) and the bottoms (4 × 1 = 4).",
+          "FRAC-7.10/s4": "You simplified to 9/4, which is 2 1/4 as a mixed number."
+        },
+        "templateId": "FRAC-7.10/t-exam-rover",
+        "numbers": [
+          "3",
+          "4",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1/4",
+            "mistakeId": "FRAC-7.10/m1",
+            "failingStep": "FRAC-7.10/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "4/9",
+            "mistakeId": "FRAC-7.10/m2",
+            "failingStep": "FRAC-7.10/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "FRAC-7.10/m3",
+            "failingStep": "FRAC-7.10/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1 2/7",
+            "mistakeId": "FRAC-7.10/m4",
+            "failingStep": "FRAC-7.10/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.10/f30-01.1",
+        "prompt": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/4 of a cake are served.\na How many portions are served? Type the answer.",
+        "group": "FRAC-7.10/f30-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 1/4 of a cake are served.",
+        "context": "leftover-3-4-1-4-3-5",
+        "answer": "3",
+        "accepted": [
+          "3",
+          "3.0",
+          "+3",
+          "3.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
+          "FRAC-7.10/s2": "You flipped only 1/4 to 4/1 and changed ÷ to ×.",
+          "FRAC-7.10/s3": "You multiplied the tops (3 × 4 = 12) and the bottoms (4 × 1 = 4).",
+          "FRAC-7.10/s4": "You simplified to 3."
+        },
+        "templateId": "FRAC-7.10/t-exam-cake",
+        "numbers": [
+          "3",
+          "4",
+          "1",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "3/16",
+            "mistakeId": "FRAC-7.10/m1",
+            "failingStep": "FRAC-7.10/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.10/m2",
+            "failingStep": "FRAC-7.10/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "5 1/3",
+            "mistakeId": "FRAC-7.10/m3",
+            "failingStep": "FRAC-7.10/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1 1/2",
+            "mistakeId": "FRAC-7.10/m4",
+            "failingStep": "FRAC-7.10/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.10/f33-01.2",
+        "prompt": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 3/5 of a litre.\nb How many cups could be filled if each cup held 1/8 of a litre?",
+        "group": "FRAC-7.10/f33-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 3/5 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "1 7/18"
+          }
+        ],
+        "context": "jugcups-5-6-3-5-1-8",
+        "answer": "6 2/3",
+        "accepted": [
+          "20/3",
+          "6 2/3"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
+          "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
+          "FRAC-7.10/s3": "You multiplied the tops (5 × 8 = 40) and the bottoms (6 × 1 = 6).",
+          "FRAC-7.10/s4": "You simplified to 20/3, which is 6 2/3 as a mixed number."
+        },
+        "templateId": "FRAC-7.10/t-exam-jug",
+        "numbers": [
+          "5",
+          "6",
+          "3",
+          "5",
+          "1",
+          "7",
+          "18",
+          "1",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "5/48",
+            "mistakeId": "FRAC-7.10/m1",
+            "failingStep": "FRAC-7.10/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "3/20",
+            "mistakeId": "FRAC-7.10/m2",
+            "failingStep": "FRAC-7.10/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "9 3/5",
+            "mistakeId": "FRAC-7.10/m3",
+            "failingStep": "FRAC-7.10/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "2 6/7",
             "mistakeId": "FRAC-7.10/m4",
             "failingStep": "FRAC-7.10/s3",
             "reveals": [

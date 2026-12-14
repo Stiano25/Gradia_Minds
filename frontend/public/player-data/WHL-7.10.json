@@ -5399,6 +5399,9 @@
       {
         "id": "WHL-7.10/f1-01.1",
         "prompt": "(a) Which of these numbers is divisible by 8: 2980, 2978, 2976?",
+        "group": "WHL-7.10/f1-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2976",
         "accepted": [
@@ -5441,7 +5444,16 @@
       },
       {
         "id": "WHL-7.10/f1-01.2",
-        "prompt": "(a) Which of these numbers is divisible by 8: 2980, 2978, 2976?\nAnswer: 2976\n(b) Without dividing all of 5,414, write the remainder when 5,414 is divided by 8.",
+        "prompt": "(b) Without dividing all of 5,414, write the remainder when 5,414 is divided by 8.",
+        "group": "WHL-7.10/f1-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which of these numbers is divisible by 8: 2980, 2978, 2976?",
+            "answer": "2976"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -5487,6 +5499,9 @@
       {
         "id": "WHL-7.10/f2-01.1",
         "prompt": "(a) Write the number made by the last three digits of 12,173.",
+        "group": "WHL-7.10/f2-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "173",
         "accepted": [
@@ -5526,7 +5541,16 @@
       },
       {
         "id": "WHL-7.10/f2-01.2",
-        "prompt": "(a) Write the number made by the last three digits of 12,173.\nAnswer: 173\n(b) Hence write the remainder when the number is divided by 8.",
+        "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+        "group": "WHL-7.10/f2-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 12,173.",
+            "answer": "173"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -5567,7 +5591,20 @@
       },
       {
         "id": "WHL-7.10/f2-01.3",
-        "prompt": "(a) Write the number made by the last three digits of 12,173.\nAnswer: 173\n(b) Hence write the remainder when the number is divided by 8.\nAnswer: 5\n(c) Write the remainder when the number is divided by 4.",
+        "prompt": "(c) Write the remainder when the number is divided by 4.",
+        "group": "WHL-7.10/f2-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 12,173.",
+            "answer": "173"
+          },
+          {
+            "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+            "answer": "5"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -5610,6 +5647,9 @@
       {
         "id": "WHL-7.10/f3-01.1",
         "prompt": "(a) Which of these numbers is divisible by 8: 1858, 1840, 1844?",
+        "group": "WHL-7.10/f3-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1840",
         "accepted": [
@@ -5652,7 +5692,16 @@
       },
       {
         "id": "WHL-7.10/f3-01.2",
-        "prompt": "(a) Which of these numbers is divisible by 8: 1858, 1840, 1844?\nAnswer: 1840\n(b) Without dividing all of 6,576, write the remainder when 6,576 is divided by 8.",
+        "prompt": "(b) Without dividing all of 6,576, write the remainder when 6,576 is divided by 8.",
+        "group": "WHL-7.10/f3-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which of these numbers is divisible by 8: 1858, 1840, 1844?",
+            "answer": "1840"
+          }
+        ],
         "context": null,
         "answer": "0",
         "accepted": [
@@ -5697,6 +5746,9 @@
       {
         "id": "WHL-7.10/f4-01.1",
         "prompt": "(a) Write the number made by the last three digits of 59,573.",
+        "group": "WHL-7.10/f4-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "573",
         "accepted": [
@@ -5736,7 +5788,16 @@
       },
       {
         "id": "WHL-7.10/f4-01.2",
-        "prompt": "(a) Write the number made by the last three digits of 59,573.\nAnswer: 573\n(b) Hence write the remainder when the number is divided by 8.",
+        "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+        "group": "WHL-7.10/f4-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 59,573.",
+            "answer": "573"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -5777,7 +5838,20 @@
       },
       {
         "id": "WHL-7.10/f4-01.3",
-        "prompt": "(a) Write the number made by the last three digits of 59,573.\nAnswer: 573\n(b) Hence write the remainder when the number is divided by 8.\nAnswer: 5\n(c) Write the remainder when the number is divided by 4.",
+        "prompt": "(c) Write the remainder when the number is divided by 4.",
+        "group": "WHL-7.10/f4-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 59,573.",
+            "answer": "573"
+          },
+          {
+            "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+            "answer": "5"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -5820,6 +5894,10 @@
       {
         "id": "WHL-7.10/f5-01.1",
         "prompt": "Imagine a depot in Eldoret stores 87,314 crates and ships them in full loads of 8.\n(a) Write the number made by the last three digits of the number of crates.",
+        "group": "WHL-7.10/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a depot in Eldoret stores 87,314 crates and ships them in full loads of 8.",
         "context": "crates",
         "answer": "314",
         "accepted": [
@@ -5860,7 +5938,17 @@
       },
       {
         "id": "WHL-7.10/f5-01.2",
-        "prompt": "Imagine a depot in Eldoret stores 87,314 crates and ships them in full loads of 8.\n(a) Write the number made by the last three digits of the number of crates.\nAnswer: 314\n(b) Use your answer to (a) to write the remainder when the number of crates is divided by 8.",
+        "prompt": "Imagine a depot in Eldoret stores 87,314 crates and ships them in full loads of 8.\n(b) Use your answer to (a) to write the remainder when the number of crates is divided by 8.",
+        "group": "WHL-7.10/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a depot in Eldoret stores 87,314 crates and ships them in full loads of 8.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of the number of crates.",
+            "answer": "314"
+          }
+        ],
         "context": "crates",
         "answer": "2",
         "accepted": [
@@ -5905,6 +5993,9 @@
       {
         "id": "WHL-7.10/f6-01.1",
         "prompt": "(a) Write the number made by the last three digits of 87,373.",
+        "group": "WHL-7.10/f6-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "373",
         "accepted": [
@@ -5944,7 +6035,16 @@
       },
       {
         "id": "WHL-7.10/f6-01.2",
-        "prompt": "(a) Write the number made by the last three digits of 87,373.\nAnswer: 373\n(b) Hence write the remainder when the number is divided by 8.",
+        "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+        "group": "WHL-7.10/f6-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 87,373.",
+            "answer": "373"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -5985,7 +6085,20 @@
       },
       {
         "id": "WHL-7.10/f6-01.3",
-        "prompt": "(a) Write the number made by the last three digits of 87,373.\nAnswer: 373\n(b) Hence write the remainder when the number is divided by 8.\nAnswer: 5\n(c) Write the remainder when the number is divided by 4.",
+        "prompt": "(c) Write the remainder when the number is divided by 4.",
+        "group": "WHL-7.10/f6-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 87,373.",
+            "answer": "373"
+          },
+          {
+            "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+            "answer": "5"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6028,6 +6141,9 @@
       {
         "id": "WHL-7.10/f7-01.1",
         "prompt": "(a) Which of these numbers is divisible by 8: 4198, 4192, 4196?",
+        "group": "WHL-7.10/f7-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "4192",
         "accepted": [
@@ -6070,7 +6186,16 @@
       },
       {
         "id": "WHL-7.10/f7-01.2",
-        "prompt": "(a) Which of these numbers is divisible by 8: 4198, 4192, 4196?\nAnswer: 4192\n(b) Without dividing all of 2,375, write the remainder when 2,375 is divided by 8.",
+        "prompt": "(b) Without dividing all of 2,375, write the remainder when 2,375 is divided by 8.",
+        "group": "WHL-7.10/f7-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which of these numbers is divisible by 8: 4198, 4192, 4196?",
+            "answer": "4192"
+          }
+        ],
         "context": null,
         "answer": "7",
         "accepted": [
@@ -6116,6 +6241,9 @@
       {
         "id": "WHL-7.10/f8-01.1",
         "prompt": "(a) Write the number made by the last three digits of 19,878.",
+        "group": "WHL-7.10/f8-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "878",
         "accepted": [
@@ -6155,7 +6283,16 @@
       },
       {
         "id": "WHL-7.10/f8-01.2",
-        "prompt": "(a) Write the number made by the last three digits of 19,878.\nAnswer: 878\n(b) Hence write the remainder when the number is divided by 8.",
+        "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+        "group": "WHL-7.10/f8-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 19,878.",
+            "answer": "878"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -6196,7 +6333,20 @@
       },
       {
         "id": "WHL-7.10/f8-01.3",
-        "prompt": "(a) Write the number made by the last three digits of 19,878.\nAnswer: 878\n(b) Hence write the remainder when the number is divided by 8.\nAnswer: 6\n(c) Write the remainder when the number is divided by 4.",
+        "prompt": "(c) Write the remainder when the number is divided by 4.",
+        "group": "WHL-7.10/f8-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 19,878.",
+            "answer": "878"
+          },
+          {
+            "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+            "answer": "6"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -6239,6 +6389,9 @@
       {
         "id": "WHL-7.10/f9-01.1",
         "prompt": "(a) The number 14■6 is divisible by 4. Write the smallest digit ■ can be.",
+        "group": "WHL-7.10/f9-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6288,7 +6441,16 @@
       },
       {
         "id": "WHL-7.10/f9-01.2",
-        "prompt": "(a) The number 14■6 is divisible by 4. Write the smallest digit ■ can be.\nAnswer: 1\n(b) The number 93■2 is divisible by 8. Write the smallest digit ■ can be.",
+        "prompt": "(b) The number 93■2 is divisible by 8. Write the smallest digit ■ can be.",
+        "group": "WHL-7.10/f9-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) The number 14■6 is divisible by 4. Write the smallest digit ■ can be.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6340,6 +6502,9 @@
       {
         "id": "WHL-7.10/f10-01.1",
         "prompt": "(a) Write the number made by the last three digits of 5,598.",
+        "group": "WHL-7.10/f10-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "598",
         "accepted": [
@@ -6379,7 +6544,16 @@
       },
       {
         "id": "WHL-7.10/f10-01.2",
-        "prompt": "(a) Write the number made by the last three digits of 5,598.\nAnswer: 598\n(b) Hence write the remainder when the number is divided by 8.",
+        "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+        "group": "WHL-7.10/f10-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 5,598.",
+            "answer": "598"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -6420,7 +6594,20 @@
       },
       {
         "id": "WHL-7.10/f10-01.3",
-        "prompt": "(a) Write the number made by the last three digits of 5,598.\nAnswer: 598\n(b) Hence write the remainder when the number is divided by 8.\nAnswer: 6\n(c) Write the remainder when the number is divided by 4.",
+        "prompt": "(c) Write the remainder when the number is divided by 4.",
+        "group": "WHL-7.10/f10-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 5,598.",
+            "answer": "598"
+          },
+          {
+            "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+            "answer": "6"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -6463,6 +6650,9 @@
       {
         "id": "WHL-7.10/f11-01.1",
         "prompt": "(a) Write the number made by the last three digits of 53,199.",
+        "group": "WHL-7.10/f11-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "199",
         "accepted": [
@@ -6502,7 +6692,16 @@
       },
       {
         "id": "WHL-7.10/f11-01.2",
-        "prompt": "(a) Write the number made by the last three digits of 53,199.\nAnswer: 199\n(b) Hence write the remainder when the number is divided by 8.",
+        "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+        "group": "WHL-7.10/f11-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 53,199.",
+            "answer": "199"
+          }
+        ],
         "context": null,
         "answer": "7",
         "accepted": [
@@ -6543,7 +6742,20 @@
       },
       {
         "id": "WHL-7.10/f11-01.3",
-        "prompt": "(a) Write the number made by the last three digits of 53,199.\nAnswer: 199\n(b) Hence write the remainder when the number is divided by 8.\nAnswer: 7\n(c) Write the remainder when the number is divided by 4.",
+        "prompt": "(c) Write the remainder when the number is divided by 4.",
+        "group": "WHL-7.10/f11-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 53,199.",
+            "answer": "199"
+          },
+          {
+            "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+            "answer": "7"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -6586,6 +6798,10 @@
       {
         "id": "WHL-7.10/f12-01.1",
         "prompt": "Imagine a depot in Eldoret stores 49,128 crates and ships them in full loads of 8.\n(a) Write the number made by the last three digits of the number of crates.",
+        "group": "WHL-7.10/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a depot in Eldoret stores 49,128 crates and ships them in full loads of 8.",
         "context": "crates",
         "answer": "128",
         "accepted": [
@@ -6626,7 +6842,17 @@
       },
       {
         "id": "WHL-7.10/f12-01.2",
-        "prompt": "Imagine a depot in Eldoret stores 49,128 crates and ships them in full loads of 8.\n(a) Write the number made by the last three digits of the number of crates.\nAnswer: 128\n(b) Use your answer to (a) to write the remainder when the number of crates is divided by 8.",
+        "prompt": "Imagine a depot in Eldoret stores 49,128 crates and ships them in full loads of 8.\n(b) Use your answer to (a) to write the remainder when the number of crates is divided by 8.",
+        "group": "WHL-7.10/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a depot in Eldoret stores 49,128 crates and ships them in full loads of 8.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of the number of crates.",
+            "answer": "128"
+          }
+        ],
         "context": "crates",
         "answer": "0",
         "accepted": [
@@ -6670,6 +6896,9 @@
       {
         "id": "WHL-7.10/f13-01.1",
         "prompt": "(a) Which of these numbers is divisible by 8: 2698, 2692, 2688?",
+        "group": "WHL-7.10/f13-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2688",
         "accepted": [
@@ -6712,7 +6941,16 @@
       },
       {
         "id": "WHL-7.10/f13-01.2",
-        "prompt": "(a) Which of these numbers is divisible by 8: 2698, 2692, 2688?\nAnswer: 2688\n(b) Without dividing all of 1,529, write the remainder when 1,529 is divided by 8.",
+        "prompt": "(b) Without dividing all of 1,529, write the remainder when 1,529 is divided by 8.",
+        "group": "WHL-7.10/f13-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which of these numbers is divisible by 8: 2698, 2692, 2688?",
+            "answer": "2688"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6758,6 +6996,9 @@
       {
         "id": "WHL-7.10/f14-01.1",
         "prompt": "(a) The number 811■ is divisible by 4. Write the smallest digit ■ can be.",
+        "group": "WHL-7.10/f14-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2",
         "accepted": [
@@ -6806,7 +7047,16 @@
       },
       {
         "id": "WHL-7.10/f14-01.2",
-        "prompt": "(a) The number 811■ is divisible by 4. Write the smallest digit ■ can be.\nAnswer: 2\n(b) The number 539■ is divisible by 8. Write the smallest digit ■ can be.",
+        "prompt": "(b) The number 539■ is divisible by 8. Write the smallest digit ■ can be.",
+        "group": "WHL-7.10/f14-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) The number 811■ is divisible by 4. Write the smallest digit ■ can be.",
+            "answer": "2"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -6857,6 +7107,10 @@
       {
         "id": "WHL-7.10/f15-01.1",
         "prompt": "Imagine a depot in Eldoret stores 45,737 crates and ships them in full loads of 8.\n(a) Write the number made by the last three digits of the number of crates.",
+        "group": "WHL-7.10/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a depot in Eldoret stores 45,737 crates and ships them in full loads of 8.",
         "context": "crates",
         "answer": "737",
         "accepted": [
@@ -6897,7 +7151,17 @@
       },
       {
         "id": "WHL-7.10/f15-01.2",
-        "prompt": "Imagine a depot in Eldoret stores 45,737 crates and ships them in full loads of 8.\n(a) Write the number made by the last three digits of the number of crates.\nAnswer: 737\n(b) Use your answer to (a) to write the remainder when the number of crates is divided by 8.",
+        "prompt": "Imagine a depot in Eldoret stores 45,737 crates and ships them in full loads of 8.\n(b) Use your answer to (a) to write the remainder when the number of crates is divided by 8.",
+        "group": "WHL-7.10/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a depot in Eldoret stores 45,737 crates and ships them in full loads of 8.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of the number of crates.",
+            "answer": "737"
+          }
+        ],
         "context": "crates",
         "answer": "1",
         "accepted": [
@@ -6942,6 +7206,10 @@
       {
         "id": "WHL-7.10/f16-01.1",
         "prompt": "Imagine a depot in Eldoret stores 31,455 crates and ships them in full loads of 8.\n(a) Write the number made by the last three digits of the number of crates.",
+        "group": "WHL-7.10/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a depot in Eldoret stores 31,455 crates and ships them in full loads of 8.",
         "context": "crates",
         "answer": "455",
         "accepted": [
@@ -6982,7 +7250,17 @@
       },
       {
         "id": "WHL-7.10/f16-01.2",
-        "prompt": "Imagine a depot in Eldoret stores 31,455 crates and ships them in full loads of 8.\n(a) Write the number made by the last three digits of the number of crates.\nAnswer: 455\n(b) Use your answer to (a) to write the remainder when the number of crates is divided by 8.",
+        "prompt": "Imagine a depot in Eldoret stores 31,455 crates and ships them in full loads of 8.\n(b) Use your answer to (a) to write the remainder when the number of crates is divided by 8.",
+        "group": "WHL-7.10/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a depot in Eldoret stores 31,455 crates and ships them in full loads of 8.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of the number of crates.",
+            "answer": "455"
+          }
+        ],
         "context": "crates",
         "answer": "7",
         "accepted": [
@@ -7027,6 +7305,10 @@
       {
         "id": "WHL-7.10/f17-01.1",
         "prompt": "Imagine a depot in Eldoret stores 45,936 crates and ships them in full loads of 8.\n(a) Write the number made by the last three digits of the number of crates.",
+        "group": "WHL-7.10/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a depot in Eldoret stores 45,936 crates and ships them in full loads of 8.",
         "context": "crates",
         "answer": "936",
         "accepted": [
@@ -7067,7 +7349,17 @@
       },
       {
         "id": "WHL-7.10/f17-01.2",
-        "prompt": "Imagine a depot in Eldoret stores 45,936 crates and ships them in full loads of 8.\n(a) Write the number made by the last three digits of the number of crates.\nAnswer: 936\n(b) Use your answer to (a) to write the remainder when the number of crates is divided by 8.",
+        "prompt": "Imagine a depot in Eldoret stores 45,936 crates and ships them in full loads of 8.\n(b) Use your answer to (a) to write the remainder when the number of crates is divided by 8.",
+        "group": "WHL-7.10/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a depot in Eldoret stores 45,936 crates and ships them in full loads of 8.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of the number of crates.",
+            "answer": "936"
+          }
+        ],
         "context": "crates",
         "answer": "0",
         "accepted": [
@@ -7111,6 +7403,9 @@
       {
         "id": "WHL-7.10/f18-01.1",
         "prompt": "(a) Which of these numbers is divisible by 8: 6172, 6168, 6178?",
+        "group": "WHL-7.10/f18-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "6168",
         "accepted": [
@@ -7153,7 +7448,16 @@
       },
       {
         "id": "WHL-7.10/f18-01.2",
-        "prompt": "(a) Which of these numbers is divisible by 8: 6172, 6168, 6178?\nAnswer: 6168\n(b) Without dividing all of 8,769, write the remainder when 8,769 is divided by 8.",
+        "prompt": "(b) Without dividing all of 8,769, write the remainder when 8,769 is divided by 8.",
+        "group": "WHL-7.10/f18-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which of these numbers is divisible by 8: 6172, 6168, 6178?",
+            "answer": "6168"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7199,6 +7503,9 @@
       {
         "id": "WHL-7.10/f19-01.1",
         "prompt": "(a) Write the number made by the last three digits of 6,239.",
+        "group": "WHL-7.10/f19-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "239",
         "accepted": [
@@ -7238,7 +7545,16 @@
       },
       {
         "id": "WHL-7.10/f19-01.2",
-        "prompt": "(a) Write the number made by the last three digits of 6,239.\nAnswer: 239\n(b) Hence write the remainder when the number is divided by 8.",
+        "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+        "group": "WHL-7.10/f19-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 6,239.",
+            "answer": "239"
+          }
+        ],
         "context": null,
         "answer": "7",
         "accepted": [
@@ -7279,7 +7595,20 @@
       },
       {
         "id": "WHL-7.10/f19-01.3",
-        "prompt": "(a) Write the number made by the last three digits of 6,239.\nAnswer: 239\n(b) Hence write the remainder when the number is divided by 8.\nAnswer: 7\n(c) Write the remainder when the number is divided by 4.",
+        "prompt": "(c) Write the remainder when the number is divided by 4.",
+        "group": "WHL-7.10/f19-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of 6,239.",
+            "answer": "239"
+          },
+          {
+            "prompt": "(b) Hence write the remainder when the number is divided by 8.",
+            "answer": "7"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -7322,6 +7651,9 @@
       {
         "id": "WHL-7.10/f20-01.1",
         "prompt": "(a) The number 60■6 is divisible by 4. Write the smallest digit ■ can be.",
+        "group": "WHL-7.10/f20-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7371,7 +7703,16 @@
       },
       {
         "id": "WHL-7.10/f20-01.2",
-        "prompt": "(a) The number 60■6 is divisible by 4. Write the smallest digit ■ can be.\nAnswer: 1\n(b) The number 183■ is divisible by 8. Write the smallest digit ■ can be.",
+        "prompt": "(b) The number 183■ is divisible by 8. Write the smallest digit ■ can be.",
+        "group": "WHL-7.10/f20-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) The number 60■6 is divisible by 4. Write the smallest digit ■ can be.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -7422,6 +7763,9 @@
       {
         "id": "WHL-7.10/f21-01.1",
         "prompt": "(a) Which of these numbers is divisible by 8: 7968, 7972, 7978?",
+        "group": "WHL-7.10/f21-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "7968",
         "accepted": [
@@ -7464,7 +7808,16 @@
       },
       {
         "id": "WHL-7.10/f21-01.2",
-        "prompt": "(a) Which of these numbers is divisible by 8: 7968, 7972, 7978?\nAnswer: 7968\n(b) Without dividing all of 1,149, write the remainder when 1,149 is divided by 8.",
+        "prompt": "(b) Without dividing all of 1,149, write the remainder when 1,149 is divided by 8.",
+        "group": "WHL-7.10/f21-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which of these numbers is divisible by 8: 7968, 7972, 7978?",
+            "answer": "7968"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -7510,6 +7863,9 @@
       {
         "id": "WHL-7.10/f22-01.1",
         "prompt": "(a) The number 927■ is divisible by 4. Write the smallest digit ■ can be.",
+        "group": "WHL-7.10/f22-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2",
         "accepted": [
@@ -7558,7 +7914,16 @@
       },
       {
         "id": "WHL-7.10/f22-01.2",
-        "prompt": "(a) The number 927■ is divisible by 4. Write the smallest digit ■ can be.\nAnswer: 2\n(b) The number 917■ is divisible by 8. Write the smallest digit ■ can be.",
+        "prompt": "(b) The number 917■ is divisible by 8. Write the smallest digit ■ can be.",
+        "group": "WHL-7.10/f22-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) The number 927■ is divisible by 4. Write the smallest digit ■ can be.",
+            "answer": "2"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -7609,6 +7974,9 @@
       {
         "id": "WHL-7.10/f23-01.1",
         "prompt": "(a) The number 20■2 is divisible by 4. Write the smallest digit ■ can be.",
+        "group": "WHL-7.10/f23-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7650,7 +8018,16 @@
       },
       {
         "id": "WHL-7.10/f23-01.2",
-        "prompt": "(a) The number 20■2 is divisible by 4. Write the smallest digit ■ can be.\nAnswer: 1\n(b) The number 129■ is divisible by 8. Write the smallest digit ■ can be.",
+        "prompt": "(b) The number 129■ is divisible by 8. Write the smallest digit ■ can be.",
+        "group": "WHL-7.10/f23-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) The number 20■2 is divisible by 4. Write the smallest digit ■ can be.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -7701,6 +8078,9 @@
       {
         "id": "WHL-7.10/f24-01.1",
         "prompt": "(a) The number 145■ is divisible by 4. Write the smallest digit ■ can be.",
+        "group": "WHL-7.10/f24-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2",
         "accepted": [
@@ -7741,7 +8121,16 @@
       },
       {
         "id": "WHL-7.10/f24-01.2",
-        "prompt": "(a) The number 145■ is divisible by 4. Write the smallest digit ■ can be.\nAnswer: 2\n(b) The number 76■4 is divisible by 8. Write the smallest digit ■ can be.",
+        "prompt": "(b) The number 76■4 is divisible by 8. Write the smallest digit ■ can be.",
+        "group": "WHL-7.10/f24-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) The number 145■ is divisible by 4. Write the smallest digit ■ can be.",
+            "answer": "2"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -7785,6 +8174,9 @@
       {
         "id": "WHL-7.10/f25-01.1",
         "prompt": "(a) Which of these numbers is divisible by 8: 8012, 8018, 8008?",
+        "group": "WHL-7.10/f25-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "8008",
         "accepted": [
@@ -7827,7 +8219,16 @@
       },
       {
         "id": "WHL-7.10/f25-01.2",
-        "prompt": "(a) Which of these numbers is divisible by 8: 8012, 8018, 8008?\nAnswer: 8008\n(b) Without dividing all of 9,979, write the remainder when 9,979 is divided by 8.",
+        "prompt": "(b) Without dividing all of 9,979, write the remainder when 9,979 is divided by 8.",
+        "group": "WHL-7.10/f25-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which of these numbers is divisible by 8: 8012, 8018, 8008?",
+            "answer": "8008"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -7873,6 +8274,9 @@
       {
         "id": "WHL-7.10/f26-01.1",
         "prompt": "(a) Which of these numbers is divisible by 8: 8780, 8778, 8776?",
+        "group": "WHL-7.10/f26-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "8776",
         "accepted": [
@@ -7915,7 +8319,16 @@
       },
       {
         "id": "WHL-7.10/f26-01.2",
-        "prompt": "(a) Which of these numbers is divisible by 8: 8780, 8778, 8776?\nAnswer: 8776\n(b) Without dividing all of 6,231, write the remainder when 6,231 is divided by 8.",
+        "prompt": "(b) Without dividing all of 6,231, write the remainder when 6,231 is divided by 8.",
+        "group": "WHL-7.10/f26-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Which of these numbers is divisible by 8: 8780, 8778, 8776?",
+            "answer": "8776"
+          }
+        ],
         "context": null,
         "answer": "7",
         "accepted": [
@@ -7961,6 +8374,10 @@
       {
         "id": "WHL-7.10/f27-01.1",
         "prompt": "Imagine a depot in Eldoret stores 46,338 crates and ships them in full loads of 8.\n(a) Write the number made by the last three digits of the number of crates.",
+        "group": "WHL-7.10/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a depot in Eldoret stores 46,338 crates and ships them in full loads of 8.",
         "context": "crates",
         "answer": "338",
         "accepted": [
@@ -7982,6 +8399,66 @@
         "distractors": [
           {
             "value": "38",
+            "mistakeId": "WHL-7.10/m6",
+            "failingStep": "WHL-7.10/s1",
+            "reveals": [
+              "WHL-7.10"
+            ]
+          },
+          {
+            "value": "8",
+            "mistakeId": "WHL-7.10/m5",
+            "failingStep": "WHL-7.10/s1",
+            "reveals": [
+              "WHL-7.10",
+              "WHL-7.08"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "WHL-7.10/f27-01.2",
+        "prompt": "Imagine a depot in Eldoret stores 46,338 crates and ships them in full loads of 8.\n(b) Use your answer to (a) to write the remainder when the number of crates is divided by 8.",
+        "group": "WHL-7.10/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a depot in Eldoret stores 46,338 crates and ships them in full loads of 8.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number made by the last three digits of the number of crates.",
+            "answer": "338"
+          }
+        ],
+        "context": "crates",
+        "answer": "2",
+        "accepted": [
+          "2",
+          "2.0",
+          "+2",
+          "2.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.10/s1": "You cut off the end: 338.",
+          "WHL-7.10/s3": "338 = 8 × 42 + 2, so the remainder is 2."
+        },
+        "templateId": "WHL-7.10/t-exam-story",
+        "numbers": [
+          "46",
+          "338",
+          "8",
+          "338",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "6",
             "mistakeId": "WHL-7.10/m6",
             "failingStep": "WHL-7.10/s1",
             "reveals": [

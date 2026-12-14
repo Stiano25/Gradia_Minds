@@ -6,6 +6,7 @@ import { firstMissLead, leadText, sentence } from './firstMissLead.ts'
 import { answerKeys, keypadLetters, promptLetters } from './keypadLetters.ts'
 import { verifiedWorkedSteps } from './workedSteps.ts'
 import { closeSlip, markAnswer, sameValue } from './marking.ts'
+import { composePrompt } from './parts.ts'
 
 const dir = new URL('../../../../public/player-data/', import.meta.url)
 const nodes = readdirSync(dir)
@@ -13,7 +14,9 @@ const nodes = readdirSync(dir)
   .map((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')))
 assert.ok(nodes.length > 50)
 
-const itemsOf = (n) => [...Object.values(n.bands).flat(), n.youDoCheck, ...n.weDo].filter((q) => q.answer !== null)
+// Band questions (and the parts beside them) are read as the player's hints read them: with the earlier parts.
+const banded = (n) => [...Object.values(n.bands).flat(), ...Object.values(n.partners ?? {}).flat()].map((q) => ({ ...q, prompt: composePrompt(q) }))
+const itemsOf = (n) => [...banded(n), n.youDoCheck, ...n.weDo].filter((q) => q.answer !== null)
 const lone = (s) => [...String(s ?? '').matchAll(/(?<![A-Za-z])([a-z])(?![A-Za-z])/g)].map((m) => m[1])
 /** Broken joins: "??", "?.", ".?", exactly two dots. */
 const BROKEN = /\?\?|\?\.|\.\?|(?<!\.)\.\.(?!\.)|Did you /

@@ -14962,6 +14962,10 @@
       {
         "id": "RATIO-8.03/f1-01.1",
         "prompt": "In Ruth's class the ratio of boys to girls is 10 : 7. In Sarah's class it is 4 : 1.\n(a) Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, with a comma between them.",
+        "group": "RATIO-8.03/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "In Ruth's class the ratio of boys to girls is 10 : 7. In Sarah's class it is 4 : 1.",
         "context": "boys-girls-two-classes",
         "answer": "4 and 1",
         "accepted": [
@@ -15056,7 +15060,17 @@
       },
       {
         "id": "RATIO-8.03/f1-01.2",
-        "prompt": "In Ruth's class the ratio of boys to girls is 10 : 7. In Sarah's class it is 4 : 1.\n(a) Which class has more boys for its girls?\nAnswer: 4 and 1\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "In Ruth's class the ratio of boys to girls is 10 : 7. In Sarah's class it is 4 : 1.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "In Ruth's class the ratio of boys to girls is 10 : 7. In Sarah's class it is 4 : 1.",
+        "earlier": [
+          {
+            "prompt": "(a) Which class has more boys for its girls?",
+            "answer": "4 and 1"
+          }
+        ],
         "context": "boys-girls-two-classes",
         "answer": "4 and 1 and 10 and 7",
         "accepted": [
@@ -15147,6 +15161,10 @@
       {
         "id": "RATIO-8.03/f2-01.1",
         "prompt": "Faith mixes 1 litre of paint with 10 litres of thinner. Mary mixes 7 litres of paint with 9 litres of thinner.\n(a) Whose mix has more paint for its thinner? Type the two numbers of that paint : thinner ratio, with a comma between them.",
+        "group": "RATIO-8.03/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Faith mixes 1 litre of paint with 10 litres of thinner. Mary mixes 7 litres of paint with 9 litres of thinner.",
         "context": "paint-and-thinner",
         "answer": "7 and 9",
         "accepted": [
@@ -15241,7 +15259,17 @@
       },
       {
         "id": "RATIO-8.03/f2-01.2",
-        "prompt": "Faith mixes 1 litre of paint with 10 litres of thinner. Mary mixes 7 litres of paint with 9 litres of thinner.\n(a) Whose mix has more paint for its thinner?\nAnswer: 7 and 9\n(b) Write the two ratios in order, smallest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "Faith mixes 1 litre of paint with 10 litres of thinner. Mary mixes 7 litres of paint with 9 litres of thinner.\n(b) Write the two ratios in order, smallest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Faith mixes 1 litre of paint with 10 litres of thinner. Mary mixes 7 litres of paint with 9 litres of thinner.",
+        "earlier": [
+          {
+            "prompt": "(a) Whose mix has more paint for its thinner?",
+            "answer": "7 and 9"
+          }
+        ],
         "context": "paint-and-thinner",
         "answer": "1 and 10 and 7 and 9",
         "accepted": [
@@ -15332,6 +15360,10 @@
       {
         "id": "RATIO-8.03/f3-01.1",
         "prompt": "Three jugs of squash are mixed squash : water in the ratios 3 : 5, 1 : 7, 3 : 8.\n(a) Write the three ratios in order, smallest first. Type the six numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 3 : 5, 1 : 7, 3 : 8.",
         "context": "three-squash-jugs",
         "answer": "1 and 7 and 3 and 8 and 3 and 5",
         "accepted": [
@@ -15573,7 +15605,17 @@
       },
       {
         "id": "RATIO-8.03/f3-01.2",
-        "prompt": "Three jugs of squash are mixed squash : water in the ratios 3 : 5, 1 : 7, 3 : 8.\n(a) Write the three ratios in order, smallest first.\nAnswer: 1 and 7 and 3 and 8 and 3 and 5\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "prompt": "Three jugs of squash are mixed squash : water in the ratios 3 : 5, 1 : 7, 3 : 8.\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "group": "RATIO-8.03/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 3 : 5, 1 : 7, 3 : 8.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the three ratios in order, smallest first.",
+            "answer": "1 and 7 and 3 and 8 and 3 and 5"
+          }
+        ],
         "context": "three-squash-jugs",
         "answer": "3 and 5",
         "accepted": [
@@ -15677,6 +15719,10 @@
       {
         "id": "RATIO-8.03/f4-01.1",
         "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 2 : 5 on one test stand, and 11 : 6 on another.\n(a) Which test stand has more oxygen for its fuel? Type the two numbers of that oxygen : fuel ratio, with a comma between them.",
+        "group": "RATIO-8.03/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 2 : 5 on one test stand, and 11 : 6 on another.",
         "context": "rocket-fuel",
         "answer": "11 and 6",
         "accepted": [
@@ -15771,7 +15817,17 @@
       },
       {
         "id": "RATIO-8.03/f4-01.2",
-        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 2 : 5 on one test stand, and 11 : 6 on another.\n(a) Which test stand has more oxygen for its fuel?\nAnswer: 11 and 6\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 2 : 5 on one test stand, and 11 : 6 on another.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 2 : 5 on one test stand, and 11 : 6 on another.",
+        "earlier": [
+          {
+            "prompt": "(a) Which test stand has more oxygen for its fuel?",
+            "answer": "11 and 6"
+          }
+        ],
         "context": "rocket-fuel",
         "answer": "11 and 6 and 2 and 5",
         "accepted": [
@@ -15862,6 +15918,10 @@
       {
         "id": "RATIO-8.03/f5-01.1",
         "prompt": "In Grace's class the ratio of boys to girls is 1 : 3. In Anna's class it is 7 : 6.\n(a) Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, with a comma between them.",
+        "group": "RATIO-8.03/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "In Grace's class the ratio of boys to girls is 1 : 3. In Anna's class it is 7 : 6.",
         "context": "boys-girls-two-classes",
         "answer": "7 and 6",
         "accepted": [
@@ -15956,7 +16016,17 @@
       },
       {
         "id": "RATIO-8.03/f5-01.2",
-        "prompt": "In Grace's class the ratio of boys to girls is 1 : 3. In Anna's class it is 7 : 6.\n(a) Which class has more boys for its girls?\nAnswer: 7 and 6\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "In Grace's class the ratio of boys to girls is 1 : 3. In Anna's class it is 7 : 6.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "In Grace's class the ratio of boys to girls is 1 : 3. In Anna's class it is 7 : 6.",
+        "earlier": [
+          {
+            "prompt": "(a) Which class has more boys for its girls?",
+            "answer": "7 and 6"
+          }
+        ],
         "context": "boys-girls-two-classes",
         "answer": "7 and 6 and 1 and 3",
         "accepted": [
@@ -16047,6 +16117,10 @@
       {
         "id": "RATIO-8.03/f6-01.1",
         "prompt": "Three jugs of squash are mixed squash : water in the ratios 7 : 2, 7 : 10, 2 : 9.\n(a) Write the three ratios in order, smallest first. Type the six numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 7 : 2, 7 : 10, 2 : 9.",
         "context": "three-squash-jugs",
         "answer": "2 and 9 and 7 and 10 and 7 and 2",
         "accepted": [
@@ -16288,7 +16362,17 @@
       },
       {
         "id": "RATIO-8.03/f6-01.2",
-        "prompt": "Three jugs of squash are mixed squash : water in the ratios 7 : 2, 7 : 10, 2 : 9.\n(a) Write the three ratios in order, smallest first.\nAnswer: 2 and 9 and 7 and 10 and 7 and 2\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "prompt": "Three jugs of squash are mixed squash : water in the ratios 7 : 2, 7 : 10, 2 : 9.\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "group": "RATIO-8.03/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 7 : 2, 7 : 10, 2 : 9.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the three ratios in order, smallest first.",
+            "answer": "2 and 9 and 7 and 10 and 7 and 2"
+          }
+        ],
         "context": "three-squash-jugs",
         "answer": "7 and 2",
         "accepted": [
@@ -16392,6 +16476,10 @@
       {
         "id": "RATIO-8.03/f7-01.1",
         "prompt": "In Anna's class the ratio of boys to girls is 2 : 1. In Joseph's class it is 6 : 5.\n(a) Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, with a comma between them.",
+        "group": "RATIO-8.03/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "In Anna's class the ratio of boys to girls is 2 : 1. In Joseph's class it is 6 : 5.",
         "context": "boys-girls-two-classes",
         "answer": "2 and 1",
         "accepted": [
@@ -16486,7 +16574,17 @@
       },
       {
         "id": "RATIO-8.03/f7-01.2",
-        "prompt": "In Anna's class the ratio of boys to girls is 2 : 1. In Joseph's class it is 6 : 5.\n(a) Which class has more boys for its girls?\nAnswer: 2 and 1\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "In Anna's class the ratio of boys to girls is 2 : 1. In Joseph's class it is 6 : 5.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "In Anna's class the ratio of boys to girls is 2 : 1. In Joseph's class it is 6 : 5.",
+        "earlier": [
+          {
+            "prompt": "(a) Which class has more boys for its girls?",
+            "answer": "2 and 1"
+          }
+        ],
         "context": "boys-girls-two-classes",
         "answer": "2 and 1 and 6 and 5",
         "accepted": [
@@ -16577,6 +16675,10 @@
       {
         "id": "RATIO-8.03/f8-01.1",
         "prompt": "In Sarah's class the ratio of boys to girls is 4 : 7. In Grace's class it is 7 : 8.\n(a) Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, with a comma between them.",
+        "group": "RATIO-8.03/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "In Sarah's class the ratio of boys to girls is 4 : 7. In Grace's class it is 7 : 8.",
         "context": "boys-girls-two-classes",
         "answer": "7 and 8",
         "accepted": [
@@ -16671,7 +16773,17 @@
       },
       {
         "id": "RATIO-8.03/f8-01.2",
-        "prompt": "In Sarah's class the ratio of boys to girls is 4 : 7. In Grace's class it is 7 : 8.\n(a) Which class has more boys for its girls?\nAnswer: 7 and 8\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "In Sarah's class the ratio of boys to girls is 4 : 7. In Grace's class it is 7 : 8.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "In Sarah's class the ratio of boys to girls is 4 : 7. In Grace's class it is 7 : 8.",
+        "earlier": [
+          {
+            "prompt": "(a) Which class has more boys for its girls?",
+            "answer": "7 and 8"
+          }
+        ],
         "context": "boys-girls-two-classes",
         "answer": "7 and 8 and 4 and 7",
         "accepted": [
@@ -16762,6 +16874,10 @@
       {
         "id": "RATIO-8.03/f9-01.1",
         "prompt": "Daniel mixes 5 litres of paint with 6 litres of thinner. Peter mixes 10 litres of paint with 1 litre of thinner.\n(a) Whose mix has more paint for its thinner? Type the two numbers of that paint : thinner ratio, with a comma between them.",
+        "group": "RATIO-8.03/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Daniel mixes 5 litres of paint with 6 litres of thinner. Peter mixes 10 litres of paint with 1 litre of thinner.",
         "context": "paint-and-thinner",
         "answer": "10 and 1",
         "accepted": [
@@ -16856,7 +16972,17 @@
       },
       {
         "id": "RATIO-8.03/f9-01.2",
-        "prompt": "Daniel mixes 5 litres of paint with 6 litres of thinner. Peter mixes 10 litres of paint with 1 litre of thinner.\n(a) Whose mix has more paint for its thinner?\nAnswer: 10 and 1\n(b) Write the two ratios in order, smallest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "Daniel mixes 5 litres of paint with 6 litres of thinner. Peter mixes 10 litres of paint with 1 litre of thinner.\n(b) Write the two ratios in order, smallest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Daniel mixes 5 litres of paint with 6 litres of thinner. Peter mixes 10 litres of paint with 1 litre of thinner.",
+        "earlier": [
+          {
+            "prompt": "(a) Whose mix has more paint for its thinner?",
+            "answer": "10 and 1"
+          }
+        ],
         "context": "paint-and-thinner",
         "answer": "5 and 6 and 10 and 1",
         "accepted": [
@@ -16947,6 +17073,10 @@
       {
         "id": "RATIO-8.03/f10-01.1",
         "prompt": "Three jugs of squash are mixed squash : water in the ratios 2 : 1, 3 : 10, 4 : 1.\n(a) Write the three ratios in order, smallest first. Type the six numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 2 : 1, 3 : 10, 4 : 1.",
         "context": "three-squash-jugs",
         "answer": "3 and 10 and 2 and 1 and 4 and 1",
         "accepted": [
@@ -17188,7 +17318,17 @@
       },
       {
         "id": "RATIO-8.03/f10-01.2",
-        "prompt": "Three jugs of squash are mixed squash : water in the ratios 2 : 1, 3 : 10, 4 : 1.\n(a) Write the three ratios in order, smallest first.\nAnswer: 3 and 10 and 2 and 1 and 4 and 1\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "prompt": "Three jugs of squash are mixed squash : water in the ratios 2 : 1, 3 : 10, 4 : 1.\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "group": "RATIO-8.03/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 2 : 1, 3 : 10, 4 : 1.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the three ratios in order, smallest first.",
+            "answer": "3 and 10 and 2 and 1 and 4 and 1"
+          }
+        ],
         "context": "three-squash-jugs",
         "answer": "4 and 1",
         "accepted": [
@@ -17292,6 +17432,10 @@
       {
         "id": "RATIO-8.03/f11-01.1",
         "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 10 : 3 on one test stand, and 9 : 8 on another.\n(a) Which test stand has more oxygen for its fuel? Type the two numbers of that oxygen : fuel ratio, with a comma between them.",
+        "group": "RATIO-8.03/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 10 : 3 on one test stand, and 9 : 8 on another.",
         "context": "rocket-fuel",
         "answer": "10 and 3",
         "accepted": [
@@ -17386,7 +17530,17 @@
       },
       {
         "id": "RATIO-8.03/f11-01.2",
-        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 10 : 3 on one test stand, and 9 : 8 on another.\n(a) Which test stand has more oxygen for its fuel?\nAnswer: 10 and 3\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 10 : 3 on one test stand, and 9 : 8 on another.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 10 : 3 on one test stand, and 9 : 8 on another.",
+        "earlier": [
+          {
+            "prompt": "(a) Which test stand has more oxygen for its fuel?",
+            "answer": "10 and 3"
+          }
+        ],
         "context": "rocket-fuel",
         "answer": "10 and 3 and 9 and 8",
         "accepted": [
@@ -17477,6 +17631,10 @@
       {
         "id": "RATIO-8.03/f12-01.1",
         "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 9 : 10 on one test stand, and 5 : 1 on another.\n(a) Which test stand has more oxygen for its fuel? Type the two numbers of that oxygen : fuel ratio, with a comma between them.",
+        "group": "RATIO-8.03/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 9 : 10 on one test stand, and 5 : 1 on another.",
         "context": "rocket-fuel",
         "answer": "5 and 1",
         "accepted": [
@@ -17571,7 +17729,17 @@
       },
       {
         "id": "RATIO-8.03/f12-01.2",
-        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 9 : 10 on one test stand, and 5 : 1 on another.\n(a) Which test stand has more oxygen for its fuel?\nAnswer: 5 and 1\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 9 : 10 on one test stand, and 5 : 1 on another.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 9 : 10 on one test stand, and 5 : 1 on another.",
+        "earlier": [
+          {
+            "prompt": "(a) Which test stand has more oxygen for its fuel?",
+            "answer": "5 and 1"
+          }
+        ],
         "context": "rocket-fuel",
         "answer": "5 and 1 and 9 and 10",
         "accepted": [
@@ -17662,6 +17830,10 @@
       {
         "id": "RATIO-8.03/f13-01.1",
         "prompt": "In Esther's class the ratio of boys to girls is 8 : 5. In John's class it is 2 : 9.\n(a) Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, with a comma between them.",
+        "group": "RATIO-8.03/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "In Esther's class the ratio of boys to girls is 8 : 5. In John's class it is 2 : 9.",
         "context": "boys-girls-two-classes",
         "answer": "8 and 5",
         "accepted": [
@@ -17756,7 +17928,17 @@
       },
       {
         "id": "RATIO-8.03/f13-01.2",
-        "prompt": "In Esther's class the ratio of boys to girls is 8 : 5. In John's class it is 2 : 9.\n(a) Which class has more boys for its girls?\nAnswer: 8 and 5\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "In Esther's class the ratio of boys to girls is 8 : 5. In John's class it is 2 : 9.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "In Esther's class the ratio of boys to girls is 8 : 5. In John's class it is 2 : 9.",
+        "earlier": [
+          {
+            "prompt": "(a) Which class has more boys for its girls?",
+            "answer": "8 and 5"
+          }
+        ],
         "context": "boys-girls-two-classes",
         "answer": "8 and 5 and 2 and 9",
         "accepted": [
@@ -17847,6 +18029,10 @@
       {
         "id": "RATIO-8.03/f14-01.1",
         "prompt": "In Grace's class the ratio of boys to girls is 5 : 3. In Esther's class it is 9 : 10.\n(a) Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, with a comma between them.",
+        "group": "RATIO-8.03/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "In Grace's class the ratio of boys to girls is 5 : 3. In Esther's class it is 9 : 10.",
         "context": "boys-girls-two-classes",
         "answer": "5 and 3",
         "accepted": [
@@ -17941,7 +18127,17 @@
       },
       {
         "id": "RATIO-8.03/f14-01.2",
-        "prompt": "In Grace's class the ratio of boys to girls is 5 : 3. In Esther's class it is 9 : 10.\n(a) Which class has more boys for its girls?\nAnswer: 5 and 3\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "In Grace's class the ratio of boys to girls is 5 : 3. In Esther's class it is 9 : 10.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "In Grace's class the ratio of boys to girls is 5 : 3. In Esther's class it is 9 : 10.",
+        "earlier": [
+          {
+            "prompt": "(a) Which class has more boys for its girls?",
+            "answer": "5 and 3"
+          }
+        ],
         "context": "boys-girls-two-classes",
         "answer": "5 and 3 and 9 and 10",
         "accepted": [
@@ -18032,6 +18228,10 @@
       {
         "id": "RATIO-8.03/f15-01.1",
         "prompt": "Three jugs of squash are mixed squash : water in the ratios 2 : 1, 7 : 10, 9 : 2.\n(a) Write the three ratios in order, smallest first. Type the six numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 2 : 1, 7 : 10, 9 : 2.",
         "context": "three-squash-jugs",
         "answer": "7 and 10 and 2 and 1 and 9 and 2",
         "accepted": [
@@ -18273,7 +18473,17 @@
       },
       {
         "id": "RATIO-8.03/f15-01.2",
-        "prompt": "Three jugs of squash are mixed squash : water in the ratios 2 : 1, 7 : 10, 9 : 2.\n(a) Write the three ratios in order, smallest first.\nAnswer: 7 and 10 and 2 and 1 and 9 and 2\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "prompt": "Three jugs of squash are mixed squash : water in the ratios 2 : 1, 7 : 10, 9 : 2.\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "group": "RATIO-8.03/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 2 : 1, 7 : 10, 9 : 2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the three ratios in order, smallest first.",
+            "answer": "7 and 10 and 2 and 1 and 9 and 2"
+          }
+        ],
         "context": "three-squash-jugs",
         "answer": "9 and 2",
         "accepted": [
@@ -18377,6 +18587,10 @@
       {
         "id": "RATIO-8.03/f16-01.1",
         "prompt": "Three jugs of squash are mixed squash : water in the ratios 8 : 7, 5 : 2, 10 : 3.\n(a) Write the three ratios in order, smallest first. Type the six numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 8 : 7, 5 : 2, 10 : 3.",
         "context": "three-squash-jugs",
         "answer": "8 and 7 and 5 and 2 and 10 and 3",
         "accepted": [
@@ -18618,7 +18832,17 @@
       },
       {
         "id": "RATIO-8.03/f16-01.2",
-        "prompt": "Three jugs of squash are mixed squash : water in the ratios 8 : 7, 5 : 2, 10 : 3.\n(a) Write the three ratios in order, smallest first.\nAnswer: 8 and 7 and 5 and 2 and 10 and 3\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "prompt": "Three jugs of squash are mixed squash : water in the ratios 8 : 7, 5 : 2, 10 : 3.\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "group": "RATIO-8.03/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 8 : 7, 5 : 2, 10 : 3.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the three ratios in order, smallest first.",
+            "answer": "8 and 7 and 5 and 2 and 10 and 3"
+          }
+        ],
         "context": "three-squash-jugs",
         "answer": "10 and 3",
         "accepted": [
@@ -18722,6 +18946,10 @@
       {
         "id": "RATIO-8.03/f17-01.1",
         "prompt": "Three jugs of squash are mixed squash : water in the ratios 1 : 2, 7 : 4, 1 : 6.\n(a) Write the three ratios in order, smallest first. Type the six numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 1 : 2, 7 : 4, 1 : 6.",
         "context": "three-squash-jugs",
         "answer": "1 and 6 and 1 and 2 and 7 and 4",
         "accepted": [
@@ -18963,7 +19191,17 @@
       },
       {
         "id": "RATIO-8.03/f17-01.2",
-        "prompt": "Three jugs of squash are mixed squash : water in the ratios 1 : 2, 7 : 4, 1 : 6.\n(a) Write the three ratios in order, smallest first.\nAnswer: 1 and 6 and 1 and 2 and 7 and 4\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "prompt": "Three jugs of squash are mixed squash : water in the ratios 1 : 2, 7 : 4, 1 : 6.\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "group": "RATIO-8.03/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 1 : 2, 7 : 4, 1 : 6.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the three ratios in order, smallest first.",
+            "answer": "1 and 6 and 1 and 2 and 7 and 4"
+          }
+        ],
         "context": "three-squash-jugs",
         "answer": "7 and 4",
         "accepted": [
@@ -19067,6 +19305,10 @@
       {
         "id": "RATIO-8.03/f18-01.1",
         "prompt": "Samuel mixes 1 litre of paint with 3 litres of thinner. David mixes 9 litres of paint with 4 litres of thinner.\n(a) Whose mix has more paint for its thinner? Type the two numbers of that paint : thinner ratio, with a comma between them.",
+        "group": "RATIO-8.03/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Samuel mixes 1 litre of paint with 3 litres of thinner. David mixes 9 litres of paint with 4 litres of thinner.",
         "context": "paint-and-thinner",
         "answer": "9 and 4",
         "accepted": [
@@ -19161,7 +19403,17 @@
       },
       {
         "id": "RATIO-8.03/f18-01.2",
-        "prompt": "Samuel mixes 1 litre of paint with 3 litres of thinner. David mixes 9 litres of paint with 4 litres of thinner.\n(a) Whose mix has more paint for its thinner?\nAnswer: 9 and 4\n(b) Write the two ratios in order, smallest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "Samuel mixes 1 litre of paint with 3 litres of thinner. David mixes 9 litres of paint with 4 litres of thinner.\n(b) Write the two ratios in order, smallest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Samuel mixes 1 litre of paint with 3 litres of thinner. David mixes 9 litres of paint with 4 litres of thinner.",
+        "earlier": [
+          {
+            "prompt": "(a) Whose mix has more paint for its thinner?",
+            "answer": "9 and 4"
+          }
+        ],
         "context": "paint-and-thinner",
         "answer": "1 and 3 and 9 and 4",
         "accepted": [
@@ -19252,6 +19504,10 @@
       {
         "id": "RATIO-8.03/f19-01.1",
         "prompt": "Three jugs of squash are mixed squash : water in the ratios 1 : 6, 6 : 7, 2 : 1.\n(a) Write the three ratios in order, smallest first. Type the six numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 1 : 6, 6 : 7, 2 : 1.",
         "context": "three-squash-jugs",
         "answer": "1 and 6 and 6 and 7 and 2 and 1",
         "accepted": [
@@ -19493,7 +19749,17 @@
       },
       {
         "id": "RATIO-8.03/f19-01.2",
-        "prompt": "Three jugs of squash are mixed squash : water in the ratios 1 : 6, 6 : 7, 2 : 1.\n(a) Write the three ratios in order, smallest first.\nAnswer: 1 and 6 and 6 and 7 and 2 and 1\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "prompt": "Three jugs of squash are mixed squash : water in the ratios 1 : 6, 6 : 7, 2 : 1.\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "group": "RATIO-8.03/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 1 : 6, 6 : 7, 2 : 1.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the three ratios in order, smallest first.",
+            "answer": "1 and 6 and 6 and 7 and 2 and 1"
+          }
+        ],
         "context": "three-squash-jugs",
         "answer": "2 and 1",
         "accepted": [
@@ -19597,6 +19863,10 @@
       {
         "id": "RATIO-8.03/f20-01.1",
         "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 12 : 1 on one test stand, and 1 : 6 on another.\n(a) Which test stand has more oxygen for its fuel? Type the two numbers of that oxygen : fuel ratio, with a comma between them.",
+        "group": "RATIO-8.03/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 12 : 1 on one test stand, and 1 : 6 on another.",
         "context": "rocket-fuel",
         "answer": "12 and 1",
         "accepted": [
@@ -19691,7 +19961,17 @@
       },
       {
         "id": "RATIO-8.03/f20-01.2",
-        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 12 : 1 on one test stand, and 1 : 6 on another.\n(a) Which test stand has more oxygen for its fuel?\nAnswer: 12 and 1\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 12 : 1 on one test stand, and 1 : 6 on another.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 12 : 1 on one test stand, and 1 : 6 on another.",
+        "earlier": [
+          {
+            "prompt": "(a) Which test stand has more oxygen for its fuel?",
+            "answer": "12 and 1"
+          }
+        ],
         "context": "rocket-fuel",
         "answer": "12 and 1 and 1 and 6",
         "accepted": [
@@ -19782,6 +20062,10 @@
       {
         "id": "RATIO-8.03/f21-01.1",
         "prompt": "In Peter's class the ratio of boys to girls is 3 : 1. In James's class it is 1 : 6.\n(a) Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, with a comma between them.",
+        "group": "RATIO-8.03/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "In Peter's class the ratio of boys to girls is 3 : 1. In James's class it is 1 : 6.",
         "context": "boys-girls-two-classes",
         "answer": "3 and 1",
         "accepted": [
@@ -19876,7 +20160,17 @@
       },
       {
         "id": "RATIO-8.03/f21-01.2",
-        "prompt": "In Peter's class the ratio of boys to girls is 3 : 1. In James's class it is 1 : 6.\n(a) Which class has more boys for its girls?\nAnswer: 3 and 1\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "In Peter's class the ratio of boys to girls is 3 : 1. In James's class it is 1 : 6.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "In Peter's class the ratio of boys to girls is 3 : 1. In James's class it is 1 : 6.",
+        "earlier": [
+          {
+            "prompt": "(a) Which class has more boys for its girls?",
+            "answer": "3 and 1"
+          }
+        ],
         "context": "boys-girls-two-classes",
         "answer": "3 and 1 and 1 and 6",
         "accepted": [
@@ -19967,6 +20261,10 @@
       {
         "id": "RATIO-8.03/f22-01.1",
         "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 12 : 11 on one test stand, and 6 : 1 on another.\n(a) Which test stand has more oxygen for its fuel? Type the two numbers of that oxygen : fuel ratio, with a comma between them.",
+        "group": "RATIO-8.03/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 12 : 11 on one test stand, and 6 : 1 on another.",
         "context": "rocket-fuel",
         "answer": "6 and 1",
         "accepted": [
@@ -20061,7 +20359,17 @@
       },
       {
         "id": "RATIO-8.03/f22-01.2",
-        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 12 : 11 on one test stand, and 6 : 1 on another.\n(a) Which test stand has more oxygen for its fuel?\nAnswer: 6 and 1\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 12 : 11 on one test stand, and 6 : 1 on another.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 12 : 11 on one test stand, and 6 : 1 on another.",
+        "earlier": [
+          {
+            "prompt": "(a) Which test stand has more oxygen for its fuel?",
+            "answer": "6 and 1"
+          }
+        ],
         "context": "rocket-fuel",
         "answer": "6 and 1 and 12 and 11",
         "accepted": [
@@ -20152,6 +20460,10 @@
       {
         "id": "RATIO-8.03/f23-01.1",
         "prompt": "In Samuel's class the ratio of boys to girls is 10 : 7. In Ruth's class it is 3 : 5.\n(a) Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, with a comma between them.",
+        "group": "RATIO-8.03/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "In Samuel's class the ratio of boys to girls is 10 : 7. In Ruth's class it is 3 : 5.",
         "context": "boys-girls-two-classes",
         "answer": "10 and 7",
         "accepted": [
@@ -20246,7 +20558,17 @@
       },
       {
         "id": "RATIO-8.03/f23-01.2",
-        "prompt": "In Samuel's class the ratio of boys to girls is 10 : 7. In Ruth's class it is 3 : 5.\n(a) Which class has more boys for its girls?\nAnswer: 10 and 7\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "In Samuel's class the ratio of boys to girls is 10 : 7. In Ruth's class it is 3 : 5.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "In Samuel's class the ratio of boys to girls is 10 : 7. In Ruth's class it is 3 : 5.",
+        "earlier": [
+          {
+            "prompt": "(a) Which class has more boys for its girls?",
+            "answer": "10 and 7"
+          }
+        ],
         "context": "boys-girls-two-classes",
         "answer": "10 and 7 and 3 and 5",
         "accepted": [
@@ -20337,6 +20659,10 @@
       {
         "id": "RATIO-8.03/f24-01.1",
         "prompt": "Three jugs of squash are mixed squash : water in the ratios 4 : 5, 6 : 5, 4 : 7.\n(a) Write the three ratios in order, smallest first. Type the six numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 4 : 5, 6 : 5, 4 : 7.",
         "context": "three-squash-jugs",
         "answer": "4 and 7 and 4 and 5 and 6 and 5",
         "accepted": [
@@ -20578,7 +20904,17 @@
       },
       {
         "id": "RATIO-8.03/f24-01.2",
-        "prompt": "Three jugs of squash are mixed squash : water in the ratios 4 : 5, 6 : 5, 4 : 7.\n(a) Write the three ratios in order, smallest first.\nAnswer: 4 and 7 and 4 and 5 and 6 and 5\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "prompt": "Three jugs of squash are mixed squash : water in the ratios 4 : 5, 6 : 5, 4 : 7.\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "group": "RATIO-8.03/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 4 : 5, 6 : 5, 4 : 7.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the three ratios in order, smallest first.",
+            "answer": "4 and 7 and 4 and 5 and 6 and 5"
+          }
+        ],
         "context": "three-squash-jugs",
         "answer": "6 and 5",
         "accepted": [
@@ -20682,6 +21018,10 @@
       {
         "id": "RATIO-8.03/f25-01.1",
         "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 11 : 7 on one test stand, and 11 : 9 on another.\n(a) Which test stand has more oxygen for its fuel? Type the two numbers of that oxygen : fuel ratio, with a comma between them.",
+        "group": "RATIO-8.03/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 11 : 7 on one test stand, and 11 : 9 on another.",
         "context": "rocket-fuel",
         "answer": "11 and 7",
         "accepted": [
@@ -20776,7 +21116,17 @@
       },
       {
         "id": "RATIO-8.03/f25-01.2",
-        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 11 : 7 on one test stand, and 11 : 9 on another.\n(a) Which test stand has more oxygen for its fuel?\nAnswer: 11 and 7\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 11 : 7 on one test stand, and 11 : 9 on another.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 11 : 7 on one test stand, and 11 : 9 on another.",
+        "earlier": [
+          {
+            "prompt": "(a) Which test stand has more oxygen for its fuel?",
+            "answer": "11 and 7"
+          }
+        ],
         "context": "rocket-fuel",
         "answer": "11 and 7 and 11 and 9",
         "accepted": [
@@ -20867,6 +21217,10 @@
       {
         "id": "RATIO-8.03/f26-01.1",
         "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 2 : 9 on one test stand, and 11 : 9 on another.\n(a) Which test stand has more oxygen for its fuel? Type the two numbers of that oxygen : fuel ratio, with a comma between them.",
+        "group": "RATIO-8.03/f26-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 2 : 9 on one test stand, and 11 : 9 on another.",
         "context": "rocket-fuel",
         "answer": "11 and 9",
         "accepted": [
@@ -20961,7 +21315,17 @@
       },
       {
         "id": "RATIO-8.03/f26-01.2",
-        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 2 : 9 on one test stand, and 11 : 9 on another.\n(a) Which test stand has more oxygen for its fuel?\nAnswer: 11 and 9\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 2 : 9 on one test stand, and 11 : 9 on another.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f26-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 2 : 9 on one test stand, and 11 : 9 on another.",
+        "earlier": [
+          {
+            "prompt": "(a) Which test stand has more oxygen for its fuel?",
+            "answer": "11 and 9"
+          }
+        ],
         "context": "rocket-fuel",
         "answer": "11 and 9 and 2 and 9",
         "accepted": [
@@ -21052,6 +21416,10 @@
       {
         "id": "RATIO-8.03/f27-01.1",
         "prompt": "Three jugs of squash are mixed squash : water in the ratios 1 : 6, 4 : 9, 3 : 5.\n(a) Write the three ratios in order, smallest first. Type the six numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 1 : 6, 4 : 9, 3 : 5.",
         "context": "three-squash-jugs",
         "answer": "1 and 6 and 4 and 9 and 3 and 5",
         "accepted": [
@@ -21293,7 +21661,17 @@
       },
       {
         "id": "RATIO-8.03/f27-01.2",
-        "prompt": "Three jugs of squash are mixed squash : water in the ratios 1 : 6, 4 : 9, 3 : 5.\n(a) Write the three ratios in order, smallest first.\nAnswer: 1 and 6 and 4 and 9 and 3 and 5\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "prompt": "Three jugs of squash are mixed squash : water in the ratios 1 : 6, 4 : 9, 3 : 5.\n(b) Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
+        "group": "RATIO-8.03/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Three jugs of squash are mixed squash : water in the ratios 1 : 6, 4 : 9, 3 : 5.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the three ratios in order, smallest first.",
+            "answer": "1 and 6 and 4 and 9 and 3 and 5"
+          }
+        ],
         "context": "three-squash-jugs",
         "answer": "3 and 5",
         "accepted": [
@@ -21397,6 +21775,10 @@
       {
         "id": "RATIO-8.03/f28-01.1",
         "prompt": "Sarah mixes 5 litres of paint with 2 litres of thinner. Peter mixes 1 litre of paint with 7 litres of thinner.\n(a) Whose mix has more paint for its thinner? Type the two numbers of that paint : thinner ratio, with a comma between them.",
+        "group": "RATIO-8.03/f28-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Sarah mixes 5 litres of paint with 2 litres of thinner. Peter mixes 1 litre of paint with 7 litres of thinner.",
         "context": "paint-and-thinner",
         "answer": "5 and 2",
         "accepted": [
@@ -21491,7 +21873,17 @@
       },
       {
         "id": "RATIO-8.03/f28-01.2",
-        "prompt": "Sarah mixes 5 litres of paint with 2 litres of thinner. Peter mixes 1 litre of paint with 7 litres of thinner.\n(a) Whose mix has more paint for its thinner?\nAnswer: 5 and 2\n(b) Write the two ratios in order, smallest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "Sarah mixes 5 litres of paint with 2 litres of thinner. Peter mixes 1 litre of paint with 7 litres of thinner.\n(b) Write the two ratios in order, smallest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f28-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Sarah mixes 5 litres of paint with 2 litres of thinner. Peter mixes 1 litre of paint with 7 litres of thinner.",
+        "earlier": [
+          {
+            "prompt": "(a) Whose mix has more paint for its thinner?",
+            "answer": "5 and 2"
+          }
+        ],
         "context": "paint-and-thinner",
         "answer": "1 and 7 and 5 and 2",
         "accepted": [
@@ -21582,6 +21974,10 @@
       {
         "id": "RATIO-8.03/f29-01.1",
         "prompt": "In Joseph's class the ratio of boys to girls is 8 : 3. In Daniel's class it is 5 : 2.\n(a) Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, with a comma between them.",
+        "group": "RATIO-8.03/f29-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "In Joseph's class the ratio of boys to girls is 8 : 3. In Daniel's class it is 5 : 2.",
         "context": "boys-girls-two-classes",
         "answer": "8 and 3",
         "accepted": [
@@ -21676,7 +22072,17 @@
       },
       {
         "id": "RATIO-8.03/f29-01.2",
-        "prompt": "In Joseph's class the ratio of boys to girls is 8 : 3. In Daniel's class it is 5 : 2.\n(a) Which class has more boys for its girls?\nAnswer: 8 and 3\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "In Joseph's class the ratio of boys to girls is 8 : 3. In Daniel's class it is 5 : 2.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f29-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "In Joseph's class the ratio of boys to girls is 8 : 3. In Daniel's class it is 5 : 2.",
+        "earlier": [
+          {
+            "prompt": "(a) Which class has more boys for its girls?",
+            "answer": "8 and 3"
+          }
+        ],
         "context": "boys-girls-two-classes",
         "answer": "8 and 3 and 5 and 2",
         "accepted": [
@@ -21767,6 +22173,10 @@
       {
         "id": "RATIO-8.03/f30-01.1",
         "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 9 : 2 on one test stand, and 1 : 8 on another.\n(a) Which test stand has more oxygen for its fuel? Type the two numbers of that oxygen : fuel ratio, with a comma between them.",
+        "group": "RATIO-8.03/f30-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 9 : 2 on one test stand, and 1 : 8 on another.",
         "context": "rocket-fuel",
         "answer": "9 and 2",
         "accepted": [
@@ -21861,7 +22271,17 @@
       },
       {
         "id": "RATIO-8.03/f30-01.2",
-        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 9 : 2 on one test stand, and 1 : 8 on another.\n(a) Which test stand has more oxygen for its fuel?\nAnswer: 9 and 2\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "prompt": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 9 : 2 on one test stand, and 1 : 8 on another.\n(b) Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
+        "group": "RATIO-8.03/f30-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 9 : 2 on one test stand, and 1 : 8 on another.",
+        "earlier": [
+          {
+            "prompt": "(a) Which test stand has more oxygen for its fuel?",
+            "answer": "9 and 2"
+          }
+        ],
         "context": "rocket-fuel",
         "answer": "9 and 2 and 1 and 8",
         "accepted": [
@@ -21950,6 +22370,11 @@
         ]
       }
     ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": []
   },
   "keys": []
 }

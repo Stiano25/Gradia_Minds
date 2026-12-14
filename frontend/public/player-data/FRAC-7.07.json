@@ -4508,6 +4508,10 @@
       {
         "id": "FRAC-7.07/f1-01.1",
         "prompt": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.",
         "context": "milk-1-6-8",
         "answer": "6",
         "accepted": [
@@ -4558,7 +4562,17 @@
       },
       {
         "id": "FRAC-7.07/f1-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.\na How many jugs fill exactly 1 litre?\nAnswer: 6\nb The reciprocal of a whole number of litres is 1/8. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.\nb The reciprocal of a whole number of litres is 1/8. What is the whole number?",
+        "group": "FRAC-7.07/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugs fill exactly 1 litre?",
+            "answer": "6"
+          }
+        ],
         "context": "milk-1-6-8",
         "answer": "1/8",
         "accepted": [
@@ -4611,6 +4625,10 @@
       {
         "id": "FRAC-7.07/f2-01.1",
         "prompt": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.",
         "context": "milk-2-3-5",
         "answer": "1 1/2",
         "accepted": [
@@ -4661,7 +4679,17 @@
       },
       {
         "id": "FRAC-7.07/f2-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.\na How many jugs fill exactly 1 litre?\nAnswer: 1 1/2\nb The reciprocal of a whole number of litres is 1/5. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.\nb The reciprocal of a whole number of litres is 1/5. What is the whole number?",
+        "group": "FRAC-7.07/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugs fill exactly 1 litre?",
+            "answer": "1 1/2"
+          }
+        ],
         "context": "milk-2-3-5",
         "answer": "1/5",
         "accepted": [
@@ -4716,6 +4744,10 @@
       {
         "id": "FRAC-7.07/f3-01.1",
         "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/6 of a metre long.\na Write the reciprocal of 1/6 as a mixed number.",
+        "group": "FRAC-7.07/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 1/6 of a metre long.",
         "context": "rope-1-6",
         "answer": "6",
         "accepted": [
@@ -4767,7 +4799,17 @@
       },
       {
         "id": "FRAC-7.07/f3-01.2",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/6 of a metre long.\na Write the reciprocal of 1/6 as a mixed number.\nAnswer: 6\nb Now check: what is 1/6 times its reciprocal? Type the product.",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/6 of a metre long.\nb Now check: what is 1/6 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 1/6 of a metre long.",
+        "earlier": [
+          {
+            "prompt": "a Write the reciprocal of 1/6 as a mixed number.",
+            "answer": "6"
+          }
+        ],
         "context": "rope-1-6",
         "answer": "1",
         "accepted": [
@@ -4821,6 +4863,10 @@
       {
         "id": "FRAC-7.07/f4-01.1",
         "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/4 of a metre long.\na Write the reciprocal of 1/4 as a mixed number.",
+        "group": "FRAC-7.07/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 1/4 of a metre long.",
         "context": "rope-1-4",
         "answer": "4",
         "accepted": [
@@ -4872,7 +4918,17 @@
       },
       {
         "id": "FRAC-7.07/f4-01.2",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/4 of a metre long.\na Write the reciprocal of 1/4 as a mixed number.\nAnswer: 4\nb Now check: what is 1/4 times its reciprocal? Type the product.",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/4 of a metre long.\nb Now check: what is 1/4 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 1/4 of a metre long.",
+        "earlier": [
+          {
+            "prompt": "a Write the reciprocal of 1/4 as a mixed number.",
+            "answer": "4"
+          }
+        ],
         "context": "rope-1-4",
         "answer": "1",
         "accepted": [
@@ -4926,6 +4982,10 @@
       {
         "id": "FRAC-7.07/f5-01.1",
         "prompt": "Imagine a dairy sells milk in small jugs that hold 3/5 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 3/5 of a litre.",
         "context": "milk-3-5-6",
         "answer": "1 2/3",
         "accepted": [
@@ -4974,7 +5034,17 @@
       },
       {
         "id": "FRAC-7.07/f5-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/5 of a litre.\na How many jugs fill exactly 1 litre?\nAnswer: 1 2/3\nb The reciprocal of a whole number of litres is 1/6. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/5 of a litre.\nb The reciprocal of a whole number of litres is 1/6. What is the whole number?",
+        "group": "FRAC-7.07/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 3/5 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugs fill exactly 1 litre?",
+            "answer": "1 2/3"
+          }
+        ],
         "context": "milk-3-5-6",
         "answer": "1/6",
         "accepted": [
@@ -5027,6 +5097,10 @@
       {
         "id": "FRAC-7.07/f6-01.1",
         "prompt": "Imagine a tailor uses 1/7 of a roll of cloth for one uniform.\na First check the idea: what is 1/7 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 1/7 of a roll of cloth for one uniform.",
         "context": "cloth-1-7",
         "answer": "1",
         "accepted": [
@@ -5078,7 +5152,17 @@
       },
       {
         "id": "FRAC-7.07/f6-01.2",
-        "prompt": "Imagine a tailor uses 1/7 of a roll of cloth for one uniform.\na First check the idea: what is 1/7 times its reciprocal?\nAnswer: 1\nb What is the reciprocal of 1/7? Type the answer as a fraction.",
+        "prompt": "Imagine a tailor uses 1/7 of a roll of cloth for one uniform.\nb What is the reciprocal of 1/7? Type the answer as a fraction.",
+        "group": "FRAC-7.07/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 1/7 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 1/7 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
         "context": "cloth-1-7",
         "answer": "7",
         "accepted": [
@@ -5132,6 +5216,10 @@
       {
         "id": "FRAC-7.07/f8-01.1",
         "prompt": "Imagine a rope is cut into equal pieces, and each piece is 5/6 of a metre long.\na Write the reciprocal of 5/6 as a mixed number.",
+        "group": "FRAC-7.07/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 5/6 of a metre long.",
         "context": "rope-5-6",
         "answer": "1 1/5",
         "accepted": [
@@ -5183,7 +5271,17 @@
       },
       {
         "id": "FRAC-7.07/f8-01.2",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 5/6 of a metre long.\na Write the reciprocal of 5/6 as a mixed number.\nAnswer: 1 1/5\nb Now check: what is 5/6 times its reciprocal? Type the product.",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 5/6 of a metre long.\nb Now check: what is 5/6 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 5/6 of a metre long.",
+        "earlier": [
+          {
+            "prompt": "a Write the reciprocal of 5/6 as a mixed number.",
+            "answer": "1 1/5"
+          }
+        ],
         "context": "rope-5-6",
         "answer": "1",
         "accepted": [
@@ -5239,6 +5337,10 @@
       {
         "id": "FRAC-7.07/f9-01.1",
         "prompt": "Imagine a tailor uses 2/5 of a roll of cloth for one uniform.\na First check the idea: what is 2/5 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 2/5 of a roll of cloth for one uniform.",
         "context": "cloth-2-5",
         "answer": "1",
         "accepted": [
@@ -5290,7 +5392,17 @@
       },
       {
         "id": "FRAC-7.07/f9-01.2",
-        "prompt": "Imagine a tailor uses 2/5 of a roll of cloth for one uniform.\na First check the idea: what is 2/5 times its reciprocal?\nAnswer: 1\nb What is the reciprocal of 2/5? Type the answer as a fraction.",
+        "prompt": "Imagine a tailor uses 2/5 of a roll of cloth for one uniform.\nb What is the reciprocal of 2/5? Type the answer as a fraction.",
+        "group": "FRAC-7.07/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 2/5 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 2/5 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
         "context": "cloth-2-5",
         "answer": "2 1/2",
         "accepted": [
@@ -5344,6 +5456,10 @@
       {
         "id": "FRAC-7.07/f10-01.1",
         "prompt": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.",
         "context": "milk-1-3-5",
         "answer": "3",
         "accepted": [
@@ -5394,7 +5510,17 @@
       },
       {
         "id": "FRAC-7.07/f10-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.\na How many jugs fill exactly 1 litre?\nAnswer: 3\nb The reciprocal of a whole number of litres is 1/5. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.\nb The reciprocal of a whole number of litres is 1/5. What is the whole number?",
+        "group": "FRAC-7.07/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugs fill exactly 1 litre?",
+            "answer": "3"
+          }
+        ],
         "context": "milk-1-3-5",
         "answer": "1/5",
         "accepted": [
@@ -5447,6 +5573,10 @@
       {
         "id": "FRAC-7.07/f11-01.1",
         "prompt": "Imagine a rope is cut into equal pieces, and each piece is 3/4 of a metre long.\na Write the reciprocal of 3/4 as a mixed number.",
+        "group": "FRAC-7.07/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 3/4 of a metre long.",
         "context": "rope-3-4",
         "answer": "1 1/3",
         "accepted": [
@@ -5496,7 +5626,17 @@
       },
       {
         "id": "FRAC-7.07/f11-01.2",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 3/4 of a metre long.\na Write the reciprocal of 3/4 as a mixed number.\nAnswer: 1 1/3\nb Now check: what is 3/4 times its reciprocal? Type the product.",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 3/4 of a metre long.\nb Now check: what is 3/4 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 3/4 of a metre long.",
+        "earlier": [
+          {
+            "prompt": "a Write the reciprocal of 3/4 as a mixed number.",
+            "answer": "1 1/3"
+          }
+        ],
         "context": "rope-3-4",
         "answer": "1",
         "accepted": [
@@ -5552,6 +5692,10 @@
       {
         "id": "FRAC-7.07/f13-01.1",
         "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/5 of a metre long.\na Write the reciprocal of 1/5 as a mixed number.",
+        "group": "FRAC-7.07/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 1/5 of a metre long.",
         "context": "rope-1-5",
         "answer": "5",
         "accepted": [
@@ -5603,7 +5747,17 @@
       },
       {
         "id": "FRAC-7.07/f13-01.2",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/5 of a metre long.\na Write the reciprocal of 1/5 as a mixed number.\nAnswer: 5\nb Now check: what is 1/5 times its reciprocal? Type the product.",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/5 of a metre long.\nb Now check: what is 1/5 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 1/5 of a metre long.",
+        "earlier": [
+          {
+            "prompt": "a Write the reciprocal of 1/5 as a mixed number.",
+            "answer": "5"
+          }
+        ],
         "context": "rope-1-5",
         "answer": "1",
         "accepted": [
@@ -5657,6 +5811,10 @@
       {
         "id": "FRAC-7.07/f14-01.1",
         "prompt": "Imagine a dairy sells milk in small jugs that hold 5/6 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 5/6 of a litre.",
         "context": "milk-5-6-5",
         "answer": "1 1/5",
         "accepted": [
@@ -5707,7 +5865,17 @@
       },
       {
         "id": "FRAC-7.07/f14-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 5/6 of a litre.\na How many jugs fill exactly 1 litre?\nAnswer: 1 1/5\nb The reciprocal of a whole number of litres is 1/5. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 5/6 of a litre.\nb The reciprocal of a whole number of litres is 1/5. What is the whole number?",
+        "group": "FRAC-7.07/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 5/6 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugs fill exactly 1 litre?",
+            "answer": "1 1/5"
+          }
+        ],
         "context": "milk-5-6-5",
         "answer": "1/5",
         "accepted": [
@@ -5762,6 +5930,10 @@
       {
         "id": "FRAC-7.07/f16-01.1",
         "prompt": "Imagine a small pump fills 2/3 of a water tank in one hour.\na What is the reciprocal of 2/3? Type the answer.",
+        "group": "FRAC-7.07/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a small pump fills 2/3 of a water tank in one hour.",
         "context": "tank-2-3",
         "answer": "1 1/2",
         "accepted": [
@@ -5813,7 +5985,17 @@
       },
       {
         "id": "FRAC-7.07/f16-01.2",
-        "prompt": "Imagine a small pump fills 2/3 of a water tank in one hour.\na What is the reciprocal of 2/3?\nAnswer: 1 1/2\nb Check it: what is 2/3 times its reciprocal? Type the product.",
+        "prompt": "Imagine a small pump fills 2/3 of a water tank in one hour.\nb Check it: what is 2/3 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a small pump fills 2/3 of a water tank in one hour.",
+        "earlier": [
+          {
+            "prompt": "a What is the reciprocal of 2/3?",
+            "answer": "1 1/2"
+          }
+        ],
         "context": "tank-2-3",
         "answer": "1",
         "accepted": [
@@ -5869,6 +6051,10 @@
       {
         "id": "FRAC-7.07/f17-01.1",
         "prompt": "Imagine a tailor uses 5/6 of a roll of cloth for one uniform.\na First check the idea: what is 5/6 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 5/6 of a roll of cloth for one uniform.",
         "context": "cloth-5-6",
         "answer": "1",
         "accepted": [
@@ -5920,7 +6106,17 @@
       },
       {
         "id": "FRAC-7.07/f17-01.2",
-        "prompt": "Imagine a tailor uses 5/6 of a roll of cloth for one uniform.\na First check the idea: what is 5/6 times its reciprocal?\nAnswer: 1\nb What is the reciprocal of 5/6? Type the answer as a fraction.",
+        "prompt": "Imagine a tailor uses 5/6 of a roll of cloth for one uniform.\nb What is the reciprocal of 5/6? Type the answer as a fraction.",
+        "group": "FRAC-7.07/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 5/6 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 5/6 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
         "context": "cloth-5-6",
         "answer": "1 1/5",
         "accepted": [
@@ -5973,7 +6169,17 @@
       },
       {
         "id": "FRAC-7.07/f18-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.\na How many jugs fill exactly 1 litre?\nAnswer: 1 1/2\nb The reciprocal of a whole number of litres is 1/6. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.\nb The reciprocal of a whole number of litres is 1/6. What is the whole number?",
+        "group": "FRAC-7.07/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugs fill exactly 1 litre?",
+            "answer": "1 1/2"
+          }
+        ],
         "context": "milk-2-3-6",
         "answer": "1/6",
         "accepted": [
@@ -6026,6 +6232,10 @@
       {
         "id": "FRAC-7.07/f19-01.1",
         "prompt": "Imagine a tailor uses 4/5 of a roll of cloth for one uniform.\na First check the idea: what is 4/5 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 4/5 of a roll of cloth for one uniform.",
         "context": "cloth-4-5",
         "answer": "1",
         "accepted": [
@@ -6077,7 +6287,17 @@
       },
       {
         "id": "FRAC-7.07/f19-01.2",
-        "prompt": "Imagine a tailor uses 4/5 of a roll of cloth for one uniform.\na First check the idea: what is 4/5 times its reciprocal?\nAnswer: 1\nb What is the reciprocal of 4/5? Type the answer as a fraction.",
+        "prompt": "Imagine a tailor uses 4/5 of a roll of cloth for one uniform.\nb What is the reciprocal of 4/5? Type the answer as a fraction.",
+        "group": "FRAC-7.07/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 4/5 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 4/5 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
         "context": "cloth-4-5",
         "answer": "1 1/4",
         "accepted": [
@@ -6131,6 +6351,10 @@
       {
         "id": "FRAC-7.07/f21-01.1",
         "prompt": "Imagine a dairy sells milk in small jugs that hold 4/5 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 4/5 of a litre.",
         "context": "milk-4-5-4",
         "answer": "1 1/4",
         "accepted": [
@@ -6181,7 +6405,17 @@
       },
       {
         "id": "FRAC-7.07/f21-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 4/5 of a litre.\na How many jugs fill exactly 1 litre?\nAnswer: 1 1/4\nb The reciprocal of a whole number of litres is 1/4. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 4/5 of a litre.\nb The reciprocal of a whole number of litres is 1/4. What is the whole number?",
+        "group": "FRAC-7.07/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 4/5 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugs fill exactly 1 litre?",
+            "answer": "1 1/4"
+          }
+        ],
         "context": "milk-4-5-4",
         "answer": "1/4",
         "accepted": [
@@ -6236,6 +6470,10 @@
       {
         "id": "FRAC-7.07/f24-01.1",
         "prompt": "Imagine a tailor uses 1/5 of a roll of cloth for one uniform.\na First check the idea: what is 1/5 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 1/5 of a roll of cloth for one uniform.",
         "context": "cloth-1-5",
         "answer": "1",
         "accepted": [
@@ -6287,7 +6525,17 @@
       },
       {
         "id": "FRAC-7.07/f24-01.2",
-        "prompt": "Imagine a tailor uses 1/5 of a roll of cloth for one uniform.\na First check the idea: what is 1/5 times its reciprocal?\nAnswer: 1\nb What is the reciprocal of 1/5? Type the answer as a fraction.",
+        "prompt": "Imagine a tailor uses 1/5 of a roll of cloth for one uniform.\nb What is the reciprocal of 1/5? Type the answer as a fraction.",
+        "group": "FRAC-7.07/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 1/5 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 1/5 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
         "context": "cloth-1-5",
         "answer": "5",
         "accepted": [
@@ -6341,6 +6589,10 @@
       {
         "id": "FRAC-7.07/f25-01.1",
         "prompt": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.",
         "context": "milk-1-4-2",
         "answer": "4",
         "accepted": [
@@ -6391,7 +6643,17 @@
       },
       {
         "id": "FRAC-7.07/f25-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.\na How many jugs fill exactly 1 litre?\nAnswer: 4\nb The reciprocal of a whole number of litres is 1/2. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.\nb The reciprocal of a whole number of litres is 1/2. What is the whole number?",
+        "group": "FRAC-7.07/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugs fill exactly 1 litre?",
+            "answer": "4"
+          }
+        ],
         "context": "milk-1-4-2",
         "answer": "1/2",
         "accepted": [
@@ -6443,7 +6705,17 @@
       },
       {
         "id": "FRAC-7.07/f26-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.\na How many jugs fill exactly 1 litre?\nAnswer: 4\nb The reciprocal of a whole number of litres is 1/4. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.\nb The reciprocal of a whole number of litres is 1/4. What is the whole number?",
+        "group": "FRAC-7.07/f26-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugs fill exactly 1 litre?",
+            "answer": "4"
+          }
+        ],
         "context": "milk-1-4-4",
         "answer": "1/4",
         "accepted": [
@@ -6496,6 +6768,10 @@
       {
         "id": "FRAC-7.07/f27-01.1",
         "prompt": "Imagine a rope is cut into equal pieces, and each piece is 4/5 of a metre long.\na Write the reciprocal of 4/5 as a mixed number.",
+        "group": "FRAC-7.07/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 4/5 of a metre long.",
         "context": "rope-4-5",
         "answer": "1 1/4",
         "accepted": [
@@ -6547,7 +6823,17 @@
       },
       {
         "id": "FRAC-7.07/f27-01.2",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 4/5 of a metre long.\na Write the reciprocal of 4/5 as a mixed number.\nAnswer: 1 1/4\nb Now check: what is 4/5 times its reciprocal? Type the product.",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 4/5 of a metre long.\nb Now check: what is 4/5 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 4/5 of a metre long.",
+        "earlier": [
+          {
+            "prompt": "a Write the reciprocal of 4/5 as a mixed number.",
+            "answer": "1 1/4"
+          }
+        ],
         "context": "rope-4-5",
         "answer": "1",
         "accepted": [
@@ -6603,6 +6889,10 @@
       {
         "id": "FRAC-7.07/f29-01.1",
         "prompt": "Imagine a tailor uses 1/8 of a roll of cloth for one uniform.\na First check the idea: what is 1/8 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f29-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 1/8 of a roll of cloth for one uniform.",
         "context": "cloth-1-8",
         "answer": "1",
         "accepted": [
@@ -6654,7 +6944,17 @@
       },
       {
         "id": "FRAC-7.07/f29-01.2",
-        "prompt": "Imagine a tailor uses 1/8 of a roll of cloth for one uniform.\na First check the idea: what is 1/8 times its reciprocal?\nAnswer: 1\nb What is the reciprocal of 1/8? Type the answer as a fraction.",
+        "prompt": "Imagine a tailor uses 1/8 of a roll of cloth for one uniform.\nb What is the reciprocal of 1/8? Type the answer as a fraction.",
+        "group": "FRAC-7.07/f29-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 1/8 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 1/8 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
         "context": "cloth-1-8",
         "answer": "8",
         "accepted": [
@@ -6708,6 +7008,10 @@
       {
         "id": "FRAC-7.07/f31-01.1",
         "prompt": "Imagine a small pump fills 3/4 of a water tank in one hour.\na What is the reciprocal of 3/4? Type the answer.",
+        "group": "FRAC-7.07/f31-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a small pump fills 3/4 of a water tank in one hour.",
         "context": "tank-3-4",
         "answer": "1 1/3",
         "accepted": [
@@ -6757,7 +7061,17 @@
       },
       {
         "id": "FRAC-7.07/f31-01.2",
-        "prompt": "Imagine a small pump fills 3/4 of a water tank in one hour.\na What is the reciprocal of 3/4?\nAnswer: 1 1/3\nb Check it: what is 3/4 times its reciprocal? Type the product.",
+        "prompt": "Imagine a small pump fills 3/4 of a water tank in one hour.\nb Check it: what is 3/4 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f31-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a small pump fills 3/4 of a water tank in one hour.",
+        "earlier": [
+          {
+            "prompt": "a What is the reciprocal of 3/4?",
+            "answer": "1 1/3"
+          }
+        ],
         "context": "tank-3-4",
         "answer": "1",
         "accepted": [
@@ -6813,6 +7127,10 @@
       {
         "id": "FRAC-7.07/f32-01.1",
         "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f32-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.",
         "context": "milk-3-4-9",
         "answer": "1 1/3",
         "accepted": [
@@ -6861,7 +7179,17 @@
       },
       {
         "id": "FRAC-7.07/f32-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\na How many jugs fill exactly 1 litre?\nAnswer: 1 1/3\nb The reciprocal of a whole number of litres is 1/9. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\nb The reciprocal of a whole number of litres is 1/9. What is the whole number?",
+        "group": "FRAC-7.07/f32-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugs fill exactly 1 litre?",
+            "answer": "1 1/3"
+          }
+        ],
         "context": "milk-3-4-9",
         "answer": "1/9",
         "accepted": [
@@ -6914,6 +7242,10 @@
       {
         "id": "FRAC-7.07/f34-01.1",
         "prompt": "Imagine a small pump fills 4/5 of a water tank in one hour.\na What is the reciprocal of 4/5? Type the answer.",
+        "group": "FRAC-7.07/f34-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a small pump fills 4/5 of a water tank in one hour.",
         "context": "tank-4-5",
         "answer": "1 1/4",
         "accepted": [
@@ -6965,7 +7297,17 @@
       },
       {
         "id": "FRAC-7.07/f34-01.2",
-        "prompt": "Imagine a small pump fills 4/5 of a water tank in one hour.\na What is the reciprocal of 4/5?\nAnswer: 1 1/4\nb Check it: what is 4/5 times its reciprocal? Type the product.",
+        "prompt": "Imagine a small pump fills 4/5 of a water tank in one hour.\nb Check it: what is 4/5 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f34-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a small pump fills 4/5 of a water tank in one hour.",
+        "earlier": [
+          {
+            "prompt": "a What is the reciprocal of 4/5?",
+            "answer": "1 1/4"
+          }
+        ],
         "context": "tank-4-5",
         "answer": "1",
         "accepted": [
@@ -7021,6 +7363,10 @@
       {
         "id": "FRAC-7.07/f36-01.1",
         "prompt": "Imagine a rope is cut into equal pieces, and each piece is 3/5 of a metre long.\na Write the reciprocal of 3/5 as a mixed number.",
+        "group": "FRAC-7.07/f36-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 3/5 of a metre long.",
         "context": "rope-3-5",
         "answer": "1 2/3",
         "accepted": [
@@ -7070,7 +7416,17 @@
       },
       {
         "id": "FRAC-7.07/f36-01.2",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 3/5 of a metre long.\na Write the reciprocal of 3/5 as a mixed number.\nAnswer: 1 2/3\nb Now check: what is 3/5 times its reciprocal? Type the product.",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 3/5 of a metre long.\nb Now check: what is 3/5 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f36-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 3/5 of a metre long.",
+        "earlier": [
+          {
+            "prompt": "a Write the reciprocal of 3/5 as a mixed number.",
+            "answer": "1 2/3"
+          }
+        ],
         "context": "rope-3-5",
         "answer": "1",
         "accepted": [
@@ -7125,7 +7481,17 @@
       },
       {
         "id": "FRAC-7.07/f37-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\na How many jugs fill exactly 1 litre?\nAnswer: 1 1/3\nb The reciprocal of a whole number of litres is 1/4. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\nb The reciprocal of a whole number of litres is 1/4. What is the whole number?",
+        "group": "FRAC-7.07/f37-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugs fill exactly 1 litre?",
+            "answer": "1 1/3"
+          }
+        ],
         "context": "milk-3-4-4",
         "answer": "1/4",
         "accepted": [
@@ -7179,7 +7545,17 @@
       },
       {
         "id": "FRAC-7.07/f38-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\na How many jugs fill exactly 1 litre?\nAnswer: 1 1/3\nb The reciprocal of a whole number of litres is 1/3. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\nb The reciprocal of a whole number of litres is 1/3. What is the whole number?",
+        "group": "FRAC-7.07/f38-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugs fill exactly 1 litre?",
+            "answer": "1 1/3"
+          }
+        ],
         "context": "milk-3-4-3",
         "answer": "1/3",
         "accepted": [
@@ -7232,6 +7608,10 @@
       {
         "id": "FRAC-7.07/f39-01.1",
         "prompt": "Imagine a small pump fills 2/5 of a water tank in one hour.\na What is the reciprocal of 2/5? Type the answer.",
+        "group": "FRAC-7.07/f39-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a small pump fills 2/5 of a water tank in one hour.",
         "context": "tank-2-5",
         "answer": "2 1/2",
         "accepted": [
@@ -7283,7 +7663,17 @@
       },
       {
         "id": "FRAC-7.07/f39-01.2",
-        "prompt": "Imagine a small pump fills 2/5 of a water tank in one hour.\na What is the reciprocal of 2/5?\nAnswer: 2 1/2\nb Check it: what is 2/5 times its reciprocal? Type the product.",
+        "prompt": "Imagine a small pump fills 2/5 of a water tank in one hour.\nb Check it: what is 2/5 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f39-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a small pump fills 2/5 of a water tank in one hour.",
+        "earlier": [
+          {
+            "prompt": "a What is the reciprocal of 2/5?",
+            "answer": "2 1/2"
+          }
+        ],
         "context": "tank-2-5",
         "answer": "1",
         "accepted": [
@@ -7339,6 +7729,10 @@
       {
         "id": "FRAC-7.07/f40-01.1",
         "prompt": "Imagine a tailor uses 3/5 of a roll of cloth for one uniform.\na First check the idea: what is 3/5 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f40-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 3/5 of a roll of cloth for one uniform.",
         "context": "cloth-3-5",
         "answer": "1",
         "accepted": [
@@ -7390,7 +7784,17 @@
       },
       {
         "id": "FRAC-7.07/f40-01.2",
-        "prompt": "Imagine a tailor uses 3/5 of a roll of cloth for one uniform.\na First check the idea: what is 3/5 times its reciprocal?\nAnswer: 1\nb What is the reciprocal of 3/5? Type the answer as a fraction.",
+        "prompt": "Imagine a tailor uses 3/5 of a roll of cloth for one uniform.\nb What is the reciprocal of 3/5? Type the answer as a fraction.",
+        "group": "FRAC-7.07/f40-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 3/5 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 3/5 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
         "context": "cloth-3-5",
         "answer": "1 2/3",
         "accepted": [
@@ -7442,6 +7846,10 @@
       {
         "id": "FRAC-7.07/f43-01.1",
         "prompt": "Imagine a small pump fills 1/3 of a water tank in one hour.\na What is the reciprocal of 1/3? Type the answer.",
+        "group": "FRAC-7.07/f43-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a small pump fills 1/3 of a water tank in one hour.",
         "context": "tank-1-3",
         "answer": "3",
         "accepted": [
@@ -7493,7 +7901,17 @@
       },
       {
         "id": "FRAC-7.07/f43-01.2",
-        "prompt": "Imagine a small pump fills 1/3 of a water tank in one hour.\na What is the reciprocal of 1/3?\nAnswer: 3\nb Check it: what is 1/3 times its reciprocal? Type the product.",
+        "prompt": "Imagine a small pump fills 1/3 of a water tank in one hour.\nb Check it: what is 1/3 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f43-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a small pump fills 1/3 of a water tank in one hour.",
+        "earlier": [
+          {
+            "prompt": "a What is the reciprocal of 1/3?",
+            "answer": "3"
+          }
+        ],
         "context": "tank-1-3",
         "answer": "1",
         "accepted": [
@@ -7547,6 +7965,10 @@
       {
         "id": "FRAC-7.07/f44-01.1",
         "prompt": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.\na First check the idea: what is 3/8 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f44-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.",
         "context": "cloth-3-8",
         "answer": "1",
         "accepted": [
@@ -7598,7 +8020,17 @@
       },
       {
         "id": "FRAC-7.07/f44-01.2",
-        "prompt": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.\na First check the idea: what is 3/8 times its reciprocal?\nAnswer: 1\nb What is the reciprocal of 3/8? Type the answer as a fraction.",
+        "prompt": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.\nb What is the reciprocal of 3/8? Type the answer as a fraction.",
+        "group": "FRAC-7.07/f44-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 3/8 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
         "context": "cloth-3-8",
         "answer": "2 2/3",
         "accepted": [
@@ -7639,6 +8071,228 @@
           },
           {
             "value": "5/8",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "FRAC-7.07/f18-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.",
+        "context": "milk-2-3-6",
+        "answer": "1 1/2",
+        "accepted": [
+          "3/2",
+          "1 1/2",
+          "1.5",
+          "1.50"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 2 and the bottom 3 to get 3/2.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 2/3 × 3/2 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 3/2, which is 1 1/2 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "2",
+          "3",
+          "1"
+        ],
+        "distractors": [
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-2/3",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f26-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f26-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.",
+        "context": "milk-1-4-4",
+        "answer": "4",
+        "accepted": [
+          "4",
+          "4.0",
+          "+4",
+          "4.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 4 to get 4.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/4 × 4 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/4 is the whole number 4, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "1",
+          "4",
+          "1"
+        ],
+        "distractors": [
+          {
+            "value": "1/4",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/4",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f37-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f37-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.",
+        "context": "milk-3-4-4",
+        "answer": "1 1/3",
+        "accepted": [
+          "4/3",
+          "1 1/3"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 3 and the bottom 4 to get 4/3.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 3/4 × 4/3 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 4/3, which is 1 1/3 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "3",
+          "4",
+          "1"
+        ],
+        "distractors": [
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-3/4",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/4",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f38-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f38-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.",
+        "context": "milk-3-4-3",
+        "answer": "1 1/3",
+        "accepted": [
+          "4/3",
+          "1 1/3"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 3 and the bottom 4 to get 4/3.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 3/4 × 4/3 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 4/3, which is 1 1/3 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "3",
+          "4",
+          "1"
+        ],
+        "distractors": [
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-3/4",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/4",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [

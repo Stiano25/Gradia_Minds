@@ -6396,6 +6396,10 @@
       {
         "id": "WHL-7.04/f1-01.1",
         "prompt": "A solar farm makes 2,400 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) How much energy is left for storage in 22 days? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A solar farm makes 2,400 kWh of energy every day. A village uses 300 kWh of it each day.",
         "context": "solar-farm",
         "answer": "46200",
         "accepted": [
@@ -6445,7 +6449,17 @@
       },
       {
         "id": "WHL-7.04/f1-01.2",
-        "prompt": "A solar farm makes 2,400 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) How much energy is left for storage in 22 days?\nAnswer: 46200\n(b) Hence find how many batteries of 200 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 2,400 kWh of energy every day. A village uses 300 kWh of it each day.\n(b) Hence find how many batteries of 200 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A solar farm makes 2,400 kWh of energy every day. A village uses 300 kWh of it each day.",
+        "earlier": [
+          {
+            "prompt": "(a) How much energy is left for storage in 22 days?",
+            "answer": "46200"
+          }
+        ],
         "context": "solar-farm",
         "answer": "231",
         "accepted": [
@@ -6497,6 +6511,10 @@
       {
         "id": "WHL-7.04/f2-01.1",
         "prompt": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 50.\n(a) How many passengers does it carry in 26 days?",
+        "group": "WHL-7.04/f2-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 50.",
         "context": "bus-company",
         "answer": "46800",
         "accepted": [
@@ -6545,7 +6563,17 @@
       },
       {
         "id": "WHL-7.04/f2-01.2",
-        "prompt": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 50.\n(a) How many passengers does it carry in 26 days?\nAnswer: 46800\n(b) Hence find the money collected in 26 days, in KSh.",
+        "prompt": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 50.\n(b) Hence find the money collected in 26 days, in KSh.",
+        "group": "WHL-7.04/f2-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 50.",
+        "earlier": [
+          {
+            "prompt": "(a) How many passengers does it carry in 26 days?",
+            "answer": "46800"
+          }
+        ],
         "context": "bus-company",
         "answer": "2340000",
         "accepted": [
@@ -6596,7 +6624,21 @@
       },
       {
         "id": "WHL-7.04/f2-01.3",
-        "prompt": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 50.\n(a) How many passengers does it carry in 26 days?\nAnswer: 46800\n(b) Hence find the money collected in 26 days, in KSh.\nAnswer: 2340000\n(c) The money is shared equally among 10 buses. How much does each bus get? (Leave out the commas and units when you type.)",
+        "prompt": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 50.\n(c) The money is shared equally among 10 buses. How much does each bus get? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f2-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 50.",
+        "earlier": [
+          {
+            "prompt": "(a) How many passengers does it carry in 26 days?",
+            "answer": "46800"
+          },
+          {
+            "prompt": "(b) Hence find the money collected in 26 days, in KSh.",
+            "answer": "2340000"
+          }
+        ],
         "context": "bus-company",
         "answer": "234000",
         "accepted": [
@@ -6649,6 +6691,10 @@
       {
         "id": "WHL-7.04/f3-01.1",
         "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) How much energy is left for storage in 12 days? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A solar farm makes 1,800 kWh of energy every day. A village uses 300 kWh of it each day.",
         "context": "solar-farm",
         "answer": "18000",
         "accepted": [
@@ -6698,7 +6744,17 @@
       },
       {
         "id": "WHL-7.04/f3-01.2",
-        "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) How much energy is left for storage in 12 days?\nAnswer: 18000\n(b) Hence find how many batteries of 200 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 300 kWh of it each day.\n(b) Hence find how many batteries of 200 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A solar farm makes 1,800 kWh of energy every day. A village uses 300 kWh of it each day.",
+        "earlier": [
+          {
+            "prompt": "(a) How much energy is left for storage in 12 days?",
+            "answer": "18000"
+          }
+        ],
         "context": "solar-farm",
         "answer": "90",
         "accepted": [
@@ -6750,6 +6806,10 @@
       {
         "id": "WHL-7.04/f4-01.1",
         "prompt": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.\n(a) How many passengers does it carry in 30 days?",
+        "group": "WHL-7.04/f4-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.",
         "context": "bus-company",
         "answer": "93000",
         "accepted": [
@@ -6798,7 +6858,17 @@
       },
       {
         "id": "WHL-7.04/f4-01.2",
-        "prompt": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.\n(a) How many passengers does it carry in 30 days?\nAnswer: 93000\n(b) Hence find the money collected in 30 days, in KSh.",
+        "prompt": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.\n(b) Hence find the money collected in 30 days, in KSh.",
+        "group": "WHL-7.04/f4-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.",
+        "earlier": [
+          {
+            "prompt": "(a) How many passengers does it carry in 30 days?",
+            "answer": "93000"
+          }
+        ],
         "context": "bus-company",
         "answer": "9300000",
         "accepted": [
@@ -6849,7 +6919,21 @@
       },
       {
         "id": "WHL-7.04/f4-01.3",
-        "prompt": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.\n(a) How many passengers does it carry in 30 days?\nAnswer: 93000\n(b) Hence find the money collected in 30 days, in KSh.\nAnswer: 9300000\n(c) The money is shared equally among 6 buses. How much does each bus get? (Leave out the commas and units when you type.)",
+        "prompt": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.\n(c) The money is shared equally among 6 buses. How much does each bus get? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f4-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.",
+        "earlier": [
+          {
+            "prompt": "(a) How many passengers does it carry in 30 days?",
+            "answer": "93000"
+          },
+          {
+            "prompt": "(b) Hence find the money collected in 30 days, in KSh.",
+            "answer": "9300000"
+          }
+        ],
         "context": "bus-company",
         "answer": "1550000",
         "accepted": [
@@ -6902,6 +6986,10 @@
       {
         "id": "WHL-7.04/f5-01.1",
         "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) How much energy is left for storage in 18 days? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.",
         "context": "solar-farm",
         "answer": "25200",
         "accepted": [
@@ -6951,7 +7039,17 @@
       },
       {
         "id": "WHL-7.04/f5-01.2",
-        "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) How much energy is left for storage in 18 days?\nAnswer: 25200\n(b) Hence find how many batteries of 100 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.\n(b) Hence find how many batteries of 100 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.",
+        "earlier": [
+          {
+            "prompt": "(a) How much energy is left for storage in 18 days?",
+            "answer": "25200"
+          }
+        ],
         "context": "solar-farm",
         "answer": "252",
         "accepted": [
@@ -7003,6 +7101,10 @@
       {
         "id": "WHL-7.04/f6-01.1",
         "prompt": "Imagine a bus company carries 2,350 passengers every day. Each passenger pays KSh 80.\n(a) How many passengers does it carry in 23 days?",
+        "group": "WHL-7.04/f6-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 2,350 passengers every day. Each passenger pays KSh 80.",
         "context": "bus-company",
         "answer": "54050",
         "accepted": [
@@ -7051,7 +7153,17 @@
       },
       {
         "id": "WHL-7.04/f6-01.2",
-        "prompt": "Imagine a bus company carries 2,350 passengers every day. Each passenger pays KSh 80.\n(a) How many passengers does it carry in 23 days?\nAnswer: 54050\n(b) Hence find the money collected in 23 days, in KSh.",
+        "prompt": "Imagine a bus company carries 2,350 passengers every day. Each passenger pays KSh 80.\n(b) Hence find the money collected in 23 days, in KSh.",
+        "group": "WHL-7.04/f6-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 2,350 passengers every day. Each passenger pays KSh 80.",
+        "earlier": [
+          {
+            "prompt": "(a) How many passengers does it carry in 23 days?",
+            "answer": "54050"
+          }
+        ],
         "context": "bus-company",
         "answer": "4324000",
         "accepted": [
@@ -7102,7 +7214,21 @@
       },
       {
         "id": "WHL-7.04/f6-01.3",
-        "prompt": "Imagine a bus company carries 2,350 passengers every day. Each passenger pays KSh 80.\n(a) How many passengers does it carry in 23 days?\nAnswer: 54050\n(b) Hence find the money collected in 23 days, in KSh.\nAnswer: 4324000\n(c) The money is shared equally among 10 buses. How much does each bus get? (Leave out the commas and units when you type.)",
+        "prompt": "Imagine a bus company carries 2,350 passengers every day. Each passenger pays KSh 80.\n(c) The money is shared equally among 10 buses. How much does each bus get? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f6-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 2,350 passengers every day. Each passenger pays KSh 80.",
+        "earlier": [
+          {
+            "prompt": "(a) How many passengers does it carry in 23 days?",
+            "answer": "54050"
+          },
+          {
+            "prompt": "(b) Hence find the money collected in 23 days, in KSh.",
+            "answer": "4324000"
+          }
+        ],
         "context": "bus-company",
         "answer": "432400",
         "accepted": [
@@ -7155,6 +7281,10 @@
       {
         "id": "WHL-7.04/f7-01.1",
         "prompt": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 60.\n(a) How many passengers does it carry in 26 days?",
+        "group": "WHL-7.04/f7-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 60.",
         "context": "bus-company",
         "answer": "46800",
         "accepted": [
@@ -7203,7 +7333,17 @@
       },
       {
         "id": "WHL-7.04/f7-01.2",
-        "prompt": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 60.\n(a) How many passengers does it carry in 26 days?\nAnswer: 46800\n(b) Hence find the money collected in 26 days, in KSh.",
+        "prompt": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 60.\n(b) Hence find the money collected in 26 days, in KSh.",
+        "group": "WHL-7.04/f7-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 60.",
+        "earlier": [
+          {
+            "prompt": "(a) How many passengers does it carry in 26 days?",
+            "answer": "46800"
+          }
+        ],
         "context": "bus-company",
         "answer": "2808000",
         "accepted": [
@@ -7254,7 +7394,21 @@
       },
       {
         "id": "WHL-7.04/f7-01.3",
-        "prompt": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 60.\n(a) How many passengers does it carry in 26 days?\nAnswer: 46800\n(b) Hence find the money collected in 26 days, in KSh.\nAnswer: 2808000\n(c) The money is shared equally among 5 buses. How much does each bus get? (Leave out the commas and units when you type.)",
+        "prompt": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 60.\n(c) The money is shared equally among 5 buses. How much does each bus get? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f7-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 1,800 passengers every day. Each passenger pays KSh 60.",
+        "earlier": [
+          {
+            "prompt": "(a) How many passengers does it carry in 26 days?",
+            "answer": "46800"
+          },
+          {
+            "prompt": "(b) Hence find the money collected in 26 days, in KSh.",
+            "answer": "2808000"
+          }
+        ],
         "context": "bus-company",
         "answer": "561600",
         "accepted": [
@@ -7307,6 +7461,10 @@
       {
         "id": "WHL-7.04/f8-01.1",
         "prompt": "A nursery has 25 trays with 800 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f8-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A nursery has 25 trays with 800 seedlings in each tray.",
         "context": "nursery",
         "answer": "20000",
         "accepted": [
@@ -7353,7 +7511,17 @@
       },
       {
         "id": "WHL-7.04/f8-01.2",
-        "prompt": "A nursery has 25 trays with 800 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 20000\n(b) Hence find how many are left after 6,000 die.",
+        "prompt": "A nursery has 25 trays with 800 seedlings in each tray.\n(b) Hence find how many are left after 6,000 die.",
+        "group": "WHL-7.04/f8-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A nursery has 25 trays with 800 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "20000"
+          }
+        ],
         "context": "nursery",
         "answer": "14000",
         "accepted": [
@@ -7404,7 +7572,21 @@
       },
       {
         "id": "WHL-7.04/f8-01.3",
-        "prompt": "A nursery has 25 trays with 800 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 20000\n(b) Hence find how many are left after 6,000 die.\nAnswer: 14000\n(c) The seedlings left are planted in rows of 50. How many rows are there?",
+        "prompt": "A nursery has 25 trays with 800 seedlings in each tray.\n(c) The seedlings left are planted in rows of 50. How many rows are there?",
+        "group": "WHL-7.04/f8-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A nursery has 25 trays with 800 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "20000"
+          },
+          {
+            "prompt": "(b) Hence find how many are left after 6,000 die.",
+            "answer": "14000"
+          }
+        ],
         "context": "nursery",
         "answer": "280",
         "accepted": [
@@ -7456,6 +7638,10 @@
       {
         "id": "WHL-7.04/f9-01.1",
         "prompt": "A nursery has 17 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f9-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A nursery has 17 trays with 1,500 seedlings in each tray.",
         "context": "nursery",
         "answer": "25500",
         "accepted": [
@@ -7503,7 +7689,17 @@
       },
       {
         "id": "WHL-7.04/f9-01.2",
-        "prompt": "A nursery has 17 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 25500\n(b) Hence find how many are left after 6,120 die.",
+        "prompt": "A nursery has 17 trays with 1,500 seedlings in each tray.\n(b) Hence find how many are left after 6,120 die.",
+        "group": "WHL-7.04/f9-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A nursery has 17 trays with 1,500 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "25500"
+          }
+        ],
         "context": "nursery",
         "answer": "19380",
         "accepted": [
@@ -7555,7 +7751,21 @@
       },
       {
         "id": "WHL-7.04/f9-01.3",
-        "prompt": "A nursery has 17 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 25500\n(b) Hence find how many are left after 6,120 die.\nAnswer: 19380\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
+        "prompt": "A nursery has 17 trays with 1,500 seedlings in each tray.\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
+        "group": "WHL-7.04/f9-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A nursery has 17 trays with 1,500 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "25500"
+          },
+          {
+            "prompt": "(b) Hence find how many are left after 6,120 die.",
+            "answer": "19380"
+          }
+        ],
         "context": "nursery",
         "answer": "323",
         "accepted": [
@@ -7607,7 +7817,17 @@
       },
       {
         "id": "WHL-7.04/f10-01.2",
-        "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) How much energy is left for storage in 18 days?\nAnswer: 25200\n(b) Hence find how many batteries of 150 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.\n(b) Hence find how many batteries of 150 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.",
+        "earlier": [
+          {
+            "prompt": "(a) How much energy is left for storage in 18 days?",
+            "answer": "25200"
+          }
+        ],
         "context": "solar-farm",
         "answer": "168",
         "accepted": [
@@ -7659,6 +7879,10 @@
       {
         "id": "WHL-7.04/f11-01.1",
         "prompt": "Imagine a bus company carries 2,200 passengers every day. Each passenger pays KSh 60.\n(a) How many passengers does it carry in 22 days?",
+        "group": "WHL-7.04/f11-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 2,200 passengers every day. Each passenger pays KSh 60.",
         "context": "bus-company",
         "answer": "48400",
         "accepted": [
@@ -7707,7 +7931,17 @@
       },
       {
         "id": "WHL-7.04/f11-01.2",
-        "prompt": "Imagine a bus company carries 2,200 passengers every day. Each passenger pays KSh 60.\n(a) How many passengers does it carry in 22 days?\nAnswer: 48400\n(b) Hence find the money collected in 22 days, in KSh.",
+        "prompt": "Imagine a bus company carries 2,200 passengers every day. Each passenger pays KSh 60.\n(b) Hence find the money collected in 22 days, in KSh.",
+        "group": "WHL-7.04/f11-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 2,200 passengers every day. Each passenger pays KSh 60.",
+        "earlier": [
+          {
+            "prompt": "(a) How many passengers does it carry in 22 days?",
+            "answer": "48400"
+          }
+        ],
         "context": "bus-company",
         "answer": "2904000",
         "accepted": [
@@ -7758,7 +7992,21 @@
       },
       {
         "id": "WHL-7.04/f11-01.3",
-        "prompt": "Imagine a bus company carries 2,200 passengers every day. Each passenger pays KSh 60.\n(a) How many passengers does it carry in 22 days?\nAnswer: 48400\n(b) Hence find the money collected in 22 days, in KSh.\nAnswer: 2904000\n(c) The money is shared equally among 6 buses. How much does each bus get? (Leave out the commas and units when you type.)",
+        "prompt": "Imagine a bus company carries 2,200 passengers every day. Each passenger pays KSh 60.\n(c) The money is shared equally among 6 buses. How much does each bus get? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f11-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 2,200 passengers every day. Each passenger pays KSh 60.",
+        "earlier": [
+          {
+            "prompt": "(a) How many passengers does it carry in 22 days?",
+            "answer": "48400"
+          },
+          {
+            "prompt": "(b) Hence find the money collected in 22 days, in KSh.",
+            "answer": "2904000"
+          }
+        ],
         "context": "bus-company",
         "answer": "484000",
         "accepted": [
@@ -7803,6 +8051,10 @@
       {
         "id": "WHL-7.04/f12-01.1",
         "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) How much energy is left for storage in 11 days? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.",
         "context": "solar-farm",
         "answer": "30800",
         "accepted": [
@@ -7852,7 +8104,17 @@
       },
       {
         "id": "WHL-7.04/f12-01.2",
-        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) How much energy is left for storage in 11 days?\nAnswer: 30800\n(b) Hence find how many batteries of 100 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(b) Hence find how many batteries of 100 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.",
+        "earlier": [
+          {
+            "prompt": "(a) How much energy is left for storage in 11 days?",
+            "answer": "30800"
+          }
+        ],
         "context": "solar-farm",
         "answer": "308",
         "accepted": [
@@ -7904,6 +8166,10 @@
       {
         "id": "WHL-7.04/f13-01.1",
         "prompt": "A nursery has 13 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f13-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A nursery has 13 trays with 1,500 seedlings in each tray.",
         "context": "nursery",
         "answer": "19500",
         "accepted": [
@@ -7951,7 +8217,17 @@
       },
       {
         "id": "WHL-7.04/f13-01.2",
-        "prompt": "A nursery has 13 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 19500\n(b) Hence find how many are left after 8,650 die.",
+        "prompt": "A nursery has 13 trays with 1,500 seedlings in each tray.\n(b) Hence find how many are left after 8,650 die.",
+        "group": "WHL-7.04/f13-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A nursery has 13 trays with 1,500 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "19500"
+          }
+        ],
         "context": "nursery",
         "answer": "10850",
         "accepted": [
@@ -8003,7 +8279,21 @@
       },
       {
         "id": "WHL-7.04/f13-01.3",
-        "prompt": "A nursery has 13 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 19500\n(b) Hence find how many are left after 8,650 die.\nAnswer: 10850\n(c) The seedlings left are planted in rows of 50. How many rows are there?",
+        "prompt": "A nursery has 13 trays with 1,500 seedlings in each tray.\n(c) The seedlings left are planted in rows of 50. How many rows are there?",
+        "group": "WHL-7.04/f13-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A nursery has 13 trays with 1,500 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "19500"
+          },
+          {
+            "prompt": "(b) Hence find how many are left after 8,650 die.",
+            "answer": "10850"
+          }
+        ],
         "context": "nursery",
         "answer": "217",
         "accepted": [
@@ -8056,6 +8346,10 @@
       {
         "id": "WHL-7.04/f14-01.1",
         "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) How much energy is left for storage in 24 days? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A solar farm makes 3,000 kWh of energy every day. A village uses 400 kWh of it each day.",
         "context": "solar-farm",
         "answer": "62400",
         "accepted": [
@@ -8105,7 +8399,17 @@
       },
       {
         "id": "WHL-7.04/f14-01.2",
-        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) How much energy is left for storage in 24 days?\nAnswer: 62400\n(b) Hence find how many batteries of 100 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 400 kWh of it each day.\n(b) Hence find how many batteries of 100 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A solar farm makes 3,000 kWh of energy every day. A village uses 400 kWh of it each day.",
+        "earlier": [
+          {
+            "prompt": "(a) How much energy is left for storage in 24 days?",
+            "answer": "62400"
+          }
+        ],
         "context": "solar-farm",
         "answer": "624",
         "accepted": [
@@ -8157,6 +8461,10 @@
       {
         "id": "WHL-7.04/f15-01.1",
         "prompt": "A nursery has 22 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A nursery has 22 trays with 1,500 seedlings in each tray.",
         "context": "nursery",
         "answer": "33000",
         "accepted": [
@@ -8204,7 +8512,17 @@
       },
       {
         "id": "WHL-7.04/f15-01.2",
-        "prompt": "A nursery has 22 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 33000\n(b) Hence find how many are left after 2,880 die.",
+        "prompt": "A nursery has 22 trays with 1,500 seedlings in each tray.\n(b) Hence find how many are left after 2,880 die.",
+        "group": "WHL-7.04/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A nursery has 22 trays with 1,500 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "33000"
+          }
+        ],
         "context": "nursery",
         "answer": "30120",
         "accepted": [
@@ -8256,7 +8574,21 @@
       },
       {
         "id": "WHL-7.04/f15-01.3",
-        "prompt": "A nursery has 22 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 33000\n(b) Hence find how many are left after 2,880 die.\nAnswer: 30120\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
+        "prompt": "A nursery has 22 trays with 1,500 seedlings in each tray.\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
+        "group": "WHL-7.04/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A nursery has 22 trays with 1,500 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "33000"
+          },
+          {
+            "prompt": "(b) Hence find how many are left after 2,880 die.",
+            "answer": "30120"
+          }
+        ],
         "context": "nursery",
         "answer": "502",
         "accepted": [
@@ -8309,6 +8641,10 @@
       {
         "id": "WHL-7.04/f16-01.1",
         "prompt": "A solar farm makes 1,200 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) How much energy is left for storage in 19 days? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A solar farm makes 1,200 kWh of energy every day. A village uses 200 kWh of it each day.",
         "context": "solar-farm",
         "answer": "19000",
         "accepted": [
@@ -8358,7 +8694,17 @@
       },
       {
         "id": "WHL-7.04/f16-01.2",
-        "prompt": "A solar farm makes 1,200 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) How much energy is left for storage in 19 days?\nAnswer: 19000\n(b) Hence find how many batteries of 200 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 1,200 kWh of energy every day. A village uses 200 kWh of it each day.\n(b) Hence find how many batteries of 200 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A solar farm makes 1,200 kWh of energy every day. A village uses 200 kWh of it each day.",
+        "earlier": [
+          {
+            "prompt": "(a) How much energy is left for storage in 19 days?",
+            "answer": "19000"
+          }
+        ],
         "context": "solar-farm",
         "answer": "95",
         "accepted": [
@@ -8410,6 +8756,10 @@
       {
         "id": "WHL-7.04/f17-01.1",
         "prompt": "A nursery has 24 trays with 1,250 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f17-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A nursery has 24 trays with 1,250 seedlings in each tray.",
         "context": "nursery",
         "answer": "30000",
         "accepted": [
@@ -8457,7 +8807,17 @@
       },
       {
         "id": "WHL-7.04/f17-01.2",
-        "prompt": "A nursery has 24 trays with 1,250 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 30000\n(b) Hence find how many are left after 4,500 die.",
+        "prompt": "A nursery has 24 trays with 1,250 seedlings in each tray.\n(b) Hence find how many are left after 4,500 die.",
+        "group": "WHL-7.04/f17-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A nursery has 24 trays with 1,250 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "30000"
+          }
+        ],
         "context": "nursery",
         "answer": "25500",
         "accepted": [
@@ -8509,7 +8869,21 @@
       },
       {
         "id": "WHL-7.04/f17-01.3",
-        "prompt": "A nursery has 24 trays with 1,250 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 30000\n(b) Hence find how many are left after 4,500 die.\nAnswer: 25500\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
+        "prompt": "A nursery has 24 trays with 1,250 seedlings in each tray.\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
+        "group": "WHL-7.04/f17-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A nursery has 24 trays with 1,250 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "30000"
+          },
+          {
+            "prompt": "(b) Hence find how many are left after 4,500 die.",
+            "answer": "25500"
+          }
+        ],
         "context": "nursery",
         "answer": "425",
         "accepted": [
@@ -8562,6 +8936,10 @@
       {
         "id": "WHL-7.04/f18-01.1",
         "prompt": "9 ships arrive at a port and each carries 200 containers.\n(a) How many containers arrive altogether?",
+        "group": "WHL-7.04/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "9 ships arrive at a port and each carries 200 containers.",
         "context": "port",
         "answer": "1800",
         "accepted": [
@@ -8608,7 +8986,17 @@
       },
       {
         "id": "WHL-7.04/f18-01.2",
-        "prompt": "9 ships arrive at a port and each carries 200 containers.\n(a) How many containers arrive altogether?\nAnswer: 1800\n(b) Hence find the number of trucks needed to carry them all if each truck carries 6 containers.",
+        "prompt": "9 ships arrive at a port and each carries 200 containers.\n(b) Hence find the number of trucks needed to carry them all if each truck carries 6 containers.",
+        "group": "WHL-7.04/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "9 ships arrive at a port and each carries 200 containers.",
+        "earlier": [
+          {
+            "prompt": "(a) How many containers arrive altogether?",
+            "answer": "1800"
+          }
+        ],
         "context": "port",
         "answer": "300",
         "accepted": [
@@ -8659,6 +9047,10 @@
       {
         "id": "WHL-7.04/f19-01.1",
         "prompt": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.\n(a) How many passengers does it carry in 20 days?",
+        "group": "WHL-7.04/f19-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.",
         "context": "bus-company",
         "answer": "62000",
         "accepted": [
@@ -8707,7 +9099,17 @@
       },
       {
         "id": "WHL-7.04/f19-01.2",
-        "prompt": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.\n(a) How many passengers does it carry in 20 days?\nAnswer: 62000\n(b) Hence find the money collected in 20 days, in KSh.",
+        "prompt": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.\n(b) Hence find the money collected in 20 days, in KSh.",
+        "group": "WHL-7.04/f19-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.",
+        "earlier": [
+          {
+            "prompt": "(a) How many passengers does it carry in 20 days?",
+            "answer": "62000"
+          }
+        ],
         "context": "bus-company",
         "answer": "6200000",
         "accepted": [
@@ -8758,7 +9160,21 @@
       },
       {
         "id": "WHL-7.04/f19-01.3",
-        "prompt": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.\n(a) How many passengers does it carry in 20 days?\nAnswer: 62000\n(b) Hence find the money collected in 20 days, in KSh.\nAnswer: 6200000\n(c) The money is shared equally among 4 buses. How much does each bus get? (Leave out the commas and units when you type.)",
+        "prompt": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.\n(c) The money is shared equally among 4 buses. How much does each bus get? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f19-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.",
+        "earlier": [
+          {
+            "prompt": "(a) How many passengers does it carry in 20 days?",
+            "answer": "62000"
+          },
+          {
+            "prompt": "(b) Hence find the money collected in 20 days, in KSh.",
+            "answer": "6200000"
+          }
+        ],
         "context": "bus-company",
         "answer": "1550000",
         "accepted": [
@@ -8811,6 +9227,10 @@
       {
         "id": "WHL-7.04/f20-01.1",
         "prompt": "14 ships arrive at a port and each carries 150 containers.\n(a) How many containers arrive altogether?",
+        "group": "WHL-7.04/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "14 ships arrive at a port and each carries 150 containers.",
         "context": "port",
         "answer": "2100",
         "accepted": [
@@ -8857,7 +9277,17 @@
       },
       {
         "id": "WHL-7.04/f20-01.2",
-        "prompt": "14 ships arrive at a port and each carries 150 containers.\n(a) How many containers arrive altogether?\nAnswer: 2100\n(b) Hence find the number of trucks needed to carry them all if each truck carries 4 containers.",
+        "prompt": "14 ships arrive at a port and each carries 150 containers.\n(b) Hence find the number of trucks needed to carry them all if each truck carries 4 containers.",
+        "group": "WHL-7.04/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "14 ships arrive at a port and each carries 150 containers.",
+        "earlier": [
+          {
+            "prompt": "(a) How many containers arrive altogether?",
+            "answer": "2100"
+          }
+        ],
         "context": "port",
         "answer": "525",
         "accepted": [
@@ -8908,6 +9338,10 @@
       {
         "id": "WHL-7.04/f21-01.1",
         "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) How much energy is left for storage in 22 days? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A solar farm makes 3,000 kWh of energy every day. A village uses 300 kWh of it each day.",
         "context": "solar-farm",
         "answer": "59400",
         "accepted": [
@@ -8957,7 +9391,17 @@
       },
       {
         "id": "WHL-7.04/f21-01.2",
-        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 300 kWh of it each day.\n(a) How much energy is left for storage in 22 days?\nAnswer: 59400\n(b) Hence find how many batteries of 120 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 300 kWh of it each day.\n(b) Hence find how many batteries of 120 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A solar farm makes 3,000 kWh of energy every day. A village uses 300 kWh of it each day.",
+        "earlier": [
+          {
+            "prompt": "(a) How much energy is left for storage in 22 days?",
+            "answer": "59400"
+          }
+        ],
         "context": "solar-farm",
         "answer": "495",
         "accepted": [
@@ -9009,6 +9453,10 @@
       {
         "id": "WHL-7.04/f22-01.1",
         "prompt": "A nursery has 20 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f22-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A nursery has 20 trays with 1,500 seedlings in each tray.",
         "context": "nursery",
         "answer": "30000",
         "accepted": [
@@ -9056,7 +9504,17 @@
       },
       {
         "id": "WHL-7.04/f22-01.2",
-        "prompt": "A nursery has 20 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 30000\n(b) Hence find how many are left after 11,280 die.",
+        "prompt": "A nursery has 20 trays with 1,500 seedlings in each tray.\n(b) Hence find how many are left after 11,280 die.",
+        "group": "WHL-7.04/f22-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A nursery has 20 trays with 1,500 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "30000"
+          }
+        ],
         "context": "nursery",
         "answer": "18720",
         "accepted": [
@@ -9108,7 +9566,21 @@
       },
       {
         "id": "WHL-7.04/f22-01.3",
-        "prompt": "A nursery has 20 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 30000\n(b) Hence find how many are left after 11,280 die.\nAnswer: 18720\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
+        "prompt": "A nursery has 20 trays with 1,500 seedlings in each tray.\n(c) The seedlings left are planted in rows of 60. How many rows are there?",
+        "group": "WHL-7.04/f22-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A nursery has 20 trays with 1,500 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "30000"
+          },
+          {
+            "prompt": "(b) Hence find how many are left after 11,280 die.",
+            "answer": "18720"
+          }
+        ],
         "context": "nursery",
         "answer": "312",
         "accepted": [
@@ -9161,6 +9633,10 @@
       {
         "id": "WHL-7.04/f23-01.1",
         "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) How much energy is left for storage in 21 days? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.",
         "context": "solar-farm",
         "answer": "58800",
         "accepted": [
@@ -9210,7 +9686,17 @@
       },
       {
         "id": "WHL-7.04/f23-01.2",
-        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(a) How much energy is left for storage in 21 days?\nAnswer: 58800\n(b) Hence find how many batteries of 60 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "prompt": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.\n(b) Hence find how many batteries of 60 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.",
+        "earlier": [
+          {
+            "prompt": "(a) How much energy is left for storage in 21 days?",
+            "answer": "58800"
+          }
+        ],
         "context": "solar-farm",
         "answer": "980",
         "accepted": [
@@ -9262,6 +9748,10 @@
       {
         "id": "WHL-7.04/f25-01.1",
         "prompt": "A nursery has 34 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f25-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A nursery has 34 trays with 1,500 seedlings in each tray.",
         "context": "nursery",
         "answer": "51000",
         "accepted": [
@@ -9309,7 +9799,17 @@
       },
       {
         "id": "WHL-7.04/f25-01.2",
-        "prompt": "A nursery has 34 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 51000\n(b) Hence find how many are left after 17,050 die.",
+        "prompt": "A nursery has 34 trays with 1,500 seedlings in each tray.\n(b) Hence find how many are left after 17,050 die.",
+        "group": "WHL-7.04/f25-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A nursery has 34 trays with 1,500 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "51000"
+          }
+        ],
         "context": "nursery",
         "answer": "33950",
         "accepted": [
@@ -9361,7 +9861,21 @@
       },
       {
         "id": "WHL-7.04/f25-01.3",
-        "prompt": "A nursery has 34 trays with 1,500 seedlings in each tray.\n(a) How many seedlings are there altogether?\nAnswer: 51000\n(b) Hence find how many are left after 17,050 die.\nAnswer: 33950\n(c) The seedlings left are planted in rows of 50. How many rows are there?",
+        "prompt": "A nursery has 34 trays with 1,500 seedlings in each tray.\n(c) The seedlings left are planted in rows of 50. How many rows are there?",
+        "group": "WHL-7.04/f25-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A nursery has 34 trays with 1,500 seedlings in each tray.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings are there altogether?",
+            "answer": "51000"
+          },
+          {
+            "prompt": "(b) Hence find how many are left after 17,050 die.",
+            "answer": "33950"
+          }
+        ],
         "context": "nursery",
         "answer": "679",
         "accepted": [
@@ -9404,6 +9918,66 @@
           {
             "value": "1697500",
             "mistakeId": "WHL-7.04/m5",
+            "failingStep": "WHL-7.04/s1",
+            "reveals": [
+              "WHL-7.04"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "WHL-7.04/f10-01.1",
+        "prompt": "A solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.\n(a) How much energy is left for storage in 18 days? (Leave out the commas and units when you type.)",
+        "group": "WHL-7.04/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A solar farm makes 1,800 kWh of energy every day. A village uses 400 kWh of it each day.",
+        "context": "solar-farm",
+        "answer": "25200",
+        "accepted": [
+          "25200",
+          "25200.0",
+          "+25200",
+          "25200.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 400 from 1,800 and multiplied by 18: 25,200.",
+          "WHL-7.04/s3": "You did not stop at 32,400 kWh: you took away the village's 400 each day."
+        },
+        "templateId": "WHL-7.04/t-exam-solar",
+        "numbers": [
+          "1",
+          "800",
+          "400",
+          "18"
+        ],
+        "distractors": [
+          {
+            "value": "32400",
+            "mistakeId": "WHL-7.04/m1",
+            "failingStep": "WHL-7.04/s3",
+            "reveals": [
+              "ROOT-long-division"
+            ]
+          },
+          {
+            "value": "39600",
+            "mistakeId": "WHL-7.04/m3",
+            "failingStep": "WHL-7.04/s1",
+            "reveals": [
+              "WHL-7.04"
+            ]
+          },
+          {
+            "value": "1400",
+            "mistakeId": "WHL-7.04/m2",
             "failingStep": "WHL-7.04/s1",
             "reveals": [
               "WHL-7.04"

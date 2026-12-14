@@ -6494,6 +6494,10 @@
       {
         "id": "DEC-8.04/f1-01.1",
         "prompt": "Imagine a till adds up a bill to KSh 129.7505.\n(a) Write the bill to the nearest cent.",
+        "group": "DEC-8.04/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a till adds up a bill to KSh 129.7505.",
         "context": "bill",
         "answer": "129.75",
         "accepted": [
@@ -6546,7 +6550,17 @@
       },
       {
         "id": "DEC-8.04/f1-01.2",
-        "prompt": "Imagine a till adds up a bill to KSh 129.7505.\n(a) Write the bill to the nearest cent.\nAnswer: 129.75\n(b) Hence work out the total for 2 bills.",
+        "prompt": "Imagine a till adds up a bill to KSh 129.7505.\n(b) Hence work out the total for 2 bills.",
+        "group": "DEC-8.04/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a till adds up a bill to KSh 129.7505.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the bill to the nearest cent.",
+            "answer": "129.75"
+          }
+        ],
         "context": "bill",
         "answer": "259.50",
         "accepted": [
@@ -6592,6 +6606,10 @@
       {
         "id": "DEC-8.04/f2-01.1",
         "prompt": "Imagine a shop sells rice at KSh 63.8474 per kg.\n(a) Write the price correct to 2 decimal places.",
+        "group": "DEC-8.04/f2-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 63.8474 per kg.",
         "context": "rice",
         "answer": "63.85",
         "accepted": [
@@ -6645,7 +6663,17 @@
       },
       {
         "id": "DEC-8.04/f2-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 63.8474 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 63.85\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 63.8474 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "group": "DEC-8.04/f2-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 63.8474 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "63.85"
+          }
+        ],
         "context": "rice",
         "answer": "191.55",
         "accepted": [
@@ -6690,7 +6718,21 @@
       },
       {
         "id": "DEC-8.04/f2-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 63.8474 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 63.85\n(b) Hence estimate the cost of 3 kg.\nAnswer: 191.55\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 63.8474 per kg.\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "group": "DEC-8.04/f2-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 63.8474 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "63.85"
+          },
+          {
+            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "answer": "191.55"
+          }
+        ],
         "context": "rice",
         "answer": "190",
         "accepted": [
@@ -6733,6 +6775,10 @@
       {
         "id": "DEC-8.04/f3-01.1",
         "prompt": "The number is 34.4998.\n(a) Round the number to 1 decimal place.",
+        "group": "DEC-8.04/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 34.4998.",
         "context": null,
         "answer": "34.5",
         "accepted": [
@@ -6778,7 +6824,17 @@
       },
       {
         "id": "DEC-8.04/f3-01.2",
-        "prompt": "The number is 34.4998.\n(a) Round the number to 1 decimal place.\nAnswer: 34.5\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 34.4998.\n(b) Hence work out 4 × your answer to (a).",
+        "group": "DEC-8.04/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 34.4998.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to 1 decimal place.",
+            "answer": "34.5"
+          }
+        ],
         "context": null,
         "answer": "138.0",
         "accepted": [
@@ -6816,6 +6872,10 @@
       {
         "id": "DEC-8.04/f4-01.1",
         "prompt": "The number is 95.6644.\n(a) Round the number to 1 decimal place.",
+        "group": "DEC-8.04/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 95.6644.",
         "context": null,
         "answer": "95.7",
         "accepted": [
@@ -6869,7 +6929,17 @@
       },
       {
         "id": "DEC-8.04/f4-01.2",
-        "prompt": "The number is 95.6644.\n(a) Round the number to 1 decimal place.\nAnswer: 95.7\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 95.6644.\n(b) Hence work out 4 × your answer to (a).",
+        "group": "DEC-8.04/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 95.6644.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to 1 decimal place.",
+            "answer": "95.7"
+          }
+        ],
         "context": null,
         "answer": "382.8",
         "accepted": [
@@ -6915,6 +6985,10 @@
       {
         "id": "DEC-8.04/f5-01.1",
         "prompt": "Imagine a shop sells rice at KSh 13.8363 per kg.\n(a) Write the price correct to 2 decimal places.",
+        "group": "DEC-8.04/f5-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 13.8363 per kg.",
         "context": "rice",
         "answer": "13.84",
         "accepted": [
@@ -6968,7 +7042,17 @@
       },
       {
         "id": "DEC-8.04/f5-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 13.8363 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 13.84\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 13.8363 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "group": "DEC-8.04/f5-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 13.8363 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "13.84"
+          }
+        ],
         "context": "rice",
         "answer": "41.52",
         "accepted": [
@@ -7013,7 +7097,21 @@
       },
       {
         "id": "DEC-8.04/f5-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 13.8363 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 13.84\n(b) Hence estimate the cost of 3 kg.\nAnswer: 41.52\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 13.8363 per kg.\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "group": "DEC-8.04/f5-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 13.8363 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "13.84"
+          },
+          {
+            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "answer": "41.52"
+          }
+        ],
         "context": "rice",
         "answer": "40",
         "accepted": [
@@ -7056,6 +7154,10 @@
       {
         "id": "DEC-8.04/f6-01.1",
         "prompt": "The number is 28.4648.\n(a) Round the number to 1 decimal place.",
+        "group": "DEC-8.04/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 28.4648.",
         "context": null,
         "answer": "28.5",
         "accepted": [
@@ -7109,7 +7211,17 @@
       },
       {
         "id": "DEC-8.04/f6-01.2",
-        "prompt": "The number is 28.4648.\n(a) Round the number to 1 decimal place.\nAnswer: 28.5\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 28.4648.\n(b) Hence work out 4 × your answer to (a).",
+        "group": "DEC-8.04/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 28.4648.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to 1 decimal place.",
+            "answer": "28.5"
+          }
+        ],
         "context": null,
         "answer": "114.0",
         "accepted": [
@@ -7155,6 +7267,10 @@
       {
         "id": "DEC-8.04/f7-01.1",
         "prompt": "The number is 43.2884.\n(a) Round the number to 1 decimal place.",
+        "group": "DEC-8.04/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 43.2884.",
         "context": null,
         "answer": "43.3",
         "accepted": [
@@ -7208,7 +7324,17 @@
       },
       {
         "id": "DEC-8.04/f7-01.2",
-        "prompt": "The number is 43.2884.\n(a) Round the number to 1 decimal place.\nAnswer: 43.3\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 43.2884.\n(b) Hence work out 4 × your answer to (a).",
+        "group": "DEC-8.04/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 43.2884.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to 1 decimal place.",
+            "answer": "43.3"
+          }
+        ],
         "context": null,
         "answer": "173.2",
         "accepted": [
@@ -7254,6 +7380,10 @@
       {
         "id": "DEC-8.04/f8-01.1",
         "prompt": "Imagine a shop sells rice at KSh 94.1377 per kg.\n(a) Write the price correct to 2 decimal places.",
+        "group": "DEC-8.04/f8-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 94.1377 per kg.",
         "context": "rice",
         "answer": "94.14",
         "accepted": [
@@ -7307,7 +7437,17 @@
       },
       {
         "id": "DEC-8.04/f8-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 94.1377 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 94.14\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 94.1377 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "group": "DEC-8.04/f8-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 94.1377 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "94.14"
+          }
+        ],
         "context": "rice",
         "answer": "282.42",
         "accepted": [
@@ -7352,7 +7492,21 @@
       },
       {
         "id": "DEC-8.04/f8-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 94.1377 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 94.14\n(b) Hence estimate the cost of 3 kg.\nAnswer: 282.42\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 94.1377 per kg.\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "group": "DEC-8.04/f8-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 94.1377 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "94.14"
+          },
+          {
+            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "answer": "282.42"
+          }
+        ],
         "context": "rice",
         "answer": "280",
         "accepted": [
@@ -7395,6 +7549,10 @@
       {
         "id": "DEC-8.04/f9-01.1",
         "prompt": "Imagine a shop sells rice at KSh 39.0785 per kg.\n(a) Write the price correct to 2 decimal places.",
+        "group": "DEC-8.04/f9-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 39.0785 per kg.",
         "context": "rice",
         "answer": "39.08",
         "accepted": [
@@ -7448,7 +7606,17 @@
       },
       {
         "id": "DEC-8.04/f9-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 39.0785 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 39.08\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 39.0785 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "group": "DEC-8.04/f9-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 39.0785 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "39.08"
+          }
+        ],
         "context": "rice",
         "answer": "117.24",
         "accepted": [
@@ -7493,7 +7661,21 @@
       },
       {
         "id": "DEC-8.04/f9-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 39.0785 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 39.08\n(b) Hence estimate the cost of 3 kg.\nAnswer: 117.24\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 39.0785 per kg.\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "group": "DEC-8.04/f9-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 39.0785 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "39.08"
+          },
+          {
+            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "answer": "117.24"
+          }
+        ],
         "context": "rice",
         "answer": "120",
         "accepted": [
@@ -7544,6 +7726,10 @@
       {
         "id": "DEC-8.04/f10-01.1",
         "prompt": "Imagine a trader's scale shows 20.3976 kg of maize.\n(a) Write the mass to 2 decimal places.",
+        "group": "DEC-8.04/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 20.3976 kg of maize.",
         "context": "market",
         "answer": "20.40",
         "accepted": [
@@ -7597,7 +7783,17 @@
       },
       {
         "id": "DEC-8.04/f10-01.2",
-        "prompt": "Imagine a trader's scale shows 20.3976 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 20.40\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 20.3976 kg of maize.\n(b) Hence work out the mass of 5 such bags.",
+        "group": "DEC-8.04/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 20.3976 kg of maize.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass to 2 decimal places.",
+            "answer": "20.40"
+          }
+        ],
         "context": "market",
         "answer": "102.00",
         "accepted": [
@@ -7643,6 +7839,10 @@
       {
         "id": "DEC-8.04/f11-01.1",
         "prompt": "Imagine a shop sells rice at KSh 98.4764 per kg.\n(a) Write the price correct to 2 decimal places.",
+        "group": "DEC-8.04/f11-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 98.4764 per kg.",
         "context": "rice",
         "answer": "98.48",
         "accepted": [
@@ -7696,7 +7896,17 @@
       },
       {
         "id": "DEC-8.04/f11-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 98.4764 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 98.48\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 98.4764 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "group": "DEC-8.04/f11-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 98.4764 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "98.48"
+          }
+        ],
         "context": "rice",
         "answer": "295.44",
         "accepted": [
@@ -7741,7 +7951,21 @@
       },
       {
         "id": "DEC-8.04/f11-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 98.4764 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 98.48\n(b) Hence estimate the cost of 3 kg.\nAnswer: 295.44\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 98.4764 per kg.\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "group": "DEC-8.04/f11-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 98.4764 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "98.48"
+          },
+          {
+            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "answer": "295.44"
+          }
+        ],
         "context": "rice",
         "answer": "300",
         "accepted": [
@@ -7784,6 +8008,10 @@
       {
         "id": "DEC-8.04/f12-01.1",
         "prompt": "Imagine a trader's scale shows 23.8967 kg of maize.\n(a) Write the mass to 2 decimal places.",
+        "group": "DEC-8.04/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 23.8967 kg of maize.",
         "context": "market",
         "answer": "23.90",
         "accepted": [
@@ -7837,7 +8065,17 @@
       },
       {
         "id": "DEC-8.04/f12-01.2",
-        "prompt": "Imagine a trader's scale shows 23.8967 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 23.90\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 23.8967 kg of maize.\n(b) Hence work out the mass of 5 such bags.",
+        "group": "DEC-8.04/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 23.8967 kg of maize.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass to 2 decimal places.",
+            "answer": "23.90"
+          }
+        ],
         "context": "market",
         "answer": "119.50",
         "accepted": [
@@ -7883,6 +8121,10 @@
       {
         "id": "DEC-8.04/f13-01.1",
         "prompt": "Imagine a trader's scale shows 38.5979 kg of maize.\n(a) Write the mass to 2 decimal places.",
+        "group": "DEC-8.04/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 38.5979 kg of maize.",
         "context": "market",
         "answer": "38.60",
         "accepted": [
@@ -7936,7 +8178,17 @@
       },
       {
         "id": "DEC-8.04/f13-01.2",
-        "prompt": "Imagine a trader's scale shows 38.5979 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 38.60\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 38.5979 kg of maize.\n(b) Hence work out the mass of 5 such bags.",
+        "group": "DEC-8.04/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 38.5979 kg of maize.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass to 2 decimal places.",
+            "answer": "38.60"
+          }
+        ],
         "context": "market",
         "answer": "193.00",
         "accepted": [
@@ -7982,6 +8234,10 @@
       {
         "id": "DEC-8.04/f14-01.1",
         "prompt": "Imagine a trader's scale shows 22.8961 kg of maize.\n(a) Write the mass to 2 decimal places.",
+        "group": "DEC-8.04/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 22.8961 kg of maize.",
         "context": "market",
         "answer": "22.90",
         "accepted": [
@@ -8035,7 +8291,17 @@
       },
       {
         "id": "DEC-8.04/f14-01.2",
-        "prompt": "Imagine a trader's scale shows 22.8961 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 22.90\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 22.8961 kg of maize.\n(b) Hence work out the mass of 5 such bags.",
+        "group": "DEC-8.04/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 22.8961 kg of maize.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass to 2 decimal places.",
+            "answer": "22.90"
+          }
+        ],
         "context": "market",
         "answer": "114.50",
         "accepted": [
@@ -8081,6 +8347,10 @@
       {
         "id": "DEC-8.04/f15-01.1",
         "prompt": "Imagine a till adds up a bill to KSh 868.7217.\n(a) Write the bill to the nearest cent.",
+        "group": "DEC-8.04/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a till adds up a bill to KSh 868.7217.",
         "context": "bill",
         "answer": "868.72",
         "accepted": [
@@ -8133,7 +8403,17 @@
       },
       {
         "id": "DEC-8.04/f15-01.2",
-        "prompt": "Imagine a till adds up a bill to KSh 868.7217.\n(a) Write the bill to the nearest cent.\nAnswer: 868.72\n(b) Hence work out the total for 2 bills.",
+        "prompt": "Imagine a till adds up a bill to KSh 868.7217.\n(b) Hence work out the total for 2 bills.",
+        "group": "DEC-8.04/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a till adds up a bill to KSh 868.7217.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the bill to the nearest cent.",
+            "answer": "868.72"
+          }
+        ],
         "context": "bill",
         "answer": "1737.44",
         "accepted": [
@@ -8179,6 +8459,10 @@
       {
         "id": "DEC-8.04/f16-01.1",
         "prompt": "Imagine a shop sells rice at KSh 17.3572 per kg.\n(a) Write the price correct to 2 decimal places.",
+        "group": "DEC-8.04/f16-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 17.3572 per kg.",
         "context": "rice",
         "answer": "17.36",
         "accepted": [
@@ -8232,7 +8516,17 @@
       },
       {
         "id": "DEC-8.04/f16-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 17.3572 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 17.36\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 17.3572 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "group": "DEC-8.04/f16-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 17.3572 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "17.36"
+          }
+        ],
         "context": "rice",
         "answer": "52.08",
         "accepted": [
@@ -8277,7 +8571,21 @@
       },
       {
         "id": "DEC-8.04/f16-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 17.3572 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 17.36\n(b) Hence estimate the cost of 3 kg.\nAnswer: 52.08\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 17.3572 per kg.\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "group": "DEC-8.04/f16-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 17.3572 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "17.36"
+          },
+          {
+            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "answer": "52.08"
+          }
+        ],
         "context": "rice",
         "answer": "50",
         "accepted": [
@@ -8320,6 +8628,10 @@
       {
         "id": "DEC-8.04/f17-01.1",
         "prompt": "Imagine a trader's scale shows 21.5953 kg of maize.\n(a) Write the mass to 2 decimal places.",
+        "group": "DEC-8.04/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 21.5953 kg of maize.",
         "context": "market",
         "answer": "21.60",
         "accepted": [
@@ -8373,7 +8685,17 @@
       },
       {
         "id": "DEC-8.04/f17-01.2",
-        "prompt": "Imagine a trader's scale shows 21.5953 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 21.60\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 21.5953 kg of maize.\n(b) Hence work out the mass of 5 such bags.",
+        "group": "DEC-8.04/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 21.5953 kg of maize.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass to 2 decimal places.",
+            "answer": "21.60"
+          }
+        ],
         "context": "market",
         "answer": "108.00",
         "accepted": [
@@ -8419,6 +8741,10 @@
       {
         "id": "DEC-8.04/f18-01.1",
         "prompt": "Imagine a till adds up a bill to KSh 551.7733.\n(a) Write the bill to the nearest cent.",
+        "group": "DEC-8.04/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a till adds up a bill to KSh 551.7733.",
         "context": "bill",
         "answer": "551.77",
         "accepted": [
@@ -8471,7 +8797,17 @@
       },
       {
         "id": "DEC-8.04/f18-01.2",
-        "prompt": "Imagine a till adds up a bill to KSh 551.7733.\n(a) Write the bill to the nearest cent.\nAnswer: 551.77\n(b) Hence work out the total for 2 bills.",
+        "prompt": "Imagine a till adds up a bill to KSh 551.7733.\n(b) Hence work out the total for 2 bills.",
+        "group": "DEC-8.04/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a till adds up a bill to KSh 551.7733.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the bill to the nearest cent.",
+            "answer": "551.77"
+          }
+        ],
         "context": "bill",
         "answer": "1103.54",
         "accepted": [
@@ -8517,6 +8853,10 @@
       {
         "id": "DEC-8.04/f19-01.1",
         "prompt": "Imagine a trader's scale shows 32.4978 kg of maize.\n(a) Write the mass to 2 decimal places.",
+        "group": "DEC-8.04/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 32.4978 kg of maize.",
         "context": "market",
         "answer": "32.50",
         "accepted": [
@@ -8570,7 +8910,17 @@
       },
       {
         "id": "DEC-8.04/f19-01.2",
-        "prompt": "Imagine a trader's scale shows 32.4978 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 32.50\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 32.4978 kg of maize.\n(b) Hence work out the mass of 5 such bags.",
+        "group": "DEC-8.04/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 32.4978 kg of maize.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass to 2 decimal places.",
+            "answer": "32.50"
+          }
+        ],
         "context": "market",
         "answer": "162.50",
         "accepted": [
@@ -8616,6 +8966,10 @@
       {
         "id": "DEC-8.04/f20-01.1",
         "prompt": "Imagine a trader's scale shows 38.0968 kg of maize.\n(a) Write the mass to 2 decimal places.",
+        "group": "DEC-8.04/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 38.0968 kg of maize.",
         "context": "market",
         "answer": "38.10",
         "accepted": [
@@ -8669,7 +9023,17 @@
       },
       {
         "id": "DEC-8.04/f20-01.2",
-        "prompt": "Imagine a trader's scale shows 38.0968 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 38.10\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 38.0968 kg of maize.\n(b) Hence work out the mass of 5 such bags.",
+        "group": "DEC-8.04/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 38.0968 kg of maize.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass to 2 decimal places.",
+            "answer": "38.10"
+          }
+        ],
         "context": "market",
         "answer": "190.50",
         "accepted": [
@@ -8715,6 +9079,10 @@
       {
         "id": "DEC-8.04/f21-01.1",
         "prompt": "Imagine a shop sells rice at KSh 72.3476 per kg.\n(a) Write the price correct to 2 decimal places.",
+        "group": "DEC-8.04/f21-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 72.3476 per kg.",
         "context": "rice",
         "answer": "72.35",
         "accepted": [
@@ -8768,7 +9136,17 @@
       },
       {
         "id": "DEC-8.04/f21-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 72.3476 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 72.35\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 72.3476 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "group": "DEC-8.04/f21-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 72.3476 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "72.35"
+          }
+        ],
         "context": "rice",
         "answer": "217.05",
         "accepted": [
@@ -8813,7 +9191,21 @@
       },
       {
         "id": "DEC-8.04/f21-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 72.3476 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 72.35\n(b) Hence estimate the cost of 3 kg.\nAnswer: 217.05\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 72.3476 per kg.\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "group": "DEC-8.04/f21-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 72.3476 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "72.35"
+          },
+          {
+            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "answer": "217.05"
+          }
+        ],
         "context": "rice",
         "answer": "220",
         "accepted": [
@@ -8864,6 +9256,10 @@
       {
         "id": "DEC-8.04/f22-01.1",
         "prompt": "The number is 33.8687.\n(a) Round the number to 1 decimal place.",
+        "group": "DEC-8.04/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 33.8687.",
         "context": null,
         "answer": "33.9",
         "accepted": [
@@ -8917,7 +9313,17 @@
       },
       {
         "id": "DEC-8.04/f22-01.2",
-        "prompt": "The number is 33.8687.\n(a) Round the number to 1 decimal place.\nAnswer: 33.9\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 33.8687.\n(b) Hence work out 4 × your answer to (a).",
+        "group": "DEC-8.04/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 33.8687.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to 1 decimal place.",
+            "answer": "33.9"
+          }
+        ],
         "context": null,
         "answer": "135.6",
         "accepted": [
@@ -8963,6 +9369,10 @@
       {
         "id": "DEC-8.04/f23-01.1",
         "prompt": "Imagine a shop sells rice at KSh 55.7178 per kg.\n(a) Write the price correct to 2 decimal places.",
+        "group": "DEC-8.04/f23-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 55.7178 per kg.",
         "context": "rice",
         "answer": "55.72",
         "accepted": [
@@ -9016,7 +9426,17 @@
       },
       {
         "id": "DEC-8.04/f23-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 55.7178 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 55.72\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 55.7178 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "group": "DEC-8.04/f23-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 55.7178 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "55.72"
+          }
+        ],
         "context": "rice",
         "answer": "167.16",
         "accepted": [
@@ -9061,7 +9481,21 @@
       },
       {
         "id": "DEC-8.04/f23-01.3",
-        "prompt": "Imagine a shop sells rice at KSh 55.7178 per kg.\n(a) Write the price correct to 2 decimal places.\nAnswer: 55.72\n(b) Hence estimate the cost of 3 kg.\nAnswer: 167.16\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "prompt": "Imagine a shop sells rice at KSh 55.7178 per kg.\n(c) Write your answer to (b) to the nearest 10 shillings.",
+        "group": "DEC-8.04/f23-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a shop sells rice at KSh 55.7178 per kg.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the price correct to 2 decimal places.",
+            "answer": "55.72"
+          },
+          {
+            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "answer": "167.16"
+          }
+        ],
         "context": "rice",
         "answer": "170",
         "accepted": [
@@ -9112,6 +9546,10 @@
       {
         "id": "DEC-8.04/f24-01.1",
         "prompt": "The number is 44.7876.\n(a) Round the number to 1 decimal place.",
+        "group": "DEC-8.04/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 44.7876.",
         "context": null,
         "answer": "44.8",
         "accepted": [
@@ -9165,7 +9603,17 @@
       },
       {
         "id": "DEC-8.04/f24-01.2",
-        "prompt": "The number is 44.7876.\n(a) Round the number to 1 decimal place.\nAnswer: 44.8\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 44.7876.\n(b) Hence work out 4 × your answer to (a).",
+        "group": "DEC-8.04/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 44.7876.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to 1 decimal place.",
+            "answer": "44.8"
+          }
+        ],
         "context": null,
         "answer": "179.2",
         "accepted": [
@@ -9211,6 +9659,10 @@
       {
         "id": "DEC-8.04/f25-01.1",
         "prompt": "The number is 15.5773.\n(a) Round the number to 1 decimal place.",
+        "group": "DEC-8.04/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 15.5773.",
         "context": null,
         "answer": "15.6",
         "accepted": [
@@ -9264,7 +9716,17 @@
       },
       {
         "id": "DEC-8.04/f25-01.2",
-        "prompt": "The number is 15.5773.\n(a) Round the number to 1 decimal place.\nAnswer: 15.6\n(b) Hence work out 4 × your answer to (a).",
+        "prompt": "The number is 15.5773.\n(b) Hence work out 4 × your answer to (a).",
+        "group": "DEC-8.04/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 15.5773.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to 1 decimal place.",
+            "answer": "15.6"
+          }
+        ],
         "context": null,
         "answer": "62.4",
         "accepted": [
@@ -9310,6 +9772,10 @@
       {
         "id": "DEC-8.04/f26-01.1",
         "prompt": "Imagine a trader's scale shows 40.8951 kg of maize.\n(a) Write the mass to 2 decimal places.",
+        "group": "DEC-8.04/f26-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 40.8951 kg of maize.",
         "context": "market",
         "answer": "40.90",
         "accepted": [
@@ -9363,7 +9829,17 @@
       },
       {
         "id": "DEC-8.04/f26-01.2",
-        "prompt": "Imagine a trader's scale shows 40.8951 kg of maize.\n(a) Write the mass to 2 decimal places.\nAnswer: 40.90\n(b) Hence work out the mass of 5 such bags.",
+        "prompt": "Imagine a trader's scale shows 40.8951 kg of maize.\n(b) Hence work out the mass of 5 such bags.",
+        "group": "DEC-8.04/f26-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a trader's scale shows 40.8951 kg of maize.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass to 2 decimal places.",
+            "answer": "40.90"
+          }
+        ],
         "context": "market",
         "answer": "204.50",
         "accepted": [
@@ -9407,6 +9883,11 @@
         ]
       }
     ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": []
   },
   "keys": [
     "dot"

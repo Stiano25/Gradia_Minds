@@ -5889,6 +5889,9 @@
       {
         "id": "WHL-7.15/f2-01.1",
         "prompt": "(a) Find the lowest common multiple of 9 and 12.",
+        "group": "WHL-7.15/f2-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "36",
         "accepted": [
@@ -5935,7 +5938,16 @@
       },
       {
         "id": "WHL-7.15/f2-01.2",
-        "prompt": "(a) Find the lowest common multiple of 9 and 12.\nAnswer: 36\n(b) Hence, find the lowest common multiple of 27 and 36.",
+        "prompt": "(b) Hence, find the lowest common multiple of 27 and 36.",
+        "group": "WHL-7.15/f2-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 9 and 12.",
+            "answer": "36"
+          }
+        ],
         "context": null,
         "answer": "108",
         "accepted": [
@@ -5981,6 +5993,9 @@
       {
         "id": "WHL-7.15/f3-01.1",
         "prompt": "(a) Find the lowest common multiple of 10 and 8.",
+        "group": "WHL-7.15/f3-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "40",
         "accepted": [
@@ -6027,7 +6042,16 @@
       },
       {
         "id": "WHL-7.15/f3-01.2",
-        "prompt": "(a) Find the lowest common multiple of 10 and 8.\nAnswer: 40\n(b) Hence, find the lowest common multiple of 50 and 40.",
+        "prompt": "(b) Hence, find the lowest common multiple of 50 and 40.",
+        "group": "WHL-7.15/f3-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 10 and 8.",
+            "answer": "40"
+          }
+        ],
         "context": null,
         "answer": "200",
         "accepted": [
@@ -6121,6 +6145,9 @@
       {
         "id": "WHL-7.15/f5-01.1",
         "prompt": "(a) Find the lowest common multiple of 8 and 6.",
+        "group": "WHL-7.15/f5-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "24",
         "accepted": [
@@ -6167,7 +6194,16 @@
       },
       {
         "id": "WHL-7.15/f5-01.2",
-        "prompt": "(a) Find the lowest common multiple of 8 and 6.\nAnswer: 24\n(b) Hence, find the lowest common multiple of 16 and 12.",
+        "prompt": "(b) Hence, find the lowest common multiple of 16 and 12.",
+        "group": "WHL-7.15/f5-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 8 and 6.",
+            "answer": "24"
+          }
+        ],
         "context": null,
         "answer": "48",
         "accepted": [
@@ -6309,6 +6345,9 @@
       {
         "id": "WHL-7.15/f9-01.1",
         "prompt": "(a) Find the lowest common multiple of 6 and 10.",
+        "group": "WHL-7.15/f9-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "30",
         "accepted": [
@@ -6355,7 +6394,16 @@
       },
       {
         "id": "WHL-7.15/f9-01.2",
-        "prompt": "(a) Find the lowest common multiple of 6 and 10.\nAnswer: 30\n(b) Hence, find the lowest common multiple of 30 and 50.",
+        "prompt": "(b) Hence, find the lowest common multiple of 30 and 50.",
+        "group": "WHL-7.15/f9-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 6 and 10.",
+            "answer": "30"
+          }
+        ],
         "context": null,
         "answer": "150",
         "accepted": [
@@ -6401,6 +6449,9 @@
       {
         "id": "WHL-7.15/f10-01.1",
         "prompt": "(a) Find the lowest common multiple of 10 and 12.",
+        "group": "WHL-7.15/f10-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "60",
         "accepted": [
@@ -6447,7 +6498,16 @@
       },
       {
         "id": "WHL-7.15/f10-01.2",
-        "prompt": "(a) Find the lowest common multiple of 10 and 12.\nAnswer: 60\n(b) Hence, find the lowest common multiple of 30 and 36.",
+        "prompt": "(b) Hence, find the lowest common multiple of 30 and 36.",
+        "group": "WHL-7.15/f10-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 10 and 12.",
+            "answer": "60"
+          }
+        ],
         "context": null,
         "answer": "180",
         "accepted": [
@@ -6492,7 +6552,16 @@
       },
       {
         "id": "WHL-7.15/f15-01.2",
-        "prompt": "(a) Find the lowest common multiple of 8 and 6.\nAnswer: 24\n(b) Hence, find the lowest common multiple of 40 and 30.",
+        "prompt": "(b) Hence, find the lowest common multiple of 40 and 30.",
+        "group": "WHL-7.15/f15-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 8 and 6.",
+            "answer": "24"
+          }
+        ],
         "context": null,
         "answer": "120",
         "accepted": [
@@ -6537,7 +6606,16 @@
       },
       {
         "id": "WHL-7.15/f20-01.2",
-        "prompt": "(a) Find the lowest common multiple of 9 and 12.\nAnswer: 36\n(b) Hence, find the lowest common multiple of 18 and 24.",
+        "prompt": "(b) Hence, find the lowest common multiple of 18 and 24.",
+        "group": "WHL-7.15/f20-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 9 and 12.",
+            "answer": "36"
+          }
+        ],
         "context": null,
         "answer": "72",
         "accepted": [
@@ -6631,6 +6709,9 @@
       {
         "id": "WHL-7.15/f22-01.1",
         "prompt": "(a) Find the lowest common multiple of 8 and 12.",
+        "group": "WHL-7.15/f22-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "24",
         "accepted": [
@@ -6677,7 +6758,16 @@
       },
       {
         "id": "WHL-7.15/f22-01.2",
-        "prompt": "(a) Find the lowest common multiple of 8 and 12.\nAnswer: 24\n(b) Hence, find the lowest common multiple of 40 and 60.",
+        "prompt": "(b) Hence, find the lowest common multiple of 40 and 60.",
+        "group": "WHL-7.15/f22-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 8 and 12.",
+            "answer": "24"
+          }
+        ],
         "context": null,
         "answer": "120",
         "accepted": [
@@ -6722,7 +6812,16 @@
       },
       {
         "id": "WHL-7.15/f23-01.2",
-        "prompt": "(a) Find the lowest common multiple of 10 and 6.\nAnswer: 30\n(b) Hence, find the lowest common multiple of 20 and 12.",
+        "prompt": "(b) Hence, find the lowest common multiple of 20 and 12.",
+        "group": "WHL-7.15/f23-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 10 and 6.",
+            "answer": "30"
+          }
+        ],
         "context": null,
         "answer": "60",
         "accepted": [
@@ -6815,7 +6914,16 @@
       },
       {
         "id": "WHL-7.15/f30-01.2",
-        "prompt": "(a) Find the lowest common multiple of 8 and 12.\nAnswer: 24\n(b) Hence, find the lowest common multiple of 24 and 36.",
+        "prompt": "(b) Hence, find the lowest common multiple of 24 and 36.",
+        "group": "WHL-7.15/f30-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 8 and 12.",
+            "answer": "24"
+          }
+        ],
         "context": null,
         "answer": "72",
         "accepted": [
@@ -6860,7 +6968,16 @@
       },
       {
         "id": "WHL-7.15/f32-01.2",
-        "prompt": "(a) Find the lowest common multiple of 8 and 6.\nAnswer: 24\n(b) Hence, find the lowest common multiple of 24 and 18.",
+        "prompt": "(b) Hence, find the lowest common multiple of 24 and 18.",
+        "group": "WHL-7.15/f32-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 8 and 6.",
+            "answer": "24"
+          }
+        ],
         "context": null,
         "answer": "72",
         "accepted": [
@@ -6906,6 +7023,9 @@
       {
         "id": "WHL-7.15/f34-01.1",
         "prompt": "(a) Find the lowest common multiple of 6 and 9.",
+        "group": "WHL-7.15/f34-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "18",
         "accepted": [
@@ -6952,7 +7072,16 @@
       },
       {
         "id": "WHL-7.15/f34-01.2",
-        "prompt": "(a) Find the lowest common multiple of 6 and 9.\nAnswer: 18\n(b) Hence, find the lowest common multiple of 12 and 18.",
+        "prompt": "(b) Hence, find the lowest common multiple of 12 and 18.",
+        "group": "WHL-7.15/f34-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 6 and 9.",
+            "answer": "18"
+          }
+        ],
         "context": null,
         "answer": "36",
         "accepted": [
@@ -6997,7 +7126,16 @@
       },
       {
         "id": "WHL-7.15/f36-01.2",
-        "prompt": "(a) Find the lowest common multiple of 12 and 10.\nAnswer: 60\n(b) Hence, find the lowest common multiple of 24 and 20.",
+        "prompt": "(b) Hence, find the lowest common multiple of 24 and 20.",
+        "group": "WHL-7.15/f36-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 12 and 10.",
+            "answer": "60"
+          }
+        ],
         "context": null,
         "answer": "120",
         "accepted": [
@@ -7042,7 +7180,16 @@
       },
       {
         "id": "WHL-7.15/f45-01.2",
-        "prompt": "(a) Find the lowest common multiple of 6 and 10.\nAnswer: 30\n(b) Hence, find the lowest common multiple of 18 and 30.",
+        "prompt": "(b) Hence, find the lowest common multiple of 18 and 30.",
+        "group": "WHL-7.15/f45-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 6 and 10.",
+            "answer": "30"
+          }
+        ],
         "context": null,
         "answer": "90",
         "accepted": [
@@ -7087,7 +7234,16 @@
       },
       {
         "id": "WHL-7.15/f53-01.2",
-        "prompt": "(a) Find the lowest common multiple of 8 and 10.\nAnswer: 40\n(b) Hence, find the lowest common multiple of 16 and 20.",
+        "prompt": "(b) Hence, find the lowest common multiple of 16 and 20.",
+        "group": "WHL-7.15/f53-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 8 and 10.",
+            "answer": "40"
+          }
+        ],
         "context": null,
         "answer": "80",
         "accepted": [
@@ -7132,7 +7288,16 @@
       },
       {
         "id": "WHL-7.15/f57-01.2",
-        "prompt": "(a) Find the lowest common multiple of 6 and 9.\nAnswer: 18\n(b) Hence, find the lowest common multiple of 30 and 45.",
+        "prompt": "(b) Hence, find the lowest common multiple of 30 and 45.",
+        "group": "WHL-7.15/f57-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 6 and 9.",
+            "answer": "18"
+          }
+        ],
         "context": null,
         "answer": "90",
         "accepted": [
@@ -7177,7 +7342,16 @@
       },
       {
         "id": "WHL-7.15/f62-01.2",
-        "prompt": "(a) Find the lowest common multiple of 12 and 10.\nAnswer: 60\n(b) Hence, find the lowest common multiple of 60 and 50.",
+        "prompt": "(b) Hence, find the lowest common multiple of 60 and 50.",
+        "group": "WHL-7.15/f62-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 12 and 10.",
+            "answer": "60"
+          }
+        ],
         "context": null,
         "answer": "300",
         "accepted": [
@@ -7222,7 +7396,16 @@
       },
       {
         "id": "WHL-7.15/f65-01.2",
-        "prompt": "(a) Find the lowest common multiple of 9 and 12.\nAnswer: 36\n(b) Hence, find the lowest common multiple of 45 and 60.",
+        "prompt": "(b) Hence, find the lowest common multiple of 45 and 60.",
+        "group": "WHL-7.15/f65-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 9 and 12.",
+            "answer": "36"
+          }
+        ],
         "context": null,
         "answer": "180",
         "accepted": [
@@ -7267,7 +7450,16 @@
       },
       {
         "id": "WHL-7.15/f78-01.2",
-        "prompt": "(a) Find the lowest common multiple of 12 and 8.\nAnswer: 24\n(b) Hence, find the lowest common multiple of 24 and 16.",
+        "prompt": "(b) Hence, find the lowest common multiple of 24 and 16.",
+        "group": "WHL-7.15/f78-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 12 and 8.",
+            "answer": "24"
+          }
+        ],
         "context": null,
         "answer": "48",
         "accepted": [
@@ -7312,7 +7504,16 @@
       },
       {
         "id": "WHL-7.15/f178-01.2",
-        "prompt": "(a) Find the lowest common multiple of 9 and 6.\nAnswer: 18\n(b) Hence, find the lowest common multiple of 27 and 18.",
+        "prompt": "(b) Hence, find the lowest common multiple of 27 and 18.",
+        "group": "WHL-7.15/f178-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the lowest common multiple of 9 and 6.",
+            "answer": "18"
+          }
+        ],
         "context": null,
         "answer": "54",
         "accepted": [
@@ -7351,6 +7552,662 @@
             "failingStep": "WHL-7.15/s2",
             "reveals": [
               "WHL-7.13"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "WHL-7.15/f15-01.1",
+        "prompt": "(a) Find the lowest common multiple of 8 and 6.",
+        "group": "WHL-7.15/f15-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "24",
+        "accepted": [
+          "24",
+          "24.0",
+          "+24",
+          "24.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 8 and 6 is 24."
+        },
+        "templateId": "WHL-7.15/t-exam-hence-scaled",
+        "numbers": [
+          "8",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "48",
+            "mistakeId": "WHL-7.15/m1",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "WHL-7.15/m2",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "32",
+            "mistakeId": "WHL-7.15/m5",
+            "failingStep": "WHL-7.15/s4",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.15/f20-01.1",
+        "prompt": "(a) Find the lowest common multiple of 9 and 12.",
+        "group": "WHL-7.15/f20-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "36",
+        "accepted": [
+          "36",
+          "36.0",
+          "+36",
+          "36.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 9 and 12 is 36."
+        },
+        "templateId": "WHL-7.15/t-exam-hence-scaled",
+        "numbers": [
+          "9",
+          "12"
+        ],
+        "distractors": [
+          {
+            "value": "108",
+            "mistakeId": "WHL-7.15/m1",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "WHL-7.15/m2",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "40",
+            "mistakeId": "WHL-7.15/m5",
+            "failingStep": "WHL-7.15/s4",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.15/f23-01.1",
+        "prompt": "(a) Find the lowest common multiple of 10 and 6.",
+        "group": "WHL-7.15/f23-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "30",
+        "accepted": [
+          "30",
+          "30.0",
+          "+30",
+          "30.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 10 and 6 is 30."
+        },
+        "templateId": "WHL-7.15/t-exam-hence-scaled",
+        "numbers": [
+          "10",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "60",
+            "mistakeId": "WHL-7.15/m1",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "WHL-7.15/m2",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "36",
+            "mistakeId": "WHL-7.15/m5",
+            "failingStep": "WHL-7.15/s4",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.15/f30-01.1",
+        "prompt": "(a) Find the lowest common multiple of 8 and 12.",
+        "group": "WHL-7.15/f30-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "24",
+        "accepted": [
+          "24",
+          "24.0",
+          "+24",
+          "24.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 8 and 12 is 24."
+        },
+        "templateId": "WHL-7.15/t-exam-hence-scaled",
+        "numbers": [
+          "8",
+          "12"
+        ],
+        "distractors": [
+          {
+            "value": "96",
+            "mistakeId": "WHL-7.15/m1",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "WHL-7.15/m2",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "32",
+            "mistakeId": "WHL-7.15/m5",
+            "failingStep": "WHL-7.15/s4",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.15/f32-01.1",
+        "prompt": "(a) Find the lowest common multiple of 8 and 6.",
+        "group": "WHL-7.15/f32-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "24",
+        "accepted": [
+          "24",
+          "24.0",
+          "+24",
+          "24.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 8 and 6 is 24."
+        },
+        "templateId": "WHL-7.15/t-exam-hence-scaled",
+        "numbers": [
+          "8",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "48",
+            "mistakeId": "WHL-7.15/m1",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "WHL-7.15/m2",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "32",
+            "mistakeId": "WHL-7.15/m5",
+            "failingStep": "WHL-7.15/s4",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.15/f36-01.1",
+        "prompt": "(a) Find the lowest common multiple of 12 and 10.",
+        "group": "WHL-7.15/f36-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "60",
+        "accepted": [
+          "60",
+          "60.0",
+          "+60",
+          "60.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 12 and 10 is 60."
+        },
+        "templateId": "WHL-7.15/t-exam-hence-scaled",
+        "numbers": [
+          "12",
+          "10"
+        ],
+        "distractors": [
+          {
+            "value": "120",
+            "mistakeId": "WHL-7.15/m1",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "WHL-7.15/m2",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "72",
+            "mistakeId": "WHL-7.15/m5",
+            "failingStep": "WHL-7.15/s4",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.15/f45-01.1",
+        "prompt": "(a) Find the lowest common multiple of 6 and 10.",
+        "group": "WHL-7.15/f45-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "30",
+        "accepted": [
+          "30",
+          "30.0",
+          "+30",
+          "30.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6 and 10 is 30."
+        },
+        "templateId": "WHL-7.15/t-exam-hence-scaled",
+        "numbers": [
+          "6",
+          "10"
+        ],
+        "distractors": [
+          {
+            "value": "60",
+            "mistakeId": "WHL-7.15/m1",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "WHL-7.15/m2",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "36",
+            "mistakeId": "WHL-7.15/m5",
+            "failingStep": "WHL-7.15/s4",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.15/f53-01.1",
+        "prompt": "(a) Find the lowest common multiple of 8 and 10.",
+        "group": "WHL-7.15/f53-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "40",
+        "accepted": [
+          "40",
+          "40.0",
+          "+40",
+          "40.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 8 and 10 is 40."
+        },
+        "templateId": "WHL-7.15/t-exam-hence-scaled",
+        "numbers": [
+          "8",
+          "10"
+        ],
+        "distractors": [
+          {
+            "value": "80",
+            "mistakeId": "WHL-7.15/m1",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "WHL-7.15/m2",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "48",
+            "mistakeId": "WHL-7.15/m5",
+            "failingStep": "WHL-7.15/s4",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.15/f57-01.1",
+        "prompt": "(a) Find the lowest common multiple of 6 and 9.",
+        "group": "WHL-7.15/f57-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "18",
+        "accepted": [
+          "18",
+          "18.0",
+          "+18",
+          "18.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6 and 9 is 18."
+        },
+        "templateId": "WHL-7.15/t-exam-hence-scaled",
+        "numbers": [
+          "6",
+          "9"
+        ],
+        "distractors": [
+          {
+            "value": "54",
+            "mistakeId": "WHL-7.15/m1",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "WHL-7.15/m2",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "20",
+            "mistakeId": "WHL-7.15/m5",
+            "failingStep": "WHL-7.15/s4",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.15/f62-01.1",
+        "prompt": "(a) Find the lowest common multiple of 12 and 10.",
+        "group": "WHL-7.15/f62-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "60",
+        "accepted": [
+          "60",
+          "60.0",
+          "+60",
+          "60.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 12 and 10 is 60."
+        },
+        "templateId": "WHL-7.15/t-exam-hence-scaled",
+        "numbers": [
+          "12",
+          "10"
+        ],
+        "distractors": [
+          {
+            "value": "120",
+            "mistakeId": "WHL-7.15/m1",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "WHL-7.15/m2",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "72",
+            "mistakeId": "WHL-7.15/m5",
+            "failingStep": "WHL-7.15/s4",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.15/f65-01.1",
+        "prompt": "(a) Find the lowest common multiple of 9 and 12.",
+        "group": "WHL-7.15/f65-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "36",
+        "accepted": [
+          "36",
+          "36.0",
+          "+36",
+          "36.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 9 and 12 is 36."
+        },
+        "templateId": "WHL-7.15/t-exam-hence-scaled",
+        "numbers": [
+          "9",
+          "12"
+        ],
+        "distractors": [
+          {
+            "value": "108",
+            "mistakeId": "WHL-7.15/m1",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "WHL-7.15/m2",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "40",
+            "mistakeId": "WHL-7.15/m5",
+            "failingStep": "WHL-7.15/s4",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.15/f78-01.1",
+        "prompt": "(a) Find the lowest common multiple of 12 and 8.",
+        "group": "WHL-7.15/f78-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "24",
+        "accepted": [
+          "24",
+          "24.0",
+          "+24",
+          "24.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 12 and 8 is 24."
+        },
+        "templateId": "WHL-7.15/t-exam-hence-scaled",
+        "numbers": [
+          "12",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "96",
+            "mistakeId": "WHL-7.15/m1",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "WHL-7.15/m2",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "32",
+            "mistakeId": "WHL-7.15/m5",
+            "failingStep": "WHL-7.15/s4",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.15/f178-01.1",
+        "prompt": "(a) Find the lowest common multiple of 9 and 6.",
+        "group": "WHL-7.15/f178-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "18",
+        "accepted": [
+          "18",
+          "18.0",
+          "+18",
+          "18.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 9 and 6 is 18."
+        },
+        "templateId": "WHL-7.15/t-exam-hence-scaled",
+        "numbers": [
+          "9",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "54",
+            "mistakeId": "WHL-7.15/m1",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "WHL-7.15/m2",
+            "failingStep": "WHL-7.15/s3",
+            "reveals": [
+              "WHL-7.15"
+            ]
+          },
+          {
+            "value": "20",
+            "mistakeId": "WHL-7.15/m5",
+            "failingStep": "WHL-7.15/s4",
+            "reveals": [
+              "WHL-7.15"
             ]
           }
         ]

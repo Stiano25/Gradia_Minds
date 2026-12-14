@@ -6430,6 +6430,10 @@
       {
         "id": "WHL-7.02/f1-01.1",
         "prompt": "Imagine a county budget is KSh forty one million, sixty six thousand and seventeen.\n(a) Write the budget in numerals.",
+        "group": "WHL-7.02/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh forty one million, sixty six thousand and seventeen.",
         "context": "county",
         "answer": "41066017",
         "accepted": [
@@ -6475,7 +6479,17 @@
       },
       {
         "id": "WHL-7.02/f1-01.2",
-        "prompt": "Imagine a county budget is KSh forty one million, sixty six thousand and seventeen.\n(a) Write the budget in numerals.\nAnswer: 41066017\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "prompt": "Imagine a county budget is KSh forty one million, sixty six thousand and seventeen.\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "group": "WHL-7.02/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh forty one million, sixty six thousand and seventeen.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the budget in numerals.",
+            "answer": "41066017"
+          }
+        ],
         "context": "county",
         "answer": "41166017",
         "accepted": [
@@ -6525,6 +6539,10 @@
       {
         "id": "WHL-7.02/f2-01.1",
         "prompt": "The number is 8,054,039.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 8,054,039.",
         "context": null,
         "answer": "54",
         "accepted": [
@@ -6574,7 +6592,17 @@
       },
       {
         "id": "WHL-7.02/f2-01.2",
-        "prompt": "The number is 8,054,039.\n(a) Write the number in the thousands group.\nAnswer: 54\n(b) Hence write the number that is 1,000 more.",
+        "prompt": "The number is 8,054,039.\n(b) Hence write the number that is 1,000 more.",
+        "group": "WHL-7.02/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 8,054,039.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "54"
+          }
+        ],
         "context": null,
         "answer": "8055039",
         "accepted": [
@@ -6627,6 +6655,10 @@
       {
         "id": "WHL-7.02/f3-01.1",
         "prompt": "The number is 5,023,005.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 5,023,005.",
         "context": null,
         "answer": "23",
         "accepted": [
@@ -6676,7 +6708,17 @@
       },
       {
         "id": "WHL-7.02/f3-01.2",
-        "prompt": "The number is 5,023,005.\n(a) Write the number in the thousands group.\nAnswer: 23\n(b) Hence write the number that is 1,000 more.",
+        "prompt": "The number is 5,023,005.\n(b) Hence write the number that is 1,000 more.",
+        "group": "WHL-7.02/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 5,023,005.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "23"
+          }
+        ],
         "context": null,
         "answer": "5024005",
         "accepted": [
@@ -6729,6 +6771,10 @@
       {
         "id": "WHL-7.02/f4-01.1",
         "prompt": "A number is read as four million, twenty three thousand and forty three.\n(a) Write the number in numerals.",
+        "group": "WHL-7.02/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A number is read as four million, twenty three thousand and forty three.",
         "context": null,
         "answer": "4023043",
         "accepted": [
@@ -6774,7 +6820,17 @@
       },
       {
         "id": "WHL-7.02/f4-01.2",
-        "prompt": "A number is read as four million, twenty three thousand and forty three.\n(a) Write the number in numerals.\nAnswer: 4023043\n(b) Hence write, in numerals, the number that is 20,000 more than your answer.",
+        "prompt": "A number is read as four million, twenty three thousand and forty three.\n(b) Hence write, in numerals, the number that is 20,000 more than your answer.",
+        "group": "WHL-7.02/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A number is read as four million, twenty three thousand and forty three.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in numerals.",
+            "answer": "4023043"
+          }
+        ],
         "context": null,
         "answer": "4043043",
         "accepted": [
@@ -6823,7 +6879,17 @@
       },
       {
         "id": "WHL-7.02/f5-01.2",
-        "prompt": "Imagine a county budget is KSh fifty seven million, eighty four thousand and seven.\n(a) Write the budget in numerals.\nAnswer: 57084007\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "prompt": "Imagine a county budget is KSh fifty seven million, eighty four thousand and seven.\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "group": "WHL-7.02/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh fifty seven million, eighty four thousand and seven.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the budget in numerals.",
+            "answer": "57084007"
+          }
+        ],
         "context": "county",
         "answer": "57184007",
         "accepted": [
@@ -6872,7 +6938,17 @@
       },
       {
         "id": "WHL-7.02/f6-01.2",
-        "prompt": "A number is read as eight million, fifty thousand and seventy one.\n(a) Write the number in numerals.\nAnswer: 8050071\n(b) Hence write, in numerals, the number that is 20,000 more than your answer.",
+        "prompt": "A number is read as eight million, fifty thousand and seventy one.\n(b) Hence write, in numerals, the number that is 20,000 more than your answer.",
+        "group": "WHL-7.02/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A number is read as eight million, fifty thousand and seventy one.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in numerals.",
+            "answer": "8050071"
+          }
+        ],
         "context": null,
         "answer": "8070071",
         "accepted": [
@@ -6921,7 +6997,17 @@
       },
       {
         "id": "WHL-7.02/f7-01.2",
-        "prompt": "Imagine a county budget is KSh forty three million, forty seven thousand and fifty.\n(a) Write the budget in numerals.\nAnswer: 43047050\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "prompt": "Imagine a county budget is KSh forty three million, forty seven thousand and fifty.\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "group": "WHL-7.02/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh forty three million, forty seven thousand and fifty.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the budget in numerals.",
+            "answer": "43047050"
+          }
+        ],
         "context": "county",
         "answer": "43147050",
         "accepted": [
@@ -6971,6 +7057,10 @@
       {
         "id": "WHL-7.02/f8-01.1",
         "prompt": "The number is 2,044,035.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f8-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 2,044,035.",
         "context": null,
         "answer": "44",
         "accepted": [
@@ -7020,7 +7110,17 @@
       },
       {
         "id": "WHL-7.02/f8-01.2",
-        "prompt": "The number is 2,044,035.\n(a) Write the number in the thousands group.\nAnswer: 44\n(b) Write the number in the millions group.",
+        "prompt": "The number is 2,044,035.\n(b) Write the number in the millions group.",
+        "group": "WHL-7.02/f8-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 2,044,035.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "44"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -7071,7 +7171,21 @@
       },
       {
         "id": "WHL-7.02/f8-01.3",
-        "prompt": "The number is 2,044,035.\n(a) Write the number in the thousands group.\nAnswer: 44\n(b) Write the number in the millions group.\nAnswer: 2\n(c) Hence find the sum of your two answers.",
+        "prompt": "The number is 2,044,035.\n(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.02/f8-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 2,044,035.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "44"
+          },
+          {
+            "prompt": "(b) Write the number in the millions group.",
+            "answer": "2"
+          }
+        ],
         "context": null,
         "answer": "46",
         "accepted": [
@@ -7123,6 +7237,10 @@
       {
         "id": "WHL-7.02/f9-01.1",
         "prompt": "The number is 7,019,078.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 7,019,078.",
         "context": null,
         "answer": "19",
         "accepted": [
@@ -7172,7 +7290,17 @@
       },
       {
         "id": "WHL-7.02/f9-01.2",
-        "prompt": "The number is 7,019,078.\n(a) Write the number in the thousands group.\nAnswer: 19\n(b) Hence write the number that is 1,000 more.",
+        "prompt": "The number is 7,019,078.\n(b) Hence write the number that is 1,000 more.",
+        "group": "WHL-7.02/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 7,019,078.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "19"
+          }
+        ],
         "context": null,
         "answer": "7020078",
         "accepted": [
@@ -7225,6 +7353,10 @@
       {
         "id": "WHL-7.02/f10-01.1",
         "prompt": "The number is 4,012,044.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 4,012,044.",
         "context": null,
         "answer": "12",
         "accepted": [
@@ -7274,7 +7406,17 @@
       },
       {
         "id": "WHL-7.02/f10-01.2",
-        "prompt": "The number is 4,012,044.\n(a) Write the number in the thousands group.\nAnswer: 12\n(b) Hence write the number that is 1,000 more.",
+        "prompt": "The number is 4,012,044.\n(b) Hence write the number that is 1,000 more.",
+        "group": "WHL-7.02/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 4,012,044.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "12"
+          }
+        ],
         "context": null,
         "answer": "4013044",
         "accepted": [
@@ -7327,6 +7469,10 @@
       {
         "id": "WHL-7.02/f11-01.1",
         "prompt": "The number is 2,031,099.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 2,031,099.",
         "context": null,
         "answer": "31",
         "accepted": [
@@ -7376,7 +7522,17 @@
       },
       {
         "id": "WHL-7.02/f11-01.2",
-        "prompt": "The number is 2,031,099.\n(a) Write the number in the thousands group.\nAnswer: 31\n(b) Hence write the number that is 1,000 more.",
+        "prompt": "The number is 2,031,099.\n(b) Hence write the number that is 1,000 more.",
+        "group": "WHL-7.02/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 2,031,099.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "31"
+          }
+        ],
         "context": null,
         "answer": "2032099",
         "accepted": [
@@ -7429,6 +7585,10 @@
       {
         "id": "WHL-7.02/f12-01.1",
         "prompt": "The number is 1,070,015.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f12-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 1,070,015.",
         "context": null,
         "answer": "70",
         "accepted": [
@@ -7478,7 +7638,17 @@
       },
       {
         "id": "WHL-7.02/f12-01.2",
-        "prompt": "The number is 1,070,015.\n(a) Write the number in the thousands group.\nAnswer: 70\n(b) Write the number in the millions group.",
+        "prompt": "The number is 1,070,015.\n(b) Write the number in the millions group.",
+        "group": "WHL-7.02/f12-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 1,070,015.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "70"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7529,7 +7699,21 @@
       },
       {
         "id": "WHL-7.02/f12-01.3",
-        "prompt": "The number is 1,070,015.\n(a) Write the number in the thousands group.\nAnswer: 70\n(b) Write the number in the millions group.\nAnswer: 1\n(c) Hence find the sum of your two answers.",
+        "prompt": "The number is 1,070,015.\n(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.02/f12-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 1,070,015.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "70"
+          },
+          {
+            "prompt": "(b) Write the number in the millions group.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "71",
         "accepted": [
@@ -7581,6 +7765,10 @@
       {
         "id": "WHL-7.02/f13-01.1",
         "prompt": "The number is 3,063,029.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f13-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 3,063,029.",
         "context": null,
         "answer": "63",
         "accepted": [
@@ -7630,7 +7818,17 @@
       },
       {
         "id": "WHL-7.02/f13-01.2",
-        "prompt": "The number is 3,063,029.\n(a) Write the number in the thousands group.\nAnswer: 63\n(b) Write the number in the millions group.",
+        "prompt": "The number is 3,063,029.\n(b) Write the number in the millions group.",
+        "group": "WHL-7.02/f13-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 3,063,029.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "63"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -7681,7 +7879,21 @@
       },
       {
         "id": "WHL-7.02/f13-01.3",
-        "prompt": "The number is 3,063,029.\n(a) Write the number in the thousands group.\nAnswer: 63\n(b) Write the number in the millions group.\nAnswer: 3\n(c) Hence find the sum of your two answers.",
+        "prompt": "The number is 3,063,029.\n(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.02/f13-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 3,063,029.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "63"
+          },
+          {
+            "prompt": "(b) Write the number in the millions group.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "66",
         "accepted": [
@@ -7732,7 +7944,17 @@
       },
       {
         "id": "WHL-7.02/f14-01.2",
-        "prompt": "Imagine a county budget is KSh thirty one million, eighty four thousand and fifty eight.\n(a) Write the budget in numerals.\nAnswer: 31084058\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "prompt": "Imagine a county budget is KSh thirty one million, eighty four thousand and fifty eight.\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "group": "WHL-7.02/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh thirty one million, eighty four thousand and fifty eight.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the budget in numerals.",
+            "answer": "31084058"
+          }
+        ],
         "context": "county",
         "answer": "31184058",
         "accepted": [
@@ -7782,6 +8004,10 @@
       {
         "id": "WHL-7.02/f15-01.1",
         "prompt": "The number is 2,010,080.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 2,010,080.",
         "context": null,
         "answer": "10",
         "accepted": [
@@ -7831,7 +8057,17 @@
       },
       {
         "id": "WHL-7.02/f15-01.2",
-        "prompt": "The number is 2,010,080.\n(a) Write the number in the thousands group.\nAnswer: 10\n(b) Write the number in the millions group.",
+        "prompt": "The number is 2,010,080.\n(b) Write the number in the millions group.",
+        "group": "WHL-7.02/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 2,010,080.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "10"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -7882,7 +8118,21 @@
       },
       {
         "id": "WHL-7.02/f15-01.3",
-        "prompt": "The number is 2,010,080.\n(a) Write the number in the thousands group.\nAnswer: 10\n(b) Write the number in the millions group.\nAnswer: 2\n(c) Hence find the sum of your two answers.",
+        "prompt": "The number is 2,010,080.\n(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.02/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 2,010,080.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "10"
+          },
+          {
+            "prompt": "(b) Write the number in the millions group.",
+            "answer": "2"
+          }
+        ],
         "context": null,
         "answer": "12",
         "accepted": [
@@ -7933,7 +8183,17 @@
       },
       {
         "id": "WHL-7.02/f16-01.2",
-        "prompt": "Imagine a county budget is KSh thirty seven million, fifty eight thousand and twelve.\n(a) Write the budget in numerals.\nAnswer: 37058012\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "prompt": "Imagine a county budget is KSh thirty seven million, fifty eight thousand and twelve.\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "group": "WHL-7.02/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh thirty seven million, fifty eight thousand and twelve.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the budget in numerals.",
+            "answer": "37058012"
+          }
+        ],
         "context": "county",
         "answer": "37158012",
         "accepted": [
@@ -7982,7 +8242,17 @@
       },
       {
         "id": "WHL-7.02/f17-01.2",
-        "prompt": "Imagine a county budget is KSh sixteen million, twelve thousand and ninety seven.\n(a) Write the budget in numerals.\nAnswer: 16012097\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "prompt": "Imagine a county budget is KSh sixteen million, twelve thousand and ninety seven.\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "group": "WHL-7.02/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh sixteen million, twelve thousand and ninety seven.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the budget in numerals.",
+            "answer": "16012097"
+          }
+        ],
         "context": "county",
         "answer": "16112097",
         "accepted": [
@@ -8032,6 +8302,10 @@
       {
         "id": "WHL-7.02/f18-01.1",
         "prompt": "The number is 6,098,011.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f18-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 6,098,011.",
         "context": null,
         "answer": "98",
         "accepted": [
@@ -8081,7 +8355,17 @@
       },
       {
         "id": "WHL-7.02/f18-01.2",
-        "prompt": "The number is 6,098,011.\n(a) Write the number in the thousands group.\nAnswer: 98\n(b) Write the number in the millions group.",
+        "prompt": "The number is 6,098,011.\n(b) Write the number in the millions group.",
+        "group": "WHL-7.02/f18-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 6,098,011.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "98"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -8132,7 +8416,21 @@
       },
       {
         "id": "WHL-7.02/f18-01.3",
-        "prompt": "The number is 6,098,011.\n(a) Write the number in the thousands group.\nAnswer: 98\n(b) Write the number in the millions group.\nAnswer: 6\n(c) Hence find the sum of your two answers.",
+        "prompt": "The number is 6,098,011.\n(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.02/f18-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 6,098,011.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "98"
+          },
+          {
+            "prompt": "(b) Write the number in the millions group.",
+            "answer": "6"
+          }
+        ],
         "context": null,
         "answer": "104",
         "accepted": [
@@ -8184,6 +8482,10 @@
       {
         "id": "WHL-7.02/f19-01.1",
         "prompt": "The number is 8,026,001.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f19-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 8,026,001.",
         "context": null,
         "answer": "26",
         "accepted": [
@@ -8233,7 +8535,17 @@
       },
       {
         "id": "WHL-7.02/f19-01.2",
-        "prompt": "The number is 8,026,001.\n(a) Write the number in the thousands group.\nAnswer: 26\n(b) Write the number in the millions group.",
+        "prompt": "The number is 8,026,001.\n(b) Write the number in the millions group.",
+        "group": "WHL-7.02/f19-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 8,026,001.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "26"
+          }
+        ],
         "context": null,
         "answer": "8",
         "accepted": [
@@ -8284,7 +8596,21 @@
       },
       {
         "id": "WHL-7.02/f19-01.3",
-        "prompt": "The number is 8,026,001.\n(a) Write the number in the thousands group.\nAnswer: 26\n(b) Write the number in the millions group.\nAnswer: 8\n(c) Hence find the sum of your two answers.",
+        "prompt": "The number is 8,026,001.\n(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.02/f19-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 8,026,001.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "26"
+          },
+          {
+            "prompt": "(b) Write the number in the millions group.",
+            "answer": "8"
+          }
+        ],
         "context": null,
         "answer": "34",
         "accepted": [
@@ -8335,7 +8661,17 @@
       },
       {
         "id": "WHL-7.02/f20-01.2",
-        "prompt": "Imagine a county budget is KSh seventy five million, eighty one thousand and sixty seven.\n(a) Write the budget in numerals.\nAnswer: 75081067\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "prompt": "Imagine a county budget is KSh seventy five million, eighty one thousand and sixty seven.\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "group": "WHL-7.02/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh seventy five million, eighty one thousand and sixty seven.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the budget in numerals.",
+            "answer": "75081067"
+          }
+        ],
         "context": "county",
         "answer": "75181067",
         "accepted": [
@@ -8385,6 +8721,10 @@
       {
         "id": "WHL-7.02/f21-01.1",
         "prompt": "The number is 9,047,079.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 9,047,079.",
         "context": null,
         "answer": "47",
         "accepted": [
@@ -8434,7 +8774,17 @@
       },
       {
         "id": "WHL-7.02/f21-01.2",
-        "prompt": "The number is 9,047,079.\n(a) Write the number in the thousands group.\nAnswer: 47\n(b) Hence write the number that is 1,000 more.",
+        "prompt": "The number is 9,047,079.\n(b) Hence write the number that is 1,000 more.",
+        "group": "WHL-7.02/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 9,047,079.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "47"
+          }
+        ],
         "context": null,
         "answer": "9048079",
         "accepted": [
@@ -8487,6 +8837,10 @@
       {
         "id": "WHL-7.02/f22-01.1",
         "prompt": "The number is 3,096,059.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 3,096,059.",
         "context": null,
         "answer": "96",
         "accepted": [
@@ -8536,7 +8890,17 @@
       },
       {
         "id": "WHL-7.02/f22-01.2",
-        "prompt": "The number is 3,096,059.\n(a) Write the number in the thousands group.\nAnswer: 96\n(b) Hence write the number that is 1,000 more.",
+        "prompt": "The number is 3,096,059.\n(b) Hence write the number that is 1,000 more.",
+        "group": "WHL-7.02/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 3,096,059.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "96"
+          }
+        ],
         "context": null,
         "answer": "3097059",
         "accepted": [
@@ -8588,7 +8952,17 @@
       },
       {
         "id": "WHL-7.02/f23-01.2",
-        "prompt": "A number is read as eight million, forty three thousand and four.\n(a) Write the number in numerals.\nAnswer: 8043004\n(b) Hence write, in numerals, the number that is 20,000 more than your answer.",
+        "prompt": "A number is read as eight million, forty three thousand and four.\n(b) Hence write, in numerals, the number that is 20,000 more than your answer.",
+        "group": "WHL-7.02/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A number is read as eight million, forty three thousand and four.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in numerals.",
+            "answer": "8043004"
+          }
+        ],
         "context": null,
         "answer": "8063004",
         "accepted": [
@@ -8638,6 +9012,10 @@
       {
         "id": "WHL-7.02/f24-01.1",
         "prompt": "The number is 5,090,097.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f24-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 5,090,097.",
         "context": null,
         "answer": "90",
         "accepted": [
@@ -8687,7 +9065,17 @@
       },
       {
         "id": "WHL-7.02/f24-01.2",
-        "prompt": "The number is 5,090,097.\n(a) Write the number in the thousands group.\nAnswer: 90\n(b) Write the number in the millions group.",
+        "prompt": "The number is 5,090,097.\n(b) Write the number in the millions group.",
+        "group": "WHL-7.02/f24-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 5,090,097.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "90"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -8738,7 +9126,21 @@
       },
       {
         "id": "WHL-7.02/f24-01.3",
-        "prompt": "The number is 5,090,097.\n(a) Write the number in the thousands group.\nAnswer: 90\n(b) Write the number in the millions group.\nAnswer: 5\n(c) Hence find the sum of your two answers.",
+        "prompt": "The number is 5,090,097.\n(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.02/f24-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 5,090,097.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "90"
+          },
+          {
+            "prompt": "(b) Write the number in the millions group.",
+            "answer": "5"
+          }
+        ],
         "context": null,
         "answer": "95",
         "accepted": [
@@ -8790,6 +9192,10 @@
       {
         "id": "WHL-7.02/f25-01.1",
         "prompt": "The number is 3,056,003.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f25-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 3,056,003.",
         "context": null,
         "answer": "56",
         "accepted": [
@@ -8839,7 +9245,17 @@
       },
       {
         "id": "WHL-7.02/f25-01.2",
-        "prompt": "The number is 3,056,003.\n(a) Write the number in the thousands group.\nAnswer: 56\n(b) Write the number in the millions group.",
+        "prompt": "The number is 3,056,003.\n(b) Write the number in the millions group.",
+        "group": "WHL-7.02/f25-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 3,056,003.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "56"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -8882,7 +9298,21 @@
       },
       {
         "id": "WHL-7.02/f25-01.3",
-        "prompt": "The number is 3,056,003.\n(a) Write the number in the thousands group.\nAnswer: 56\n(b) Write the number in the millions group.\nAnswer: 3\n(c) Hence find the sum of your two answers.",
+        "prompt": "The number is 3,056,003.\n(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.02/f25-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 3,056,003.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "56"
+          },
+          {
+            "prompt": "(b) Write the number in the millions group.",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "59",
         "accepted": [
@@ -8934,6 +9364,10 @@
       {
         "id": "WHL-7.02/f26-01.1",
         "prompt": "The number is 8,047,035.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f26-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 8,047,035.",
         "context": null,
         "answer": "47",
         "accepted": [
@@ -8983,7 +9417,17 @@
       },
       {
         "id": "WHL-7.02/f26-01.2",
-        "prompt": "The number is 8,047,035.\n(a) Write the number in the thousands group.\nAnswer: 47\n(b) Write the number in the millions group.",
+        "prompt": "The number is 8,047,035.\n(b) Write the number in the millions group.",
+        "group": "WHL-7.02/f26-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 8,047,035.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "47"
+          }
+        ],
         "context": null,
         "answer": "8",
         "accepted": [
@@ -9034,7 +9478,21 @@
       },
       {
         "id": "WHL-7.02/f26-01.3",
-        "prompt": "The number is 8,047,035.\n(a) Write the number in the thousands group.\nAnswer: 47\n(b) Write the number in the millions group.\nAnswer: 8\n(c) Hence find the sum of your two answers.",
+        "prompt": "The number is 8,047,035.\n(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.02/f26-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 8,047,035.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "47"
+          },
+          {
+            "prompt": "(b) Write the number in the millions group.",
+            "answer": "8"
+          }
+        ],
         "context": null,
         "answer": "55",
         "accepted": [
@@ -9086,6 +9544,10 @@
       {
         "id": "WHL-7.02/f27-01.1",
         "prompt": "The number is 9,011,094.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f27-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The number is 9,011,094.",
         "context": null,
         "answer": "11",
         "accepted": [
@@ -9135,7 +9597,17 @@
       },
       {
         "id": "WHL-7.02/f27-01.2",
-        "prompt": "The number is 9,011,094.\n(a) Write the number in the thousands group.\nAnswer: 11\n(b) Write the number in the millions group.",
+        "prompt": "The number is 9,011,094.\n(b) Write the number in the millions group.",
+        "group": "WHL-7.02/f27-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The number is 9,011,094.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "11"
+          }
+        ],
         "context": null,
         "answer": "9",
         "accepted": [
@@ -9186,7 +9658,21 @@
       },
       {
         "id": "WHL-7.02/f27-01.3",
-        "prompt": "The number is 9,011,094.\n(a) Write the number in the thousands group.\nAnswer: 11\n(b) Write the number in the millions group.\nAnswer: 9\n(c) Hence find the sum of your two answers.",
+        "prompt": "The number is 9,011,094.\n(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.02/f27-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The number is 9,011,094.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "11"
+          },
+          {
+            "prompt": "(b) Write the number in the millions group.",
+            "answer": "9"
+          }
+        ],
         "context": null,
         "answer": "20",
         "accepted": [
@@ -9237,7 +9723,17 @@
       },
       {
         "id": "WHL-7.02/f28-01.2",
-        "prompt": "A number is read as two million, sixty eight thousand and seventy four.\n(a) Write the number in numerals.\nAnswer: 2068074\n(b) Hence write, in numerals, the number that is 20,000 more than your answer.",
+        "prompt": "A number is read as two million, sixty eight thousand and seventy four.\n(b) Hence write, in numerals, the number that is 20,000 more than your answer.",
+        "group": "WHL-7.02/f28-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A number is read as two million, sixty eight thousand and seventy four.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in numerals.",
+            "answer": "2068074"
+          }
+        ],
         "context": null,
         "answer": "2088074",
         "accepted": [
@@ -9287,6 +9783,10 @@
       {
         "id": "WHL-7.02/f29-01.1",
         "prompt": "The number is 5,065,090.\n(a) Write the number in the thousands group.",
+        "group": "WHL-7.02/f29-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 5,065,090.",
         "context": null,
         "answer": "65",
         "accepted": [
@@ -9336,7 +9836,17 @@
       },
       {
         "id": "WHL-7.02/f29-01.2",
-        "prompt": "The number is 5,065,090.\n(a) Write the number in the thousands group.\nAnswer: 65\n(b) Hence write the number that is 1,000 more.",
+        "prompt": "The number is 5,065,090.\n(b) Hence write the number that is 1,000 more.",
+        "group": "WHL-7.02/f29-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 5,065,090.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number in the thousands group.",
+            "answer": "65"
+          }
+        ],
         "context": null,
         "answer": "5066090",
         "accepted": [
@@ -9388,7 +9898,17 @@
       },
       {
         "id": "WHL-7.02/f30-01.2",
-        "prompt": "Imagine a county budget is KSh thirty six million, sixty three thousand and nineteen.\n(a) Write the budget in numerals.\nAnswer: 36063019\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "prompt": "Imagine a county budget is KSh thirty six million, sixty three thousand and nineteen.\n(b) Hence write, in numerals, the budget 100,000 shillings more.",
+        "group": "WHL-7.02/f30-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh thirty six million, sixty three thousand and nineteen.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the budget in numerals.",
+            "answer": "36063019"
+          }
+        ],
         "context": "county",
         "answer": "36163019",
         "accepted": [
@@ -9431,6 +9951,512 @@
             "failingStep": "WHL-7.02/s2",
             "reveals": [
               "WHL-7.01"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "WHL-7.02/f5-01.1",
+        "prompt": "Imagine a county budget is KSh fifty seven million, eighty four thousand and seven.\n(a) Write the budget in numerals.",
+        "group": "WHL-7.02/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh fifty seven million, eighty four thousand and seven.",
+        "context": "county",
+        "answer": "57084007",
+        "accepted": [
+          "57084007",
+          "57084007.0",
+          "+57084007",
+          "57084007.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.02/s1": "You kept the thousand separate: eighty four thousand is 84,000.",
+          "WHL-7.02/s2": "You wrote every group with three digits: 57 | 084 | 007.",
+          "WHL-7.02/s3": "You joined the three groups in order: 57,084,007."
+        },
+        "templateId": "WHL-7.02/t-exam-county",
+        "numbers": [],
+        "distractors": [
+          {
+            "value": "57000091",
+            "mistakeId": "WHL-7.02/m3",
+            "failingStep": "WHL-7.02/s1",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          },
+          {
+            "value": "57840007",
+            "mistakeId": "WHL-7.02/m2",
+            "failingStep": "WHL-7.02/s2",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "57084070",
+            "mistakeId": "WHL-7.02/m4",
+            "failingStep": "WHL-7.02/s3",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.02/f6-01.1",
+        "prompt": "A number is read as eight million, fifty thousand and seventy one.\n(a) Write the number in numerals.",
+        "group": "WHL-7.02/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A number is read as eight million, fifty thousand and seventy one.",
+        "context": null,
+        "answer": "8050071",
+        "accepted": [
+          "8050071",
+          "8050071.0",
+          "+8050071",
+          "8050071.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.02/s1": "You kept the thousand separate: fifty thousand is 50,000.",
+          "WHL-7.02/s2": "You wrote every group with three digits: 8 | 050 | 071.",
+          "WHL-7.02/s3": "You joined the three groups in order: 8,050,071."
+        },
+        "templateId": "WHL-7.02/t-exam-numerals",
+        "numbers": [],
+        "distractors": [
+          {
+            "value": "8500071",
+            "mistakeId": "WHL-7.02/m2",
+            "failingStep": "WHL-7.02/s2",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "850071",
+            "mistakeId": "WHL-7.02/m1",
+            "failingStep": "WHL-7.02/s2",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "8000121",
+            "mistakeId": "WHL-7.02/m3",
+            "failingStep": "WHL-7.02/s1",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.02/f7-01.1",
+        "prompt": "Imagine a county budget is KSh forty three million, forty seven thousand and fifty.\n(a) Write the budget in numerals.",
+        "group": "WHL-7.02/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh forty three million, forty seven thousand and fifty.",
+        "context": "county",
+        "answer": "43047050",
+        "accepted": [
+          "43047050",
+          "43047050.0",
+          "+43047050",
+          "43047050.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.02/s1": "You kept the thousand separate: forty seven thousand is 47,000.",
+          "WHL-7.02/s2": "You wrote every group with three digits: 43 | 047 | 050.",
+          "WHL-7.02/s3": "You joined the three groups in order: 43,047,050."
+        },
+        "templateId": "WHL-7.02/t-exam-county",
+        "numbers": [],
+        "distractors": [
+          {
+            "value": "43000097",
+            "mistakeId": "WHL-7.02/m3",
+            "failingStep": "WHL-7.02/s1",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          },
+          {
+            "value": "43470050",
+            "mistakeId": "WHL-7.02/m2",
+            "failingStep": "WHL-7.02/s2",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "43047500",
+            "mistakeId": "WHL-7.02/m4",
+            "failingStep": "WHL-7.02/s3",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.02/f14-01.1",
+        "prompt": "Imagine a county budget is KSh thirty one million, eighty four thousand and fifty eight.\n(a) Write the budget in numerals.",
+        "group": "WHL-7.02/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh thirty one million, eighty four thousand and fifty eight.",
+        "context": "county",
+        "answer": "31084058",
+        "accepted": [
+          "31084058",
+          "31084058.0",
+          "+31084058",
+          "31084058.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.02/s1": "You kept the thousand separate: eighty four thousand is 84,000.",
+          "WHL-7.02/s2": "You wrote every group with three digits: 31 | 084 | 058.",
+          "WHL-7.02/s3": "You joined the three groups in order: 31,084,058."
+        },
+        "templateId": "WHL-7.02/t-exam-county",
+        "numbers": [],
+        "distractors": [
+          {
+            "value": "31000142",
+            "mistakeId": "WHL-7.02/m3",
+            "failingStep": "WHL-7.02/s1",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          },
+          {
+            "value": "31840058",
+            "mistakeId": "WHL-7.02/m2",
+            "failingStep": "WHL-7.02/s2",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "31084580",
+            "mistakeId": "WHL-7.02/m4",
+            "failingStep": "WHL-7.02/s3",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.02/f16-01.1",
+        "prompt": "Imagine a county budget is KSh thirty seven million, fifty eight thousand and twelve.\n(a) Write the budget in numerals.",
+        "group": "WHL-7.02/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh thirty seven million, fifty eight thousand and twelve.",
+        "context": "county",
+        "answer": "37058012",
+        "accepted": [
+          "37058012",
+          "37058012.0",
+          "+37058012",
+          "37058012.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.02/s1": "You kept the thousand separate: fifty eight thousand is 58,000.",
+          "WHL-7.02/s2": "You wrote every group with three digits: 37 | 058 | 012.",
+          "WHL-7.02/s3": "You joined the three groups in order: 37,058,012."
+        },
+        "templateId": "WHL-7.02/t-exam-county",
+        "numbers": [],
+        "distractors": [
+          {
+            "value": "37000070",
+            "mistakeId": "WHL-7.02/m3",
+            "failingStep": "WHL-7.02/s1",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          },
+          {
+            "value": "37580012",
+            "mistakeId": "WHL-7.02/m2",
+            "failingStep": "WHL-7.02/s2",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "37058120",
+            "mistakeId": "WHL-7.02/m4",
+            "failingStep": "WHL-7.02/s3",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.02/f17-01.1",
+        "prompt": "Imagine a county budget is KSh sixteen million, twelve thousand and ninety seven.\n(a) Write the budget in numerals.",
+        "group": "WHL-7.02/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh sixteen million, twelve thousand and ninety seven.",
+        "context": "county",
+        "answer": "16012097",
+        "accepted": [
+          "16012097",
+          "16012097.0",
+          "+16012097",
+          "16012097.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.02/s1": "You kept the thousand separate: twelve thousand is 12,000.",
+          "WHL-7.02/s2": "You wrote every group with three digits: 16 | 012 | 097.",
+          "WHL-7.02/s3": "You joined the three groups in order: 16,012,097."
+        },
+        "templateId": "WHL-7.02/t-exam-county",
+        "numbers": [],
+        "distractors": [
+          {
+            "value": "16000109",
+            "mistakeId": "WHL-7.02/m3",
+            "failingStep": "WHL-7.02/s1",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          },
+          {
+            "value": "16120097",
+            "mistakeId": "WHL-7.02/m2",
+            "failingStep": "WHL-7.02/s2",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "16012970",
+            "mistakeId": "WHL-7.02/m4",
+            "failingStep": "WHL-7.02/s3",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.02/f20-01.1",
+        "prompt": "Imagine a county budget is KSh seventy five million, eighty one thousand and sixty seven.\n(a) Write the budget in numerals.",
+        "group": "WHL-7.02/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh seventy five million, eighty one thousand and sixty seven.",
+        "context": "county",
+        "answer": "75081067",
+        "accepted": [
+          "75081067",
+          "75081067.0",
+          "+75081067",
+          "75081067.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.02/s1": "You kept the thousand separate: eighty one thousand is 81,000.",
+          "WHL-7.02/s2": "You wrote every group with three digits: 75 | 081 | 067.",
+          "WHL-7.02/s3": "You joined the three groups in order: 75,081,067."
+        },
+        "templateId": "WHL-7.02/t-exam-county",
+        "numbers": [],
+        "distractors": [
+          {
+            "value": "75000148",
+            "mistakeId": "WHL-7.02/m3",
+            "failingStep": "WHL-7.02/s1",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          },
+          {
+            "value": "75810067",
+            "mistakeId": "WHL-7.02/m2",
+            "failingStep": "WHL-7.02/s2",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "75081670",
+            "mistakeId": "WHL-7.02/m4",
+            "failingStep": "WHL-7.02/s3",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.02/f23-01.1",
+        "prompt": "A number is read as eight million, forty three thousand and four.\n(a) Write the number in numerals.",
+        "group": "WHL-7.02/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A number is read as eight million, forty three thousand and four.",
+        "context": null,
+        "answer": "8043004",
+        "accepted": [
+          "8043004",
+          "8043004.0",
+          "+8043004",
+          "8043004.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.02/s1": "You kept the thousand separate: forty three thousand is 43,000.",
+          "WHL-7.02/s2": "You wrote every group with three digits: 8 | 043 | 004.",
+          "WHL-7.02/s3": "You joined the three groups in order: 8,043,004."
+        },
+        "templateId": "WHL-7.02/t-exam-numerals",
+        "numbers": [],
+        "distractors": [
+          {
+            "value": "8430004",
+            "mistakeId": "WHL-7.02/m2",
+            "failingStep": "WHL-7.02/s2",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "843004",
+            "mistakeId": "WHL-7.02/m1",
+            "failingStep": "WHL-7.02/s2",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "8000047",
+            "mistakeId": "WHL-7.02/m3",
+            "failingStep": "WHL-7.02/s1",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.02/f28-01.1",
+        "prompt": "A number is read as two million, sixty eight thousand and seventy four.\n(a) Write the number in numerals.",
+        "group": "WHL-7.02/f28-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A number is read as two million, sixty eight thousand and seventy four.",
+        "context": null,
+        "answer": "2068074",
+        "accepted": [
+          "2068074",
+          "2068074.0",
+          "+2068074",
+          "2068074.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.02/s1": "You kept the thousand separate: sixty eight thousand is 68,000.",
+          "WHL-7.02/s2": "You wrote every group with three digits: 2 | 068 | 074.",
+          "WHL-7.02/s3": "You joined the three groups in order: 2,068,074."
+        },
+        "templateId": "WHL-7.02/t-exam-numerals",
+        "numbers": [],
+        "distractors": [
+          {
+            "value": "2680074",
+            "mistakeId": "WHL-7.02/m2",
+            "failingStep": "WHL-7.02/s2",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "268074",
+            "mistakeId": "WHL-7.02/m1",
+            "failingStep": "WHL-7.02/s2",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "2000142",
+            "mistakeId": "WHL-7.02/m3",
+            "failingStep": "WHL-7.02/s1",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.02/f30-01.1",
+        "prompt": "Imagine a county budget is KSh thirty six million, sixty three thousand and nineteen.\n(a) Write the budget in numerals.",
+        "group": "WHL-7.02/f30-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county budget is KSh thirty six million, sixty three thousand and nineteen.",
+        "context": "county",
+        "answer": "36063019",
+        "accepted": [
+          "36063019",
+          "36063019.0",
+          "+36063019",
+          "36063019.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.02/s1": "You kept the thousand separate: sixty three thousand is 63,000.",
+          "WHL-7.02/s2": "You wrote every group with three digits: 36 | 063 | 019.",
+          "WHL-7.02/s3": "You joined the three groups in order: 36,063,019."
+        },
+        "templateId": "WHL-7.02/t-exam-county",
+        "numbers": [],
+        "distractors": [
+          {
+            "value": "36000082",
+            "mistakeId": "WHL-7.02/m3",
+            "failingStep": "WHL-7.02/s1",
+            "reveals": [
+              "WHL-7.02"
+            ]
+          },
+          {
+            "value": "36630019",
+            "mistakeId": "WHL-7.02/m2",
+            "failingStep": "WHL-7.02/s2",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "36063190",
+            "mistakeId": "WHL-7.02/m4",
+            "failingStep": "WHL-7.02/s3",
+            "reveals": [
+              "WHL-7.02"
             ]
           }
         ]

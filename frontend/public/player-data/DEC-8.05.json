@@ -6539,6 +6539,10 @@
       {
         "id": "DEC-8.05/f1-01.1",
         "prompt": "Imagine a sample has a mass of 0.003905 g.\n(a) Write the mass correct to 3 significant figures.",
+        "group": "DEC-8.05/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.003905 g.",
         "context": "lab",
         "answer": "0.00391",
         "accepted": [
@@ -6591,7 +6595,17 @@
       },
       {
         "id": "DEC-8.05/f1-01.2",
-        "prompt": "Imagine a sample has a mass of 0.003905 g.\n(a) Write the mass correct to 3 significant figures.\nAnswer: 0.00391\n(b) Hence work out the mass of 4 such samples.",
+        "prompt": "Imagine a sample has a mass of 0.003905 g.\n(b) Hence work out the mass of 4 such samples.",
+        "group": "DEC-8.05/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.003905 g.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass correct to 3 significant figures.",
+            "answer": "0.00391"
+          }
+        ],
         "context": "lab",
         "answer": "0.01564",
         "accepted": [
@@ -6636,6 +6650,10 @@
       {
         "id": "DEC-8.05/f2-01.1",
         "prompt": "Imagine a sample has a mass of 0.009007 g.\n(a) Write the mass correct to 3 significant figures.",
+        "group": "DEC-8.05/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.009007 g.",
         "context": "lab",
         "answer": "0.00901",
         "accepted": [
@@ -6688,7 +6706,17 @@
       },
       {
         "id": "DEC-8.05/f2-01.2",
-        "prompt": "Imagine a sample has a mass of 0.009007 g.\n(a) Write the mass correct to 3 significant figures.\nAnswer: 0.00901\n(b) Hence work out the mass of 4 such samples.",
+        "prompt": "Imagine a sample has a mass of 0.009007 g.\n(b) Hence work out the mass of 4 such samples.",
+        "group": "DEC-8.05/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.009007 g.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass correct to 3 significant figures.",
+            "answer": "0.00901"
+          }
+        ],
         "context": "lab",
         "answer": "0.03604",
         "accepted": [
@@ -6733,6 +6761,10 @@
       {
         "id": "DEC-8.05/f3-01.1",
         "prompt": "Imagine a sample has a mass of 0.008109 g.\n(a) Write the mass correct to 3 significant figures.",
+        "group": "DEC-8.05/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.008109 g.",
         "context": "lab",
         "answer": "0.00811",
         "accepted": [
@@ -6785,7 +6817,17 @@
       },
       {
         "id": "DEC-8.05/f3-01.2",
-        "prompt": "Imagine a sample has a mass of 0.008109 g.\n(a) Write the mass correct to 3 significant figures.\nAnswer: 0.00811\n(b) Hence work out the mass of 4 such samples.",
+        "prompt": "Imagine a sample has a mass of 0.008109 g.\n(b) Hence work out the mass of 4 such samples.",
+        "group": "DEC-8.05/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.008109 g.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass correct to 3 significant figures.",
+            "answer": "0.00811"
+          }
+        ],
         "context": "lab",
         "answer": "0.03244",
         "accepted": [
@@ -6830,6 +6872,10 @@
       {
         "id": "DEC-8.05/f4-01.1",
         "prompt": "The number is 73480.\n(a) Write the number correct to 2 significant figures.",
+        "group": "DEC-8.05/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 73480.",
         "context": null,
         "answer": "73000",
         "accepted": [
@@ -6883,7 +6929,17 @@
       },
       {
         "id": "DEC-8.05/f4-01.2",
-        "prompt": "The number is 73480.\n(a) Write the number correct to 2 significant figures.\nAnswer: 73000\n(b) Write the same number correct to 3 significant figures.",
+        "prompt": "The number is 73480.\n(b) Write the same number correct to 3 significant figures.",
+        "group": "DEC-8.05/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 73480.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number correct to 2 significant figures.",
+            "answer": "73000"
+          }
+        ],
         "context": null,
         "answer": "73500",
         "accepted": [
@@ -6939,6 +6995,10 @@
       {
         "id": "DEC-8.05/f5-01.1",
         "prompt": "Imagine a rectangle measures 9.0884 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.",
+        "group": "DEC-8.05/f5-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 9.0884 cm by 2 cm.",
         "context": "rectangle",
         "answer": "9.09",
         "accepted": [
@@ -6993,7 +7053,17 @@
       },
       {
         "id": "DEC-8.05/f5-01.2",
-        "prompt": "Imagine a rectangle measures 9.0884 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.\nAnswer: 9.09\n(b) Hence work out the area of the rectangle.",
+        "prompt": "Imagine a rectangle measures 9.0884 cm by 2 cm.\n(b) Hence work out the area of the rectangle.",
+        "group": "DEC-8.05/f5-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 9.0884 cm by 2 cm.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the length correct to 3 significant figures.",
+            "answer": "9.09"
+          }
+        ],
         "context": "rectangle",
         "answer": "18.18",
         "accepted": [
@@ -7038,7 +7108,21 @@
       },
       {
         "id": "DEC-8.05/f5-01.3",
-        "prompt": "Imagine a rectangle measures 9.0884 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.\nAnswer: 9.09\n(b) Hence work out the area of the rectangle.\nAnswer: 18.18\n(c) Write your answer to (b) correct to 2 significant figures.",
+        "prompt": "Imagine a rectangle measures 9.0884 cm by 2 cm.\n(c) Write your answer to (b) correct to 2 significant figures.",
+        "group": "DEC-8.05/f5-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 9.0884 cm by 2 cm.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the length correct to 3 significant figures.",
+            "answer": "9.09"
+          },
+          {
+            "prompt": "(b) Hence work out the area of the rectangle.",
+            "answer": "18.18"
+          }
+        ],
         "context": "rectangle",
         "answer": "18",
         "accepted": [
@@ -7088,6 +7172,10 @@
       {
         "id": "DEC-8.05/f6-01.1",
         "prompt": "The number is 83124.\n(a) Write the number correct to 2 significant figures.",
+        "group": "DEC-8.05/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 83124.",
         "context": null,
         "answer": "83000",
         "accepted": [
@@ -7141,7 +7229,17 @@
       },
       {
         "id": "DEC-8.05/f6-01.2",
-        "prompt": "The number is 83124.\n(a) Write the number correct to 2 significant figures.\nAnswer: 83000\n(b) Write the same number correct to 3 significant figures.",
+        "prompt": "The number is 83124.\n(b) Write the same number correct to 3 significant figures.",
+        "group": "DEC-8.05/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 83124.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number correct to 2 significant figures.",
+            "answer": "83000"
+          }
+        ],
         "context": null,
         "answer": "83100",
         "accepted": [
@@ -7197,6 +7295,10 @@
       {
         "id": "DEC-8.05/f7-01.1",
         "prompt": "Imagine a sample has a mass of 0.005048 g.\n(a) Write the mass correct to 3 significant figures.",
+        "group": "DEC-8.05/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.005048 g.",
         "context": "lab",
         "answer": "0.00505",
         "accepted": [
@@ -7249,7 +7351,17 @@
       },
       {
         "id": "DEC-8.05/f7-01.2",
-        "prompt": "Imagine a sample has a mass of 0.005048 g.\n(a) Write the mass correct to 3 significant figures.\nAnswer: 0.00505\n(b) Hence work out the mass of 4 such samples.",
+        "prompt": "Imagine a sample has a mass of 0.005048 g.\n(b) Hence work out the mass of 4 such samples.",
+        "group": "DEC-8.05/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.005048 g.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass correct to 3 significant figures.",
+            "answer": "0.00505"
+          }
+        ],
         "context": "lab",
         "answer": "0.02020",
         "accepted": [
@@ -7294,6 +7406,10 @@
       {
         "id": "DEC-8.05/f8-01.1",
         "prompt": "The number is 41117.\n(a) Write the number correct to 2 significant figures.",
+        "group": "DEC-8.05/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 41117.",
         "context": null,
         "answer": "41000",
         "accepted": [
@@ -7347,7 +7463,17 @@
       },
       {
         "id": "DEC-8.05/f8-01.2",
-        "prompt": "The number is 41117.\n(a) Write the number correct to 2 significant figures.\nAnswer: 41000\n(b) Write the same number correct to 3 significant figures.",
+        "prompt": "The number is 41117.\n(b) Write the same number correct to 3 significant figures.",
+        "group": "DEC-8.05/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 41117.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number correct to 2 significant figures.",
+            "answer": "41000"
+          }
+        ],
         "context": null,
         "answer": "41100",
         "accepted": [
@@ -7403,6 +7529,10 @@
       {
         "id": "DEC-8.05/f9-01.1",
         "prompt": "Imagine a sample has a mass of 0.001189 g.\n(a) Write the mass correct to 3 significant figures.",
+        "group": "DEC-8.05/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.001189 g.",
         "context": "lab",
         "answer": "0.00119",
         "accepted": [
@@ -7455,7 +7585,17 @@
       },
       {
         "id": "DEC-8.05/f9-01.2",
-        "prompt": "Imagine a sample has a mass of 0.001189 g.\n(a) Write the mass correct to 3 significant figures.\nAnswer: 0.00119\n(b) Hence work out the mass of 4 such samples.",
+        "prompt": "Imagine a sample has a mass of 0.001189 g.\n(b) Hence work out the mass of 4 such samples.",
+        "group": "DEC-8.05/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.001189 g.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass correct to 3 significant figures.",
+            "answer": "0.00119"
+          }
+        ],
         "context": "lab",
         "answer": "0.00476",
         "accepted": [
@@ -7500,6 +7640,10 @@
       {
         "id": "DEC-8.05/f10-01.1",
         "prompt": "Imagine a rectangle measures 1.7132 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.",
+        "group": "DEC-8.05/f10-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 1.7132 cm by 2 cm.",
         "context": "rectangle",
         "answer": "1.71",
         "accepted": [
@@ -7546,7 +7690,17 @@
       },
       {
         "id": "DEC-8.05/f10-01.2",
-        "prompt": "Imagine a rectangle measures 1.7132 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.\nAnswer: 1.71\n(b) Hence work out the area of the rectangle.",
+        "prompt": "Imagine a rectangle measures 1.7132 cm by 2 cm.\n(b) Hence work out the area of the rectangle.",
+        "group": "DEC-8.05/f10-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 1.7132 cm by 2 cm.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the length correct to 3 significant figures.",
+            "answer": "1.71"
+          }
+        ],
         "context": "rectangle",
         "answer": "3.42",
         "accepted": [
@@ -7583,7 +7737,21 @@
       },
       {
         "id": "DEC-8.05/f10-01.3",
-        "prompt": "Imagine a rectangle measures 1.7132 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.\nAnswer: 1.71\n(b) Hence work out the area of the rectangle.\nAnswer: 3.42\n(c) Write your answer to (b) correct to 2 significant figures.",
+        "prompt": "Imagine a rectangle measures 1.7132 cm by 2 cm.\n(c) Write your answer to (b) correct to 2 significant figures.",
+        "group": "DEC-8.05/f10-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 1.7132 cm by 2 cm.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the length correct to 3 significant figures.",
+            "answer": "1.71"
+          },
+          {
+            "prompt": "(b) Hence work out the area of the rectangle.",
+            "answer": "3.42"
+          }
+        ],
         "context": "rectangle",
         "answer": "3.4",
         "accepted": [
@@ -7633,6 +7801,10 @@
       {
         "id": "DEC-8.05/f11-01.1",
         "prompt": "Imagine a news line quotes a county's road spending as KSh 246796.\n(a) Write the amount correct to 3 significant figures.",
+        "group": "DEC-8.05/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a news line quotes a county's road spending as KSh 246796.",
         "context": "newsroom",
         "answer": "247000",
         "accepted": [
@@ -7686,7 +7858,17 @@
       },
       {
         "id": "DEC-8.05/f11-01.2",
-        "prompt": "Imagine a news line quotes a county's road spending as KSh 246796.\n(a) Write the amount correct to 3 significant figures.\nAnswer: 247000\n(b) Hence write your answer to (a) to 1 significant figure.",
+        "prompt": "Imagine a news line quotes a county's road spending as KSh 246796.\n(b) Hence write your answer to (a) to 1 significant figure.",
+        "group": "DEC-8.05/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a news line quotes a county's road spending as KSh 246796.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the amount correct to 3 significant figures.",
+            "answer": "247000"
+          }
+        ],
         "context": "newsroom",
         "answer": "200000",
         "accepted": [
@@ -7734,6 +7916,10 @@
       {
         "id": "DEC-8.05/f12-01.1",
         "prompt": "Imagine a news line quotes a county's road spending as KSh 390747.\n(a) Write the amount correct to 3 significant figures.",
+        "group": "DEC-8.05/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a news line quotes a county's road spending as KSh 390747.",
         "context": "newsroom",
         "answer": "391000",
         "accepted": [
@@ -7787,7 +7973,17 @@
       },
       {
         "id": "DEC-8.05/f12-01.2",
-        "prompt": "Imagine a news line quotes a county's road spending as KSh 390747.\n(a) Write the amount correct to 3 significant figures.\nAnswer: 391000\n(b) Hence write your answer to (a) to 1 significant figure.",
+        "prompt": "Imagine a news line quotes a county's road spending as KSh 390747.\n(b) Hence write your answer to (a) to 1 significant figure.",
+        "group": "DEC-8.05/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a news line quotes a county's road spending as KSh 390747.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the amount correct to 3 significant figures.",
+            "answer": "391000"
+          }
+        ],
         "context": "newsroom",
         "answer": "400000",
         "accepted": [
@@ -7843,6 +8039,10 @@
       {
         "id": "DEC-8.05/f13-01.1",
         "prompt": "The number is 79066.\n(a) Write the number correct to 2 significant figures.",
+        "group": "DEC-8.05/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 79066.",
         "context": null,
         "answer": "79000",
         "accepted": [
@@ -7896,7 +8096,17 @@
       },
       {
         "id": "DEC-8.05/f13-01.2",
-        "prompt": "The number is 79066.\n(a) Write the number correct to 2 significant figures.\nAnswer: 79000\n(b) Write the same number correct to 3 significant figures.",
+        "prompt": "The number is 79066.\n(b) Write the same number correct to 3 significant figures.",
+        "group": "DEC-8.05/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 79066.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number correct to 2 significant figures.",
+            "answer": "79000"
+          }
+        ],
         "context": null,
         "answer": "79100",
         "accepted": [
@@ -7952,6 +8162,10 @@
       {
         "id": "DEC-8.05/f14-01.1",
         "prompt": "The number is 15292.\n(a) Write the number correct to 2 significant figures.",
+        "group": "DEC-8.05/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 15292.",
         "context": null,
         "answer": "15000",
         "accepted": [
@@ -8005,7 +8219,17 @@
       },
       {
         "id": "DEC-8.05/f14-01.2",
-        "prompt": "The number is 15292.\n(a) Write the number correct to 2 significant figures.\nAnswer: 15000\n(b) Write the same number correct to 3 significant figures.",
+        "prompt": "The number is 15292.\n(b) Write the same number correct to 3 significant figures.",
+        "group": "DEC-8.05/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 15292.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number correct to 2 significant figures.",
+            "answer": "15000"
+          }
+        ],
         "context": null,
         "answer": "15300",
         "accepted": [
@@ -8061,6 +8285,10 @@
       {
         "id": "DEC-8.05/f15-01.1",
         "prompt": "Imagine a sample has a mass of 0.003745 g.\n(a) Write the mass correct to 3 significant figures.",
+        "group": "DEC-8.05/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.003745 g.",
         "context": "lab",
         "answer": "0.00375",
         "accepted": [
@@ -8113,7 +8341,17 @@
       },
       {
         "id": "DEC-8.05/f15-01.2",
-        "prompt": "Imagine a sample has a mass of 0.003745 g.\n(a) Write the mass correct to 3 significant figures.\nAnswer: 0.00375\n(b) Hence work out the mass of 4 such samples.",
+        "prompt": "Imagine a sample has a mass of 0.003745 g.\n(b) Hence work out the mass of 4 such samples.",
+        "group": "DEC-8.05/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.003745 g.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass correct to 3 significant figures.",
+            "answer": "0.00375"
+          }
+        ],
         "context": "lab",
         "answer": "0.01500",
         "accepted": [
@@ -8159,6 +8397,10 @@
       {
         "id": "DEC-8.05/f16-01.1",
         "prompt": "The number is 47411.\n(a) Write the number correct to 2 significant figures.",
+        "group": "DEC-8.05/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 47411.",
         "context": null,
         "answer": "47000",
         "accepted": [
@@ -8212,7 +8454,17 @@
       },
       {
         "id": "DEC-8.05/f16-01.2",
-        "prompt": "The number is 47411.\n(a) Write the number correct to 2 significant figures.\nAnswer: 47000\n(b) Write the same number correct to 3 significant figures.",
+        "prompt": "The number is 47411.\n(b) Write the same number correct to 3 significant figures.",
+        "group": "DEC-8.05/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 47411.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number correct to 2 significant figures.",
+            "answer": "47000"
+          }
+        ],
         "context": null,
         "answer": "47400",
         "accepted": [
@@ -8268,6 +8520,10 @@
       {
         "id": "DEC-8.05/f17-01.1",
         "prompt": "Imagine a rectangle measures 4.2165 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.",
+        "group": "DEC-8.05/f17-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 4.2165 cm by 2 cm.",
         "context": "rectangle",
         "answer": "4.22",
         "accepted": [
@@ -8322,7 +8578,17 @@
       },
       {
         "id": "DEC-8.05/f17-01.2",
-        "prompt": "Imagine a rectangle measures 4.2165 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.\nAnswer: 4.22\n(b) Hence work out the area of the rectangle.",
+        "prompt": "Imagine a rectangle measures 4.2165 cm by 2 cm.\n(b) Hence work out the area of the rectangle.",
+        "group": "DEC-8.05/f17-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 4.2165 cm by 2 cm.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the length correct to 3 significant figures.",
+            "answer": "4.22"
+          }
+        ],
         "context": "rectangle",
         "answer": "8.44",
         "accepted": [
@@ -8367,7 +8633,21 @@
       },
       {
         "id": "DEC-8.05/f17-01.3",
-        "prompt": "Imagine a rectangle measures 4.2165 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.\nAnswer: 4.22\n(b) Hence work out the area of the rectangle.\nAnswer: 8.44\n(c) Write your answer to (b) correct to 2 significant figures.",
+        "prompt": "Imagine a rectangle measures 4.2165 cm by 2 cm.\n(c) Write your answer to (b) correct to 2 significant figures.",
+        "group": "DEC-8.05/f17-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 4.2165 cm by 2 cm.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the length correct to 3 significant figures.",
+            "answer": "4.22"
+          },
+          {
+            "prompt": "(b) Hence work out the area of the rectangle.",
+            "answer": "8.44"
+          }
+        ],
         "context": "rectangle",
         "answer": "8.4",
         "accepted": [
@@ -8417,6 +8697,10 @@
       {
         "id": "DEC-8.05/f18-01.1",
         "prompt": "The number is 63307.\n(a) Write the number correct to 2 significant figures.",
+        "group": "DEC-8.05/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 63307.",
         "context": null,
         "answer": "63000",
         "accepted": [
@@ -8470,7 +8754,17 @@
       },
       {
         "id": "DEC-8.05/f18-01.2",
-        "prompt": "The number is 63307.\n(a) Write the number correct to 2 significant figures.\nAnswer: 63000\n(b) Write the same number correct to 3 significant figures.",
+        "prompt": "The number is 63307.\n(b) Write the same number correct to 3 significant figures.",
+        "group": "DEC-8.05/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 63307.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number correct to 2 significant figures.",
+            "answer": "63000"
+          }
+        ],
         "context": null,
         "answer": "63300",
         "accepted": [
@@ -8526,6 +8820,10 @@
       {
         "id": "DEC-8.05/f19-01.1",
         "prompt": "The number is 38179.\n(a) Write the number correct to 2 significant figures.",
+        "group": "DEC-8.05/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 38179.",
         "context": null,
         "answer": "38000",
         "accepted": [
@@ -8579,7 +8877,17 @@
       },
       {
         "id": "DEC-8.05/f19-01.2",
-        "prompt": "The number is 38179.\n(a) Write the number correct to 2 significant figures.\nAnswer: 38000\n(b) Write the same number correct to 3 significant figures.",
+        "prompt": "The number is 38179.\n(b) Write the same number correct to 3 significant figures.",
+        "group": "DEC-8.05/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 38179.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number correct to 2 significant figures.",
+            "answer": "38000"
+          }
+        ],
         "context": null,
         "answer": "38200",
         "accepted": [
@@ -8635,6 +8943,10 @@
       {
         "id": "DEC-8.05/f20-01.1",
         "prompt": "The number is 93136.\n(a) Write the number correct to 2 significant figures.",
+        "group": "DEC-8.05/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 93136.",
         "context": null,
         "answer": "93000",
         "accepted": [
@@ -8688,7 +9000,17 @@
       },
       {
         "id": "DEC-8.05/f20-01.2",
-        "prompt": "The number is 93136.\n(a) Write the number correct to 2 significant figures.\nAnswer: 93000\n(b) Write the same number correct to 3 significant figures.",
+        "prompt": "The number is 93136.\n(b) Write the same number correct to 3 significant figures.",
+        "group": "DEC-8.05/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 93136.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number correct to 2 significant figures.",
+            "answer": "93000"
+          }
+        ],
         "context": null,
         "answer": "93100",
         "accepted": [
@@ -8744,6 +9066,10 @@
       {
         "id": "DEC-8.05/f21-01.1",
         "prompt": "The number is 99044.\n(a) Write the number correct to 2 significant figures.",
+        "group": "DEC-8.05/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 99044.",
         "context": null,
         "answer": "99000",
         "accepted": [
@@ -8789,7 +9115,17 @@
       },
       {
         "id": "DEC-8.05/f21-01.2",
-        "prompt": "The number is 99044.\n(a) Write the number correct to 2 significant figures.\nAnswer: 99000\n(b) Write the same number correct to 3 significant figures.",
+        "prompt": "The number is 99044.\n(b) Write the same number correct to 3 significant figures.",
+        "group": "DEC-8.05/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 99044.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number correct to 2 significant figures.",
+            "answer": "99000"
+          }
+        ],
         "context": null,
         "answer": "99000",
         "accepted": [
@@ -8845,6 +9181,10 @@
       {
         "id": "DEC-8.05/f22-01.1",
         "prompt": "Imagine a sample has a mass of 0.005489 g.\n(a) Write the mass correct to 3 significant figures.",
+        "group": "DEC-8.05/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.005489 g.",
         "context": "lab",
         "answer": "0.00549",
         "accepted": [
@@ -8897,7 +9237,17 @@
       },
       {
         "id": "DEC-8.05/f22-01.2",
-        "prompt": "Imagine a sample has a mass of 0.005489 g.\n(a) Write the mass correct to 3 significant figures.\nAnswer: 0.00549\n(b) Hence work out the mass of 4 such samples.",
+        "prompt": "Imagine a sample has a mass of 0.005489 g.\n(b) Hence work out the mass of 4 such samples.",
+        "group": "DEC-8.05/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a sample has a mass of 0.005489 g.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass correct to 3 significant figures.",
+            "answer": "0.00549"
+          }
+        ],
         "context": "lab",
         "answer": "0.02196",
         "accepted": [
@@ -8942,6 +9292,10 @@
       {
         "id": "DEC-8.05/f23-01.1",
         "prompt": "Imagine a rectangle measures 1.8837 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.",
+        "group": "DEC-8.05/f23-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 1.8837 cm by 2 cm.",
         "context": "rectangle",
         "answer": "1.88",
         "accepted": [
@@ -8988,7 +9342,17 @@
       },
       {
         "id": "DEC-8.05/f23-01.2",
-        "prompt": "Imagine a rectangle measures 1.8837 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.\nAnswer: 1.88\n(b) Hence work out the area of the rectangle.",
+        "prompt": "Imagine a rectangle measures 1.8837 cm by 2 cm.\n(b) Hence work out the area of the rectangle.",
+        "group": "DEC-8.05/f23-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 1.8837 cm by 2 cm.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the length correct to 3 significant figures.",
+            "answer": "1.88"
+          }
+        ],
         "context": "rectangle",
         "answer": "3.76",
         "accepted": [
@@ -9025,7 +9389,21 @@
       },
       {
         "id": "DEC-8.05/f23-01.3",
-        "prompt": "Imagine a rectangle measures 1.8837 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.\nAnswer: 1.88\n(b) Hence work out the area of the rectangle.\nAnswer: 3.76\n(c) Write your answer to (b) correct to 2 significant figures.",
+        "prompt": "Imagine a rectangle measures 1.8837 cm by 2 cm.\n(c) Write your answer to (b) correct to 2 significant figures.",
+        "group": "DEC-8.05/f23-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 1.8837 cm by 2 cm.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the length correct to 3 significant figures.",
+            "answer": "1.88"
+          },
+          {
+            "prompt": "(b) Hence work out the area of the rectangle.",
+            "answer": "3.76"
+          }
+        ],
         "context": "rectangle",
         "answer": "3.8",
         "accepted": [
@@ -9083,6 +9461,10 @@
       {
         "id": "DEC-8.05/f24-01.1",
         "prompt": "Imagine a rectangle measures 3.5641 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.",
+        "group": "DEC-8.05/f24-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 3.5641 cm by 2 cm.",
         "context": "rectangle",
         "answer": "3.56",
         "accepted": [
@@ -9129,7 +9511,17 @@
       },
       {
         "id": "DEC-8.05/f24-01.2",
-        "prompt": "Imagine a rectangle measures 3.5641 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.\nAnswer: 3.56\n(b) Hence work out the area of the rectangle.",
+        "prompt": "Imagine a rectangle measures 3.5641 cm by 2 cm.\n(b) Hence work out the area of the rectangle.",
+        "group": "DEC-8.05/f24-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 3.5641 cm by 2 cm.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the length correct to 3 significant figures.",
+            "answer": "3.56"
+          }
+        ],
         "context": "rectangle",
         "answer": "7.12",
         "accepted": [
@@ -9166,7 +9558,21 @@
       },
       {
         "id": "DEC-8.05/f24-01.3",
-        "prompt": "Imagine a rectangle measures 3.5641 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.\nAnswer: 3.56\n(b) Hence work out the area of the rectangle.\nAnswer: 7.12\n(c) Write your answer to (b) correct to 2 significant figures.",
+        "prompt": "Imagine a rectangle measures 3.5641 cm by 2 cm.\n(c) Write your answer to (b) correct to 2 significant figures.",
+        "group": "DEC-8.05/f24-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 3.5641 cm by 2 cm.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the length correct to 3 significant figures.",
+            "answer": "3.56"
+          },
+          {
+            "prompt": "(b) Hence work out the area of the rectangle.",
+            "answer": "7.12"
+          }
+        ],
         "context": "rectangle",
         "answer": "7.1",
         "accepted": [
@@ -9216,6 +9622,10 @@
       {
         "id": "DEC-8.05/f25-01.1",
         "prompt": "Imagine a news line quotes a county's road spending as KSh 308848.\n(a) Write the amount correct to 3 significant figures.",
+        "group": "DEC-8.05/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a news line quotes a county's road spending as KSh 308848.",
         "context": "newsroom",
         "answer": "309000",
         "accepted": [
@@ -9269,7 +9679,17 @@
       },
       {
         "id": "DEC-8.05/f25-01.2",
-        "prompt": "Imagine a news line quotes a county's road spending as KSh 308848.\n(a) Write the amount correct to 3 significant figures.\nAnswer: 309000\n(b) Hence write your answer to (a) to 1 significant figure.",
+        "prompt": "Imagine a news line quotes a county's road spending as KSh 308848.\n(b) Hence write your answer to (a) to 1 significant figure.",
+        "group": "DEC-8.05/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a news line quotes a county's road spending as KSh 308848.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the amount correct to 3 significant figures.",
+            "answer": "309000"
+          }
+        ],
         "context": "newsroom",
         "answer": "300000",
         "accepted": [
@@ -9317,6 +9737,10 @@
       {
         "id": "DEC-8.05/f26-01.1",
         "prompt": "Imagine a rectangle measures 2.3855 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.",
+        "group": "DEC-8.05/f26-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 2.3855 cm by 2 cm.",
         "context": "rectangle",
         "answer": "2.39",
         "accepted": [
@@ -9371,7 +9795,17 @@
       },
       {
         "id": "DEC-8.05/f26-01.2",
-        "prompt": "Imagine a rectangle measures 2.3855 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.\nAnswer: 2.39\n(b) Hence work out the area of the rectangle.",
+        "prompt": "Imagine a rectangle measures 2.3855 cm by 2 cm.\n(b) Hence work out the area of the rectangle.",
+        "group": "DEC-8.05/f26-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 2.3855 cm by 2 cm.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the length correct to 3 significant figures.",
+            "answer": "2.39"
+          }
+        ],
         "context": "rectangle",
         "answer": "4.78",
         "accepted": [
@@ -9416,7 +9850,21 @@
       },
       {
         "id": "DEC-8.05/f26-01.3",
-        "prompt": "Imagine a rectangle measures 2.3855 cm by 2 cm.\n(a) Write the length correct to 3 significant figures.\nAnswer: 2.39\n(b) Hence work out the area of the rectangle.\nAnswer: 4.78\n(c) Write your answer to (b) correct to 2 significant figures.",
+        "prompt": "Imagine a rectangle measures 2.3855 cm by 2 cm.\n(c) Write your answer to (b) correct to 2 significant figures.",
+        "group": "DEC-8.05/f26-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a rectangle measures 2.3855 cm by 2 cm.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the length correct to 3 significant figures.",
+            "answer": "2.39"
+          },
+          {
+            "prompt": "(b) Hence work out the area of the rectangle.",
+            "answer": "4.78"
+          }
+        ],
         "context": "rectangle",
         "answer": "4.8",
         "accepted": [
@@ -9474,6 +9922,10 @@
       {
         "id": "DEC-8.05/f27-01.1",
         "prompt": "The number is 99072.\n(a) Write the number correct to 2 significant figures.",
+        "group": "DEC-8.05/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 99072.",
         "context": null,
         "answer": "99000",
         "accepted": [
@@ -9527,7 +9979,17 @@
       },
       {
         "id": "DEC-8.05/f27-01.2",
-        "prompt": "The number is 99072.\n(a) Write the number correct to 2 significant figures.\nAnswer: 99000\n(b) Write the same number correct to 3 significant figures.",
+        "prompt": "The number is 99072.\n(b) Write the same number correct to 3 significant figures.",
+        "group": "DEC-8.05/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 99072.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the number correct to 2 significant figures.",
+            "answer": "99000"
+          }
+        ],
         "context": null,
         "answer": "99100",
         "accepted": [
@@ -9581,6 +10043,11 @@
         ]
       }
     ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": []
   },
   "keys": [
     "dot"

@@ -6,13 +6,14 @@ import { workedSteps, verifiedWorkedSteps } from '../src/pages/learner/player/wo
 import { firstMissLead } from '../src/pages/learner/player/firstMissLead.ts'
 import { usesOnlyKnownTokens } from '../src/pages/learner/player/hint.ts'
 import { mathRuns } from '../src/pages/learner/player/mathRuns.ts'
+import { composePrompt } from '../src/pages/learner/player/parts.ts'
 
 const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' }
 const norm = (t) => String(t).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => '^' + [...m].map((c) => SUP[c]).join('')).replace(/\s+/g, '')
 
 const node = JSON.parse(readFileSync(new URL('../public/player-data/POW-9.04.json', import.meta.url), 'utf8'))
 const items = [
-  ...Object.values(node.bands).flat().map((q) => ({ tag: q.id, ...q })),
+  ...Object.values(node.bands).flat().map((q) => ({ tag: q.id, ...q, prompt: composePrompt(q) })),
   ...node.weDo.filter((w) => w.answer !== null).map((w, i) => ({ tag: `weDo[${i}]`, ...w })),
 ]
 let pass = 0
@@ -101,7 +102,7 @@ console.log(`first-miss leads: ${leads} generated, ${leaks.length} contain the a
 {
   const int = JSON.parse(readFileSync(new URL('../public/player-data/INT-9.02.json', import.meta.url), 'utf8'))
   const all = [
-    ...Object.values(int.bands).flat().map((q) => ({ tag: q.id, ...q })),
+    ...Object.values(int.bands).flat().map((q) => ({ tag: q.id, ...q, prompt: composePrompt(q) })),
     ...int.weDo.map((w, i) => ({ tag: `weDo[${i}]`, ...w })),
     { tag: 'youDo', ...int.youDoCheck },
   ]

@@ -4507,6 +4507,9 @@
       {
         "id": "POW-9.02/f1-01.1",
         "prompt": "(a) Find the cube root of 4096.",
+        "group": "POW-9.02/f1-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "16",
         "accepted": [
@@ -4554,7 +4557,16 @@
       },
       {
         "id": "POW-9.02/f1-01.2",
-        "prompt": "(a) Find the cube root of 4096.\nAnswer: 16\n(b) Use your answer to (a) to find the cube root of 4096 × 1000.",
+        "prompt": "(b) Use your answer to (a) to find the cube root of 4096 × 1000.",
+        "group": "POW-9.02/f1-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the cube root of 4096.",
+            "answer": "16"
+          }
+        ],
         "context": null,
         "answer": "160",
         "accepted": [
@@ -4596,6 +4608,10 @@
       {
         "id": "POW-9.02/f2-01.1",
         "prompt": "Given that N = 2^6 × 5^3.\n(a) Find ∛N. (N is 8000.)",
+        "group": "POW-9.02/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Given that N = 2^6 × 5^3.",
         "context": null,
         "answer": "20",
         "accepted": [
@@ -4655,7 +4671,17 @@
       },
       {
         "id": "POW-9.02/f2-01.2",
-        "prompt": "Given that N = 2^6 × 5^3.\n(a) Find ∛N. (N is 8000.)\nAnswer: 20\n(b) Use your answer to (a) to find ∛(8N).",
+        "prompt": "Given that N = 2^6 × 5^3.\n(b) Use your answer to (a) to find ∛(8N).",
+        "group": "POW-9.02/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Given that N = 2^6 × 5^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Find ∛N. (N is 8000.)",
+            "answer": "20"
+          }
+        ],
         "context": null,
         "answer": "40",
         "accepted": [
@@ -4700,6 +4726,10 @@
       {
         "id": "POW-9.02/f3-01.1",
         "prompt": "Given that N = 2^6 × 3^3.\n(a) Find ∛N. (N is 1728.)",
+        "group": "POW-9.02/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Given that N = 2^6 × 3^3.",
         "context": null,
         "answer": "12",
         "accepted": [
@@ -4759,7 +4789,17 @@
       },
       {
         "id": "POW-9.02/f3-01.2",
-        "prompt": "Given that N = 2^6 × 3^3.\n(a) Find ∛N. (N is 1728.)\nAnswer: 12\n(b) Use your answer to (a) to find ∛(8N).",
+        "prompt": "Given that N = 2^6 × 3^3.\n(b) Use your answer to (a) to find ∛(8N).",
+        "group": "POW-9.02/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Given that N = 2^6 × 3^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Find ∛N. (N is 1728.)",
+            "answer": "12"
+          }
+        ],
         "context": null,
         "answer": "24",
         "accepted": [
@@ -4804,6 +4844,9 @@
       {
         "id": "POW-9.02/f4-01.1",
         "prompt": "(a) Find the cube root of 1000.",
+        "group": "POW-9.02/f4-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "10",
         "accepted": [
@@ -4843,7 +4886,16 @@
       },
       {
         "id": "POW-9.02/f4-01.2",
-        "prompt": "(a) Find the cube root of 1000.\nAnswer: 10\n(b) Use your answer to (a) to find the cube root of 1000 × 1000.",
+        "prompt": "(b) Use your answer to (a) to find the cube root of 1000 × 1000.",
+        "group": "POW-9.02/f4-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the cube root of 1000.",
+            "answer": "10"
+          }
+        ],
         "context": null,
         "answer": "100",
         "accepted": [
@@ -4885,6 +4937,10 @@
       {
         "id": "POW-9.02/f5-01.1",
         "prompt": "A cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.\n(a) Express 2744 as a product of prime factors, in index form.",
+        "group": "POW-9.02/f5-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.",
         "context": "litre-tank",
         "answer": "2^3 × 7^3",
         "accepted": [
@@ -4925,7 +4981,17 @@
       },
       {
         "id": "POW-9.02/f5-01.2",
-        "prompt": "A cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.\n(a) Express 2744 as a product of prime factors, in index form.\nAnswer: 2^3 × 7^3\n(b) Hence find the cube root of 2744.",
+        "prompt": "A cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.\n(b) Hence find the cube root of 2744.",
+        "group": "POW-9.02/f5-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 2744 as a product of prime factors, in index form.",
+            "answer": "2^3 × 7^3"
+          }
+        ],
         "context": "litre-tank",
         "answer": "14",
         "accepted": [
@@ -4972,7 +5038,21 @@
       },
       {
         "id": "POW-9.02/f5-01.3",
-        "prompt": "A cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.\n(a) Express 2744 as a product of prime factors, in index form.\nAnswer: 2^3 × 7^3\n(b) Hence find the cube root of 2744.\nAnswer: 14\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.\n(c) Find the length of one edge of the tank in cm.",
+        "group": "POW-9.02/f5-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 2744 as a product of prime factors, in index form.",
+            "answer": "2^3 × 7^3"
+          },
+          {
+            "prompt": "(b) Hence find the cube root of 2744.",
+            "answer": "14"
+          }
+        ],
         "context": "litre-tank",
         "answer": "140",
         "accepted": [
@@ -5019,6 +5099,10 @@
       {
         "id": "POW-9.02/f6-01.1",
         "prompt": "A cube-shaped container has a volume of 3375 m^3.\n(a) Find the length of one edge in m.",
+        "group": "POW-9.02/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 3375 m^3.",
         "context": "container",
         "answer": "15",
         "accepted": [
@@ -5067,7 +5151,17 @@
       },
       {
         "id": "POW-9.02/f6-01.2",
-        "prompt": "A cube-shaped container has a volume of 3375 m^3.\n(a) Find the length of one edge in m.\nAnswer: 15\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 3375 m^3.\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "group": "POW-9.02/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 3375 m^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one edge in m.",
+            "answer": "15"
+          }
+        ],
         "context": "container",
         "answer": "4096",
         "accepted": [
@@ -5118,6 +5212,10 @@
       {
         "id": "POW-9.02/f7-01.1",
         "prompt": "A cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.\n(a) Express 4096 as a product of prime factors, in index form.",
+        "group": "POW-9.02/f7-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.",
         "context": "litre-tank",
         "answer": "2^12",
         "accepted": [
@@ -5157,7 +5255,17 @@
       },
       {
         "id": "POW-9.02/f7-01.2",
-        "prompt": "A cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.\n(a) Express 4096 as a product of prime factors, in index form.\n(a) Answer: 2^12\n(b) Hence find the cube root of 4096.",
+        "prompt": "A cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.\n(b) Hence find the cube root of 4096.",
+        "group": "POW-9.02/f7-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 4096 as a product of prime factors, in index form.",
+            "answer": "2^12"
+          }
+        ],
         "context": "litre-tank",
         "answer": "16",
         "accepted": [
@@ -5210,7 +5318,21 @@
       },
       {
         "id": "POW-9.02/f7-01.3",
-        "prompt": "A cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.\n(a) Express 4096 as a product of prime factors, in index form.\n(a) Answer: 2^12\n(b) Hence find the cube root of 4096.\nAnswer: 16\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.\n(c) Find the length of one edge of the tank in cm.",
+        "group": "POW-9.02/f7-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 4096 as a product of prime factors, in index form.",
+            "answer": "2^12"
+          },
+          {
+            "prompt": "(b) Hence find the cube root of 4096.",
+            "answer": "16"
+          }
+        ],
         "context": "litre-tank",
         "answer": "160",
         "accepted": [
@@ -5255,6 +5377,10 @@
       {
         "id": "POW-9.02/f8-01.1",
         "prompt": "A cube-shaped container has a volume of 216 m^3.\n(a) Find the length of one edge in m.",
+        "group": "POW-9.02/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 216 m^3.",
         "context": "container",
         "answer": "6",
         "accepted": [
@@ -5303,7 +5429,17 @@
       },
       {
         "id": "POW-9.02/f8-01.2",
-        "prompt": "A cube-shaped container has a volume of 216 m^3.\n(a) Find the length of one edge in m.\nAnswer: 6\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 216 m^3.\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "group": "POW-9.02/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 216 m^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one edge in m.",
+            "answer": "6"
+          }
+        ],
         "context": "container",
         "answer": "343",
         "accepted": [
@@ -5354,6 +5490,10 @@
       {
         "id": "POW-9.02/f10-01.1",
         "prompt": "Given that N = 2^6 × 7^3.\n(a) Find ∛N. (N is 21952.)",
+        "group": "POW-9.02/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Given that N = 2^6 × 7^3.",
         "context": null,
         "answer": "28",
         "accepted": [
@@ -5413,7 +5553,17 @@
       },
       {
         "id": "POW-9.02/f10-01.2",
-        "prompt": "Given that N = 2^6 × 7^3.\n(a) Find ∛N. (N is 21952.)\nAnswer: 28\n(b) Use your answer to (a) to find ∛(8N).",
+        "prompt": "Given that N = 2^6 × 7^3.\n(b) Use your answer to (a) to find ∛(8N).",
+        "group": "POW-9.02/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Given that N = 2^6 × 7^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Find ∛N. (N is 21952.)",
+            "answer": "28"
+          }
+        ],
         "context": null,
         "answer": "56",
         "accepted": [
@@ -5458,6 +5608,10 @@
       {
         "id": "POW-9.02/f11-01.1",
         "prompt": "A cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.\n(a) Express 10648 as a product of prime factors, in index form.",
+        "group": "POW-9.02/f11-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.",
         "context": "litre-tank",
         "answer": "2^3 × 11^3",
         "accepted": [
@@ -5498,7 +5652,17 @@
       },
       {
         "id": "POW-9.02/f11-01.2",
-        "prompt": "A cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.\n(a) Express 10648 as a product of prime factors, in index form.\nAnswer: 2^3 × 11^3\n(b) Hence find the cube root of 10648.",
+        "prompt": "A cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.\n(b) Hence find the cube root of 10648.",
+        "group": "POW-9.02/f11-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 10648 as a product of prime factors, in index form.",
+            "answer": "2^3 × 11^3"
+          }
+        ],
         "context": "litre-tank",
         "answer": "22",
         "accepted": [
@@ -5545,7 +5709,21 @@
       },
       {
         "id": "POW-9.02/f11-01.3",
-        "prompt": "A cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.\n(a) Express 10648 as a product of prime factors, in index form.\nAnswer: 2^3 × 11^3\n(b) Hence find the cube root of 10648.\nAnswer: 22\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.\n(c) Find the length of one edge of the tank in cm.",
+        "group": "POW-9.02/f11-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 10648 as a product of prime factors, in index form.",
+            "answer": "2^3 × 11^3"
+          },
+          {
+            "prompt": "(b) Hence find the cube root of 10648.",
+            "answer": "22"
+          }
+        ],
         "context": "litre-tank",
         "answer": "220",
         "accepted": [
@@ -5592,6 +5770,10 @@
       {
         "id": "POW-9.02/f13-01.1",
         "prompt": "A cube-shaped container has a volume of 1728 m^3.\n(a) Find the length of one edge in m.",
+        "group": "POW-9.02/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 1728 m^3.",
         "context": "container",
         "answer": "12",
         "accepted": [
@@ -5648,7 +5830,17 @@
       },
       {
         "id": "POW-9.02/f13-01.2",
-        "prompt": "A cube-shaped container has a volume of 1728 m^3.\n(a) Find the length of one edge in m.\nAnswer: 12\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 1728 m^3.\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "group": "POW-9.02/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 1728 m^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one edge in m.",
+            "answer": "12"
+          }
+        ],
         "context": "container",
         "answer": "2197",
         "accepted": [
@@ -5699,6 +5891,9 @@
       {
         "id": "POW-9.02/f15-01.1",
         "prompt": "(a) Find the cube root of 512.",
+        "group": "POW-9.02/f15-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "8",
         "accepted": [
@@ -5746,7 +5941,16 @@
       },
       {
         "id": "POW-9.02/f15-01.2",
-        "prompt": "(a) Find the cube root of 512.\nAnswer: 8\n(b) Use your answer to (a) to find the cube root of 512 × 1000.",
+        "prompt": "(b) Use your answer to (a) to find the cube root of 512 × 1000.",
+        "group": "POW-9.02/f15-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the cube root of 512.",
+            "answer": "8"
+          }
+        ],
         "context": null,
         "answer": "80",
         "accepted": [
@@ -5788,6 +5992,10 @@
       {
         "id": "POW-9.02/f16-01.1",
         "prompt": "Given that N = 3^6 × 5^3.\n(a) Find ∛N. (N is 91125.)",
+        "group": "POW-9.02/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Given that N = 3^6 × 5^3.",
         "context": null,
         "answer": "45",
         "accepted": [
@@ -5847,7 +6055,17 @@
       },
       {
         "id": "POW-9.02/f16-01.2",
-        "prompt": "Given that N = 3^6 × 5^3.\n(a) Find ∛N. (N is 91125.)\nAnswer: 45\n(b) Use your answer to (a) to find ∛(8N).",
+        "prompt": "Given that N = 3^6 × 5^3.\n(b) Use your answer to (a) to find ∛(8N).",
+        "group": "POW-9.02/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Given that N = 3^6 × 5^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Find ∛N. (N is 91125.)",
+            "answer": "45"
+          }
+        ],
         "context": null,
         "answer": "90",
         "accepted": [
@@ -5892,6 +6110,10 @@
       {
         "id": "POW-9.02/f18-01.1",
         "prompt": "Given that N = 3^6 × 2^3.\n(a) Find ∛N. (N is 5832.)",
+        "group": "POW-9.02/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Given that N = 3^6 × 2^3.",
         "context": null,
         "answer": "18",
         "accepted": [
@@ -5951,7 +6173,17 @@
       },
       {
         "id": "POW-9.02/f18-01.2",
-        "prompt": "Given that N = 3^6 × 2^3.\n(a) Find ∛N. (N is 5832.)\nAnswer: 18\n(b) Use your answer to (a) to find ∛(8N).",
+        "prompt": "Given that N = 3^6 × 2^3.\n(b) Use your answer to (a) to find ∛(8N).",
+        "group": "POW-9.02/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Given that N = 3^6 × 2^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Find ∛N. (N is 5832.)",
+            "answer": "18"
+          }
+        ],
         "context": null,
         "answer": "36",
         "accepted": [
@@ -5996,6 +6228,10 @@
       {
         "id": "POW-9.02/f21-01.1",
         "prompt": "A cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.\n(a) Express 8000 as a product of prime factors, in index form.",
+        "group": "POW-9.02/f21-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.",
         "context": "litre-tank",
         "answer": "2^6 × 5^3",
         "accepted": [
@@ -6036,7 +6272,17 @@
       },
       {
         "id": "POW-9.02/f21-01.2",
-        "prompt": "A cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.\n(a) Express 8000 as a product of prime factors, in index form.\nAnswer: 2^6 × 5^3\n(b) Hence find the cube root of 8000.",
+        "prompt": "A cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.\n(b) Hence find the cube root of 8000.",
+        "group": "POW-9.02/f21-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 8000 as a product of prime factors, in index form.",
+            "answer": "2^6 × 5^3"
+          }
+        ],
         "context": "litre-tank",
         "answer": "20",
         "accepted": [
@@ -6099,7 +6345,21 @@
       },
       {
         "id": "POW-9.02/f21-01.3",
-        "prompt": "A cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.\n(a) Express 8000 as a product of prime factors, in index form.\nAnswer: 2^6 × 5^3\n(b) Hence find the cube root of 8000.\nAnswer: 20\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.\n(c) Find the length of one edge of the tank in cm.",
+        "group": "POW-9.02/f21-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 8000 as a product of prime factors, in index form.",
+            "answer": "2^6 × 5^3"
+          },
+          {
+            "prompt": "(b) Hence find the cube root of 8000.",
+            "answer": "20"
+          }
+        ],
         "context": "litre-tank",
         "answer": "200",
         "accepted": [
@@ -6146,6 +6406,9 @@
       {
         "id": "POW-9.02/f24-01.1",
         "prompt": "(a) Find the cube root of 64.",
+        "group": "POW-9.02/f24-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "4",
         "accepted": [
@@ -6185,7 +6448,16 @@
       },
       {
         "id": "POW-9.02/f24-01.2",
-        "prompt": "(a) Find the cube root of 64.\nAnswer: 4\n(b) Use your answer to (a) to find the cube root of 64 × 1000.",
+        "prompt": "(b) Use your answer to (a) to find the cube root of 64 × 1000.",
+        "group": "POW-9.02/f24-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the cube root of 64.",
+            "answer": "4"
+          }
+        ],
         "context": null,
         "answer": "40",
         "accepted": [
@@ -6227,6 +6499,9 @@
       {
         "id": "POW-9.02/f25-01.1",
         "prompt": "(a) Find the cube root of 3375.",
+        "group": "POW-9.02/f25-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "15",
         "accepted": [
@@ -6274,7 +6549,16 @@
       },
       {
         "id": "POW-9.02/f25-01.2",
-        "prompt": "(a) Find the cube root of 3375.\nAnswer: 15\n(b) Use your answer to (a) to find the cube root of 3375 × 1000.",
+        "prompt": "(b) Use your answer to (a) to find the cube root of 3375 × 1000.",
+        "group": "POW-9.02/f25-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the cube root of 3375.",
+            "answer": "15"
+          }
+        ],
         "context": null,
         "answer": "150",
         "accepted": [
@@ -6316,6 +6600,10 @@
       {
         "id": "POW-9.02/f27-01.1",
         "prompt": "A cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.\n(a) Express 13824 as a product of prime factors, in index form.",
+        "group": "POW-9.02/f27-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.",
         "context": "litre-tank",
         "answer": "2^9 × 3^3",
         "accepted": [
@@ -6356,7 +6644,17 @@
       },
       {
         "id": "POW-9.02/f27-01.2",
-        "prompt": "A cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.\n(a) Express 13824 as a product of prime factors, in index form.\nAnswer: 2^9 × 3^3\n(b) Hence find the cube root of 13824.",
+        "prompt": "A cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.\n(b) Hence find the cube root of 13824.",
+        "group": "POW-9.02/f27-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 13824 as a product of prime factors, in index form.",
+            "answer": "2^9 × 3^3"
+          }
+        ],
         "context": "litre-tank",
         "answer": "24",
         "accepted": [
@@ -6419,7 +6717,21 @@
       },
       {
         "id": "POW-9.02/f27-01.3",
-        "prompt": "A cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.\n(a) Express 13824 as a product of prime factors, in index form.\nAnswer: 2^9 × 3^3\n(b) Hence find the cube root of 13824.\nAnswer: 24\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.\n(c) Find the length of one edge of the tank in cm.",
+        "group": "POW-9.02/f27-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 13824 as a product of prime factors, in index form.",
+            "answer": "2^9 × 3^3"
+          },
+          {
+            "prompt": "(b) Hence find the cube root of 13824.",
+            "answer": "24"
+          }
+        ],
         "context": "litre-tank",
         "answer": "240",
         "accepted": [
@@ -6466,6 +6778,9 @@
       {
         "id": "POW-9.02/f28-01.1",
         "prompt": "(a) Find the cube root of 216.",
+        "group": "POW-9.02/f28-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "6",
         "accepted": [
@@ -6513,7 +6828,16 @@
       },
       {
         "id": "POW-9.02/f28-01.2",
-        "prompt": "(a) Find the cube root of 216.\nAnswer: 6\n(b) Use your answer to (a) to find the cube root of 216 × 1000.",
+        "prompt": "(b) Use your answer to (a) to find the cube root of 216 × 1000.",
+        "group": "POW-9.02/f28-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the cube root of 216.",
+            "answer": "6"
+          }
+        ],
         "context": null,
         "answer": "60",
         "accepted": [
@@ -6555,6 +6879,10 @@
       {
         "id": "POW-9.02/f35-01.1",
         "prompt": "A cube-shaped container has a volume of 2744 m^3.\n(a) Find the length of one edge in m.",
+        "group": "POW-9.02/f35-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 2744 m^3.",
         "context": "container",
         "answer": "14",
         "accepted": [
@@ -6595,7 +6923,17 @@
       },
       {
         "id": "POW-9.02/f35-01.2",
-        "prompt": "A cube-shaped container has a volume of 2744 m^3.\n(a) Find the length of one edge in m.\nAnswer: 14\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 2744 m^3.\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "group": "POW-9.02/f35-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 2744 m^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one edge in m.",
+            "answer": "14"
+          }
+        ],
         "context": "container",
         "answer": "3375",
         "accepted": [
@@ -6646,6 +6984,10 @@
       {
         "id": "POW-9.02/f36-01.1",
         "prompt": "A cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.\n(a) Express 9261 as a product of prime factors, in index form.",
+        "group": "POW-9.02/f36-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.",
         "context": "litre-tank",
         "answer": "3^3 × 7^3",
         "accepted": [
@@ -6686,7 +7028,17 @@
       },
       {
         "id": "POW-9.02/f36-01.2",
-        "prompt": "A cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.\n(a) Express 9261 as a product of prime factors, in index form.\nAnswer: 3^3 × 7^3\n(b) Hence find the cube root of 9261.",
+        "prompt": "A cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.\n(b) Hence find the cube root of 9261.",
+        "group": "POW-9.02/f36-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 9261 as a product of prime factors, in index form.",
+            "answer": "3^3 × 7^3"
+          }
+        ],
         "context": "litre-tank",
         "answer": "21",
         "accepted": [
@@ -6741,7 +7093,21 @@
       },
       {
         "id": "POW-9.02/f36-01.3",
-        "prompt": "A cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.\n(a) Express 9261 as a product of prime factors, in index form.\nAnswer: 3^3 × 7^3\n(b) Hence find the cube root of 9261.\nAnswer: 21\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.\n(c) Find the length of one edge of the tank in cm.",
+        "group": "POW-9.02/f36-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 9261 as a product of prime factors, in index form.",
+            "answer": "3^3 × 7^3"
+          },
+          {
+            "prompt": "(b) Hence find the cube root of 9261.",
+            "answer": "21"
+          }
+        ],
         "context": "litre-tank",
         "answer": "210",
         "accepted": [
@@ -6788,6 +7154,10 @@
       {
         "id": "POW-9.02/f40-01.1",
         "prompt": "A cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.\n(a) Express 15625 as a product of prime factors, in index form.",
+        "group": "POW-9.02/f40-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.",
         "context": "litre-tank",
         "answer": "5^6",
         "accepted": [
@@ -6827,7 +7197,17 @@
       },
       {
         "id": "POW-9.02/f40-01.2",
-        "prompt": "A cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.\n(a) Express 15625 as a product of prime factors, in index form.\n(a) Answer: 5^6\n(b) Hence find the cube root of 15625.",
+        "prompt": "A cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.\n(b) Hence find the cube root of 15625.",
+        "group": "POW-9.02/f40-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 15625 as a product of prime factors, in index form.",
+            "answer": "5^6"
+          }
+        ],
         "context": "litre-tank",
         "answer": "25",
         "accepted": [
@@ -6872,7 +7252,21 @@
       },
       {
         "id": "POW-9.02/f40-01.3",
-        "prompt": "A cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.\n(a) Express 15625 as a product of prime factors, in index form.\n(a) Answer: 5^6\n(b) Hence find the cube root of 15625.\nAnswer: 25\n(c) Find the length of one edge of the tank in cm.",
+        "prompt": "A cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.\n(c) Find the length of one edge of the tank in cm.",
+        "group": "POW-9.02/f40-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 15625 as a product of prime factors, in index form.",
+            "answer": "5^6"
+          },
+          {
+            "prompt": "(b) Hence find the cube root of 15625.",
+            "answer": "25"
+          }
+        ],
         "context": "litre-tank",
         "answer": "250",
         "accepted": [
@@ -6917,6 +7311,10 @@
       {
         "id": "POW-9.02/f43-01.1",
         "prompt": "A cube-shaped container has a volume of 729 m^3.\n(a) Find the length of one edge in m.",
+        "group": "POW-9.02/f43-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 729 m^3.",
         "context": "container",
         "answer": "9",
         "accepted": [
@@ -6965,7 +7363,17 @@
       },
       {
         "id": "POW-9.02/f43-01.2",
-        "prompt": "A cube-shaped container has a volume of 729 m^3.\n(a) Find the length of one edge in m.\nAnswer: 9\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 729 m^3.\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "group": "POW-9.02/f43-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 729 m^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one edge in m.",
+            "answer": "9"
+          }
+        ],
         "context": "container",
         "answer": "1000",
         "accepted": [
@@ -7016,6 +7424,10 @@
       {
         "id": "POW-9.02/f47-01.1",
         "prompt": "A cube-shaped container has a volume of 64 m^3.\n(a) Find the length of one edge in m.",
+        "group": "POW-9.02/f47-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 64 m^3.",
         "context": "container",
         "answer": "4",
         "accepted": [
@@ -7056,7 +7468,17 @@
       },
       {
         "id": "POW-9.02/f47-01.2",
-        "prompt": "A cube-shaped container has a volume of 64 m^3.\n(a) Find the length of one edge in m.\nAnswer: 4\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 64 m^3.\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "group": "POW-9.02/f47-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 64 m^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one edge in m.",
+            "answer": "4"
+          }
+        ],
         "context": "container",
         "answer": "125",
         "accepted": [
@@ -7107,6 +7529,10 @@
       {
         "id": "POW-9.02/f48-01.1",
         "prompt": "A cube-shaped container has a volume of 512 m^3.\n(a) Find the length of one edge in m.",
+        "group": "POW-9.02/f48-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 512 m^3.",
         "context": "container",
         "answer": "8",
         "accepted": [
@@ -7155,7 +7581,17 @@
       },
       {
         "id": "POW-9.02/f48-01.2",
-        "prompt": "A cube-shaped container has a volume of 512 m^3.\n(a) Find the length of one edge in m.\nAnswer: 8\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "prompt": "A cube-shaped container has a volume of 512 m^3.\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "group": "POW-9.02/f48-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A cube-shaped container has a volume of 512 m^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one edge in m.",
+            "answer": "8"
+          }
+        ],
         "context": "container",
         "answer": "729",
         "accepted": [
@@ -7206,6 +7642,9 @@
       {
         "id": "POW-9.02/f51-01.1",
         "prompt": "(a) Find the cube root of 729.",
+        "group": "POW-9.02/f51-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "9",
         "accepted": [
@@ -7253,7 +7692,16 @@
       },
       {
         "id": "POW-9.02/f51-01.2",
-        "prompt": "(a) Find the cube root of 729.\nAnswer: 9\n(b) Use your answer to (a) to find the cube root of 729 × 1000.",
+        "prompt": "(b) Use your answer to (a) to find the cube root of 729 × 1000.",
+        "group": "POW-9.02/f51-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the cube root of 729.",
+            "answer": "9"
+          }
+        ],
         "context": null,
         "answer": "90",
         "accepted": [
@@ -7295,6 +7743,10 @@
       {
         "id": "POW-9.02/f54-01.1",
         "prompt": "A cube-shaped tank holds 3375 litres. One litre is 1000 cm^3.\n(a) Express 3375 as a product of prime factors, in index form.",
+        "group": "POW-9.02/f54-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 3375 litres. One litre is 1000 cm^3.",
         "context": "litre-tank",
         "answer": "3^3 × 5^3",
         "accepted": [
@@ -7329,6 +7781,137 @@
             "failingStep": "POW-9.02/s2",
             "reveals": [
               "POW-9.01"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "POW-9.02/f54-01.2",
+        "prompt": "A cube-shaped tank holds 3375 litres. One litre is 1000 cm^3.\n(b) Hence find the cube root of 3375.",
+        "group": "POW-9.02/f54-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 3375 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 3375 as a product of prime factors, in index form.",
+            "answer": "3^3 × 5^3"
+          }
+        ],
+        "context": "litre-tank",
+        "answer": "15",
+        "accepted": [
+          "15",
+          "15.0",
+          "+15",
+          "15.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
+          "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
+          "POW-9.02/s3": "3375 = 3^3 × 5^3. The cube root is 3 × 5 = 15."
+        },
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "3375",
+          "1000",
+          "3",
+          "3",
+          "3",
+          "5",
+          "3",
+          "3375"
+        ],
+        "distractors": [
+          {
+            "value": "1125",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "225",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f54-01.3",
+        "prompt": "A cube-shaped tank holds 3375 litres. One litre is 1000 cm^3.\n(c) Find the length of one edge of the tank in cm.",
+        "group": "POW-9.02/f54-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A cube-shaped tank holds 3375 litres. One litre is 1000 cm^3.",
+        "earlier": [
+          {
+            "prompt": "(a) Express 3375 as a product of prime factors, in index form.",
+            "answer": "3^3 × 5^3"
+          },
+          {
+            "prompt": "(b) Hence find the cube root of 3375.",
+            "answer": "15"
+          }
+        ],
+        "context": "litre-tank",
+        "answer": "150",
+        "accepted": [
+          "150",
+          "150.0",
+          "+150",
+          "150.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.02/s2": "∛3375 = 15 and ∛1000 = 10, so multiply them: 15 × 10 = 150.",
+          "POW-9.02/s3": "∛3375 = 15 and ∛1000 = 10, so the answer is 15 × 10 = 150."
+        },
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "3375",
+          "1000",
+          "3",
+          "3",
+          "3",
+          "5",
+          "3",
+          "15"
+        ],
+        "distractors": [
+          {
+            "value": "15",
+            "mistakeId": "POW-9.02/m6",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-measure-length-in-cm-and-m"
+            ]
+          },
+          {
+            "value": "3375000",
+            "mistakeId": "POW-9.02/m7",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.02"
             ]
           }
         ]

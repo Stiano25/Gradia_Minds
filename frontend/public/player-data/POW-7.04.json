@@ -1857,6 +1857,10 @@
       {
         "id": "POW-7.04/f3-01.1",
         "prompt": "A square vegetable garden has an area of 289 m^2.\n(a) Find the length of one side of the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 289 m^2.",
         "context": "square-garden",
         "answer": "17",
         "accepted": [
@@ -1906,7 +1910,17 @@
       },
       {
         "id": "POW-7.04/f3-01.2",
-        "prompt": "A square vegetable garden has an area of 289 m^2.\n(a) Find the length of one side of the garden in m.\nAnswer: 17\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable garden has an area of 289 m^2.\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 289 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the garden in m.",
+            "answer": "17"
+          }
+        ],
         "context": "square-garden",
         "answer": "68",
         "accepted": [
@@ -2053,6 +2067,10 @@
       {
         "id": "POW-7.04/f6-01.1",
         "prompt": "A square vegetable garden has an area of 324 m^2.\n(a) Find the length of one side of the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 324 m^2.",
         "context": "square-garden",
         "answer": "18",
         "accepted": [
@@ -2102,7 +2120,17 @@
       },
       {
         "id": "POW-7.04/f6-01.2",
-        "prompt": "A square vegetable garden has an area of 324 m^2.\n(a) Find the length of one side of the garden in m.\nAnswer: 18\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable garden has an area of 324 m^2.\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 324 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the garden in m.",
+            "answer": "18"
+          }
+        ],
         "context": "square-garden",
         "answer": "72",
         "accepted": [
@@ -2200,6 +2228,10 @@
       {
         "id": "POW-7.04/f8-01.1",
         "prompt": "A square vegetable garden has an area of 256 m^2.\n(a) Find the length of one side of the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 256 m^2.",
         "context": "square-garden",
         "answer": "16",
         "accepted": [
@@ -2249,7 +2281,17 @@
       },
       {
         "id": "POW-7.04/f8-01.2",
-        "prompt": "A square vegetable garden has an area of 256 m^2.\n(a) Find the length of one side of the garden in m.\nAnswer: 16\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable garden has an area of 256 m^2.\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 256 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the garden in m.",
+            "answer": "16"
+          }
+        ],
         "context": "square-garden",
         "answer": "64",
         "accepted": [
@@ -2298,6 +2340,9 @@
       {
         "id": "POW-7.04/f10-01.1",
         "prompt": "(a) Write 3969 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f10-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3^4 × 7^2",
         "accepted": [
@@ -2342,7 +2387,16 @@
       },
       {
         "id": "POW-7.04/f10-01.2",
-        "prompt": "(a) Write 3969 as a product of prime factors, in index form.\nAnswer: 3^4 × 7^2\n(b) Hence find √3969.",
+        "prompt": "(b) Hence find √3969.",
+        "group": "POW-7.04/f10-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 3969 as a product of prime factors, in index form.",
+            "answer": "3^4 × 7^2"
+          }
+        ],
         "context": null,
         "answer": "63",
         "accepted": [
@@ -2495,6 +2549,10 @@
       {
         "id": "POW-7.04/f13-01.1",
         "prompt": "A square vegetable garden has an area of 361 m^2.\n(a) Find the length of one side of the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 361 m^2.",
         "context": "square-garden",
         "answer": "19",
         "accepted": [
@@ -2544,7 +2602,17 @@
       },
       {
         "id": "POW-7.04/f13-01.2",
-        "prompt": "A square vegetable garden has an area of 361 m^2.\n(a) Find the length of one side of the garden in m.\nAnswer: 19\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable garden has an area of 361 m^2.\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 361 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the garden in m.",
+            "answer": "19"
+          }
+        ],
         "context": "square-garden",
         "answer": "76",
         "accepted": [
@@ -2593,6 +2661,9 @@
       {
         "id": "POW-7.04/f14-01.1",
         "prompt": "(a) Write 2304 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f14-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^8 × 3^2",
         "accepted": [
@@ -2637,7 +2708,16 @@
       },
       {
         "id": "POW-7.04/f14-01.2",
-        "prompt": "(a) Write 2304 as a product of prime factors, in index form.\nAnswer: 2^8 × 3^2\n(b) Hence find √2304.",
+        "prompt": "(b) Hence find √2304.",
+        "group": "POW-7.04/f14-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 2304 as a product of prime factors, in index form.",
+            "answer": "2^8 × 3^2"
+          }
+        ],
         "context": null,
         "answer": "48",
         "accepted": [
@@ -2741,6 +2821,10 @@
       {
         "id": "POW-7.04/f17-01.1",
         "prompt": "A square vegetable garden has an area of 225 m^2.\n(a) Find the length of one side of the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 225 m^2.",
         "context": "square-garden",
         "answer": "15",
         "accepted": [
@@ -2790,7 +2874,17 @@
       },
       {
         "id": "POW-7.04/f17-01.2",
-        "prompt": "A square vegetable garden has an area of 225 m^2.\n(a) Find the length of one side of the garden in m.\nAnswer: 15\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable garden has an area of 225 m^2.\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 225 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the garden in m.",
+            "answer": "15"
+          }
+        ],
         "context": "square-garden",
         "answer": "60",
         "accepted": [
@@ -3037,6 +3131,9 @@
       {
         "id": "POW-7.04/f23-01.1",
         "prompt": "(a) Write 576 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f23-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^6 × 3^2",
         "accepted": [
@@ -3081,7 +3178,16 @@
       },
       {
         "id": "POW-7.04/f23-01.2",
-        "prompt": "(a) Write 576 as a product of prime factors, in index form.\nAnswer: 2^6 × 3^2\n(b) Hence find √576.",
+        "prompt": "(b) Hence find √576.",
+        "group": "POW-7.04/f23-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 576 as a product of prime factors, in index form.",
+            "answer": "2^6 × 3^2"
+          }
+        ],
         "context": null,
         "answer": "24",
         "accepted": [
@@ -3331,6 +3437,9 @@
       {
         "id": "POW-7.04/f30-01.1",
         "prompt": "(a) Write 1296 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f30-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^4 × 3^4",
         "accepted": [
@@ -3375,7 +3484,16 @@
       },
       {
         "id": "POW-7.04/f30-01.2",
-        "prompt": "(a) Write 1296 as a product of prime factors, in index form.\nAnswer: 2^4 × 3^4\n(b) Hence find √1296.",
+        "prompt": "(b) Hence find √1296.",
+        "group": "POW-7.04/f30-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 1296 as a product of prime factors, in index form.",
+            "answer": "2^4 × 3^4"
+          }
+        ],
         "context": null,
         "answer": "36",
         "accepted": [
@@ -3429,6 +3547,10 @@
       {
         "id": "POW-7.04/f31-01.1",
         "prompt": "A square vegetable garden has an area of 196 m^2.\n(a) Find the length of one side of the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f31-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 196 m^2.",
         "context": "square-garden",
         "answer": "14",
         "accepted": [
@@ -3478,7 +3600,17 @@
       },
       {
         "id": "POW-7.04/f31-01.2",
-        "prompt": "A square vegetable garden has an area of 196 m^2.\n(a) Find the length of one side of the garden in m.\nAnswer: 14\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable garden has an area of 196 m^2.\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f31-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 196 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the garden in m.",
+            "answer": "14"
+          }
+        ],
         "context": "square-garden",
         "answer": "56",
         "accepted": [
@@ -3873,6 +4005,9 @@
       {
         "id": "POW-7.04/f54-01.1",
         "prompt": "(a) Write 5625 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f54-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3^2 × 5^4",
         "accepted": [
@@ -3917,7 +4052,16 @@
       },
       {
         "id": "POW-7.04/f54-01.2",
-        "prompt": "(a) Write 5625 as a product of prime factors, in index form.\nAnswer: 3^2 × 5^4\n(b) Hence find √5625.",
+        "prompt": "(b) Hence find √5625.",
+        "group": "POW-7.04/f54-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 5625 as a product of prime factors, in index form.",
+            "answer": "3^2 × 5^4"
+          }
+        ],
         "context": null,
         "answer": "75",
         "accepted": [
@@ -3971,6 +4115,9 @@
       {
         "id": "POW-7.04/f59-01.1",
         "prompt": "(a) Write 5184 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f59-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^6 × 3^4",
         "accepted": [
@@ -4015,7 +4162,16 @@
       },
       {
         "id": "POW-7.04/f59-01.2",
-        "prompt": "(a) Write 5184 as a product of prime factors, in index form.\nAnswer: 2^6 × 3^4\n(b) Hence find √5184.",
+        "prompt": "(b) Hence find √5184.",
+        "group": "POW-7.04/f59-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 5184 as a product of prime factors, in index form.",
+            "answer": "2^6 × 3^4"
+          }
+        ],
         "context": null,
         "answer": "72",
         "accepted": [
@@ -4216,6 +4372,10 @@
       {
         "id": "POW-7.04/f75-01.1",
         "prompt": "A square vegetable garden has an area of 169 m^2.\n(a) Find the length of one side of the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f75-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 169 m^2.",
         "context": "square-garden",
         "answer": "13",
         "accepted": [
@@ -4265,7 +4425,17 @@
       },
       {
         "id": "POW-7.04/f75-01.2",
-        "prompt": "A square vegetable garden has an area of 169 m^2.\n(a) Find the length of one side of the garden in m.\nAnswer: 13\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable garden has an area of 169 m^2.\n(b) Find the distance once round the garden in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f75-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square vegetable garden has an area of 169 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the garden in m.",
+            "answer": "13"
+          }
+        ],
         "context": "square-garden",
         "answer": "52",
         "accepted": [
@@ -4314,6 +4484,9 @@
       {
         "id": "POW-7.04/f80-01.1",
         "prompt": "(a) Write 324 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f80-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^2 × 3^4",
         "accepted": [
@@ -4358,7 +4531,16 @@
       },
       {
         "id": "POW-7.04/f80-01.2",
-        "prompt": "(a) Write 324 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^4\n(b) Hence find √324.",
+        "prompt": "(b) Hence find √324.",
+        "group": "POW-7.04/f80-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 324 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3^4"
+          }
+        ],
         "context": null,
         "answer": "18",
         "accepted": [
@@ -4461,6 +4643,9 @@
       {
         "id": "POW-7.04/f85-01.1",
         "prompt": "(a) Write 900 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f85-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^2 × 3^2 × 5^2",
         "accepted": [
@@ -4497,7 +4682,16 @@
       },
       {
         "id": "POW-7.04/f85-01.2",
-        "prompt": "(a) Write 900 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^2 × 5^2\n(b) Hence find √900.",
+        "prompt": "(b) Hence find √900.",
+        "group": "POW-7.04/f85-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 900 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3^2 × 5^2"
+          }
+        ],
         "context": null,
         "answer": "30",
         "accepted": [
@@ -4602,6 +4796,9 @@
       {
         "id": "POW-7.04/f93-01.1",
         "prompt": "(a) Write 1764 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f93-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^2 × 3^2 × 7^2",
         "accepted": [
@@ -4638,7 +4835,16 @@
       },
       {
         "id": "POW-7.04/f93-01.2",
-        "prompt": "(a) Write 1764 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^2 × 7^2\n(b) Hence find √1764.",
+        "prompt": "(b) Hence find √1764.",
+        "group": "POW-7.04/f93-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 1764 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3^2 × 7^2"
+          }
+        ],
         "context": null,
         "answer": "42",
         "accepted": [
@@ -4696,6 +4902,10 @@
       {
         "id": "POW-7.04/f1-01.1",
         "prompt": "Two square plots: the first has an area of 144 m^2 and the second has an area of 289 m^2.\n(a) Find the length of one side of the first plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f1-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 144 m^2 and the second has an area of 289 m^2.",
         "context": "two-plots",
         "answer": "12",
         "accepted": [
@@ -4747,7 +4957,17 @@
       },
       {
         "id": "POW-7.04/f1-01.2",
-        "prompt": "Two square plots: the first has an area of 144 m^2 and the second has an area of 289 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 12\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 144 m^2 and the second has an area of 289 m^2.\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f1-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 144 m^2 and the second has an area of 289 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "12"
+          }
+        ],
         "context": "two-plots",
         "answer": "17",
         "accepted": [
@@ -4800,7 +5020,21 @@
       },
       {
         "id": "POW-7.04/f1-01.3",
-        "prompt": "Two square plots: the first has an area of 144 m^2 and the second has an area of 289 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 12\n(b) Find the length of one side of the second plot in m.\nAnswer: 17\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 144 m^2 and the second has an area of 289 m^2.\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f1-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 144 m^2 and the second has an area of 289 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "12"
+          },
+          {
+            "prompt": "(b) Find the length of one side of the second plot in m.",
+            "answer": "17"
+          }
+        ],
         "context": "two-plots",
         "answer": "5",
         "accepted": [
@@ -4852,6 +5086,10 @@
       {
         "id": "POW-7.04/f2-01.1",
         "prompt": "A square plot has an area of 144 m^2. A fence costs KSh 80 for each metre.\n(a) Find the length of one side of the plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f2-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square plot has an area of 144 m^2. A fence costs KSh 80 for each metre.",
         "context": "fence-cost",
         "answer": "12",
         "accepted": [
@@ -4902,7 +5140,17 @@
       },
       {
         "id": "POW-7.04/f2-01.2",
-        "prompt": "A square plot has an area of 144 m^2. A fence costs KSh 80 for each metre.\n(a) Find the length of one side of the plot in m.\nAnswer: 12\n(b) Find the distance once round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 144 m^2. A fence costs KSh 80 for each metre.\n(b) Find the distance once round the plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f2-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square plot has an area of 144 m^2. A fence costs KSh 80 for each metre.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the plot in m.",
+            "answer": "12"
+          }
+        ],
         "context": "fence-cost",
         "answer": "48",
         "accepted": [
@@ -4951,7 +5199,21 @@
       },
       {
         "id": "POW-7.04/f2-01.3",
-        "prompt": "A square plot has an area of 144 m^2. A fence costs KSh 80 for each metre.\n(a) Find the length of one side of the plot in m.\nAnswer: 12\n(b) Find the distance once round the plot in m.\nAnswer: 48\n(c) Find the cost of fencing right round the plot, in KSh.",
+        "prompt": "A square plot has an area of 144 m^2. A fence costs KSh 80 for each metre.\n(c) Find the cost of fencing right round the plot, in KSh.",
+        "group": "POW-7.04/f2-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square plot has an area of 144 m^2. A fence costs KSh 80 for each metre.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the plot in m.",
+            "answer": "12"
+          },
+          {
+            "prompt": "(b) Find the distance once round the plot in m.",
+            "answer": "48"
+          }
+        ],
         "context": "fence-cost",
         "answer": "3840",
         "accepted": [
@@ -5002,6 +5264,10 @@
       {
         "id": "POW-7.04/f3-01.1",
         "prompt": "Two square plots: the first has an area of 256 m^2 and the second has an area of 625 m^2.\n(a) Find the length of one side of the first plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f3-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 256 m^2 and the second has an area of 625 m^2.",
         "context": "two-plots",
         "answer": "16",
         "accepted": [
@@ -5053,7 +5319,17 @@
       },
       {
         "id": "POW-7.04/f3-01.2",
-        "prompt": "Two square plots: the first has an area of 256 m^2 and the second has an area of 625 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 16\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 256 m^2 and the second has an area of 625 m^2.\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f3-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 256 m^2 and the second has an area of 625 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "16"
+          }
+        ],
         "context": "two-plots",
         "answer": "25",
         "accepted": [
@@ -5106,7 +5382,21 @@
       },
       {
         "id": "POW-7.04/f3-01.3",
-        "prompt": "Two square plots: the first has an area of 256 m^2 and the second has an area of 625 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 16\n(b) Find the length of one side of the second plot in m.\nAnswer: 25\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 256 m^2 and the second has an area of 625 m^2.\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f3-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 256 m^2 and the second has an area of 625 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "16"
+          },
+          {
+            "prompt": "(b) Find the length of one side of the second plot in m.",
+            "answer": "25"
+          }
+        ],
         "context": "two-plots",
         "answer": "9",
         "accepted": [
@@ -5158,6 +5448,10 @@
       {
         "id": "POW-7.04/f4-01.1",
         "prompt": "A square field has an area of 2304 m^2.\n(a) Write 2304 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f4-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square field has an area of 2304 m^2.",
         "context": "field-fenced",
         "answer": "2^8 × 3^2",
         "accepted": [
@@ -5196,7 +5490,17 @@
       },
       {
         "id": "POW-7.04/f4-01.2",
-        "prompt": "A square field has an area of 2304 m^2.\n(a) Write 2304 as a product of prime factors, in index form.\nAnswer: 2^8 × 3^2\n(b) Hence find the length of one side of the field in m. (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 2304 m^2.\n(b) Hence find the length of one side of the field in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f4-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square field has an area of 2304 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 2304 as a product of prime factors, in index form.",
+            "answer": "2^8 × 3^2"
+          }
+        ],
         "context": "field-fenced",
         "answer": "48",
         "accepted": [
@@ -5250,7 +5554,21 @@
       },
       {
         "id": "POW-7.04/f4-01.3",
-        "prompt": "A square field has an area of 2304 m^2.\n(a) Write 2304 as a product of prime factors, in index form.\nAnswer: 2^8 × 3^2\n(b) Hence find the length of one side of the field in m.\nAnswer: 48\n(c) Find the length of fence needed to go once round the field, in m. (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 2304 m^2.\n(c) Find the length of fence needed to go once round the field, in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f4-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square field has an area of 2304 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 2304 as a product of prime factors, in index form.",
+            "answer": "2^8 × 3^2"
+          },
+          {
+            "prompt": "(b) Hence find the length of one side of the field in m.",
+            "answer": "48"
+          }
+        ],
         "context": "field-fenced",
         "answer": "192",
         "accepted": [
@@ -5303,6 +5621,10 @@
       {
         "id": "POW-7.04/f5-01.1",
         "prompt": "A square field has an area of 1296 m^2.\n(a) Write 1296 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f5-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square field has an area of 1296 m^2.",
         "context": "field-fenced",
         "answer": "2^4 × 3^4",
         "accepted": [
@@ -5341,7 +5663,17 @@
       },
       {
         "id": "POW-7.04/f5-01.2",
-        "prompt": "A square field has an area of 1296 m^2.\n(a) Write 1296 as a product of prime factors, in index form.\nAnswer: 2^4 × 3^4\n(b) Hence find the length of one side of the field in m. (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 1296 m^2.\n(b) Hence find the length of one side of the field in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f5-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square field has an area of 1296 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 1296 as a product of prime factors, in index form.",
+            "answer": "2^4 × 3^4"
+          }
+        ],
         "context": "field-fenced",
         "answer": "36",
         "accepted": [
@@ -5395,7 +5727,21 @@
       },
       {
         "id": "POW-7.04/f5-01.3",
-        "prompt": "A square field has an area of 1296 m^2.\n(a) Write 1296 as a product of prime factors, in index form.\nAnswer: 2^4 × 3^4\n(b) Hence find the length of one side of the field in m.\nAnswer: 36\n(c) Find the length of fence needed to go once round the field, in m. (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 1296 m^2.\n(c) Find the length of fence needed to go once round the field, in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f5-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square field has an area of 1296 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 1296 as a product of prime factors, in index form.",
+            "answer": "2^4 × 3^4"
+          },
+          {
+            "prompt": "(b) Hence find the length of one side of the field in m.",
+            "answer": "36"
+          }
+        ],
         "context": "field-fenced",
         "answer": "144",
         "accepted": [
@@ -5448,6 +5794,10 @@
       {
         "id": "POW-7.04/f6-01.1",
         "prompt": "Square tiles of area 25 cm^2 are used to cover a square floor of area 400 cm^2, with no gaps.\n(a) Find the length of one side of a tile in cm. (Leave out the units when you type.)",
+        "group": "POW-7.04/f6-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Square tiles of area 25 cm^2 are used to cover a square floor of area 400 cm^2, with no gaps.",
         "context": "tiles-floor",
         "answer": "5",
         "accepted": [
@@ -5499,7 +5849,17 @@
       },
       {
         "id": "POW-7.04/f6-01.2",
-        "prompt": "Square tiles of area 25 cm^2 are used to cover a square floor of area 400 cm^2, with no gaps.\n(a) Find the length of one side of a tile in cm.\nAnswer: 5\n(b) Find the length of one side of the floor in cm. (Leave out the units when you type.)",
+        "prompt": "Square tiles of area 25 cm^2 are used to cover a square floor of area 400 cm^2, with no gaps.\n(b) Find the length of one side of the floor in cm. (Leave out the units when you type.)",
+        "group": "POW-7.04/f6-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Square tiles of area 25 cm^2 are used to cover a square floor of area 400 cm^2, with no gaps.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of a tile in cm.",
+            "answer": "5"
+          }
+        ],
         "context": "tiles-floor",
         "answer": "20",
         "accepted": [
@@ -5552,7 +5912,21 @@
       },
       {
         "id": "POW-7.04/f6-01.3",
-        "prompt": "Square tiles of area 25 cm^2 are used to cover a square floor of area 400 cm^2, with no gaps.\n(a) Find the length of one side of a tile in cm.\nAnswer: 5\n(b) Find the length of one side of the floor in cm.\nAnswer: 20\n(c) How many tiles cover the floor?",
+        "prompt": "Square tiles of area 25 cm^2 are used to cover a square floor of area 400 cm^2, with no gaps.\n(c) How many tiles cover the floor?",
+        "group": "POW-7.04/f6-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Square tiles of area 25 cm^2 are used to cover a square floor of area 400 cm^2, with no gaps.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of a tile in cm.",
+            "answer": "5"
+          },
+          {
+            "prompt": "(b) Find the length of one side of the floor in cm.",
+            "answer": "20"
+          }
+        ],
         "context": "tiles-floor",
         "answer": "16",
         "accepted": [
@@ -5604,6 +5978,10 @@
       {
         "id": "POW-7.04/f7-01.1",
         "prompt": "A square field has an area of 900 m^2.\n(a) Write 900 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f7-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square field has an area of 900 m^2.",
         "context": "field-fenced",
         "answer": "2^2 × 3^2 × 5^2",
         "accepted": [
@@ -5642,7 +6020,17 @@
       },
       {
         "id": "POW-7.04/f7-01.2",
-        "prompt": "A square field has an area of 900 m^2.\n(a) Write 900 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^2 × 5^2\n(b) Hence find the length of one side of the field in m. (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 900 m^2.\n(b) Hence find the length of one side of the field in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f7-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square field has an area of 900 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 900 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3^2 × 5^2"
+          }
+        ],
         "context": "field-fenced",
         "answer": "30",
         "accepted": [
@@ -5698,7 +6086,21 @@
       },
       {
         "id": "POW-7.04/f7-01.3",
-        "prompt": "A square field has an area of 900 m^2.\n(a) Write 900 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^2 × 5^2\n(b) Hence find the length of one side of the field in m.\nAnswer: 30\n(c) Find the length of fence needed to go once round the field, in m. (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 900 m^2.\n(c) Find the length of fence needed to go once round the field, in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f7-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square field has an area of 900 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 900 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3^2 × 5^2"
+          },
+          {
+            "prompt": "(b) Hence find the length of one side of the field in m.",
+            "answer": "30"
+          }
+        ],
         "context": "field-fenced",
         "answer": "120",
         "accepted": [
@@ -5753,6 +6155,10 @@
       {
         "id": "POW-7.04/f8-01.1",
         "prompt": "Two square plots: the first has an area of 256 m^2 and the second has an area of 529 m^2.\n(a) Find the length of one side of the first plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f8-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 256 m^2 and the second has an area of 529 m^2.",
         "context": "two-plots",
         "answer": "16",
         "accepted": [
@@ -5804,7 +6210,17 @@
       },
       {
         "id": "POW-7.04/f8-01.2",
-        "prompt": "Two square plots: the first has an area of 256 m^2 and the second has an area of 529 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 16\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 256 m^2 and the second has an area of 529 m^2.\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f8-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 256 m^2 and the second has an area of 529 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "16"
+          }
+        ],
         "context": "two-plots",
         "answer": "23",
         "accepted": [
@@ -5857,7 +6273,21 @@
       },
       {
         "id": "POW-7.04/f8-01.3",
-        "prompt": "Two square plots: the first has an area of 256 m^2 and the second has an area of 529 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 16\n(b) Find the length of one side of the second plot in m.\nAnswer: 23\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 256 m^2 and the second has an area of 529 m^2.\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f8-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 256 m^2 and the second has an area of 529 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "16"
+          },
+          {
+            "prompt": "(b) Find the length of one side of the second plot in m.",
+            "answer": "23"
+          }
+        ],
         "context": "two-plots",
         "answer": "7",
         "accepted": [
@@ -5909,6 +6339,10 @@
       {
         "id": "POW-7.04/f9-01.1",
         "prompt": "A square plot has an area of 144 m^2. A fence costs KSh 60 for each metre.\n(a) Find the length of one side of the plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f9-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square plot has an area of 144 m^2. A fence costs KSh 60 for each metre.",
         "context": "fence-cost",
         "answer": "12",
         "accepted": [
@@ -5959,7 +6393,17 @@
       },
       {
         "id": "POW-7.04/f9-01.2",
-        "prompt": "A square plot has an area of 144 m^2. A fence costs KSh 60 for each metre.\n(a) Find the length of one side of the plot in m.\nAnswer: 12\n(b) Find the distance once round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 144 m^2. A fence costs KSh 60 for each metre.\n(b) Find the distance once round the plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f9-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square plot has an area of 144 m^2. A fence costs KSh 60 for each metre.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the plot in m.",
+            "answer": "12"
+          }
+        ],
         "context": "fence-cost",
         "answer": "48",
         "accepted": [
@@ -6008,7 +6452,21 @@
       },
       {
         "id": "POW-7.04/f9-01.3",
-        "prompt": "A square plot has an area of 144 m^2. A fence costs KSh 60 for each metre.\n(a) Find the length of one side of the plot in m.\nAnswer: 12\n(b) Find the distance once round the plot in m.\nAnswer: 48\n(c) Find the cost of fencing right round the plot, in KSh.",
+        "prompt": "A square plot has an area of 144 m^2. A fence costs KSh 60 for each metre.\n(c) Find the cost of fencing right round the plot, in KSh.",
+        "group": "POW-7.04/f9-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square plot has an area of 144 m^2. A fence costs KSh 60 for each metre.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the plot in m.",
+            "answer": "12"
+          },
+          {
+            "prompt": "(b) Find the distance once round the plot in m.",
+            "answer": "48"
+          }
+        ],
         "context": "fence-cost",
         "answer": "2880",
         "accepted": [
@@ -6059,6 +6517,10 @@
       {
         "id": "POW-7.04/f10-01.1",
         "prompt": "A square field has an area of 576 m^2.\n(a) Write 576 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f10-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square field has an area of 576 m^2.",
         "context": "field-fenced",
         "answer": "2^6 × 3^2",
         "accepted": [
@@ -6097,7 +6559,17 @@
       },
       {
         "id": "POW-7.04/f10-01.2",
-        "prompt": "A square field has an area of 576 m^2.\n(a) Write 576 as a product of prime factors, in index form.\nAnswer: 2^6 × 3^2\n(b) Hence find the length of one side of the field in m. (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 576 m^2.\n(b) Hence find the length of one side of the field in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f10-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square field has an area of 576 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 576 as a product of prime factors, in index form.",
+            "answer": "2^6 × 3^2"
+          }
+        ],
         "context": "field-fenced",
         "answer": "24",
         "accepted": [
@@ -6151,7 +6623,21 @@
       },
       {
         "id": "POW-7.04/f10-01.3",
-        "prompt": "A square field has an area of 576 m^2.\n(a) Write 576 as a product of prime factors, in index form.\nAnswer: 2^6 × 3^2\n(b) Hence find the length of one side of the field in m.\nAnswer: 24\n(c) Find the length of fence needed to go once round the field, in m. (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 576 m^2.\n(c) Find the length of fence needed to go once round the field, in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f10-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square field has an area of 576 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 576 as a product of prime factors, in index form.",
+            "answer": "2^6 × 3^2"
+          },
+          {
+            "prompt": "(b) Hence find the length of one side of the field in m.",
+            "answer": "24"
+          }
+        ],
         "context": "field-fenced",
         "answer": "96",
         "accepted": [
@@ -6204,6 +6690,10 @@
       {
         "id": "POW-7.04/f11-01.1",
         "prompt": "A square plot has an area of 169 m^2. A fence costs KSh 40 for each metre.\n(a) Find the length of one side of the plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f11-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square plot has an area of 169 m^2. A fence costs KSh 40 for each metre.",
         "context": "fence-cost",
         "answer": "13",
         "accepted": [
@@ -6254,7 +6744,17 @@
       },
       {
         "id": "POW-7.04/f11-01.2",
-        "prompt": "A square plot has an area of 169 m^2. A fence costs KSh 40 for each metre.\n(a) Find the length of one side of the plot in m.\nAnswer: 13\n(b) Find the distance once round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 169 m^2. A fence costs KSh 40 for each metre.\n(b) Find the distance once round the plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f11-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square plot has an area of 169 m^2. A fence costs KSh 40 for each metre.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the plot in m.",
+            "answer": "13"
+          }
+        ],
         "context": "fence-cost",
         "answer": "52",
         "accepted": [
@@ -6303,7 +6803,21 @@
       },
       {
         "id": "POW-7.04/f11-01.3",
-        "prompt": "A square plot has an area of 169 m^2. A fence costs KSh 40 for each metre.\n(a) Find the length of one side of the plot in m.\nAnswer: 13\n(b) Find the distance once round the plot in m.\nAnswer: 52\n(c) Find the cost of fencing right round the plot, in KSh.",
+        "prompt": "A square plot has an area of 169 m^2. A fence costs KSh 40 for each metre.\n(c) Find the cost of fencing right round the plot, in KSh.",
+        "group": "POW-7.04/f11-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square plot has an area of 169 m^2. A fence costs KSh 40 for each metre.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the plot in m.",
+            "answer": "13"
+          },
+          {
+            "prompt": "(b) Find the distance once round the plot in m.",
+            "answer": "52"
+          }
+        ],
         "context": "fence-cost",
         "answer": "2080",
         "accepted": [
@@ -6354,6 +6868,10 @@
       {
         "id": "POW-7.04/f13-01.1",
         "prompt": "A square field has an area of 1764 m^2.\n(a) Write 1764 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f13-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square field has an area of 1764 m^2.",
         "context": "field-fenced",
         "answer": "2^2 × 3^2 × 7^2",
         "accepted": [
@@ -6392,7 +6910,17 @@
       },
       {
         "id": "POW-7.04/f13-01.2",
-        "prompt": "A square field has an area of 1764 m^2.\n(a) Write 1764 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^2 × 7^2\n(b) Hence find the length of one side of the field in m. (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 1764 m^2.\n(b) Hence find the length of one side of the field in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f13-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square field has an area of 1764 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 1764 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3^2 × 7^2"
+          }
+        ],
         "context": "field-fenced",
         "answer": "42",
         "accepted": [
@@ -6448,7 +6976,21 @@
       },
       {
         "id": "POW-7.04/f13-01.3",
-        "prompt": "A square field has an area of 1764 m^2.\n(a) Write 1764 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^2 × 7^2\n(b) Hence find the length of one side of the field in m.\nAnswer: 42\n(c) Find the length of fence needed to go once round the field, in m. (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 1764 m^2.\n(c) Find the length of fence needed to go once round the field, in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f13-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square field has an area of 1764 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 1764 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3^2 × 7^2"
+          },
+          {
+            "prompt": "(b) Hence find the length of one side of the field in m.",
+            "answer": "42"
+          }
+        ],
         "context": "field-fenced",
         "answer": "168",
         "accepted": [
@@ -6503,6 +7045,10 @@
       {
         "id": "POW-7.04/f14-01.1",
         "prompt": "A square plot has an area of 225 m^2. A fence costs KSh 40 for each metre.\n(a) Find the length of one side of the plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f14-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square plot has an area of 225 m^2. A fence costs KSh 40 for each metre.",
         "context": "fence-cost",
         "answer": "15",
         "accepted": [
@@ -6553,7 +7099,17 @@
       },
       {
         "id": "POW-7.04/f14-01.2",
-        "prompt": "A square plot has an area of 225 m^2. A fence costs KSh 40 for each metre.\n(a) Find the length of one side of the plot in m.\nAnswer: 15\n(b) Find the distance once round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 225 m^2. A fence costs KSh 40 for each metre.\n(b) Find the distance once round the plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f14-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square plot has an area of 225 m^2. A fence costs KSh 40 for each metre.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the plot in m.",
+            "answer": "15"
+          }
+        ],
         "context": "fence-cost",
         "answer": "60",
         "accepted": [
@@ -6602,7 +7158,21 @@
       },
       {
         "id": "POW-7.04/f14-01.3",
-        "prompt": "A square plot has an area of 225 m^2. A fence costs KSh 40 for each metre.\n(a) Find the length of one side of the plot in m.\nAnswer: 15\n(b) Find the distance once round the plot in m.\nAnswer: 60\n(c) Find the cost of fencing right round the plot, in KSh.",
+        "prompt": "A square plot has an area of 225 m^2. A fence costs KSh 40 for each metre.\n(c) Find the cost of fencing right round the plot, in KSh.",
+        "group": "POW-7.04/f14-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square plot has an area of 225 m^2. A fence costs KSh 40 for each metre.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the plot in m.",
+            "answer": "15"
+          },
+          {
+            "prompt": "(b) Find the distance once round the plot in m.",
+            "answer": "60"
+          }
+        ],
         "context": "fence-cost",
         "answer": "2400",
         "accepted": [
@@ -6653,6 +7223,10 @@
       {
         "id": "POW-7.04/f15-01.1",
         "prompt": "Two square plots: the first has an area of 121 m^2 and the second has an area of 324 m^2.\n(a) Find the length of one side of the first plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 121 m^2 and the second has an area of 324 m^2.",
         "context": "two-plots",
         "answer": "11",
         "accepted": [
@@ -6704,7 +7278,17 @@
       },
       {
         "id": "POW-7.04/f15-01.2",
-        "prompt": "Two square plots: the first has an area of 121 m^2 and the second has an area of 324 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 11\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 121 m^2 and the second has an area of 324 m^2.\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 121 m^2 and the second has an area of 324 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "11"
+          }
+        ],
         "context": "two-plots",
         "answer": "18",
         "accepted": [
@@ -6757,7 +7341,21 @@
       },
       {
         "id": "POW-7.04/f15-01.3",
-        "prompt": "Two square plots: the first has an area of 121 m^2 and the second has an area of 324 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 11\n(b) Find the length of one side of the second plot in m.\nAnswer: 18\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 121 m^2 and the second has an area of 324 m^2.\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 121 m^2 and the second has an area of 324 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "11"
+          },
+          {
+            "prompt": "(b) Find the length of one side of the second plot in m.",
+            "answer": "18"
+          }
+        ],
         "context": "two-plots",
         "answer": "7",
         "accepted": [
@@ -6809,6 +7407,10 @@
       {
         "id": "POW-7.04/f16-01.1",
         "prompt": "A square field has an area of 324 m^2.\n(a) Write 324 as a product of prime factors, in index form.",
+        "group": "POW-7.04/f16-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square field has an area of 324 m^2.",
         "context": "field-fenced",
         "answer": "2^2 × 3^4",
         "accepted": [
@@ -6847,7 +7449,17 @@
       },
       {
         "id": "POW-7.04/f16-01.2",
-        "prompt": "A square field has an area of 324 m^2.\n(a) Write 324 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^4\n(b) Hence find the length of one side of the field in m. (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 324 m^2.\n(b) Hence find the length of one side of the field in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f16-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square field has an area of 324 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 324 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3^4"
+          }
+        ],
         "context": "field-fenced",
         "answer": "18",
         "accepted": [
@@ -6901,7 +7513,21 @@
       },
       {
         "id": "POW-7.04/f16-01.3",
-        "prompt": "A square field has an area of 324 m^2.\n(a) Write 324 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^4\n(b) Hence find the length of one side of the field in m.\nAnswer: 18\n(c) Find the length of fence needed to go once round the field, in m. (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 324 m^2.\n(c) Find the length of fence needed to go once round the field, in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f16-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square field has an area of 324 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 324 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3^4"
+          },
+          {
+            "prompt": "(b) Hence find the length of one side of the field in m.",
+            "answer": "18"
+          }
+        ],
         "context": "field-fenced",
         "answer": "72",
         "accepted": [
@@ -6954,6 +7580,10 @@
       {
         "id": "POW-7.04/f20-01.1",
         "prompt": "Two square plots: the first has an area of 196 m^2 and the second has an area of 289 m^2.\n(a) Find the length of one side of the first plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f20-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 196 m^2 and the second has an area of 289 m^2.",
         "context": "two-plots",
         "answer": "14",
         "accepted": [
@@ -7005,7 +7635,17 @@
       },
       {
         "id": "POW-7.04/f20-01.2",
-        "prompt": "Two square plots: the first has an area of 196 m^2 and the second has an area of 289 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 14\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 196 m^2 and the second has an area of 289 m^2.\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f20-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 196 m^2 and the second has an area of 289 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "14"
+          }
+        ],
         "context": "two-plots",
         "answer": "17",
         "accepted": [
@@ -7058,7 +7698,21 @@
       },
       {
         "id": "POW-7.04/f20-01.3",
-        "prompt": "Two square plots: the first has an area of 196 m^2 and the second has an area of 289 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 14\n(b) Find the length of one side of the second plot in m.\nAnswer: 17\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 196 m^2 and the second has an area of 289 m^2.\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f20-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 196 m^2 and the second has an area of 289 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "14"
+          },
+          {
+            "prompt": "(b) Find the length of one side of the second plot in m.",
+            "answer": "17"
+          }
+        ],
         "context": "two-plots",
         "answer": "3",
         "accepted": [
@@ -7110,6 +7764,10 @@
       {
         "id": "POW-7.04/f22-01.1",
         "prompt": "Square tiles of area 9 cm^2 are used to cover a square floor of area 1296 cm^2, with no gaps.\n(a) Find the length of one side of a tile in cm. (Leave out the units when you type.)",
+        "group": "POW-7.04/f22-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Square tiles of area 9 cm^2 are used to cover a square floor of area 1296 cm^2, with no gaps.",
         "context": "tiles-floor",
         "answer": "3",
         "accepted": [
@@ -7161,7 +7819,17 @@
       },
       {
         "id": "POW-7.04/f22-01.2",
-        "prompt": "Square tiles of area 9 cm^2 are used to cover a square floor of area 1296 cm^2, with no gaps.\n(a) Find the length of one side of a tile in cm.\nAnswer: 3\n(b) Find the length of one side of the floor in cm. (Leave out the units when you type.)",
+        "prompt": "Square tiles of area 9 cm^2 are used to cover a square floor of area 1296 cm^2, with no gaps.\n(b) Find the length of one side of the floor in cm. (Leave out the units when you type.)",
+        "group": "POW-7.04/f22-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Square tiles of area 9 cm^2 are used to cover a square floor of area 1296 cm^2, with no gaps.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of a tile in cm.",
+            "answer": "3"
+          }
+        ],
         "context": "tiles-floor",
         "answer": "36",
         "accepted": [
@@ -7214,7 +7882,21 @@
       },
       {
         "id": "POW-7.04/f22-01.3",
-        "prompt": "Square tiles of area 9 cm^2 are used to cover a square floor of area 1296 cm^2, with no gaps.\n(a) Find the length of one side of a tile in cm.\nAnswer: 3\n(b) Find the length of one side of the floor in cm.\nAnswer: 36\n(c) How many tiles cover the floor?",
+        "prompt": "Square tiles of area 9 cm^2 are used to cover a square floor of area 1296 cm^2, with no gaps.\n(c) How many tiles cover the floor?",
+        "group": "POW-7.04/f22-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Square tiles of area 9 cm^2 are used to cover a square floor of area 1296 cm^2, with no gaps.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of a tile in cm.",
+            "answer": "3"
+          },
+          {
+            "prompt": "(b) Find the length of one side of the floor in cm.",
+            "answer": "36"
+          }
+        ],
         "context": "tiles-floor",
         "answer": "144",
         "accepted": [
@@ -7266,6 +7948,10 @@
       {
         "id": "POW-7.04/f23-01.1",
         "prompt": "Two square plots: the first has an area of 225 m^2 and the second has an area of 324 m^2.\n(a) Find the length of one side of the first plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f23-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 225 m^2 and the second has an area of 324 m^2.",
         "context": "two-plots",
         "answer": "15",
         "accepted": [
@@ -7317,7 +8003,17 @@
       },
       {
         "id": "POW-7.04/f23-01.2",
-        "prompt": "Two square plots: the first has an area of 225 m^2 and the second has an area of 324 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 15\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 225 m^2 and the second has an area of 324 m^2.\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f23-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 225 m^2 and the second has an area of 324 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "15"
+          }
+        ],
         "context": "two-plots",
         "answer": "18",
         "accepted": [
@@ -7370,7 +8066,21 @@
       },
       {
         "id": "POW-7.04/f23-01.3",
-        "prompt": "Two square plots: the first has an area of 225 m^2 and the second has an area of 324 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 15\n(b) Find the length of one side of the second plot in m.\nAnswer: 18\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 225 m^2 and the second has an area of 324 m^2.\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f23-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 225 m^2 and the second has an area of 324 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "15"
+          },
+          {
+            "prompt": "(b) Find the length of one side of the second plot in m.",
+            "answer": "18"
+          }
+        ],
         "context": "two-plots",
         "answer": "3",
         "accepted": [
@@ -7422,6 +8132,10 @@
       {
         "id": "POW-7.04/f24-01.1",
         "prompt": "A square plot has an area of 121 m^2. A fence costs KSh 50 for each metre.\n(a) Find the length of one side of the plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f24-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square plot has an area of 121 m^2. A fence costs KSh 50 for each metre.",
         "context": "fence-cost",
         "answer": "11",
         "accepted": [
@@ -7472,7 +8186,17 @@
       },
       {
         "id": "POW-7.04/f24-01.2",
-        "prompt": "A square plot has an area of 121 m^2. A fence costs KSh 50 for each metre.\n(a) Find the length of one side of the plot in m.\nAnswer: 11\n(b) Find the distance once round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 121 m^2. A fence costs KSh 50 for each metre.\n(b) Find the distance once round the plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f24-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square plot has an area of 121 m^2. A fence costs KSh 50 for each metre.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the plot in m.",
+            "answer": "11"
+          }
+        ],
         "context": "fence-cost",
         "answer": "44",
         "accepted": [
@@ -7521,7 +8245,21 @@
       },
       {
         "id": "POW-7.04/f24-01.3",
-        "prompt": "A square plot has an area of 121 m^2. A fence costs KSh 50 for each metre.\n(a) Find the length of one side of the plot in m.\nAnswer: 11\n(b) Find the distance once round the plot in m.\nAnswer: 44\n(c) Find the cost of fencing right round the plot, in KSh.",
+        "prompt": "A square plot has an area of 121 m^2. A fence costs KSh 50 for each metre.\n(c) Find the cost of fencing right round the plot, in KSh.",
+        "group": "POW-7.04/f24-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square plot has an area of 121 m^2. A fence costs KSh 50 for each metre.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the plot in m.",
+            "answer": "11"
+          },
+          {
+            "prompt": "(b) Find the distance once round the plot in m.",
+            "answer": "44"
+          }
+        ],
         "context": "fence-cost",
         "answer": "2200",
         "accepted": [
@@ -7572,6 +8310,10 @@
       {
         "id": "POW-7.04/f25-01.1",
         "prompt": "Two square plots: the first has an area of 81 m^2 and the second has an area of 196 m^2.\n(a) Find the length of one side of the first plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f25-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 81 m^2 and the second has an area of 196 m^2.",
         "context": "two-plots",
         "answer": "9",
         "accepted": [
@@ -7623,7 +8365,17 @@
       },
       {
         "id": "POW-7.04/f25-01.2",
-        "prompt": "Two square plots: the first has an area of 81 m^2 and the second has an area of 196 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 9\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 81 m^2 and the second has an area of 196 m^2.\n(b) Find the length of one side of the second plot in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f25-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 81 m^2 and the second has an area of 196 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "9"
+          }
+        ],
         "context": "two-plots",
         "answer": "14",
         "accepted": [
@@ -7676,7 +8428,21 @@
       },
       {
         "id": "POW-7.04/f25-01.3",
-        "prompt": "Two square plots: the first has an area of 81 m^2 and the second has an area of 196 m^2.\n(a) Find the length of one side of the first plot in m.\nAnswer: 9\n(b) Find the length of one side of the second plot in m.\nAnswer: 14\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "prompt": "Two square plots: the first has an area of 81 m^2 and the second has an area of 196 m^2.\n(c) How much longer is a side of the second plot than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "group": "POW-7.04/f25-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square plots: the first has an area of 81 m^2 and the second has an area of 196 m^2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the length of one side of the first plot in m.",
+            "answer": "9"
+          },
+          {
+            "prompt": "(b) Find the length of one side of the second plot in m.",
+            "answer": "14"
+          }
+        ],
         "context": "two-plots",
         "answer": "5",
         "accepted": [
@@ -7726,6 +8492,11 @@
         ]
       }
     ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": []
   },
   "keys": [
     "caret"

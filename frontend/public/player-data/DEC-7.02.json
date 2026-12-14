@@ -6187,6 +6187,10 @@
       {
         "id": "DEC-7.02/f1-01.1",
         "prompt": "Imagine one cow gives 6.7 litres of milk in a day. A farmer has 4 cows.\n(a) Work out the litres of milk from the herd in one day.",
+        "group": "DEC-7.02/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine one cow gives 6.7 litres of milk in a day. A farmer has 4 cows.",
         "context": "cow",
         "answer": "26.8",
         "accepted": [
@@ -6236,7 +6240,17 @@
       },
       {
         "id": "DEC-7.02/f1-01.2",
-        "prompt": "Imagine one cow gives 6.7 litres of milk in a day. A farmer has 4 cows.\n(a) Work out the litres of milk from the herd in one day.\nAnswer: 26.8\n(b) Hence, find the litres from 10 times as many cows.",
+        "prompt": "Imagine one cow gives 6.7 litres of milk in a day. A farmer has 4 cows.\n(b) Hence, find the litres from 10 times as many cows.",
+        "group": "DEC-7.02/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine one cow gives 6.7 litres of milk in a day. A farmer has 4 cows.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the litres of milk from the herd in one day.",
+            "answer": "26.8"
+          }
+        ],
         "context": "cow",
         "answer": "268",
         "accepted": [
@@ -6283,6 +6297,10 @@
       {
         "id": "DEC-7.02/f2-01.1",
         "prompt": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.",
+        "group": "DEC-7.02/f2-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.",
         "context": "ribbon",
         "answer": "32.82",
         "accepted": [
@@ -6332,7 +6350,17 @@
       },
       {
         "id": "DEC-7.02/f2-01.2",
-        "prompt": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 32.82\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "group": "DEC-7.02/f2-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "32.82"
+          }
+        ],
         "context": "ribbon",
         "answer": "328.2",
         "accepted": [
@@ -6378,7 +6406,21 @@
       },
       {
         "id": "DEC-7.02/f2-01.3",
-        "prompt": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 32.82\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 328.2\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "group": "DEC-7.02/f2-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "32.82"
+          },
+          {
+            "prompt": "(b) Hence, find the total length of 10 times as many ribbons.",
+            "answer": "328.2"
+          }
+        ],
         "context": "ribbon",
         "answer": "65.64",
         "accepted": [
@@ -6425,6 +6467,10 @@
       {
         "id": "DEC-7.02/f3-01.1",
         "prompt": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.\n(a) Work out the total length of the ribbons, in metres.",
+        "group": "DEC-7.02/f3-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.",
         "context": "ribbon",
         "answer": "41.45",
         "accepted": [
@@ -6474,7 +6520,17 @@
       },
       {
         "id": "DEC-7.02/f3-01.2",
-        "prompt": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 41.45\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "group": "DEC-7.02/f3-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "41.45"
+          }
+        ],
         "context": "ribbon",
         "answer": "414.5",
         "accepted": [
@@ -6520,7 +6576,21 @@
       },
       {
         "id": "DEC-7.02/f3-01.3",
-        "prompt": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 41.45\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 414.5\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "group": "DEC-7.02/f3-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "41.45"
+          },
+          {
+            "prompt": "(b) Hence, find the total length of 10 times as many ribbons.",
+            "answer": "414.5"
+          }
+        ],
         "context": "ribbon",
         "answer": "82.9",
         "accepted": [
@@ -6567,6 +6637,10 @@
       {
         "id": "DEC-7.02/f4-01.1",
         "prompt": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.\n(a) Work out the total length of the ribbons, in metres.",
+        "group": "DEC-7.02/f4-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.",
         "context": "ribbon",
         "answer": "28.9",
         "accepted": [
@@ -6616,7 +6690,17 @@
       },
       {
         "id": "DEC-7.02/f4-01.2",
-        "prompt": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 28.9\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "group": "DEC-7.02/f4-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "28.9"
+          }
+        ],
         "context": "ribbon",
         "answer": "289",
         "accepted": [
@@ -6662,7 +6746,21 @@
       },
       {
         "id": "DEC-7.02/f4-01.3",
-        "prompt": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 28.9\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 289\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "group": "DEC-7.02/f4-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "28.9"
+          },
+          {
+            "prompt": "(b) Hence, find the total length of 10 times as many ribbons.",
+            "answer": "289"
+          }
+        ],
         "context": "ribbon",
         "answer": "57.8",
         "accepted": [
@@ -6709,6 +6807,10 @@
       {
         "id": "DEC-7.02/f5-01.1",
         "prompt": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.",
+        "group": "DEC-7.02/f5-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.",
         "context": "ribbon",
         "answer": "23.76",
         "accepted": [
@@ -6758,7 +6860,17 @@
       },
       {
         "id": "DEC-7.02/f5-01.2",
-        "prompt": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 23.76\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "group": "DEC-7.02/f5-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "23.76"
+          }
+        ],
         "context": "ribbon",
         "answer": "237.6",
         "accepted": [
@@ -6804,7 +6916,21 @@
       },
       {
         "id": "DEC-7.02/f5-01.3",
-        "prompt": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 23.76\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 237.6\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "group": "DEC-7.02/f5-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "23.76"
+          },
+          {
+            "prompt": "(b) Hence, find the total length of 10 times as many ribbons.",
+            "answer": "237.6"
+          }
+        ],
         "context": "ribbon",
         "answer": "47.52",
         "accepted": [
@@ -6851,6 +6977,10 @@
       {
         "id": "DEC-7.02/f6-01.1",
         "prompt": "The decimal is 9.2.\n(a) Find the product of 4 and 9.2.",
+        "group": "DEC-7.02/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The decimal is 9.2.",
         "context": null,
         "answer": "36.8",
         "accepted": [
@@ -6901,7 +7031,17 @@
       },
       {
         "id": "DEC-7.02/f6-01.2",
-        "prompt": "The decimal is 9.2.\n(a) Find the product of 4 and 9.2.\nAnswer: 36.8\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The decimal is 9.2.\n(b) Hence, work out 100 × your answer to (a).",
+        "group": "DEC-7.02/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The decimal is 9.2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the product of 4 and 9.2.",
+            "answer": "36.8"
+          }
+        ],
         "context": null,
         "answer": "3680",
         "accepted": [
@@ -6947,6 +7087,10 @@
       {
         "id": "DEC-7.02/f7-01.1",
         "prompt": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.",
+        "group": "DEC-7.02/f7-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.",
         "context": "ribbon",
         "answer": "11.04",
         "accepted": [
@@ -6996,7 +7140,17 @@
       },
       {
         "id": "DEC-7.02/f7-01.2",
-        "prompt": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 11.04\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "group": "DEC-7.02/f7-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "11.04"
+          }
+        ],
         "context": "ribbon",
         "answer": "110.4",
         "accepted": [
@@ -7042,7 +7196,21 @@
       },
       {
         "id": "DEC-7.02/f7-01.3",
-        "prompt": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 11.04\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 110.4\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "group": "DEC-7.02/f7-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "11.04"
+          },
+          {
+            "prompt": "(b) Hence, find the total length of 10 times as many ribbons.",
+            "answer": "110.4"
+          }
+        ],
         "context": "ribbon",
         "answer": "22.08",
         "accepted": [
@@ -7089,6 +7257,10 @@
       {
         "id": "DEC-7.02/f8-01.1",
         "prompt": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.\n(a) Work out the total length of the ribbons, in metres.",
+        "group": "DEC-7.02/f8-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.",
         "context": "ribbon",
         "answer": "58.17",
         "accepted": [
@@ -7138,7 +7310,17 @@
       },
       {
         "id": "DEC-7.02/f8-01.2",
-        "prompt": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 58.17\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "group": "DEC-7.02/f8-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "58.17"
+          }
+        ],
         "context": "ribbon",
         "answer": "581.7",
         "accepted": [
@@ -7184,7 +7366,21 @@
       },
       {
         "id": "DEC-7.02/f8-01.3",
-        "prompt": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 58.17\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 581.7\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "group": "DEC-7.02/f8-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "58.17"
+          },
+          {
+            "prompt": "(b) Hence, find the total length of 10 times as many ribbons.",
+            "answer": "581.7"
+          }
+        ],
         "context": "ribbon",
         "answer": "116.34",
         "accepted": [
@@ -7231,6 +7427,10 @@
       {
         "id": "DEC-7.02/f9-01.1",
         "prompt": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.",
+        "group": "DEC-7.02/f9-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.",
         "context": "ribbon",
         "answer": "14.04",
         "accepted": [
@@ -7280,7 +7480,17 @@
       },
       {
         "id": "DEC-7.02/f9-01.2",
-        "prompt": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 14.04\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "group": "DEC-7.02/f9-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "14.04"
+          }
+        ],
         "context": "ribbon",
         "answer": "140.4",
         "accepted": [
@@ -7326,7 +7536,21 @@
       },
       {
         "id": "DEC-7.02/f9-01.3",
-        "prompt": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 14.04\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 140.4\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "group": "DEC-7.02/f9-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "14.04"
+          },
+          {
+            "prompt": "(b) Hence, find the total length of 10 times as many ribbons.",
+            "answer": "140.4"
+          }
+        ],
         "context": "ribbon",
         "answer": "28.08",
         "accepted": [
@@ -7373,6 +7597,10 @@
       {
         "id": "DEC-7.02/f10-01.1",
         "prompt": "The decimal is 8.85.\n(a) Find the product of 2 and 8.85.",
+        "group": "DEC-7.02/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The decimal is 8.85.",
         "context": null,
         "answer": "17.7",
         "accepted": [
@@ -7423,7 +7651,17 @@
       },
       {
         "id": "DEC-7.02/f10-01.2",
-        "prompt": "The decimal is 8.85.\n(a) Find the product of 2 and 8.85.\nAnswer: 17.7\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The decimal is 8.85.\n(b) Hence, work out 100 × your answer to (a).",
+        "group": "DEC-7.02/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The decimal is 8.85.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the product of 2 and 8.85.",
+            "answer": "17.7"
+          }
+        ],
         "context": null,
         "answer": "1770",
         "accepted": [
@@ -7469,6 +7707,10 @@
       {
         "id": "DEC-7.02/f11-01.1",
         "prompt": "The decimal is 5.44.\n(a) Work out 5.44 × 7.",
+        "group": "DEC-7.02/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The decimal is 5.44.",
         "context": null,
         "answer": "38.08",
         "accepted": [
@@ -7519,7 +7761,17 @@
       },
       {
         "id": "DEC-7.02/f11-01.2",
-        "prompt": "The decimal is 5.44.\n(a) Work out 5.44 × 7.\nAnswer: 38.08\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The decimal is 5.44.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.02/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The decimal is 5.44.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5.44 × 7.",
+            "answer": "38.08"
+          }
+        ],
         "context": null,
         "answer": "380.8",
         "accepted": [
@@ -7565,6 +7817,10 @@
       {
         "id": "DEC-7.02/f12-01.1",
         "prompt": "Imagine one cow gives 3.3 litres of milk in a day. A farmer has 6 cows.\n(a) Work out the litres of milk from the herd in one day.",
+        "group": "DEC-7.02/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine one cow gives 3.3 litres of milk in a day. A farmer has 6 cows.",
         "context": "cow",
         "answer": "19.8",
         "accepted": [
@@ -7614,7 +7870,17 @@
       },
       {
         "id": "DEC-7.02/f12-01.2",
-        "prompt": "Imagine one cow gives 3.3 litres of milk in a day. A farmer has 6 cows.\n(a) Work out the litres of milk from the herd in one day.\nAnswer: 19.8\n(b) Hence, find the litres from 10 times as many cows.",
+        "prompt": "Imagine one cow gives 3.3 litres of milk in a day. A farmer has 6 cows.\n(b) Hence, find the litres from 10 times as many cows.",
+        "group": "DEC-7.02/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine one cow gives 3.3 litres of milk in a day. A farmer has 6 cows.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the litres of milk from the herd in one day.",
+            "answer": "19.8"
+          }
+        ],
         "context": "cow",
         "answer": "198",
         "accepted": [
@@ -7661,6 +7927,10 @@
       {
         "id": "DEC-7.02/f13-01.1",
         "prompt": "The decimal is 6.18.\n(a) Find the product of 4 and 6.18.",
+        "group": "DEC-7.02/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The decimal is 6.18.",
         "context": null,
         "answer": "24.72",
         "accepted": [
@@ -7711,7 +7981,17 @@
       },
       {
         "id": "DEC-7.02/f13-01.2",
-        "prompt": "The decimal is 6.18.\n(a) Find the product of 4 and 6.18.\nAnswer: 24.72\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The decimal is 6.18.\n(b) Hence, work out 100 × your answer to (a).",
+        "group": "DEC-7.02/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The decimal is 6.18.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the product of 4 and 6.18.",
+            "answer": "24.72"
+          }
+        ],
         "context": null,
         "answer": "2472",
         "accepted": [
@@ -7757,6 +8037,10 @@
       {
         "id": "DEC-7.02/f14-01.1",
         "prompt": "Imagine one cow gives 4.18 litres of milk in a day. A farmer has 3 cows.\n(a) Work out the litres of milk from the herd in one day.",
+        "group": "DEC-7.02/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine one cow gives 4.18 litres of milk in a day. A farmer has 3 cows.",
         "context": "cow",
         "answer": "12.54",
         "accepted": [
@@ -7806,7 +8090,17 @@
       },
       {
         "id": "DEC-7.02/f14-01.2",
-        "prompt": "Imagine one cow gives 4.18 litres of milk in a day. A farmer has 3 cows.\n(a) Work out the litres of milk from the herd in one day.\nAnswer: 12.54\n(b) Hence, find the litres from 10 times as many cows.",
+        "prompt": "Imagine one cow gives 4.18 litres of milk in a day. A farmer has 3 cows.\n(b) Hence, find the litres from 10 times as many cows.",
+        "group": "DEC-7.02/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine one cow gives 4.18 litres of milk in a day. A farmer has 3 cows.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the litres of milk from the herd in one day.",
+            "answer": "12.54"
+          }
+        ],
         "context": "cow",
         "answer": "125.4",
         "accepted": [
@@ -7853,6 +8147,10 @@
       {
         "id": "DEC-7.02/f15-01.1",
         "prompt": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.",
+        "group": "DEC-7.02/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.",
         "context": "ribbon",
         "answer": "9.8",
         "accepted": [
@@ -7902,7 +8200,17 @@
       },
       {
         "id": "DEC-7.02/f15-01.2",
-        "prompt": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 9.8\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "group": "DEC-7.02/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "9.8"
+          }
+        ],
         "context": "ribbon",
         "answer": "98",
         "accepted": [
@@ -7948,7 +8256,21 @@
       },
       {
         "id": "DEC-7.02/f15-01.3",
-        "prompt": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 9.8\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 98\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "group": "DEC-7.02/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "9.8"
+          },
+          {
+            "prompt": "(b) Hence, find the total length of 10 times as many ribbons.",
+            "answer": "98"
+          }
+        ],
         "context": "ribbon",
         "answer": "19.6",
         "accepted": [
@@ -7995,6 +8317,10 @@
       {
         "id": "DEC-7.02/f16-01.1",
         "prompt": "The decimal is 6.6.\n(a) Find the product of 3 and 6.6.",
+        "group": "DEC-7.02/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The decimal is 6.6.",
         "context": null,
         "answer": "19.8",
         "accepted": [
@@ -8045,7 +8371,17 @@
       },
       {
         "id": "DEC-7.02/f16-01.2",
-        "prompt": "The decimal is 6.6.\n(a) Find the product of 3 and 6.6.\nAnswer: 19.8\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The decimal is 6.6.\n(b) Hence, work out 100 × your answer to (a).",
+        "group": "DEC-7.02/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The decimal is 6.6.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the product of 3 and 6.6.",
+            "answer": "19.8"
+          }
+        ],
         "context": null,
         "answer": "1980",
         "accepted": [
@@ -8091,6 +8427,10 @@
       {
         "id": "DEC-7.02/f17-01.1",
         "prompt": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.\n(a) Work out the total length of the ribbons, in metres.",
+        "group": "DEC-7.02/f17-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.",
         "context": "ribbon",
         "answer": "39.62",
         "accepted": [
@@ -8140,7 +8480,17 @@
       },
       {
         "id": "DEC-7.02/f17-01.2",
-        "prompt": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 39.62\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "group": "DEC-7.02/f17-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "39.62"
+          }
+        ],
         "context": "ribbon",
         "answer": "396.2",
         "accepted": [
@@ -8186,7 +8536,21 @@
       },
       {
         "id": "DEC-7.02/f17-01.3",
-        "prompt": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 39.62\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 396.2\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "group": "DEC-7.02/f17-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "39.62"
+          },
+          {
+            "prompt": "(b) Hence, find the total length of 10 times as many ribbons.",
+            "answer": "396.2"
+          }
+        ],
         "context": "ribbon",
         "answer": "79.24",
         "accepted": [
@@ -8233,6 +8597,10 @@
       {
         "id": "DEC-7.02/f18-01.1",
         "prompt": "Imagine one cow gives 1.8 litres of milk in a day. A farmer has 5 cows.\n(a) Work out the litres of milk from the herd in one day.",
+        "group": "DEC-7.02/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine one cow gives 1.8 litres of milk in a day. A farmer has 5 cows.",
         "context": "cow",
         "answer": "9",
         "accepted": [
@@ -8282,7 +8650,17 @@
       },
       {
         "id": "DEC-7.02/f18-01.2",
-        "prompt": "Imagine one cow gives 1.8 litres of milk in a day. A farmer has 5 cows.\n(a) Work out the litres of milk from the herd in one day.\nAnswer: 9\n(b) Hence, find the litres from 10 times as many cows.",
+        "prompt": "Imagine one cow gives 1.8 litres of milk in a day. A farmer has 5 cows.\n(b) Hence, find the litres from 10 times as many cows.",
+        "group": "DEC-7.02/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine one cow gives 1.8 litres of milk in a day. A farmer has 5 cows.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the litres of milk from the herd in one day.",
+            "answer": "9"
+          }
+        ],
         "context": "cow",
         "answer": "90",
         "accepted": [
@@ -8329,6 +8707,10 @@
       {
         "id": "DEC-7.02/f19-01.1",
         "prompt": "The decimal is 8.2.\n(a) Find the product of 3 and 8.2.",
+        "group": "DEC-7.02/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The decimal is 8.2.",
         "context": null,
         "answer": "24.6",
         "accepted": [
@@ -8379,7 +8761,17 @@
       },
       {
         "id": "DEC-7.02/f19-01.2",
-        "prompt": "The decimal is 8.2.\n(a) Find the product of 3 and 8.2.\nAnswer: 24.6\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The decimal is 8.2.\n(b) Hence, work out 100 × your answer to (a).",
+        "group": "DEC-7.02/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The decimal is 8.2.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the product of 3 and 8.2.",
+            "answer": "24.6"
+          }
+        ],
         "context": null,
         "answer": "2460",
         "accepted": [
@@ -8425,6 +8817,10 @@
       {
         "id": "DEC-7.02/f20-01.1",
         "prompt": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.",
+        "group": "DEC-7.02/f20-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.",
         "context": "ribbon",
         "answer": "25.96",
         "accepted": [
@@ -8474,7 +8870,17 @@
       },
       {
         "id": "DEC-7.02/f20-01.2",
-        "prompt": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 25.96\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "group": "DEC-7.02/f20-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "25.96"
+          }
+        ],
         "context": "ribbon",
         "answer": "259.6",
         "accepted": [
@@ -8520,7 +8926,21 @@
       },
       {
         "id": "DEC-7.02/f20-01.3",
-        "prompt": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 25.96\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 259.6\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "group": "DEC-7.02/f20-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "25.96"
+          },
+          {
+            "prompt": "(b) Hence, find the total length of 10 times as many ribbons.",
+            "answer": "259.6"
+          }
+        ],
         "context": "ribbon",
         "answer": "51.92",
         "accepted": [
@@ -8567,6 +8987,10 @@
       {
         "id": "DEC-7.02/f21-01.1",
         "prompt": "The decimal is 6.17.\n(a) Find the product of 7 and 6.17.",
+        "group": "DEC-7.02/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The decimal is 6.17.",
         "context": null,
         "answer": "43.19",
         "accepted": [
@@ -8617,7 +9041,17 @@
       },
       {
         "id": "DEC-7.02/f21-01.2",
-        "prompt": "The decimal is 6.17.\n(a) Find the product of 7 and 6.17.\nAnswer: 43.19\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The decimal is 6.17.\n(b) Hence, work out 100 × your answer to (a).",
+        "group": "DEC-7.02/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The decimal is 6.17.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the product of 7 and 6.17.",
+            "answer": "43.19"
+          }
+        ],
         "context": null,
         "answer": "4319",
         "accepted": [
@@ -8663,6 +9097,10 @@
       {
         "id": "DEC-7.02/f22-01.1",
         "prompt": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.",
+        "group": "DEC-7.02/f22-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.",
         "context": "ribbon",
         "answer": "17.92",
         "accepted": [
@@ -8712,7 +9150,17 @@
       },
       {
         "id": "DEC-7.02/f22-01.2",
-        "prompt": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 17.92\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "group": "DEC-7.02/f22-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "17.92"
+          }
+        ],
         "context": "ribbon",
         "answer": "179.2",
         "accepted": [
@@ -8758,7 +9206,21 @@
       },
       {
         "id": "DEC-7.02/f22-01.3",
-        "prompt": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 17.92\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 179.2\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "group": "DEC-7.02/f22-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "17.92"
+          },
+          {
+            "prompt": "(b) Hence, find the total length of 10 times as many ribbons.",
+            "answer": "179.2"
+          }
+        ],
         "context": "ribbon",
         "answer": "35.84",
         "accepted": [
@@ -8805,6 +9267,10 @@
       {
         "id": "DEC-7.02/f23-01.1",
         "prompt": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.",
+        "group": "DEC-7.02/f23-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.",
         "context": "ribbon",
         "answer": "56.82",
         "accepted": [
@@ -8854,7 +9320,17 @@
       },
       {
         "id": "DEC-7.02/f23-01.2",
-        "prompt": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 56.82\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "group": "DEC-7.02/f23-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "56.82"
+          }
+        ],
         "context": "ribbon",
         "answer": "568.2",
         "accepted": [
@@ -8900,7 +9376,21 @@
       },
       {
         "id": "DEC-7.02/f23-01.3",
-        "prompt": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 56.82\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 568.2\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "group": "DEC-7.02/f23-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the total length of the ribbons, in metres.",
+            "answer": "56.82"
+          },
+          {
+            "prompt": "(b) Hence, find the total length of 10 times as many ribbons.",
+            "answer": "568.2"
+          }
+        ],
         "context": "ribbon",
         "answer": "113.64",
         "accepted": [
@@ -8947,6 +9437,10 @@
       {
         "id": "DEC-7.02/f24-01.1",
         "prompt": "Imagine one cow gives 3.25 litres of milk in a day. A farmer has 5 cows.\n(a) Work out the litres of milk from the herd in one day.",
+        "group": "DEC-7.02/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine one cow gives 3.25 litres of milk in a day. A farmer has 5 cows.",
         "context": "cow",
         "answer": "16.25",
         "accepted": [
@@ -8996,7 +9490,17 @@
       },
       {
         "id": "DEC-7.02/f24-01.2",
-        "prompt": "Imagine one cow gives 3.25 litres of milk in a day. A farmer has 5 cows.\n(a) Work out the litres of milk from the herd in one day.\nAnswer: 16.25\n(b) Hence, find the litres from 10 times as many cows.",
+        "prompt": "Imagine one cow gives 3.25 litres of milk in a day. A farmer has 5 cows.\n(b) Hence, find the litres from 10 times as many cows.",
+        "group": "DEC-7.02/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine one cow gives 3.25 litres of milk in a day. A farmer has 5 cows.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out the litres of milk from the herd in one day.",
+            "answer": "16.25"
+          }
+        ],
         "context": "cow",
         "answer": "162.5",
         "accepted": [
@@ -9041,6 +9545,11 @@
         ]
       }
     ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": []
   },
   "keys": [
     "dot"
