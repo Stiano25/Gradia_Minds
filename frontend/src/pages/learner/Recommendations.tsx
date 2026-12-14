@@ -9,6 +9,7 @@ import { ChildPicker, NoChildrenPanel, useParentChildren } from '@/components/le
 import { PageFrame } from '@/components/learner/progress/PageFrame'
 import { StatePanel } from '@/components/learner/progress/StatePanel'
 import { itemHref, type CatalogItem } from '@/components/learner/progress/progressData'
+import { pickRecommendations } from '@/components/learner/progress/recommendations'
 import type { LearnerProgressReport } from '@/types/api'
 
 interface Rec {
@@ -61,18 +62,17 @@ export const LearnerRecommendations = () => {
 
   const items = (catalog?.lessons ?? []) as CatalogItem[]
   const learnHref = nodeGrade ? '/learner/lessons' : '/learner/learn'
-  const recs: Rec[] = []
-
-  const next = items.find((it) => it.isRecommended && !it.mastered)
-  if (next) recs.push({ key: 'next', icon: Play, kind: 'Next up', line: next.title, href: itemHref(next, nodeGrade) })
-
-  const unfinished = items.find((it) => it.inProgress && !it.mastered && it !== next)
-  if (unfinished) recs.push({ key: 'finish', icon: RotateCcw, kind: 'Pick up again', line: unfinished.title, href: itemHref(unfinished, nodeGrade) })
-
-  const skill = report?.skillsNeedingPractice?.[0]
-  if (skill) recs.push({ key: 'skill', icon: Target, kind: 'Worth another go', line: skill.skillFocus, href: learnHref })
-
-  const shown = recs.slice(0, 3)
+  const LOOK = {
+    next: { icon: Play, kind: 'Next up' },
+    finish: { icon: RotateCcw, kind: 'Pick up again' },
+    skill: { icon: Target, kind: 'Worth practising' },
+  }
+  const shown: Rec[] = pickRecommendations(items, report?.skillsNeedingPractice ?? []).map((pick) => ({
+    key: pick.key,
+    ...LOOK[pick.key],
+    line: pick.title,
+    href: pick.item ? itemHref(pick.item, nodeGrade) : learnHref,
+  }))
 
   if (isParent && (parentKids.loading || parentKids.failed || !parentKids.child)) {
     return (

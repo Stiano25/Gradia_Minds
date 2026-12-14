@@ -8,6 +8,8 @@ import { listNodeCatalog } from '../../learner/services/nodeCatalogService.js';
 import { isGrade7to9 } from '../../utils/complexityBands.js';
 import { loadLearnerAnswers } from '../../learner/services/masteryService.js';
 import { buildNodeReportRows } from '../../learner/services/nodeReportRows.js';
+import { buildNodeParentReport } from './nodeParentReportLogic.js';
+import { allNodes } from '../../concept-brain/index.js';
 
 const LINKS = 'parent_child_links';
 
@@ -95,9 +97,21 @@ const percent = (correct, total) => (total > 0 ? Math.round((correct / total) * 
 
 const statusFor = (status) => status || 'unknown';
 
+/**
+ * Grade 7-9 lessons to practise, named by the same rule as parent Home (a stuck
+ * lesson points to the earlier lesson behind it), over all saved answers.
+ */
+export const nodeGapWeaknesses = (rows, { now = new Date() } = {}) => {
+  const { families } = buildNodeParentReport(rows, { now, weekStart: new Date(0) });
+  const idByName = new Map(allNodes().map((node) => [node.name, node.id]));
+  return [...new Set(families.flatMap((family) => family.gapSkills))]
+    .map((name) => ({ learningOutcomeKey: idByName.get(name), skillFocus: name, status: 'struggling' }));
+};
+
 /** Grade 7-9: the same response as below, built from the new lesson player's answers. */
 const nodeChildProgress = async (child, steps) => {
-  const { progressRows, masteryRows, titleById } = buildNodeReportRows(await loadLearnerAnswers(child.id));
+  const answers = await loadLearnerAnswers(child.id);
+  const { progressRows, masteryRows, titleById } = buildNodeReportRows(answers);
   const scored = progressRows.filter((row) => row.session_review);
   const average = (rows) => (rows.length
     ? Math.round(rows.reduce((sum, row) => sum + row.session_review.score.percentage, 0) / rows.length)
@@ -137,7 +151,7 @@ const nodeChildProgress = async (child, steps) => {
       completedAt: row.updated_at
     })),
     strengths: strong.slice(0, 8),
-    weaknesses: mastery.filter((row) => row.status === 'struggling').slice(0, 8)
+    weaknesses: nodeGapWeaknesses(answers).slice(0, 8)
   };
 };
 

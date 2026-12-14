@@ -104,8 +104,24 @@
 /* ---------- chart card ---------- */
 .ls-chart { position: relative; background: #fff; border-radius: 22px; padding: 16px 12px 8px; box-shadow: 0 18px 0 -10px #F3F4F7, 0 24px 44px -20px rgba(20, 17, 31, .26), 0 0 0 1px rgba(20, 17, 31, .05); margin-bottom: 14px; }
 .ls-chart-h { padding: 0 8px 8px; font-size: 13px; color: var(--g500); }
-.ls-chart-box { width: 100%; height: 220px; }
-.ls-chart text { font-family: 'Lexend', sans-serif; }
+.ls-chart { container-type: inline-size; }
+.ls-chart-key { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0 8px 12px; font-size: 12px; color: #4A465C; }
+.ls-chart-key li { display: flex; align-items: center; gap: 6px; }
+.ls-chart-key i { width: 10px; height: 10px; border-radius: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ls-bars { display: flex; align-items: stretch; gap: 8px; padding: 0 4px 8px; font-family: 'Lexend', sans-serif; }
+.ls-bars li { flex: 1; min-width: 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+.ls-bar-t { flex: 1; font-size: 11px; line-height: 1.35; color: #4A465C; text-align: center; overflow-wrap: anywhere; hyphens: auto; }
+.ls-bar-plot { height: 200px; flex: none; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.ls-bar-plot b { font-size: 12px; color: #14111F; }
+.ls-bar-plot i { width: 100%; max-width: 44px; height: calc(var(--score) * 1.8px); min-height: 4px; border-radius: 8px; background: var(--bar); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@container (max-width: 520px) {
+  .ls-bars { flex-direction: column; gap: 12px; }
+  .ls-bars li { flex: none; flex-direction: column; gap: 4px; }
+  .ls-bar-t { flex: none; font-size: 13px; text-align: left; }
+  .ls-bar-plot { height: auto; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 8px; }
+  .ls-bar-plot b { width: 40px; flex: none; text-align: right; order: -1; }
+  .ls-bar-plot i { flex: none; width: calc((100% - 48px) * var(--score) / 100); max-width: none; height: 12px; border-radius: 6px; }
+}
 
 /* ---------- recommendations ---------- */
 .ls-recs { display: flex; flex-direction: column; gap: 20px; padding: 6px 0 10px; }

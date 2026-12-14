@@ -9,6 +9,8 @@ export interface CatalogItem {
   familyName: string
   mastered: boolean
   inProgress: boolean
+  /** Has any saved answers, including lessons already passed but not mastered. */
+  started?: boolean
   isRecommended: boolean
 }
 
@@ -34,7 +36,7 @@ export const groupFamilies = (items: CatalogItem[]): TopicFamily[] => {
     }
     fam.items.push(item)
     if (item.mastered) fam.mastered += 1
-    if (item.mastered || item.inProgress) fam.started = true
+    if (item.mastered || item.inProgress || item.started) fam.started = true
     if (item.isRecommended) fam.hasNext = true
   }
   const list = Array.from(map.values())
@@ -62,7 +64,7 @@ export const familyPieces = (items: CatalogItem[]): PieceState[] => {
     const allDone = slice.every((it) => it.mastered)
     if (allDone) {
       pieces.push('done')
-    } else if (!currentTaken && slice.some((it) => it.inProgress || it.isRecommended || it.mastered)) {
+    } else if (!currentTaken && slice.some((it) => it.inProgress || it.started || it.isRecommended || it.mastered)) {
       currentTaken = true
       pieces.push('current')
     } else {

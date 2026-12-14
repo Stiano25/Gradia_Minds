@@ -179,6 +179,7 @@ export const listLessonCatalog = async (learnerId, ownGrade) => {
               progress: Number(progress?.progress) || 0,
               completed: progress?.completed === true,
               inProgress: !!progress && progress.completed !== true,
+              started: !!progress,
               mastered: lessonIsMastered(lessonKeys, masteryByKey),
               outcomeKeys: lessonKeys,
               prerequisites: [...prerequisites.values()].map((prerequisite) => ({

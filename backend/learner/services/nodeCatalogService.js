@@ -39,6 +39,8 @@ const toChoice = (node, levels, recommendedNodeId) => ({
   familyName: (getFamily(node.familyId) || {}).name || node.familyId,
   isRecommended: node.id === recommendedNodeId,
   inProgress: isStartedNotLearned(levels[node.id]),
+  // Any saved answers at all, whatever the level (inProgress only drives "Continue").
+  started: typeof levels[node.id]?.level === 'number',
   mastered: isMastered(levels[node.id]),
   prerequisites: unlearnedHardPrerequisites(node.id, levels)
 });
