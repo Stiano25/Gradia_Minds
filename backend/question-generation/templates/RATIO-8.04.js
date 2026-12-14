@@ -23,11 +23,12 @@ function rateKit(qty, amt, u) {
     answer,
     check: rat(Math.round((amt * 1000) / qty), 1000),
     distractors: take(answer, [
+      { value: amt % qty === 0 ? null : rat(amt * 10, qty), mistake: M(5) }, // right digits, decimal point one place out
       { value: rat(qty, amt), mistake: M(1) }, // divided the wrong way round
       { value: rat(qty * amt), mistake: M(2) }, // multiplied instead of dividing
       { value: amt % qty === 0 ? null : rat(floor), mistake: M(3) }, // threw the remainder away
       { value: amt > qty ? rat(amt - qty) : null, mistake: M(4) }, // subtracted instead of dividing
-    ]),
+    ], 4),
     why: whys(N, {
       s1: `You found the word per: the ${plural(u.per)} go on the bottom, so you divided by ${qty}.`,
       s2: `You divided ${amt} by ${qty}: ${amt} ÷ ${qty} = ${dec(answer)}.`,
@@ -86,6 +87,13 @@ export default {
       step: S(2),
       reveals: ['ROOT-whole-numbers-subtract'],
       feedback: 'Per unit means sharing equally, not taking away. At that rate the units would come to far more than the whole amount.',
+    },
+    [M(5)]: {
+      id: M(5),
+      did: 'got the right digits but put the decimal point in the wrong place',
+      step: S(2),
+      reveals: [N],
+      feedback: 'The digits are right. Check the size: the rate for one unit is about the amount divided by the number of units, so estimate first, then place the point.',
     },
   },
   templates: [

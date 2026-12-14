@@ -1,7 +1,6 @@
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import type { ReactNode } from 'react'
 import { ArrowRight, Check, X } from 'lucide-react'
-import { playAnswerSound, playSignalSound } from '@/lib/quizSound'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import type { Feedback } from '@/pages/learner/player/useLessonPlayer'
 import { Hand } from './handwritten'
@@ -60,9 +59,6 @@ export function CorrectSheet({ answer, why, children }: CorrectSheetProps) {
   const { head, line } = useMemo(() => {
     const n = rotate++
     return { head: HEADLINES[n % HEADLINES.length], line: HAND_LINES[(n * 3 + 1) % HAND_LINES.length] }
-  }, [])
-  useEffect(() => {
-    playAnswerSound(true)
   }, [])
   const named = answer?.trim() && answer.trim().length <= 24 ? `Yes, it's ${pp(answer.trim())}!` : null
   const title = named ?? head
@@ -132,9 +128,6 @@ function NumberLine({ kind }: { kind: 'sign' | 'rounding' }) {
  * No disc and no tick: the circle on the learner's own answer is the mark.
  */
 export function CloseSheet({ hint, picture, onFix }: { hint: string; picture?: 'sign' | 'rounding'; onFix: () => void }) {
-  useEffect(() => {
-    playSignalSound('close')
-  }, [])
   return (
     <>
       <div className="tl-sheet-spacer" aria-hidden="true" />
@@ -179,9 +172,6 @@ export function InlineYes({ children, praise }: { children: ReactNode; praise?: 
  * There is no close state here. `onNext` is given once the screen is ready to move on.
  */
 export function QuickBar({ ok, onNext }: { ok: boolean; onNext?: () => void }) {
-  useEffect(() => {
-    playSignalSound(ok ? 'right' : 'wrong')
-  }, [ok])
   return (
     <div className={`tl-ckbar ${ok ? 'ok' : 'no'}`} role="status">
       <i className="tl-ckmark">

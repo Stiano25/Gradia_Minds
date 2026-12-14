@@ -8,7 +8,7 @@ const N = 'DEC-8.06';
 const M = (n) => `${N}/m${n}`;
 const S = (n) => `${N}/s${n}`;
 
-const pow10 = (p) => 10 ** p;
+const pow10 = (p) => (p >= 0 ? 10 ** p : Number(`1e${p}`)); // 10 ** -4 is 0.00009999999999999999 on some engines
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 function take(answer, cands, n = 3) {
   const out = [];
