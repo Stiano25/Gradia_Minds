@@ -24,9 +24,7 @@ export function Footer() {
                 {item.to ? (
                   <Link to={item.to}>{inner}</Link>
                 ) : (
-                  <a href="#" onClick={(e) => e.preventDefault()}>
-                    {inner}
-                  </a>
+                  <a href={item.href}>{inner}</a>
                 )}
               </li>
             )
