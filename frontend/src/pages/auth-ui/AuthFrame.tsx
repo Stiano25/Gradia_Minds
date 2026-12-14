@@ -19,7 +19,7 @@ export interface AuthFrameProps {
   title: string
   lead?: ReactNode
   /** Career icon beside the title on phones (index into the landing icon set). */
-  icon?: number
+  icon?: number | null
   /** Three icons above the title on tall phones and tablets. */
   cluster?: [number, number, number] | null
   /** Left panel on laptops. `green` is the word set in Baloo 2 green. */
@@ -110,7 +110,7 @@ export function AuthFrame({ title, lead, icon = 0, cluster = [0, 3, 2], side, ba
             <>
               <h1 className="ax-h">
                 <span>{title}</span>
-                <Ico i={icon} className="ax-ii" />
+                {icon != null && <Ico i={icon} className="ax-ii" />}
               </h1>
               {lead && <p className="ax-lead">{lead}</p>}
             </>
