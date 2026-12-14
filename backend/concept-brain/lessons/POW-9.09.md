@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 9.09 · Hard prerequisites: POW-7.04 (sq
 **Why this node:** a fraction index is a root and a power in one: the bottom number says which root, the top number says which power. The famous wrong answers are reading 1/2 as "half of" (16^(1/2) = 8) and swapping top and bottom. It uses the power-of-a-power law (9.06) to explain why. Not checked against the KICD design; flagged as Innodems-unchecked.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-9.09/s1 | Read the index m/n: the bottom n is the root (2 is a square root, 3 is a cube root), the top m is the power | stay (POW-9.09) |
-| POW-9.09/s2 | Take the root first | POW-9.02 |
-| POW-9.09/s3 | Then raise the answer to the top power m (m = 1 needs nothing more) | POW-9.03 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-9.09/s1 | Read the index m/n: the bottom n is the root (2 is a square root, 3 is a cube root), the top m is the power | stay (POW-9.09) | You read the bottom of the index as the root. |
+| POW-9.09/s2 | Take the root first | POW-9.02 | You took the root first, before raising to the power. |
+| POW-9.09/s3 | Then raise the answer to the top power m (m = 1 needs nothing more) | POW-9.03 | You raised the root to the top power after that. |
 
 ## I do
 **Example A (plain): 16^(1/2)**

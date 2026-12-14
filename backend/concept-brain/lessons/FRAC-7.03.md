@@ -3,12 +3,12 @@ Family: Fractions (FRAC) · Level 7.03 · Hard prerequisites: FRAC-7.02 (add fra
 **Why this node:** it is the twin of adding (7.02) with one step flipped: subtract the tops and keep the bottom. The new difficulty is borrowing a whole when the fraction part is too small. The famous wrong answer is subtracting the bottoms too. It feeds fraction sequences (7.12) and combined operations (8.02).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-7.03/s1 | Find a common denominator (the LCM of the bottoms) | WHL-7.15 |
-| FRAC-7.03/s2 | Rewrite each fraction with it (same number on top and bottom) | FRAC-7.01 |
-| FRAC-7.03/s3 | Subtract the tops. Keep the bottom. | stay (FRAC-7.03) |
-| FRAC-7.03/s4 | Simplify. For mixed numbers: if the top fraction is too small, borrow one whole, then subtract wholes and fractions. | ROOT-mixed-numbers-to-improper-fractions |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-7.03/s1 | Find a common denominator (the LCM of the bottoms) | WHL-7.15 | You found a common denominator before subtracting, so the pieces matched. |
+| FRAC-7.03/s2 | Rewrite each fraction with it (same number on top and bottom) | FRAC-7.01 | You rewrote both fractions in that bottom and kept their value the same. |
+| FRAC-7.03/s3 | Subtract the tops. Keep the bottom. | stay (FRAC-7.03) | You subtracted the tops and kept the bottom as it was. |
+| FRAC-7.03/s4 | Simplify. For mixed numbers: if the top fraction is too small, borrow one whole, then subtract wholes and fractions. | ROOT-mixed-numbers-to-improper-fractions | You borrowed one whole when needed, then simplified the answer. |
 
 ## I do
 **Example A (plain): 3/4 − 1/3**

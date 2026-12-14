@@ -3,12 +3,12 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.9 · Hard prere
 **Why this node:** here one quantity goes up while the other goes down, and their product stays the same. The famous wrong answer is "more workers, more days" (using direct proportion). It feeds compound proportion (9.1) and rate of work (9.2, 9.3).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| RATIO-8.09/s1 | Ask: when one goes up, does the other go **down**? If yes, it is indirect | RATIO-8.08 |
-| RATIO-8.09/s2 | Multiply the known pair to get the constant total (for example workers × days) | ROOT-multiplication-facts |
-| RATIO-8.09/s3 | Divide that total by the new number | ROOT-long-division |
-| RATIO-8.09/s4 | Check: more workers must give fewer days (the answer moves the opposite way) | stay (RATIO-8.09) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| RATIO-8.09/s1 | Ask: when one goes up, does the other go **down**? If yes, it is indirect | RATIO-8.08 | You spotted that one went up while the other went down. |
+| RATIO-8.09/s2 | Multiply the known pair to get the constant total (for example workers × days) | ROOT-multiplication-facts | You multiplied the pair to get the total that stays the same. |
+| RATIO-8.09/s3 | Divide that total by the new number | ROOT-long-division | You divided the fixed total by the new number. |
+| RATIO-8.09/s4 | Check: more workers must give fewer days (the answer moves the opposite way) | stay (RATIO-8.09) | You checked the answer moved the opposite way from the change. |
 
 ## I do
 **Example A (plain): Imagine 4 men plough a field in 6 days. How long will 8 men take, working at the same rate?**

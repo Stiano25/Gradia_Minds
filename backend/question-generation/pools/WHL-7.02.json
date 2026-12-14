@@ -69,6 +69,11 @@
         {
           "label": null,
           "prompt": "In 7,094,099, what number is in the thousands group?",
+          "why": {
+            "WHL-7.02/s1": "You split 7,094,099 into groups of three from the right: 7 | 094 | 099.",
+            "WHL-7.02/s2": "You read the middle three digits: the thousands group of 7,094,099 is 094.",
+            "WHL-7.02/s3": "You wrote that group on its own: 094."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -146,6 +151,11 @@
         {
           "label": null,
           "prompt": "Write in numerals: two million, ninety eight thousand and fifty five.",
+          "why": {
+            "WHL-7.02/s1": "You kept the thousand separate: ninety eight thousand is 98,000.",
+            "WHL-7.02/s2": "You wrote every group with three digits: 2 | 098 | 055.",
+            "WHL-7.02/s3": "You joined the three groups in order: 2,098,055."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -223,6 +233,11 @@
         {
           "label": null,
           "prompt": "In 9,081,034, what number is in the millions group?",
+          "why": {
+            "WHL-7.02/s1": "You split 9,081,034 into groups of three from the right: 9 | 081 | 034.",
+            "WHL-7.02/s2": "You read the first group on the left: the millions group of 9,081,034 is 9.",
+            "WHL-7.02/s3": "You wrote that group on its own: 9."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -300,6 +315,11 @@
         {
           "label": null,
           "prompt": "Write in figures: one million, seventy seven thousand and eighty eight.",
+          "why": {
+            "WHL-7.02/s1": "You kept the thousand separate: seventy seven thousand is 77,000.",
+            "WHL-7.02/s2": "You wrote every group with three digits: 1 | 077 | 088.",
+            "WHL-7.02/s3": "You joined the three groups in order: 1,077,088."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -377,6 +397,11 @@
         {
           "label": null,
           "prompt": "Read 4,043,071. What number comes just before the word \"thousand\"?",
+          "why": {
+            "WHL-7.02/s1": "You split 4,043,071 into groups of three from the right: 4 | 043 | 071.",
+            "WHL-7.02/s2": "You read the middle three digits: the thousands group of 4,043,071 is 043.",
+            "WHL-7.02/s3": "You wrote that group on its own: 043."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -454,6 +479,11 @@
         {
           "label": null,
           "prompt": "Write in numerals: forty seven million, sixty thousand and twenty seven.",
+          "why": {
+            "WHL-7.02/s1": "You kept the thousand separate: sixty thousand is 60,000.",
+            "WHL-7.02/s2": "You wrote every group with three digits: 47 | 060 | 027.",
+            "WHL-7.02/s3": "You joined the three groups in order: 47,060,027."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -531,6 +561,11 @@
         {
           "label": null,
           "prompt": "In 3,094,082, what number is in the rest group (ones)?",
+          "why": {
+            "WHL-7.02/s1": "You split 3,094,082 into groups of three from the right: 3 | 094 | 082.",
+            "WHL-7.02/s2": "You read the last three digits: the rest group of 3,094,082 is 082.",
+            "WHL-7.02/s3": "You wrote that group on its own: 082."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -608,6 +643,10 @@
         {
           "label": null,
           "prompt": "What number is 20,000 more than 7,010,016?",
+          "why": {
+            "WHL-7.02/s1": "You kept the groups in place and added 20,000: 7,030,016.",
+            "WHL-7.02/s2": "You added 20,000 to 7,010,016: 7,030,016."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -685,6 +724,11 @@
         {
           "label": null,
           "prompt": "Imagine a town has sixty million, forty one thousand and sixty four people. Write that number in numerals.",
+          "why": {
+            "WHL-7.02/s1": "You kept the thousand separate: forty one thousand is 41,000.",
+            "WHL-7.02/s2": "You wrote every group with three digits: 60 | 041 | 064.",
+            "WHL-7.02/s3": "You joined the three groups in order: 60,041,064."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -763,6 +807,11 @@
           "label": "(a)",
           "prompt": "Write the number in the thousands group.",
           "marks": 1,
+          "why": {
+            "WHL-7.02/s1": "You split 3,020,023 into groups of three from the right: 3 | 020 | 023.",
+            "WHL-7.02/s2": "You read the middle three digits: the thousands group of 3,020,023 is 020.",
+            "WHL-7.02/s3": "You wrote that group on its own: 020."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -824,6 +873,11 @@
           "label": "(b)",
           "prompt": "Write the number in the millions group.",
           "marks": 1,
+          "why": {
+            "WHL-7.02/s1": "You split 3,020,023 into groups of three from the right: 3 | 020 | 023.",
+            "WHL-7.02/s2": "You read the first group on the left: the millions group of 3,020,023 is 3.",
+            "WHL-7.02/s3": "You wrote that group on its own: 3."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -885,6 +939,10 @@
           "label": "(c)",
           "prompt": "Hence find the sum of your two answers.",
           "marks": 1,
+          "why": {
+            "WHL-7.02/s1": "You kept the two groups apart and added them: 3 + 20 = 23.",
+            "WHL-7.02/s2": "You added the two groups: 3 + 20 = 23."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -964,6 +1022,11 @@
           "label": "(a)",
           "prompt": "Write the number in numerals.",
           "marks": 2,
+          "why": {
+            "WHL-7.02/s1": "You kept the thousand separate: thirty five thousand is 35,000.",
+            "WHL-7.02/s2": "You wrote every group with three digits: 6 | 035 | 099.",
+            "WHL-7.02/s3": "You joined the three groups in order: 6,035,099."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1025,6 +1088,10 @@
           "label": "(b)",
           "prompt": "Hence write, in numerals, the number that is 20,000 more than your answer.",
           "marks": 2,
+          "why": {
+            "WHL-7.02/s1": "You kept the groups in place and added 20,000: 6,055,099.",
+            "WHL-7.02/s2": "You added 20,000 to 6,035,099: 6,055,099."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1104,6 +1171,11 @@
           "label": "(a)",
           "prompt": "Write the budget in numerals.",
           "marks": 1,
+          "why": {
+            "WHL-7.02/s1": "You kept the thousand separate: sixty thousand is 60,000.",
+            "WHL-7.02/s2": "You wrote every group with three digits: 80 | 060 | 026.",
+            "WHL-7.02/s3": "You joined the three groups in order: 80,060,026."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1165,6 +1237,10 @@
           "label": "(b)",
           "prompt": "Hence write, in numerals, the budget 100,000 shillings more.",
           "marks": 2,
+          "why": {
+            "WHL-7.02/s1": "You kept the groups in place and added 100,000: 80,160,026.",
+            "WHL-7.02/s2": "You added 100,000 to 80,060,026: 80,160,026."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1244,6 +1320,11 @@
           "label": "(a)",
           "prompt": "Write the number in the thousands group.",
           "marks": 1,
+          "why": {
+            "WHL-7.02/s1": "You split 6,042,032 into groups of three from the right: 6 | 042 | 032.",
+            "WHL-7.02/s2": "You read the middle three digits: the thousands group of 6,042,032 is 042.",
+            "WHL-7.02/s3": "You wrote that group on its own: 042."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1305,6 +1386,10 @@
           "label": "(b)",
           "prompt": "Hence write the number that is 1,000 more.",
           "marks": 2,
+          "why": {
+            "WHL-7.02/s1": "You kept the groups in place and added 1,000: 6,043,032.",
+            "WHL-7.02/s2": "You added 1,000 to 6,042,032: 6,043,032."
+          },
           "answer": {
             "value": {
               "t": "rat",

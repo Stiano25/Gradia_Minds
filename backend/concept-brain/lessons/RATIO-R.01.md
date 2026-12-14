@@ -3,12 +3,12 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level R.1 · Hard prere
 **Why this node:** this is a Grade 6 refresher. "Per cent" means "out of 100", so a percentage is just a fraction with 100 on the bottom. The famous wrong answers are multiplying by the percentage number (350 × 30) and writing 30% as 0.03. It feeds percentage change (8.7), interest, trade and probability.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| RATIO-R.01/s1 | Write the percentage as a fraction out of 100, then simplify it | ROOT-fractions-simplify-fractions |
-| RATIO-R.01/s2 | Divide the quantity by the bottom number of the fraction | ROOT-fraction-of-a-quantity |
-| RATIO-R.01/s3 | Multiply that answer by the top number | ROOT-multiplication-facts |
-| RATIO-R.01/s4 | Sense check: is it between the easy percentages on either side (10%, 25%, 50%)? | stay (RATIO-R.01) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| RATIO-R.01/s1 | Write the percentage as a fraction out of 100, then simplify it | ROOT-fractions-simplify-fractions | You wrote the percentage over 100, because per cent means out of 100. |
+| RATIO-R.01/s2 | Divide the quantity by the bottom number of the fraction | ROOT-fraction-of-a-quantity | You divided by the bottom number of the fraction first. |
+| RATIO-R.01/s3 | Multiply that answer by the top number | ROOT-multiplication-facts | You multiplied by the top number to take that many of the parts. |
+| RATIO-R.01/s4 | Sense check: is it between the easy percentages on either side (10%, 25%, 50%)? | stay (RATIO-R.01) | You checked the answer sat between easy percentages like 25% and 50%. |
 
 ## I do
 **Example A (plain): Find 10% of 350.**

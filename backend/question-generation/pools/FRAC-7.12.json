@@ -1,0 +1,1695 @@
+{
+  "nodeId": "FRAC-7.12",
+  "seed": 3017455298,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "FRAC-7.12/s1",
+    "FRAC-7.12/s2",
+    "FRAC-7.12/s3",
+    "FRAC-7.12/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "FRAC-7.12/m1",
+      "did": "subtracted the tops and the bottoms separately",
+      "step": "FRAC-7.12/s1",
+      "reveals": [
+        "FRAC-7.03"
+      ],
+      "feedback": "The terms grow by a small amount, so a jump as big as that is too much. Put both terms over the same bottom first."
+    },
+    {
+      "id": "FRAC-7.12/m2",
+      "did": "added the first term instead of the jump",
+      "step": "FRAC-7.12/s3",
+      "reveals": [
+        "FRAC-7.12"
+      ],
+      "feedback": "You add the same jump each time. What is the jump from the first term to the second?"
+    },
+    {
+      "id": "FRAC-7.12/m3",
+      "did": "treated the sequence as multiplying each time",
+      "step": "FRAC-7.12/s1",
+      "reveals": [
+        "FRAC-7.12"
+      ],
+      "feedback": "Check whether the terms are joined by what is added or by what is multiplied. This one adds the same amount."
+    },
+    {
+      "id": "FRAC-7.12/m4",
+      "did": "went backwards instead of forwards",
+      "step": "FRAC-7.12/s3",
+      "reveals": [
+        "FRAC-7.12"
+      ],
+      "feedback": "Look at which way the terms are going. Should the answer be smaller than the last term you can see?"
+    },
+    {
+      "id": "FRAC-7.12/m5",
+      "did": "forgot to rewrite the first term over the same bottom",
+      "step": "FRAC-7.12/s1",
+      "reveals": [
+        "FRAC-7.03"
+      ],
+      "feedback": "The tops can only be subtracted once both terms are counted in the same kind of piece. How many of them is the first term?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "FRAC-7.12/q01",
+      "nodeId": "FRAC-7.12",
+      "band": "easy",
+      "templateId": "FRAC-7.12/t-easy-same-bottom",
+      "kind": "plain",
+      "wording": "Continue the sequence",
+      "context": null,
+      "params": {
+        "v1": {
+          "t": "rat",
+          "n": 2,
+          "d": 5
+        },
+        "v2": {
+          "t": "rat",
+          "n": 3,
+          "d": 5
+        },
+        "v3": {
+          "t": "rat",
+          "n": 4,
+          "d": 5
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The terms of a sequence are 2/5, 3/5, 4/5, ... They go up by the same amount each time. Write the next term.",
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 2/5 from 3/5, which gave 1/5.",
+            "FRAC-7.12/s2": "You checked that 4/5 minus 3/5 gives the same jump of 1/5.",
+            "FRAC-7.12/s3": "You added the jump 1/5 to 4/5 to get 1.",
+            "FRAC-7.12/s4": "Your answer came out as the whole number 1, so no mixed number was needed."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 5
+              },
+              "display": "1 1/5",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 5
+              },
+              "display": "3/5",
+              "mistakeId": "FRAC-7.12/m4",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.12/q02",
+      "nodeId": "FRAC-7.12",
+      "band": "easy",
+      "templateId": "FRAC-7.12/t-easy-unit-step",
+      "kind": "plain",
+      "wording": "Write the next term",
+      "context": null,
+      "params": {
+        "v1": {
+          "t": "rat",
+          "n": 1,
+          "d": 12
+        },
+        "v2": {
+          "t": "rat",
+          "n": 1,
+          "d": 6
+        },
+        "v3": {
+          "t": "rat",
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the next term of 1/12, 1/6, 1/4, ... Type the answer.",
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 1/12 from 1/6, which gave 1/12.",
+            "FRAC-7.12/s2": "You checked that 1/4 minus 1/6 gives the same jump of 1/12.",
+            "FRAC-7.12/s3": "You added the jump 1/12 to 1/4 to get 1/3.",
+            "FRAC-7.12/s4": "Your answer 1/3 is less than 1, so it stays a fraction."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 3
+            },
+            "display": "1/3",
+            "display_sup": "1/3"
+          },
+          "accepted": [
+            "1/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "FRAC-7.12/m4",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.12/m1",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.12/q03",
+      "nodeId": "FRAC-7.12",
+      "band": "easy",
+      "templateId": "FRAC-7.12/t-easy-halves",
+      "kind": "plain",
+      "wording": "Write down the 4th term",
+      "context": null,
+      "params": {
+        "v1": {
+          "t": "rat",
+          "n": 1,
+          "d": 2
+        },
+        "v2": {
+          "t": "rat",
+          "n": 1,
+          "d": 1
+        },
+        "v3": {
+          "t": "rat",
+          "n": 3,
+          "d": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The first three terms of a sequence are 1/2, 1, 1 1/2, ... Write down the 4th term.",
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 1/2 from 1, which gave 1/2.",
+            "FRAC-7.12/s2": "You checked that 1 1/2 minus 1 gives the same jump of 1/2.",
+            "FRAC-7.12/s3": "You added the jump 1/2 to 1 1/2 to get 2.",
+            "FRAC-7.12/s4": "Your answer came out as the whole number 2, so no mixed number was needed."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.12/m4",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1 1/2",
+              "mistakeId": "FRAC-7.12/m1",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.12/q04",
+      "nodeId": "FRAC-7.12",
+      "band": "easy",
+      "templateId": "FRAC-7.12/t-easy-tank-word",
+      "kind": "word",
+      "wording": "Filling a tank",
+      "context": "tank-13",
+      "params": {
+        "v1": {
+          "t": "rat",
+          "n": 1,
+          "d": 13
+        },
+        "v2": {
+          "t": "rat",
+          "n": 2,
+          "d": 13
+        },
+        "v3": {
+          "t": "rat",
+          "n": 3,
+          "d": 13
+        }
+      },
+      "stem": "Imagine a water tank fills by the same amount every hour. After 1 hour it is 1/13 full, after 2 hours 2/13 full and after 3 hours 3/13 full.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How full is the tank after 4 hours? Type the answer.",
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 1/13 from 2/13, which gave 1/13.",
+            "FRAC-7.12/s2": "You checked that 3/13 minus 2/13 gives the same jump of 1/13.",
+            "FRAC-7.12/s3": "You added the jump 1/13 to 3/13 to get 4/13.",
+            "FRAC-7.12/s4": "Your answer 4/13 is less than 1, so it stays a fraction."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 13
+            },
+            "display": "4/13",
+            "display_sup": "4/13"
+          },
+          "accepted": [
+            "4/13"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 13
+              },
+              "display": "2/13",
+              "mistakeId": "FRAC-7.12/m4",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 13
+              },
+              "display": "6/13",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.12/q05",
+      "nodeId": "FRAC-7.12",
+      "band": "standard",
+      "templateId": "FRAC-7.12/t-std-jump-frac",
+      "kind": "plain",
+      "wording": "Find the next term",
+      "context": null,
+      "params": {
+        "v1": {
+          "t": "rat",
+          "n": 1,
+          "d": 3
+        },
+        "v2": {
+          "t": "rat",
+          "n": 13,
+          "d": 21
+        },
+        "v3": {
+          "t": "rat",
+          "n": 19,
+          "d": 21
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The terms of a sequence are 1/3, 13/21, 19/21, ... Find the common difference, then the next term.",
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 1/3 from 13/21, which gave 2/7.",
+            "FRAC-7.12/s2": "You checked that 19/21 minus 13/21 gives the same jump of 2/7.",
+            "FRAC-7.12/s3": "You added the jump 2/7 to 19/21 to get 1 4/21.",
+            "FRAC-7.12/s4": "You wrote 25/21 in its simplest form as the mixed number 1 4/21."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 21
+            },
+            "display": "1 4/21",
+            "display_sup": "1 4/21"
+          },
+          "accepted": [
+            "25/21",
+            "1 4/21"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 247,
+                "d": 147
+              },
+              "display": "1 100/147",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 7
+              },
+              "display": "1 4/7",
+              "mistakeId": "FRAC-7.12/m1",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 31,
+                "d": 21
+              },
+              "display": "1 10/21",
+              "mistakeId": "FRAC-7.12/m5",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 21
+              },
+              "display": "13/21",
+              "mistakeId": "FRAC-7.12/m4",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.12/q06",
+      "nodeId": "FRAC-7.12",
+      "band": "standard",
+      "templateId": "FRAC-7.12/t-std-mixed-terms",
+      "kind": "plain",
+      "wording": "Find the next term",
+      "context": null,
+      "params": {
+        "v1": {
+          "t": "rat",
+          "n": 4,
+          "d": 3
+        },
+        "v2": {
+          "t": "rat",
+          "n": 7,
+          "d": 4
+        },
+        "v3": {
+          "t": "rat",
+          "n": 13,
+          "d": 6
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the next term of the sequence 1 1/3, 1 3/4, 2 1/6, ...",
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 1 1/3 from 1 3/4, which gave 5/12.",
+            "FRAC-7.12/s2": "You checked that 2 1/6 minus 1 3/4 gives the same jump of 5/12.",
+            "FRAC-7.12/s3": "You added the jump 5/12 to 2 1/6 to get 2 7/12.",
+            "FRAC-7.12/s4": "You wrote 31/12 in its simplest form as the mixed number 2 7/12."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 31,
+              "d": 12
+            },
+            "display": "2 7/12",
+            "display_sup": "2 7/12"
+          },
+          "accepted": [
+            "31/12",
+            "2 7/12"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 35,
+                "d": 12
+              },
+              "display": "2 11/12",
+              "mistakeId": "FRAC-7.12/m5",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 4
+              },
+              "display": "1 3/4",
+              "mistakeId": "FRAC-7.12/m4",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 2
+              },
+              "display": "3 1/2",
+              "mistakeId": "FRAC-7.12/m2",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 91,
+                "d": 32
+              },
+              "display": "2 27/32",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.12/q07",
+      "nodeId": "FRAC-7.12",
+      "band": "standard",
+      "templateId": "FRAC-7.12/t-std-goes-down",
+      "kind": "plain",
+      "wording": "The terms go down",
+      "context": null,
+      "params": {
+        "v1": {
+          "t": "rat",
+          "n": 11,
+          "d": 2
+        },
+        "v2": {
+          "t": "rat",
+          "n": 16,
+          "d": 3
+        },
+        "v3": {
+          "t": "rat",
+          "n": 31,
+          "d": 6
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The terms of a sequence are 5 1/2, 5 1/3, 5 1/6, ... They go down by the same amount each time. Write the next term.",
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 5 1/2 from 5 1/3, which gave -1/6.",
+            "FRAC-7.12/s2": "You checked that 5 1/6 minus 5 1/3 gives the same jump of -1/6.",
+            "FRAC-7.12/s3": "You added the jump -1/6 to 5 1/6 to get 5.",
+            "FRAC-7.12/s4": "Your answer came out as the whole number 5, so no mixed number was needed."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 3
+              },
+              "display": "5 1/3",
+              "mistakeId": "FRAC-7.12/m4",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 3
+              },
+              "display": "10 2/3",
+              "mistakeId": "FRAC-7.12/m2",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 496,
+                "d": 99
+              },
+              "display": "5 1/99",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 61,
+                "d": 6
+              },
+              "display": "10 1/6",
+              "mistakeId": "FRAC-7.12/m1",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.12/q08",
+      "nodeId": "FRAC-7.12",
+      "band": "standard",
+      "templateId": "FRAC-7.12/t-std-4th-term",
+      "kind": "plain",
+      "wording": "Write down the 4th term",
+      "context": null,
+      "params": {
+        "v1": {
+          "t": "rat",
+          "n": 1,
+          "d": 2
+        },
+        "v2": {
+          "t": "rat",
+          "n": 7,
+          "d": 10
+        },
+        "v3": {
+          "t": "rat",
+          "n": 9,
+          "d": 10
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The first three terms of a sequence are 1/2, 7/10, 9/10, ... The terms increase by the same amount. Write down the 4th term.",
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 1/2 from 7/10, which gave 1/5.",
+            "FRAC-7.12/s2": "You checked that 9/10 minus 7/10 gives the same jump of 1/5.",
+            "FRAC-7.12/s3": "You added the jump 1/5 to 9/10 to get 1 1/10.",
+            "FRAC-7.12/s4": "You wrote 11/10 in its simplest form as the mixed number 1 1/10."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 11,
+              "d": 10
+            },
+            "display": "1 1/10",
+            "display_sup": "1 1/10"
+          },
+          "accepted": [
+            "11/10",
+            "1 1/10",
+            "1.1",
+            "1.10"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 5
+              },
+              "display": "1 2/5",
+              "mistakeId": "FRAC-7.12/m2",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 63,
+                "d": 50
+              },
+              "display": "1 13/50",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 33,
+                "d": 20
+              },
+              "display": "1 13/20",
+              "mistakeId": "FRAC-7.12/m1",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1 1/2",
+              "mistakeId": "FRAC-7.12/m5",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.12/q09",
+      "nodeId": "FRAC-7.12",
+      "band": "standard",
+      "templateId": "FRAC-7.12/t-std-battery-word",
+      "kind": "word",
+      "wording": "Rover battery",
+      "context": "battery-7-2",
+      "params": {
+        "v1": {
+          "t": "rat",
+          "n": 7,
+          "d": 2
+        },
+        "v2": {
+          "t": "rat",
+          "n": 11,
+          "d": 4
+        },
+        "v3": {
+          "t": "rat",
+          "n": 2,
+          "d": 1
+        }
+      },
+      "stem": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 3 1/2 of a charge is left, after 2 hours 2 3/4 and after 3 hours 2.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How much charge is left after 4 hours? Give your answer in simplest form.",
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 3 1/2 from 2 3/4, which gave -3/4.",
+            "FRAC-7.12/s2": "You checked that 2 minus 2 3/4 gives the same jump of -3/4.",
+            "FRAC-7.12/s3": "You added the jump -3/4 to 2 to get 1 1/4.",
+            "FRAC-7.12/s4": "You wrote 5/4 in its simplest form as the mixed number 1 1/4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 4
+            },
+            "display": "1 1/4",
+            "display_sup": "1 1/4"
+          },
+          "accepted": [
+            "5/4",
+            "1 1/4",
+            "1.25",
+            "1.250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 2
+              },
+              "display": "5 1/2",
+              "mistakeId": "FRAC-7.12/m2",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 7
+              },
+              "display": "1 4/7",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "FRAC-7.12/m1",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "FRAC-7.12/m5",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.12/q10",
+      "nodeId": "FRAC-7.12",
+      "band": "exam",
+      "templateId": "FRAC-7.12/t-exam-diff-then-next",
+      "kind": "plain",
+      "wording": "Common difference and next term",
+      "context": null,
+      "params": {
+        "v1": {
+          "t": "rat",
+          "n": 2,
+          "d": 3
+        },
+        "v2": {
+          "t": "rat",
+          "n": 19,
+          "d": 15
+        },
+        "v3": {
+          "t": "rat",
+          "n": 28,
+          "d": 15
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "The first three terms of a sequence are 2/3, 1 4/15, 1 13/15, ... Work out the common difference.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.12/s1": "You subtracted the earlier term 2/3 from the later one 1 4/15 to get 3/5.",
+            "FRAC-7.12/s2": "Your jump of 3/5 will give the next term when it is added on.",
+            "FRAC-7.12/s3": "You kept the jump 3/5 ready to add to the last term of the sequence.",
+            "FRAC-7.12/s4": "You wrote the jump 3/5 in its simplest form, which is what the sequence grows by."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 5
+            },
+            "display": "3/5",
+            "display_sup": "3/5"
+          },
+          "accepted": [
+            "3/5",
+            "0.6",
+            "0.60"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 15
+              },
+              "display": "1 2/15",
+              "mistakeId": "FRAC-7.12/m5",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.12/m2",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 10
+              },
+              "display": "1 9/10",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 12
+              },
+              "display": "1 5/12",
+              "mistakeId": "FRAC-7.12/m1",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "Use your answer to part (a) to write down the 4th term.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 2/3 from 1 4/15, which gave 3/5.",
+            "FRAC-7.12/s2": "You checked that 1 13/15 minus 1 4/15 gives the same jump of 3/5.",
+            "FRAC-7.12/s3": "You added the jump 3/5 to 1 13/15 to get 2 7/15.",
+            "FRAC-7.12/s4": "You wrote 37/15 in its simplest form as the mixed number 2 7/15."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 37,
+              "d": 15
+            },
+            "display": "2 7/15",
+            "display_sup": "2 7/15"
+          },
+          "accepted": [
+            "37/15",
+            "2 7/15"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "FRAC-7.12/m5",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 15
+              },
+              "display": "1 4/15",
+              "mistakeId": "FRAC-7.12/m4",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 38,
+                "d": 15
+              },
+              "display": "2 8/15",
+              "mistakeId": "FRAC-7.12/m2",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 266,
+                "d": 75
+              },
+              "display": "3 41/75",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.12/q11",
+      "nodeId": "FRAC-7.12",
+      "band": "exam",
+      "templateId": "FRAC-7.12/t-exam-maize",
+      "kind": "word",
+      "wording": "Maize shoot growth",
+      "context": "maize-2-3",
+      "params": {
+        "v1": {
+          "t": "rat",
+          "n": 2,
+          "d": 3
+        },
+        "v2": {
+          "t": "rat",
+          "n": 3,
+          "d": 4
+        },
+        "v3": {
+          "t": "rat",
+          "n": 5,
+          "d": 6
+        }
+      },
+      "stem": "Imagine a maize shoot grows by the same fraction of a metre every week. After 1 week it is 2/3 m tall, after 2 weeks 3/4 m and after 3 weeks 5/6 m.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How much does the shoot grow each week? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.12/s1": "You subtracted the earlier term 2/3 from the later one 3/4 to get 1/12.",
+            "FRAC-7.12/s2": "Your jump of 1/12 will give the next term when it is added on.",
+            "FRAC-7.12/s3": "You kept the jump 1/12 ready to add to the last term of the sequence.",
+            "FRAC-7.12/s4": "You wrote the jump 1/12 in its simplest form, which is what the sequence grows by."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 12
+            },
+            "display": "1/12",
+            "display_sup": "1/12"
+          },
+          "accepted": [
+            "1/12"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.12/m5",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.12/m2",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 8
+              },
+              "display": "1 1/8",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.12/m1",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "Use your answer to part (a) to find the height after 5 weeks.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 2/3 from 3/4, which gave 1/12.",
+            "FRAC-7.12/s2": "You checked that 5/6 minus 3/4 gives the same jump of 1/12.",
+            "FRAC-7.12/s3": "You added 2 jumps of 1/12 to 5/6 to get 1.",
+            "FRAC-7.12/s4": "Your answer came out as the whole number 1, so no mixed number was needed."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 6
+              },
+              "display": "1 5/6",
+              "mistakeId": "FRAC-7.12/m1",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 12
+              },
+              "display": "1 1/12",
+              "mistakeId": "FRAC-7.12/m5",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "FRAC-7.12/m4",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1 1/2",
+              "mistakeId": "FRAC-7.12/m2",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.12/q12",
+      "nodeId": "FRAC-7.12",
+      "band": "exam",
+      "templateId": "FRAC-7.12/t-exam-two-more-terms",
+      "kind": "plain",
+      "wording": "The 4th and 5th terms",
+      "context": null,
+      "params": {
+        "v1": {
+          "t": "rat",
+          "n": 1,
+          "d": 3
+        },
+        "v2": {
+          "t": "rat",
+          "n": 11,
+          "d": 24
+        },
+        "v3": {
+          "t": "rat",
+          "n": 7,
+          "d": 12
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "The first three terms of a sequence are 1/3, 11/24, 7/12, ... Write down the 4th term.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 1/3 from 11/24, which gave 1/8.",
+            "FRAC-7.12/s2": "You checked that 7/12 minus 11/24 gives the same jump of 1/8.",
+            "FRAC-7.12/s3": "You added the jump 1/8 to 7/12 to get 17/24.",
+            "FRAC-7.12/s4": "Your answer 17/24 is less than 1, so it stays a fraction."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 17,
+              "d": 24
+            },
+            "display": "17/24",
+            "display_sup": "17/24"
+          },
+          "accepted": [
+            "17/24"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 24
+              },
+              "display": "11/24",
+              "mistakeId": "FRAC-7.12/m4",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 12
+              },
+              "display": "11/12",
+              "mistakeId": "FRAC-7.12/m2",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 77,
+                "d": 96
+              },
+              "display": "77/96",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 89,
+                "d": 84
+              },
+              "display": "1 5/84",
+              "mistakeId": "FRAC-7.12/m1",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "Hence write down the 5th term.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 1/3 from 11/24, which gave 1/8.",
+            "FRAC-7.12/s2": "You checked that 7/12 minus 11/24 gives the same jump of 1/8.",
+            "FRAC-7.12/s3": "You added 2 jumps of 1/8 to 7/12 to get 5/6.",
+            "FRAC-7.12/s4": "Your answer 5/6 is less than 1, so it stays a fraction."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 6
+            },
+            "display": "5/6",
+            "display_sup": "5/6"
+          },
+          "accepted": [
+            "5/6"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 24
+              },
+              "display": "11/24",
+              "mistakeId": "FRAC-7.12/m4",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 12
+              },
+              "display": "11/12",
+              "mistakeId": "FRAC-7.12/m2",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 77,
+                "d": 96
+              },
+              "display": "77/96",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 89,
+                "d": 84
+              },
+              "display": "1 5/84",
+              "mistakeId": "FRAC-7.12/m1",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.12/q13",
+      "nodeId": "FRAC-7.12",
+      "band": "exam",
+      "templateId": "FRAC-7.12/t-exam-stacking",
+      "kind": "word",
+      "wording": "Stacking shelves",
+      "context": "shelves-1-4",
+      "params": {
+        "v1": {
+          "t": "rat",
+          "n": 1,
+          "d": 4
+        },
+        "v2": {
+          "t": "rat",
+          "n": 7,
+          "d": 8
+        },
+        "v3": {
+          "t": "rat",
+          "n": 3,
+          "d": 2
+        }
+      },
+      "stem": "Imagine a worker stacks shelves to the same extra height each time. The first three shelves are 1/4 m, 7/8 m and 1 1/2 m above the floor.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "Work out the height added from one shelf to the next. Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.12/s1": "You subtracted the earlier term 1/4 from the later one 7/8 to get 5/8.",
+            "FRAC-7.12/s2": "Your jump of 5/8 will give the next term when it is added on.",
+            "FRAC-7.12/s3": "You kept the jump 5/8 ready to add to the last term of the sequence.",
+            "FRAC-7.12/s4": "You wrote the jump 5/8 in its simplest form, which is what the sequence grows by."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 8
+            },
+            "display": "5/8",
+            "display_sup": "5/8"
+          },
+          "accepted": [
+            "5/8",
+            "0.625",
+            "0.6250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1 1/2",
+              "mistakeId": "FRAC-7.12/m1",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "FRAC-7.12/m5",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.12/m2",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 2
+              },
+              "display": "3 1/2",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "Use your answer to part (a) to find the height of the 4th shelf.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.12/s1": "You found the jump by taking 1/4 from 7/8, which gave 5/8.",
+            "FRAC-7.12/s2": "You checked that 1 1/2 minus 7/8 gives the same jump of 5/8.",
+            "FRAC-7.12/s3": "You added the jump 5/8 to 1 1/2 to get 2 1/8.",
+            "FRAC-7.12/s4": "You wrote 17/8 in its simplest form as the mixed number 2 1/8."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 17,
+              "d": 8
+            },
+            "display": "2 1/8",
+            "display_sup": "2 1/8"
+          },
+          "accepted": [
+            "17/8",
+            "2 1/8",
+            "2.125",
+            "2.1250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 4
+              },
+              "display": "1 3/4",
+              "mistakeId": "FRAC-7.12/m2",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 4
+              },
+              "display": "5 1/4",
+              "mistakeId": "FRAC-7.12/m3",
+              "reveals": [
+                "FRAC-7.12"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "FRAC-7.12/m1",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 4
+              },
+              "display": "2 1/4",
+              "mistakeId": "FRAC-7.12/m5",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.12/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

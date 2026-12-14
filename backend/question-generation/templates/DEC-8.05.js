@@ -77,21 +77,45 @@ function cutAt(n, p, k) {
   return { m: n < 0 ? -m : m, k };
 }
 
+// Number-filled why lines for the four steps, worked out from the question's own number.
+// `fig` is the first figure that is not zero, `kept` is the number written with only the kept
+// figures (4500000) and `ans` is the answer with the same figures and the zeros filled in (4600000).
+function sigWhy(n0, p0, sf) {
+  const n = p0 < 0 ? n0 * pow10(-p0) : n0;   // a whole number to tens or hundreds: write it out first
+  const p = p0 < 0 ? 0 : p0;
+  const s = digitsOf(Math.abs(n), p);
+  const e = firstFigPow(n, p);
+  const k = sf - 1 - e;
+  const drop = p - k;
+  const fig = s[s.length - p - 1 - e];
+  const kept = dec(Number(s.slice(0, s.length - drop)), k);
+  const ans = dec(roundAt(n, p, k).m, k); // keeps trailing zeros: 3 s.f. of 4.0098 is 4.01, 2 s.f. is 4.0
+  const decider = s[s.length - drop];
+  return {
+    [S(1)]: `The first figure that is not zero was the ${fig}.`,
+    [S(2)]: `You counted ${sf} figure${sf === 1 ? '' : 's'} from that ${fig} and kept ${kept}.`,
+    [S(3)]: Number(decider) >= 5
+      ? `The next figure ${decider} is 5 or more, so ${kept} went up to ${ans}.`
+      : `The next figure ${decider} is 4 or less, so ${kept} stayed as it was.`,
+    [S(4)]: `You kept the place value, so ${ans} still has ${sf} figure${sf === 1 ? '' : 's'}.`,
+  };
+}
+
 // ---- the named mistakes of this node, each computed from the question's own number ----
 // k is the decimal place the wanted figure falls on, so k + 1 - sf is the place of the first figure.
 function wrongSig(n, p, k, sf) {
   const below = valueOf(n, p) < 1;
   const out = {
-    2: { value: rv(cutAt(n, p, k).m, k), mistake: M(2) },              // right figures, never rounded up
-    3: { value: rv(roundAt(n, p, k + 1).m, k + 1), mistake: M(3) },    // kept one figure too many
-    5: { value: rv(roundAt(n, p, k + 1 - sf).m, k + 1 - sf), mistake: M(5) }, // kept only the first figure
+    2: { value: rv(cutAt(n, p, k).m, k), dp: k, mistake: M(2) },              // right figures, never rounded up
+    3: { value: rv(roundAt(n, p, k + 1).m, k + 1), dp: k + 1, mistake: M(3) },    // kept one figure too many
+    5: { value: rv(roundAt(n, p, k + 1 - sf).m, k + 1 - sf), dp: k + 1 - sf, mistake: M(5) }, // kept only the first figure
   };
   const ans = rv(roundAt(n, p, k).m, k);
   // a zero lost while writing the answer: at the front below 1, at the end of a whole number
-  if (below) out[4] = { value: rat(ans.n * 10, ans.d), mistake: M(4) };
-  else if (k < 0) out[4] = { value: rat(ans.n, ans.d * 10), mistake: M(4) };
+  if (below) out[4] = { value: rat(ans.n * 10, ans.d), dp: k - 1, mistake: M(4) };
+  else if (k < 0) out[4] = { value: rat(ans.n, ans.d * 10), dp: k + 1, mistake: M(4) };
   // counting decimal places instead of significant figures: it only bites below 1, where 0.00 shows up
-  if (below) out[1] = { value: rv(roundAt(n, p, sf).m, sf), mistake: M(1) };
+  if (below) out[1] = { value: rv(roundAt(n, p, sf).m, sf), dp: sf, mistake: M(1) };
   return out;
 }
 
@@ -103,16 +127,21 @@ function sigPart(n, p, sf, prompt, order, extra = {}) {
     ...extra,
     prompt,
     round: { nearest: pow10(-k) },
+    dp: k,
     exact: valueOf(n, p),
     answer,
     check: rv(roundByCarry(n, p, k).m, k),
+    // A "Hence ..." part carries on from the rounding above, so it keeps the step lines only.
+    // The exception is a "Hence ..." part that counts significant figures of its own answer
+    // ("Hence write your answer to (a) to 1 s.f."): that is a fresh rounding, so the lines are filled.
+    ...(/\bHence\b/.test(prompt) && !/\bsignificant figures?\b/.test(prompt) ? {} : { why: sigWhy(n, p, sf) }),
     distractors: take(answer, order.map((id) => wrongSig(n, p, k, sf)[id])),
   };
 }
 
 // The same mistakes carried through a "hence work out N times your answer" part.
 const timesAll = (f, cands) =>
-  cands.map((c) => (c ? { value: rat(c.value.n * f, c.value.d), mistake: c.mistake } : null));
+  cands.map((c) => (c ? { value: rat(c.value.n * f, c.value.d), dp: c.dp, mistake: c.mistake } : null));
 
 function timesPart(n, p, sf, f, prompt, extra = {}) {
   const k = sf - 1 - firstFigPow(n, p);
@@ -121,6 +150,7 @@ function timesPart(n, p, sf, f, prompt, extra = {}) {
     ...extra,
     prompt,
     answer,
+    dp: k,
     check: rv(f * roundByCarry(n, p, k).m, k),
     distractors: take(answer, timesAll(f, [2, 4, 3, 5, 1].map((id) => wrongSig(n, p, k, sf)[id]))),
   };

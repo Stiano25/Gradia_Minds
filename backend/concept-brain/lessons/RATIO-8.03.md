@@ -3,12 +3,12 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.3 · Hard prere
 **Why this node:** two ratios can only be compared fairly when they are written as fractions with the same bottom number. The famous wrong answer is "3 : 5 is bigger than 2 : 3 because 3 is bigger than 2". It feeds direct proportion (8.8) and similar shapes (9.2).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| RATIO-8.03/s1 | Write each ratio as a fraction: first part over second part, the same way round every time | ROOT-fractions-write-one-number-as-a-fraction-of-another |
-| RATIO-8.03/s2 | Give all the fractions the same bottom number (use the LCM of the bottoms) | FRAC-7.01 |
-| RATIO-8.03/s3 | Compare the top numbers: the bigger top is the bigger ratio | FRAC-7.01 |
-| RATIO-8.03/s4 | Write the original ratios in the order the question asks (smallest first or biggest first) | stay (RATIO-8.03) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| RATIO-8.03/s1 | Write each ratio as a fraction: first part over second part, the same way round every time | ROOT-fractions-write-one-number-as-a-fraction-of-another | You wrote every ratio the same way round, first over second. |
+| RATIO-8.03/s2 | Give all the fractions the same bottom number (use the LCM of the bottoms) | FRAC-7.01 | You gave the fractions one common bottom, so their sizes compared fairly. |
+| RATIO-8.03/s3 | Compare the top numbers: the bigger top is the bigger ratio | FRAC-7.01 | You compared the tops, because the bottoms were now the same. |
+| RATIO-8.03/s4 | Write the original ratios in the order the question asks (smallest first or biggest first) | stay (RATIO-8.03) | You wrote the original ratios in the order the question asked for. |
 
 ## I do
 **Example A (two ratios): Which is bigger, 2 : 3 or 3 : 5?**
@@ -24,7 +24,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.3 · Hard prere
 3. 25 is more than 24, so **Mix B** has more white for its blue.
 
 ## You do (check) — typed
-**Write 3 : 4, 5 : 6 and 4 : 7 in order, smallest first.** Answer: **4:7, 3:4, 5:6** (LCM of 4, 6, 7 is 84: 3/4 = 63/84, 5/6 = 70/84, 4/7 = 48/84). Accept the three ratios in that order, separated by commas, spaces optional.
+**Write 3 : 4, 5 : 6 and 4 : 7 in order, smallest first. Type the six numbers in order, one in each box.** Answer: **4, 7, 3, 4, 5, 6** (LCM of 4, 6, 7 is 84: 3/4 = 63/84, 5/6 = 70/84, 4/7 = 48/84). Accept the six numbers in that order.
 - Right with no help → skip to You do rounds.
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 

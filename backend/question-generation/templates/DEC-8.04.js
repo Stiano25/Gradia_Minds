@@ -67,6 +67,29 @@ function cutAt(n, p, k) {
   return { m: n < 0 ? -m : m, k };
 }
 
+// Number-filled why lines for the four steps, worked out from the question's own number.
+// `cut` is the number written with only the kept digits (3.24), `ans` is the rounded answer (3.25),
+// and `decider` is the single digit just after the kept places.
+// A trailing zero after the point is dropped, so 43.70 reads as 43.7: the same as the answer the player shows.
+const show = (m, k) => dec(m, k).replace(/\.(\d*?)0+$/, '.$1').replace(/\.$/, '');
+function dpWhy(n, p, k) {
+  const s = digitsOf(Math.abs(n), p);
+  const drop = p - k;
+  const cut = dec(Number(s.slice(0, s.length - drop)), k);
+  const ans = dec(roundAt(n, p, k).m, k); // keeps the trailing zero: 12.697 to 2 d.p. is 12.70
+  const decider = s[s.length - drop];
+  const places = `${k} place${k === 1 ? '' : 's'}`;
+  const after = k === 1 ? 'that place' : 'those places';
+  return {
+    [S(1)]: `You kept ${places} after the point and wrote ${cut}.`,
+    [S(2)]: `You looked at the ${decider} only, the digit just after ${after}.`,
+    [S(3)]: Number(decider) >= 5
+      ? `The decider ${decider} is 5 or more, so ${cut} went up to ${ans}.`
+      : `The decider ${decider} is 4 or less, so ${cut} stayed as it was.`,
+    [S(4)]: `You dropped the digits after ${after}, so the answer is ${ans}.`,
+  };
+}
+
 
 // ---- the named mistakes of this node, each computed from the question's own number ----
 function wrongDp(n, p, k) {
@@ -74,16 +97,16 @@ function wrongDp(n, p, k) {
   const decider = Math.floor(Math.abs(n) / pow10(p - k - 1)) % 10; // the digit just after the kept place
   const sign = n < 0 ? -1 : 1;
   const out = {
-    1: { value: rv(kept.m, k), mistake: M(1) },                     // cut off without rounding
-    4: { value: rv(roundAt(n, p, k + 1).m, k + 1), mistake: M(4) }, // kept one place too many
-    5: { value: rv(roundAt(n, p, 0).m, 0), mistake: M(5) },         // rounded to a whole number
+    1: { value: rv(kept.m, k), dp: k, mistake: M(1) },                   // cut off without rounding
+    4: { value: rv(roundAt(n, p, k + 1).m, k + 1), dp: k + 1, mistake: M(4) },// kept one place too many
+    5: { value: rv(roundAt(n, p, 0).m, 0), dp: 0, mistake: M(5) },       // rounded to a whole number
   };
   // "one place fewer" is only a slip of its own when it is not the whole number (k = 1, which is m5)
-  if (k !== 1) out[2] = { value: rv(roundAt(n, p, k - 1).m, k - 1), mistake: M(2) };
+  if (k !== 1) out[2] = { value: rv(roundAt(n, p, k - 1).m, k - 1), dp: k - 1, mistake: M(2) };
   if (decider >= 5) {
     const t = Math.abs(kept.m);
     const nines = (String(t).match(/9+$/) || [''])[0].length;      // 9 + 1 = 10: the carry is forgotten
-    if (nines) out[3] = { value: rv(sign * (t - (pow10(nines) - 1)), k), mistake: M(3) };
+    if (nines) out[3] = { value: rv(sign * (t - (pow10(nines) - 1)), k), dp: k, mistake: M(3) };
   }
   return out;
 }
@@ -95,16 +118,19 @@ function dpPart(n, p, k, prompt, order, extra = {}) {
     ...extra,
     prompt,
     round: { places: k },
+    dp: k,
     exact: Number(dec(n, p)),
     answer,
     check: rv(roundByCarry(n, p, k).m, k),
+    // A "Hence ..." part carries on from the rounding above, so it keeps the step lines only.
+    ...(/\bHence\b/.test(prompt) ? {} : { why: dpWhy(n, p, k) }),
     distractors: take(answer, order.map((id) => wrongDp(n, p, k)[id])),
   };
 }
 
 // The same mistakes carried through a "hence work out N times your answer" part.
 const timesAll = (f, cands) =>
-  cands.map((c) => (c ? { value: rat(c.value.n * f, c.value.d), mistake: c.mistake } : null));
+  cands.map((c) => (c ? { value: rat(c.value.n * f, c.value.d), dp: c.dp, mistake: c.mistake } : null));
 
 // The "hence work out f times your answer" part: it carries the same mistakes through.
 function timesPart(n, p, k, f, prompt, extra = {}) {
@@ -113,6 +139,7 @@ function timesPart(n, p, k, f, prompt, extra = {}) {
     ...extra,
     prompt,
     answer,
+    dp: k,
     check: rv(f * roundByCarry(n, p, k).m, k),
     distractors: take(answer, timesAll(f, [1, 2, 4, 3, 5].map((id) => wrongDp(n, p, k)[id]))),
   };

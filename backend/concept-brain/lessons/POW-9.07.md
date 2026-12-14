@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 9.07 · Hard prerequisites: POW-9.05 (di
 **Why this node:** any number or letter (not 0) to the power 0 is 1. It comes straight from the divide law: aⁿ ÷ aⁿ = a^(n−n) = a⁰, and anything divided by itself is 1. The famous wrong answers are 0 (zero copies means nothing) and the number itself (the 0 ignored). It feeds negative indices (9.08). Not checked against the KICD design; flagged as Innodems-unchecked.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-9.07/s1 | Find what the 0 belongs to: only the one thing directly before it (a bracket counts as one thing) | stay (POW-9.07) |
-| POW-9.07/s2 | Replace that part by 1 (a number or letter to the power 0 is 1) | POW-9.05 |
-| POW-9.07/s3 | Finish the rest of the sum with the 1 in place (multiply, add) | ROOT-multiplication-facts |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-9.07/s1 | Find what the 0 belongs to: only the one thing directly before it (a bracket counts as one thing) | stay (POW-9.07) | You found exactly what the zero index belonged to. |
+| POW-9.07/s2 | Replace that part by 1 (a number or letter to the power 0 is 1) | POW-9.05 | You replaced the zero power with 1, not with 0. |
+| POW-9.07/s3 | Finish the rest of the sum with the 1 in place (multiply, add) | ROOT-multiplication-facts | You finished the sum with your 1 in place. |
 
 ## I do
 **Example A (plain): 7⁰**

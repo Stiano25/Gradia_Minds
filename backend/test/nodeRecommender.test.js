@@ -5,7 +5,15 @@ import { recommendNodeTask, sortBySchoolOrder } from '../learner/services/nodeRe
 import { getNextTask, nextTaskResolvers } from '../learner/controllers/nextTaskController.js';
 
 // The Grade 7 nodes with a playable lesson today (frontend/public/player-data/index.json).
-const PLAYABLE_GRADE_7 = ['WHL-7.01', 'WHL-7.02', 'WHL-7.03', 'WHL-7.04', 'WHL-7.05', 'WHL-7.06', 'WHL-7.15', 'FRAC-7.02', 'DEC-7.03'];
+const PLAYABLE_GRADE_7 = [
+  'WHL-7.01', 'WHL-7.02', 'WHL-7.03', 'WHL-7.04', 'WHL-7.05', 'WHL-7.06', 'WHL-7.07',
+  'WHL-7.08', 'WHL-7.09', 'WHL-7.10', 'WHL-7.11', 'WHL-7.12', 'WHL-7.13', 'WHL-7.14',
+  'WHL-7.15', 'WHL-7.16',
+  'FRAC-7.01', 'FRAC-7.02', 'FRAC-7.03', 'FRAC-7.04', 'FRAC-7.05', 'FRAC-7.06',
+  'FRAC-7.07', 'FRAC-7.08', 'FRAC-7.09', 'FRAC-7.10', 'FRAC-7.11', 'FRAC-7.12',
+  'DEC-7.01', 'DEC-7.02', 'DEC-7.03', 'DEC-7.04', 'DEC-7.05',
+  'POW-7.01', 'POW-7.02', 'POW-7.03', 'POW-7.04', 'POW-7.05'
+];
 
 const noLevels = async () => ({});
 
@@ -47,8 +55,8 @@ test('rule 4: skips a Learned node and picks the next playable grade node', asyn
 test('skips nodes without a playable lesson', async () => {
   const result = await recommendNodeTask('learner-1', 7, { getLevels: noLevels });
 
-  // WHL-7.07 is a real Grade 7 node but has no lesson today.
-  assert.notEqual(result.nodeId, 'WHL-7.07');
+  // ALGEX-7.01 is a real Grade 7 node but has no lesson today.
+  assert.notEqual(result.nodeId, 'ALGEX-7.01');
   assert.ok(PLAYABLE_GRADE_7.includes(result.nodeId), `got ${result.nodeId}`);
 });
 
@@ -61,12 +69,18 @@ test('a Grade 9 learner gets a Grade 9 node with a lesson', async () => {
 });
 
 test('returns none when every playable node of the grade is Learned', async () => {
-  // All 24 playable nodes across grades 7, 8 and 9 are Learned.
+  // Every playable node across grades 7, 8 and 9 is Learned.
   const ids = [
     ...PLAYABLE_GRADE_7,
-    'FRAC-7.02', 'DEC-7.03',
-    'INT-8.01', 'INT-8.02', 'INT-8.03', 'INT-8.04', 'FRAC-8.01', 'FRAC-8.02', 'RATIO-8.05',
-    'INT-9.01', 'INT-9.02', 'INT-9.03', 'INT-9.04', 'POW-9.01', 'POW-9.02', 'POW-9.03', 'POW-9.04'
+    'INT-8.01', 'INT-8.02', 'INT-8.03', 'INT-8.04',
+    'FRAC-8.01', 'FRAC-8.02', 'FRAC-8.03',
+    'DEC-8.01', 'DEC-8.02', 'DEC-8.03', 'DEC-8.04', 'DEC-8.05', 'DEC-8.06', 'DEC-8.07',
+    'RATIO-8.01', 'RATIO-8.02', 'RATIO-8.03', 'RATIO-8.04', 'RATIO-8.05',
+    'RATIO-8.06', 'RATIO-8.07', 'RATIO-8.08', 'RATIO-8.09', 'POW-8.01', 'POW-8.02',
+    'INT-9.01', 'INT-9.02', 'INT-9.03', 'INT-9.04',
+    'POW-9.01', 'POW-9.02', 'POW-9.03', 'POW-9.04', 'POW-9.05', 'POW-9.06', 'POW-9.07',
+    'POW-9.08', 'POW-9.09', 'POW-9.10',
+    'RATIO-9.01', 'RATIO-9.02', 'RATIO-9.03'
   ];
   const levels = async () => Object.fromEntries(ids.map((id) => [id, { level: 5 }]));
   const result = await recommendNodeTask('learner-1', 7, { getLevels: levels });

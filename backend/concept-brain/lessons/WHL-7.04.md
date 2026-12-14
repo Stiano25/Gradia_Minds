@@ -3,12 +3,12 @@ Family: Whole numbers and factors (WHL) · Level 7.04 · Hard prerequisites: WHL
 **Why this node:** the new part is choosing and ordering the operations for a word question with big numbers (multiply for a total, then divide into groups). The famous wrong answer is stopping after the first step or using the wrong operation. It feeds number sequences (7.05) and the GCD and LCM word problems (7.16).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| WHL-7.04/s1 | Underline each number and decide the operation each sentence needs | stay (WHL-7.04) |
-| WHL-7.04/s2 | Do the multiplying or adding first to get the total | ROOT-multiplication-facts |
-| WHL-7.04/s3 | Do the sharing or grouping step (divide) | ROOT-long-division |
-| WHL-7.04/s4 | Sense-check by rounding the numbers and estimating | WHL-7.03 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| WHL-7.04/s1 | Underline each number and decide the operation each sentence needs | stay (WHL-7.04) | You underlined the numbers and chose the operation. |
+| WHL-7.04/s2 | Do the multiplying or adding first to get the total | ROOT-multiplication-facts | You multiplied or added first to get the total. |
+| WHL-7.04/s3 | Do the sharing or grouping step (divide) | ROOT-long-division | You divided to share or to make groups. |
+| WHL-7.04/s4 | Sense-check by rounding the numbers and estimating | WHL-7.03 | You rounded the numbers to sense-check the answer. |
 
 ## I do
 **Example A (plain): Imagine a bus company carries 2,350 passengers a day for 30 days. How many passengers is that altogether?**

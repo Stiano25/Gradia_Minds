@@ -3,12 +3,12 @@ Family: Fractions (FRAC) · Level 7.05 · Hard prerequisites: FRAC-7.04 (multipl
 **Why this node:** it is "a fraction of a fraction": multiply the tops and multiply the bottoms, with no common denominator. The famous wrong answers copy the adding rules (find a common bottom, or add the bottoms). It feeds mixed numbers (7.06), dividing fractions and probability.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-7.05/s1 | Multiply the tops together | FRAC-7.04 |
-| FRAC-7.05/s2 | Multiply the bottoms together (do not add them, do not keep one) | stay (FRAC-7.05) |
-| FRAC-7.05/s3 | Simplify (cancel common factors, before or after multiplying) | ROOT-fractions-simplify-fractions |
-| FRAC-7.05/s4 | Sense-check: the answer is smaller than each fraction | stay (FRAC-7.05) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-7.05/s1 | Multiply the tops together | FRAC-7.04 | You multiplied the tops to make the new top. |
+| FRAC-7.05/s2 | Multiply the bottoms together (do not add them, do not keep one) | stay (FRAC-7.05) | You multiplied the bottoms too, so the pieces got smaller. |
+| FRAC-7.05/s3 | Simplify (cancel common factors, before or after multiplying) | ROOT-fractions-simplify-fractions | You cancelled common factors and left the fraction in simplest form. |
+| FRAC-7.05/s4 | Sense-check: the answer is smaller than each fraction | stay (FRAC-7.05) | You checked the answer was smaller than each fraction you started with. |
 
 ## I do
 **Example A (plain): 1/2 × 3/4**

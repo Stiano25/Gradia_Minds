@@ -1,0 +1,1457 @@
+{
+  "nodeId": "DEC-8.01",
+  "seed": 3946788651,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "DEC-8.01/s1",
+    "DEC-8.01/s2",
+    "DEC-8.01/s3",
+    "DEC-8.01/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "DEC-8.01/m1",
+      "did": "put the top and the bottom either side of a point",
+      "step": "DEC-8.01/s1",
+      "reveals": [
+        "DEC-8.01",
+        "DEC-7.01"
+      ],
+      "feedback": "The fraction is less than a half. Is your answer less than 0.5? Now divide the top by the bottom."
+    },
+    {
+      "id": "DEC-8.01/m2",
+      "did": "divided the bottom by the top",
+      "step": "DEC-8.01/s1",
+      "reveals": [
+        "DEC-8.01"
+      ],
+      "feedback": "Top divided by bottom, not bottom by top. The answer must be less than 1."
+    },
+    {
+      "id": "DEC-8.01/m3",
+      "did": "worked out 1 divided by the bottom and forgot to multiply by the top",
+      "step": "DEC-8.01/s2",
+      "reveals": [
+        "DEC-8.01"
+      ],
+      "feedback": "One over the bottom is only one of the pieces. Multiply by the top number."
+    },
+    {
+      "id": "DEC-8.01/m4",
+      "did": "put the point one place too far right",
+      "step": "DEC-8.01/s2",
+      "reveals": [
+        "DEC-7.04"
+      ],
+      "feedback": "The answer must be less than 1. Put the point straight up from the top number."
+    },
+    {
+      "id": "DEC-8.01/m5",
+      "did": "put the point one place too far left",
+      "step": "DEC-8.01/s2",
+      "reveals": [
+        "DEC-7.04"
+      ],
+      "feedback": "Compare with a half. If your answer is far too small, the point has moved one place too far."
+    },
+    {
+      "id": "DEC-8.01/m6",
+      "did": "stopped dividing while a remainder was left",
+      "step": "DEC-8.01/s3",
+      "reveals": [
+        "DEC-7.04"
+      ],
+      "feedback": "A remainder was left over. Add another zero and divide again."
+    }
+  ],
+  "questions": [
+    {
+      "id": "DEC-8.01/q01",
+      "nodeId": "DEC-8.01",
+      "band": "easy",
+      "templateId": "e-frac-dec",
+      "kind": "plain",
+      "wording": "Write ... as a decimal",
+      "context": null,
+      "params": {
+        "a": 1,
+        "b": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 1/4 as a decimal.",
+          "why": {
+            "DEC-8.01/s1": "You read 1/4 as 1 ÷ 4.",
+            "DEC-8.01/s2": "You wrote 1 as 1.00 and put the point straight up into the answer.",
+            "DEC-8.01/s3": "You kept dividing and adding zeros until nothing was left over.",
+            "DEC-8.01/s4": "You checked 0.25 against a half and against one, and it fits between them."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 4
+            },
+            "display": "0.25",
+            "display_sup": "0.25"
+          },
+          "accepted": [
+            "1/4",
+            "0.25",
+            "0.250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 5
+              },
+              "display": "1.4",
+              "mistakeId": "DEC-8.01/m1",
+              "reveals": [
+                "DEC-8.01",
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 2
+              },
+              "display": "2.5",
+              "mistakeId": "DEC-8.01/m4",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 40
+              },
+              "display": "0.025",
+              "mistakeId": "DEC-8.01/m5",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.01/q02",
+      "nodeId": "DEC-8.01",
+      "band": "easy",
+      "templateId": "e-express-dec",
+      "kind": "plain",
+      "wording": "Express ... as a decimal",
+      "context": null,
+      "params": {
+        "a": 6,
+        "b": 10
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Express 6/10 as a decimal.",
+          "why": {
+            "DEC-8.01/s1": "You read 6/10 as 6 ÷ 10.",
+            "DEC-8.01/s2": "You wrote 6 as 6.0 and put the point straight up into the answer.",
+            "DEC-8.01/s3": "You kept dividing and adding zeros until nothing was left over.",
+            "DEC-8.01/s4": "You checked 0.6 against a half and against one, and it fits between them."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 5
+            },
+            "display": "0.6",
+            "display_sup": "0.6"
+          },
+          "accepted": [
+            "3/5",
+            "0.6",
+            "0.60"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 10
+              },
+              "display": "0.1",
+              "mistakeId": "DEC-8.01/m3",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 50
+              },
+              "display": "0.06",
+              "mistakeId": "DEC-8.01/m5",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 167,
+                "d": 100
+              },
+              "display": "1.67",
+              "mistakeId": "DEC-8.01/m2",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.01/q03",
+      "nodeId": "DEC-8.01",
+      "band": "easy",
+      "templateId": "e-convert-dec",
+      "kind": "plain",
+      "wording": "Change ... to a decimal",
+      "context": null,
+      "params": {
+        "a": 1,
+        "b": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Change 1/5 to a decimal.",
+          "why": {
+            "DEC-8.01/s1": "You read 1/5 as 1 ÷ 5.",
+            "DEC-8.01/s2": "You wrote 1 as 1.0 and put the point straight up into the answer.",
+            "DEC-8.01/s3": "You kept dividing and adding zeros until nothing was left over.",
+            "DEC-8.01/s4": "You checked 0.2 against a half and against one, and it fits between them."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 5
+            },
+            "display": "0.2",
+            "display_sup": "0.2"
+          },
+          "accepted": [
+            "1/5",
+            "0.2",
+            "0.20"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "DEC-8.01/m4",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1.5",
+              "mistakeId": "DEC-8.01/m1",
+              "reveals": [
+                "DEC-8.01",
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 50
+              },
+              "display": "0.02",
+              "mistakeId": "DEC-8.01/m5",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.01/q04",
+      "nodeId": "DEC-8.01",
+      "band": "easy",
+      "templateId": "e-score-word",
+      "kind": "word",
+      "wording": "Write a score as a decimal",
+      "context": null,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "who": "Baraka"
+      },
+      "stem": "Imagine Baraka scored 1 out of 2 in a spelling test.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the score as a decimal.",
+          "why": {
+            "DEC-8.01/s1": "You read 1/2 as 1 ÷ 2.",
+            "DEC-8.01/s2": "You wrote 1 as 1.0 and put the point straight up into the answer.",
+            "DEC-8.01/s3": "You kept dividing and adding zeros until nothing was left over.",
+            "DEC-8.01/s4": "You checked 0.5 against a half and against one, and it fits between them."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 2
+            },
+            "display": "0.5",
+            "display_sup": "0.5"
+          },
+          "accepted": [
+            "1/2",
+            "0.5",
+            "0.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 5
+              },
+              "display": "1.2",
+              "mistakeId": "DEC-8.01/m1",
+              "reveals": [
+                "DEC-8.01",
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "DEC-8.01/m2",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 20
+              },
+              "display": "0.05",
+              "mistakeId": "DEC-8.01/m5",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.01/q05",
+      "nodeId": "DEC-8.01",
+      "band": "standard",
+      "templateId": "s-eighths",
+      "kind": "plain",
+      "wording": "Write ... as a decimal",
+      "context": null,
+      "params": {
+        "a": 5,
+        "b": 8
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is 5/8 as a decimal?",
+          "why": {
+            "DEC-8.01/s1": "You read 5/8 as 5 ÷ 8.",
+            "DEC-8.01/s2": "You wrote 5 as 5.000 and put the point straight up into the answer.",
+            "DEC-8.01/s3": "You kept dividing and adding zeros until nothing was left over.",
+            "DEC-8.01/s4": "You checked 0.625 against a half and against one, and it fits between them."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 8
+            },
+            "display": "0.625",
+            "display_sup": "0.625"
+          },
+          "accepted": [
+            "5/8",
+            "0.625",
+            "0.6250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 31,
+                "d": 50
+              },
+              "display": "0.62",
+              "mistakeId": "DEC-8.01/m6",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 4
+              },
+              "display": "6.25",
+              "mistakeId": "DEC-8.01/m4",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 16
+              },
+              "display": "0.0625",
+              "mistakeId": "DEC-8.01/m5",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.01/q06",
+      "nodeId": "DEC-8.01",
+      "band": "standard",
+      "templateId": "s-hard-den",
+      "kind": "plain",
+      "wording": "Work out ... as a decimal",
+      "context": null,
+      "params": {
+        "a": 11,
+        "b": 16
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 11/16 as a decimal.",
+          "why": {
+            "DEC-8.01/s1": "You read 11/16 as 11 ÷ 16.",
+            "DEC-8.01/s2": "You wrote 11 as 11.0000 and put the point straight up into the answer.",
+            "DEC-8.01/s3": "You kept dividing and adding zeros until nothing was left over.",
+            "DEC-8.01/s4": "You checked 0.6875 against a half and against one, and it fits between them."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 11,
+              "d": 16
+            },
+            "display": "0.6875",
+            "display_sup": "0.6875"
+          },
+          "accepted": [
+            "11/16",
+            "0.6875",
+            "0.68750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 25
+              },
+              "display": "0.68",
+              "mistakeId": "DEC-8.01/m6",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 16
+              },
+              "display": "0.0625",
+              "mistakeId": "DEC-8.01/m3",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 55,
+                "d": 8
+              },
+              "display": "6.875",
+              "mistakeId": "DEC-8.01/m4",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.01/q07",
+      "nodeId": "DEC-8.01",
+      "band": "standard",
+      "templateId": "s-shared-word",
+      "kind": "word",
+      "wording": "Share and write the decimal",
+      "context": null,
+      "params": {
+        "a": 1,
+        "b": 4,
+        "who": "Mwende"
+      },
+      "stem": "Imagine Mwende pours 1 litre of juice equally into 4 cups.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many litres are in each cup? Write it as a decimal.",
+          "why": {
+            "DEC-8.01/s1": "You read 1/4 as 1 ÷ 4.",
+            "DEC-8.01/s2": "You wrote 1 as 1.00 and put the point straight up into the answer.",
+            "DEC-8.01/s3": "You kept dividing and adding zeros until nothing was left over.",
+            "DEC-8.01/s4": "You checked 0.25 against a half and against one, and it fits between them."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 4
+            },
+            "display": "0.25",
+            "display_sup": "0.25"
+          },
+          "accepted": [
+            "1/4",
+            "0.25",
+            "0.250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "DEC-8.01/m2",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 40
+              },
+              "display": "0.025",
+              "mistakeId": "DEC-8.01/m5",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 5
+              },
+              "display": "1.4",
+              "mistakeId": "DEC-8.01/m1",
+              "reveals": [
+                "DEC-8.01",
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.01/q08",
+      "nodeId": "DEC-8.01",
+      "band": "standard",
+      "templateId": "s-drone-word",
+      "kind": "word",
+      "wording": "Write a fraction as a decimal",
+      "context": null,
+      "params": {
+        "a": 3,
+        "b": 8,
+        "who": "Amina"
+      },
+      "stem": "Imagine Amina flies a drone and the battery shows 3/8 full.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write how full the battery is as a decimal.",
+          "why": {
+            "DEC-8.01/s1": "You read 3/8 as 3 ÷ 8.",
+            "DEC-8.01/s2": "You wrote 3 as 3.000 and put the point straight up into the answer.",
+            "DEC-8.01/s3": "You kept dividing and adding zeros until nothing was left over.",
+            "DEC-8.01/s4": "You checked 0.375 against a half and against one, and it fits between them."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 8
+            },
+            "display": "0.375",
+            "display_sup": "0.375"
+          },
+          "accepted": [
+            "3/8",
+            "0.375",
+            "0.3750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 5
+              },
+              "display": "3.8",
+              "mistakeId": "DEC-8.01/m1",
+              "reveals": [
+                "DEC-8.01",
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 4
+              },
+              "display": "3.75",
+              "mistakeId": "DEC-8.01/m4",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 37,
+                "d": 100
+              },
+              "display": "0.37",
+              "mistakeId": "DEC-8.01/m6",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.01/q09",
+      "nodeId": "DEC-8.01",
+      "band": "standard",
+      "templateId": "s-mixed",
+      "kind": "plain",
+      "wording": "Write a mixed number as a decimal",
+      "context": null,
+      "params": {
+        "a": 9,
+        "b": 10,
+        "w": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 3 9/10 as a decimal.",
+          "why": {
+            "DEC-8.01/s1": "You kept the 3 whole ones and read 9/10 as 9 ÷ 10.",
+            "DEC-8.01/s2": "You wrote 9 as 9.0, divided, then added the 3 back on.",
+            "DEC-8.01/s3": "You kept dividing and adding zeros until nothing was left over.",
+            "DEC-8.01/s4": "You checked that 3.9 is 3 and a bit more, with nothing left over."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 39,
+              "d": 10
+            },
+            "display": "3.9",
+            "display_sup": "3.9"
+          },
+          "accepted": [
+            "39/10",
+            "3 9/10",
+            "3.9",
+            "3.90"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 31,
+                "d": 10
+              },
+              "display": "3.1",
+              "mistakeId": "DEC-8.01/m3",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 100
+              },
+              "display": "0.09",
+              "mistakeId": "DEC-8.01/m5",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 411,
+                "d": 100
+              },
+              "display": "4.11",
+              "mistakeId": "DEC-8.01/m2",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.01/q10",
+      "nodeId": "DEC-8.01",
+      "band": "exam",
+      "templateId": "x-frac-hence",
+      "kind": "plain",
+      "wording": "Write as a decimal, then move on",
+      "context": null,
+      "params": {
+        "a": 8,
+        "b": 25,
+        "w": 1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "(a) Write the fraction 8/25 as a decimal.",
+          "marks": 2,
+          "why": {
+            "DEC-8.01/s1": "You read 8/25 as 8 ÷ 25.",
+            "DEC-8.01/s2": "You wrote 8 as 8.00 and put the point straight up into the answer.",
+            "DEC-8.01/s3": "You kept dividing and adding zeros until nothing was left over.",
+            "DEC-8.01/s4": "You checked 0.32 against a half and against one, and it fits between them."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 25
+            },
+            "display": "0.32",
+            "display_sup": "0.32"
+          },
+          "accepted": [
+            "8/25",
+            "0.32",
+            "0.320"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 5
+              },
+              "display": "3.2",
+              "mistakeId": "DEC-8.01/m4",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 313,
+                "d": 100
+              },
+              "display": "3.13",
+              "mistakeId": "DEC-8.01/m2",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 125
+              },
+              "display": "0.032",
+              "mistakeId": "DEC-8.01/m5",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(b) Hence, write 1 8/25 as a decimal.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 33,
+              "d": 25
+            },
+            "display": "1.32",
+            "display_sup": "1.32"
+          },
+          "accepted": [
+            "33/25",
+            "1 8/25",
+            "1.32",
+            "1.320"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 125
+              },
+              "display": "0.032",
+              "mistakeId": "DEC-8.01/m5",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 413,
+                "d": 100
+              },
+              "display": "4.13",
+              "mistakeId": "DEC-8.01/m2",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 26,
+                "d": 25
+              },
+              "display": "1.04",
+              "mistakeId": "DEC-8.01/m3",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(c) Hence, write 24/25 as a decimal.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 24,
+              "d": 25
+            },
+            "display": "0.96",
+            "display_sup": "0.96"
+          },
+          "accepted": [
+            "24/25",
+            "0.96",
+            "0.960"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 939,
+                "d": 100
+              },
+              "display": "9.39",
+              "mistakeId": "DEC-8.01/m2",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 25
+              },
+              "display": "0.12",
+              "mistakeId": "DEC-8.01/m3",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 48,
+                "d": 5
+              },
+              "display": "9.6",
+              "mistakeId": "DEC-8.01/m4",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "DEC-8.01/q11",
+      "nodeId": "DEC-8.01",
+      "band": "exam",
+      "templateId": "x-milk-hence",
+      "kind": "word",
+      "wording": "Milk packets, then multiply",
+      "context": null,
+      "params": {
+        "a": 2,
+        "b": 4,
+        "who": "Zawadi",
+        "n": 5
+      },
+      "stem": "Imagine a packet of milk holds 2/4 of a litre. Zawadi buys 5 of these packets.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "(a) Write the amount in one packet as a decimal of a litre.",
+          "marks": 2,
+          "why": {
+            "DEC-8.01/s1": "You read 2/4 as 2 ÷ 4.",
+            "DEC-8.01/s2": "You wrote 2 as 2.00 and put the point straight up into the answer.",
+            "DEC-8.01/s3": "You kept dividing and adding zeros until nothing was left over.",
+            "DEC-8.01/s4": "You checked 0.5 against a half and against one, and it fits between them."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 2
+            },
+            "display": "0.5",
+            "display_sup": "0.5"
+          },
+          "accepted": [
+            "1/2",
+            "0.5",
+            "0.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 5
+              },
+              "display": "2.4",
+              "mistakeId": "DEC-8.01/m1",
+              "reveals": [
+                "DEC-8.01",
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "DEC-8.01/m4",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "0.25",
+              "mistakeId": "DEC-8.01/m3",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(b) Hence, work out how many litres Zawadi buys altogether.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 2
+            },
+            "display": "2.5",
+            "display_sup": "2.5"
+          },
+          "accepted": [
+            "5/2",
+            "2 1/2",
+            "2.5",
+            "2.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "DEC-8.01/m1",
+              "reveals": [
+                "DEC-8.01",
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "DEC-8.01/m2",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 4
+              },
+              "display": "1.25",
+              "mistakeId": "DEC-8.01/m3",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "DEC-8.01/q12",
+      "nodeId": "DEC-8.01",
+      "band": "exam",
+      "templateId": "x-timber-hence",
+      "kind": "plain",
+      "wording": "Write as a decimal, then multiply by 10",
+      "context": null,
+      "params": {
+        "a": 2,
+        "b": 10
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "(a) Write down 2/10 as a decimal.",
+          "marks": 2,
+          "why": {
+            "DEC-8.01/s1": "You read 2/10 as 2 ÷ 10.",
+            "DEC-8.01/s2": "You wrote 2 as 2.0 and put the point straight up into the answer.",
+            "DEC-8.01/s3": "You kept dividing and adding zeros until nothing was left over.",
+            "DEC-8.01/s4": "You checked 0.2 against a half and against one, and it fits between them."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 5
+            },
+            "display": "0.2",
+            "display_sup": "0.2"
+          },
+          "accepted": [
+            "1/5",
+            "0.2",
+            "0.20"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 50
+              },
+              "display": "0.02",
+              "mistakeId": "DEC-8.01/m5",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "DEC-8.01/m2",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 10
+              },
+              "display": "0.1",
+              "mistakeId": "DEC-8.01/m3",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(b) Hence, work out 10 × your answer to (a).",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 50,
+                "d": 1
+              },
+              "display": "50",
+              "mistakeId": "DEC-8.01/m2",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "DEC-8.01/m3",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "DEC-8.01/m4",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "DEC-8.01/q13",
+      "nodeId": "DEC-8.01",
+      "band": "exam",
+      "templateId": "x-fence-mixed",
+      "kind": "word",
+      "wording": "Mixed number, then the improper fraction",
+      "context": null,
+      "params": {
+        "a": 3,
+        "b": 10,
+        "w": 5,
+        "who": "Mwende"
+      },
+      "stem": "Imagine Mwende has 5 3/10 rolls of wire for a fence.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "(a) Write the number of rolls as a decimal.",
+          "marks": 2,
+          "why": {
+            "DEC-8.01/s1": "You kept the 5 whole ones and read 3/10 as 3 ÷ 10.",
+            "DEC-8.01/s2": "You wrote 3 as 3.0, divided, then added the 5 back on.",
+            "DEC-8.01/s3": "You kept dividing and adding zeros until nothing was left over.",
+            "DEC-8.01/s4": "You checked that 5.3 is 5 and a bit more, with nothing left over."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 53,
+              "d": 10
+            },
+            "display": "5.3",
+            "display_sup": "5.3"
+          },
+          "accepted": [
+            "53/10",
+            "5 3/10",
+            "5.3",
+            "5.30"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 833,
+                "d": 100
+              },
+              "display": "8.33",
+              "mistakeId": "DEC-8.01/m2",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 51,
+                "d": 10
+              },
+              "display": "5.1",
+              "mistakeId": "DEC-8.01/m3",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "DEC-8.01/m4",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(b) Hence, work out how many rolls are needed for two fences this size.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 53,
+              "d": 5
+            },
+            "display": "10.6",
+            "display_sup": "10.6"
+          },
+          "accepted": [
+            "53/5",
+            "10 3/5",
+            "10.6",
+            "10.60"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 833,
+                "d": 50
+              },
+              "display": "16.66",
+              "mistakeId": "DEC-8.01/m2",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 51,
+                "d": 5
+              },
+              "display": "10.2",
+              "mistakeId": "DEC-8.01/m3",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "DEC-8.01/m4",
+              "reveals": [
+                "DEC-7.04"
+              ],
+              "failingStep": "DEC-8.01/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

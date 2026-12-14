@@ -3,12 +3,12 @@ Family: Fractions (FRAC) · Level 7.11 · Hard prerequisites: FRAC-7.06 (multipl
 **Why this node:** mixed numbers must become improper fractions before dividing, then the 7.10 rule runs as normal. The famous wrong answers are dividing the wholes and the fractions separately, and "did not flip". It feeds combined operations with mixed numbers (8.3).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-7.11/s1 | Turn every mixed number (and whole number) into an improper fraction | ROOT-mixed-numbers-to-improper-fractions |
-| FRAC-7.11/s2 | Keep the first, flip the second, change ÷ to × | FRAC-7.10 |
-| FRAC-7.11/s3 | Cancel, then multiply the tops and the bottoms | FRAC-7.06 |
-| FRAC-7.11/s4 | Simplify; turn the answer back into a mixed number | FRAC-7.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-7.11/s1 | Turn every mixed number (and whole number) into an improper fraction | ROOT-mixed-numbers-to-improper-fractions | You turned every mixed number and whole number into an improper fraction. |
+| FRAC-7.11/s2 | Keep the first, flip the second, change ÷ to × | FRAC-7.10 | You kept the first, flipped the second and changed ÷ to ×. |
+| FRAC-7.11/s3 | Cancel, then multiply the tops and the bottoms | FRAC-7.06 | You cancelled first, then multiplied the tops and the bottoms. |
+| FRAC-7.11/s4 | Simplify; turn the answer back into a mixed number | FRAC-7.01 | You simplified and turned the answer back into a mixed number. |
 
 ## I do
 **Example A (plain): 1 1/2 ÷ 3/4**

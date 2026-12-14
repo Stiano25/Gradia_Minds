@@ -1,0 +1,1717 @@
+{
+  "nodeId": "FRAC-7.10",
+  "seed": 2983900060,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "FRAC-7.10/s1",
+    "FRAC-7.10/s2",
+    "FRAC-7.10/s3",
+    "FRAC-7.10/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "FRAC-7.10/m1",
+      "did": "did not flip (multiplied the two fractions)",
+      "step": "FRAC-7.10/s2",
+      "reveals": [
+        "FRAC-7.10"
+      ],
+      "feedback": "Your answer came out smaller than the first fraction. Pieces smaller than 1 fit in more than once, so flip the second fraction."
+    },
+    {
+      "id": "FRAC-7.10/m2",
+      "did": "flipped the wrong fraction (the first one)",
+      "step": "FRAC-7.10/s1",
+      "reveals": [
+        "FRAC-7.07"
+      ],
+      "feedback": "Keep the first fraction exactly as it is. Only the fraction you divide by is flipped."
+    },
+    {
+      "id": "FRAC-7.10/m3",
+      "did": "flipped both fractions",
+      "step": "FRAC-7.10/s1",
+      "reveals": [
+        "FRAC-7.07"
+      ],
+      "feedback": "Flip only one fraction. Keep the first one, then flip the second one."
+    },
+    {
+      "id": "FRAC-7.10/m4",
+      "did": "multiplied the tops but added the bottoms",
+      "step": "FRAC-7.10/s3",
+      "reveals": [
+        "FRAC-7.05"
+      ],
+      "feedback": "When you multiply fractions you multiply the bottoms too. What do the two bottoms give?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "FRAC-7.10/q01",
+      "nodeId": "FRAC-7.10",
+      "band": "easy",
+      "templateId": "FRAC-7.10/t-easy-unit",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 6
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 1/2 ÷ 1/6. Type the answer.",
+          "why": {
+            "FRAC-7.10/s1": "You kept 1/2 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (1 × 6 = 6) and the bottoms (2 × 1 = 2).",
+            "FRAC-7.10/s4": "You simplified to 3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 12
+              },
+              "display": "1/12",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.10/q02",
+      "nodeId": "FRAC-7.10",
+      "band": "easy",
+      "templateId": "FRAC-7.10/t-easy-same-unit",
+      "kind": "plain",
+      "wording": "How many fit",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 3
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many 1/3 fit into 2/3? Type the answer.",
+          "why": {
+            "FRAC-7.10/s1": "You kept 2/3 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 1/3 to 3/1 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (2 × 3 = 6) and the bottoms (3 × 1 = 3).",
+            "FRAC-7.10/s4": "You simplified to 2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 9
+              },
+              "display": "2/9",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 2
+              },
+              "display": "4 1/2",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.10/q03",
+      "nodeId": "FRAC-7.10",
+      "band": "easy",
+      "templateId": "FRAC-7.10/t-easy-scale",
+      "kind": "plain",
+      "wording": "Divide",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 5
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Divide 1/5 by 1/4. Type the answer.",
+          "why": {
+            "FRAC-7.10/s1": "You kept 1/5 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 1/4 to 4/1 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (1 × 4 = 4) and the bottoms (5 × 1 = 5).",
+            "FRAC-7.10/s4": "You simplified to 4/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 5
+            },
+            "display": "4/5",
+            "display_sup": "4/5"
+          },
+          "accepted": [
+            "4/5",
+            "0.8",
+            "0.80"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 20
+              },
+              "display": "1/20",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 4
+              },
+              "display": "1 1/4",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 9
+              },
+              "display": "4/9",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.10/q04",
+      "nodeId": "FRAC-7.10",
+      "band": "easy",
+      "templateId": "FRAC-7.10/t-easy-rope-word",
+      "kind": "word",
+      "wording": "Cut into pieces",
+      "context": "rope-5-6",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 5,
+          "d": 6
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 6
+        }
+      },
+      "stem": "Imagine a rope 5/6 of a metre long is cut into pieces 1/6 of a metre long.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many pieces can be cut? Type the answer.",
+          "why": {
+            "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (5 × 6 = 30) and the bottoms (6 × 1 = 6).",
+            "FRAC-7.10/s4": "You simplified to 5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 36
+              },
+              "display": "5/36",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "1/5",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 5
+              },
+              "display": "7 1/5",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 2
+              },
+              "display": "2 1/2",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.10/q05",
+      "nodeId": "FRAC-7.10",
+      "band": "standard",
+      "templateId": "FRAC-7.10/t-std-plain",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 4,
+          "d": 5
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 3
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 4/5 ÷ 1/3. Type the answer.",
+          "why": {
+            "FRAC-7.10/s1": "You kept 4/5 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 1/3 to 3/1 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (4 × 3 = 12) and the bottoms (5 × 1 = 5).",
+            "FRAC-7.10/s4": "You simplified to 12/5, which is 2 2/5 as a mixed number."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 5
+            },
+            "display": "2 2/5",
+            "display_sup": "2 2/5"
+          },
+          "accepted": [
+            "12/5",
+            "2 2/5",
+            "2.4",
+            "2.40"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 15
+              },
+              "display": "4/15",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 12
+              },
+              "display": "5/12",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 4
+              },
+              "display": "3 3/4",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1 1/2",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.10/q06",
+      "nodeId": "FRAC-7.10",
+      "band": "standard",
+      "templateId": "FRAC-7.10/t-std-cancel",
+      "kind": "plain",
+      "wording": "Cancel first",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 9,
+          "d": 10
+        },
+        "b": {
+          "w": 0,
+          "n": 9,
+          "d": 14
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 9/10 ÷ 9/14. Cancel common factors before you multiply.",
+          "why": {
+            "FRAC-7.10/s1": "You kept 9/10 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 9/14 to 14/9 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (9 × 14 = 126) and the bottoms (10 × 9 = 90).",
+            "FRAC-7.10/s4": "You simplified to 7/5, which is 1 2/5 as a mixed number."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 5
+            },
+            "display": "1 2/5",
+            "display_sup": "1 2/5"
+          },
+          "accepted": [
+            "7/5",
+            "1 2/5",
+            "1.4",
+            "1.40"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 81,
+                "d": 140
+              },
+              "display": "81/140",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 7
+              },
+              "display": "5/7",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 140,
+                "d": 81
+              },
+              "display": "1 59/81",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 4
+              },
+              "display": "5 1/4",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.10/q07",
+      "nodeId": "FRAC-7.10",
+      "band": "standard",
+      "templateId": "FRAC-7.10/t-std-mixed-answer",
+      "kind": "plain",
+      "wording": "Give a mixed number",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 3
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 1/3 ÷ 1/4. Give your answer as a mixed number.",
+          "form": "mixed",
+          "why": {
+            "FRAC-7.10/s1": "You kept 1/3 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 1/4 to 4/1 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (1 × 4 = 4) and the bottoms (3 × 1 = 3).",
+            "FRAC-7.10/s4": "You simplified to 4/3, which is 1 1/3 as a mixed number."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 3
+            },
+            "display": "1 1/3",
+            "display_sup": "1 1/3"
+          },
+          "accepted": [
+            "4/3",
+            "1 1/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 12
+              },
+              "display": "1/12",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 7
+              },
+              "display": "4/7",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.10/q08",
+      "nodeId": "FRAC-7.10",
+      "band": "standard",
+      "templateId": "FRAC-7.10/t-std-bags-word",
+      "kind": "word",
+      "wording": "How many bags",
+      "context": "bags-1-3-8",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 1,
+          "d": 3
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 8
+        }
+      },
+      "stem": "Imagine a sack holds 1/3 of a kilogram of sugar. It is packed into bags that each hold 1/8 kg.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many bags are filled? Type the answer.",
+          "why": {
+            "FRAC-7.10/s1": "You kept 1/3 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (1 × 8 = 8) and the bottoms (3 × 1 = 3).",
+            "FRAC-7.10/s4": "You simplified to 8/3, which is 2 2/3 as a mixed number."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 3
+            },
+            "display": "2 2/3",
+            "display_sup": "2 2/3"
+          },
+          "accepted": [
+            "8/3",
+            "2 2/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 24
+              },
+              "display": "1/24",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 8
+              },
+              "display": "3/8",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 11
+              },
+              "display": "8/11",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.10/q09",
+      "nodeId": "FRAC-7.10",
+      "band": "standard",
+      "templateId": "FRAC-7.10/t-std-how-many",
+      "kind": "plain",
+      "wording": "How many are in",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 3,
+          "d": 8
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 6
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many 1/6 are in 3/8? Your answer is bigger than 1. Type it.",
+          "why": {
+            "FRAC-7.10/s1": "You kept 3/8 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (3 × 6 = 18) and the bottoms (8 × 1 = 8).",
+            "FRAC-7.10/s4": "You simplified to 9/4, which is 2 1/4 as a mixed number."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 4
+            },
+            "display": "2 1/4",
+            "display_sup": "2 1/4"
+          },
+          "accepted": [
+            "9/4",
+            "2 1/4",
+            "2.25",
+            "2.250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 16
+              },
+              "display": "1/16",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 9
+              },
+              "display": "4/9",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 7
+              },
+              "display": "1 2/7",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.10/q10",
+      "nodeId": "FRAC-7.10",
+      "band": "exam",
+      "templateId": "FRAC-7.10/t-exam-sugar",
+      "kind": "word",
+      "wording": "Sugar into bags",
+      "context": "sugar-2-3-10-1-5",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        },
+        "b": {
+          "w": 0,
+          "n": 1,
+          "d": 10
+        },
+        "b2": {
+          "w": 0,
+          "n": 1,
+          "d": 5
+        }
+      },
+      "stem": "Imagine Wafula has 2/3 of a kilogram of sugar and packs it into bags that each hold 1/10 kg.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How many bags does he fill? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.10/s1": "You kept 2/3 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 1/10 to 10/1 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (2 × 10 = 20) and the bottoms (3 × 1 = 3).",
+            "FRAC-7.10/s4": "You simplified to 20/3, which is 6 2/3 as a mixed number."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 3
+            },
+            "display": "6 2/3",
+            "display_sup": "6 2/3"
+          },
+          "accepted": [
+            "20/3",
+            "6 2/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 15
+              },
+              "display": "1/15",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 20
+              },
+              "display": "3/20",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 13
+              },
+              "display": "1 7/13",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "If each bag held 1/5 kg instead, how many bags would he fill?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.10/s1": "You kept 2/3 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 1/5 to 5/1 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (2 × 5 = 10) and the bottoms (3 × 1 = 3).",
+            "FRAC-7.10/s4": "You simplified to 10/3, which is 3 1/3 as a mixed number."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 3
+            },
+            "display": "3 1/3",
+            "display_sup": "3 1/3"
+          },
+          "accepted": [
+            "10/3",
+            "3 1/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 15
+              },
+              "display": "2/15",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 10
+              },
+              "display": "3/10",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 2
+              },
+              "display": "7 1/2",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 4
+              },
+              "display": "1 1/4",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.10/q11",
+      "nodeId": "FRAC-7.10",
+      "band": "exam",
+      "templateId": "FRAC-7.10/t-exam-cake",
+      "kind": "word",
+      "wording": "Cake portions",
+      "context": "leftover-3-4-3-8-1-10",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        },
+        "b": {
+          "w": 0,
+          "n": 3,
+          "d": 8
+        },
+        "b2": {
+          "w": 0,
+          "n": 1,
+          "d": 10
+        }
+      },
+      "stem": "Imagine a plate holds 3/4 of a cake left over from a party. Portions of 3/8 of a cake are served.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How many portions are served? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 3/8 to 8/3 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (3 × 8 = 24) and the bottoms (4 × 3 = 12).",
+            "FRAC-7.10/s4": "You simplified to 2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 32
+              },
+              "display": "9/32",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 9
+              },
+              "display": "3 5/9",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "If each portion were 1/10 of a cake instead, how many portions would be served?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 1/10 to 10/1 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (3 × 10 = 30) and the bottoms (4 × 1 = 4).",
+            "FRAC-7.10/s4": "You simplified to 15/2, which is 7 1/2 as a mixed number."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 2
+            },
+            "display": "7 1/2",
+            "display_sup": "7 1/2"
+          },
+          "accepted": [
+            "15/2",
+            "7 1/2",
+            "7.5",
+            "7.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 40
+              },
+              "display": "3/40",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 15
+              },
+              "display": "2/15",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 3
+              },
+              "display": "13 1/3",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 7
+              },
+              "display": "2 1/7",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.10/q12",
+      "nodeId": "FRAC-7.10",
+      "band": "exam",
+      "templateId": "FRAC-7.10/t-exam-rover",
+      "kind": "word",
+      "wording": "Rover tasks",
+      "context": "tasks-4-5-2-3-1-6",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 4,
+          "d": 5
+        },
+        "b": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        },
+        "b2": {
+          "w": 0,
+          "n": 1,
+          "d": 6
+        }
+      },
+      "stem": "Imagine a rover has 4/5 of a battery charge left. Each task uses 2/3 of a charge.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How many tasks can the rover still do? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.10/s1": "You kept 4/5 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 2/3 to 3/2 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (4 × 3 = 12) and the bottoms (5 × 2 = 10).",
+            "FRAC-7.10/s4": "You simplified to 6/5, which is 1 1/5 as a mixed number."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 5
+            },
+            "display": "1 1/5",
+            "display_sup": "1 1/5"
+          },
+          "accepted": [
+            "6/5",
+            "1 1/5",
+            "1.2",
+            "1.20"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 15
+              },
+              "display": "8/15",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 6
+              },
+              "display": "5/6",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 8
+              },
+              "display": "1 7/8",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1 1/2",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "How many tasks could it do if each task used 1/6 of a charge?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.10/s1": "You kept 4/5 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (4 × 6 = 24) and the bottoms (5 × 1 = 5).",
+            "FRAC-7.10/s4": "You simplified to 24/5, which is 4 4/5 as a mixed number."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 24,
+              "d": 5
+            },
+            "display": "4 4/5",
+            "display_sup": "4 4/5"
+          },
+          "accepted": [
+            "24/5",
+            "4 4/5",
+            "4.8",
+            "4.80"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 15
+              },
+              "display": "2/15",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 24
+              },
+              "display": "5/24",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 2
+              },
+              "display": "7 1/2",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 11
+              },
+              "display": "2 2/11",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.10/q13",
+      "nodeId": "FRAC-7.10",
+      "band": "exam",
+      "templateId": "FRAC-7.10/t-exam-jug",
+      "kind": "word",
+      "wording": "Cups from a jug",
+      "context": "jugcups-5-6-3-4-3-10",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 5,
+          "d": 6
+        },
+        "b": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        },
+        "b2": {
+          "w": 0,
+          "n": 3,
+          "d": 10
+        }
+      },
+      "stem": "Imagine a jug holds 5/6 of a litre of milk. A cup holds 3/4 of a litre.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How many cups can be filled from the jug? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 3/4 to 4/3 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (5 × 4 = 20) and the bottoms (6 × 3 = 18).",
+            "FRAC-7.10/s4": "You simplified to 10/9, which is 1 1/9 as a mixed number."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 9
+            },
+            "display": "1 1/9",
+            "display_sup": "1 1/9"
+          },
+          "accepted": [
+            "10/9",
+            "1 1/9"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 8
+              },
+              "display": "5/8",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 10
+              },
+              "display": "9/10",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 5
+              },
+              "display": "1 3/5",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "How many cups could be filled if each cup held 3/10 of a litre?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
+            "FRAC-7.10/s2": "You flipped only 3/10 to 10/3 and changed ÷ to ×.",
+            "FRAC-7.10/s3": "You multiplied the tops (5 × 10 = 50) and the bottoms (6 × 3 = 18).",
+            "FRAC-7.10/s4": "You simplified to 25/9, which is 2 7/9 as a mixed number."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 9
+            },
+            "display": "2 7/9",
+            "display_sup": "2 7/9"
+          },
+          "accepted": [
+            "25/9",
+            "2 7/9"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.10/m1",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.10/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 25
+              },
+              "display": "9/25",
+              "mistakeId": "FRAC-7.10/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "FRAC-7.10/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 8
+              },
+              "display": "3 1/8",
+              "mistakeId": "FRAC-7.10/m4",
+              "reveals": [
+                "FRAC-7.05"
+              ],
+              "failingStep": "FRAC-7.10/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

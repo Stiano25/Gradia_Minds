@@ -3,12 +3,12 @@ Family: Fractions (FRAC) · Level 7.07 · Hard prerequisites: FRAC-7.05 (multipl
 **Why this node:** a reciprocal is the number you multiply by to get 1, and it is the tool behind every divide node that follows. The famous wrong answers are "did not flip" and "changed the sign instead". It feeds 7.08, 7.09 and 7.10, and 8.1.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-7.07/s1 | Swap the top and the bottom | FRAC-7.05 |
-| FRAC-7.07/s2 | For a whole number, write it over 1 first, then swap | ROOT-fraction-of-a-quantity |
-| FRAC-7.07/s3 | Check: the number times its reciprocal must be 1 | FRAC-7.05 |
-| FRAC-7.07/s4 | A reciprocal of 1/n is the whole number n | stay (FRAC-7.07) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-7.07/s1 | Swap the top and the bottom | FRAC-7.05 | You swapped the top and the bottom to get the reciprocal. |
+| FRAC-7.07/s2 | For a whole number, write it over 1 first, then swap | ROOT-fraction-of-a-quantity | You wrote the whole number over 1 first, then swapped. |
+| FRAC-7.07/s3 | Check: the number times its reciprocal must be 1 | FRAC-7.05 | You checked that the fraction times its reciprocal gave 1. |
+| FRAC-7.07/s4 | A reciprocal of 1/n is the whole number n | stay (FRAC-7.07) | You saw that the reciprocal of a unit fraction is a whole number. |
 
 ## I do
 **Example A (plain): Find the reciprocal of 2/3.**

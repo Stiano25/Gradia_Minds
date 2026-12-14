@@ -206,7 +206,7 @@ const node = {
           wording: 'Find the area',
           context: 'rectangle',
           parts: [{
-            prompt: `A rectangle has length ${c1}${v}^${m} cm and width ${c2}${v}^${n} cm. Find its area in terms of ${v}. (Area = length × width. Leave out the units when you type.)`,
+            prompt: `Imagine a rectangle has length ${c1}${v}^${m} cm and width ${c2}${v}^${n} cm. Find its area in terms of ${v}. (Area = length × width. Leave out the units when you type.)`,
             answer: mono(c1 * c2, { [v]: m + n }), check: mono(c1 * c2, { [v]: [...Array(m + n)].length }),
             distractors: [
               { value: mono(c1 + c2, { [v]: m + n }), mistake: M(7) },
@@ -291,7 +291,7 @@ const node = {
         return {
           wording: 'Write as a single power, then work out',
           context: 'photos',
-          stem: `A photo on a phone takes up 2^${a} KB of memory. A folder holds 2^${b} photos of this size.`,
+          stem: `Imagine a photo on a phone takes up 2^${a} KB of memory. A folder holds 2^${b} photos of this size.`,
           parts: [
             {
               label: '(a)', marks: 1,

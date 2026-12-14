@@ -1,0 +1,1386 @@
+{
+  "nodeId": "WHL-7.09",
+  "seed": 4037116091,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "WHL-7.09/s1",
+    "WHL-7.09/s2",
+    "WHL-7.09/s3",
+    "WHL-7.09/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "WHL-7.09/m1",
+      "did": "used the test for 3 when the question asked about 9",
+      "step": "WHL-7.09/s3",
+      "reveals": [
+        "WHL-7.09"
+      ],
+      "feedback": "12 is in the 3 times table but not the 9 table. For 9 the digit sum must be 9, 18, 27 ..."
+    },
+    {
+      "id": "WHL-7.09/m2",
+      "did": "thought the missing digit had to be the test number itself",
+      "step": "WHL-7.09/s4",
+      "reveals": [
+        "WHL-7.09"
+      ],
+      "feedback": "The digit is whatever makes the digit sum land on the table, not the table number itself."
+    },
+    {
+      "id": "WHL-7.09/m3",
+      "did": "wrote the digit sum that was needed instead of the missing digit",
+      "step": "WHL-7.09/s4",
+      "reveals": [
+        "WHL-7.09",
+        "ROOT-add-several-digits"
+      ],
+      "feedback": "That total is for all the digits together. What do you add to the digits you can see to reach it?"
+    },
+    {
+      "id": "WHL-7.09/m4",
+      "did": "subtracted the test number from the digit sum instead of building up to the next multiple",
+      "step": "WHL-7.09/s4",
+      "reveals": [
+        "WHL-7.09",
+        "ROOT-add-several-digits"
+      ],
+      "feedback": "You need the next multiple of the test number, not the digit sum minus the test number."
+    },
+    {
+      "id": "WHL-7.09/m5",
+      "did": "looked only at the last digit, using the test for 2 or 5",
+      "step": "WHL-7.09/s3",
+      "reveals": [
+        "WHL-7.09",
+        "WHL-7.08"
+      ],
+      "feedback": "The tests for 3 and 9 use all the digits, not just the last one."
+    },
+    {
+      "id": "WHL-7.09/m6",
+      "did": "left a digit out when adding the digits",
+      "step": "WHL-7.09/s1",
+      "reveals": [
+        "WHL-7.09",
+        "ROOT-add-several-digits"
+      ],
+      "feedback": "Add every digit, one at a time. Which digit did you miss?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "WHL-7.09/q01",
+      "nodeId": "WHL-7.09",
+      "band": "easy",
+      "templateId": "WHL-7.09/t-easy-ds",
+      "kind": "plain",
+      "wording": "Write the sum of the digits",
+      "context": null,
+      "params": {
+        "n": 714
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the sum of the digits of 714.",
+          "why": {
+            "WHL-7.09/s1": "You added all the digits: 7 + 1 + 4 = 12."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 1
+            },
+            "display": "12",
+            "display_sup": "12"
+          },
+          "accepted": [
+            "12",
+            "12.0",
+            "+12",
+            "12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.09/m6",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "mistakeId": "WHL-7.09/m6",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "WHL-7.09/m6",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.09/q02",
+      "nodeId": "WHL-7.09",
+      "band": "easy",
+      "templateId": "WHL-7.09/t-easy-missing3",
+      "kind": "plain",
+      "wording": "Find the missing digit for 3",
+      "context": null,
+      "params": {
+        "mask": [
+          "6",
+          "2",
+          "x"
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The number 62■ is divisible by 3. Write the smallest digit ■ can be.",
+          "why": {
+            "WHL-7.09/s1": "You added the digits you can see: 6 + 2 = 8.",
+            "WHL-7.09/s4": "The digit sum has to reach 9, so ■ = 9 - 8 = 1.",
+            "WHL-7.09/s2": "The digit sum 9 is in the 3 times table, so 621 divides by 3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.09/m2",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "WHL-7.09/m3",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.09/m4",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.09/q03",
+      "nodeId": "WHL-7.09",
+      "band": "easy",
+      "templateId": "WHL-7.09/t-easy-missing9",
+      "kind": "plain",
+      "wording": "Find the missing digit for 9",
+      "context": null,
+      "params": {
+        "mask": [
+          "5",
+          "x",
+          "8"
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The number 5■8 is divisible by 9. Write the smallest digit ■ can be.",
+          "why": {
+            "WHL-7.09/s1": "You added the digits you can see: 5 + 8 = 13.",
+            "WHL-7.09/s4": "The digit sum has to reach 18, so ■ = 18 - 13 = 5.",
+            "WHL-7.09/s3": "The digit sum 18 is in the 9 times table, so 558 divides by 9."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "WHL-7.09/m2",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "WHL-7.09/m3",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.09/m4",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.09/q04",
+      "nodeId": "WHL-7.09",
+      "band": "easy",
+      "templateId": "WHL-7.09/t-easy-count9",
+      "kind": "plain",
+      "wording": "How many divide by 9",
+      "context": null,
+      "params": {
+        "nums": [
+          7159,
+          7137,
+          7142
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many of these numbers are divisible by 9: 7159, 7137, 7142?",
+          "why": {
+            "WHL-7.09/s3": "You added the digits of each number: 1 of them has a digit sum in the 9 times table."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.09/m1",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.09/m1",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.09/q05",
+      "nodeId": "WHL-7.09",
+      "band": "standard",
+      "templateId": "WHL-7.09/t-std-missing9",
+      "kind": "plain",
+      "wording": "Find the missing digit for 9",
+      "context": null,
+      "params": {
+        "mask": [
+          "4",
+          "x",
+          "0",
+          "1"
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The number 4■01 is divisible by 9. Write the smallest digit ■ can be.",
+          "why": {
+            "WHL-7.09/s1": "You added the digits you can see: 4 + 0 + 1 = 5.",
+            "WHL-7.09/s4": "The digit sum has to reach 9, so ■ = 9 - 5 = 4.",
+            "WHL-7.09/s3": "The digit sum 9 is in the 9 times table, so 4,401 divides by 9."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "WHL-7.09/m2",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.09/m1",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.09/q06",
+      "nodeId": "WHL-7.09",
+      "band": "standard",
+      "templateId": "WHL-7.09/t-std-which9",
+      "kind": "plain",
+      "wording": "Pick the number divisible by 9",
+      "context": null,
+      "params": {
+        "order": [
+          9912,
+          9909,
+          9919
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which of these numbers is divisible by 9: 9912, 9909 or 9919?",
+          "why": {
+            "WHL-7.09/s1": "You added the digits of each number and looked for 9, 18 or 27.",
+            "WHL-7.09/s3": "The digits of 9909 add to 27, which is in the 9 times table."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9909,
+              "d": 1
+            },
+            "display": "9909",
+            "display_sup": "9909"
+          },
+          "accepted": [
+            "9909",
+            "9909.0",
+            "+9909",
+            "9909.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9912,
+                "d": 1
+              },
+              "display": "9912",
+              "mistakeId": "WHL-7.09/m1",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9919,
+                "d": 1
+              },
+              "display": "9919",
+              "mistakeId": "WHL-7.09/m5",
+              "reveals": [
+                "WHL-7.09",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.09/q07",
+      "nodeId": "WHL-7.09",
+      "band": "standard",
+      "templateId": "WHL-7.09/t-std-rem9-word",
+      "kind": "word",
+      "wording": "Share the books among 9 classes",
+      "context": "books",
+      "params": {
+        "n": 1528
+      },
+      "stem": "Imagine a school in Kisumu shares 1,528 exercise books equally among 9 classes.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many books will be left over? Write the remainder when the number of books is divided by 9.",
+          "why": {
+            "WHL-7.09/s1": "You added the digits: 1 + 5 + 2 + 8 = 16.",
+            "WHL-7.09/s3": "You divided the digit sum by 9: 16 = 9 × 1 + 7, so the remainder is 7."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 1
+            },
+            "display": "7",
+            "display_sup": "7"
+          },
+          "accepted": [
+            "7",
+            "7.0",
+            "+7",
+            "7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.09/m1",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "WHL-7.09/m3",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.09/q08",
+      "nodeId": "WHL-7.09",
+      "band": "standard",
+      "templateId": "WHL-7.09/t-std-ds-word",
+      "kind": "word",
+      "wording": "Write the sum of the digits",
+      "context": "vault",
+      "params": {
+        "n": 1115
+      },
+      "stem": "Imagine a vault with the code 1,115.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The first check adds all the digits of the code. Write the digit sum.",
+          "why": {
+            "WHL-7.09/s1": "You added all the digits: 1 + 1 + 1 + 5 = 8."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "WHL-7.09/m6",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.09/m6",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.09/q09",
+      "nodeId": "WHL-7.09",
+      "band": "standard",
+      "templateId": "WHL-7.09/t-std-count9",
+      "kind": "plain",
+      "wording": "How many divide by 9",
+      "context": null,
+      "params": {
+        "nums": [
+          8446,
+          8455,
+          8438,
+          8433
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many of these numbers are divisible by 9: 8446, 8455, 8438, 8433?",
+          "why": {
+            "WHL-7.09/s3": "You added the digits of each number: 1 of them has a digit sum in the 9 times table."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.09/m1",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.09/m1",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.09/q10",
+      "nodeId": "WHL-7.09",
+      "band": "exam",
+      "templateId": "WHL-7.09/t-exam-ds-rem",
+      "kind": "plain",
+      "wording": "Digit sum, remainder, missing digit",
+      "context": null,
+      "params": {
+        "n": 1456,
+        "mask": [
+          "8",
+          "5",
+          "6",
+          "x"
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the sum of the digits of 1,456.",
+          "marks": 1,
+          "why": {
+            "WHL-7.09/s1": "You added all the digits: 1 + 4 + 5 + 6 = 16."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 16,
+              "d": 1
+            },
+            "display": "16",
+            "display_sup": "16"
+          },
+          "accepted": [
+            "16",
+            "16.0",
+            "+16",
+            "16.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "WHL-7.09/m6",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "WHL-7.09/m6",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "mistakeId": "WHL-7.09/m6",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write the remainder when the number is divided by 9.",
+          "marks": 2,
+          "why": {
+            "WHL-7.09/s1": "You added the digits: 1 + 4 + 5 + 6 = 16.",
+            "WHL-7.09/s3": "You divided the digit sum by 9: 16 = 9 × 1 + 7, so the remainder is 7."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 1
+            },
+            "display": "7",
+            "display_sup": "7"
+          },
+          "accepted": [
+            "7",
+            "7.0",
+            "+7",
+            "7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.09/m1",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "WHL-7.09/m3",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "The number 856■ is divisible by 9. Write the smallest digit ■ can be.",
+          "marks": 2,
+          "why": {
+            "WHL-7.09/s1": "You added the digits you can see: 8 + 5 + 6 = 19.",
+            "WHL-7.09/s4": "The digit sum has to reach 27, so ■ = 27 - 19 = 8.",
+            "WHL-7.09/s3": "The digit sum 27 is in the 9 times table, so 8,568 divides by 9."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "WHL-7.09/m2",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 1
+              },
+              "display": "27",
+              "mistakeId": "WHL-7.09/m3",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "WHL-7.09/m4",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    },
+    {
+      "id": "WHL-7.09/q11",
+      "nodeId": "WHL-7.09",
+      "band": "exam",
+      "templateId": "WHL-7.09/t-exam-missing-both",
+      "kind": "plain",
+      "wording": "Find the missing digit for 3 and for 9",
+      "context": null,
+      "params": {
+        "m3": [
+          "9",
+          "5",
+          "8",
+          "x"
+        ],
+        "m9": [
+          "4",
+          "x",
+          "8",
+          "3"
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "The number 958■ is divisible by 3. Write the smallest digit ■ can be.",
+          "marks": 2,
+          "why": {
+            "WHL-7.09/s1": "You added the digits you can see: 9 + 5 + 8 = 22.",
+            "WHL-7.09/s4": "The digit sum has to reach 24, so ■ = 24 - 22 = 2.",
+            "WHL-7.09/s2": "The digit sum 24 is in the 3 times table, so 9,582 divides by 3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.09/m2",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "WHL-7.09/m3",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 1
+              },
+              "display": "19",
+              "mistakeId": "WHL-7.09/m4",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "The number 4■83 is divisible by 9. Write the smallest digit ■ can be.",
+          "marks": 2,
+          "why": {
+            "WHL-7.09/s1": "You added the digits you can see: 4 + 8 + 3 = 15.",
+            "WHL-7.09/s4": "The digit sum has to reach 18, so ■ = 18 - 15 = 3.",
+            "WHL-7.09/s3": "The digit sum 18 is in the 9 times table, so 4,383 divides by 9."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "WHL-7.09/m2",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "WHL-7.09/m3",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "WHL-7.09/m4",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.09/q12",
+      "nodeId": "WHL-7.09",
+      "band": "exam",
+      "templateId": "WHL-7.09/t-exam-which-count",
+      "kind": "plain",
+      "wording": "Pick and count the numbers that divide by 9",
+      "context": null,
+      "params": {
+        "order": [
+          2961,
+          2964,
+          2969
+        ],
+        "nums": [
+          6912,
+          6922,
+          6925,
+          6934
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Which of these numbers is divisible by 9: 2961, 2964 or 2969?",
+          "marks": 2,
+          "why": {
+            "WHL-7.09/s1": "You added the digits of each number and looked for 9, 18 or 27.",
+            "WHL-7.09/s3": "The digits of 2961 add to 18, which is in the 9 times table."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2961,
+              "d": 1
+            },
+            "display": "2961",
+            "display_sup": "2961"
+          },
+          "accepted": [
+            "2961",
+            "2961.0",
+            "+2961",
+            "2961.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2964,
+                "d": 1
+              },
+              "display": "2964",
+              "mistakeId": "WHL-7.09/m1",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2969,
+                "d": 1
+              },
+              "display": "2969",
+              "mistakeId": "WHL-7.09/m5",
+              "reveals": [
+                "WHL-7.09",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.09/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many of these numbers are divisible by 9: 6912, 6922, 6925, 6934?",
+          "marks": 2,
+          "why": {
+            "WHL-7.09/s3": "You added the digits of each number: 1 of them has a digit sum in the 9 times table."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.09/m1",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.09/m1",
+              "reveals": [
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.09/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.09/q13",
+      "nodeId": "WHL-7.09",
+      "band": "exam",
+      "templateId": "WHL-7.09/t-exam-story",
+      "kind": "word",
+      "wording": "Digit sum, then the remainder",
+      "context": "trays",
+      "params": {
+        "n": 2899
+      },
+      "stem": "Imagine a shop in Nakuru packs 2,899 mandazi into trays of 9.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the sum of the digits of the number of mandazi.",
+          "marks": 1,
+          "why": {
+            "WHL-7.09/s1": "You added all the digits: 2 + 8 + 9 + 9 = 28."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 28,
+              "d": 1
+            },
+            "display": "28",
+            "display_sup": "28"
+          },
+          "accepted": [
+            "28",
+            "28.0",
+            "+28",
+            "28.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 26,
+                "d": 1
+              },
+              "display": "26",
+              "mistakeId": "WHL-7.09/m6",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "WHL-7.09/m6",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 1
+              },
+              "display": "19",
+              "mistakeId": "WHL-7.09/m6",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to write the remainder when the number of mandazi is divided by 9.",
+          "marks": 2,
+          "why": {
+            "WHL-7.09/s1": "You added the digits: 2 + 8 + 9 + 9 = 28.",
+            "WHL-7.09/s3": "You divided the digit sum by 9: 28 = 9 × 3 + 1, so the remainder is 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 28,
+                "d": 1
+              },
+              "display": "28",
+              "mistakeId": "WHL-7.09/m3",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 1
+              },
+              "display": "19",
+              "mistakeId": "WHL-7.09/m4",
+              "reveals": [
+                "WHL-7.09",
+                "ROOT-add-several-digits"
+              ],
+              "failingStep": "WHL-7.09/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

@@ -3,12 +3,12 @@ Family: Fractions (FRAC) · Level 7.01 · Hard prerequisites: ROOT-equivalent-fr
 **Why this node:** it is the first time two fractions with different bottoms must be put side by side, so the learner needs a common denominator. The famous wrong answer is "the bigger numbers make the bigger fraction". It feeds adding (7.02), ratios and decimals.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-7.01/s1 | Find a common denominator (the LCM of the bottoms) | WHL-7.15 |
-| FRAC-7.01/s2 | Rewrite each fraction with it (same number on top and bottom) | ROOT-equivalent-fractions |
-| FRAC-7.01/s3 | Compare the tops: the bigger top is the bigger fraction | stay (FRAC-7.01) |
-| FRAC-7.01/s4 | Give the answer as the original fraction, not the rewritten one | stay (FRAC-7.01) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-7.01/s1 | Find a common denominator (the LCM of the bottoms) | WHL-7.15 | You found a common denominator for both fractions: the LCM of the bottoms. |
+| FRAC-7.01/s2 | Rewrite each fraction with it (same number on top and bottom) | ROOT-equivalent-fractions | You rewrote each fraction with the new bottom, multiplying top and bottom alike. |
+| FRAC-7.01/s3 | Compare the tops: the bigger top is the bigger fraction | stay (FRAC-7.01) | You compared the tops, because the pieces were now the same size. |
+| FRAC-7.01/s4 | Give the answer as the original fraction, not the rewritten one | stay (FRAC-7.01) | You gave the answer as the original fraction, not the rewritten one. |
 
 ## I do
 **Example A (plain): Which is bigger, 2/3 or 5/8?**

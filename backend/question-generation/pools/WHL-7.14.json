@@ -1,0 +1,1430 @@
+{
+  "nodeId": "WHL-7.14",
+  "seed": 4054040805,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "WHL-7.14/s1",
+    "WHL-7.14/s2",
+    "WHL-7.14/s3",
+    "WHL-7.14/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "WHL-7.14/m1",
+      "did": "took the highest powers, which gives the LCM",
+      "step": "WHL-7.14/s3",
+      "reveals": [
+        "WHL-7.14"
+      ],
+      "feedback": "The highest powers make the LCM, and the LCM is never smaller than either number. A common factor cannot be bigger than the numbers themselves."
+    },
+    {
+      "id": "WHL-7.14/m2",
+      "did": "multiplied the two numbers",
+      "step": "WHL-7.14/s3",
+      "reveals": [
+        "WHL-7.14"
+      ],
+      "feedback": "A factor of the smaller number cannot be bigger than it. Which primes do the numbers share?"
+    },
+    {
+      "id": "WHL-7.14/m3",
+      "did": "kept each shared prime once (2 × 3) and ignored the powers",
+      "step": "WHL-7.14/s3",
+      "reveals": [
+        "WHL-7.14"
+      ],
+      "feedback": "Both numbers divide by more than the product of the shared primes. Compare the powers and keep the lowest of each."
+    },
+    {
+      "id": "WHL-7.14/m4",
+      "did": "kept one shared prime and lost the other",
+      "step": "WHL-7.14/s2",
+      "reveals": [
+        "WHL-7.14",
+        "WHL-7.13"
+      ],
+      "feedback": "Every prime that is in both lists has to be kept. Work through the lists side by side."
+    },
+    {
+      "id": "WHL-7.14/m5",
+      "did": "stopped after the first shared prime",
+      "step": "WHL-7.14/s2",
+      "reveals": [
+        "WHL-7.14",
+        "WHL-7.13"
+      ],
+      "feedback": "List every prime that is in both numbers, then take the lowest power of each."
+    }
+  ],
+  "questions": [
+    {
+      "id": "WHL-7.14/q01",
+      "nodeId": "WHL-7.14",
+      "band": "easy",
+      "templateId": "WHL-7.14/t-easy-gcd",
+      "kind": "plain",
+      "wording": "GCD of two numbers",
+      "context": null,
+      "params": {
+        "xs": [
+          24,
+          36
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the highest common factor (GCD) of 24 and 36.",
+          "why": {
+            "WHL-7.14/s1": "24 = 2^3 × 3 and 36 = 2^2 × 3^2.",
+            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
+            "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3.",
+            "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 1
+            },
+            "display": "12",
+            "display_sup": "12"
+          },
+          "accepted": [
+            "12",
+            "12.0",
+            "+12",
+            "12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 72,
+                "d": 1
+              },
+              "display": "72",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 864,
+                "d": 1
+              },
+              "display": "864",
+              "mistakeId": "WHL-7.14/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.14/m5",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.14/q02",
+      "nodeId": "WHL-7.14",
+      "band": "easy",
+      "templateId": "WHL-7.14/t-easy-primes",
+      "kind": "plain",
+      "wording": "The GCD as a product of primes",
+      "context": null,
+      "params": {
+        "xs": [
+          48,
+          72
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the GCD of 48 and 72 as a product of prime factors, in index form.",
+          "why": {
+            "WHL-7.14/s2": "Only 2 × 3 appear in both lists, so the other primes are no use.",
+            "WHL-7.14/s3": "The lowest power of each of them is 2^3 × 3."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 3,
+                "3": 1
+              }
+            },
+            "display": "2^3 × 3",
+            "display_sup": "2³ × 3"
+          },
+          "accepted": [
+            "2^3 × 3",
+            "2³ × 3",
+            "2^3 x 3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 4,
+                  "3": 2
+                }
+              },
+              "display": "2^4 × 3^2",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "3": 1
+                }
+              },
+              "display": "2 × 3",
+              "mistakeId": "WHL-7.14/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 3
+                }
+              },
+              "display": "2^3",
+              "mistakeId": "WHL-7.14/m4",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.14/q03",
+      "nodeId": "WHL-7.14",
+      "band": "easy",
+      "templateId": "WHL-7.14/t-easy-lowest",
+      "kind": "plain",
+      "wording": "Lowest power of 2",
+      "context": null,
+      "params": {
+        "xs": [
+          63,
+          84
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "In the prime factorisations of 63 and 84, write the lowest power of 2 that appears.",
+          "why": {
+            "WHL-7.14/s1": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7.",
+            "WHL-7.14/s3": "The powers of 2 are 0 × 2; the lowest is 0."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 0,
+              "d": 1
+            },
+            "display": "0",
+            "display_sup": "0"
+          },
+          "accepted": [
+            "0",
+            "0.0",
+            "0.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.14/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.14/q04",
+      "nodeId": "WHL-7.14",
+      "band": "easy",
+      "templateId": "WHL-7.14/t-easy-divisor",
+      "kind": "plain",
+      "wording": "When one number divides the other",
+      "context": null,
+      "params": {
+        "xs": [
+          18,
+          54
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The smaller of 18 and 54 divides the bigger one. Write their highest common factor (GCD).",
+          "why": {
+            "WHL-7.14/s1": "18 = 2 × 3^2 and 54 = 2 × 3^3.",
+            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
+            "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3^2.",
+            "WHL-7.14/s4": "2 × 3^2 = 18, so the GCD is 18. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 1
+            },
+            "display": "18",
+            "display_sup": "18"
+          },
+          "accepted": [
+            "18",
+            "18.0",
+            "+18",
+            "18.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 54,
+                "d": 1
+              },
+              "display": "54",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 972,
+                "d": 1
+              },
+              "display": "972",
+              "mistakeId": "WHL-7.14/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.14/m5",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.14/q05",
+      "nodeId": "WHL-7.14",
+      "band": "standard",
+      "templateId": "WHL-7.14/t-std-gcd",
+      "kind": "plain",
+      "wording": "GCD of two bigger numbers",
+      "context": null,
+      "params": {
+        "xs": [
+          132,
+          198
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the highest common factor (GCD) of 132 and 198.",
+          "why": {
+            "WHL-7.14/s1": "132 = 2^2 × 3 × 11 and 198 = 2 × 3^2 × 11.",
+            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 11.",
+            "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3 × 11.",
+            "WHL-7.14/s4": "2 × 3 × 11 = 66, so the GCD is 66. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 66,
+              "d": 1
+            },
+            "display": "66",
+            "display_sup": "66"
+          },
+          "accepted": [
+            "66",
+            "66.0",
+            "+66",
+            "66.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 396,
+                "d": 1
+              },
+              "display": "396",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 26136,
+                "d": 1
+              },
+              "display": "26136",
+              "mistakeId": "WHL-7.14/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.14/m5",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.14/q06",
+      "nodeId": "WHL-7.14",
+      "band": "standard",
+      "templateId": "WHL-7.14/t-std-primes",
+      "kind": "plain",
+      "wording": "The GCD in index form",
+      "context": null,
+      "params": {
+        "xs": [
+          720,
+          1080
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the GCD of 720 and 1,080 as a product of prime factors, in index form.",
+          "why": {
+            "WHL-7.14/s2": "Only 2 × 3 × 5 appear in both lists, so the other primes are no use.",
+            "WHL-7.14/s3": "The lowest power of each of them is 2^3 × 3^2 × 5."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 3,
+                "3": 2,
+                "5": 1
+              }
+            },
+            "display": "2^3 × 3^2 × 5",
+            "display_sup": "2³ × 3² × 5"
+          },
+          "accepted": [
+            "2^3 × 3^2 × 5",
+            "2³ × 3² × 5",
+            "2^3 x 3^2 x 5"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 4,
+                  "3": 3,
+                  "5": 1
+                }
+              },
+              "display": "2^4 × 3^3 × 5",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "3": 1,
+                  "5": 1
+                }
+              },
+              "display": "2 × 3 × 5",
+              "mistakeId": "WHL-7.14/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 3,
+                  "3": 2
+                }
+              },
+              "display": "2^3 × 3^2",
+              "mistakeId": "WHL-7.14/m4",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.14/q07",
+      "nodeId": "WHL-7.14",
+      "band": "standard",
+      "templateId": "WHL-7.14/t-std-three",
+      "kind": "plain",
+      "wording": "GCD of three numbers",
+      "context": null,
+      "params": {
+        "xs": [
+          36,
+          48,
+          60
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the highest common factor (GCD) of 36, 48 and 60.",
+          "why": {
+            "WHL-7.14/s1": "36 = 2^2 × 3^2, 48 = 2^4 × 3 and 60 = 2^2 × 3 × 5.",
+            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
+            "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3.",
+            "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 1
+            },
+            "display": "12",
+            "display_sup": "12"
+          },
+          "accepted": [
+            "12",
+            "12.0",
+            "+12",
+            "12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 720,
+                "d": 1
+              },
+              "display": "720",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 103680,
+                "d": 1
+              },
+              "display": "103680",
+              "mistakeId": "WHL-7.14/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.14/m5",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.14/q08",
+      "nodeId": "WHL-7.14",
+      "band": "standard",
+      "templateId": "WHL-7.14/t-std-lowest",
+      "kind": "plain",
+      "wording": "Lowest power of a shared prime",
+      "context": null,
+      "params": {
+        "xs": [
+          216,
+          180
+        ],
+        "p": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "In the prime factorisations of 216 and 180, write the lowest power of 3 that appears.",
+          "why": {
+            "WHL-7.14/s1": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5.",
+            "WHL-7.14/s3": "The powers of 3 are 3 × 2; the lowest is 2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.14/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.14/q09",
+      "nodeId": "WHL-7.14",
+      "band": "standard",
+      "templateId": "WHL-7.14/t-std-word-ribbon",
+      "kind": "word",
+      "wording": "Cutting two ribbons into equal pieces",
+      "context": "ribbon",
+      "params": {
+        "xs": [
+          72,
+          108
+        ],
+        "name": "David"
+      },
+      "stem": "Imagine David has two ribbons, one 72 cm long and one 108 cm long, and cuts both into pieces of the same length with nothing left over.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is the longest piece David can cut, in cm? Write the highest common factor of 72 and 108.",
+          "why": {
+            "WHL-7.14/s1": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3.",
+            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
+            "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+            "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 36,
+              "d": 1
+            },
+            "display": "36",
+            "display_sup": "36"
+          },
+          "accepted": [
+            "36",
+            "36.0",
+            "+36",
+            "36.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 216,
+                "d": 1
+              },
+              "display": "216",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7776,
+                "d": 1
+              },
+              "display": "7776",
+              "mistakeId": "WHL-7.14/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.14/m5",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.14/q10",
+      "nodeId": "WHL-7.14",
+      "band": "exam",
+      "templateId": "WHL-7.14/t-exam-primes-gcd",
+      "kind": "plain",
+      "wording": "Prime factors, then the GCD",
+      "context": null,
+      "params": {
+        "xs": [
+          175,
+          245
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the GCD of 175 and 245 as a product of prime factors, in index form.",
+          "marks": 2,
+          "why": {
+            "WHL-7.14/s2": "Only 5 × 7 appear in both lists, so the other primes are no use.",
+            "WHL-7.14/s3": "The lowest power of each of them is 5 × 7."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "5": 1,
+                "7": 1
+              }
+            },
+            "display": "5 × 7",
+            "display_sup": "5 × 7"
+          },
+          "accepted": [
+            "5 × 7",
+            "5 x 7"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "5": 2,
+                  "7": 2
+                }
+              },
+              "display": "5^2 × 7^2",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "5": 1
+                }
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.14/m4",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "42875": 1
+                }
+              },
+              "display": "42875",
+              "mistakeId": "WHL-7.14/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write the GCD of 175 and 245 as a number.",
+          "marks": 2,
+          "why": {
+            "WHL-7.14/s1": "175 = 5^2 × 7 and 245 = 5 × 7^2.",
+            "WHL-7.14/s2": "The primes that appear in every number are 5 × 7.",
+            "WHL-7.14/s3": "The lowest power of each of them gives 5 × 7.",
+            "WHL-7.14/s4": "5 × 7 = 35, so the GCD is 35. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 35,
+              "d": 1
+            },
+            "display": "35",
+            "display_sup": "35"
+          },
+          "accepted": [
+            "35",
+            "35.0",
+            "+35",
+            "35.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1225,
+                "d": 1
+              },
+              "display": "1225",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 42875,
+                "d": 1
+              },
+              "display": "42875",
+              "mistakeId": "WHL-7.14/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.14/m5",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.14/q11",
+      "nodeId": "WHL-7.14",
+      "band": "exam",
+      "templateId": "WHL-7.14/t-exam-lowest-gcd",
+      "kind": "plain",
+      "wording": "Lowest power, then the GCD",
+      "context": null,
+      "params": {
+        "xs": [
+          72,
+          96
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "In the prime factorisations of 72 and 96, write the lowest power of 2 that appears.",
+          "marks": 1,
+          "why": {
+            "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
+            "WHL-7.14/s3": "The powers of 2 are 3 × 5; the lowest is 3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.14/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.14/m4",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write the highest common factor of 72 and 96.",
+          "marks": 2,
+          "why": {
+            "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
+            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
+            "WHL-7.14/s3": "The lowest power of each of them gives 2^3 × 3.",
+            "WHL-7.14/s4": "2^3 × 3 = 24, so the GCD is 24. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 24,
+              "d": 1
+            },
+            "display": "24",
+            "display_sup": "24"
+          },
+          "accepted": [
+            "24",
+            "24.0",
+            "+24",
+            "24.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 288,
+                "d": 1
+              },
+              "display": "288",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6912,
+                "d": 1
+              },
+              "display": "6912",
+              "mistakeId": "WHL-7.14/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.14/m5",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.14/q12",
+      "nodeId": "WHL-7.14",
+      "band": "exam",
+      "templateId": "WHL-7.14/t-exam-word-baskets",
+      "kind": "word",
+      "wording": "Identical baskets of tomatoes and onions",
+      "context": "baskets",
+      "params": {
+        "xs": [
+          216,
+          180
+        ],
+        "name": "John"
+      },
+      "stem": "Imagine John has 216 tomatoes and 180 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many baskets does John use? Write the highest common factor of 216 and 180.",
+          "marks": 2,
+          "why": {
+            "WHL-7.14/s1": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5.",
+            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
+            "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+            "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 36,
+              "d": 1
+            },
+            "display": "36",
+            "display_sup": "36"
+          },
+          "accepted": [
+            "36",
+            "36.0",
+            "+36",
+            "36.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1080,
+                "d": 1
+              },
+              "display": "1080",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 38880,
+                "d": 1
+              },
+              "display": "38880",
+              "mistakeId": "WHL-7.14/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.14/m5",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many tomatoes go into each basket?",
+          "marks": 1,
+          "why": {
+            "WHL-7.14/s3": "The GCD is 36, so each group takes 6 of the 216.",
+            "WHL-7.14/s4": "36 × 6 = 216, so nothing is left over. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 216,
+                "d": 1
+              },
+              "display": "216",
+              "mistakeId": "WHL-7.14/m4",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 38880,
+                "d": 1
+              },
+              "display": "38880",
+              "mistakeId": "WHL-7.14/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.14/q13",
+      "nodeId": "WHL-7.14",
+      "band": "exam",
+      "templateId": "WHL-7.14/t-exam-word-tiles",
+      "kind": "word",
+      "wording": "The biggest square tiles for a floor",
+      "context": "tiles",
+      "params": {
+        "xs": [
+          84,
+          120
+        ]
+      },
+      "stem": "Imagine a room 84 cm by 120 cm is tiled with square tiles, all the same size and none cut.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What is the side of the biggest tile that fits exactly? Write the highest common factor of the two lengths, in cm.",
+          "marks": 2,
+          "why": {
+            "WHL-7.14/s1": "84 = 2^2 × 3 × 7 and 120 = 2^3 × 3 × 5.",
+            "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
+            "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3.",
+            "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 1
+            },
+            "display": "12",
+            "display_sup": "12"
+          },
+          "accepted": [
+            "12",
+            "12.0",
+            "+12",
+            "12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 840,
+                "d": 1
+              },
+              "display": "840",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10080,
+                "d": 1
+              },
+              "display": "10080",
+              "mistakeId": "WHL-7.14/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.14/m5",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write how many tiles cover the floor.",
+          "marks": 1,
+          "why": {
+            "WHL-7.14/s3": "The side of the biggest tile is 12 cm, so the floor is 7 tiles by 10 tiles.",
+            "WHL-7.14/s4": "7 × 10 = 70, so 70 tiles are needed. ✓"
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 70,
+              "d": 1
+            },
+            "display": "70",
+            "display_sup": "70"
+          },
+          "accepted": [
+            "70",
+            "70.0",
+            "+70",
+            "70.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "WHL-7.14/m1",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10080,
+                "d": 1
+              },
+              "display": "10080",
+              "mistakeId": "WHL-7.14/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 1
+              },
+              "display": "17",
+              "mistakeId": "WHL-7.14/m4",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

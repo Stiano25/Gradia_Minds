@@ -3,12 +3,12 @@ Family: Decimals (DEC) · Level 7.5 · Hard prerequisites: DEC-7.04 (divide a de
 **Why this node:** make the number you divide by a whole number by multiplying both numbers by 10, 100, ... and then divide as in 7.04. The famous wrong answer is 6 ÷ 0.3 = 0.2, because dividing is expected to make the answer smaller. It feeds combined operations on decimals (8.07) and rates and averages.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| DEC-7.05/s1 | Decide how many places to move: count the decimal places in the number you divide by | DEC-R.01 |
-| DEC-7.05/s2 | Move the point that many places right in both numbers (add zeros if needed) | DEC-7.01 |
-| DEC-7.05/s3 | Divide the new numbers as in 7.04 | DEC-7.04 |
-| DEC-7.05/s4 | Sense check: dividing by less than 1 makes the answer bigger | stay (DEC-7.05) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| DEC-7.05/s1 | Decide how many places to move: count the decimal places in the number you divide by | DEC-R.01 | You counted the decimal places in the number you divided by. |
+| DEC-7.05/s2 | Move the point that many places right in both numbers (add zeros if needed) | DEC-7.01 | You moved the point right in both numbers by the same places. |
+| DEC-7.05/s3 | Divide the new numbers as in 7.04 | DEC-7.04 | You divided the two new numbers as a whole-number division. |
+| DEC-7.05/s4 | Sense check: dividing by less than 1 makes the answer bigger | stay (DEC-7.05) | You checked the answer got bigger, because you divided by less than 1. |
 
 ## I do
 **Example A: 6 ÷ 0.3**

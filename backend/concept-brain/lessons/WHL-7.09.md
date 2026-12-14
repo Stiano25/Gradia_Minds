@@ -3,12 +3,12 @@ Family: Whole numbers and factors (WHL) · Level 7.09 · Hard prerequisites: ROO
 **Why this node:** unlike 2, 5 and 10, the tests for 3 and 9 use all the digits: add them and look at the sum. The usual wrong answers look only at the last digit, or use the 3 test for 9. It feeds the test for 6, for 11 and prime factorisation.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| WHL-7.09/s1 | Add all the digits of the number (the digit sum). | ROOT-add-several-digits |
-| WHL-7.09/s2 | Divisible by 3 if the digit sum is in the 3 times table (3, 6, 9, 12, 15, 18 ...). | ROOT-multiplication-facts |
-| WHL-7.09/s3 | Divisible by 9 only if the digit sum is in the 9 times table (9, 18, 27 ...). A number can pass 3 and fail 9. | stay (WHL-7.09) |
-| WHL-7.09/s4 | For a missing digit: work out the digit sum you need, then subtract the digits you can see. | stay (WHL-7.09) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| WHL-7.09/s1 | Add all the digits of the number (the digit sum). | ROOT-add-several-digits | You added all the digits to get the digit sum. |
+| WHL-7.09/s2 | Divisible by 3 if the digit sum is in the 3 times table (3, 6, 9, 12, 15, 18 ...). | ROOT-multiplication-facts | You checked whether the digit sum is in the 3 times table. |
+| WHL-7.09/s3 | Divisible by 9 only if the digit sum is in the 9 times table (9, 18, 27 ...). A number can pass 3 and fail 9. | stay (WHL-7.09) | You checked the digit sum against the 9 times table. |
+| WHL-7.09/s4 | For a missing digit: work out the digit sum you need, then subtract the digits you can see. | stay (WHL-7.09) | You worked out the digit sum you needed, then subtracted. |
 
 ## I do
 **Example A (plain): Is 2 358 divisible by 3? by 9?**

@@ -3,12 +3,12 @@ Family: Decimals (DEC) · Level 8.05 · Hard prerequisites: DEC-8.04 (round to d
 **Why this node:** the first significant figure is the first digit that is not zero, so zeros at the front of a decimal do not count. The famous wrong answer is rounding 0.0456 to 2 s.f. as 0.04 (cutting off, or counting the zeros). It feeds standard form (8.06) and approximation and error (APPROX-9.02).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| DEC-8.05/s1 | Find the first significant figure: the first digit from the left that is not zero | DEC-7.01 |
-| DEC-8.05/s2 | Count the figures you must keep, starting at that digit (zeros after it do count) | stay (DEC-8.05) |
-| DEC-8.05/s3 | Look at the next digit: 5 or more, round up; 4 or less, keep | DEC-8.04 |
-| DEC-8.05/s4 | Fill the gap: keep the place values (zeros at the front, zeros at the end of a whole number) | WHL-7.03 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| DEC-8.05/s1 | Find the first significant figure: the first digit from the left that is not zero | DEC-7.01 | You found the first digit that is not zero. |
+| DEC-8.05/s2 | Count the figures you must keep, starting at that digit (zeros after it do count) | stay (DEC-8.05) | You counted the figures to keep, starting at that digit. |
+| DEC-8.05/s3 | Look at the next digit: 5 or more, round up; 4 or less, keep | DEC-8.04 | You let the next digit decide whether to round up. |
+| DEC-8.05/s4 | Fill the gap: keep the place values (zeros at the front, zeros at the end of a whole number) | WHL-7.03 | You kept the zeros so the answer stayed the right size. |
 
 ## I do
 **Example A (plain): Round 0.0456 to 2 significant figures.**

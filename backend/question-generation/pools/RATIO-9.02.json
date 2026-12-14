@@ -1,0 +1,1690 @@
+{
+  "nodeId": "RATIO-9.02",
+  "seed": 3219909390,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "RATIO-9.02/s1",
+    "RATIO-9.02/s2",
+    "RATIO-9.02/s3",
+    "RATIO-9.02/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "RATIO-9.02/m1",
+      "did": "divided by the work one worker does in a day and never multiplied by the new group",
+      "step": "RATIO-9.02/s2",
+      "reveals": [
+        "RATIO-9.02"
+      ],
+      "feedback": "That is what ONE worker does. Your new group has more hands than that, so multiply by the size of the group first."
+    },
+    {
+      "id": "RATIO-9.02/m2",
+      "did": "worked out the one-worker rate with the workers only and forgot the days",
+      "step": "RATIO-9.02/s1",
+      "reveals": [
+        "RATIO-9.02"
+      ],
+      "feedback": "The job did not take one day. Divide the job by the workers AND by the days to get one worker’s day."
+    },
+    {
+      "id": "RATIO-9.02/m3",
+      "did": "used worker-days and ignored that the size of the job changed",
+      "step": "RATIO-9.02/s3",
+      "reveals": [
+        "RATIO-9.01"
+      ],
+      "feedback": "The job is a different size now. Did your answer use the new job size at all?"
+    },
+    {
+      "id": "RATIO-9.02/m4",
+      "did": "stopped at how much the group gets through in one day",
+      "step": "RATIO-9.02/s3",
+      "reveals": [
+        "RATIO-9.02"
+      ],
+      "feedback": "That is one day of work. How many of those days fit into the job? Divide by it."
+    },
+    {
+      "id": "RATIO-9.02/m5",
+      "did": "divided the other way round, per day over the job",
+      "step": "RATIO-9.02/s3",
+      "reveals": [
+        "RATIO-9.02"
+      ],
+      "feedback": "Days = job ÷ job per day. Dividing the other way gives a sliver of a day, which cannot be right for a whole job."
+    },
+    {
+      "id": "RATIO-9.02/m6",
+      "did": "scaled the old days by the change in the job and ignored the change in the group",
+      "step": "RATIO-9.02/s2",
+      "reveals": [
+        "RATIO-9.01"
+      ],
+      "feedback": "A bigger group works faster. Did your answer use the new group at all?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "RATIO-9.02/q01",
+      "nodeId": "RATIO-9.02",
+      "band": "easy",
+      "templateId": "RATIO-9.02/t-easy-pipe",
+      "kind": "word",
+      "wording": "Laying a water pipe",
+      "context": "workers-laying-a-water-pipe",
+      "params": {
+        "n1": 2,
+        "d1": 4,
+        "per": 6,
+        "j1": 48,
+        "n2": 4,
+        "j2": 144,
+        "ans": 6
+      },
+      "stem": "2 workers lay 48 m of pipe in 4 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days do 4 workers need to lay 144 m of pipe, each worker going at the same rate? Type the number only.",
+          "why": {
+            "RATIO-9.02/s1": "You found the work of one worker in one day: 48 ÷ (2 × 4) = 6 m of pipe.",
+            "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 6 = 24 m of pipe a day.",
+            "RATIO-9.02/s3": "You divided the job by that: 144 ÷ 24 = 6 days.",
+            "RATIO-9.02/s4": "You checked it back: 4 × 6 × 6 = 144 m of pipe."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "RATIO-9.02/m5",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-9.02/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-9.02/m1",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.02/q02",
+      "nodeId": "RATIO-9.02",
+      "band": "easy",
+      "templateId": "RATIO-9.02/t-easy-trees",
+      "kind": "word",
+      "wording": "Planting trees on a school plot",
+      "context": "workers-planting-trees",
+      "params": {
+        "n1": 5,
+        "d1": 5,
+        "per": 9,
+        "j1": 225,
+        "n2": 6,
+        "j2": 324,
+        "ans": 6
+      },
+      "stem": "5 workers plant 225 trees in 5 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days do 6 workers need to plant 324 trees, each planting at the same rate? Type the number only.",
+          "why": {
+            "RATIO-9.02/s1": "You found the work of one worker in one day: 225 ÷ (5 × 5) = 9 trees.",
+            "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 9 = 54 trees a day.",
+            "RATIO-9.02/s3": "You divided the job by that: 324 ÷ 54 = 6 days.",
+            "RATIO-9.02/s4": "You checked it back: 6 × 6 × 9 = 324 trees."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "RATIO-9.02/m5",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 5
+              },
+              "display": "7.2",
+              "mistakeId": "RATIO-9.02/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "RATIO-9.02/m1",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.02/q03",
+      "nodeId": "RATIO-9.02",
+      "band": "easy",
+      "templateId": "RATIO-9.02/t-easy-weeding",
+      "kind": "word",
+      "wording": "Weeding a shamba",
+      "context": "workers-weeding-a-shamba",
+      "params": {
+        "n1": 5,
+        "d1": 5,
+        "per": 13,
+        "j1": 325,
+        "n2": 3,
+        "j2": 78,
+        "ans": 2
+      },
+      "stem": "5 workers weed 325 m² of a shamba in 5 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days do 3 workers need to weed 78 m², each weeding at the same rate? Type the number only.",
+          "why": {
+            "RATIO-9.02/s1": "You found the work of one worker in one day: 325 ÷ (5 × 5) = 13 m².",
+            "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 13 = 39 m² a day.",
+            "RATIO-9.02/s3": "You divided the job by that: 78 ÷ 39 = 2 days.",
+            "RATIO-9.02/s4": "You checked it back: 3 × 2 × 13 = 78 m²."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "0.4",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 3
+              },
+              "display": "25/3",
+              "mistakeId": "RATIO-9.02/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 39,
+                "d": 1
+              },
+              "display": "39",
+              "mistakeId": "RATIO-9.02/m4",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.02/q04",
+      "nodeId": "RATIO-9.02",
+      "band": "easy",
+      "templateId": "RATIO-9.02/t-easy-pumps",
+      "kind": "word",
+      "wording": "Pumps lifting water",
+      "context": "pumps-lifting-water-from-a-well",
+      "params": {
+        "n1": 3,
+        "d1": 4,
+        "per": 20,
+        "j1": 240,
+        "n2": 4,
+        "j2": 480,
+        "ans": 6
+      },
+      "stem": "3 pumps lift 240 litres of water in 4 hours.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many hours do 4 pumps need to lift 480 litres, each pump working at the same rate? Type the number only.",
+          "why": {
+            "RATIO-9.02/s1": "You found the work of one pump in one hour: 240 ÷ (3 × 4) = 20 litres.",
+            "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 20 = 80 litres an hour.",
+            "RATIO-9.02/s3": "You divided the job by that: 480 ÷ 80 = 6 hours.",
+            "RATIO-9.02/s4": "You checked it back: 4 × 6 × 20 = 480 litres."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "RATIO-9.02/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-9.02/m1",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1.5",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.02/q05",
+      "nodeId": "RATIO-9.02",
+      "band": "standard",
+      "templateId": "RATIO-9.02/t-std-trench",
+      "kind": "word",
+      "wording": "Digging a trench for a water pipe",
+      "context": "workers-digging-a-trench",
+      "params": {
+        "n1": 7,
+        "d1": 4,
+        "per": 19,
+        "j1": 532,
+        "n2": 5,
+        "j2": 285,
+        "ans": 3
+      },
+      "stem": "7 workers dig 532 m of trench in 4 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Working at the same rate, how many days do 5 workers need to dig 285 m of trench? Type the number only.",
+          "why": {
+            "RATIO-9.02/s1": "You found the work of one worker in one day: 532 ÷ (7 × 4) = 19 m of trench.",
+            "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 19 = 95 m of trench a day.",
+            "RATIO-9.02/s3": "You divided the job by that: 285 ÷ 95 = 3 days.",
+            "RATIO-9.02/s4": "You checked it back: 5 × 3 × 19 = 285 m of trench."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "0.75",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 28,
+                "d": 5
+              },
+              "display": "5.6",
+              "mistakeId": "RATIO-9.02/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 95,
+                "d": 1
+              },
+              "display": "95",
+              "mistakeId": "RATIO-9.02/m4",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.02/q06",
+      "nodeId": "RATIO-9.02",
+      "band": "standard",
+      "templateId": "RATIO-9.02/t-std-fence",
+      "kind": "word",
+      "wording": "Building a school fence",
+      "context": "workers-building-a-school-fence",
+      "params": {
+        "n1": 10,
+        "d1": 7,
+        "per": 15,
+        "j1": 1050,
+        "n2": 6,
+        "j2": 540,
+        "ans": 6
+      },
+      "stem": "10 workers build 1050 m of fence in 7 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days do 6 workers need to build 540 m of fence, each working at the same rate? Type the number only.",
+          "why": {
+            "RATIO-9.02/s1": "You found the work of one worker in one day: 1050 ÷ (10 × 7) = 15 m of fence.",
+            "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 15 = 90 m of fence a day.",
+            "RATIO-9.02/s3": "You divided the job by that: 540 ÷ 90 = 6 days.",
+            "RATIO-9.02/s4": "You checked it back: 6 × 6 × 15 = 540 m of fence."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 5
+              },
+              "display": "3.6",
+              "mistakeId": "RATIO-9.02/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "RATIO-9.02/m1",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 7
+              },
+              "display": "6/7",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.02/q07",
+      "nodeId": "RATIO-9.02",
+      "band": "standard",
+      "templateId": "RATIO-9.02/t-std-tea",
+      "kind": "word",
+      "wording": "Picking tea on an estate",
+      "context": "tea-pickers-on-an-estate",
+      "params": {
+        "n1": 8,
+        "d1": 7,
+        "per": 14,
+        "j1": 784,
+        "n2": 15,
+        "j2": 2100,
+        "ans": 10
+      },
+      "stem": "8 tea pickers pick 784 kg of tea in 7 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days do 15 pickers need to pick 2100 kg of tea, each picking at the same rate? Type the number only.",
+          "why": {
+            "RATIO-9.02/s1": "You found the work of one picker in one day: 784 ÷ (8 × 7) = 14 kg of tea.",
+            "RATIO-9.02/s2": "You multiplied that by the new group: 15 × 14 = 210 kg of tea a day.",
+            "RATIO-9.02/s3": "You divided the job by that: 2100 ÷ 210 = 10 days.",
+            "RATIO-9.02/s4": "You checked it back: 15 × 10 × 14 = 2100 kg of tea."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 150,
+                "d": 1
+              },
+              "display": "150",
+              "mistakeId": "RATIO-9.02/m1",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 7
+              },
+              "display": "10/7",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 56,
+                "d": 15
+              },
+              "display": "56/15",
+              "mistakeId": "RATIO-9.02/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.02/q08",
+      "nodeId": "RATIO-9.02",
+      "band": "standard",
+      "templateId": "RATIO-9.02/t-std-printers",
+      "kind": "word",
+      "wording": "Printing exercise books",
+      "context": "machines-printing-exercise-books",
+      "params": {
+        "n1": 3,
+        "d1": 5,
+        "per": 45,
+        "j1": 675,
+        "n2": 4,
+        "j2": 360,
+        "ans": 2,
+        "d2": 4
+      },
+      "stem": "3 machines print 675 exercise books in 5 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Working at the same rate, how many books do 4 machines print in 4 days? Type the number only.",
+          "why": {
+            "RATIO-9.02/s1": "You found the work of one machine in one day: 675 ÷ (3 × 5) = 45 books.",
+            "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 45 = 180 books a day.",
+            "RATIO-9.02/s3": "You multiplied by the 4 days: 180 × 4 = 720 books.",
+            "RATIO-9.02/s4": "You checked it back: 720 ÷ 4 ÷ 4 = 45 books."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 720,
+              "d": 1
+            },
+            "display": "720",
+            "display_sup": "720"
+          },
+          "accepted": [
+            "720",
+            "720.0",
+            "+720",
+            "720.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 180,
+                "d": 1
+              },
+              "display": "180",
+              "mistakeId": "RATIO-9.02/m1",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 540,
+                "d": 1
+              },
+              "display": "540",
+              "mistakeId": "RATIO-9.02/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 720
+              },
+              "display": "1/720",
+              "mistakeId": "RATIO-9.02/m5",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.02/q09",
+      "nodeId": "RATIO-9.02",
+      "band": "standard",
+      "templateId": "RATIO-9.02/t-std-cement",
+      "kind": "word",
+      "wording": "Filling a store with bags of cement",
+      "context": "porters-carrying-bags-of-cement",
+      "params": {
+        "n1": 4,
+        "d1": 2,
+        "per": 17,
+        "j1": 136,
+        "n2": 3,
+        "j2": 153,
+        "ans": 3
+      },
+      "stem": "4 porters carry 136 bags of cement into a store in 2 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days do 3 porters need to carry 153 bags, each carrying at the same rate? Type the number only.",
+          "why": {
+            "RATIO-9.02/s1": "You found the work of one porter in one day: 136 ÷ (4 × 2) = 17 bags of cement.",
+            "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 17 = 51 bags of cement a day.",
+            "RATIO-9.02/s3": "You divided the job by that: 153 ÷ 51 = 3 days.",
+            "RATIO-9.02/s4": "You checked it back: 3 × 3 × 17 = 153 bags of cement."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "RATIO-9.02/m1",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1.5",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 3
+              },
+              "display": "8/3",
+              "mistakeId": "RATIO-9.02/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.02/q10",
+      "nodeId": "RATIO-9.02",
+      "band": "exam",
+      "templateId": "RATIO-9.02/t-exam-harvest",
+      "kind": "word",
+      "wording": "Harvesting a farm before the rain",
+      "context": "workers-harvesting-a-farm-before-the-rain",
+      "params": {
+        "n1": 15,
+        "d1": 12,
+        "total": 180,
+        "worked": 4,
+        "gone": 3,
+        "crew": 12,
+        "left": 120,
+        "days": 10,
+        "want": 10,
+        "crew2": 18
+      },
+      "stem": "15 workers can harvest a farm in 12 days.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many worker-days is the whole job? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.02/s1": "You counted the job in worker-days: each of the 15 workers works for 12 days, so 15 × 12 = 180.",
+            "RATIO-9.02/s4": "You checked it: 15 × 12 = 180 worker-days is the whole job."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 180,
+              "d": 1
+            },
+            "display": "180",
+            "display_sup": "180"
+          },
+          "accepted": [
+            "180",
+            "180.0",
+            "+180",
+            "180.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-9.02/m4",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 1
+              },
+              "display": "27",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "They work for 4 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
+          "marks": 3,
+          "why": {
+            "RATIO-9.02/s1": "You found the whole job first: 15 × 12 = 180 worker-days.",
+            "RATIO-9.02/s2": "You took off what the 15 workers had already done in 4 days: 15 × 4 = 60, so 120 worker-days was left.",
+            "RATIO-9.02/s3": "You divided what is left by what the crew that stayed gets through in one day: 120 ÷ (12) = 10 more days.",
+            "RATIO-9.02/s4": "You checked it: 12 × 10 = 120 worker-days, which is the part still to do."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 120,
+                "d": 1
+              },
+              "display": "120",
+              "mistakeId": "RATIO-9.02/m4",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "RATIO-9.02/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "The farmer now wants the whole job done in 10 days. How many workers must she hire from the start? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.02/s1": "You counted the whole job: 180 worker-days.",
+            "RATIO-9.02/s2": "Spreading those worker-days over the 10 days of the deadline gives 180 ÷ 10 = 18 workers.",
+            "RATIO-9.02/s4": "You checked it: 18 × 10 = 180 worker-days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 1
+            },
+            "display": "18",
+            "display_sup": "18"
+          },
+          "accepted": [
+            "18",
+            "18.0",
+            "+18",
+            "18.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 180,
+                "d": 1
+              },
+              "display": "180",
+              "mistakeId": "RATIO-9.02/m4",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1800,
+                "d": 1
+              },
+              "display": "1800",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 7
+    },
+    {
+      "id": "RATIO-9.02/q11",
+      "nodeId": "RATIO-9.02",
+      "band": "exam",
+      "templateId": "RATIO-9.02/t-exam-road",
+      "kind": "word",
+      "wording": "Building a village access road",
+      "context": "workers-building-a-village-access-road",
+      "params": {
+        "n1": 8,
+        "d1": 20,
+        "per": 2,
+        "j1": 320,
+        "worked": 4,
+        "gone": 4,
+        "crew": 4,
+        "done": 64,
+        "left": 256,
+        "days": 32,
+        "want": 16,
+        "crew2": 10
+      },
+      "stem": "8 workers can build 320 m of road in 20 days.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many metres of road does one worker build in one day? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.02/s1": "You divided the whole job by the workers and then by the days: 320 ÷ (8 × 20) = 2 m of road.",
+            "RATIO-9.02/s2": "Only after that do you multiply by a group: this 2 m of road is what one worker gets through in one day.",
+            "RATIO-9.02/s4": "You checked it back: 2 × 8 × 20 = 320 m of road."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 160,
+                "d": 1
+              },
+              "display": "160",
+              "mistakeId": "RATIO-9.02/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 320,
+                "d": 1
+              },
+              "display": "320",
+              "mistakeId": "RATIO-9.02/m4",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "After 4 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+          "marks": 3,
+          "why": {
+            "RATIO-9.02/s1": "You found the whole job first: 8 × 20 × 2 = 320 m of road.",
+            "RATIO-9.02/s2": "You took off what the 8 workers had already done in 4 days: 8 × 4 × 2 = 64, so 256 m of road was left.",
+            "RATIO-9.02/s3": "You divided what is left by what the crew that stayed gets through in one day: 256 ÷ (4 × 2) = 32 more days.",
+            "RATIO-9.02/s4": "You checked it: 4 × 32 × 2 = 256 m of road, which is the part still to do."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 32,
+              "d": 1
+            },
+            "display": "32",
+            "display_sup": "32"
+          },
+          "accepted": [
+            "32",
+            "32.0",
+            "+32",
+            "32.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "RATIO-9.02/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 256,
+                "d": 1
+              },
+              "display": "256",
+              "mistakeId": "RATIO-9.02/m4",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Suppose no one leaves and the chief wants the road finished in 16 days instead. How many workers would the gang need from the start? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.02/s1": "You kept the one-day rate of 2 m of road per worker.",
+            "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 2 × 16 = 32 m of road a day.",
+            "RATIO-9.02/s3": "You divided the job by that: 320 ÷ 32 = 10 workers.",
+            "RATIO-9.02/s4": "You checked it: 10 × 2 × 16 = 320 m of road."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 160,
+                "d": 1
+              },
+              "display": "160",
+              "mistakeId": "RATIO-9.02/m4",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 1
+              },
+              "display": "32",
+              "mistakeId": "RATIO-9.02/m1",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 7
+    },
+    {
+      "id": "RATIO-9.02/q12",
+      "nodeId": "RATIO-9.02",
+      "band": "exam",
+      "templateId": "RATIO-9.02/t-exam-machines",
+      "kind": "word",
+      "wording": "A workshop making desks",
+      "context": "carpenters-making-school-desks",
+      "params": {
+        "n1": 7,
+        "d1": 5,
+        "per": 12,
+        "j1": 420,
+        "n2": 6,
+        "j2": 360,
+        "ans": 5,
+        "want": 7,
+        "crew2": 5
+      },
+      "stem": "7 carpenters make 420 desks in 5 days.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many desks does one carpenter make in one day? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.02/s1": "You divided the whole job by the carpenters and then by the days: 420 ÷ (7 × 5) = 12 desks.",
+            "RATIO-9.02/s2": "Only after that do you multiply by a group: this 12 desks is what one carpenter gets through in one day.",
+            "RATIO-9.02/s4": "You checked it back: 12 × 7 × 5 = 420 desks."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 1
+            },
+            "display": "12",
+            "display_sup": "12"
+          },
+          "accepted": [
+            "12",
+            "12.0",
+            "+12",
+            "12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 35,
+                "d": 1
+              },
+              "display": "35",
+              "mistakeId": "RATIO-9.02/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 420,
+                "d": 1
+              },
+              "display": "420",
+              "mistakeId": "RATIO-9.02/m4",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many days do 6 carpenters need to make 360 desks, each working at the same rate? Type the number only.",
+          "marks": 3,
+          "why": {
+            "RATIO-9.02/s1": "You found the work of one carpenter in one day: 420 ÷ (7 × 5) = 12 desks.",
+            "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 12 = 72 desks a day.",
+            "RATIO-9.02/s3": "You divided the job by that: 360 ÷ 72 = 5 days.",
+            "RATIO-9.02/s4": "You checked it back: 6 × 5 × 12 = 360 desks."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "RATIO-9.02/m1",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 35,
+                "d": 6
+              },
+              "display": "35/6",
+              "mistakeId": "RATIO-9.02/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "The school needs all 420 desks in 7 days. How many carpenters must the workshop put on the job? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.02/s1": "You kept the one-day rate of 12 desks per carpenter.",
+            "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 12 × 7 = 84 desks a day.",
+            "RATIO-9.02/s3": "You divided the job by that: 420 ÷ 84 = 5 carpenters.",
+            "RATIO-9.02/s4": "You checked it: 5 × 12 × 7 = 420 desks."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 84,
+                "d": 1
+              },
+              "display": "84",
+              "mistakeId": "RATIO-9.02/m1",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 35,
+                "d": 1
+              },
+              "display": "35",
+              "mistakeId": "RATIO-9.02/m4",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 7
+    },
+    {
+      "id": "RATIO-9.02/q13",
+      "nodeId": "RATIO-9.02",
+      "band": "exam",
+      "templateId": "RATIO-9.02/t-exam-drones",
+      "kind": "word",
+      "wording": "Drones planting seedlings",
+      "context": "drones-planting-seedlings-on-a-hillside",
+      "params": {
+        "n1": 5,
+        "d1": 6,
+        "per": 23,
+        "j1": 690,
+        "n2": 4,
+        "j2": 368,
+        "ans": 4,
+        "want": 10,
+        "crew2": 3
+      },
+      "stem": "In a trial, 5 drones plant 690 seedlings on a hillside in 6 days.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many seedlings does one drone plant in one day? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.02/s1": "You divided the whole job by the drones and then by the days: 690 ÷ (5 × 6) = 23 seedlings.",
+            "RATIO-9.02/s2": "Only after that do you multiply by a group: this 23 seedlings is what one drone gets through in one day.",
+            "RATIO-9.02/s4": "You checked it back: 23 × 5 × 6 = 690 seedlings."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 23,
+              "d": 1
+            },
+            "display": "23",
+            "display_sup": "23"
+          },
+          "accepted": [
+            "23",
+            "23.0",
+            "+23",
+            "23.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 690,
+                "d": 1
+              },
+              "display": "690",
+              "mistakeId": "RATIO-9.02/m4",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 138,
+                "d": 1
+              },
+              "display": "138",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "RATIO-9.02/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many days would 4 drones need to plant 368 seedlings, each working at the same rate? Type the number only.",
+          "marks": 3,
+          "why": {
+            "RATIO-9.02/s1": "You found the work of one drone in one day: 690 ÷ (5 × 6) = 23 seedlings.",
+            "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 23 = 92 seedlings a day.",
+            "RATIO-9.02/s3": "You divided the job by that: 368 ÷ 92 = 4 days.",
+            "RATIO-9.02/s4": "You checked it back: 4 × 4 × 23 = 368 seedlings."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 5
+              },
+              "display": "3.2",
+              "mistakeId": "RATIO-9.02/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "RATIO-9.02/m1",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "RATIO-9.02/m2",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "The whole hillside needs 690 seedlings in 10 days. How many drones would be needed? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.02/s1": "You kept the one-day rate of 23 seedlings per drone.",
+            "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 23 × 10 = 230 seedlings a day.",
+            "RATIO-9.02/s3": "You divided the job by that: 690 ÷ 230 = 3 drones.",
+            "RATIO-9.02/s4": "You checked it: 3 × 23 × 10 = 690 seedlings."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "RATIO-9.02/m4",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 230,
+                "d": 1
+              },
+              "display": "230",
+              "mistakeId": "RATIO-9.02/m1",
+              "reveals": [
+                "RATIO-9.02"
+              ],
+              "failingStep": "RATIO-9.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 7
+    }
+  ]
+}

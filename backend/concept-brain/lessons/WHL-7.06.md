@@ -3,12 +3,12 @@ Family: Whole numbers and factors (WHL) · Level 7.06 · Hard prerequisites: ROO
 **Why this node:** the first rule-based node of the family: the ones digit alone decides even or odd, however big the number. The common wrong idea is that only numbers ending in 0 are "even", or that adding 2 to an odd number gives the next even one. It feeds the divisibility tests (WHL-7.08) and primes (WHL-7.07).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| WHL-7.06/s1 | Look at the ones digit only. Ignore every other digit. | ROOT-skip-counting-in-2s |
-| WHL-7.06/s2 | Ones digit 0, 2, 4, 6 or 8 means even. Ones digit 1, 3, 5, 7 or 9 means odd. | ROOT-skip-counting-in-2s |
-| WHL-7.06/s3 | For sums and products use the rules: even + even = even, odd + odd = even, odd + even = odd, odd × odd = odd, anything × even = even. | stay (WHL-7.06) |
-| WHL-7.06/s4 | To get the next even number: add 1 to an odd number, add 2 to an even number. Then check the ones digit of your answer. | stay (WHL-7.06) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| WHL-7.06/s1 | Look at the ones digit only. Ignore every other digit. | ROOT-skip-counting-in-2s | You looked at the ones digit only. |
+| WHL-7.06/s2 | Ones digit 0, 2, 4, 6 or 8 means even. Ones digit 1, 3, 5, 7 or 9 means odd. | ROOT-skip-counting-in-2s | You used the ones digit to decide even or odd. |
+| WHL-7.06/s3 | For sums and products use the rules: even + even = even, odd + odd = even, odd + even = odd, odd × odd = odd, anything × even = even. | stay (WHL-7.06) | You used the sum or product rule. |
+| WHL-7.06/s4 | To get the next even number: add 1 to an odd number, add 2 to an even number. Then check the ones digit of your answer. | stay (WHL-7.06) | You added 1 or 2 and checked the ones digit. |
 
 ## I do
 **Example A (plain): Is 6 513 even or odd?**

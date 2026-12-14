@@ -1,0 +1,1565 @@
+{
+  "nodeId": "POW-8.01",
+  "seed": 4173619901,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "POW-8.01/s1",
+    "POW-8.01/s2",
+    "POW-8.01/s3"
+  ],
+  "mistakes": [
+    {
+      "id": "POW-8.01/m1",
+      "did": "squared the table number but multiplied by 10 only",
+      "step": "POW-8.01/s3",
+      "reveals": [
+        "DEC-R.01"
+      ],
+      "feedback": "43.7² is about 40 × 40 = 1600. Squaring a number also squares its 10. How many times 10 is that?"
+    },
+    {
+      "id": "POW-8.01/m2",
+      "did": "gave the table value and forgot to scale back",
+      "step": "POW-8.01/s3",
+      "reveals": [
+        "DEC-8.06"
+      ],
+      "feedback": "19.1 is the square of 4.37. 43.7 is ten times bigger, so the answer is much bigger than 19.1."
+    },
+    {
+      "id": "POW-8.01/m3",
+      "did": "read row 4.7 and column 3 instead of row 4.3 and column 7",
+      "step": "POW-8.01/s2",
+      "reveals": [
+        "POW-8.01"
+      ],
+      "feedback": "43.7 starts with 4.3. The first two digits give the row, the third digit gives the column."
+    },
+    {
+      "id": "POW-8.01/m4",
+      "did": "doubled the number instead of squaring it",
+      "step": "POW-8.01/s2",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "43.7² means 43.7 times itself, not 43.7 times 2. Estimate: 40 × 40."
+    },
+    {
+      "id": "POW-8.01/m5",
+      "did": "moved the decimal point the wrong way when scaling back",
+      "step": "POW-8.01/s3",
+      "reveals": [
+        "DEC-R.01"
+      ],
+      "feedback": "Squaring 43.7 makes a number much bigger than 43.7. Does 0.191 look bigger?"
+    },
+    {
+      "id": "POW-8.01/m6",
+      "did": "took the next column of the table",
+      "step": "POW-8.01/s2",
+      "reveals": [
+        "POW-8.01"
+      ],
+      "feedback": "4.37 is row 4.3, column 7. The column is the third digit itself, not the next one along."
+    },
+    {
+      "id": "POW-8.01/m7",
+      "did": "took the next row of the table",
+      "step": "POW-8.01/s2",
+      "reveals": [
+        "POW-8.01"
+      ],
+      "feedback": "The row comes from the first two digits: 4.37 sits in row 4.3, not in row 4.4."
+    },
+    {
+      "id": "POW-8.01/m8",
+      "did": "scaled the root back by the wrong power of ten",
+      "step": "POW-8.01/s3",
+      "reveals": [
+        "DEC-R.01"
+      ],
+      "feedback": "The root of 100 is 10, not 100. A root halves the power of ten, so 437 is ten times the table value, not a hundred times it."
+    },
+    {
+      "id": "POW-8.01/m9",
+      "did": "costed one side instead of the whole distance round",
+      "step": "POW-8.01/s3",
+      "reveals": [
+        "POW-8.01"
+      ],
+      "feedback": "Fencing goes right round the square, so it needs four sides, not one."
+    },
+    {
+      "id": "POW-8.01/m10",
+      "did": "used the area where the length round the plot was needed",
+      "step": "POW-8.01/s3",
+      "reveals": [
+        "POW-8.01"
+      ],
+      "feedback": "Fencing is measured in metres along the edge, not in square metres of area."
+    },
+    {
+      "id": "POW-8.01/m11",
+      "did": "stopped at the distance round and forgot the cost",
+      "step": "POW-8.01/s3",
+      "reveals": [
+        "POW-8.01"
+      ],
+      "feedback": "The distance round is in metres. Every metre costs money, so multiply by the cost of one metre."
+    },
+    {
+      "id": "POW-8.01/m12",
+      "did": "said 10 times because the side is 10 times longer",
+      "step": "POW-8.01/s3",
+      "reveals": [
+        "POW-8.01"
+      ],
+      "feedback": "An area grows with the square of the side, so ten times as wide is ten times ten times the area."
+    },
+    {
+      "id": "POW-8.01/m13",
+      "did": "took the two answers away instead of dividing them",
+      "step": "POW-8.01/s3",
+      "reveals": [
+        "POW-8.01"
+      ],
+      "feedback": "\"How many times bigger\" is a division: the bigger answer divided by the smaller one."
+    }
+  ],
+  "questions": [
+    {
+      "id": "POW-8.01/q01",
+      "nodeId": "POW-8.01",
+      "band": "easy",
+      "templateId": "POW-8.01/t-easy-square-table",
+      "kind": "plain",
+      "wording": "Square from the table",
+      "context": null,
+      "params": {
+        "a": 394
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Use tables to find 3.94^2.",
+          "why": {
+            "POW-8.01/s1": "3.94 is already between 1 and 10, so the table number is 3.94.",
+            "POW-8.01/s2": "Row 3.9, column 4: 3.94² = 15.52.",
+            "POW-8.01/s3": "Nothing is scaled back, because 10^0 = 1: 3.94² = 15.52."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 388,
+              "d": 25
+            },
+            "display": "15.52",
+            "display_sup": "15.52"
+          },
+          "accepted": [
+            "388/25",
+            "15 13/25",
+            "15.52",
+            "15.520"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 609,
+                "d": 50
+              },
+              "display": "12.18",
+              "mistakeId": "POW-8.01/m3",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 78,
+                "d": 5
+              },
+              "display": "15.6",
+              "mistakeId": "POW-8.01/m6",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 197,
+                "d": 25
+              },
+              "display": "7.88",
+              "mistakeId": "POW-8.01/m4",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.01/q02",
+      "nodeId": "POW-8.01",
+      "band": "easy",
+      "templateId": "POW-8.01/t-easy-root-table",
+      "kind": "plain",
+      "wording": "Root from the table",
+      "context": null,
+      "params": {
+        "a": 358
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Use tables to find √3.58.",
+          "why": {
+            "POW-8.01/s1": "3.58 is between 1 and 100, so the table number is 3.58.",
+            "POW-8.01/s2": "Row 3.5, column 8: √3.58 = 1.892.",
+            "POW-8.01/s3": "Nothing is scaled back, because 10^0 = 1: √3.58 = 1.892."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 473,
+              "d": 250
+            },
+            "display": "1.892",
+            "display_sup": "1.892"
+          },
+          "accepted": [
+            "473/250",
+            "1 223/250",
+            "1.892",
+            "1.8920"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 981,
+                "d": 500
+              },
+              "display": "1.962",
+              "mistakeId": "POW-8.01/m3",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 379,
+                "d": 200
+              },
+              "display": "1.895",
+              "mistakeId": "POW-8.01/m6",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 959,
+                "d": 500
+              },
+              "display": "1.918",
+              "mistakeId": "POW-8.01/m7",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.01/q03",
+      "nodeId": "POW-8.01",
+      "band": "easy",
+      "templateId": "POW-8.01/t-easy-square-word",
+      "kind": "word",
+      "wording": "Area of a square tile",
+      "context": "table-tile",
+      "params": {
+        "a": 334
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a square tile has sides of 3.34 m. Use tables to find its area in m^2. (Leave out the units when you type.)",
+          "why": {
+            "POW-8.01/s1": "The area of a square is a side times itself: 3.34 × 3.34. The table number is 3.34 itself.",
+            "POW-8.01/s2": "Row 3.3, column 4: 3.34² = 11.16.",
+            "POW-8.01/s3": "Nothing is scaled back, because 10^0 = 1: 3.34² = 11.16."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 279,
+              "d": 25
+            },
+            "display": "11.16",
+            "display_sup": "11.16"
+          },
+          "accepted": [
+            "279/25",
+            "11 4/25",
+            "11.16",
+            "11.160"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 167,
+                "d": 25
+              },
+              "display": "6.68",
+              "mistakeId": "POW-8.01/m4",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 294,
+                "d": 25
+              },
+              "display": "11.76",
+              "mistakeId": "POW-8.01/m3",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 561,
+                "d": 50
+              },
+              "display": "11.22",
+              "mistakeId": "POW-8.01/m6",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.01/q04",
+      "nodeId": "POW-8.01",
+      "band": "easy",
+      "templateId": "POW-8.01/t-easy-root-word",
+      "kind": "word",
+      "wording": "Side of a square plot",
+      "context": "table-plot",
+      "params": {
+        "a": 158
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a square plot has an area of 1.58 m^2. Use tables to find the length of one side in m. (Leave out the units when you type.)",
+          "why": {
+            "POW-8.01/s1": "The side times itself gives 1.58, which is between 1 and 100, so the table number is 1.58.",
+            "POW-8.01/s2": "Row 1.5, column 8: √1.58 = 1.257.",
+            "POW-8.01/s3": "Nothing is scaled back, because 10^0 = 1: √1.58 = 1.257."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1257,
+              "d": 1000
+            },
+            "display": "1.257",
+            "display_sup": "1.257"
+          },
+          "accepted": [
+            "1257/1000",
+            "1 257/1000",
+            "1.257",
+            "1.2570"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 34,
+                "d": 25
+              },
+              "display": "1.36",
+              "mistakeId": "POW-8.01/m3",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1261,
+                "d": 1000
+              },
+              "display": "1.261",
+              "mistakeId": "POW-8.01/m6",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 162,
+                "d": 125
+              },
+              "display": "1.296",
+              "mistakeId": "POW-8.01/m7",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.01/q05",
+      "nodeId": "POW-8.01",
+      "band": "standard",
+      "templateId": "POW-8.01/t-std-square-tens",
+      "kind": "plain",
+      "wording": "Square of a number over ten",
+      "context": null,
+      "params": {
+        "a": 959
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Use tables to find 95.9^2.",
+          "why": {
+            "POW-8.01/s1": "95.9 = 9.59 × 10, so the table number is 9.59.",
+            "POW-8.01/s2": "Row 9.5, column 9: 9.59² = 91.97.",
+            "POW-8.01/s3": "The power of ten is squared as well: 10 becomes 10^2, so 91.97 × 10^2 = 9197."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9197,
+              "d": 1
+            },
+            "display": "9197",
+            "display_sup": "9197"
+          },
+          "accepted": [
+            "9197",
+            "9197.0",
+            "+9197",
+            "9197.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9197,
+                "d": 10
+              },
+              "display": "919.7",
+              "mistakeId": "POW-8.01/m1",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9197,
+                "d": 100
+              },
+              "display": "91.97",
+              "mistakeId": "POW-8.01/m2",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9900,
+                "d": 1
+              },
+              "display": "9900",
+              "mistakeId": "POW-8.01/m3",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.01/q06",
+      "nodeId": "POW-8.01",
+      "band": "standard",
+      "templateId": "POW-8.01/t-std-square-small",
+      "kind": "plain",
+      "wording": "Square of a number below one",
+      "context": null,
+      "params": {
+        "a": 695
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "From the tables, work out the square of 0.695.",
+          "why": {
+            "POW-8.01/s1": "0.695 = 6.95 × 10^-1, so the table number is 6.95.",
+            "POW-8.01/s2": "Row 6.9, column 5: 6.95² = 48.30.",
+            "POW-8.01/s3": "The power of ten is squared as well: 10^-1 becomes 10^-2, so 48.30 × 10^-2 = 0.4830."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 483,
+              "d": 1000
+            },
+            "display": "0.483",
+            "display_sup": "0.483"
+          },
+          "accepted": [
+            "483/1000",
+            "0.483",
+            "0.4830"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 483,
+                "d": 100
+              },
+              "display": "4.83",
+              "mistakeId": "POW-8.01/m1",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 483,
+                "d": 10
+              },
+              "display": "48.3",
+              "mistakeId": "POW-8.01/m2",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4830,
+                "d": 1
+              },
+              "display": "4830",
+              "mistakeId": "POW-8.01/m5",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.01/q07",
+      "nodeId": "POW-8.01",
+      "band": "standard",
+      "templateId": "POW-8.01/t-std-root-tens",
+      "kind": "plain",
+      "wording": "Root of a number over ten",
+      "context": null,
+      "params": {
+        "a": 838
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Use tables to find √838.",
+          "why": {
+            "POW-8.01/s1": "838 = 8.38 × 10^2, and the root of 10^2 is 10, so the table number is 8.38.",
+            "POW-8.01/s2": "Row 8.3, column 8: √8.38 = 2.895.",
+            "POW-8.01/s3": "√838 = 2.895 × 10 = 28.95."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 579,
+              "d": 20
+            },
+            "display": "28.95",
+            "display_sup": "28.95"
+          },
+          "accepted": [
+            "579/20",
+            "28 19/20",
+            "28.95",
+            "28.950"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 579,
+                "d": 200
+              },
+              "display": "2.895",
+              "mistakeId": "POW-8.01/m2",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 579,
+                "d": 2
+              },
+              "display": "289.5",
+              "mistakeId": "POW-8.01/m8",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 743,
+                "d": 25
+              },
+              "display": "29.72",
+              "mistakeId": "POW-8.01/m3",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.01/q08",
+      "nodeId": "POW-8.01",
+      "band": "standard",
+      "templateId": "POW-8.01/t-std-root-small",
+      "kind": "plain",
+      "wording": "Root of a number below one",
+      "context": null,
+      "params": {
+        "a": 655
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Use tables to find √0.0655.",
+          "why": {
+            "POW-8.01/s1": "0.0655 = 6.55 × 10^-2, and the root of 10^-2 is 10^-1, so the table number is 6.55.",
+            "POW-8.01/s2": "Row 6.5, column 5: √6.55 = 2.559.",
+            "POW-8.01/s3": "√0.0655 = 2.559 × 10^-1 = 0.2559."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2559,
+              "d": 10000
+            },
+            "display": "0.2559",
+            "display_sup": "0.2559"
+          },
+          "accepted": [
+            "2559/10000",
+            "0.2559",
+            "0.25590"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2559,
+                "d": 1000
+              },
+              "display": "2.559",
+              "mistakeId": "POW-8.01/m2",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2559,
+                "d": 100000
+              },
+              "display": "0.02559",
+              "mistakeId": "POW-8.01/m8",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2559,
+                "d": 100
+              },
+              "display": "25.59",
+              "mistakeId": "POW-8.01/m5",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.01/q09",
+      "nodeId": "POW-8.01",
+      "band": "standard",
+      "templateId": "POW-8.01/t-std-square-hundreds",
+      "kind": "plain",
+      "wording": "Square of a whole number",
+      "context": null,
+      "params": {
+        "a": 776
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Use mathematical tables to evaluate 776^2.",
+          "why": {
+            "POW-8.01/s1": "776 = 7.76 × 10^2, so the table number is 7.76.",
+            "POW-8.01/s2": "Row 7.7, column 6: 7.76² = 60.22.",
+            "POW-8.01/s3": "The power of ten is squared as well: 10^2 becomes 10^4, so 60.22 × 10^4 = 602200."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 602200,
+              "d": 1
+            },
+            "display": "602200",
+            "display_sup": "602200"
+          },
+          "accepted": [
+            "602200",
+            "602200.0",
+            "+602200",
+            "602200.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6022,
+                "d": 1
+              },
+              "display": "6022",
+              "mistakeId": "POW-8.01/m1",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3011,
+                "d": 50
+              },
+              "display": "60.22",
+              "mistakeId": "POW-8.01/m2",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 588300,
+                "d": 1
+              },
+              "display": "588300",
+              "mistakeId": "POW-8.01/m3",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.01/q10",
+      "nodeId": "POW-8.01",
+      "band": "exam",
+      "templateId": "POW-8.01/t-exam-chain",
+      "kind": "plain",
+      "wording": "Table value, then the small and the big square",
+      "context": null,
+      "params": {
+        "a": 738
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Use tables to find 7.38^2.",
+          "marks": 1,
+          "why": {
+            "POW-8.01/s1": "7.38 is already between 1 and 10, so the table number is 7.38.",
+            "POW-8.01/s2": "Row 7.3, column 8: 7.38² = 54.46.",
+            "POW-8.01/s3": "Nothing is scaled back, because 10^0 = 1: 7.38² = 54.46."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2723,
+              "d": 50
+            },
+            "display": "54.46",
+            "display_sup": "54.46"
+          },
+          "accepted": [
+            "2723/50",
+            "54 23/50",
+            "54.46",
+            "54.460"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6131,
+                "d": 100
+              },
+              "display": "61.31",
+              "mistakeId": "POW-8.01/m3",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5461,
+                "d": 100
+              },
+              "display": "54.61",
+              "mistakeId": "POW-8.01/m6",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 369,
+                "d": 25
+              },
+              "display": "14.76",
+              "mistakeId": "POW-8.01/m4",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find 0.0738^2.",
+          "marks": 1,
+          "why": {
+            "POW-8.01/s1": "0.0738 = 7.38 × 10^-2, so the table number is 7.38.",
+            "POW-8.01/s2": "Row 7.3, column 8: 7.38² = 54.46.",
+            "POW-8.01/s3": "The power of ten is squared as well: 10^-2 becomes 10^-4, so 54.46 × 10^-4 = 0.005446."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2723,
+              "d": 500000
+            },
+            "display": "0.005446",
+            "display_sup": "0.005446"
+          },
+          "accepted": [
+            "2723/500000",
+            "0.005446",
+            "0.0054460"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2723,
+                "d": 5000
+              },
+              "display": "0.5446",
+              "mistakeId": "POW-8.01/m1",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2723,
+                "d": 50
+              },
+              "display": "54.46",
+              "mistakeId": "POW-8.01/m2",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6131,
+                "d": 1000000
+              },
+              "display": "0.006131",
+              "mistakeId": "POW-8.01/m3",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Hence find 738^2.",
+          "marks": 2,
+          "why": {
+            "POW-8.01/s1": "738 = 7.38 × 10, so the table number is 7.38.",
+            "POW-8.01/s2": "Row 7.3, column 8: 7.38² = 54.46.",
+            "POW-8.01/s3": "The power of ten is squared as well: 10 becomes 100, so 54.46 × 100 = 544600."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 544600,
+              "d": 1
+            },
+            "display": "544600",
+            "display_sup": "544600"
+          },
+          "accepted": [
+            "544600",
+            "544600.0",
+            "+544600",
+            "544600.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2723,
+                "d": 50
+              },
+              "display": "54.46",
+              "mistakeId": "POW-8.01/m2",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2723,
+                "d": 500000
+              },
+              "display": "0.005446",
+              "mistakeId": "POW-8.01/m5",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 546100,
+                "d": 1
+              },
+              "display": "546100",
+              "mistakeId": "POW-8.01/m6",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-8.01/q11",
+      "nodeId": "POW-8.01",
+      "band": "exam",
+      "templateId": "POW-8.01/t-exam-plot-fence",
+      "kind": "word",
+      "wording": "Area of a plot, then the fencing",
+      "context": "plot-fence",
+      "params": {
+        "a": 330,
+        "c": 50
+      },
+      "stem": "Imagine a square plot has sides of 33.0 m. Fencing costs KSh 50 for each metre.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Use tables to find the area of the plot in m^2. (Leave out the units when you type.)",
+          "marks": 2,
+          "why": {
+            "POW-8.01/s1": "The area of a square is a side times itself: 33.0 × 33.0, and 33.0 = 3.30 × 10.",
+            "POW-8.01/s2": "Row 3.3, column 0: 3.30² = 10.89.",
+            "POW-8.01/s3": "The 10 is squared too: 10.89 × 100 = 1089 m^2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1089,
+              "d": 1
+            },
+            "display": "1089",
+            "display_sup": "1089"
+          },
+          "accepted": [
+            "1089",
+            "1089.0",
+            "+1089",
+            "1089.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1089,
+                "d": 10
+              },
+              "display": "108.9",
+              "mistakeId": "POW-8.01/m1",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1089,
+                "d": 100
+              },
+              "display": "10.89",
+              "mistakeId": "POW-8.01/m2",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9181,
+                "d": 10
+              },
+              "display": "918.1",
+              "mistakeId": "POW-8.01/m3",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the cost of fencing right round the plot, in KSh.",
+          "marks": 2,
+          "why": {
+            "POW-8.01/s1": "Fencing goes right round the square, so it needs four sides.",
+            "POW-8.01/s2": "Four sides: 4 × 33.0 = 132.0 m of fencing.",
+            "POW-8.01/s3": "132.0 m at KSh 50 a metre: 132.0 × 50 = 6600."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6600,
+              "d": 1
+            },
+            "display": "6600",
+            "display_sup": "6600"
+          },
+          "accepted": [
+            "6600",
+            "6600.0",
+            "+6600",
+            "6600.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1650,
+                "d": 1
+              },
+              "display": "1650",
+              "mistakeId": "POW-8.01/m9",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 54450,
+                "d": 1
+              },
+              "display": "54450",
+              "mistakeId": "POW-8.01/m10",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 132,
+                "d": 1
+              },
+              "display": "132",
+              "mistakeId": "POW-8.01/m11",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-8.01/q12",
+      "nodeId": "POW-8.01",
+      "band": "exam",
+      "templateId": "POW-8.01/t-exam-root-fence",
+      "kind": "word",
+      "wording": "Side of a plot from its area, then the fencing",
+      "context": "plot-root-fence",
+      "params": {
+        "a": 621,
+        "c": 50
+      },
+      "stem": "Imagine a square plot has an area of 621 m^2. Fencing costs KSh 50 for each metre.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Use tables to find the length of one side of the plot in m. (Leave out the units when you type.)",
+          "marks": 2,
+          "why": {
+            "POW-8.01/s1": "The side multiplies by itself to give the area 621, and 621 = 6.21 × 100.",
+            "POW-8.01/s2": "Row 6.2, column 1: √6.21 = 2.492.",
+            "POW-8.01/s3": "The root of 100 is 10: 2.492 × 10 = 24.92 m."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 623,
+              "d": 25
+            },
+            "display": "24.92",
+            "display_sup": "24.92"
+          },
+          "accepted": [
+            "623/25",
+            "24 23/25",
+            "24.92",
+            "24.920"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 623,
+                "d": 250
+              },
+              "display": "2.492",
+              "mistakeId": "POW-8.01/m2",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1246,
+                "d": 5
+              },
+              "display": "249.2",
+              "mistakeId": "POW-8.01/m8",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1237,
+                "d": 50
+              },
+              "display": "24.74",
+              "mistakeId": "POW-8.01/m3",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the cost of fencing right round the plot, in KSh.",
+          "marks": 2,
+          "why": {
+            "POW-8.01/s1": "Fencing goes right round the square, so it needs four sides.",
+            "POW-8.01/s2": "Four sides: 4 × 24.92 = 99.68 m of fencing.",
+            "POW-8.01/s3": "99.68 m at KSh 50 a metre: 99.68 × 50 = 4984."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4984,
+              "d": 1
+            },
+            "display": "4984",
+            "display_sup": "4984"
+          },
+          "accepted": [
+            "4984",
+            "4984.0",
+            "+4984",
+            "4984.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1246,
+                "d": 1
+              },
+              "display": "1246",
+              "mistakeId": "POW-8.01/m9",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 31050,
+                "d": 1
+              },
+              "display": "31050",
+              "mistakeId": "POW-8.01/m10",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2492,
+                "d": 25
+              },
+              "display": "99.68",
+              "mistakeId": "POW-8.01/m11",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-8.01/q13",
+      "nodeId": "POW-8.01",
+      "band": "exam",
+      "templateId": "POW-8.01/t-exam-two-squares",
+      "kind": "word",
+      "wording": "Two squares ten times apart",
+      "context": "two-squares",
+      "params": {
+        "a": 140
+      },
+      "stem": "Imagine two square tiles: the first has sides of 1.40 cm and the second has sides of 14.0 cm.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Use tables to find the area of the first tile in cm^2. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-8.01/s1": "1.40 is already between 1 and 10, so the table number is 1.40.",
+            "POW-8.01/s2": "Row 1.4, column 0: 1.40² = 1.960.",
+            "POW-8.01/s3": "Nothing is scaled back, because 10^0 = 1: 1.40² = 1.960."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 49,
+              "d": 25
+            },
+            "display": "1.96",
+            "display_sup": "1.96"
+          },
+          "accepted": [
+            "49/25",
+            "1 24/25",
+            "1.96",
+            "1.960"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 541,
+                "d": 500
+              },
+              "display": "1.082",
+              "mistakeId": "POW-8.01/m3",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 497,
+                "d": 250
+              },
+              "display": "1.988",
+              "mistakeId": "POW-8.01/m6",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 5
+              },
+              "display": "2.8",
+              "mistakeId": "POW-8.01/m4",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use tables to find the area of the second tile in cm^2. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-8.01/s1": "14.0 = 1.40 × 10, so the table number is 1.40.",
+            "POW-8.01/s2": "Row 1.4, column 0: 1.40² = 1.960.",
+            "POW-8.01/s3": "The power of ten is squared as well: 10 becomes 10^2, so 1.960 × 10^2 = 196.0."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 196,
+              "d": 1
+            },
+            "display": "196",
+            "display_sup": "196"
+          },
+          "accepted": [
+            "196",
+            "196.0",
+            "+196",
+            "196.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 98,
+                "d": 5
+              },
+              "display": "19.6",
+              "mistakeId": "POW-8.01/m1",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 25
+              },
+              "display": "1.96",
+              "mistakeId": "POW-8.01/m2",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 541,
+                "d": 5
+              },
+              "display": "108.2",
+              "mistakeId": "POW-8.01/m3",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many times bigger than the first area is the second area?",
+          "marks": 2,
+          "why": {
+            "POW-8.01/s1": "The second tile is ten times as wide as the first: 14.0 cm against 1.40 cm.",
+            "POW-8.01/s2": "An area grows with the square of the length, so ten times as wide is 10 × 10 = 100 times the area.",
+            "POW-8.01/s3": "Check it by dividing: 196 ÷ 1.96 = 100."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 100,
+              "d": 1
+            },
+            "display": "100",
+            "display_sup": "100"
+          },
+          "accepted": [
+            "100",
+            "100.0",
+            "+100",
+            "100.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "POW-8.01/m12",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4851,
+                "d": 25
+              },
+              "display": "194.04",
+              "mistakeId": "POW-8.01/m13",
+              "reveals": [
+                "POW-8.01"
+              ],
+              "failingStep": "POW-8.01/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

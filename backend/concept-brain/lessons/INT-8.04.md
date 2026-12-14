@@ -3,12 +3,12 @@ Family: Integers (INT) · Level 8.04 · Hard prerequisites: INT-8.03 (add intege
 **Why this node:** subtracting moves the opposite way to adding: take away a positive and go left, take away a negative and go right. The famous wrong answer is −3 − 4 = 1 (treated as 4 − 3). It feeds adding and subtracting without a line (9.1) and solving equations.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| INT-8.04/s1 | Put a dot at the first number, on its own side of 0 | INT-8.02 |
-| INT-8.04/s2 | Look at the sign of the number you take away: take away a positive, move left; take away a negative, move right | INT-8.03 |
-| INT-8.04/s3 | Move that many steps (count the jumps, not the dots) | ROOT-whole-number-line |
-| INT-8.04/s4 | Read the number you land on, with its sign | INT-8.02 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| INT-8.04/s1 | Put a dot at the first number, on its own side of 0 | INT-8.02 | You started the dot on the first number, minus sign and all. |
+| INT-8.04/s2 | Look at the sign of the number you take away: take away a positive, move left; take away a negative, move right | INT-8.03 | Taking away a positive moved left; taking away a negative moved right. |
+| INT-8.04/s3 | Move that many steps (count the jumps, not the dots) | ROOT-whole-number-line | You counted jumps, not the dots they land on. |
+| INT-8.04/s4 | Read the number you land on, with its sign | INT-8.02 | You read the landing point with the sign it had. |
 
 ## I do
 **Example A (plain): Work out 2 − 6.**

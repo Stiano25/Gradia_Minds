@@ -1,0 +1,1785 @@
+{
+  "nodeId": "POW-8.02",
+  "seed": 4123287044,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "POW-8.02/s1",
+    "POW-8.02/s2",
+    "POW-8.02/s3"
+  ],
+  "mistakes": [
+    {
+      "id": "POW-8.02/m1",
+      "did": "the root covered only the first square, and the second was added outside it",
+      "step": "POW-8.02/s2",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "Everything under the root sign goes inside the bracket. Did the second square go inside?"
+    },
+    {
+      "id": "POW-8.02/m2",
+      "did": "worked out the number under the root and never pressed the root key",
+      "step": "POW-8.02/s1",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "That is the square of the answer. Which key takes you back to the side?"
+    },
+    {
+      "id": "POW-8.02/m3",
+      "did": "pressed x² where the root key was wanted",
+      "step": "POW-8.02/s1",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "The answer should be smaller than the number under the root. Which key makes a number smaller here?"
+    },
+    {
+      "id": "POW-8.02/m4",
+      "did": "took a root of each term separately and joined the two roots",
+      "step": "POW-8.02/s2",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "A root does not split over a plus or minus sign. Work out the bracket first, then take one root."
+    },
+    {
+      "id": "POW-8.02/m5",
+      "did": "rounded a square before taking the root",
+      "step": "POW-8.02/s3",
+      "reveals": [
+        "POW-8.02"
+      ],
+      "feedback": "Round only at the end, as the question says. The number under the root is not the answer to round."
+    },
+    {
+      "id": "POW-8.02/m6",
+      "did": "did not round at all, and copied the whole display",
+      "step": "POW-8.02/s3",
+      "reveals": [
+        "DEC-8.04"
+      ],
+      "feedback": "The question says how many places to keep. Count them from the point and stop there."
+    },
+    {
+      "id": "POW-8.02/m7",
+      "did": "rounded to one place fewer than the question asked",
+      "step": "POW-8.02/s3",
+      "reveals": [
+        "DEC-8.04"
+      ],
+      "feedback": "Count the places the question asks for. One place short is not what was asked."
+    },
+    {
+      "id": "POW-8.02/m8",
+      "did": "pressed the root key where the square key was wanted",
+      "step": "POW-8.02/s1",
+      "reveals": [
+        "POW-7.04"
+      ],
+      "feedback": "The little 2 above the number says square it, so the answer must be bigger than the number you started with."
+    },
+    {
+      "id": "POW-8.02/m9",
+      "did": "costed one side of the plot instead of the whole way round",
+      "step": "POW-8.02/s3",
+      "reveals": [
+        "POW-8.02"
+      ],
+      "feedback": "Fencing goes right round the square, so it needs four sides."
+    },
+    {
+      "id": "POW-8.02/m10",
+      "did": "used the area of the plot where the distance round was needed",
+      "step": "POW-8.02/s3",
+      "reveals": [
+        "POW-8.02"
+      ],
+      "feedback": "A fence is measured in metres along the edge, not in square metres of area."
+    },
+    {
+      "id": "POW-8.02/m11",
+      "did": "added the two lengths where the question asked how much longer",
+      "step": "POW-8.02/s3",
+      "reveals": [
+        "POW-8.02"
+      ],
+      "feedback": "\"How much longer\" is a subtraction: the longer length take away the shorter one."
+    },
+    {
+      "id": "POW-8.02/m12",
+      "did": "carried the unrounded display into the next part",
+      "step": "POW-8.02/s3",
+      "reveals": [
+        "POW-8.02"
+      ],
+      "feedback": "The next part starts from the answer you wrote down, which was already rounded."
+    },
+    {
+      "id": "POW-8.02/m13",
+      "did": "doubled the number instead of squaring it",
+      "step": "POW-8.02/s1",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "Squaring means the number times itself, not the number times 2."
+    },
+    {
+      "id": "POW-8.02/m14",
+      "did": "ignored the decimal point when keying the number",
+      "step": "POW-8.02/s2",
+      "reveals": [
+        "POW-8.02"
+      ],
+      "feedback": "Key the point as well as the digits. 13.4 is not 134."
+    },
+    {
+      "id": "POW-8.02/m15",
+      "did": "used the distance the foot of the ladder moved as the distance the top moved",
+      "step": "POW-8.02/s3",
+      "reveals": [
+        "POW-8.02"
+      ],
+      "feedback": "The ladder slides, so the top rises by a different amount. Work out both heights and subtract."
+    }
+  ],
+  "questions": [
+    {
+      "id": "POW-8.02/q01",
+      "nodeId": "POW-8.02",
+      "band": "easy",
+      "templateId": "POW-8.02/t-easy-sum-root",
+      "kind": "plain",
+      "wording": "Work out a root of a sum",
+      "context": null,
+      "params": {
+        "a": 15,
+        "b": 20,
+        "c": 25
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Use a calculator to work out √(15^2 + 20^2).",
+          "why": {
+            "POW-8.02/s1": "The sign in front is √, so press the root key, not the x² key.",
+            "POW-8.02/s2": "Both squares go inside the bracket: 15^2 + 20^2 = 625.",
+            "POW-8.02/s3": "Press = and copy the display: the root of 625 is 25."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 1
+            },
+            "display": "25",
+            "display_sup": "25"
+          },
+          "accepted": [
+            "25",
+            "25.0",
+            "+25",
+            "25.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 415,
+                "d": 1
+              },
+              "display": "415",
+              "mistakeId": "POW-8.02/m1",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 625,
+                "d": 1
+              },
+              "display": "625",
+              "mistakeId": "POW-8.02/m2",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 390625,
+                "d": 1
+              },
+              "display": "390625",
+              "mistakeId": "POW-8.02/m3",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.02/q02",
+      "nodeId": "POW-8.02",
+      "band": "easy",
+      "templateId": "POW-8.02/t-easy-square-key",
+      "kind": "plain",
+      "wording": "Use the square key",
+      "context": null,
+      "params": {
+        "m": 322,
+        "p": 1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Use the x² key to work out 32.2^2.",
+          "why": {
+            "POW-8.02/s1": "The little 2 says square it, so press the x² key: the answer is 32.2 × 32.2, which is bigger than 32.2.",
+            "POW-8.02/s2": "Key the whole number with its point: 32.2 x² = .",
+            "POW-8.02/s3": "The display shows 1036.84, and there is nothing to round."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25921,
+              "d": 25
+            },
+            "display": "1036.84",
+            "display_sup": "1036.84"
+          },
+          "accepted": [
+            "25921/25",
+            "1036 21/25",
+            "1036.84",
+            "1036.840"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 161,
+                "d": 5
+              },
+              "display": "32.2",
+              "mistakeId": "POW-8.02/m8",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 322,
+                "d": 5
+              },
+              "display": "64.4",
+              "mistakeId": "POW-8.02/m13",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 103684,
+                "d": 1
+              },
+              "display": "103684",
+              "mistakeId": "POW-8.02/m14",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.02/q03",
+      "nodeId": "POW-8.02",
+      "band": "easy",
+      "templateId": "POW-8.02/t-easy-root-round",
+      "kind": "plain",
+      "wording": "Find a root to one decimal place",
+      "context": null,
+      "params": {
+        "n": 132
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Use a calculator to find √132 correct to 1 decimal place.",
+          "why": {
+            "POW-8.02/s1": "The sign is √, so press the root key: the answer is smaller than the number under it.",
+            "POW-8.02/s2": "Key √ ( 132 ) = , with the whole of 132 inside the bracket and nothing left outside.",
+            "POW-8.02/s3": "The display shows 11.48912529: the digit just after the 1 decimal place is 8, so the answer is 11.5."
+          },
+          "round": {
+            "places": 1
+          },
+          "exact": "11.48912529",
+          "dp": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 23,
+              "d": 2
+            },
+            "display": "11.5",
+            "display_sup": "11.5"
+          },
+          "accepted": [
+            "23/2",
+            "11 1/2",
+            "11.5",
+            "11.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 132,
+                "d": 1
+              },
+              "display": "132",
+              "mistakeId": "POW-8.02/m2",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1149,
+                "d": 100
+              },
+              "display": "11.49",
+              "dp": 2,
+              "mistakeId": "POW-8.02/m6",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "dp": 0,
+              "mistakeId": "POW-8.02/m7",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.02/q04",
+      "nodeId": "POW-8.02",
+      "band": "easy",
+      "templateId": "POW-8.02/t-easy-plot-side",
+      "kind": "word",
+      "wording": "Side of a square plot",
+      "context": "plot-side",
+      "params": {
+        "n": 230
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a square plot has an area of 230 m^2. Use a calculator to find the length of one side in m, correct to 2 decimal places. (Leave out the units when you type.)",
+          "why": {
+            "POW-8.02/s1": "The side multiplies by itself to give the area, so the key is √, not x².",
+            "POW-8.02/s2": "Key √ ( 230 ) = , with the whole area inside the bracket.",
+            "POW-8.02/s3": "The display shows 15.16575089, so to 2 decimal places the side is 15.17 m."
+          },
+          "round": {
+            "places": 2
+          },
+          "exact": "15.16575089",
+          "dp": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1517,
+              "d": 100
+            },
+            "display": "15.17",
+            "display_sup": "15.17"
+          },
+          "accepted": [
+            "1517/100",
+            "15 17/100",
+            "15.17",
+            "15.170"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 76,
+                "d": 5
+              },
+              "display": "15.2",
+              "dp": 1,
+              "mistakeId": "POW-8.02/m7",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7583,
+                "d": 500
+              },
+              "display": "15.166",
+              "dp": 3,
+              "mistakeId": "POW-8.02/m6",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 230,
+                "d": 1
+              },
+              "display": "230",
+              "mistakeId": "POW-8.02/m2",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.02/q05",
+      "nodeId": "POW-8.02",
+      "band": "standard",
+      "templateId": "POW-8.02/t-std-triple",
+      "kind": "plain",
+      "wording": "Find the root of a sum of squares",
+      "context": null,
+      "params": {
+        "a": 33,
+        "b": 56,
+        "c": 65
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Use a calculator to evaluate √(33^2 + 56^2).",
+          "why": {
+            "POW-8.02/s1": "The sign in front is √, so press the root key, not the x² key.",
+            "POW-8.02/s2": "Both squares go inside the bracket: 33^2 + 56^2 = 4225.",
+            "POW-8.02/s3": "Press = and copy the display: the root of 4225 is 65."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 65,
+              "d": 1
+            },
+            "display": "65",
+            "display_sup": "65"
+          },
+          "accepted": [
+            "65",
+            "65.0",
+            "+65",
+            "65.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3169,
+                "d": 1
+              },
+              "display": "3169",
+              "mistakeId": "POW-8.02/m1",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4225,
+                "d": 1
+              },
+              "display": "4225",
+              "mistakeId": "POW-8.02/m2",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 89,
+                "d": 1
+              },
+              "display": "89",
+              "mistakeId": "POW-8.02/m4",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.02/q06",
+      "nodeId": "POW-8.02",
+      "band": "standard",
+      "templateId": "POW-8.02/t-std-decimal-sum",
+      "kind": "plain",
+      "wording": "Root of a sum with a decimal",
+      "context": null,
+      "params": {
+        "a": 16,
+        "b": 30
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find √(1.6^2 + 3^2) correct to 2 decimal places.",
+          "why": {
+            "POW-8.02/s1": "The sign in front is √, so press the root key, not the x² key.",
+            "POW-8.02/s2": "Both squares go inside the bracket: 1.6^2 + 3^2 = 11.56.",
+            "POW-8.02/s3": "The display shows 3.4, which is exactly 3.4: written to 2 decimal places it is 3.40."
+          },
+          "round": {
+            "places": 2
+          },
+          "exact": "3.4",
+          "dp": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 17,
+              "d": 5
+            },
+            "display": "3.40",
+            "display_sup": "3.40"
+          },
+          "accepted": [
+            "17/5",
+            "3 2/5",
+            "3.4",
+            "3.40"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 173,
+                "d": 50
+              },
+              "display": "3.46",
+              "dp": 2,
+              "mistakeId": "POW-8.02/m5",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 23,
+                "d": 5
+              },
+              "display": "4.6",
+              "mistakeId": "POW-8.02/m4",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 53,
+                "d": 5
+              },
+              "display": "10.6",
+              "mistakeId": "POW-8.02/m1",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.02/q07",
+      "nodeId": "POW-8.02",
+      "band": "standard",
+      "templateId": "POW-8.02/t-std-root-round",
+      "kind": "plain",
+      "wording": "Find a root to two decimal places",
+      "context": null,
+      "params": {
+        "n": 498
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Use a calculator to find √498 correct to 2 decimal places.",
+          "why": {
+            "POW-8.02/s1": "The sign is √, so press the root key: the answer is smaller than the number under it.",
+            "POW-8.02/s2": "Key √ ( 498 ) = , with the whole of 498 inside the bracket and nothing left outside.",
+            "POW-8.02/s3": "The display shows 22.3159136: the digit just after the 2 decimal places is 5, so the answer is 22.32."
+          },
+          "round": {
+            "places": 2
+          },
+          "exact": "22.3159136",
+          "dp": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 558,
+              "d": 25
+            },
+            "display": "22.32",
+            "display_sup": "22.32"
+          },
+          "accepted": [
+            "558/25",
+            "22 8/25",
+            "22.32",
+            "22.320"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 498,
+                "d": 1
+              },
+              "display": "498",
+              "mistakeId": "POW-8.02/m2",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5579,
+                "d": 250
+              },
+              "display": "22.316",
+              "dp": 3,
+              "mistakeId": "POW-8.02/m6",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 223,
+                "d": 10
+              },
+              "display": "22.3",
+              "dp": 1,
+              "mistakeId": "POW-8.02/m7",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.02/q08",
+      "nodeId": "POW-8.02",
+      "band": "standard",
+      "templateId": "POW-8.02/t-std-diagonal-word",
+      "kind": "word",
+      "wording": "Diagonal of a football pitch",
+      "context": "pitch-diagonal",
+      "params": {
+        "L": 104,
+        "W": 63
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a rectangular football pitch is 104 m long and 63 m wide. A player runs from one corner to the opposite corner. Use a calculator to find how far the player runs, in m, correct to 2 decimal places. (Leave out the units when you type.)",
+          "why": {
+            "POW-8.02/s1": "The diagonal is the side of a square holding both squares, so press the root key at the end.",
+            "POW-8.02/s2": "Both squares go inside one bracket: 104^2 + 63^2 = 10816 + 3969 = 14785.",
+            "POW-8.02/s3": "The display shows 121.5935854, so to 2 decimal places the diagonal is 121.59 m."
+          },
+          "round": {
+            "places": 2
+          },
+          "exact": "121.5935854",
+          "dp": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12159,
+              "d": 100
+            },
+            "display": "121.59",
+            "display_sup": "121.59"
+          },
+          "accepted": [
+            "12159/100",
+            "121 59/100",
+            "121.59",
+            "121.590"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 608,
+                "d": 5
+              },
+              "display": "121.6",
+              "dp": 1,
+              "mistakeId": "POW-8.02/m7",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60797,
+                "d": 500
+              },
+              "display": "121.594",
+              "dp": 3,
+              "mistakeId": "POW-8.02/m6",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14785,
+                "d": 1
+              },
+              "display": "14785",
+              "mistakeId": "POW-8.02/m2",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.02/q09",
+      "nodeId": "POW-8.02",
+      "band": "standard",
+      "templateId": "POW-8.02/t-std-square-word",
+      "kind": "word",
+      "wording": "Area of a square tile",
+      "context": "tile-area",
+      "params": {
+        "m": 460,
+        "p": 1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a square tile has sides of 46.0 cm. Use the x² key to find the area of the tile in cm^2. (Leave out the units when you type.)",
+          "why": {
+            "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
+            "POW-8.02/s2": "Key the whole number with its point: 46.0 x² = .",
+            "POW-8.02/s3": "The display shows 2116.00, so the area is 2116.00 cm^2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2116,
+              "d": 1
+            },
+            "display": "2116",
+            "display_sup": "2116"
+          },
+          "accepted": [
+            "2116",
+            "2116.0",
+            "+2116",
+            "2116.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 46,
+                "d": 1
+              },
+              "display": "46",
+              "mistakeId": "POW-8.02/m8",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 92,
+                "d": 1
+              },
+              "display": "92",
+              "mistakeId": "POW-8.02/m13",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 211600,
+                "d": 1
+              },
+              "display": "211600",
+              "mistakeId": "POW-8.02/m14",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-8.02/q10",
+      "nodeId": "POW-8.02",
+      "band": "exam",
+      "templateId": "POW-8.02/t-exam-field-side",
+      "kind": "word",
+      "wording": "Two square fields compared",
+      "context": "two-fields",
+      "params": {
+        "n": 73,
+        "b": 128
+      },
+      "stem": "Imagine a square field has an area of 73 m^2. A second square field has sides of 12.8 m.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the length of a side of the first field in m, correct to 1 decimal place. (Leave out the units when you type.)",
+          "marks": 2,
+          "why": {
+            "POW-8.02/s1": "The area of a square is side × side, so going back from area to side is one root, not a square.",
+            "POW-8.02/s2": "Key √ ( 73 ) = , with the whole of 73 inside the bracket and nothing left outside.",
+            "POW-8.02/s3": "The display shows 8.544003745: the digit just after the 1 decimal place is 4, so the answer is 8.5."
+          },
+          "round": {
+            "places": 1
+          },
+          "exact": "8.544003745",
+          "dp": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 17,
+              "d": 2
+            },
+            "display": "8.5",
+            "display_sup": "8.5"
+          },
+          "accepted": [
+            "17/2",
+            "8 1/2",
+            "8.5",
+            "8.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 427,
+                "d": 50
+              },
+              "display": "8.54",
+              "dp": 2,
+              "mistakeId": "POW-8.02/m6",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "dp": 0,
+              "mistakeId": "POW-8.02/m7",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 73,
+                "d": 1
+              },
+              "display": "73",
+              "mistakeId": "POW-8.02/m2",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "Find the area of the second field in m^2. (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-8.02/s1": "The area of a square is side × side, so press the x² key and the answer is bigger than the side.",
+            "POW-8.02/s2": "Key the whole side with its point: 12.8 x² = .",
+            "POW-8.02/s3": "The display shows 163.84, so the area is 163.84 m^2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4096,
+              "d": 25
+            },
+            "display": "163.84",
+            "display_sup": "163.84"
+          },
+          "accepted": [
+            "4096/25",
+            "163 21/25",
+            "163.84",
+            "163.840"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 64,
+                "d": 5
+              },
+              "display": "12.8",
+              "mistakeId": "POW-8.02/m8",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 128,
+                "d": 5
+              },
+              "display": "25.6",
+              "mistakeId": "POW-8.02/m13",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16384,
+                "d": 1
+              },
+              "display": "16384",
+              "mistakeId": "POW-8.02/m14",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s2"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "How many metres longer is the side of the second field than the side of the first field? (Leave out the units when you type.)",
+          "marks": 1,
+          "why": {
+            "POW-8.02/s1": "\"How much longer\" compares two lengths, so it is the longer side take away the shorter side.",
+            "POW-8.02/s2": "Use the side you wrote down in the first part, 8.5 m, and not the whole display.",
+            "POW-8.02/s3": "12.8 − 8.5 = 4.3 m."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 43,
+              "d": 10
+            },
+            "display": "4.3",
+            "display_sup": "4.3"
+          },
+          "accepted": [
+            "43/10",
+            "4 3/10",
+            "4.3",
+            "4.30"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 213,
+                "d": 10
+              },
+              "display": "21.3",
+              "mistakeId": "POW-8.02/m11",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 213,
+                "d": 50
+              },
+              "display": "4.26",
+              "dp": 2,
+              "mistakeId": "POW-8.02/m12",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-8.02/q11",
+      "nodeId": "POW-8.02",
+      "band": "exam",
+      "templateId": "POW-8.02/t-exam-scaled-roots",
+      "kind": "plain",
+      "wording": "Three roots, one triple",
+      "context": null,
+      "params": {
+        "s": 1,
+        "tri": [
+          7,
+          24,
+          25
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out √(5^2 + 12^2).",
+          "marks": 1,
+          "why": {
+            "POW-8.02/s1": "The sign in front is √, so press the root key, not the x² key.",
+            "POW-8.02/s2": "Both squares go inside the bracket: 5^2 + 12^2 = 169.",
+            "POW-8.02/s3": "Press = and copy the display: the root of 169 is 13."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 13,
+              "d": 1
+            },
+            "display": "13",
+            "display_sup": "13"
+          },
+          "accepted": [
+            "13",
+            "13.0",
+            "+13",
+            "13.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 149,
+                "d": 1
+              },
+              "display": "149",
+              "mistakeId": "POW-8.02/m1",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 1
+              },
+              "display": "17",
+              "mistakeId": "POW-8.02/m4",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 28561,
+                "d": 1
+              },
+              "display": "28561",
+              "mistakeId": "POW-8.02/m3",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "Work out √(7^2 + 24^2).",
+          "marks": 1,
+          "why": {
+            "POW-8.02/s1": "The sign in front is √, so press the root key, not the x² key.",
+            "POW-8.02/s2": "Both squares go inside the bracket: 7^2 + 24^2 = 625.",
+            "POW-8.02/s3": "Press = and copy the display: the root of 625 is 25."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 1
+            },
+            "display": "25",
+            "display_sup": "25"
+          },
+          "accepted": [
+            "25",
+            "25.0",
+            "+25",
+            "25.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 583,
+                "d": 1
+              },
+              "display": "583",
+              "mistakeId": "POW-8.02/m1",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 31,
+                "d": 1
+              },
+              "display": "31",
+              "mistakeId": "POW-8.02/m4",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 625,
+                "d": 1
+              },
+              "display": "625",
+              "mistakeId": "POW-8.02/m2",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "Work out √(0.7^2 + 2.4^2).",
+          "marks": 2,
+          "why": {
+            "POW-8.02/s1": "Press the root key once, at the end, and let it cover the whole bracket.",
+            "POW-8.02/s2": "0.7^2 + 2.4^2 = 0.49 + 5.76 = 6.25.",
+            "POW-8.02/s3": "√6.25 = 2.5 exactly: it is the 8, 15, 17 triangle with the point moved one place in."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 2
+            },
+            "display": "2.5",
+            "display_sup": "2.5"
+          },
+          "accepted": [
+            "5/2",
+            "2 1/2",
+            "2.5",
+            "2.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "POW-8.02/m14",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 323,
+                "d": 50
+              },
+              "display": "6.46",
+              "mistakeId": "POW-8.02/m1",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 31,
+                "d": 10
+              },
+              "display": "3.1",
+              "mistakeId": "POW-8.02/m4",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-8.02/q12",
+      "nodeId": "POW-8.02",
+      "band": "exam",
+      "templateId": "POW-8.02/t-exam-plot-fence",
+      "kind": "word",
+      "wording": "Fencing a square plot",
+      "context": "plot-fence",
+      "params": {
+        "n": 189,
+        "c": 300
+      },
+      "stem": "Imagine a square plot has an area of 189 m^2. A fence costs KSh 300 for each metre.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the length of one side of the plot in m, correct to 2 decimal places. (Leave out the units when you type.)",
+          "marks": 2,
+          "why": {
+            "POW-8.02/s1": "Going from the area of a square back to its side is one root, so keep the whole area inside the bracket.",
+            "POW-8.02/s2": "Key √ ( 189 ) = , with the whole of 189 inside the bracket and nothing left outside.",
+            "POW-8.02/s3": "The display shows 13.74772708: the digit just after the 2 decimal places is 7, so the answer is 13.75."
+          },
+          "round": {
+            "places": 2
+          },
+          "exact": "13.74772708",
+          "dp": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 55,
+              "d": 4
+            },
+            "display": "13.75",
+            "display_sup": "13.75"
+          },
+          "accepted": [
+            "55/4",
+            "13 3/4",
+            "13.75",
+            "13.750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3437,
+                "d": 250
+              },
+              "display": "13.748",
+              "dp": 3,
+              "mistakeId": "POW-8.02/m6",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 137,
+                "d": 10
+              },
+              "display": "13.7",
+              "dp": 1,
+              "mistakeId": "POW-8.02/m7",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 189,
+                "d": 1
+              },
+              "display": "189",
+              "mistakeId": "POW-8.02/m2",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "Find the distance right round the plot in m. (Leave out the units when you type.)",
+          "marks": 2,
+          "why": {
+            "POW-8.02/s1": "A square has four equal sides, so the distance right round is 4 × side.",
+            "POW-8.02/s2": "Use the side you wrote down, 13.75 m, and not the whole display.",
+            "POW-8.02/s3": "4 × 13.75 = 55.00 m."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 55,
+              "d": 1
+            },
+            "display": "55",
+            "display_sup": "55"
+          },
+          "accepted": [
+            "55",
+            "55.0",
+            "+55",
+            "55.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 55,
+                "d": 4
+              },
+              "display": "13.75",
+              "dp": 2,
+              "mistakeId": "POW-8.02/m9",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 189,
+                "d": 1
+              },
+              "display": "189",
+              "mistakeId": "POW-8.02/m10",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5499,
+                "d": 100
+              },
+              "display": "54.99",
+              "dp": 2,
+              "mistakeId": "POW-8.02/m12",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s3"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "Find the cost of the fence, in KSh.",
+          "marks": 2,
+          "why": {
+            "POW-8.02/s1": "Cost is the distance right round times the cost of each metre.",
+            "POW-8.02/s2": "Use the 55.00 m from the last part, not the whole display.",
+            "POW-8.02/s3": "55.00 × 300 = 16500 KSh."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 16500,
+              "d": 1
+            },
+            "display": "16500",
+            "display_sup": "16500"
+          },
+          "accepted": [
+            "16500",
+            "16500.0",
+            "+16500",
+            "16500.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4125,
+                "d": 1
+              },
+              "display": "4125",
+              "mistakeId": "POW-8.02/m9",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 56700,
+                "d": 1
+              },
+              "display": "56700",
+              "mistakeId": "POW-8.02/m10",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1649727,
+                "d": 100
+              },
+              "display": "16497.27",
+              "dp": 2,
+              "mistakeId": "POW-8.02/m12",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 6
+    },
+    {
+      "id": "POW-8.02/q13",
+      "nodeId": "POW-8.02",
+      "band": "exam",
+      "templateId": "POW-8.02/t-exam-ladder",
+      "kind": "word",
+      "wording": "A ladder against a wall",
+      "context": "ladder-wall",
+      "params": {
+        "L": 66,
+        "F": 26
+      },
+      "stem": "Imagine a ladder is 6.6 m long. Its foot stands 2.6 m out from the bottom of a wall.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find how far up the wall the ladder reaches, in m, correct to 2 decimal places. (Leave out the units when you type.)",
+          "marks": 2,
+          "why": {
+            "POW-8.02/s1": "The ladder is the side of a square, and the two squares are subtracted: one root covers the difference.",
+            "POW-8.02/s2": "Inside the bracket: 6.6^2 − 2.6^2 = 43.56 − 6.76 = 36.80.",
+            "POW-8.02/s3": "The display shows 6.066300355, so the ladder reaches 6.07 m up the wall."
+          },
+          "round": {
+            "places": 2
+          },
+          "exact": "6.066300355",
+          "dp": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 607,
+              "d": 100
+            },
+            "display": "6.07",
+            "display_sup": "6.07"
+          },
+          "accepted": [
+            "607/100",
+            "6 7/100",
+            "6.07",
+            "6.070"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3033,
+                "d": 500
+              },
+              "display": "6.066",
+              "dp": 3,
+              "mistakeId": "POW-8.02/m6",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 61,
+                "d": 10
+              },
+              "display": "6.1",
+              "dp": 1,
+              "mistakeId": "POW-8.02/m7",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-8.02/m4",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s2"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "The foot of the ladder is pulled 0.5 m closer to the wall. Find how far up the wall the ladder now reaches, in m, correct to 2 decimal places. (Leave out the units when you type.)",
+          "marks": 2,
+          "why": {
+            "POW-8.02/s1": "The ladder length has not changed, so start again with the new distance from the wall and one root over the difference.",
+            "POW-8.02/s2": "6.6^2 − 2.1^2 = 43.56 − 4.41 = 39.15.",
+            "POW-8.02/s3": "The display shows 6.256996084, so the ladder now reaches 6.26 m up the wall."
+          },
+          "round": {
+            "places": 2
+          },
+          "exact": "6.256996084",
+          "dp": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 313,
+              "d": 50
+            },
+            "display": "6.26",
+            "display_sup": "6.26"
+          },
+          "accepted": [
+            "313/50",
+            "6 13/50",
+            "6.26",
+            "6.260"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6257,
+                "d": 1000
+              },
+              "display": "6.257",
+              "dp": 3,
+              "mistakeId": "POW-8.02/m6",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 63,
+                "d": 10
+              },
+              "display": "6.3",
+              "dp": 1,
+              "mistakeId": "POW-8.02/m7",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 783,
+                "d": 20
+              },
+              "display": "39.15",
+              "mistakeId": "POW-8.02/m2",
+              "reveals": [
+                "POW-7.04"
+              ],
+              "failingStep": "POW-8.02/s1"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "How much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+          "marks": 2,
+          "why": {
+            "POW-8.02/s1": "Both heights were already rounded, so the difference is the new height take away the old one.",
+            "POW-8.02/s2": "Use the two answers you wrote down: 6.26 m and 6.07 m.",
+            "POW-8.02/s3": "6.26 − 6.07 = 0.19 m."
+          },
+          "dp": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 19,
+              "d": 100
+            },
+            "display": "0.19",
+            "display_sup": "0.19"
+          },
+          "accepted": [
+            "19/100",
+            "0.19",
+            "0.190"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1233,
+                "d": 100
+              },
+              "display": "12.33",
+              "mistakeId": "POW-8.02/m11",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "0.5",
+              "mistakeId": "POW-8.02/m15",
+              "reveals": [
+                "POW-8.02"
+              ],
+              "failingStep": "POW-8.02/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 6
+    }
+  ]
+}

@@ -3,12 +3,12 @@ Family: Fractions (FRAC) · Level 7.06 · Hard prerequisites: FRAC-7.05 (multipl
 **Why this node:** mixed numbers must be turned into improper fractions before multiplying. The famous wrong answer multiplies the wholes and the fractions separately, which works for adding but not for multiplying. It feeds dividing mixed numbers (7.11) and reciprocals of mixed numbers (8.01).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-7.06/s1 | Change each mixed number to an improper fraction (whole × bottom + top, over the bottom) | ROOT-mixed-numbers-to-improper-fractions |
-| FRAC-7.06/s2 | Multiply the tops and multiply the bottoms (cancel first if you can) | FRAC-7.05 |
-| FRAC-7.06/s3 | Simplify | ROOT-fractions-simplify-fractions |
-| FRAC-7.06/s4 | Write the answer as a mixed number and sense-check it | ROOT-mixed-numbers-to-improper-fractions |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-7.06/s1 | Change each mixed number to an improper fraction (whole × bottom + top, over the bottom) | ROOT-mixed-numbers-to-improper-fractions | You changed each mixed number to an improper fraction before multiplying. |
+| FRAC-7.06/s2 | Multiply the tops and multiply the bottoms (cancel first if you can) | FRAC-7.05 | You multiplied the tops together and the bottoms together. |
+| FRAC-7.06/s3 | Simplify | ROOT-fractions-simplify-fractions | You simplified the answer by cancelling common factors. |
+| FRAC-7.06/s4 | Write the answer as a mixed number and sense-check it | ROOT-mixed-numbers-to-improper-fractions | You wrote the answer as a mixed number and sense-checked its size. |
 
 ## I do
 **Example A (plain): 1 1/2 × 2 1/3**

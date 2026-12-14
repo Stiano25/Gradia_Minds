@@ -27,7 +27,7 @@
       "did": "took the lowest powers or only the common primes (the GCD)",
       "step": "WHL-7.15/s3",
       "reveals": [
-        "WHL-7.14"
+        "WHL-7.15"
       ],
       "feedback": "An LCM must be a multiple of both numbers. Is your answer a multiple of the bigger one?"
     },
@@ -55,7 +55,7 @@
       "did": "slipped in the final multiplication",
       "step": "WHL-7.15/s4",
       "reveals": [
-        "ROOT-multiplication-facts"
+        "WHL-7.15"
       ],
       "feedback": "Recheck the multiplication of the kept powers."
     }
@@ -119,7 +119,7 @@
               "display": "2",
               "mistakeId": "WHL-7.15/m2",
               "reveals": [
-                "WHL-7.14"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s3"
             },
@@ -291,7 +291,7 @@
               "display": "3 × 5",
               "mistakeId": "WHL-7.15/m2",
               "reveals": [
-                "WHL-7.14"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s3"
             },
@@ -371,7 +371,7 @@
               "display": "5",
               "mistakeId": "WHL-7.15/m2",
               "reveals": [
-                "WHL-7.14"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s3"
             },
@@ -450,7 +450,7 @@
               "display": "4",
               "mistakeId": "WHL-7.15/m2",
               "reveals": [
-                "WHL-7.14"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s3"
             },
@@ -463,7 +463,7 @@
               "display": "320",
               "mistakeId": "WHL-7.15/m5",
               "reveals": [
-                "ROOT-multiplication-facts"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s4"
             }
@@ -545,7 +545,7 @@
               "display": "312",
               "mistakeId": "WHL-7.15/m5",
               "reveals": [
-                "ROOT-multiplication-facts"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s4"
             }
@@ -697,7 +697,7 @@
               "display": "2",
               "mistakeId": "WHL-7.15/m2",
               "reveals": [
-                "WHL-7.14"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s3"
             },
@@ -789,7 +789,7 @@
               "display": "224",
               "mistakeId": "WHL-7.15/m5",
               "reveals": [
-                "ROOT-multiplication-facts"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s4"
             }
@@ -998,7 +998,7 @@
               "display": "6",
               "mistakeId": "WHL-7.15/m2",
               "reveals": [
-                "WHL-7.14"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s3"
             },
@@ -1090,7 +1090,7 @@
               "display": "2 × 3",
               "mistakeId": "WHL-7.15/m2",
               "reveals": [
-                "WHL-7.14"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s3"
             },
@@ -1176,7 +1176,7 @@
               "display": "6",
               "mistakeId": "WHL-7.15/m2",
               "reveals": [
-                "WHL-7.14"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s3"
             },
@@ -1258,7 +1258,7 @@
               "display": "2",
               "mistakeId": "WHL-7.15/m2",
               "reveals": [
-                "WHL-7.14"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s3"
             },
@@ -1271,7 +1271,7 @@
               "display": "72",
               "mistakeId": "WHL-7.15/m5",
               "reveals": [
-                "ROOT-multiplication-facts"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s4"
             }
@@ -1319,7 +1319,7 @@
               "display": "6",
               "mistakeId": "WHL-7.15/m2",
               "reveals": [
-                "WHL-7.14"
+                "WHL-7.15"
               ],
               "failingStep": "WHL-7.15/s3"
             },

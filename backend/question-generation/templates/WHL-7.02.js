@@ -49,11 +49,19 @@ const wrong = (Mg, Th, R) => ({
   4: dd(4, Mg * 1e6 + Th * 1e3 + R * 10),
 });
 
+// Number-filled why lines, written from the same groups the question was built from.
+const splitLine = (V, Mg, Th, R) => `You split ${fmt(V)} into groups of three from the right: ${Mg} | ${pad3(Th)} | ${pad3(R)}.`;
+
 // words -> numerals
 function numeralsPart(Mg, Th, R, prompt, extra = {}, order = [1, 2, 3, 4]) {
   const A = Mg * 1e6 + Th * 1e3 + R;
   const cands = order.map((k) => wrong(Mg, Th, R)[k]);
-  return { ...extra, prompt, answer: rat(A), check: rat(Number(pad3(Mg) + pad3(Th) + pad3(R))), distractors: take(rat(A), cands) };
+  const why = {
+    [S(1)]: `You kept the thousand separate: ${words(Th)} thousand is ${fmt(Th * 1e3)}.`,
+    [S(2)]: `You wrote every group with three digits: ${Mg} | ${pad3(Th)} | ${pad3(R)}.`,
+    [S(3)]: `You joined the three groups in order: ${fmt(A)}.`,
+  };
+  return { ...extra, prompt, answer: rat(A), check: rat(Number(pad3(Mg) + pad3(Th) + pad3(R))), why, distractors: take(rat(A), cands) };
 }
 
 // numeral -> one of its three groups (which = 'mg' | 'th' | 'rest')
@@ -62,15 +70,29 @@ function groupPart(Mg, Th, R, which, prompt, extra = {}) {
   const A = which === 'mg' ? Mg : which === 'th' ? Th : R;
   const check = which === 'mg' ? Math.floor(N / 1e6) : which === 'th' ? Math.floor(N / 1e3) % 1e3 : N % 1e3;
   const cands = [dd(1, Mg), dd(2, Th * 10), dd(3, R), dd(4, R * 10)];
-  return { ...extra, prompt, answer: rat(A), check: rat(check), distractors: take(rat(A), cands) };
+  const read = which === 'mg'
+    ? `You read the first group on the left: the millions group of ${fmt(N)} is ${Mg}.`
+    : which === 'th'
+      ? `You read the middle three digits: the thousands group of ${fmt(N)} is ${pad3(Th)}.`
+      : `You read the last three digits: the rest group of ${fmt(N)} is ${pad3(R)}.`;
+  const why = {
+    [S(1)]: splitLine(N, Mg, Th, R),
+    [S(2)]: read,
+    [S(3)]: `You wrote that group on its own: ${which === 'mg' ? Mg : pad3(A)}.`,
+  };
+  return { ...extra, prompt, answer: rat(A), check: rat(check), why, distractors: take(rat(A), cands) };
 }
 
 // a number this many more (delta is a power of ten)
 function shiftPart(N, delta, prompt, extra = {}) {
   const A = N + delta;
+  const why = {
+    [S(1)]: `You kept the groups in place and added ${fmt(delta)}: ${fmt(A)}.`,
+    [S(2)]: `You added ${fmt(delta)} to ${fmt(N)}: ${fmt(A)}.`,
+  };
   return {
     ...extra, prompt,
-    answer: rat(A), check: rat(N + delta),
+    answer: rat(A), check: rat(N + delta), why,
     distractors: take(rat(A), [dd(1, N), dd(3, N + delta / 10), dd(2, N + delta * 10)]),
   };
 }
@@ -169,6 +191,10 @@ export default {
               label: '(c)', marks: 1,
               prompt: 'Hence find the sum of your two answers.',
               answer: rat(sum), check: rat(Mg + Th),
+              why: {
+                [S(1)]: `You kept the two groups apart and added them: ${Mg} + ${Th} = ${sum}.`,
+                [S(2)]: `You added the two groups: ${Mg} + ${Th} = ${sum}.`,
+              },
               distractors: take(rat(sum), [dd(1, Mg), dd(2, Th * 10), dd(3, Th)]),
             },
           ],

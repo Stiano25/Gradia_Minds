@@ -1,0 +1,1284 @@
+{
+  "nodeId": "WHL-7.10",
+  "seed": 3986930329,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "WHL-7.10/s1",
+    "WHL-7.10/s2",
+    "WHL-7.10/s3",
+    "WHL-7.10/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "WHL-7.10/m1",
+      "did": "saw the last two digits pass the test for 4 and stopped, so called the number divisible by 8",
+      "step": "WHL-7.10/s3",
+      "reveals": [
+        "WHL-7.10"
+      ],
+      "feedback": "Passing the test for 4 is not enough for 8. Test the last three digits against the 8 times table."
+    },
+    {
+      "id": "WHL-7.10/m2",
+      "did": "only checked that the number was even, using the test for 2",
+      "step": "WHL-7.10/s2",
+      "reveals": [
+        "WHL-7.10",
+        "WHL-7.08"
+      ],
+      "feedback": "Even numbers only divide by 2. For 4 the last two digits must divide by 4."
+    },
+    {
+      "id": "WHL-7.10/m3",
+      "did": "put the digit 4 because the question was about the test for 4",
+      "step": "WHL-7.10/s3",
+      "reveals": [
+        "WHL-7.10"
+      ],
+      "feedback": "The missing digit comes from the times table you are testing, not from the name of the test."
+    },
+    {
+      "id": "WHL-7.10/m4",
+      "did": "put the digit 8 because the question was about the test for 8",
+      "step": "WHL-7.10/s3",
+      "reveals": [
+        "WHL-7.10"
+      ],
+      "feedback": "The missing digit is whatever makes the last digits divide by 8, not 8 itself."
+    },
+    {
+      "id": "WHL-7.10/m5",
+      "did": "looked only at the last digit",
+      "step": "WHL-7.10/s1",
+      "reveals": [
+        "WHL-7.10",
+        "WHL-7.08"
+      ],
+      "feedback": "For 4 look at the last two digits; for 8 look at the last three. One digit is not enough."
+    },
+    {
+      "id": "WHL-7.10/m6",
+      "did": "cut off the wrong number of digits, taking two for 8 or three for 4",
+      "step": "WHL-7.10/s1",
+      "reveals": [
+        "WHL-7.10"
+      ],
+      "feedback": "Two digits for the test for 4, three digits for the test for 8."
+    },
+    {
+      "id": "WHL-7.10/m7",
+      "did": "used the test for 4 when the question was about 8, or the test for 8 when it was about 4",
+      "step": "WHL-7.10/s4",
+      "reveals": [
+        "WHL-7.10"
+      ],
+      "feedback": "Check which times table the question asks about before you cut any digits off."
+    }
+  ],
+  "questions": [
+    {
+      "id": "WHL-7.10/q01",
+      "nodeId": "WHL-7.10",
+      "band": "easy",
+      "templateId": "WHL-7.10/t-easy-cut4",
+      "kind": "plain",
+      "wording": "Cut the last two digits off",
+      "context": null,
+      "params": {
+        "n": 6418
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the number made by the last two digits of 6,418.",
+          "why": {
+            "WHL-7.10/s1": "You cut off the end: the last two digits of 6,418 make 18."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 1
+            },
+            "display": "18",
+            "display_sup": "18"
+          },
+          "accepted": [
+            "18",
+            "18.0",
+            "+18",
+            "18.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 418,
+                "d": 1
+              },
+              "display": "418",
+              "mistakeId": "WHL-7.10/m6",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.10/q02",
+      "nodeId": "WHL-7.10",
+      "band": "easy",
+      "templateId": "WHL-7.10/t-easy-which4",
+      "kind": "plain",
+      "wording": "Pick the number divisible by 4",
+      "context": null,
+      "params": {
+        "order": [
+          954,
+          942,
+          940
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which of these numbers is divisible by 4: 954, 942, 940?",
+          "why": {
+            "WHL-7.10/s1": "You cut two digits off the end of each number and tested those.",
+            "WHL-7.10/s2": "40 divides by 4, so 940 does too."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 940,
+              "d": 1
+            },
+            "display": "940",
+            "display_sup": "940"
+          },
+          "accepted": [
+            "940",
+            "940.0",
+            "+940",
+            "940.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 954,
+                "d": 1
+              },
+              "display": "954",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 942,
+                "d": 1
+              },
+              "display": "942",
+              "mistakeId": "WHL-7.10/m2",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.10/q03",
+      "nodeId": "WHL-7.10",
+      "band": "easy",
+      "templateId": "WHL-7.10/t-easy-digit4",
+      "kind": "plain",
+      "wording": "Find the missing digit for 4",
+      "context": null,
+      "params": {
+        "mask": [
+          "4",
+          "3",
+          "x"
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The number 43■ is divisible by 4. Write the smallest digit ■ can be.",
+          "why": {
+            "WHL-7.10/s1": "For 4 you only need the last two digits of 43■.",
+            "WHL-7.10/s2": "With ■ = 2 the end of the number is 32, and 32 divides by 4.",
+            "WHL-7.10/s4": "The digit 2 gives 432 = 4 × 108."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.10/m3",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "WHL-7.10/m4",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "WHL-7.10/m1",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.10/q04",
+      "nodeId": "WHL-7.10",
+      "band": "easy",
+      "templateId": "WHL-7.10/t-easy-rem4",
+      "kind": "plain",
+      "wording": "Remainder when divided by 4",
+      "context": null,
+      "params": {
+        "n": 9711
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Without dividing all of 9,711, write the remainder when 9,711 is divided by 4.",
+          "why": {
+            "WHL-7.10/s1": "You cut off the end: 11.",
+            "WHL-7.10/s2": "11 = 4 × 2 + 3, so the remainder is 3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "WHL-7.10/m7",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.10/q05",
+      "nodeId": "WHL-7.10",
+      "band": "standard",
+      "templateId": "WHL-7.10/t-std-cut8",
+      "kind": "plain",
+      "wording": "Cut the last three digits off",
+      "context": null,
+      "params": {
+        "n": 73245
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the number made by the last three digits of 73,245.",
+          "why": {
+            "WHL-7.10/s1": "You cut off the end: the last three digits of 73,245 make 245."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 245,
+              "d": 1
+            },
+            "display": "245",
+            "display_sup": "245"
+          },
+          "accepted": [
+            "245",
+            "245.0",
+            "+245",
+            "245.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 45,
+                "d": 1
+              },
+              "display": "45",
+              "mistakeId": "WHL-7.10/m6",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.10/q06",
+      "nodeId": "WHL-7.10",
+      "band": "standard",
+      "templateId": "WHL-7.10/t-std-which8",
+      "kind": "plain",
+      "wording": "Pick the number divisible by 8",
+      "context": null,
+      "params": {
+        "order": [
+          7938,
+          7928,
+          7932
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which of these numbers is divisible by 8: 7938, 7928, 7932?",
+          "why": {
+            "WHL-7.10/s1": "You cut three digits off the end of each number and tested those.",
+            "WHL-7.10/s3": "928 divides by 8, so 7,928 does too."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7928,
+              "d": 1
+            },
+            "display": "7928",
+            "display_sup": "7928"
+          },
+          "accepted": [
+            "7928",
+            "7928.0",
+            "+7928",
+            "7928.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7938,
+                "d": 1
+              },
+              "display": "7938",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7932,
+                "d": 1
+              },
+              "display": "7932",
+              "mistakeId": "WHL-7.10/m1",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.10/q07",
+      "nodeId": "WHL-7.10",
+      "band": "standard",
+      "templateId": "WHL-7.10/t-std-digit8",
+      "kind": "plain",
+      "wording": "Find the missing digit for 8",
+      "context": null,
+      "params": {
+        "mask": [
+          "9",
+          "x",
+          "1",
+          "2"
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The number 9■12 is divisible by 8. Write the smallest digit ■ can be.",
+          "why": {
+            "WHL-7.10/s1": "For 8 you only need the last three digits of 9■12.",
+            "WHL-7.10/s3": "With ■ = 1 the end of the number is 112, and 112 divides by 8.",
+            "WHL-7.10/s4": "The digit 1 gives 9,112 = 8 × 1139."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.10/m3",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "WHL-7.10/m4",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.10/q08",
+      "nodeId": "WHL-7.10",
+      "band": "standard",
+      "templateId": "WHL-7.10/t-std-rem8",
+      "kind": "plain",
+      "wording": "Remainder when divided by 8",
+      "context": null,
+      "params": {
+        "n": 60598
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Without dividing all of 60,598, write the remainder when 60,598 is divided by 8.",
+          "why": {
+            "WHL-7.10/s1": "You cut off the end: 598.",
+            "WHL-7.10/s3": "598 = 8 × 74 + 6, so the remainder is 6."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.10/m7",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.10/q09",
+      "nodeId": "WHL-7.10",
+      "band": "standard",
+      "templateId": "WHL-7.10/t-std-rem8-word",
+      "kind": "word",
+      "wording": "Pack the buns in boxes of 8",
+      "context": "boxes",
+      "params": {
+        "n": 79373
+      },
+      "stem": "Imagine a bakery in Thika has 79,373 buns and packs them in full boxes of 8.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many buns will be left over? Write the remainder when the number of buns is divided by 8.",
+          "why": {
+            "WHL-7.10/s1": "You cut off the end: 373.",
+            "WHL-7.10/s3": "373 = 8 × 46 + 5, so the remainder is 5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.10/m7",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.10/q10",
+      "nodeId": "WHL-7.10",
+      "band": "exam",
+      "templateId": "WHL-7.10/t-exam-cut-rem",
+      "kind": "plain",
+      "wording": "Cut the end off, then find remainders",
+      "context": null,
+      "params": {
+        "n": 61229
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the number made by the last three digits of 61,229.",
+          "marks": 1,
+          "why": {
+            "WHL-7.10/s1": "You cut off the end: the last three digits of 61,229 make 229."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 229,
+              "d": 1
+            },
+            "display": "229",
+            "display_sup": "229"
+          },
+          "accepted": [
+            "229",
+            "229.0",
+            "+229",
+            "229.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 29,
+                "d": 1
+              },
+              "display": "29",
+              "mistakeId": "WHL-7.10/m6",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write the remainder when the number is divided by 8.",
+          "marks": 2,
+          "why": {
+            "WHL-7.10/s1": "You cut off the end: 229.",
+            "WHL-7.10/s3": "229 = 8 × 28 + 5, so the remainder is 5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.10/m7",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Write the remainder when the number is divided by 4.",
+          "marks": 2,
+          "why": {
+            "WHL-7.10/s1": "You cut off the end: 29.",
+            "WHL-7.10/s2": "29 = 4 × 7 + 1, so the remainder is 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.10/m7",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    },
+    {
+      "id": "WHL-7.10/q11",
+      "nodeId": "WHL-7.10",
+      "band": "exam",
+      "templateId": "WHL-7.10/t-exam-digit-both",
+      "kind": "plain",
+      "wording": "Missing digit for 4 and for 8",
+      "context": null,
+      "params": {
+        "m4": [
+          "9",
+          "4",
+          "1",
+          "x"
+        ],
+        "m8": [
+          "6",
+          "3",
+          "5",
+          "x"
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "The number 941■ is divisible by 4. Write the smallest digit ■ can be.",
+          "marks": 2,
+          "why": {
+            "WHL-7.10/s1": "For 4 you only need the last two digits of 941■.",
+            "WHL-7.10/s2": "With ■ = 2 the end of the number is 12, and 12 divides by 4.",
+            "WHL-7.10/s4": "The digit 2 gives 9,412 = 4 × 2353."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.10/m3",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "WHL-7.10/m4",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "The number 635■ is divisible by 8. Write the smallest digit ■ can be.",
+          "marks": 2,
+          "why": {
+            "WHL-7.10/s1": "For 8 you only need the last three digits of 635■.",
+            "WHL-7.10/s3": "With ■ = 2 the end of the number is 352, and 352 divides by 8.",
+            "WHL-7.10/s4": "The digit 2 gives 6,352 = 8 × 794."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.10/m3",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "WHL-7.10/m4",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "WHL-7.10/m1",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.10/q12",
+      "nodeId": "WHL-7.10",
+      "band": "exam",
+      "templateId": "WHL-7.10/t-exam-which-rem",
+      "kind": "plain",
+      "wording": "Pick the multiple of 8, then the remainder",
+      "context": null,
+      "params": {
+        "order": [
+          7532,
+          7528,
+          7538
+        ],
+        "n": 7531
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Which of these numbers is divisible by 8: 7532, 7528, 7538?",
+          "marks": 2,
+          "why": {
+            "WHL-7.10/s1": "You cut three digits off the end of each number and tested those.",
+            "WHL-7.10/s3": "528 divides by 8, so 7,528 does too."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7528,
+              "d": 1
+            },
+            "display": "7528",
+            "display_sup": "7528"
+          },
+          "accepted": [
+            "7528",
+            "7528.0",
+            "+7528",
+            "7528.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7532,
+                "d": 1
+              },
+              "display": "7532",
+              "mistakeId": "WHL-7.10/m1",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7538,
+                "d": 1
+              },
+              "display": "7538",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Without dividing all of 7,531, write the remainder when 7,531 is divided by 8.",
+          "marks": 2,
+          "why": {
+            "WHL-7.10/s1": "You cut off the end: 531.",
+            "WHL-7.10/s3": "531 = 8 × 66 + 3, so the remainder is 3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "WHL-7.10/m6",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.10/q13",
+      "nodeId": "WHL-7.10",
+      "band": "exam",
+      "templateId": "WHL-7.10/t-exam-story",
+      "kind": "word",
+      "wording": "Cut the last three digits, then the remainder",
+      "context": "crates",
+      "params": {
+        "n": 72917
+      },
+      "stem": "Imagine a depot in Eldoret stores 72,917 crates and ships them in full loads of 8.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the number made by the last three digits of the number of crates.",
+          "marks": 1,
+          "why": {
+            "WHL-7.10/s1": "You cut off the end: the last three digits of 72,917 make 917."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 917,
+              "d": 1
+            },
+            "display": "917",
+            "display_sup": "917"
+          },
+          "accepted": [
+            "917",
+            "917.0",
+            "+917",
+            "917.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 1
+              },
+              "display": "17",
+              "mistakeId": "WHL-7.10/m6",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to write the remainder when the number of crates is divided by 8.",
+          "marks": 2,
+          "why": {
+            "WHL-7.10/s1": "You cut off the end: 917.",
+            "WHL-7.10/s3": "917 = 8 × 114 + 5, so the remainder is 5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.10/m7",
+              "reveals": [
+                "WHL-7.10"
+              ],
+              "failingStep": "WHL-7.10/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "WHL-7.10/m5",
+              "reveals": [
+                "WHL-7.10",
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.10/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

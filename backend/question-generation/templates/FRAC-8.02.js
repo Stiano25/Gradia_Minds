@@ -118,12 +118,67 @@ function wrongAnswers(terms, ops) {
 }
 const seedOf = (terms) => terms.reduce((s, t) => s + t.w + t.n + t.d, 0);
 
+// Number-filled why lines, written from the same numbers the question was built from.
+const pair = (r) => (r.d === 1 ? `${r.n}` : `${r.n}/${r.d}`); // a rational as it is typed
+const mixedTxt = (r) => (r.d === 1 ? `${r.n}` : `${Math.floor(r.n / r.d)} ${r.n % r.d}/${r.d}`);
+const top = (o) => o.w * o.d + o.n;
+const flipped = (o) => `${o.d}/${top(o)}`;
+// the simplify step: say what actually had to be done to the answer
+const simplifyWhy = (ans) => (ans.d === 1
+  ? `You saw the answer came out as the whole number ${ans.n}.`
+  : ans.n > ans.d
+    ? `You wrote ${ans.n}/${ans.d} as the mixed number ${mixedTxt(ans)}.`
+    : `You checked ${ans.n}/${ans.d} had no common factor left to cancel.`);
+// the four steps of an expression: order, the × or ÷ part, the + or -, then simplify
+function exprWhy(terms, ops, ans) {
+  const v = terms.map(val);
+  if (terms.length === 4) { // a - b (x|/) c + d
+    const P = apply(v[1], ops[1], v[2]);
+    return {
+      [S(1)]: `You did the ${ops[1]} in the middle before the - and the +.`,
+      [S(2)]: `You worked ${show(terms[1])} ${ops[1]} ${show(terms[2])} = ${pair(P)}.`,
+      [S(3)]: `You finished left to right: ${show(terms[0])} - ${pair(P)} + ${show(terms[3])} = ${pair(ans)}.`,
+      [S(4)]: simplifyWhy(ans),
+    };
+  }
+  const [o1, o2] = ops;
+  if (o1 === '+' || o1 === '-') { // a (+|-) b (x|/) c
+    const P = apply(v[1], o2, v[2]);
+    const bothBottoms = P.d !== 1 && !(terms[0].n === 0 && terms[0].d === 1) ? ' on a common bottom' : '';
+    return {
+      [S(1)]: `You did the ${o2} before the ${o1}: × and ÷ go before + and -.`,
+      [S(2)]: `You worked the ${o2} part first: ${show(terms[1])} ${o2} ${show(terms[2])} = ${pair(P)}.`,
+      [S(3)]: o1 === '+'
+        ? `You then added ${show(terms[0])} and ${pair(P)}${bothBottoms}: ${pair(ans)}.`
+        : `You then took ${pair(P)} away from ${show(terms[0])}${bothBottoms}: ${pair(ans)}.`,
+      [S(4)]: simplifyWhy(ans),
+    };
+  }
+  // a (x|/) b (+|-) c
+  const P = apply(v[0], o1, v[1]);
+  return {
+    [S(1)]: `You did the ${o1} before the ${o2}: × and ÷ go before + and -.`,
+    [S(2)]: `You worked the ${o1} part first: ${show(terms[0])} ${o1} ${show(terms[1])} = ${pair(P)}.`,
+    [S(3)]: o2 === '+'
+      ? `You then added ${pair(P)} and ${show(terms[2])}: ${pair(ans)}.`
+      : `You then took ${show(terms[2])} away from ${pair(P)}: ${pair(ans)}.`,
+    [S(4)]: simplifyWhy(ans),
+  };
+}
+// a lone × or ÷: nothing to order, so the line goes on the working step and the simplify step
+const pairWhy = (a, op, b, ans) => ({
+  [S(2)]: op === '×'
+    ? `You multiplied top by top and bottom by bottom: ${show(a)} × ${show(b)} = ${pair(ans)}.`
+    : `You flipped only ${show(b)} to ${flipped(b)} and multiplied: ${pair(ans)}.`,
+  [S(4)]: simplifyWhy(ans),
+});
+
 // one part for a whole expression
 function exprPart(terms, ops, prompt, extra = {}) {
   const ans = answerOf(terms, ops);
   const check = evalText(exprText(terms, ops));
   const cands = wrongAnswers(terms, ops);
-  return { ...extra, prompt, answer: ans, check, distractors: take(ans, rot(cands, seedOf(terms) % cands.length)) };
+  return { ...extra, prompt, answer: ans, check, why: exprWhy(terms, ops, ans), distractors: take(ans, rot(cands, seedOf(terms) % cands.length)) };
 }
 // a lone x or / of two numbers (no order question): wrong = turned into the other sign (no flip) or divided the wrong way round
 function pairPart(a, op, b, prompt, extra = {}) {
@@ -134,7 +189,7 @@ function pairPart(a, op, b, prompt, extra = {}) {
     { value: op === '÷' ? mul(A, B) : div(B, A), mistake: op === '÷' ? M(6) : M(3) },
     { value: div(B, A), mistake: M(3) },
   ];
-  return { ...extra, prompt, answer: ans, check, distractors: take(ans, cands) };
+  return { ...extra, prompt, answer: ans, check, why: pairWhy(a, op, b, ans), distractors: take(ans, cands) };
 }
 
 // pick random operands until a test passes

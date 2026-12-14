@@ -3,12 +3,12 @@ Family: Decimals (DEC) · Level 8.01 · Hard prerequisites: DEC-7.04 (divide a d
 **Why this node:** a fraction is a division, so 3/8 means 3 ÷ 8. The famous wrong answers are "0.38" (top and bottom put either side of a point) and dividing the wrong way round (8 ÷ 3). It feeds recurring decimals (8.02) and probability and right-angle work later.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| DEC-8.01/s1 | Read the fraction as top ÷ bottom (3/8 means 3 ÷ 8) | stay (DEC-8.01) |
-| DEC-8.01/s2 | Divide: write the top as a decimal (3.000), put the point straight up into the answer | DEC-7.04 |
-| DEC-8.01/s3 | Keep dividing, adding zeros, until the remainder is 0 | ROOT-long-division |
-| DEC-8.01/s4 | Sense check: compare with 1/2 (0.5) and with 1 | stay (DEC-8.01) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| DEC-8.01/s1 | Read the fraction as top ÷ bottom (3/8 means 3 ÷ 8) | stay (DEC-8.01) | You read the fraction as top divided by bottom. |
+| DEC-8.01/s2 | Divide: write the top as a decimal (3.000), put the point straight up into the answer | DEC-7.04 | You wrote the top with zeros and put the point straight up. |
+| DEC-8.01/s3 | Keep dividing, adding zeros, until the remainder is 0 | ROOT-long-division | You kept dividing and adding zeros until nothing was left over. |
+| DEC-8.01/s4 | Sense check: compare with 1/2 (0.5) and with 1 | stay (DEC-8.01) | You checked the answer against a half and against one. |
 
 ## I do
 **Example A (plain): Write 3/4 as a decimal.**

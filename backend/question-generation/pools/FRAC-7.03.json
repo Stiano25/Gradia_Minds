@@ -1,0 +1,1362 @@
+{
+  "nodeId": "FRAC-7.03",
+  "seed": 3034380012,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "FRAC-7.03/s1",
+    "FRAC-7.03/s2",
+    "FRAC-7.03/s3",
+    "FRAC-7.03/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "FRAC-7.03/m1",
+      "did": "subtracted the tops and subtracted the bottoms",
+      "step": "FRAC-7.03/s1",
+      "reveals": [
+        "FRAC-7.02"
+      ],
+      "feedback": "4/2 is 2. Is 2 smaller than 5/6? Taking away cannot make it bigger."
+    },
+    {
+      "id": "FRAC-7.03/m2",
+      "did": "found 12 but did not rescale the tops (5 − 1 = 4)",
+      "step": "FRAC-7.03/s2",
+      "reveals": [
+        "FRAC-7.01"
+      ],
+      "feedback": "5/6 is not 5/12. What do you multiply top and bottom of 5/6 by to get twelfths?"
+    },
+    {
+      "id": "FRAC-7.03/m3",
+      "did": "rescaled 5/6 to 10/12 but left 1/4 as 1/12",
+      "step": "FRAC-7.03/s2",
+      "reveals": [
+        "FRAC-7.01"
+      ],
+      "feedback": "Both fractions need the same bottom. What is 1/4 in twelfths?"
+    },
+    {
+      "id": "FRAC-7.03/m4",
+      "did": "added the tops instead of subtracting",
+      "step": "FRAC-7.03/s3",
+      "reveals": [
+        "FRAC-7.03"
+      ],
+      "feedback": "The sign is a minus. 13/12 is more than 5/6. Should taking away give more?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "FRAC-7.03/q01",
+      "nodeId": "FRAC-7.03",
+      "band": "easy",
+      "templateId": "FRAC-7.03/t-easy-same-bottom",
+      "kind": "plain",
+      "wording": "Subtract",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 9,
+          "d": 10
+        },
+        "y": {
+          "w": 0,
+          "n": 7,
+          "d": 10
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Subtract 7/10 from 9/10. Type the answer.",
+          "why": {
+            "FRAC-7.03/s1": "Both bottoms are already 10, so the pieces are the same size.",
+            "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 9/10 and 7/10.",
+            "FRAC-7.03/s3": "You subtracted the tops: 9 - 7 = 2, keeping 10 on the bottom.",
+            "FRAC-7.03/s4": "You simplified 2/10 to 1/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 5
+            },
+            "display": "1/5",
+            "display_sup": "1/5"
+          },
+          "accepted": [
+            "1/5",
+            "0.2",
+            "0.20"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 5
+              },
+              "display": "1 3/5",
+              "mistakeId": "FRAC-7.03/m4",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.03/q02",
+      "nodeId": "FRAC-7.03",
+      "band": "easy",
+      "templateId": "FRAC-7.03/t-easy-one-multiple",
+      "kind": "plain",
+      "wording": "What is ... less than",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 8,
+          "d": 15
+        },
+        "y": {
+          "w": 0,
+          "n": 2,
+          "d": 5
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is 2/5 less than 8/15? Type the answer.",
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 15 and 5 is 15.",
+            "FRAC-7.03/s2": "8/15 already had 15 on the bottom, so you rewrote only 2/5 as 6/15.",
+            "FRAC-7.03/s3": "You subtracted the tops: 8 - 6 = 2, keeping 15 on the bottom.",
+            "FRAC-7.03/s4": "2/15 is already in its simplest form."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 15
+            },
+            "display": "2/15",
+            "display_sup": "2/15"
+          },
+          "accepted": [
+            "2/15"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 5
+              },
+              "display": "3/5",
+              "mistakeId": "FRAC-7.03/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "2/5",
+              "mistakeId": "FRAC-7.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 15
+              },
+              "display": "14/15",
+              "mistakeId": "FRAC-7.03/m4",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.03/q03",
+      "nodeId": "FRAC-7.03",
+      "band": "easy",
+      "templateId": "FRAC-7.03/t-easy-take-away",
+      "kind": "plain",
+      "wording": "Take away",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 5,
+          "d": 12
+        },
+        "y": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Take away 1/4 from 5/12. Type the answer.",
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 12 and 4 is 12.",
+            "FRAC-7.03/s2": "5/12 already had 12 on the bottom, so you rewrote only 1/4 as 3/12.",
+            "FRAC-7.03/s3": "You subtracted the tops: 5 - 3 = 2, keeping 12 on the bottom.",
+            "FRAC-7.03/s4": "You simplified 2/12 to 1/6."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 6
+            },
+            "display": "1/6",
+            "display_sup": "1/6"
+          },
+          "accepted": [
+            "1/6"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.03/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.03/m4",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.03/q04",
+      "nodeId": "FRAC-7.03",
+      "band": "easy",
+      "templateId": "FRAC-7.03/t-easy-cloth-word",
+      "kind": "word",
+      "wording": "How much is left",
+      "context": "cloth-3-4-1",
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        },
+        "y": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": "Imagine a tailor has 3/4 metres of cloth and uses 1/4 metres to sew a shirt.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How much cloth is left? Type the answer in metres.",
+          "why": {
+            "FRAC-7.03/s1": "Both bottoms are already 4, so the pieces are the same size.",
+            "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 3/4 and 1/4.",
+            "FRAC-7.03/s3": "You subtracted the tops: 3 - 1 = 2, keeping 4 on the bottom.",
+            "FRAC-7.03/s4": "You simplified 2/4 to 1/2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 2
+            },
+            "display": "1/2",
+            "display_sup": "1/2"
+          },
+          "accepted": [
+            "1/2",
+            "0.5",
+            "0.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.03/m4",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.03/q05",
+      "nodeId": "FRAC-7.03",
+      "band": "standard",
+      "templateId": "FRAC-7.03/t-std-coprime",
+      "kind": "plain",
+      "wording": "Find the difference between",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 6,
+          "d": 7
+        },
+        "y": {
+          "w": 0,
+          "n": 1,
+          "d": 6
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the difference between 6/7 and 1/6. Type the answer.",
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 7 and 6 is 42.",
+            "FRAC-7.03/s2": "You rewrote 6/7 as 36/42 and 1/6 as 7/42.",
+            "FRAC-7.03/s3": "You subtracted the tops: 36 - 7 = 29, keeping 42 on the bottom.",
+            "FRAC-7.03/s4": "29/42 is already in its simplest form."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 29,
+              "d": 42
+            },
+            "display": "29/42",
+            "display_sup": "29/42"
+          },
+          "accepted": [
+            "29/42"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "FRAC-7.03/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 42
+              },
+              "display": "5/42",
+              "mistakeId": "FRAC-7.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 6
+              },
+              "display": "5/6",
+              "mistakeId": "FRAC-7.03/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.03/q06",
+      "nodeId": "FRAC-7.03",
+      "band": "standard",
+      "templateId": "FRAC-7.03/t-std-lcm-needed",
+      "kind": "plain",
+      "wording": "Subtract",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 8,
+          "d": 9
+        },
+        "y": {
+          "w": 0,
+          "n": 7,
+          "d": 12
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Subtract 7/12 from 8/9. Give your answer in its simplest form.",
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 9 and 12 is 36.",
+            "FRAC-7.03/s2": "You rewrote 8/9 as 32/36 and 7/12 as 21/36.",
+            "FRAC-7.03/s3": "You subtracted the tops: 32 - 21 = 11, keeping 36 on the bottom.",
+            "FRAC-7.03/s4": "11/36 is already in its simplest form."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 11,
+              "d": 36
+            },
+            "display": "11/36",
+            "display_sup": "11/36"
+          },
+          "accepted": [
+            "11/36"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.03/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 36
+              },
+              "display": "1/36",
+              "mistakeId": "FRAC-7.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 36
+              },
+              "display": "25/36",
+              "mistakeId": "FRAC-7.03/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.03/q07",
+      "nodeId": "FRAC-7.03",
+      "band": "standard",
+      "templateId": "FRAC-7.03/t-std-mixed-borrow",
+      "kind": "plain",
+      "wording": "Give the answer as a mixed number",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 3,
+          "n": 1,
+          "d": 2
+        },
+        "y": {
+          "w": 1,
+          "n": 4,
+          "d": 5
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 3 1/2 take away 1 4/5. Give the answer as a mixed number.",
+          "form": "mixed",
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 2 and 5 is 10.",
+            "FRAC-7.03/s2": "You rewrote 3 1/2 as 35/10 and 1 4/5 as 18/10.",
+            "FRAC-7.03/s3": "You subtracted the tops: 35 - 18 = 17, keeping 10 on the bottom.",
+            "FRAC-7.03/s4": "You simplified 17/10 to 1 7/10."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 17,
+              "d": 10
+            },
+            "display": "1 7/10",
+            "display_sup": "1 7/10"
+          },
+          "accepted": [
+            "17/10",
+            "1 7/10",
+            "1.7",
+            "1.70"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.03/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 10
+              },
+              "display": "3/10",
+              "mistakeId": "FRAC-7.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 31,
+                "d": 10
+              },
+              "display": "3 1/10",
+              "mistakeId": "FRAC-7.03/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.03/q08",
+      "nodeId": "FRAC-7.03",
+      "band": "standard",
+      "templateId": "FRAC-7.03/t-std-mixed-minus-fraction",
+      "kind": "plain",
+      "wording": "Take away",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 2,
+          "n": 2,
+          "d": 5
+        },
+        "y": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is 2 2/5 take away 2/3? Type the answer.",
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 5 and 3 is 15.",
+            "FRAC-7.03/s2": "You rewrote 2 2/5 as 36/15 and 2/3 as 10/15.",
+            "FRAC-7.03/s3": "You subtracted the tops: 36 - 10 = 26, keeping 15 on the bottom.",
+            "FRAC-7.03/s4": "You simplified 26/15 to 1 11/15."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 26,
+              "d": 15
+            },
+            "display": "1 11/15",
+            "display_sup": "1 11/15"
+          },
+          "accepted": [
+            "26/15",
+            "1 11/15"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "FRAC-7.03/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 34,
+                "d": 15
+              },
+              "display": "2 4/15",
+              "mistakeId": "FRAC-7.03/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 46,
+                "d": 15
+              },
+              "display": "3 1/15",
+              "mistakeId": "FRAC-7.03/m4",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.03/q09",
+      "nodeId": "FRAC-7.03",
+      "band": "standard",
+      "templateId": "FRAC-7.03/t-std-pizza-word",
+      "kind": "word",
+      "wording": "How much is left",
+      "context": "fuel-56-34",
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 5,
+          "d": 6
+        },
+        "y": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        }
+      },
+      "stem": "Imagine a car's tank is 5/6 full and a trip uses 3/4 of a tank.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How much fuel is left in the tank? Give the answer as a fraction.",
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 6 and 4 is 12.",
+            "FRAC-7.03/s2": "You rewrote 5/6 as 10/12 and 3/4 as 9/12.",
+            "FRAC-7.03/s3": "You subtracted the tops: 10 - 9 = 1, keeping 12 on the bottom.",
+            "FRAC-7.03/s4": "1/12 is already in its simplest form."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 12
+            },
+            "display": "1/12",
+            "display_sup": "1/12"
+          },
+          "accepted": [
+            "1/12"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.03/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "FRAC-7.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 12
+              },
+              "display": "7/12",
+              "mistakeId": "FRAC-7.03/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.03/q10",
+      "nodeId": "FRAC-7.03",
+      "band": "exam",
+      "templateId": "FRAC-7.03/t-exam-tank-word",
+      "kind": "word",
+      "wording": "How much is left",
+      "context": "tank-njeri",
+      "params": {
+        "a": {
+          "w": 6,
+          "n": 1,
+          "d": 4
+        },
+        "b": {
+          "w": 2,
+          "n": 1,
+          "d": 2
+        },
+        "c": {
+          "w": 1,
+          "n": 2,
+          "d": 3
+        }
+      },
+      "stem": "Imagine a tank has 6 1/4 litres of water.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Njeri uses 2 1/2 litres to water the plants. How much water is left? Type the answer in litres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 4 and 2 is 4.",
+            "FRAC-7.03/s2": "6 1/4 already had 4 on the bottom, so you rewrote only 2 1/2 as 10/4.",
+            "FRAC-7.03/s3": "You subtracted the tops: 25 - 10 = 15, keeping 4 on the bottom.",
+            "FRAC-7.03/s4": "You simplified 15/4 to 3 3/4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 4
+            },
+            "display": "3 3/4",
+            "display_sup": "3 3/4"
+          },
+          "accepted": [
+            "15/4",
+            "3 3/4",
+            "3.75",
+            "3.750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "FRAC-7.03/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "FRAC-7.03/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 35,
+                "d": 4
+              },
+              "display": "8 3/4",
+              "mistakeId": "FRAC-7.03/m4",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "She then uses 1 2/3 litres to wash clothes. How much water is left now? Type the answer in litres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 4 and 3 is 12.",
+            "FRAC-7.03/s2": "You rewrote 15/4 as 45/12 and 1 2/3 as 20/12.",
+            "FRAC-7.03/s3": "You subtracted the tops: 45 - 20 = 25, keeping 12 on the bottom.",
+            "FRAC-7.03/s4": "You simplified 25/12 to 2 1/12."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 12
+            },
+            "display": "2 1/12",
+            "display_sup": "2 1/12"
+          },
+          "accepted": [
+            "25/12",
+            "2 1/12"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "FRAC-7.03/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 12
+              },
+              "display": "1 1/12",
+              "mistakeId": "FRAC-7.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 43,
+                "d": 12
+              },
+              "display": "3 7/12",
+              "mistakeId": "FRAC-7.03/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.03/q11",
+      "nodeId": "FRAC-7.03",
+      "band": "exam",
+      "templateId": "FRAC-7.03/t-exam-rover-word",
+      "kind": "word",
+      "wording": "How much is left",
+      "context": "rover-drive-3/5-1/3",
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 3,
+          "d": 5
+        },
+        "y": {
+          "w": 0,
+          "n": 1,
+          "d": 3
+        },
+        "z": {
+          "w": 0,
+          "n": 1,
+          "d": 6
+        }
+      },
+      "stem": "Imagine a rover's battery is 3/5 full and a climb uses 1/3 of the battery.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How much of the battery is left after the climb? Give the answer as a fraction.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 5 and 3 is 15.",
+            "FRAC-7.03/s2": "You rewrote 3/5 as 9/15 and 1/3 as 5/15.",
+            "FRAC-7.03/s3": "You subtracted the tops: 9 - 5 = 4, keeping 15 on the bottom.",
+            "FRAC-7.03/s4": "4/15 is already in its simplest form."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 15
+            },
+            "display": "4/15",
+            "display_sup": "4/15"
+          },
+          "accepted": [
+            "4/15"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.03/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 15
+              },
+              "display": "2/15",
+              "mistakeId": "FRAC-7.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 15
+              },
+              "display": "8/15",
+              "mistakeId": "FRAC-7.03/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "The rover then uses another 1/6 of the battery. How much is left now?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 15 and 6 is 30.",
+            "FRAC-7.03/s2": "You rewrote 4/15 as 8/30 and 1/6 as 5/30.",
+            "FRAC-7.03/s3": "You subtracted the tops: 8 - 5 = 3, keeping 30 on the bottom.",
+            "FRAC-7.03/s4": "You simplified 3/30 to 1/10."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 10
+            },
+            "display": "1/10",
+            "display_sup": "1/10"
+          },
+          "accepted": [
+            "1/10",
+            "0.1",
+            "0.10"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.03/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 30
+              },
+              "display": "7/30",
+              "mistakeId": "FRAC-7.03/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 30
+              },
+              "display": "13/30",
+              "mistakeId": "FRAC-7.03/m4",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.03/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.03/q12",
+      "nodeId": "FRAC-7.03",
+      "band": "exam",
+      "templateId": "FRAC-7.03/t-exam-mixed-borrow",
+      "kind": "plain",
+      "wording": "Give the answer as a mixed number",
+      "context": null,
+      "params": {
+        "a": {
+          "w": 3,
+          "n": 1,
+          "d": 4
+        },
+        "b": {
+          "w": 1,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 3 1/4 take away 1 1/2. Borrow a whole if you need to.",
+          "marks": 3,
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 4 and 2 is 4.",
+            "FRAC-7.03/s2": "3 1/4 already had 4 on the bottom, so you rewrote only 1 1/2 as 6/4.",
+            "FRAC-7.03/s3": "You subtracted the tops: 13 - 6 = 7, keeping 4 on the bottom.",
+            "FRAC-7.03/s4": "You simplified 7/4 to 1 3/4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 4
+            },
+            "display": "1 3/4",
+            "display_sup": "1 3/4"
+          },
+          "accepted": [
+            "7/4",
+            "1 3/4",
+            "1.75",
+            "1.750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "FRAC-7.03/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "FRAC-7.03/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 4
+              },
+              "display": "4 3/4",
+              "mistakeId": "FRAC-7.03/m4",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.03/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "FRAC-7.03/q13",
+      "nodeId": "FRAC-7.03",
+      "band": "exam",
+      "templateId": "FRAC-7.03/t-exam-check-back",
+      "kind": "plain",
+      "wording": "Subtract",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 5,
+          "d": 6
+        },
+        "y": {
+          "w": 0,
+          "n": 5,
+          "d": 7
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out 5/6 minus 5/7. Give your answer in its simplest form.",
+          "marks": 1,
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 6 and 7 is 42.",
+            "FRAC-7.03/s2": "You rewrote 5/6 as 35/42 and 5/7 as 30/42.",
+            "FRAC-7.03/s3": "You subtracted the tops: 35 - 30 = 5, keeping 42 on the bottom.",
+            "FRAC-7.03/s4": "5/42 is already in its simplest form."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 42
+            },
+            "display": "5/42",
+            "display_sup": "5/42"
+          },
+          "accepted": [
+            "5/42"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 7
+              },
+              "display": "5/7",
+              "mistakeId": "FRAC-7.03/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 65,
+                "d": 42
+              },
+              "display": "1 23/42",
+              "mistakeId": "FRAC-7.03/m4",
+              "reveals": [
+                "FRAC-7.03"
+              ],
+              "failingStep": "FRAC-7.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Add your answer to (a) to 5/7. Type the total.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.03/s1": "The common denominator of 42 and 7 is 42.",
+            "FRAC-7.03/s2": "You rewrote both over 42ths: 5/42 and 30/42.",
+            "FRAC-7.03/s3": "You added the tops: 5 + 30 = 35, keeping 42 on the bottom.",
+            "FRAC-7.03/s4": "You simplified 35/42 to 5/6 — back to the amount you started with."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 6
+            },
+            "display": "5/6",
+            "display_sup": "5/6"
+          },
+          "accepted": [
+            "5/6"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 21
+              },
+              "display": "5/21",
+              "mistakeId": "FRAC-7.03/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 215,
+                "d": 42
+              },
+              "display": "5 5/42",
+              "mistakeId": "FRAC-7.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.03/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

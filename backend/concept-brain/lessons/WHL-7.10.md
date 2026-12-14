@@ -3,12 +3,12 @@ Family: Whole numbers and factors (WHL) · Level 7.10 · Hard prerequisites: WHL
 **Why this node:** for 4 look at the last two digits, for 8 look at the last three. The famous wrong answer is "124 is divisible by 8 because it is divisible by 4". Passing the test for 4 does not mean passing the test for 8. It feeds the test for 6 and prime factorisation.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| WHL-7.10/s1 | Cut off the end of the number: the last two digits for 4, the last three digits for 8. | WHL-7.01 |
-| WHL-7.10/s2 | Test for 4: is the number from the last two digits in the 4 table? (halve it twice) | WHL-7.08 |
-| WHL-7.10/s3 | Test for 8: is the number from the last three digits in the 8 table? (halve it three times) | stay (WHL-7.10) |
-| WHL-7.10/s4 | Give the verdict for each. Divisible by 8 means divisible by 4, but divisible by 4 does not mean divisible by 8. | stay (WHL-7.10) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| WHL-7.10/s1 | Cut off the end of the number: the last two digits for 4, the last three digits for 8. | WHL-7.01 | You cut off the last two or three digits. |
+| WHL-7.10/s2 | Test for 4: is the number from the last two digits in the 4 table? (halve it twice) | WHL-7.08 | You halved twice to test the last two digits for 4. |
+| WHL-7.10/s3 | Test for 8: is the number from the last three digits in the 8 table? (halve it three times) | stay (WHL-7.10) | You halved three times to test the last three digits for 8. |
+| WHL-7.10/s4 | Give the verdict for each. Divisible by 8 means divisible by 4, but divisible by 4 does not mean divisible by 8. | stay (WHL-7.10) | You gave the verdict for 4 and for 8. |
 
 ## I do
 **Example A (plain): Is 3 124 divisible by 4? by 8?**

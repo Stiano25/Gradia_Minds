@@ -31,6 +31,24 @@ const whole = (k) => ({ w: k, n: 0, d: 1 });
 const isMixed = (o) => o.w > 0 && o.n > 0;
 const topOf = (o) => o.w * o.d + o.n; // improper top
 const valueOf = (o) => rat(topOf(o), o.d);
+
+// Number-filled why lines, written from the same number the question was built from.
+const pair = (r) => (r.d === 1 ? `${r.n}` : `${r.n}/${r.d}`); // a rational as it is typed
+const flipped = (o) => `${o.d}/${topOf(o)}`;
+// A reciprocal: write the number as one fraction (s1 when it is mixed), then flip it (s2).
+const mixedTxt = (r) => (r.d === 1 ? `${r.n}` : `${Math.floor(r.n / r.d)} ${r.n % r.d}/${r.d}`);
+const recipWhy = (op) => {
+  const up = rat(op.d, topOf(op)); // the reciprocal itself (op.d / topOf(op))
+  const asMixed = up.n > up.d ? `, which is ${mixedTxt(up)}` : '';
+  return {
+    ...(isMixed(op) ? { [S(1)]: `You changed ${show(op)} into ${topOf(op)}/${op.d} before flipping it.` } : {}),
+    [S(2)]: `You flipped ${topOf(op)}/${op.d} the right way up: ${flipped(op)}${asMixed}.`,
+  };
+};
+// A number written as an improper fraction: whole × bottom, then add the top (s1).
+const improperWhy = (op) => (op.w
+  ? { [S(1)]: `You counted the pieces in ${show(op)}: ${op.w} × ${op.d} = ${op.w * op.d}, then added ${op.n} to get ${topOf(op)}/${op.d}.` }
+  : {});
 function fracOp(rng, ds, minTop = 1, w = 0) {
   for (let i = 0; i < 300; i++) {
     const d = rng.pick(ds);
@@ -61,7 +79,7 @@ function recipPart(op, prompt, extra = {}) {
       { value: rat(-topOf(op), op.d), mistake: M(5) },
     ];
   }
-  return { ...extra, prompt, answer: ans, check, distractors: take(ans, cands) };
+  return { ...extra, prompt, answer: ans, check, why: recipWhy(op), distractors: take(ans, cands) };
 }
 
 // first ÷ second, worked as first × reciprocal of second, with its wrong answers
@@ -74,7 +92,11 @@ function divPart(first, second, prompt, extra = {}) {
     { value: mulR(rat(first.d, topOf(first)), s), mistake: M(7) },
   ];
   if (isMixed(second)) cands.push({ value: mulR(f, rat(second.d, second.n)), mistake: M(1) });
-  return { ...extra, prompt, answer: ans, check, distractors: take(ans, cands) };
+  const why = {
+    ...(isMixed(second) ? { [S(1)]: `You turned ${show(second)} into ${topOf(second)}/${second.d} before flipping it.` } : {}),
+    [S(4)]: `You flipped only ${show(second)} and multiplied: ${show(first)} × ${flipped(second)} = ${pair(ans)}.`,
+  };
+  return { ...extra, prompt, answer: ans, check, why, distractors: take(ans, cands) };
 }
 
 // a number written as an improper fraction (the first step of the method)
@@ -85,7 +107,7 @@ function improperPart(op, prompt, extra = {}) {
     { value: rat(op.w * op.n + op.d, op.d), mistake: M(3) },
     { value: rat(op.w + op.n, op.d), mistake: M(4) },
   ];
-  return { ...extra, prompt, answer: ans, check, distractors: take(ans, cands) };
+  return { ...extra, prompt, answer: ans, check, why: improperWhy(op), distractors: take(ans, cands) };
 }
 
 const NAMES = ['Wanjiru', 'Otieno', 'Achieng', 'Kiprono', 'Mwajuma', 'Njoroge', 'Chebet', 'Barasa'];

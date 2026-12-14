@@ -77,10 +77,17 @@
         {
           "label": null,
           "prompt": "Round 3.289 to 2 significant figures.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 3.",
+            "DEC-8.05/s2": "You counted 2 figures from that 3 and kept 3.2.",
+            "DEC-8.05/s3": "The next figure 8 is 5 or more, so 3.2 went up to 3.3.",
+            "DEC-8.05/s4": "You kept the place value, so 3.3 still has 2 figures."
+          },
           "round": {
             "nearest": 0.1
           },
           "exact": "3.289",
+          "dp": 1,
           "answer": {
             "value": {
               "t": "rat",
@@ -104,6 +111,7 @@
                 "d": 5
               },
               "display": "3.2",
+              "dp": 1,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -117,6 +125,7 @@
                 "d": 100
               },
               "display": "3.29",
+              "dp": 2,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"
@@ -130,6 +139,7 @@
                 "d": 1
               },
               "display": "3",
+              "dp": 0,
               "mistakeId": "DEC-8.05/m5",
               "reveals": [
                 "DEC-8.05"
@@ -157,10 +167,17 @@
         {
           "label": null,
           "prompt": "Give 0.08669 correct to 2 s.f.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 8.",
+            "DEC-8.05/s2": "You counted 2 figures from that 8 and kept 0.086.",
+            "DEC-8.05/s3": "The next figure 6 is 5 or more, so 0.086 went up to 0.087.",
+            "DEC-8.05/s4": "You kept the place value, so 0.087 still has 2 figures."
+          },
           "round": {
             "nearest": 0.001
           },
           "exact": "0.08669",
+          "dp": 3,
           "answer": {
             "value": {
               "t": "rat",
@@ -183,6 +200,7 @@
                 "d": 500
               },
               "display": "0.086",
+              "dp": 3,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -196,6 +214,7 @@
                 "d": 100
               },
               "display": "0.09",
+              "dp": 2,
               "mistakeId": "DEC-8.05/m1",
               "reveals": [
                 "DEC-8.04"
@@ -209,6 +228,7 @@
                 "d": 100
               },
               "display": "0.87",
+              "dp": 2,
               "mistakeId": "DEC-8.05/m4",
               "reveals": [
                 "DEC-7.01"
@@ -236,10 +256,17 @@
         {
           "label": null,
           "prompt": "Write 2.9264 correct to 3 significant figures.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 2.",
+            "DEC-8.05/s2": "You counted 3 figures from that 2 and kept 2.92.",
+            "DEC-8.05/s3": "The next figure 6 is 5 or more, so 2.92 went up to 2.93.",
+            "DEC-8.05/s4": "You kept the place value, so 2.93 still has 3 figures."
+          },
           "round": {
             "nearest": 0.01
           },
           "exact": "2.9264",
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
@@ -263,6 +290,7 @@
                 "d": 25
               },
               "display": "2.92",
+              "dp": 2,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -276,6 +304,7 @@
                 "d": 500
               },
               "display": "2.926",
+              "dp": 3,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"
@@ -289,6 +318,7 @@
                 "d": 1
               },
               "display": "3",
+              "dp": 0,
               "mistakeId": "DEC-8.05/m5",
               "reveals": [
                 "DEC-8.05"
@@ -316,10 +346,17 @@
         {
           "label": null,
           "prompt": "Write the width to 2 significant figures.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 6.",
+            "DEC-8.05/s2": "You counted 2 figures from that 6 and kept 0.0061.",
+            "DEC-8.05/s3": "The next figure 9 is 5 or more, so 0.0061 went up to 0.0062.",
+            "DEC-8.05/s4": "You kept the place value, so 0.0062 still has 2 figures."
+          },
           "round": {
             "nearest": 0.0001
           },
           "exact": "0.00619",
+          "dp": 4,
           "answer": {
             "value": {
               "t": "rat",
@@ -342,6 +379,7 @@
                 "d": 10000
               },
               "display": "0.0061",
+              "dp": 4,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -355,6 +393,7 @@
                 "d": 100
               },
               "display": "0.01",
+              "dp": 2,
               "mistakeId": "DEC-8.05/m1",
               "reveals": [
                 "DEC-8.04"
@@ -368,6 +407,7 @@
                 "d": 500
               },
               "display": "0.062",
+              "dp": 3,
               "mistakeId": "DEC-8.05/m4",
               "reveals": [
                 "DEC-7.01"
@@ -395,10 +435,17 @@
         {
           "label": null,
           "prompt": "Write 94.4826 correct to 3 significant figures.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 9.",
+            "DEC-8.05/s2": "You counted 3 figures from that 9 and kept 94.4.",
+            "DEC-8.05/s3": "The next figure 8 is 5 or more, so 94.4 went up to 94.5.",
+            "DEC-8.05/s4": "You kept the place value, so 94.5 still has 3 figures."
+          },
           "round": {
             "nearest": 0.1
           },
           "exact": "94.4826",
+          "dp": 1,
           "answer": {
             "value": {
               "t": "rat",
@@ -422,6 +469,7 @@
                 "d": 5
               },
               "display": "94.4",
+              "dp": 1,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -435,6 +483,7 @@
                 "d": 25
               },
               "display": "94.48",
+              "dp": 2,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"
@@ -448,6 +497,7 @@
                 "d": 1
               },
               "display": "90",
+              "dp": -1,
               "mistakeId": "DEC-8.05/m5",
               "reveals": [
                 "DEC-8.05"
@@ -475,10 +525,17 @@
         {
           "label": null,
           "prompt": "Write 43870 correct to 3 significant figures.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 4.",
+            "DEC-8.05/s2": "You counted 3 figures from that 4 and kept 43800.",
+            "DEC-8.05/s3": "The next figure 7 is 5 or more, so 43800 went up to 43900.",
+            "DEC-8.05/s4": "You kept the place value, so 43900 still has 3 figures."
+          },
           "round": {
             "nearest": 100
           },
           "exact": "43870",
+          "dp": -2,
           "answer": {
             "value": {
               "t": "rat",
@@ -502,6 +559,7 @@
                 "d": 1
               },
               "display": "43800",
+              "dp": -2,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -515,6 +573,7 @@
                 "d": 1
               },
               "display": "4390",
+              "dp": -1,
               "mistakeId": "DEC-8.05/m4",
               "reveals": [
                 "DEC-7.01"
@@ -528,6 +587,7 @@
                 "d": 1
               },
               "display": "40000",
+              "dp": -4,
               "mistakeId": "DEC-8.05/m5",
               "reveals": [
                 "DEC-8.05"
@@ -555,10 +615,17 @@
         {
           "label": null,
           "prompt": "Write the amount correct to 2 s.f.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 2.",
+            "DEC-8.05/s2": "You counted 2 figures from that 2 and kept 280000.",
+            "DEC-8.05/s3": "The next figure 6 is 5 or more, so 280000 went up to 290000.",
+            "DEC-8.05/s4": "You kept the place value, so 290000 still has 2 figures."
+          },
           "round": {
             "nearest": 10000
           },
           "exact": "286136",
+          "dp": -4,
           "answer": {
             "value": {
               "t": "rat",
@@ -582,6 +649,7 @@
                 "d": 1
               },
               "display": "280000",
+              "dp": -4,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -595,6 +663,7 @@
                 "d": 1
               },
               "display": "29000",
+              "dp": -3,
               "mistakeId": "DEC-8.05/m4",
               "reveals": [
                 "DEC-7.01"
@@ -608,6 +677,7 @@
                 "d": 1
               },
               "display": "286000",
+              "dp": -3,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"
@@ -635,10 +705,17 @@
         {
           "label": null,
           "prompt": "Write the time correct to 3 significant figures.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 4.",
+            "DEC-8.05/s2": "You counted 3 figures from that 4 and kept 0.0405.",
+            "DEC-8.05/s3": "The next figure 6 is 5 or more, so 0.0405 went up to 0.0406.",
+            "DEC-8.05/s4": "You kept the place value, so 0.0406 still has 3 figures."
+          },
           "round": {
             "nearest": 0.0001
           },
           "exact": "0.040568",
+          "dp": 4,
           "answer": {
             "value": {
               "t": "rat",
@@ -661,6 +738,7 @@
                 "d": 2000
               },
               "display": "0.0405",
+              "dp": 4,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -674,6 +752,7 @@
                 "d": 500
               },
               "display": "0.406",
+              "dp": 3,
               "mistakeId": "DEC-8.05/m4",
               "reveals": [
                 "DEC-7.01"
@@ -687,6 +766,7 @@
                 "d": 100000
               },
               "display": "0.04057",
+              "dp": 5,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"
@@ -714,10 +794,17 @@
         {
           "label": null,
           "prompt": "Give the volume to 2 s.f.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 9.",
+            "DEC-8.05/s2": "You counted 2 figures from that 9 and kept 9.8.",
+            "DEC-8.05/s3": "The next figure 9 is 5 or more, so 9.8 went up to 9.9.",
+            "DEC-8.05/s4": "You kept the place value, so 9.9 still has 2 figures."
+          },
           "round": {
             "nearest": 0.1
           },
           "exact": "9.89636",
+          "dp": 1,
           "answer": {
             "value": {
               "t": "rat",
@@ -741,6 +828,7 @@
                 "d": 5
               },
               "display": "9.8",
+              "dp": 1,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -754,6 +842,7 @@
                 "d": 1
               },
               "display": "10",
+              "dp": 0,
               "mistakeId": "DEC-8.05/m5",
               "reveals": [
                 "DEC-8.05"
@@ -782,10 +871,17 @@
           "label": "(a)",
           "prompt": "Write the length correct to 3 significant figures.",
           "marks": 1,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 5.",
+            "DEC-8.05/s2": "You counted 3 figures from that 5 and kept 5.64.",
+            "DEC-8.05/s3": "The next figure 7 is 5 or more, so 5.64 went up to 5.65.",
+            "DEC-8.05/s4": "You kept the place value, so 5.65 still has 3 figures."
+          },
           "round": {
             "nearest": 0.01
           },
           "exact": "5.6478",
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
@@ -809,6 +905,7 @@
                 "d": 25
               },
               "display": "5.64",
+              "dp": 2,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -822,6 +919,7 @@
                 "d": 125
               },
               "display": "5.648",
+              "dp": 3,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"
@@ -835,6 +933,7 @@
                 "d": 1
               },
               "display": "6",
+              "dp": 0,
               "mistakeId": "DEC-8.05/m5",
               "reveals": [
                 "DEC-8.05"
@@ -847,14 +946,15 @@
           "label": "(b)",
           "prompt": "Hence work out the area of the rectangle.",
           "marks": 1,
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
               "n": 113,
               "d": 10
             },
-            "display": "11.3",
-            "display_sup": "11.3"
+            "display": "11.30",
+            "display_sup": "11.30"
           },
           "accepted": [
             "113/10",
@@ -870,6 +970,7 @@
                 "d": 25
               },
               "display": "11.28",
+              "dp": 2,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -883,6 +984,7 @@
                 "d": 125
               },
               "display": "11.296",
+              "dp": 3,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"
@@ -896,6 +998,7 @@
                 "d": 1
               },
               "display": "12",
+              "dp": 0,
               "mistakeId": "DEC-8.05/m5",
               "reveals": [
                 "DEC-8.05"
@@ -908,10 +1011,17 @@
           "label": "(c)",
           "prompt": "Write your answer to (b) correct to 2 significant figures.",
           "marks": 1,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 1.",
+            "DEC-8.05/s2": "You counted 2 figures from that 1 and kept 11.",
+            "DEC-8.05/s3": "The next figure 3 is 4 or less, so 11 stayed as it was.",
+            "DEC-8.05/s4": "You kept the place value, so 11 still has 2 figures."
+          },
           "round": {
             "nearest": 1
           },
           "exact": "11.3",
+          "dp": 0,
           "answer": {
             "value": {
               "t": "rat",
@@ -935,6 +1045,7 @@
                 "d": 10
               },
               "display": "11.3",
+              "dp": 1,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"
@@ -948,6 +1059,7 @@
                 "d": 1
               },
               "display": "10",
+              "dp": -1,
               "mistakeId": "DEC-8.05/m5",
               "reveals": [
                 "DEC-8.05"
@@ -977,10 +1089,17 @@
           "label": "(a)",
           "prompt": "Write the number correct to 2 significant figures.",
           "marks": 1,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 5.",
+            "DEC-8.05/s2": "You counted 2 figures from that 5 and kept 51000.",
+            "DEC-8.05/s3": "The next figure 6 is 5 or more, so 51000 went up to 52000.",
+            "DEC-8.05/s4": "You kept the place value, so 52000 still has 2 figures."
+          },
           "round": {
             "nearest": 1000
           },
           "exact": "51661",
+          "dp": -3,
           "answer": {
             "value": {
               "t": "rat",
@@ -1004,6 +1123,7 @@
                 "d": 1
               },
               "display": "51000",
+              "dp": -3,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -1017,6 +1137,7 @@
                 "d": 1
               },
               "display": "5200",
+              "dp": -2,
               "mistakeId": "DEC-8.05/m4",
               "reveals": [
                 "DEC-7.01"
@@ -1030,6 +1151,7 @@
                 "d": 1
               },
               "display": "51700",
+              "dp": -2,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"
@@ -1042,10 +1164,17 @@
           "label": "(b)",
           "prompt": "Write the same number correct to 3 significant figures.",
           "marks": 1,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 5.",
+            "DEC-8.05/s2": "You counted 3 figures from that 5 and kept 51600.",
+            "DEC-8.05/s3": "The next figure 6 is 5 or more, so 51600 went up to 51700.",
+            "DEC-8.05/s4": "You kept the place value, so 51700 still has 3 figures."
+          },
           "round": {
             "nearest": 100
           },
           "exact": "51661",
+          "dp": -2,
           "answer": {
             "value": {
               "t": "rat",
@@ -1069,6 +1198,7 @@
                 "d": 1
               },
               "display": "51600",
+              "dp": -2,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -1082,6 +1212,7 @@
                 "d": 1
               },
               "display": "5170",
+              "dp": -1,
               "mistakeId": "DEC-8.05/m4",
               "reveals": [
                 "DEC-7.01"
@@ -1095,6 +1226,7 @@
                 "d": 1
               },
               "display": "51660",
+              "dp": -1,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"
@@ -1124,10 +1256,17 @@
           "label": "(a)",
           "prompt": "Write the amount correct to 3 significant figures.",
           "marks": 1,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 7.",
+            "DEC-8.05/s2": "You counted 3 figures from that 7 and kept 778000.",
+            "DEC-8.05/s3": "The next figure 5 is 5 or more, so 778000 went up to 779000.",
+            "DEC-8.05/s4": "You kept the place value, so 779000 still has 3 figures."
+          },
           "round": {
             "nearest": 1000
           },
           "exact": "778523",
+          "dp": -3,
           "answer": {
             "value": {
               "t": "rat",
@@ -1151,6 +1290,7 @@
                 "d": 1
               },
               "display": "778000",
+              "dp": -3,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -1164,6 +1304,7 @@
                 "d": 1
               },
               "display": "77900",
+              "dp": -2,
               "mistakeId": "DEC-8.05/m4",
               "reveals": [
                 "DEC-7.01"
@@ -1177,6 +1318,7 @@
                 "d": 1
               },
               "display": "778500",
+              "dp": -2,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"
@@ -1189,10 +1331,17 @@
           "label": "(b)",
           "prompt": "Hence write your answer to (a) to 1 significant figure.",
           "marks": 2,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 7.",
+            "DEC-8.05/s2": "You counted 1 figure from that 7 and kept 700000.",
+            "DEC-8.05/s3": "The next figure 7 is 5 or more, so 700000 went up to 800000.",
+            "DEC-8.05/s4": "You kept the place value, so 800000 still has 1 figure."
+          },
           "round": {
             "nearest": 100000
           },
           "exact": "779000",
+          "dp": -5,
           "answer": {
             "value": {
               "t": "rat",
@@ -1216,6 +1365,7 @@
                 "d": 1
               },
               "display": "700000",
+              "dp": -5,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -1229,6 +1379,7 @@
                 "d": 1
               },
               "display": "780000",
+              "dp": -4,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"
@@ -1242,6 +1393,7 @@
                 "d": 1
               },
               "display": "80000",
+              "dp": -4,
               "mistakeId": "DEC-8.05/m4",
               "reveals": [
                 "DEC-7.01"
@@ -1271,10 +1423,17 @@
           "label": "(a)",
           "prompt": "Write the mass correct to 3 significant figures.",
           "marks": 1,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 9.",
+            "DEC-8.05/s2": "You counted 3 figures from that 9 and kept 0.00976.",
+            "DEC-8.05/s3": "The next figure 8 is 5 or more, so 0.00976 went up to 0.00977.",
+            "DEC-8.05/s4": "You kept the place value, so 0.00977 still has 3 figures."
+          },
           "round": {
             "nearest": 0.00001
           },
           "exact": "0.009768",
+          "dp": 5,
           "answer": {
             "value": {
               "t": "rat",
@@ -1297,6 +1456,7 @@
                 "d": 6250
               },
               "display": "0.00976",
+              "dp": 5,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -1310,6 +1470,7 @@
                 "d": 10000
               },
               "display": "0.0977",
+              "dp": 4,
               "mistakeId": "DEC-8.05/m4",
               "reveals": [
                 "DEC-7.01"
@@ -1323,6 +1484,7 @@
                 "d": 125000
               },
               "display": "0.009768",
+              "dp": 6,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"
@@ -1335,6 +1497,7 @@
           "label": "(b)",
           "prompt": "Hence work out the mass of 4 such samples.",
           "marks": 2,
+          "dp": 5,
           "answer": {
             "value": {
               "t": "rat",
@@ -1357,6 +1520,7 @@
                 "d": 3125
               },
               "display": "0.03904",
+              "dp": 5,
               "mistakeId": "DEC-8.05/m2",
               "reveals": [
                 "DEC-8.05"
@@ -1370,6 +1534,7 @@
                 "d": 2500
               },
               "display": "0.3908",
+              "dp": 4,
               "mistakeId": "DEC-8.05/m4",
               "reveals": [
                 "DEC-7.01"
@@ -1383,6 +1548,7 @@
                 "d": 31250
               },
               "display": "0.039072",
+              "dp": 6,
               "mistakeId": "DEC-8.05/m3",
               "reveals": [
                 "DEC-8.05"

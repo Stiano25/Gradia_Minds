@@ -3,11 +3,11 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.7 · Hard prere
 **Why this node:** here the percentage is the answer, not the input. You compare the change with where you started. The famous wrong answer is dividing the change by the new value (50 → 60 called a 20% increase because 10 ÷ 60). It feeds trade and profit and loss (TRADE-9.02).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| RATIO-8.07/s1 | Find the change: bigger number minus smaller number | ROOT-whole-numbers-subtract |
-| RATIO-8.07/s2 | Divide the change by the **original** (the number you started from) | RATIO-R.01 |
-| RATIO-8.07/s3 | Multiply by 100 and write % with the word increase or decrease | RATIO-R.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| RATIO-8.07/s1 | Find the change: bigger number minus smaller number | ROOT-whole-numbers-subtract | You found the change by taking the smaller amount from the bigger. |
+| RATIO-8.07/s2 | Divide the change by the **original** (the number you started from) | RATIO-R.01 | You divided the change by the amount you started from, not the new. |
+| RATIO-8.07/s3 | Multiply by 100 and write % with the word increase or decrease | RATIO-R.01 | You multiplied by 100 to turn the fraction into a percentage. |
 
 ## I do
 **Example A (plain): Imagine the price of a bag of rice goes from KSh 200 to KSh 250. Find the percentage increase.**

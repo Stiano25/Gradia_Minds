@@ -29,6 +29,11 @@ function nextEvenPart(oddN, prompt, extra = {}) {
   return {
     ...extra, prompt,
     answer: rat(A), check: rat(oddN + 1),
+    why: {
+      [S(1)]: `You looked at the ones digit only: ${oddN} ends in ${oddN % 10}.`,
+      [S(2)]: `You checked the ones digit: ${A} ends in ${A % 10}.`,
+      [S(4)]: `You added 1 to the odd number: ${oddN} + 1 = ${A}.`,
+    },
     distractors: take(rat(A), [
       dd(1, oddN + 2),
       dd(2, oddN - 1),
@@ -44,6 +49,10 @@ function nextOddPart(evenN, prompt, extra = {}) {
   return {
     ...extra, prompt,
     answer: rat(A), check: rat(evenN + 1),
+    why: {
+      [S(1)]: `You looked at the ones digit only: ${evenN} ends in ${evenN % 10}.`,
+      [S(4)]: `You added 1 to the even number: ${evenN} + 1 = ${A}.`,
+    },
     distractors: take(rat(A), [dd(1, evenN + 2), dd(2, evenN - 1), dd(5, evenN), half(4, evenN)]),
   };
 }
@@ -53,6 +62,10 @@ function largestEvenBelowPart(oddN, prompt, extra = {}) {
   return {
     ...extra, prompt,
     answer: rat(A), check: rat(oddN - 1),
+    why: {
+      [S(1)]: `You looked at the ones digit only: ${oddN} ends in ${oddN % 10}.`,
+      [S(4)]: `You took 1 away from the odd number: ${oddN} - 1 = ${A}.`,
+    },
     distractors: take(rat(A), [dd(2, oddN + 1), dd(5, oddN), half(4, oddN)]),
   };
 }
@@ -68,7 +81,7 @@ function countSumsPart(pairs, prompt, extra = {}) {
     c + 2 <= 3 ? { value: rat(c + 2), mistake: M(6) } : null,
     c - 2 >= 0 ? { value: rat(c - 2), mistake: M(7) } : null,
   ];
-  return { ...extra, prompt, answer: rat(c), check: rat(cc), distractors: take(rat(c), cands) };
+  return { ...extra, prompt, answer: rat(c), check: rat(cc), why: { [S(3)]: `You used the rule on all ${pairs.length} pairs and counted ${c} even ${c === 1 ? 'sum' : 'sums'}.` }, distractors: take(rat(c), cands) };
 }
 // Count odd products (answer = both odd; check = real multiplication parity).
 function countProdsPart(pairs, prompt, extra = {}) {
@@ -82,7 +95,7 @@ function countProdsPart(pairs, prompt, extra = {}) {
     c + 2 <= 3 ? { value: rat(c + 2), mistake: M(7) } : null,
     c - 2 >= 0 ? { value: rat(c - 2), mistake: M(6) } : null,
   ];
-  return { ...extra, prompt, answer: rat(c), check: rat(cc), distractors: take(rat(c), cands) };
+  return { ...extra, prompt, answer: rat(c), check: rat(cc), why: { [S(3)]: `You used the rule on all ${pairs.length} pairs and counted ${c} odd ${c === 1 ? 'product' : 'products'}.` }, distractors: take(rat(c), cands) };
 }
 
 const sumList = (pairs) => pairs.map(([a, b]) => `${a} + ${b}`).join(', ');
@@ -201,6 +214,10 @@ export default {
               label: '(c)', marks: 1,
               prompt: 'Hence find the sum of your two answers.',
               answer: rat(s), check: rat((a + 1) + (b + 1)),
+              why: {
+                [S(2)]: `You kept both answers even and added them: ${a + 1} + ${b + 1} = ${s}.`,
+                [S(4)]: `You added your two answers: ${a + 1} + ${b + 1} = ${s}.`,
+              },
               distractors: take(rat(s), [dd(1, a + 1), dd(1, b + 1), dd(3, a + b)]),
             },
           ],
@@ -233,6 +250,11 @@ export default {
               label: '(b)', marks: 2,
               prompt: 'Hence write the next even number after your answer.',
               answer: rat(n + 1), check: rat(n + 1),
+              why: {
+                [S(1)]: `You looked at the ones digit: ${n - 1} ends in ${(n - 1) % 10}.`,
+                [S(2)]: `You checked the ones digit of ${n + 1}: it ends in ${(n + 1) % 10}.`,
+                [S(4)]: `You added 1 to ${n}: ${n + 1}.`,
+              },
               distractors: take(rat(n + 1), [dd(5, n - 1), dd(3, n), dd(2, n - 3)]),
             },
           ],

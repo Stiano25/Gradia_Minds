@@ -10,22 +10,26 @@
     {
       "id": "WHL-7.03/s1",
       "label": "Underline the digit in the place you are rounding to",
-      "prereq": "WHL-7.01"
+      "prereq": "WHL-7.01",
+      "why": "You underlined the digit in the rounding place."
     },
     {
       "id": "WHL-7.03/s2",
       "label": "Look at the digit just to its right",
-      "prereq": "WHL-7.01"
+      "prereq": "WHL-7.01",
+      "why": "You looked at the digit just to its right."
     },
     {
       "id": "WHL-7.03/s3",
       "label": "5 or more: add 1 to the underlined digit. 4 or less: leave it",
-      "prereq": null
+      "prereq": null,
+      "why": "You added 1 or left the digit, using the next digit."
     },
     {
       "id": "WHL-7.03/s4",
       "label": "Change every digit to the right of it into 0",
-      "prereq": "WHL-7.01"
+      "prereq": "WHL-7.01",
+      "why": "You changed every digit to the right into 0."
     }
   ],
   "iDo": {
@@ -689,6 +693,12 @@
           "nearest": 100000
         },
         "exact": "24677194",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 24,677,194.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 24,700,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "24",
@@ -738,6 +748,12 @@
           "nearest": 100000
         },
         "exact": "3899212",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 3,899,212.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 3,900,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "3",
@@ -787,6 +803,12 @@
           "nearest": 100000
         },
         "exact": "5483297",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 5,483,297.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 5,500,000."
+        },
         "templateId": "WHL-7.03/t-easy-round-off",
         "numbers": [
           "5",
@@ -836,6 +858,12 @@
           "nearest": 100000
         },
         "exact": "1483874",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 1,483,874.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 1,500,000."
+        },
         "templateId": "WHL-7.03/t-easy-round-off",
         "numbers": [
           "1",
@@ -885,6 +913,12 @@
           "nearest": 100000
         },
         "exact": "4271271",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 4,271,271.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 4,300,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "4",
@@ -934,6 +968,12 @@
           "nearest": 100000
         },
         "exact": "57165521",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 57,165,521.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 57,200,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "57",
@@ -983,6 +1023,12 @@
           "nearest": 100000
         },
         "exact": "84889301",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 84,889,301.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 84,900,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "84",
@@ -1032,6 +1078,12 @@
           "nearest": 100000
         },
         "exact": "80398902",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 80,398,902.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 80,400,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "80",
@@ -1081,6 +1133,12 @@
           "nearest": 100000
         },
         "exact": "53491806",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 53,491,806.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 53,500,000."
+        },
         "templateId": "WHL-7.03/t-easy-round-off",
         "numbers": [
           "53",
@@ -1130,6 +1188,12 @@
           "nearest": 100000
         },
         "exact": "20767157",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 20,767,157.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 20,800,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "20",
@@ -1179,6 +1243,12 @@
           "nearest": 100000
         },
         "exact": "46479825",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 46,479,825.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 46,500,000."
+        },
         "templateId": "WHL-7.03/t-easy-round-off",
         "numbers": [
           "46",
@@ -1228,6 +1298,12 @@
           "nearest": 100000
         },
         "exact": "57257820",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 57,257,820.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 57,300,000."
+        },
         "templateId": "WHL-7.03/t-easy-round-off",
         "numbers": [
           "57",
@@ -1277,6 +1353,12 @@
           "nearest": 100000
         },
         "exact": "34682448",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 34,682,448.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 34,700,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "34",
@@ -1326,6 +1408,12 @@
           "nearest": 100000
         },
         "exact": "5194820",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 5,194,820.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 5,200,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "5",
@@ -1375,6 +1463,12 @@
           "nearest": 100000
         },
         "exact": "51265409",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 51,265,409.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 51,300,000."
+        },
         "templateId": "WHL-7.03/t-easy-round-off",
         "numbers": [
           "51",
@@ -1424,6 +1518,12 @@
           "nearest": 100000
         },
         "exact": "92374959",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 92,374,959.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 92,400,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "92",
@@ -1473,6 +1573,12 @@
           "nearest": 100000
         },
         "exact": "1795763",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 1,795,763.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 1,800,000."
+        },
         "templateId": "WHL-7.03/t-easy-round-off",
         "numbers": [
           "1",
@@ -1522,6 +1628,12 @@
           "nearest": 100000
         },
         "exact": "5274608",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 5,274,608.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 5,300,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "5",
@@ -1571,6 +1683,12 @@
           "nearest": 100000
         },
         "exact": "40371640",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 40,371,640.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 40,400,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "40",
@@ -1620,6 +1738,12 @@
           "nearest": 100000
         },
         "exact": "77388618",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 77,388,618.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 77,400,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "77",
@@ -1669,6 +1793,12 @@
           "nearest": 100000
         },
         "exact": "1476959",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 1,476,959.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 1,500,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "1",
@@ -1718,6 +1848,12 @@
           "nearest": 100000
         },
         "exact": "93362551",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 93,362,551.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 93,400,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "93",
@@ -1767,6 +1903,12 @@
           "nearest": 100000
         },
         "exact": "5691051",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 5,691,051.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 5,700,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "5",
@@ -1816,6 +1958,12 @@
           "nearest": 100000
         },
         "exact": "9891194",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 9,891,194.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 9,900,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "9",
@@ -1865,6 +2013,12 @@
           "nearest": 100000
         },
         "exact": "1494048",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 1,494,048.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 1,500,000."
+        },
         "templateId": "WHL-7.03/t-easy-round-off",
         "numbers": [
           "1",
@@ -1914,6 +2068,12 @@
           "nearest": 100000
         },
         "exact": "7196826",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 7,196,826.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 7,200,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "7",
@@ -1963,6 +2123,12 @@
           "nearest": 100000
         },
         "exact": "7199645",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 7,199,645.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 7,200,000."
+        },
         "templateId": "WHL-7.03/t-easy-round-off",
         "numbers": [
           "7",
@@ -2004,6 +2170,12 @@
           "nearest": 100000
         },
         "exact": "14282617",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 14,282,617.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 14,300,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "14",
@@ -2053,6 +2225,12 @@
           "nearest": 100000
         },
         "exact": "42357519",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 42,357,519.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 42,400,000."
+        },
         "templateId": "WHL-7.03/t-easy-round-off",
         "numbers": [
           "42",
@@ -2102,6 +2280,12 @@
           "nearest": 100000
         },
         "exact": "50292492",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 50,292,492.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 50,300,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "50",
@@ -2151,6 +2335,12 @@
           "nearest": 100000
         },
         "exact": "57282518",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 57,282,518.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 57,300,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "57",
@@ -2200,6 +2390,12 @@
           "nearest": 100000
         },
         "exact": "9175156",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 9,175,156.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 9,200,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "9",
@@ -2249,6 +2445,12 @@
           "nearest": 100000
         },
         "exact": "97495837",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 97,495,837.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 97,500,000."
+        },
         "templateId": "WHL-7.03/t-easy-round-off",
         "numbers": [
           "97",
@@ -2298,6 +2500,12 @@
           "nearest": 100000
         },
         "exact": "32565098",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 32,565,098.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 32,600,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "32",
@@ -2347,6 +2555,12 @@
           "nearest": 100000
         },
         "exact": "1792020",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 1,792,020.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 1,800,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "1",
@@ -2396,6 +2610,12 @@
           "nearest": 100000
         },
         "exact": "65853979",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 65,853,979.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 65,900,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "65",
@@ -2445,6 +2665,12 @@
           "nearest": 100000
         },
         "exact": "16491413",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 16,491,413.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 16,500,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "16",
@@ -2494,6 +2720,12 @@
           "nearest": 100000
         },
         "exact": "2572700",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 2,572,700.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 2,600,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "2",
@@ -2543,6 +2775,12 @@
           "nearest": 100000
         },
         "exact": "6284527",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 6,284,527.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 6,300,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "6",
@@ -2592,6 +2830,12 @@
           "nearest": 100000
         },
         "exact": "4783422",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 4,783,422.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 4,800,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "4",
@@ -2641,6 +2885,12 @@
           "nearest": 100000
         },
         "exact": "16271266",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 16,271,266.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 16,300,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "16",
@@ -2690,6 +2940,12 @@
           "nearest": 100000
         },
         "exact": "1881778",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 1,881,778.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 1,900,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "1",
@@ -2739,6 +2995,12 @@
           "nearest": 100000
         },
         "exact": "80467118",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 80,467,118.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 80,500,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "80",
@@ -2788,6 +3050,12 @@
           "nearest": 100000
         },
         "exact": "69758609",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 69,758,609.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 69,800,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "69",
@@ -2837,6 +3105,12 @@
           "nearest": 100000
         },
         "exact": "12892715",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 12,892,715.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 12,900,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "12",
@@ -2886,6 +3160,12 @@
           "nearest": 100000
         },
         "exact": "5168122",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 5,168,122.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 5,200,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "5",
@@ -2935,6 +3215,12 @@
           "nearest": 100000
         },
         "exact": "52453984",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 52,453,984.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 52,500,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "52",
@@ -2984,6 +3270,12 @@
           "nearest": 100000
         },
         "exact": "3588897",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 3,588,897.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 3,600,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "3",
@@ -3033,6 +3325,12 @@
           "nearest": 100000
         },
         "exact": "55268098",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 55,268,098.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 55,300,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "55",
@@ -3082,6 +3380,12 @@
           "nearest": 100000
         },
         "exact": "9797581",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 9,797,581.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 9,800,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "9",
@@ -3131,6 +3435,12 @@
           "nearest": 100000
         },
         "exact": "3292924",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 3,292,924.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 3,300,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "3",
@@ -3180,6 +3490,12 @@
           "nearest": 100000
         },
         "exact": "11897920",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 11,897,920.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 11,900,000."
+        },
         "templateId": "WHL-7.03/t-easy-round-off",
         "numbers": [
           "11",
@@ -3229,6 +3545,12 @@
           "nearest": 100000
         },
         "exact": "5554074",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 5,554,074.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 5,600,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "5",
@@ -3278,6 +3600,12 @@
           "nearest": 100000
         },
         "exact": "99596872",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 99,596,872.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 99,600,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "99",
@@ -3327,6 +3655,12 @@
           "nearest": 100000
         },
         "exact": "1166266",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 1,166,266.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 1,200,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "1",
@@ -3376,6 +3710,12 @@
           "nearest": 100000
         },
         "exact": "5550908",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 5,550,908.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 5,600,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "5",
@@ -3425,6 +3765,12 @@
           "nearest": 100000
         },
         "exact": "6367384",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 6,367,384.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 6,400,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "6",
@@ -3474,6 +3820,12 @@
           "nearest": 100000
         },
         "exact": "2576139",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 2,576,139.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 2,600,000."
+        },
         "templateId": "WHL-7.03/t-easy-correct-to",
         "numbers": [
           "2",
@@ -3523,6 +3875,12 @@
           "nearest": 100000
         },
         "exact": "41793177",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 41,793,177.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 41,800,000."
+        },
         "templateId": "WHL-7.03/t-easy-stadium",
         "numbers": [
           "41",
@@ -3572,6 +3930,12 @@
           "nearest": 100000
         },
         "exact": "4684824",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 4,684,824.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 4,700,000."
+        },
         "templateId": "WHL-7.03/t-easy-round",
         "numbers": [
           "4",
@@ -3623,6 +3987,12 @@
           "nearest": 100000
         },
         "exact": "85571235",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 85,571,235.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 85,600,000."
+        },
         "templateId": "WHL-7.03/t-std-crowd",
         "numbers": [
           "85",
@@ -3672,6 +4042,12 @@
           "nearest": 100000
         },
         "exact": "7281831",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 7,281,831.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 7,300,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "7",
@@ -3721,6 +4097,12 @@
           "nearest": 100000
         },
         "exact": "13761954",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 13,761,954.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 13,800,000."
+        },
         "templateId": "WHL-7.03/t-std-town",
         "numbers": [
           "13",
@@ -3770,6 +4152,12 @@
           "nearest": 100000
         },
         "exact": "6852305",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 6,852,305.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 6,900,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "6",
@@ -3819,6 +4207,12 @@
           "nearest": 100000
         },
         "exact": "7460482",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 7,460,482.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 7,500,000."
+        },
         "templateId": "WHL-7.03/t-std-crowd",
         "numbers": [
           "7",
@@ -3868,6 +4262,12 @@
           "nearest": 100000
         },
         "exact": "71381244",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 71,381,244.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 71,400,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "71",
@@ -3917,6 +4317,12 @@
           "nearest": 100000
         },
         "exact": "6582738",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 6,582,738.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 6,600,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "6",
@@ -3966,6 +4372,12 @@
           "nearest": 100000
         },
         "exact": "1652555",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 1,652,555.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 1,700,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "1",
@@ -4015,6 +4427,12 @@
           "nearest": 100000
         },
         "exact": "3298255",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 3,298,255.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 3,300,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "3",
@@ -4064,6 +4482,12 @@
           "nearest": 100000
         },
         "exact": "84352131",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 84,352,131.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 84,400,000."
+        },
         "templateId": "WHL-7.03/t-std-crowd",
         "numbers": [
           "84",
@@ -4113,6 +4537,12 @@
           "nearest": 100000
         },
         "exact": "89859579",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 89,859,579.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 89,900,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "89",
@@ -4162,6 +4592,12 @@
           "nearest": 100000
         },
         "exact": "9268765",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 9,268,765.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 9,300,000."
+        },
         "templateId": "WHL-7.03/t-std-town",
         "numbers": [
           "9",
@@ -4211,6 +4647,12 @@
           "nearest": 100000
         },
         "exact": "72880071",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 72,880,071.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 72,900,000."
+        },
         "templateId": "WHL-7.03/t-std-approximate",
         "numbers": [
           "72",
@@ -4260,6 +4702,12 @@
           "nearest": 100000
         },
         "exact": "51495115",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 51,495,115.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 51,500,000."
+        },
         "templateId": "WHL-7.03/t-std-approximate",
         "numbers": [
           "51",
@@ -4309,6 +4757,12 @@
           "nearest": 100000
         },
         "exact": "90777648",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 90,777,648.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 90,800,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "90",
@@ -4358,6 +4812,12 @@
           "nearest": 100000
         },
         "exact": "87168366",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 87,168,366.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 87,200,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "87",
@@ -4407,6 +4867,12 @@
           "nearest": 100000
         },
         "exact": "3689702",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 3,689,702.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 3,700,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "3",
@@ -4456,6 +4922,12 @@
           "nearest": 100000
         },
         "exact": "81884487",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 81,884,487.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 81,900,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "81",
@@ -4505,6 +4977,12 @@
           "nearest": 100000
         },
         "exact": "29671406",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 29,671,406.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 29,700,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "29",
@@ -4554,6 +5032,12 @@
           "nearest": 100000
         },
         "exact": "29774813",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 29,774,813.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 29,800,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "29",
@@ -4603,6 +5087,12 @@
           "nearest": 100000
         },
         "exact": "8692313",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 8,692,313.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 8,700,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "8",
@@ -4652,6 +5142,12 @@
           "nearest": 100000
         },
         "exact": "9272725",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 9,272,725.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 9,300,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "9",
@@ -4701,6 +5197,12 @@
           "nearest": 100000
         },
         "exact": "69493136",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 69,493,136.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 69,500,000."
+        },
         "templateId": "WHL-7.03/t-std-crowd",
         "numbers": [
           "69",
@@ -4750,6 +5252,12 @@
           "nearest": 100000
         },
         "exact": "7884085",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 7,884,085.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 7,900,000."
+        },
         "templateId": "WHL-7.03/t-std-crowd",
         "numbers": [
           "7",
@@ -4799,6 +5307,12 @@
           "nearest": 100000
         },
         "exact": "7674941",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 7,674,941.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 7,700,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "7",
@@ -4848,6 +5362,12 @@
           "nearest": 100000
         },
         "exact": "33666789",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 33,666,789.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 33,700,000."
+        },
         "templateId": "WHL-7.03/t-std-crowd",
         "numbers": [
           "33",
@@ -4897,6 +5417,12 @@
           "nearest": 100000
         },
         "exact": "3753094",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 3,753,094.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 3,800,000."
+        },
         "templateId": "WHL-7.03/t-std-approximate",
         "numbers": [
           "3",
@@ -4946,6 +5472,12 @@
           "nearest": 100000
         },
         "exact": "6496851",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 6,496,851.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 6,500,000."
+        },
         "templateId": "WHL-7.03/t-std-crowd",
         "numbers": [
           "6",
@@ -4995,6 +5527,12 @@
           "nearest": 100000
         },
         "exact": "24199885",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 24,199,885.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 24,200,000."
+        },
         "templateId": "WHL-7.03/t-std-crowd",
         "numbers": [
           "24",
@@ -5036,6 +5574,12 @@
           "nearest": 100000
         },
         "exact": "65478024",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 65,478,024.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 65,500,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "65",
@@ -5085,6 +5629,12 @@
           "nearest": 100000
         },
         "exact": "28578461",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 28,578,461.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 28,600,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "28",
@@ -5134,6 +5684,12 @@
           "nearest": 100000
         },
         "exact": "50460905",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 50,460,905.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 50,500,000."
+        },
         "templateId": "WHL-7.03/t-std-town",
         "numbers": [
           "50",
@@ -5183,6 +5739,12 @@
           "nearest": 100000
         },
         "exact": "9489069",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 9,489,069.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 9,500,000."
+        },
         "templateId": "WHL-7.03/t-std-approximate",
         "numbers": [
           "9",
@@ -5232,6 +5794,12 @@
           "nearest": 100000
         },
         "exact": "91296098",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 91,296,098.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 91,300,000."
+        },
         "templateId": "WHL-7.03/t-std-approximate",
         "numbers": [
           "91",
@@ -5281,6 +5849,12 @@
           "nearest": 100000
         },
         "exact": "8656513",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 8,656,513.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 8,700,000."
+        },
         "templateId": "WHL-7.03/t-std-town",
         "numbers": [
           "8",
@@ -5330,6 +5904,12 @@
           "nearest": 100000
         },
         "exact": "5166878",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 5,166,878.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 5,200,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "5",
@@ -5379,6 +5959,12 @@
           "nearest": 100000
         },
         "exact": "5256109",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 5,256,109.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 5,300,000."
+        },
         "templateId": "WHL-7.03/t-std-approximate",
         "numbers": [
           "5",
@@ -5428,6 +6014,12 @@
           "nearest": 100000
         },
         "exact": "2576871",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 2,576,871.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 2,600,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "2",
@@ -5477,6 +6069,12 @@
           "nearest": 100000
         },
         "exact": "32595101",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 32,595,101.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 32,600,000."
+        },
         "templateId": "WHL-7.03/t-std-crowd",
         "numbers": [
           "32",
@@ -5526,6 +6124,12 @@
           "nearest": 100000
         },
         "exact": "8480108",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 8,480,108.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 8,500,000."
+        },
         "templateId": "WHL-7.03/t-std-crowd",
         "numbers": [
           "8",
@@ -5575,6 +6179,12 @@
           "nearest": 100000
         },
         "exact": "7291970",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 7,291,970.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 7,300,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "7",
@@ -5624,6 +6234,12 @@
           "nearest": 100000
         },
         "exact": "1881778",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 1,881,778.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 1,900,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "1",
@@ -5673,6 +6289,12 @@
           "nearest": 100000
         },
         "exact": "58360319",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 58,360,319.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 58,400,000."
+        },
         "templateId": "WHL-7.03/t-std-town",
         "numbers": [
           "58",
@@ -5722,6 +6344,12 @@
           "nearest": 100000
         },
         "exact": "56886253",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 56,886,253.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 56,900,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "56",
@@ -5771,6 +6399,12 @@
           "nearest": 100000
         },
         "exact": "49357320",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 49,357,320.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 49,400,000."
+        },
         "templateId": "WHL-7.03/t-std-town",
         "numbers": [
           "49",
@@ -5820,6 +6454,12 @@
           "nearest": 100000
         },
         "exact": "34876962",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 34,876,962.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 34,900,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "34",
@@ -5869,6 +6509,12 @@
           "nearest": 100000
         },
         "exact": "2189746",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 2,189,746.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 2,200,000."
+        },
         "templateId": "WHL-7.03/t-std-approximate",
         "numbers": [
           "2",
@@ -5918,6 +6564,12 @@
           "nearest": 100000
         },
         "exact": "99893037",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 99,893,037.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 99,900,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "99",
@@ -5967,6 +6619,12 @@
           "nearest": 100000
         },
         "exact": "4288147",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 4,288,147.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 4,300,000."
+        },
         "templateId": "WHL-7.03/t-std-town",
         "numbers": [
           "4",
@@ -6016,6 +6674,12 @@
           "nearest": 100000
         },
         "exact": "98689748",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 98,689,748.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 98,700,000."
+        },
         "templateId": "WHL-7.03/t-std-crowd",
         "numbers": [
           "98",
@@ -6065,6 +6729,12 @@
           "nearest": 100000
         },
         "exact": "8451378",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 8,451,378.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 8,500,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "8",
@@ -6114,6 +6784,12 @@
           "nearest": 100000
         },
         "exact": "2165733",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 2,165,733.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 2,200,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "2",
@@ -6163,6 +6839,12 @@
           "nearest": 100000
         },
         "exact": "6772179",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 6,772,179.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 6,800,000."
+        },
         "templateId": "WHL-7.03/t-std-town",
         "numbers": [
           "6",
@@ -6212,6 +6894,12 @@
           "nearest": 100000
         },
         "exact": "6181412",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 6,181,412.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 6,200,000."
+        },
         "templateId": "WHL-7.03/t-std-crowd",
         "numbers": [
           "6",
@@ -6261,6 +6949,12 @@
           "nearest": 100000
         },
         "exact": "90395453",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 90,395,453.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 90,400,000."
+        },
         "templateId": "WHL-7.03/t-std-approximate",
         "numbers": [
           "90",
@@ -6310,6 +7004,12 @@
           "nearest": 100000
         },
         "exact": "55494708",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 55,494,708.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 55,500,000."
+        },
         "templateId": "WHL-7.03/t-std-word-probe",
         "numbers": [
           "55",
@@ -6359,6 +7059,12 @@
           "nearest": 100000
         },
         "exact": "4672671",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 4,672,671.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 4,700,000."
+        },
         "templateId": "WHL-7.03/t-std-crowd",
         "numbers": [
           "4",
@@ -6408,6 +7114,12 @@
           "nearest": 100000
         },
         "exact": "4271985",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 4,271,985.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 4,300,000."
+        },
         "templateId": "WHL-7.03/t-std-plain-8",
         "numbers": [
           "4",
@@ -6457,6 +7169,12 @@
           "nearest": 100000
         },
         "exact": "65253427",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 65,253,427.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 65,300,000."
+        },
         "templateId": "WHL-7.03/t-std-approximate",
         "numbers": [
           "65",
@@ -6506,6 +7224,12 @@
           "nearest": 100000
         },
         "exact": "6373498",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 6,373,498.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 6,400,000."
+        },
         "templateId": "WHL-7.03/t-std-approximate",
         "numbers": [
           "6",
@@ -6557,6 +7281,12 @@
           "nearest": 100000
         },
         "exact": "24677194",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 24,677,194.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 24,700,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "24",
@@ -6602,6 +7332,10 @@
           "25700000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You added 1,000,000 to your rounded 24,700,000: 25,700,000.",
+          "WHL-7.03/s3": "1,000,000 more than 24,700,000 is 25,700,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "24",
@@ -6655,6 +7389,12 @@
           "nearest": 100000
         },
         "exact": "3899212",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 3,899,212.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 3,900,000."
+        },
         "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
           "3",
@@ -6700,6 +7440,10 @@
           "78000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You rounded the crowd first: 3,899,212 is about 3,900,000.",
+          "WHL-7.03/s3": "3,900,000 shared into 50s gives 78,000 groups."
+        },
         "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
           "3",
@@ -6743,6 +7487,12 @@
           "nearest": 100000
         },
         "exact": "5483297",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 5,483,297.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 5,500,000."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "5",
@@ -6788,6 +7538,10 @@
           "16703.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You compared your rounded 5,500,000 with the real 5,483,297.",
+          "WHL-7.03/s3": "5,500,000 take away 5,483,297 is 16,703."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "5",
@@ -6838,6 +7592,12 @@
           "nearest": 100000
         },
         "exact": "1483874",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 1,483,874.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 1,500,000."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "1",
@@ -6883,6 +7643,10 @@
           "16126.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You compared your rounded 1,500,000 with the real 1,483,874.",
+          "WHL-7.03/s3": "1,500,000 take away 1,483,874 is 16,126."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "1",
@@ -6933,6 +7697,12 @@
           "nearest": 100000
         },
         "exact": "50578008",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 50,578,008.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 50,600,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "50",
@@ -6978,6 +7748,10 @@
           "51000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You underlined the millions digit of 50,600,000: the 0.",
+          "WHL-7.03/s3": "You rounded 50,600,000 to the nearest million: 51,000,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "50",
@@ -7020,6 +7794,12 @@
           "nearest": 100000
         },
         "exact": "57165521",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 57,165,521.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 57,200,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "57",
@@ -7065,6 +7845,10 @@
           "58200000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You added 1,000,000 to your rounded 57,200,000: 58,200,000.",
+          "WHL-7.03/s3": "1,000,000 more than 57,200,000 is 58,200,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "57",
@@ -7118,6 +7902,12 @@
           "nearest": 100000
         },
         "exact": "84889301",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 84,889,301.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 84,900,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "84",
@@ -7163,6 +7953,10 @@
           "85000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You underlined the millions digit of 84,900,000: the 4.",
+          "WHL-7.03/s3": "You rounded 84,900,000 to the nearest million: 85,000,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "84",
@@ -7205,6 +7999,12 @@
           "nearest": 100000
         },
         "exact": "72585760",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 72,585,760.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 72,600,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "72",
@@ -7250,6 +8050,10 @@
           "73000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You underlined the millions digit of 72,600,000: the 2.",
+          "WHL-7.03/s3": "You rounded 72,600,000 to the nearest million: 73,000,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "72",
@@ -7292,6 +8096,12 @@
           "nearest": 100000
         },
         "exact": "53491806",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 53,491,806.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 53,500,000."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "53",
@@ -7337,6 +8147,10 @@
           "8194.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You compared your rounded 53,500,000 with the real 53,491,806.",
+          "WHL-7.03/s3": "53,500,000 take away 53,491,806 is 8,194."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "53",
@@ -7387,6 +8201,12 @@
           "nearest": 100000
         },
         "exact": "20767157",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 20,767,157.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 20,800,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "20",
@@ -7432,6 +8252,10 @@
           "21000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You underlined the millions digit of 20,800,000: the 0.",
+          "WHL-7.03/s3": "You rounded 20,800,000 to the nearest million: 21,000,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "20",
@@ -7474,6 +8298,12 @@
           "nearest": 100000
         },
         "exact": "46479825",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 46,479,825.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 46,500,000."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "46",
@@ -7519,6 +8349,10 @@
           "20175.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You compared your rounded 46,500,000 with the real 46,479,825.",
+          "WHL-7.03/s3": "46,500,000 take away 46,479,825 is 20,175."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "46",
@@ -7569,6 +8403,12 @@
           "nearest": 100000
         },
         "exact": "57257820",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 57,257,820.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 57,300,000."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "57",
@@ -7614,6 +8454,10 @@
           "42180.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You compared your rounded 57,300,000 with the real 57,257,820.",
+          "WHL-7.03/s3": "57,300,000 take away 57,257,820 is 42,180."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "57",
@@ -7664,6 +8508,12 @@
           "nearest": 100000
         },
         "exact": "34682448",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 34,682,448.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 34,700,000."
+        },
         "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
           "34",
@@ -7709,6 +8559,10 @@
           "694000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You rounded the crowd first: 34,682,448 is about 34,700,000.",
+          "WHL-7.03/s3": "34,700,000 shared into 50s gives 694,000 groups."
+        },
         "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
           "34",
@@ -7760,6 +8614,12 @@
           "nearest": 100000
         },
         "exact": "5194820",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 5,194,820.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 5,200,000."
+        },
         "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
           "5",
@@ -7805,6 +8665,10 @@
           "104000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You rounded the crowd first: 5,194,820 is about 5,200,000.",
+          "WHL-7.03/s3": "5,200,000 shared into 50s gives 104,000 groups."
+        },
         "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
           "5",
@@ -7856,6 +8720,12 @@
           "nearest": 100000
         },
         "exact": "51265409",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 51,265,409.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 51,300,000."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "51",
@@ -7901,6 +8771,10 @@
           "34591.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You compared your rounded 51,300,000 with the real 51,265,409.",
+          "WHL-7.03/s3": "51,300,000 take away 51,265,409 is 34,591."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "51",
@@ -7951,6 +8825,12 @@
           "nearest": 100000
         },
         "exact": "92374959",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 92,374,959.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 92,400,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "92",
@@ -7996,6 +8876,10 @@
           "93400000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You added 1,000,000 to your rounded 92,400,000: 93,400,000.",
+          "WHL-7.03/s3": "1,000,000 more than 92,400,000 is 93,400,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "92",
@@ -8049,6 +8933,12 @@
           "nearest": 100000
         },
         "exact": "1795763",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 1,795,763.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 7 became 8.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 1,800,000."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "1",
@@ -8094,6 +8984,10 @@
           "4237.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You compared your rounded 1,800,000 with the real 1,795,763.",
+          "WHL-7.03/s3": "1,800,000 take away 1,795,763 is 4,237."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "1",
@@ -8144,6 +9038,12 @@
           "nearest": 100000
         },
         "exact": "5274608",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 5,274,608.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 5,300,000."
+        },
         "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
           "5",
@@ -8189,6 +9089,10 @@
           "106000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You rounded the crowd first: 5,274,608 is about 5,300,000.",
+          "WHL-7.03/s3": "5,300,000 shared into 50s gives 106,000 groups."
+        },
         "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
           "5",
@@ -8240,6 +9144,12 @@
           "nearest": 100000
         },
         "exact": "40371640",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 40,371,640.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 40,400,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "40",
@@ -8285,6 +9195,10 @@
           "41400000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You added 1,000,000 to your rounded 40,400,000: 41,400,000.",
+          "WHL-7.03/s3": "1,000,000 more than 40,400,000 is 41,400,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "40",
@@ -8338,6 +9252,12 @@
           "nearest": 100000
         },
         "exact": "77388618",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 77,388,618.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 77,400,000."
+        },
         "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
           "77",
@@ -8383,6 +9303,10 @@
           "1548000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You rounded the crowd first: 77,388,618 is about 77,400,000.",
+          "WHL-7.03/s3": "77,400,000 shared into 50s gives 1,548,000 groups."
+        },
         "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
           "77",
@@ -8434,6 +9358,12 @@
           "nearest": 100000
         },
         "exact": "1476959",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 1,476,959.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 1,500,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "1",
@@ -8479,6 +9409,10 @@
           "2500000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You added 1,000,000 to your rounded 1,500,000: 2,500,000.",
+          "WHL-7.03/s3": "1,000,000 more than 1,500,000 is 2,500,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "1",
@@ -8532,6 +9466,12 @@
           "nearest": 100000
         },
         "exact": "93362551",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 93,362,551.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 93,400,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "93",
@@ -8577,6 +9517,10 @@
           "94400000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You added 1,000,000 to your rounded 93,400,000: 94,400,000.",
+          "WHL-7.03/s3": "1,000,000 more than 93,400,000 is 94,400,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "93",
@@ -8630,6 +9574,12 @@
           "nearest": 100000
         },
         "exact": "5691051",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 5,691,051.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 5,700,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "5",
@@ -8675,6 +9625,10 @@
           "6700000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You added 1,000,000 to your rounded 5,700,000: 6,700,000.",
+          "WHL-7.03/s3": "1,000,000 more than 5,700,000 is 6,700,000."
+        },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
           "5",
@@ -8728,6 +9682,12 @@
           "nearest": 100000
         },
         "exact": "71469980",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 71,469,980.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 71,500,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "71",
@@ -8773,6 +9733,10 @@
           "72000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You underlined the millions digit of 71,500,000: the 1.",
+          "WHL-7.03/s3": "You rounded 71,500,000 to the nearest million: 72,000,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "71",
@@ -8823,6 +9787,12 @@
           "nearest": 100000
         },
         "exact": "1494048",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 1,494,048.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 1,500,000."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "1",
@@ -8868,6 +9838,10 @@
           "5952.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You compared your rounded 1,500,000 with the real 1,494,048.",
+          "WHL-7.03/s3": "1,500,000 take away 1,494,048 is 5,952."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "1",
@@ -8918,6 +9892,12 @@
           "nearest": 100000
         },
         "exact": "7196826",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 7,196,826.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 7,200,000."
+        },
         "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
           "7",
@@ -8963,6 +9943,10 @@
           "144000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You rounded the crowd first: 7,196,826 is about 7,200,000.",
+          "WHL-7.03/s3": "7,200,000 shared into 50s gives 144,000 groups."
+        },
         "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
           "7",
@@ -9006,6 +9990,12 @@
           "nearest": 100000
         },
         "exact": "7199645",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 7,199,645.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 1 became 2.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 7,200,000."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "7",
@@ -9043,6 +10033,10 @@
           "355.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You compared your rounded 7,200,000 with the real 7,199,645.",
+          "WHL-7.03/s3": "7,200,000 take away 7,199,645 is 355."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "7",
@@ -9093,6 +10087,12 @@
           "nearest": 100000
         },
         "exact": "14282617",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 14,282,617.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
+          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 14,300,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "14",
@@ -9138,6 +10138,10 @@
           "14000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You underlined the millions digit of 14,300,000: the 4.",
+          "WHL-7.03/s3": "You rounded 14,300,000 to the nearest million: 14,000,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "14",
@@ -9180,6 +10184,12 @@
           "nearest": 100000
         },
         "exact": "42357519",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 42,357,519.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 42,400,000."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "42",
@@ -9225,6 +10235,10 @@
           "42481.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You compared your rounded 42,400,000 with the real 42,357,519.",
+          "WHL-7.03/s3": "42,400,000 take away 42,357,519 is 42,481."
+        },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
           "42",
@@ -9275,6 +10289,12 @@
           "nearest": 100000
         },
         "exact": "78691513",
+        "whys": {
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 78,691,513.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 78,700,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "78",
@@ -9320,6 +10340,10 @@
           "79000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.03/s1": "You underlined the millions digit of 78,700,000: the 8.",
+          "WHL-7.03/s3": "You rounded 78,700,000 to the nearest million: 79,000,000."
+        },
         "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "78",

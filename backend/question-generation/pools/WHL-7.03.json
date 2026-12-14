@@ -67,6 +67,12 @@
         {
           "label": null,
           "prompt": "Round 36,493,923 to the nearest hundred thousand.",
+          "why": {
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 36,493,923.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+            "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 4 became 5.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 36,500,000."
+          },
           "round": {
             "nearest": 100000
           },
@@ -146,6 +152,12 @@
         {
           "label": null,
           "prompt": "Round off 1,265,939 to the nearest hundred thousand.",
+          "why": {
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 1,265,939.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+            "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 2 became 3.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 1,300,000."
+          },
           "round": {
             "nearest": 100000
           },
@@ -225,6 +237,12 @@
         {
           "label": null,
           "prompt": "Give the answer correct to the nearest hundred thousand: 90,552,012.",
+          "why": {
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 90,552,012.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+            "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 5 became 6.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 90,600,000."
+          },
           "round": {
             "nearest": 100000
           },
@@ -304,6 +322,12 @@
         {
           "label": null,
           "prompt": "Imagine 54,759,241 people came to a football match. Round the number of people to the nearest hundred thousand.",
+          "why": {
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 54,759,241.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+            "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 7 became 8.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 54,800,000."
+          },
           "round": {
             "nearest": 100000
           },
@@ -383,6 +407,12 @@
         {
           "label": null,
           "prompt": "Approximate 9,394,658 to the nearest hundred thousand.",
+          "why": {
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 9,394,658.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+            "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 3 became 4.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 9,400,000."
+          },
           "round": {
             "nearest": 100000
           },
@@ -462,6 +492,12 @@
         {
           "label": null,
           "prompt": "Imagine a town has 33,265,270 people. Round the number to the nearest hundred thousand.",
+          "why": {
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 33,265,270.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+            "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 2 became 3.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 33,300,000."
+          },
           "round": {
             "nearest": 100000
           },
@@ -541,6 +577,12 @@
         {
           "label": null,
           "prompt": "Imagine 21,654,738 people packed a ground. Write the number correct to the nearest hundred thousand.",
+          "why": {
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 21,654,738.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+            "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 6 became 7.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 21,700,000."
+          },
           "round": {
             "nearest": 100000
           },
@@ -620,6 +662,12 @@
         {
           "label": null,
           "prompt": "Round 8,459,132 to the nearest hundred thousand.",
+          "why": {
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 8,459,132.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+            "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 4 became 5.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 8,500,000."
+          },
           "round": {
             "nearest": 100000
           },
@@ -699,6 +747,12 @@
         {
           "label": null,
           "prompt": "Imagine a space probe's counter reads 35,771,473 km. Round the reading to the nearest hundred thousand.",
+          "why": {
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 7 in 35,771,473.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+            "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 7 became 8.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 35,800,000."
+          },
           "round": {
             "nearest": 100000
           },
@@ -779,6 +833,12 @@
           "label": "(a)",
           "prompt": "Round the number to the nearest hundred thousand.",
           "marks": 1,
+          "why": {
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 3,296,400.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+            "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 2 became 3.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 3,300,000."
+          },
           "round": {
             "nearest": 100000
           },
@@ -844,6 +904,10 @@
           "label": "(b)",
           "prompt": "Hence write the number that is 1,000,000 more than your answer.",
           "marks": 1,
+          "why": {
+            "WHL-7.03/s1": "You added 1,000,000 to your rounded 3,300,000: 4,300,000.",
+            "WHL-7.03/s3": "1,000,000 more than 3,300,000 is 4,300,000."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -921,6 +985,12 @@
           "label": "(a)",
           "prompt": "Round the number of people to the nearest hundred thousand.",
           "marks": 1,
+          "why": {
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 69,165,316.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+            "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 1 became 2.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 69,200,000."
+          },
           "round": {
             "nearest": 100000
           },
@@ -986,6 +1056,10 @@
           "label": "(b)",
           "prompt": "Hence find how much the rounded number is above the real number.",
           "marks": 2,
+          "why": {
+            "WHL-7.03/s1": "You compared your rounded 69,200,000 with the real 69,165,316.",
+            "WHL-7.03/s3": "69,200,000 take away 69,165,316 is 34,684."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1063,6 +1137,12 @@
           "label": "(a)",
           "prompt": "Round the number of people to the nearest hundred thousand.",
           "marks": 1,
+          "why": {
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 46,879,931.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
+            "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 8 became 9.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 46,900,000."
+          },
           "round": {
             "nearest": 100000
           },
@@ -1128,6 +1208,10 @@
           "label": "(b)",
           "prompt": "Hence estimate how many groups of 50 people there are.",
           "marks": 2,
+          "why": {
+            "WHL-7.03/s1": "You rounded the crowd first: 46,879,931 is about 46,900,000.",
+            "WHL-7.03/s3": "46,900,000 shared into 50s gives 938,000 groups."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1205,6 +1289,12 @@
           "label": "(a)",
           "prompt": "Round the number to the nearest hundred thousand.",
           "marks": 1,
+          "why": {
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 4,466,692.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
+            "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 4 became 5.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 4,500,000."
+          },
           "round": {
             "nearest": 100000
           },
@@ -1270,6 +1360,10 @@
           "label": "(b)",
           "prompt": "Hence round your answer to (a) to the nearest million.",
           "marks": 2,
+          "why": {
+            "WHL-7.03/s1": "You underlined the millions digit of 4,500,000: the 4.",
+            "WHL-7.03/s3": "You rounded 4,500,000 to the nearest million: 5,000,000."
+          },
           "answer": {
             "value": {
               "t": "rat",

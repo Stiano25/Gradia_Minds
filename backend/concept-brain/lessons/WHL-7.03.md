@@ -3,12 +3,12 @@ Family: Whole numbers and factors (WHL) · Level 7.03 · Hard prerequisites: WHL
 **Why this node:** the new part is rounding to any named place in big numbers, with a carry when a 9 rounds up. The famous wrong answer is rounding to the wrong place or rounding down every time (cutting the number off). It feeds estimating in 7.04 and in later decimals.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| WHL-7.03/s1 | Underline the digit in the place you are rounding to | WHL-7.01 |
-| WHL-7.03/s2 | Look at the digit just to its right | WHL-7.01 |
-| WHL-7.03/s3 | 5 or more: add 1 to the underlined digit. 4 or less: leave it | stay (WHL-7.03) |
-| WHL-7.03/s4 | Change every digit to the right of it into 0 | WHL-7.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| WHL-7.03/s1 | Underline the digit in the place you are rounding to | WHL-7.01 | You underlined the digit in the rounding place. |
+| WHL-7.03/s2 | Look at the digit just to its right | WHL-7.01 | You looked at the digit just to its right. |
+| WHL-7.03/s3 | 5 or more: add 1 to the underlined digit. 4 or less: leave it | stay (WHL-7.03) | You added 1 or left the digit, using the next digit. |
+| WHL-7.03/s4 | Change every digit to the right of it into 0 | WHL-7.01 | You changed every digit to the right into 0. |
 
 ## I do
 **Example A (plain): Round 4,350 to the nearest hundred.**

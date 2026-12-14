@@ -3,13 +3,13 @@ Family: Fractions (FRAC) · Level 8.03 · Hard prerequisites: FRAC-8.02 (order o
 **Why this node:** brackets change the order, mixed numbers must be made improper before multiplying or dividing, and real-life stories must be turned into a sum first. The famous wrong answers are ignoring the brackets and converting a mixed number wrongly. It closes the Fractions family.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-8.03/s1 | Write every mixed number as an improper fraction (and turn the story into a sum, with brackets for what happens first) | ROOT-mixed-numbers-to-improper-fractions |
-| FRAC-8.03/s2 | Work out the brackets first | FRAC-8.02 |
-| FRAC-8.03/s3 | Then multiply or divide (flip the second fraction to divide) | FRAC-7.11 |
-| FRAC-8.03/s4 | Then add or subtract left to right with a common denominator | FRAC-7.02 |
-| FRAC-8.03/s5 | Simplify, turn into a mixed number, add the units | stay (FRAC-8.03) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-8.03/s1 | Write every mixed number as an improper fraction (and turn the story into a sum, with brackets for what happens first) | ROOT-mixed-numbers-to-improper-fractions | You changed the mixed numbers to improper fractions and wrote the sum. |
+| FRAC-8.03/s2 | Work out the brackets first | FRAC-8.02 | You worked out the brackets before anything else. |
+| FRAC-8.03/s3 | Then multiply or divide (flip the second fraction to divide) | FRAC-7.11 | You multiplied or divided next, flipping the second fraction to divide. |
+| FRAC-8.03/s4 | Then add or subtract left to right with a common denominator | FRAC-7.02 | You finished with add and subtract, left to right, on a common bottom. |
+| FRAC-8.03/s5 | Simplify, turn into a mixed number, add the units | stay (FRAC-8.03) | You simplified, wrote a mixed number and put the units back. |
 
 ## I do
 **Example A (plain): Work out 2/3 × (1/2 + 1/4).**

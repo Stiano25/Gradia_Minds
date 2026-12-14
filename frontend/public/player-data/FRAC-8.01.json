@@ -10,22 +10,26 @@
     {
       "id": "FRAC-8.01/s1",
       "label": "Write the number as one fraction (a whole number n is n/1; a mixed number becomes improper)",
-      "prereq": "ROOT-mixed-numbers-to-improper-fractions"
+      "prereq": "ROOT-mixed-numbers-to-improper-fractions",
+      "why": "You wrote the number as one fraction: over 1, or improper."
     },
     {
       "id": "FRAC-8.01/s2",
       "label": "Flip it: the top and bottom swap places",
-      "prereq": "FRAC-7.07"
+      "prereq": "FRAC-7.07",
+      "why": "You flipped it by swapping the top and the bottom."
     },
     {
       "id": "FRAC-8.01/s3",
       "label": "Check: the number times its reciprocal must be 1",
-      "prereq": null
+      "prereq": null,
+      "why": "You checked that the number times its reciprocal gave 1."
     },
     {
       "id": "FRAC-8.01/s4",
       "label": "To divide by the number, multiply by its reciprocal",
-      "prereq": "FRAC-7.09"
+      "prereq": "FRAC-7.09",
+      "why": "You divided by multiplying by the reciprocal, flipping only the number you divide by."
     }
   ],
   "iDo": {
@@ -572,6 +576,9 @@
           "3.50"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 2/7 the right way up: 7/2, which is 3 1/2."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "2",
@@ -605,6 +612,9 @@
           "1/11"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 11/1 the right way up: 1/11."
+        },
         "templateId": "FRAC-8.01/t-easy-whole",
         "numbers": [
           "11"
@@ -638,6 +648,9 @@
           "1 1/3"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 3/4 the right way up: 4/3, which is 1 1/3."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "3",
@@ -673,6 +686,9 @@
           "0.50"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 2/1 the right way up: 1/2."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "2",
@@ -708,6 +724,9 @@
           "0.20"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 5/1 the right way up: 1/5."
+        },
         "templateId": "FRAC-8.01/t-easy-whole",
         "numbers": [
           "5"
@@ -743,6 +762,9 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 1/3 the right way up: 3/1, which is 3."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "1",
@@ -780,6 +802,9 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 1/9 the right way up: 9/1, which is 9."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "1",
@@ -817,6 +842,9 @@
           "3.50"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 2/7 the right way up: 7/2, which is 3 1/2."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "2",
@@ -851,6 +879,9 @@
           "3 1/3"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 3/10 the right way up: 10/3, which is 3 1/3."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "3",
@@ -884,6 +915,9 @@
           "1/15"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 15/1 the right way up: 1/15."
+        },
         "templateId": "FRAC-8.01/t-easy-whole",
         "numbers": [
           "15"
@@ -919,6 +953,9 @@
           "1.80"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 5/9 the right way up: 9/5, which is 1 4/5."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "5",
@@ -955,6 +992,9 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 1/4 the right way up: 4/1, which is 4."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "1",
@@ -989,6 +1029,9 @@
           "1/11"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 11/1 the right way up: 1/11."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "11",
@@ -1025,6 +1068,9 @@
           "2.50"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 2/5 the right way up: 5/2, which is 2 1/2."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "2",
@@ -1061,6 +1107,9 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 1/7 the right way up: 7/1, which is 7."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "1",
@@ -1097,6 +1146,9 @@
           "0.250"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 4/1 the right way up: 1/4."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "4",
@@ -1132,6 +1184,9 @@
           "0.50"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 2/1 the right way up: 1/2."
+        },
         "templateId": "FRAC-8.01/t-easy-whole",
         "numbers": [
           "2"
@@ -1166,6 +1221,9 @@
           "0.250"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 4/1 the right way up: 1/4."
+        },
         "templateId": "FRAC-8.01/t-easy-whole",
         "numbers": [
           "4"
@@ -1201,6 +1259,9 @@
           "1.50"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 2/3 the right way up: 3/2, which is 1 1/2."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "2",
@@ -1236,6 +1297,9 @@
           "0.20"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 5/1 the right way up: 1/5."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "5",
@@ -1272,6 +1336,9 @@
           "4.50"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 2/9 the right way up: 9/2, which is 4 1/2."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "2",
@@ -1307,6 +1374,9 @@
           "0.10"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 10/1 the right way up: 1/10."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "10",
@@ -1341,6 +1411,9 @@
           "1 1/6"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 6/7 the right way up: 7/6, which is 1 1/6."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "6",
@@ -1377,6 +1450,9 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 1/11 the right way up: 11/1, which is 11."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "1",
@@ -1414,6 +1490,9 @@
           "1.60"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 5/8 the right way up: 8/5, which is 1 3/5."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "5",
@@ -1448,6 +1527,9 @@
           "1 1/3"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 3/4 the right way up: 4/3, which is 1 1/3."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "3",
@@ -1484,6 +1566,9 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 1/5 the right way up: 5/1, which is 5."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "1",
@@ -1520,6 +1605,9 @@
           "0.10"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 10/1 the right way up: 1/10."
+        },
         "templateId": "FRAC-8.01/t-easy-whole",
         "numbers": [
           "10"
@@ -1555,6 +1643,9 @@
           "1.40"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 5/7 the right way up: 7/5, which is 1 2/5."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "5",
@@ -1590,6 +1681,9 @@
           "0.1250"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 8/1 the right way up: 1/8."
+        },
         "templateId": "FRAC-8.01/t-easy-whole",
         "numbers": [
           "8"
@@ -1622,6 +1716,9 @@
           "1/6"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 6/1 the right way up: 1/6."
+        },
         "templateId": "FRAC-8.01/t-easy-whole",
         "numbers": [
           "6"
@@ -1657,6 +1754,9 @@
           "1.50"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 2/3 the right way up: 3/2, which is 1 1/2."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "2",
@@ -1693,6 +1793,9 @@
           "1.60"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 5/8 the right way up: 8/5, which is 1 3/5."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "5",
@@ -1728,6 +1831,9 @@
           "0.1250"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 8/1 the right way up: 1/8."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "8",
@@ -1762,6 +1868,9 @@
           "1 1/6"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 6/7 the right way up: 7/6, which is 1 1/6."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "6",
@@ -1798,6 +1907,9 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 1/12 the right way up: 12/1, which is 12."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "1",
@@ -1832,6 +1944,9 @@
           "1/9"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 9/1 the right way up: 1/9."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "9",
@@ -1868,6 +1983,9 @@
           "1.250"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 4/5 the right way up: 5/4, which is 1 1/4."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "4",
@@ -1902,6 +2020,9 @@
           "1 2/3"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 3/5 the right way up: 5/3, which is 1 2/3."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "3",
@@ -1936,6 +2057,9 @@
           "1 1/7"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 7/8 the right way up: 8/7, which is 1 1/7."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "7",
@@ -1969,6 +2093,9 @@
           "1/9"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 9/1 the right way up: 1/9."
+        },
         "templateId": "FRAC-8.01/t-easy-whole",
         "numbers": [
           "9"
@@ -2001,6 +2128,9 @@
           "1/13"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 13/1 the right way up: 1/13."
+        },
         "templateId": "FRAC-8.01/t-easy-whole",
         "numbers": [
           "13"
@@ -2033,6 +2163,9 @@
           "1/12"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 12/1 the right way up: 1/12."
+        },
         "templateId": "FRAC-8.01/t-easy-whole",
         "numbers": [
           "12"
@@ -2066,6 +2199,9 @@
           "1 2/7"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 7/9 the right way up: 9/7, which is 1 2/7."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "7",
@@ -2102,6 +2238,9 @@
           "2.50"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 2/5 the right way up: 5/2, which is 2 1/2."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "2",
@@ -2138,6 +2277,9 @@
           "1.1250"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 8/9 the right way up: 9/8, which is 1 1/8."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "8",
@@ -2171,6 +2313,9 @@
           "1/14"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 14/1 the right way up: 1/14."
+        },
         "templateId": "FRAC-8.01/t-easy-whole",
         "numbers": [
           "14"
@@ -2203,6 +2348,9 @@
           "1/7"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 7/1 the right way up: 1/7."
+        },
         "templateId": "FRAC-8.01/t-easy-whole",
         "numbers": [
           "7"
@@ -2238,6 +2386,9 @@
           "1.250"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 4/5 the right way up: 5/4, which is 1 1/4."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "4",
@@ -2272,6 +2423,9 @@
           "2 2/3"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 3/8 the right way up: 8/3, which is 2 2/3."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "3",
@@ -2306,6 +2460,9 @@
           "1 3/7"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 7/10 the right way up: 10/7, which is 1 3/7."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "7",
@@ -2340,6 +2497,9 @@
           "1 1/7"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 7/8 the right way up: 8/7, which is 1 1/7."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "7",
@@ -2373,6 +2533,9 @@
           "1/6"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 6/1 the right way up: 1/6."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "6",
@@ -2407,6 +2570,9 @@
           "2 1/3"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 3/7 the right way up: 7/3, which is 2 1/3."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "3",
@@ -2443,6 +2609,9 @@
           "1.40"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 5/7 the right way up: 7/5, which is 1 2/5."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "5",
@@ -2477,6 +2646,9 @@
           "2 1/3"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 3/7 the right way up: 7/3, which is 2 1/3."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "3",
@@ -2513,6 +2685,9 @@
           "1.750"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 4/7 the right way up: 7/4, which is 1 3/4."
+        },
         "templateId": "FRAC-8.01/t-easy-fraction",
         "numbers": [
           "4",
@@ -2546,6 +2721,9 @@
           "1/3"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 3/1 the right way up: 1/3."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "3",
@@ -2582,6 +2760,9 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 1/6 the right way up: 6/1, which is 6."
+        },
         "templateId": "FRAC-8.01/t-easy-product",
         "numbers": [
           "1",
@@ -2619,6 +2800,9 @@
           "2.250"
         ],
         "form": "mixed",
+        "whys": {
+          "FRAC-8.01/s2": "You flipped 4/9 the right way up: 9/4, which is 2 1/4."
+        },
         "templateId": "FRAC-8.01/t-easy-mixed-form",
         "numbers": [
           "4",
@@ -2654,6 +2838,10 @@
           "8/33"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 4 1/8 into 33/8 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 33/8 the right way up: 8/33."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "4",
@@ -2697,6 +2885,10 @@
           "7 1/3"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 1 1/2 into 3/2 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 1 1/2 and multiplied: 11 × 2/3 = 22/3."
+        },
         "templateId": "FRAC-8.01/t-std-divide-whole",
         "numbers": [
           "11",
@@ -2740,6 +2932,10 @@
           "4/27"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 6 3/4 into 27/4 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 27/4 the right way up: 4/27."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "6",
@@ -2783,6 +2979,10 @@
           "5 1/3"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 2 1/4 into 9/4 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 2 1/4 and multiplied: 12 × 4/9 = 16/3."
+        },
         "templateId": "FRAC-8.01/t-std-divide-whole",
         "numbers": [
           "12",
@@ -2828,6 +3028,10 @@
           "0.750"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 1/3 into 4/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 4/3 the right way up: 3/4."
+        },
         "templateId": "FRAC-8.01/t-std-mixed",
         "numbers": [
           "1",
@@ -2872,6 +3076,10 @@
           "0.70"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 3/7 into 10/7 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 10/7 the right way up: 7/10."
+        },
         "templateId": "FRAC-8.01/t-std-one-divided",
         "numbers": [
           "1",
@@ -2915,6 +3123,10 @@
           "6/23"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 5/6 into 23/6 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 23/6 the right way up: 6/23."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "3",
@@ -2957,6 +3169,10 @@
           "5/9"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 4/5 into 9/5 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 9/5 the right way up: 5/9."
+        },
         "templateId": "FRAC-8.01/t-std-product",
         "numbers": [
           "1",
@@ -3003,6 +3219,10 @@
           "4.1250"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 2 2/3 into 8/3 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 2 2/3 and multiplied: 11 × 3/8 = 33/8."
+        },
         "templateId": "FRAC-8.01/t-std-divide-whole",
         "numbers": [
           "11",
@@ -3046,6 +3266,10 @@
           "5/23"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 4 3/5 into 23/5 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 23/5 the right way up: 5/23."
+        },
         "templateId": "FRAC-8.01/t-std-mixed",
         "numbers": [
           "4",
@@ -3088,6 +3312,10 @@
           "5/12"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 2/5 into 12/5 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 12/5 the right way up: 5/12."
+        },
         "templateId": "FRAC-8.01/t-std-one-divided",
         "numbers": [
           "1",
@@ -3131,6 +3359,10 @@
           "3/7"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 1/3 into 7/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 7/3 the right way up: 3/7."
+        },
         "templateId": "FRAC-8.01/t-std-product",
         "numbers": [
           "2",
@@ -3174,6 +3406,10 @@
           "7/23"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 2/7 into 23/7 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 23/7 the right way up: 7/23."
+        },
         "templateId": "FRAC-8.01/t-std-product",
         "numbers": [
           "3",
@@ -3217,6 +3453,10 @@
           "5/11"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 1/5 into 11/5 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 11/5 the right way up: 5/11."
+        },
         "templateId": "FRAC-8.01/t-std-product",
         "numbers": [
           "2",
@@ -3260,6 +3500,10 @@
           "8/49"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 6 1/8 into 49/8 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 49/8 the right way up: 8/49."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "6",
@@ -3302,6 +3546,10 @@
           "6/19"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 1/6 into 19/6 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 19/6 the right way up: 6/19."
+        },
         "templateId": "FRAC-8.01/t-std-product",
         "numbers": [
           "3",
@@ -3346,6 +3594,10 @@
           "1 17/18"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 3 3/5 into 18/5 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 3 3/5 and multiplied: 7 × 5/18 = 35/18."
+        },
         "templateId": "FRAC-8.01/t-std-divide-whole",
         "numbers": [
           "7",
@@ -3391,6 +3643,10 @@
           "0.30"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 1/3 into 10/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 10/3 the right way up: 3/10."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "3",
@@ -3433,6 +3689,10 @@
           "3/11"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 2/3 into 11/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 11/3 the right way up: 3/11."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "3",
@@ -3477,6 +3737,10 @@
           "0.750"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 1/3 into 4/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 4/3 the right way up: 3/4."
+        },
         "templateId": "FRAC-8.01/t-std-one-divided",
         "numbers": [
           "1",
@@ -3520,6 +3784,10 @@
           "5/6"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 1/5 into 6/5 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 6/5 the right way up: 5/6."
+        },
         "templateId": "FRAC-8.01/t-std-mixed",
         "numbers": [
           "1",
@@ -3564,6 +3832,10 @@
           "0.3750"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 2/3 into 8/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 8/3 the right way up: 3/8."
+        },
         "templateId": "FRAC-8.01/t-std-product",
         "numbers": [
           "2",
@@ -3609,6 +3881,10 @@
           "0.150"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 6 2/3 into 20/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 20/3 the right way up: 3/20."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "6",
@@ -3651,6 +3927,10 @@
           "4/11"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 3/4 into 11/4 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 11/4 the right way up: 4/11."
+        },
         "templateId": "FRAC-8.01/t-std-one-divided",
         "numbers": [
           "1",
@@ -3694,6 +3974,10 @@
           "4/13"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 1/4 into 13/4 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 13/4 the right way up: 4/13."
+        },
         "templateId": "FRAC-8.01/t-std-mixed",
         "numbers": [
           "3",
@@ -3736,6 +4020,10 @@
           "3/17"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 5 2/3 into 17/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 17/3 the right way up: 3/17."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "5",
@@ -3779,6 +4067,10 @@
           "1 1/11"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 3 2/3 into 11/3 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 3 2/3 and multiplied: 4 × 3/11 = 12/11."
+        },
         "templateId": "FRAC-8.01/t-std-divide-whole",
         "numbers": [
           "4",
@@ -3822,6 +4114,10 @@
           "9/14"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 5/9 into 14/9 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 14/9 the right way up: 9/14."
+        },
         "templateId": "FRAC-8.01/t-std-mixed",
         "numbers": [
           "1",
@@ -3866,6 +4162,10 @@
           "0.43750"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 2/7 into 16/7 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 16/7 the right way up: 7/16."
+        },
         "templateId": "FRAC-8.01/t-std-mixed",
         "numbers": [
           "2",
@@ -3908,6 +4208,10 @@
           "7/38"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 5 3/7 into 38/7 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 38/7 the right way up: 7/38."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "5",
@@ -3950,6 +4254,10 @@
           "3/19"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 6 1/3 into 19/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 19/3 the right way up: 3/19."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "6",
@@ -3994,6 +4302,10 @@
           "0.90"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 1/9 into 10/9 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 10/9 the right way up: 9/10."
+        },
         "templateId": "FRAC-8.01/t-std-one-divided",
         "numbers": [
           "1",
@@ -4037,6 +4349,10 @@
           "9/34"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 7/9 into 34/9 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 34/9 the right way up: 9/34."
+        },
         "templateId": "FRAC-8.01/t-std-one-divided",
         "numbers": [
           "1",
@@ -4081,6 +4397,10 @@
           "1 2/3"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 3 3/5 into 18/5 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 3 3/5 and multiplied: 6 × 5/18 = 5/3."
+        },
         "templateId": "FRAC-8.01/t-std-divide-whole",
         "numbers": [
           "6",
@@ -4124,6 +4444,10 @@
           "8/29"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 5/8 into 29/8 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 29/8 the right way up: 8/29."
+        },
         "templateId": "FRAC-8.01/t-std-product",
         "numbers": [
           "3",
@@ -4167,6 +4491,10 @@
           "7/17"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 3/7 into 17/7 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 17/7 the right way up: 7/17."
+        },
         "templateId": "FRAC-8.01/t-std-one-divided",
         "numbers": [
           "1",
@@ -4210,6 +4538,10 @@
           "8/35"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 4 3/8 into 35/8 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 35/8 the right way up: 8/35."
+        },
         "templateId": "FRAC-8.01/t-std-mixed",
         "numbers": [
           "4",
@@ -4252,6 +4584,10 @@
           "4/13"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 1/4 into 13/4 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 13/4 the right way up: 4/13."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "3",
@@ -4294,6 +4630,10 @@
           "7/36"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 5 1/7 into 36/7 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 36/7 the right way up: 7/36."
+        },
         "templateId": "FRAC-8.01/t-std-mixed",
         "numbers": [
           "5",
@@ -4339,6 +4679,10 @@
           "1.250"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 3 1/5 into 16/5 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 3 1/5 and multiplied: 4 × 5/16 = 5/4."
+        },
         "templateId": "FRAC-8.01/t-std-divide-whole",
         "numbers": [
           "4",
@@ -4384,6 +4728,10 @@
           "0.70"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 3/7 into 10/7 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 10/7 the right way up: 7/10."
+        },
         "templateId": "FRAC-8.01/t-std-product",
         "numbers": [
           "1",
@@ -4427,6 +4775,10 @@
           "5/27"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 5 2/5 into 27/5 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 27/5 the right way up: 5/27."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "5",
@@ -4469,6 +4821,10 @@
           "8/21"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 5/8 into 21/8 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 21/8 the right way up: 8/21."
+        },
         "templateId": "FRAC-8.01/t-std-product",
         "numbers": [
           "2",
@@ -4512,6 +4868,10 @@
           "9/13"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 4/9 into 13/9 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 13/9 the right way up: 9/13."
+        },
         "templateId": "FRAC-8.01/t-std-mixed",
         "numbers": [
           "1",
@@ -4554,6 +4914,10 @@
           "5/14"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 4/5 into 14/5 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 14/5 the right way up: 5/14."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "2",
@@ -4596,6 +4960,10 @@
           "7/19"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 5/7 into 19/7 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 19/7 the right way up: 7/19."
+        },
         "templateId": "FRAC-8.01/t-std-mixed",
         "numbers": [
           "2",
@@ -4638,6 +5006,10 @@
           "2/11"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 5 1/2 into 11/2 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 11/2 the right way up: 2/11."
+        },
         "templateId": "FRAC-8.01/t-std-mixed",
         "numbers": [
           "5",
@@ -4680,6 +5052,10 @@
           "7/30"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 4 2/7 into 30/7 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 30/7 the right way up: 7/30."
+        },
         "templateId": "FRAC-8.01/t-std-product",
         "numbers": [
           "4",
@@ -4725,6 +5101,10 @@
           "0.30"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 1/3 into 10/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 10/3 the right way up: 3/10."
+        },
         "templateId": "FRAC-8.01/t-std-one-divided",
         "numbers": [
           "1",
@@ -4769,6 +5149,10 @@
           "2 7/9"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 1 4/5 into 9/5 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 1 4/5 and multiplied: 5 × 5/9 = 25/9."
+        },
         "templateId": "FRAC-8.01/t-std-divide-whole",
         "numbers": [
           "5",
@@ -4812,6 +5196,10 @@
           "4/15"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 3/4 into 15/4 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 15/4 the right way up: 4/15."
+        },
         "templateId": "FRAC-8.01/t-std-one-divided",
         "numbers": [
           "1",
@@ -4856,6 +5244,10 @@
           "1 5/7"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 3 1/2 into 7/2 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 3 1/2 and multiplied: 6 × 2/7 = 12/7."
+        },
         "templateId": "FRAC-8.01/t-std-divide-whole",
         "numbers": [
           "6",
@@ -4900,6 +5292,10 @@
           "2 10/13"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 3 1/4 into 13/4 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 3 1/4 and multiplied: 9 × 4/13 = 36/13."
+        },
         "templateId": "FRAC-8.01/t-std-divide-whole",
         "numbers": [
           "9",
@@ -4946,6 +5342,10 @@
           "7.20"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 1 1/4 into 5/4 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 1 1/4 and multiplied: 9 × 4/5 = 36/5."
+        },
         "templateId": "FRAC-8.01/t-std-divide-whole",
         "numbers": [
           "9",
@@ -4990,6 +5390,10 @@
           "3 3/7"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 2 1/3 into 7/3 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 2 1/3 and multiplied: 8 × 3/7 = 24/7."
+        },
         "templateId": "FRAC-8.01/t-std-divide-whole",
         "numbers": [
           "8",
@@ -5033,6 +5437,10 @@
           "9/22"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 4/9 into 22/9 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 22/9 the right way up: 9/22."
+        },
         "templateId": "FRAC-8.01/t-std-one-divided",
         "numbers": [
           "1",
@@ -5076,6 +5484,10 @@
           "5/23"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 4 3/5 into 23/5 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 23/5 the right way up: 5/23."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "4",
@@ -5118,6 +5530,10 @@
           "8/13"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 5/8 into 13/8 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 13/8 the right way up: 8/13."
+        },
         "templateId": "FRAC-8.01/t-std-product",
         "numbers": [
           "1",
@@ -5161,6 +5577,10 @@
           "8/55"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 6 7/8 into 55/8 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 55/8 the right way up: 8/55."
+        },
         "templateId": "FRAC-8.01/t-std-inverse",
         "numbers": [
           "6",
@@ -5203,6 +5623,10 @@
           "8/23"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 7/8 into 23/8 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 23/8 the right way up: 8/23."
+        },
         "templateId": "FRAC-8.01/t-std-one-divided",
         "numbers": [
           "1",
@@ -5250,6 +5674,10 @@
           "0.320"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 1/8 into 25/8 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 25/8 the right way up: 8/25."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "3",
@@ -5295,6 +5723,10 @@
           "1.280"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 3 1/8 into 25/8 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 3 1/8 and multiplied: 4 × 8/25 = 32/25."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "8",
@@ -5342,6 +5774,10 @@
           "0.3750"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 2/3 into 8/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 8/3 the right way up: 3/8."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "8",
@@ -5391,6 +5827,10 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 2 2/3 into 8/3 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 2 2/3 and multiplied: 8 × 3/8 = 3."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "8",
@@ -5438,6 +5878,10 @@
           "0.40"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 1/2 into 5/2 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 5/2 the right way up: 2/5."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "2",
@@ -5483,6 +5927,10 @@
           "2.80"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 2 1/2 into 5/2 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 2 1/2 and multiplied: 7 × 2/5 = 14/5."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "2",
@@ -5531,6 +5979,9 @@
           "2.40"
         ],
         "form": "improper",
+        "whys": {
+          "FRAC-8.01/s1": "You counted the pieces in 2 2/5: 2 × 5 = 10, then added 2 to get 12/5."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "2",
@@ -5565,6 +6016,10 @@
           "5/12"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 2/5 into 12/5 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 12/5 the right way up: 5/12."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "12",
@@ -5609,6 +6064,10 @@
           "35/96"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 2 2/5 into 12/5 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 2 2/5 and multiplied: 7/8 × 5/12 = 35/96."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "12",
@@ -5659,6 +6118,10 @@
           "0.3750"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 2/3 into 8/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 8/3 the right way up: 3/8."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "16",
@@ -5708,6 +6171,10 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 2 2/3 into 8/3 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 2 2/3 and multiplied: 16 × 3/8 = 6."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "16",
@@ -5754,6 +6221,9 @@
           "5 1/3"
         ],
         "form": "improper",
+        "whys": {
+          "FRAC-8.01/s1": "You counted the pieces in 5 1/3: 5 × 3 = 15, then added 1 to get 16/3."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "5",
@@ -5790,6 +6260,10 @@
           "0.18750"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 5 1/3 into 16/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 16/3 the right way up: 3/16."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "16",
@@ -5836,6 +6310,10 @@
           "0.0750"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 5 1/3 into 16/3 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 5 1/3 and multiplied: 2/5 × 3/16 = 3/40."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "16",
@@ -5884,6 +6362,10 @@
           "6/17"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 5/6 into 17/6 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 17/6 the right way up: 6/17."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "2",
@@ -5927,6 +6409,10 @@
           "3 3/17"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 2 5/6 into 17/6 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 2 5/6 and multiplied: 9 × 6/17 = 54/17."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "6",
@@ -5975,6 +6461,9 @@
           "3.750"
         ],
         "form": "improper",
+        "whys": {
+          "FRAC-8.01/s1": "You counted the pieces in 3 3/4: 3 × 4 = 12, then added 3 to get 15/4."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "3",
@@ -6009,6 +6498,10 @@
           "4/15"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 3/4 into 15/4 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 15/4 the right way up: 4/15."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "15",
@@ -6053,6 +6546,10 @@
           "4/35"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 3 3/4 into 15/4 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 3 3/4 and multiplied: 3/7 × 4/15 = 4/35."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "15",
@@ -6103,6 +6600,10 @@
           "0.80"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 1/4 into 5/4 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 5/4 the right way up: 4/5."
+        },
         "templateId": "FRAC-8.01/t-exam-printer-word",
         "numbers": [
           "1",
@@ -6149,6 +6650,10 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 1 1/4 into 5/4 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 1 1/4 and multiplied: 5 × 4/5 = 4."
+        },
         "templateId": "FRAC-8.01/t-exam-printer-word",
         "numbers": [
           "1",
@@ -6196,6 +6701,10 @@
           "0.80"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 1/4 into 5/4 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 5/4 the right way up: 4/5."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "10",
@@ -6245,6 +6754,10 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 1 1/4 into 5/4 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 1 1/4 and multiplied: 10 × 4/5 = 8."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "10",
@@ -6290,6 +6803,10 @@
           "8/45"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 3 3/4 into 15/4 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 3 3/4 and multiplied: 2/3 × 4/15 = 8/45."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "15",
@@ -6338,6 +6855,10 @@
           "2/9"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 4 1/2 into 9/2 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 9/2 the right way up: 2/9."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "4",
@@ -6380,6 +6901,10 @@
           "2/3"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 4 1/2 into 9/2 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 4 1/2 and multiplied: 3 × 2/9 = 2/3."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "2",
@@ -6427,6 +6952,10 @@
           "0.80"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 1/4 into 5/4 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 5/4 the right way up: 4/5."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "5",
@@ -6476,6 +7005,10 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 1 1/4 into 5/4 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 1 1/4 and multiplied: 5 × 4/5 = 4."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "5",
@@ -6521,6 +7054,10 @@
           "4/7"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 3/4 into 7/4 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 7/4 the right way up: 4/7."
+        },
         "templateId": "FRAC-8.01/t-exam-printer-word",
         "numbers": [
           "1",
@@ -6567,6 +7104,10 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 1 3/4 into 7/4 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 1 3/4 and multiplied: 14 × 4/7 = 8."
+        },
         "templateId": "FRAC-8.01/t-exam-printer-word",
         "numbers": [
           "1",
@@ -6614,6 +7155,10 @@
           "0.750"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 1/3 into 4/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 4/3 the right way up: 3/4."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "1",
@@ -6659,6 +7204,10 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 1 1/3 into 4/3 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 1 1/3 and multiplied: 8 × 3/4 = 6."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "3",
@@ -6706,6 +7255,10 @@
           "0.750"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 1/3 into 4/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 4/3 the right way up: 3/4."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "8",
@@ -6755,6 +7308,10 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 1 1/3 into 4/3 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 1 1/3 and multiplied: 8 × 3/4 = 6."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "8",
@@ -6800,6 +7357,10 @@
           "5/11"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 1/5 into 11/5 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 11/5 the right way up: 5/11."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "2",
@@ -6843,6 +7404,10 @@
           "1 9/11"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 2 1/5 into 11/5 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 2 1/5 and multiplied: 4 × 5/11 = 20/11."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "5",
@@ -6888,6 +7453,10 @@
           "2/3"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 1/2 into 3/2 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 3/2 the right way up: 2/3."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "1",
@@ -6931,6 +7500,10 @@
           "7 1/3"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 1 1/2 into 3/2 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 1 1/2 and multiplied: 11 × 2/3 = 22/3."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "2",
@@ -6978,6 +7551,10 @@
           "0.60"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 2/3 into 5/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 5/3 the right way up: 3/5."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "5",
@@ -7027,6 +7604,10 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 1 2/3 into 5/3 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 1 2/3 and multiplied: 5 × 3/5 = 3."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "5",
@@ -7073,6 +7654,9 @@
           "4 6/7"
         ],
         "form": "improper",
+        "whys": {
+          "FRAC-8.01/s1": "You counted the pieces in 4 6/7: 4 × 7 = 28, then added 6 to get 34/7."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "4",
@@ -7107,6 +7691,10 @@
           "7/34"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 4 6/7 into 34/7 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 34/7 the right way up: 7/34."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "34",
@@ -7151,6 +7739,10 @@
           "7/51"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 4 6/7 into 34/7 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 4 6/7 and multiplied: 2/3 × 7/34 = 7/51."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "34",
@@ -7202,6 +7794,9 @@
           "2.250"
         ],
         "form": "improper",
+        "whys": {
+          "FRAC-8.01/s1": "You counted the pieces in 2 1/4: 2 × 4 = 8, then added 1 to get 9/4."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "2",
@@ -7236,6 +7831,10 @@
           "4/9"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 1/4 into 9/4 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 9/4 the right way up: 4/9."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "9",
@@ -7280,6 +7879,10 @@
           "7/18"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 2 1/4 into 9/4 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 2 1/4 and multiplied: 7/8 × 4/9 = 7/18."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "9",
@@ -7330,6 +7933,10 @@
           "0.60"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 1 2/3 into 5/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 5/3 the right way up: 3/5."
+        },
         "templateId": "FRAC-8.01/t-exam-printer-word",
         "numbers": [
           "1",
@@ -7376,6 +7983,10 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 1 2/3 into 5/3 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 1 2/3 and multiplied: 5 × 3/5 = 3."
+        },
         "templateId": "FRAC-8.01/t-exam-printer-word",
         "numbers": [
           "1",
@@ -7422,6 +8033,9 @@
           "5 2/7"
         ],
         "form": "improper",
+        "whys": {
+          "FRAC-8.01/s1": "You counted the pieces in 5 2/7: 5 × 7 = 35, then added 2 to get 37/7."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "5",
@@ -7456,6 +8070,10 @@
           "7/37"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 5 2/7 into 37/7 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 37/7 the right way up: 7/37."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "37",
@@ -7500,6 +8118,10 @@
           "28/185"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 5 2/7 into 37/7 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 5 2/7 and multiplied: 4/5 × 7/37 = 28/185."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "37",
@@ -7551,6 +8173,9 @@
           "5.20"
         ],
         "form": "improper",
+        "whys": {
+          "FRAC-8.01/s1": "You counted the pieces in 5 1/5: 5 × 5 = 25, then added 1 to get 26/5."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "5",
@@ -7585,6 +8210,10 @@
           "5/26"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 5 1/5 into 26/5 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 26/5 the right way up: 5/26."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "26",
@@ -7629,6 +8258,10 @@
           "5/39"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 5 1/5 into 26/5 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 5 1/5 and multiplied: 2/3 × 5/26 = 5/39."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "26",
@@ -7677,6 +8310,10 @@
           "8/27"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 3/8 into 27/8 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 27/8 the right way up: 8/27."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "3",
@@ -7720,6 +8357,10 @@
           "2 26/27"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 3 3/8 into 27/8 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 3 3/8 and multiplied: 10 × 8/27 = 80/27."
+        },
         "templateId": "FRAC-8.01/t-exam-hence-divide",
         "numbers": [
           "8",
@@ -7767,6 +8408,10 @@
           "0.40"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 2 1/2 into 5/2 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 5/2 the right way up: 2/5."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "5",
@@ -7816,6 +8461,10 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You turned 2 1/2 into 5/2 before flipping it.",
+          "FRAC-8.01/s4": "You flipped only 2 1/2 and multiplied: 5 × 2/5 = 2."
+        },
         "templateId": "FRAC-8.01/t-exam-cloth-word",
         "numbers": [
           "5",
@@ -7862,6 +8511,9 @@
           "3 1/3"
         ],
         "form": "improper",
+        "whys": {
+          "FRAC-8.01/s1": "You counted the pieces in 3 1/3: 3 × 3 = 9, then added 1 to get 10/3."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "3",
@@ -7898,6 +8550,10 @@
           "0.30"
         ],
         "form": null,
+        "whys": {
+          "FRAC-8.01/s1": "You changed 3 1/3 into 10/3 before flipping it.",
+          "FRAC-8.01/s2": "You flipped 10/3 the right way up: 3/10."
+        },
         "templateId": "FRAC-8.01/t-exam-three-parts",
         "numbers": [
           "10",

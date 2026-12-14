@@ -1,0 +1,1404 @@
+{
+  "nodeId": "RATIO-8.04",
+  "seed": 2507060801,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "RATIO-8.04/s1",
+    "RATIO-8.04/s2",
+    "RATIO-8.04/s3",
+    "RATIO-8.04/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "RATIO-8.04/m1",
+      "did": "divided the wrong way round, so it came out per the other quantity",
+      "step": "RATIO-8.04/s1",
+      "reveals": [
+        "RATIO-8.04"
+      ],
+      "feedback": "The word per says which quantity goes on the bottom. Divide the amount by the quantity that comes after per."
+    },
+    {
+      "id": "RATIO-8.04/m2",
+      "did": "multiplied the two numbers instead of dividing",
+      "step": "RATIO-8.04/s2",
+      "reveals": [
+        "ROOT-whole-numbers-multiply-and-divide"
+      ],
+      "feedback": "A rate is the amount for ONE unit, so divide. Check by multiplying your answer back by the number of units."
+    },
+    {
+      "id": "RATIO-8.04/m3",
+      "did": "divided and threw the remainder away",
+      "step": "RATIO-8.04/s2",
+      "reveals": [
+        "ROOT-long-division"
+      ],
+      "feedback": "The division does not come out whole. 8 × 12 = 96 leaves 4 over, and 4 out of 8 is a half."
+    },
+    {
+      "id": "RATIO-8.04/m4",
+      "did": "subtracted one number from the other instead of dividing",
+      "step": "RATIO-8.04/s2",
+      "reveals": [
+        "ROOT-whole-numbers-subtract"
+      ],
+      "feedback": "Per unit means sharing equally, not taking away. At that rate the units would come to far more than the whole amount."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RATIO-8.04/q01",
+      "nodeId": "RATIO-8.04",
+      "band": "easy",
+      "templateId": "RATIO-8.04/t-easy-flour",
+      "kind": "word",
+      "wording": "Price per kg",
+      "context": "maize-flour-shelf",
+      "params": {
+        "qty": 2,
+        "amt": 160
+      },
+      "stem": "Imagine 2 kg of maize flour cost KSh 160.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is the price of 1 kg? Type the number only.",
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 2.",
+            "RATIO-8.04/s2": "You divided 160 by 2: 160 ÷ 2 = 80.",
+            "RATIO-8.04/s3": "You wrote both units: KSh 80 per kilogram."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 80,
+              "d": 1
+            },
+            "display": "80",
+            "display_sup": "80"
+          },
+          "accepted": [
+            "80",
+            "80.0",
+            "+80",
+            "80.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 80
+              },
+              "display": "0.0125",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 320,
+                "d": 1
+              },
+              "display": "320",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 158,
+                "d": 1
+              },
+              "display": "158",
+              "mistakeId": "RATIO-8.04/m4",
+              "reveals": [
+                "ROOT-whole-numbers-subtract"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.04/q02",
+      "nodeId": "RATIO-8.04",
+      "band": "easy",
+      "templateId": "RATIO-8.04/t-easy-eggs",
+      "kind": "word",
+      "wording": "Price of one item",
+      "context": "eggs-in-a-tray",
+      "params": {
+        "qty": 5,
+        "amt": 150
+      },
+      "stem": "Imagine 5 eggs cost KSh 150.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is the price of one egg? Type the number only.",
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 5.",
+            "RATIO-8.04/s2": "You divided 150 by 5: 150 ÷ 5 = 30.",
+            "RATIO-8.04/s3": "You wrote both units: KSh 30 per egg."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 30,
+              "d": 1
+            },
+            "display": "30",
+            "display_sup": "30"
+          },
+          "accepted": [
+            "30",
+            "30.0",
+            "+30",
+            "30.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 30
+              },
+              "display": "1/30",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 750,
+                "d": 1
+              },
+              "display": "750",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 145,
+                "d": 1
+              },
+              "display": "145",
+              "mistakeId": "RATIO-8.04/m4",
+              "reveals": [
+                "ROOT-whole-numbers-subtract"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.04/q03",
+      "nodeId": "RATIO-8.04",
+      "band": "easy",
+      "templateId": "RATIO-8.04/t-easy-tap",
+      "kind": "word",
+      "wording": "Litres per minute",
+      "context": "tap-filling-a-tank",
+      "params": {
+        "qty": 7,
+        "amt": 42
+      },
+      "stem": "A tap fills 42 litres in 7 minutes.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many litres does it give per minute? Type the number only.",
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the minutes go on the bottom, so you divided by 7.",
+            "RATIO-8.04/s2": "You divided 42 by 7: 42 ÷ 7 = 6.",
+            "RATIO-8.04/s3": "You wrote both units: 6 litres per minute."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 294,
+                "d": 1
+              },
+              "display": "294",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 35,
+                "d": 1
+              },
+              "display": "35",
+              "mistakeId": "RATIO-8.04/m4",
+              "reveals": [
+                "ROOT-whole-numbers-subtract"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.04/q04",
+      "nodeId": "RATIO-8.04",
+      "band": "easy",
+      "templateId": "RATIO-8.04/t-easy-boda",
+      "kind": "word",
+      "wording": "Kilometres per litre",
+      "context": "boda-on-a-trip",
+      "params": {
+        "qty": 5,
+        "amt": 60
+      },
+      "stem": "Imagine a boda boda travels 60 km on 5 litres of petrol.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many km does it travel per litre? Type the number only.",
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the litres go on the bottom, so you divided by 5.",
+            "RATIO-8.04/s2": "You divided 60 by 5: 60 ÷ 5 = 12.",
+            "RATIO-8.04/s3": "You wrote both units: 12 km per litre."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 1
+            },
+            "display": "12",
+            "display_sup": "12"
+          },
+          "accepted": [
+            "12",
+            "12.0",
+            "+12",
+            "12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 12
+              },
+              "display": "1/12",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 300,
+                "d": 1
+              },
+              "display": "300",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 55,
+                "d": 1
+              },
+              "display": "55",
+              "mistakeId": "RATIO-8.04/m4",
+              "reveals": [
+                "ROOT-whole-numbers-subtract"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.04/q05",
+      "nodeId": "RATIO-8.04",
+      "band": "standard",
+      "templateId": "RATIO-8.04/t-std-cloth",
+      "kind": "word",
+      "wording": "Price per metre",
+      "context": "cloth-in-a-shop",
+      "params": {
+        "qty": 6,
+        "amt": 900
+      },
+      "stem": "Imagine 6 m of cloth cost KSh 900.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the price per metre. Type the number only.",
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the metres go on the bottom, so you divided by 6.",
+            "RATIO-8.04/s2": "You divided 900 by 6: 900 ÷ 6 = 150.",
+            "RATIO-8.04/s3": "You wrote both units: KSh 150 per metre."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 150,
+              "d": 1
+            },
+            "display": "150",
+            "display_sup": "150"
+          },
+          "accepted": [
+            "150",
+            "150.0",
+            "+150",
+            "150.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 150
+              },
+              "display": "1/150",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5400,
+                "d": 1
+              },
+              "display": "5400",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 894,
+                "d": 1
+              },
+              "display": "894",
+              "mistakeId": "RATIO-8.04/m4",
+              "reveals": [
+                "ROOT-whole-numbers-subtract"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.04/q06",
+      "nodeId": "RATIO-8.04",
+      "band": "standard",
+      "templateId": "RATIO-8.04/t-std-petrol",
+      "kind": "word",
+      "wording": "Kilometres per litre",
+      "context": "car-on-a-journey",
+      "params": {
+        "qty": 6,
+        "amt": 57
+      },
+      "stem": "Imagine a car travels 57 km on 6 litres of petrol.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many km per litre does it travel? Type the number only.",
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the litres go on the bottom, so you divided by 6.",
+            "RATIO-8.04/s2": "You divided 57 by 6: 57 ÷ 6 = 9.5.",
+            "RATIO-8.04/s3": "You wrote both units: 9.5 km per litre."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 19,
+              "d": 2
+            },
+            "display": "9.5",
+            "display_sup": "9.5"
+          },
+          "accepted": [
+            "19/2",
+            "9 1/2",
+            "9.5",
+            "9.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 19
+              },
+              "display": "2/19",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 342,
+                "d": 1
+              },
+              "display": "342",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "RATIO-8.04/m3",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.04/q07",
+      "nodeId": "RATIO-8.04",
+      "band": "standard",
+      "templateId": "RATIO-8.04/t-std-charge",
+      "kind": "word",
+      "wording": "Kilometres per unit",
+      "context": "electric-bus",
+      "params": {
+        "qty": 3,
+        "amt": 78
+      },
+      "stem": "Imagine an electric bus travels 78 km on 3 units of charge.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many km does it travel per unit? Type the number only.",
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the units go on the bottom, so you divided by 3.",
+            "RATIO-8.04/s2": "You divided 78 by 3: 78 ÷ 3 = 26.",
+            "RATIO-8.04/s3": "You wrote both units: 26 km per unit."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 26,
+              "d": 1
+            },
+            "display": "26",
+            "display_sup": "26"
+          },
+          "accepted": [
+            "26",
+            "26.0",
+            "+26",
+            "26.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 26
+              },
+              "display": "1/26",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 234,
+                "d": 1
+              },
+              "display": "234",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 75,
+                "d": 1
+              },
+              "display": "75",
+              "mistakeId": "RATIO-8.04/m4",
+              "reveals": [
+                "ROOT-whole-numbers-subtract"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.04/q08",
+      "nodeId": "RATIO-8.04",
+      "band": "standard",
+      "templateId": "RATIO-8.04/t-std-data",
+      "kind": "word",
+      "wording": "Amount per month",
+      "context": "phone-data-plan",
+      "params": {
+        "qty": 8,
+        "amt": 1520
+      },
+      "stem": "Imagine a phone plan uses 1520 GB in 8 months.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many GB does it use per month? Type the number only.",
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the months go on the bottom, so you divided by 8.",
+            "RATIO-8.04/s2": "You divided 1520 by 8: 1520 ÷ 8 = 190.",
+            "RATIO-8.04/s3": "You wrote both units: 190 GB per month."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 190,
+              "d": 1
+            },
+            "display": "190",
+            "display_sup": "190"
+          },
+          "accepted": [
+            "190",
+            "190.0",
+            "+190",
+            "190.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 190
+              },
+              "display": "1/190",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12160,
+                "d": 1
+              },
+              "display": "12160",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1512,
+                "d": 1
+              },
+              "display": "1512",
+              "mistakeId": "RATIO-8.04/m4",
+              "reveals": [
+                "ROOT-whole-numbers-subtract"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.04/q09",
+      "nodeId": "RATIO-8.04",
+      "band": "standard",
+      "templateId": "RATIO-8.04/t-std-price",
+      "kind": "word",
+      "wording": "Price per kg",
+      "context": "sugar-on-a-scale",
+      "params": {
+        "qty": 8,
+        "amt": 1162
+      },
+      "stem": "Imagine 8 kg of sugar cost KSh 1,162.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Calculate the unit price per kg. Type the number only.",
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 8.",
+            "RATIO-8.04/s2": "You divided 1162 by 8: 1162 ÷ 8 = 145.25.",
+            "RATIO-8.04/s3": "You wrote both units: KSh 145.25 per kilogram."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 581,
+              "d": 4
+            },
+            "display": "145.25",
+            "display_sup": "145.25"
+          },
+          "accepted": [
+            "581/4",
+            "145 1/4",
+            "145.25",
+            "145.250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 581
+              },
+              "display": "4/581",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9296,
+                "d": 1
+              },
+              "display": "9296",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 145,
+                "d": 1
+              },
+              "display": "145",
+              "mistakeId": "RATIO-8.04/m3",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.04/q10",
+      "nodeId": "RATIO-8.04",
+      "band": "exam",
+      "templateId": "RATIO-8.04/t-exam-shops",
+      "kind": "word",
+      "wording": "Exam: price per kg at two shops",
+      "context": "two-flour-shops",
+      "params": {
+        "a": {
+          "qty": 3,
+          "amt": 240
+        },
+        "b": {
+          "qty": 7,
+          "amt": 210
+        }
+      },
+      "stem": "Imagine shop A sells 3 kg of flour for KSh 240 and shop B sells 7 kg of flour for KSh 210.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the price per kg at shop A. Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 3.",
+            "RATIO-8.04/s2": "You divided 240 by 3: 240 ÷ 3 = 80.",
+            "RATIO-8.04/s3": "You wrote both units: KSh 80 per kilogram."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 80,
+              "d": 1
+            },
+            "display": "80",
+            "display_sup": "80"
+          },
+          "accepted": [
+            "80",
+            "80.0",
+            "+80",
+            "80.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 80
+              },
+              "display": "0.0125",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 720,
+                "d": 1
+              },
+              "display": "720",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 237,
+                "d": 1
+              },
+              "display": "237",
+              "mistakeId": "RATIO-8.04/m4",
+              "reveals": [
+                "ROOT-whole-numbers-subtract"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the price per kg at shop B. Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 7.",
+            "RATIO-8.04/s2": "You divided 210 by 7: 210 ÷ 7 = 30.",
+            "RATIO-8.04/s3": "You wrote both units: KSh 30 per kilogram."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 30,
+              "d": 1
+            },
+            "display": "30",
+            "display_sup": "30"
+          },
+          "accepted": [
+            "30",
+            "30.0",
+            "+30",
+            "30.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 30
+              },
+              "display": "1/30",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1470,
+                "d": 1
+              },
+              "display": "1470",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 203,
+                "d": 1
+              },
+              "display": "203",
+              "mistakeId": "RATIO-8.04/m4",
+              "reveals": [
+                "ROOT-whole-numbers-subtract"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    },
+    {
+      "id": "RATIO-8.04/q11",
+      "nodeId": "RATIO-8.04",
+      "band": "exam",
+      "templateId": "RATIO-8.04/t-exam-trips",
+      "kind": "word",
+      "wording": "Exam: km per litre on two trips",
+      "context": "two-vehicles-on-a-trip",
+      "params": {
+        "a": {
+          "qty": 8,
+          "amt": 68
+        },
+        "b": {
+          "qty": 9,
+          "amt": 54
+        }
+      },
+      "stem": "Imagine a matatu used 8 litres of petrol on a 68 km trip and a lorry used 9 litres on a 54 km trip.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many km per litre did the matatu travel? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the litres go on the bottom, so you divided by 8.",
+            "RATIO-8.04/s2": "You divided 68 by 8: 68 ÷ 8 = 8.5.",
+            "RATIO-8.04/s3": "You wrote both units: 8.5 km per litre."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 17,
+              "d": 2
+            },
+            "display": "8.5",
+            "display_sup": "8.5"
+          },
+          "accepted": [
+            "17/2",
+            "8 1/2",
+            "8.5",
+            "8.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 17
+              },
+              "display": "2/17",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 544,
+                "d": 1
+              },
+              "display": "544",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "RATIO-8.04/m3",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many km per litre did the lorry travel? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the litres go on the bottom, so you divided by 9.",
+            "RATIO-8.04/s2": "You divided 54 by 9: 54 ÷ 9 = 6.",
+            "RATIO-8.04/s3": "You wrote both units: 6 km per litre."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 486,
+                "d": 1
+              },
+              "display": "486",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 45,
+                "d": 1
+              },
+              "display": "45",
+              "mistakeId": "RATIO-8.04/m4",
+              "reveals": [
+                "ROOT-whole-numbers-subtract"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "RATIO-8.04/q12",
+      "nodeId": "RATIO-8.04",
+      "band": "exam",
+      "templateId": "RATIO-8.04/t-exam-cloth",
+      "kind": "word",
+      "wording": "Exam: price per metre of two cloths",
+      "context": "two-cloths-in-a-shop",
+      "params": {
+        "a": {
+          "qty": 5,
+          "amt": 1250
+        },
+        "b": {
+          "qty": 7,
+          "amt": 2100
+        }
+      },
+      "stem": "Imagine 5 m of cloth A cost KSh 1,250 and 7 m of cloth B cost KSh 2,100.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the price per metre of cloth A. Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the metres go on the bottom, so you divided by 5.",
+            "RATIO-8.04/s2": "You divided 1250 by 5: 1250 ÷ 5 = 250.",
+            "RATIO-8.04/s3": "You wrote both units: KSh 250 per metre."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 250,
+              "d": 1
+            },
+            "display": "250",
+            "display_sup": "250"
+          },
+          "accepted": [
+            "250",
+            "250.0",
+            "+250",
+            "250.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 250
+              },
+              "display": "0.004",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6250,
+                "d": 1
+              },
+              "display": "6250",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1245,
+                "d": 1
+              },
+              "display": "1245",
+              "mistakeId": "RATIO-8.04/m4",
+              "reveals": [
+                "ROOT-whole-numbers-subtract"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the price per metre of cloth B. Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the metres go on the bottom, so you divided by 7.",
+            "RATIO-8.04/s2": "You divided 2100 by 7: 2100 ÷ 7 = 300.",
+            "RATIO-8.04/s3": "You wrote both units: KSh 300 per metre."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 300,
+              "d": 1
+            },
+            "display": "300",
+            "display_sup": "300"
+          },
+          "accepted": [
+            "300",
+            "300.0",
+            "+300",
+            "300.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 300
+              },
+              "display": "1/300",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14700,
+                "d": 1
+              },
+              "display": "14700",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2093,
+                "d": 1
+              },
+              "display": "2093",
+              "mistakeId": "RATIO-8.04/m4",
+              "reveals": [
+                "ROOT-whole-numbers-subtract"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    },
+    {
+      "id": "RATIO-8.04/q13",
+      "nodeId": "RATIO-8.04",
+      "band": "exam",
+      "templateId": "RATIO-8.04/t-exam-taps",
+      "kind": "word",
+      "wording": "Exam: litres per minute from two taps",
+      "context": "two-taps-and-a-tank",
+      "params": {
+        "a": {
+          "qty": 5,
+          "amt": 115
+        },
+        "b": {
+          "qty": 8,
+          "amt": 68
+        }
+      },
+      "stem": "Imagine tap A fills 115 litres in 5 minutes and tap B fills 68 litres in 8 minutes.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many litres per minute does tap A give? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the minutes go on the bottom, so you divided by 5.",
+            "RATIO-8.04/s2": "You divided 115 by 5: 115 ÷ 5 = 23.",
+            "RATIO-8.04/s3": "You wrote both units: 23 litres per minute."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 23,
+              "d": 1
+            },
+            "display": "23",
+            "display_sup": "23"
+          },
+          "accepted": [
+            "23",
+            "23.0",
+            "+23",
+            "23.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 23
+              },
+              "display": "1/23",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 575,
+                "d": 1
+              },
+              "display": "575",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 110,
+                "d": 1
+              },
+              "display": "110",
+              "mistakeId": "RATIO-8.04/m4",
+              "reveals": [
+                "ROOT-whole-numbers-subtract"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many litres per minute does tap B give? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.04/s1": "You found the word per: the minutes go on the bottom, so you divided by 8.",
+            "RATIO-8.04/s2": "You divided 68 by 8: 68 ÷ 8 = 8.5.",
+            "RATIO-8.04/s3": "You wrote both units: 8.5 litres per minute."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 17,
+              "d": 2
+            },
+            "display": "8.5",
+            "display_sup": "8.5"
+          },
+          "accepted": [
+            "17/2",
+            "8 1/2",
+            "8.5",
+            "8.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 17
+              },
+              "display": "2/17",
+              "mistakeId": "RATIO-8.04/m1",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 544,
+                "d": 1
+              },
+              "display": "544",
+              "mistakeId": "RATIO-8.04/m2",
+              "reveals": [
+                "ROOT-whole-numbers-multiply-and-divide"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "RATIO-8.04/m3",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

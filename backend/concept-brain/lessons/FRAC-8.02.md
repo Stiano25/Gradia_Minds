@@ -3,12 +3,12 @@ Family: Fractions (FRAC) · Level 8.02 · Hard prerequisites: FRAC-7.02 (add), F
 **Why this node:** every single operation is already known; the new skill is the order. The famous wrong answer is working left to right and adding before multiplying or dividing. It feeds combined operations with brackets (8.03) and with decimals (DEC-8.07).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-8.02/s1 | Spot the × and ÷ parts and do them before any + or - | stay (FRAC-8.02) |
-| FRAC-8.02/s2 | Work each × or ÷ part: multiply across, or flip the second fraction to divide | FRAC-7.10 |
-| FRAC-8.02/s3 | Then add and subtract left to right, using a common denominator | FRAC-7.02 |
-| FRAC-8.02/s4 | Simplify; turn improper into mixed | ROOT-mixed-numbers-to-improper-fractions |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-8.02/s1 | Spot the × and ÷ parts and do them before any + or - | stay (FRAC-8.02) | You did the × and ÷ parts before any + or -. |
+| FRAC-8.02/s2 | Work each × or ÷ part: multiply across, or flip the second fraction to divide | FRAC-7.10 | You worked the × or ÷ part: multiplied across, or flipped to divide. |
+| FRAC-8.02/s3 | Then add and subtract left to right, using a common denominator | FRAC-7.02 | You then added and subtracted left to right on a common bottom. |
+| FRAC-8.02/s4 | Simplify; turn improper into mixed | ROOT-mixed-numbers-to-improper-fractions | You simplified and turned the top-heavy answer into a mixed number. |
 
 ## I do
 **Example A (plain): Work out 1/2 + 1/3 × 3.**

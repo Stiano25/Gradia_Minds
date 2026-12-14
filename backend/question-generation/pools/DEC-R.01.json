@@ -1,0 +1,1282 @@
+{
+  "nodeId": "DEC-R.01",
+  "seed": 1255610853,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 3
+  },
+  "steps": [
+    "DEC-R.01/s1",
+    "DEC-R.01/s2",
+    "DEC-R.01/s3",
+    "DEC-R.01/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "DEC-R.01/m1",
+      "did": "moved the point one place, as if the power of ten had one zero",
+      "step": "DEC-R.01/s1",
+      "reveals": [
+        "ROOT-place-value-of-4-6-digit-numbers"
+      ],
+      "feedback": "Count the zeros in the power of ten first, then move the point that many places."
+    },
+    {
+      "id": "DEC-R.01/m2",
+      "did": "moved the point one place too many",
+      "step": "DEC-R.01/s1",
+      "reveals": [
+        "ROOT-place-value-of-4-6-digit-numbers"
+      ],
+      "feedback": "Count the zeros again. 100 has 2, and 1000 has 3. How many does this one have?"
+    },
+    {
+      "id": "DEC-R.01/m3",
+      "did": "wrote zeros after the point and kept the same number",
+      "step": "DEC-R.01/s2",
+      "reveals": [
+        "DEC-R.01"
+      ],
+      "feedback": "Adding a zero after the point does not change the value. Multiplying must make it bigger."
+    },
+    {
+      "id": "DEC-R.01/m4",
+      "did": "moved the point the wrong way",
+      "step": "DEC-R.01/s2",
+      "reveals": [
+        "ROOT-decimals-to-hundredths"
+      ],
+      "feedback": "Multiplying makes the number bigger and dividing makes it smaller. Which way does the point go?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "DEC-R.01/q01",
+      "nodeId": "DEC-R.01",
+      "band": "easy",
+      "templateId": "DEC-R.01/e-times10",
+      "kind": "plain",
+      "wording": "Multiply by 10",
+      "context": null,
+      "params": {
+        "v": 79600000
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 79.6 x 10.",
+          "why": {
+            "DEC-R.01/s1": "You counted 1 zero in 10.",
+            "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+            "DEC-R.01/s4": "You checked it grew: 79.6 x 10 is 796, which is bigger."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 796,
+              "d": 1
+            },
+            "display": "796",
+            "display_sup": "796"
+          },
+          "accepted": [
+            "796",
+            "796.0",
+            "+796",
+            "796.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 398,
+                "d": 5
+              },
+              "display": "79.6",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 199,
+                "d": 25
+              },
+              "display": "7.96",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7960,
+                "d": 1
+              },
+              "display": "7960",
+              "mistakeId": "DEC-R.01/m2",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-R.01/q02",
+      "nodeId": "DEC-R.01",
+      "band": "easy",
+      "templateId": "DEC-R.01/e-times100",
+      "kind": "plain",
+      "wording": "Multiply by 100",
+      "context": null,
+      "params": {
+        "v": 8300000
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Multiply 8.3 by 100.",
+          "why": {
+            "DEC-R.01/s1": "You counted 2 zeros in 100.",
+            "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s4": "You checked it grew: 8.3 x 100 is 830, which is bigger."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 830,
+              "d": 1
+            },
+            "display": "830",
+            "display_sup": "830"
+          },
+          "accepted": [
+            "830",
+            "830.0",
+            "+830",
+            "830.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8300,
+                "d": 1
+              },
+              "display": "8300",
+              "mistakeId": "DEC-R.01/m2",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 83,
+                "d": 1
+              },
+              "display": "83",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 83,
+                "d": 10
+              },
+              "display": "8.3",
+              "mistakeId": "DEC-R.01/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-R.01/q03",
+      "nodeId": "DEC-R.01",
+      "band": "easy",
+      "templateId": "DEC-R.01/e-divide10",
+      "kind": "plain",
+      "wording": "Divide by 10",
+      "context": null,
+      "params": {
+        "v": 51000000
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 51 ÷ 10.",
+          "why": {
+            "DEC-R.01/s1": "You counted 1 zero in 10.",
+            "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
+            "DEC-R.01/s4": "You checked it shrank: 51 ÷ 10 is 5.1, which is smaller."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 51,
+              "d": 10
+            },
+            "display": "5.1",
+            "display_sup": "5.1"
+          },
+          "accepted": [
+            "51/10",
+            "5 1/10",
+            "5.1",
+            "5.10"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 51,
+                "d": 1
+              },
+              "display": "51",
+              "mistakeId": "DEC-R.01/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 510,
+                "d": 1
+              },
+              "display": "510",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 51,
+                "d": 100
+              },
+              "display": "0.51",
+              "mistakeId": "DEC-R.01/m2",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-R.01/q04",
+      "nodeId": "DEC-R.01",
+      "band": "easy",
+      "templateId": "DEC-R.01/e-gram",
+      "kind": "word",
+      "wording": "Change grams to kilograms",
+      "context": "spice",
+      "params": {
+        "v": 95000000
+      },
+      "stem": "Imagine Achieng has 95 g of spice.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the mass in kilograms. (1 kg = 1000 g)",
+          "why": {
+            "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+            "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
+            "DEC-R.01/s4": "You checked it shrank: 95 ÷ 1000 is 0.095, which is smaller."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 19,
+              "d": 200
+            },
+            "display": "0.095",
+            "display_sup": "0.095"
+          },
+          "accepted": [
+            "19/200",
+            "0.095",
+            "0.0950"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 20
+              },
+              "display": "0.95",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 95000,
+                "d": 1
+              },
+              "display": "95000",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 95,
+                "d": 1
+              },
+              "display": "95",
+              "mistakeId": "DEC-R.01/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-R.01/q05",
+      "nodeId": "DEC-R.01",
+      "band": "standard",
+      "templateId": "DEC-R.01/s-times1000",
+      "kind": "plain",
+      "wording": "Multiply by 1000",
+      "context": null,
+      "params": {
+        "v": 1440000
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the value of 1.44 x 1000.",
+          "why": {
+            "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+            "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s4": "You checked it grew: 1.44 x 1000 is 1440, which is bigger."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1440,
+              "d": 1
+            },
+            "display": "1440",
+            "display_sup": "1440"
+          },
+          "accepted": [
+            "1440",
+            "1440.0",
+            "+1440",
+            "1440.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 144,
+                "d": 1
+              },
+              "display": "144",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14400,
+                "d": 1
+              },
+              "display": "14400",
+              "mistakeId": "DEC-R.01/m2",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 6250
+              },
+              "display": "0.00144",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-R.01/q06",
+      "nodeId": "DEC-R.01",
+      "band": "standard",
+      "templateId": "DEC-R.01/s-divide100",
+      "kind": "plain",
+      "wording": "Divide by 100",
+      "context": null,
+      "params": {
+        "v": 20000000
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Divide 20 by 100.",
+          "why": {
+            "DEC-R.01/s1": "You counted 2 zeros in 100.",
+            "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
+            "DEC-R.01/s4": "You checked it shrank: 20 ÷ 100 is 0.2, which is smaller."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 5
+            },
+            "display": "0.2",
+            "display_sup": "0.2"
+          },
+          "accepted": [
+            "1/5",
+            "0.2",
+            "0.20"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 50
+              },
+              "display": "0.02",
+              "mistakeId": "DEC-R.01/m2",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "DEC-R.01/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2000,
+                "d": 1
+              },
+              "display": "2000",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-R.01/q07",
+      "nodeId": "DEC-R.01",
+      "band": "standard",
+      "templateId": "DEC-R.01/s-divide1000",
+      "kind": "plain",
+      "wording": "Divide by 1000",
+      "context": null,
+      "params": {
+        "v": 86000000
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 86 ÷ 1000.",
+          "why": {
+            "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+            "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
+            "DEC-R.01/s4": "You checked it shrank: 86 ÷ 1000 is 0.086, which is smaller."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 43,
+              "d": 500
+            },
+            "display": "0.086",
+            "display_sup": "0.086"
+          },
+          "accepted": [
+            "43/500",
+            "0.086",
+            "0.0860"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 86000,
+                "d": 1
+              },
+              "display": "86000",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 43,
+                "d": 50
+              },
+              "display": "0.86",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 43,
+                "d": 5000
+              },
+              "display": "0.0086",
+              "mistakeId": "DEC-R.01/m2",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-R.01/q08",
+      "nodeId": "DEC-R.01",
+      "band": "standard",
+      "templateId": "DEC-R.01/s-cm",
+      "kind": "word",
+      "wording": "Change metres to centimetres",
+      "context": "tape",
+      "params": {
+        "v": 9400000
+      },
+      "stem": "Imagine a tailor's tape shows a length of 9.4 m.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the length in centimetres. (1 m = 100 cm)",
+          "why": {
+            "DEC-R.01/s1": "You counted 2 zeros in 100.",
+            "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s4": "You checked it grew: 9.4 x 100 is 940, which is bigger."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 940,
+              "d": 1
+            },
+            "display": "940",
+            "display_sup": "940"
+          },
+          "accepted": [
+            "940",
+            "940.0",
+            "+940",
+            "940.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 47,
+                "d": 5
+              },
+              "display": "9.4",
+              "mistakeId": "DEC-R.01/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 94,
+                "d": 1
+              },
+              "display": "94",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 47,
+                "d": 500
+              },
+              "display": "0.094",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-R.01/q09",
+      "nodeId": "DEC-R.01",
+      "band": "standard",
+      "templateId": "DEC-R.01/s-km",
+      "kind": "word",
+      "wording": "Change kilometres to metres",
+      "context": "road",
+      "params": {
+        "v": 7500000
+      },
+      "stem": "Imagine a new road is 7.5 km long.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the length in metres. (1 km = 1000 m)",
+          "why": {
+            "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+            "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s4": "You checked it grew: 7.5 x 1000 is 7500, which is bigger."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7500,
+              "d": 1
+            },
+            "display": "7500",
+            "display_sup": "7500"
+          },
+          "accepted": [
+            "7500",
+            "7500.0",
+            "+7500",
+            "7500.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 75000,
+                "d": 1
+              },
+              "display": "75000",
+              "mistakeId": "DEC-R.01/m2",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 400
+              },
+              "display": "0.0075",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 750,
+                "d": 1
+              },
+              "display": "750",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-R.01/q10",
+      "nodeId": "DEC-R.01",
+      "band": "exam",
+      "templateId": "DEC-R.01/x-pencil",
+      "kind": "word",
+      "wording": "Change metres to centimetres",
+      "context": "pencil",
+      "params": {
+        "v": 580000
+      },
+      "stem": "Imagine one pencil is 0.58 m long.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "(a) Write the length of one pencil in cm. (1 m = 100 cm)",
+          "marks": 1,
+          "why": {
+            "DEC-R.01/s1": "You counted 2 zeros in 100.",
+            "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s4": "You checked it grew: 0.58 x 100 is 58, which is bigger."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 58,
+              "d": 1
+            },
+            "display": "58",
+            "display_sup": "58"
+          },
+          "accepted": [
+            "58",
+            "58.0",
+            "+58",
+            "58.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 29,
+                "d": 5
+              },
+              "display": "5.8",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 29,
+                "d": 50
+              },
+              "display": "0.58",
+              "mistakeId": "DEC-R.01/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 29,
+                "d": 5000
+              },
+              "display": "0.0058",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "(b) A class lays 100 of these pencils end to end. How long is the line in cm?",
+          "marks": 1,
+          "why": {
+            "DEC-R.01/s1": "You counted 2 zeros in 100.",
+            "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s4": "You checked it grew: 58 x 100 is 5800, which is bigger."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5800,
+              "d": 1
+            },
+            "display": "5800",
+            "display_sup": "5800"
+          },
+          "accepted": [
+            "5800",
+            "5800.0",
+            "+5800",
+            "5800.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 58000,
+                "d": 1
+              },
+              "display": "58000",
+              "mistakeId": "DEC-R.01/m2",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 580,
+                "d": 1
+              },
+              "display": "580",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 29,
+                "d": 50
+              },
+              "display": "0.58",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "(c) Hence write the length of the line in metres.",
+          "marks": 1,
+          "why": {
+            "DEC-R.01/s1": "You counted 2 zeros in 100.",
+            "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
+            "DEC-R.01/s4": "You checked it shrank: 5800 ÷ 100 is 58, which is smaller."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 58,
+              "d": 1
+            },
+            "display": "58",
+            "display_sup": "58"
+          },
+          "accepted": [
+            "58",
+            "58.0",
+            "+58",
+            "58.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5800,
+                "d": 1
+              },
+              "display": "5800",
+              "mistakeId": "DEC-R.01/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 580000,
+                "d": 1
+              },
+              "display": "580000",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 580,
+                "d": 1
+              },
+              "display": "580",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "DEC-R.01/q11",
+      "nodeId": "DEC-R.01",
+      "band": "exam",
+      "templateId": "DEC-R.01/x-flour",
+      "kind": "word",
+      "wording": "Change kilograms to grams",
+      "context": "flour",
+      "params": {
+        "v": 9400000
+      },
+      "stem": "Imagine a bag of maize flour has a mass of 9.4 kg.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "(a) Write the mass of one bag in grams. (1 kg = 1000 g)",
+          "marks": 1,
+          "why": {
+            "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+            "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s4": "You checked it grew: 9.4 x 1000 is 9400, which is bigger."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9400,
+              "d": 1
+            },
+            "display": "9400",
+            "display_sup": "9400"
+          },
+          "accepted": [
+            "9400",
+            "9400.0",
+            "+9400",
+            "9400.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 940,
+                "d": 1
+              },
+              "display": "940",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 94000,
+                "d": 1
+              },
+              "display": "94000",
+              "mistakeId": "DEC-R.01/m2",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 47,
+                "d": 5000
+              },
+              "display": "0.0094",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "(b) Hence write the mass of 100 bags in kilograms.",
+          "marks": 2,
+          "why": {
+            "DEC-R.01/s1": "You counted 2 zeros in 100.",
+            "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s4": "You checked it grew: 9.4 x 100 is 940, which is bigger."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 940,
+              "d": 1
+            },
+            "display": "940",
+            "display_sup": "940"
+          },
+          "accepted": [
+            "940",
+            "940.0",
+            "+940",
+            "940.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9400,
+                "d": 1
+              },
+              "display": "9400",
+              "mistakeId": "DEC-R.01/m2",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 47,
+                "d": 5
+              },
+              "display": "9.4",
+              "mistakeId": "DEC-R.01/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 94,
+                "d": 1
+              },
+              "display": "94",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "DEC-R.01/q12",
+      "nodeId": "DEC-R.01",
+      "band": "exam",
+      "templateId": "DEC-R.01/x-robot",
+      "kind": "word",
+      "wording": "Change metres to centimetres",
+      "context": "robot",
+      "params": {
+        "v": 30000
+      },
+      "stem": "Imagine a robot arm moves 0.03 m in each step.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "(a) Write the distance of one step in cm.",
+          "marks": 1,
+          "why": {
+            "DEC-R.01/s1": "You counted 2 zeros in 100.",
+            "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s4": "You checked it grew: 0.03 x 100 is 3, which is bigger."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 10000
+              },
+              "display": "0.0003",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 10
+              },
+              "display": "0.3",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 100
+              },
+              "display": "0.03",
+              "mistakeId": "DEC-R.01/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "(b) How far does the arm move in 100 steps? Give your answer in metres.",
+          "marks": 2,
+          "why": {
+            "DEC-R.01/s1": "You counted 2 zeros in 100.",
+            "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s4": "You checked it grew: 0.03 x 100 is 3, which is bigger."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "DEC-R.01/m2",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 10000
+              },
+              "display": "0.0003",
+              "mistakeId": "DEC-R.01/m4",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "DEC-R.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 10
+              },
+              "display": "0.3",
+              "mistakeId": "DEC-R.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "DEC-R.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

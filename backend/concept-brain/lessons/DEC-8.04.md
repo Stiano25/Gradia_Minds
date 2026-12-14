@@ -3,12 +3,12 @@ Family: Decimals (DEC) · Level 8.04 · Hard prerequisites: DEC-7.01 (place valu
 **Why this node:** the decider digit is the one just after the place you keep. The famous wrong answers are cutting off without rounding (4.69) and forgetting to carry when a 9 rounds up (4.60). It feeds significant figures (8.05), combined operations (8.07) and interest.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| DEC-8.04/s1 | Count the wanted decimal places and mark the last digit you keep | DEC-7.01 |
-| DEC-8.04/s2 | Look at the next digit only (the decider) | WHL-7.03 |
-| DEC-8.04/s3 | Decider 5 or more: add 1 to the kept digit (carry if it is 9). Decider 4 or less: keep it | WHL-7.03 |
-| DEC-8.04/s4 | Drop every digit after it, but keep a zero at the end if the places are asked for (4.70, not 4.7) | stay (DEC-8.04) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| DEC-8.04/s1 | Count the wanted decimal places and mark the last digit you keep | DEC-7.01 | You counted the places you wanted and marked the last digit kept. |
+| DEC-8.04/s2 | Look at the next digit only (the decider) | WHL-7.03 | You looked at the next digit only, because it is the decider. |
+| DEC-8.04/s3 | Decider 5 or more: add 1 to the kept digit (carry if it is 9). Decider 4 or less: keep it | WHL-7.03 | You rounded the kept digit up when the decider was 5 or more. |
+| DEC-8.04/s4 | Drop every digit after it, but keep a zero at the end if the places are asked for (4.70, not 4.7) | stay (DEC-8.04) | You dropped every digit after the last one you kept. |
 
 ## I do
 **Example A (plain): Round 3.2468 to 2 decimal places.**

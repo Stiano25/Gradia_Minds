@@ -3,12 +3,12 @@ Family: Whole numbers and factors (WHL) · Level 7.07 · Hard prerequisites: ROO
 **Why this node:** a prime has exactly two factors, 1 and itself. The famous wrong answers are "9 is prime" and "1 is prime", and "any odd number is prime". It feeds prime factorisation (WHL-7.13) and so GCD and LCM.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| WHL-7.07/s1 | Rule out the easy ones: an even number bigger than 2 is composite. | WHL-7.06 |
-| WHL-7.07/s2 | Test the number with the primes 2, 3, 5, 7 ... one at a time. Stop when the prime times itself is bigger than the number. If one divides exactly, the number is composite. | ROOT-factors-of-a-number |
-| WHL-7.07/s3 | If none divides, it is prime. Remember: 1 is neither prime nor composite, and 2 is the only even prime. | stay (WHL-7.07) |
-| WHL-7.07/s4 | For "smallest prime bigger than n": start at n + 1, move up one number at a time, test each with the steps above, and stop at the first prime. | stay (WHL-7.07) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| WHL-7.07/s1 | Rule out the easy ones: an even number bigger than 2 is composite. | WHL-7.06 | You ruled out an even number bigger than 2 as composite. |
+| WHL-7.07/s2 | Test the number with the primes 2, 3, 5, 7 ... one at a time. Stop when the prime times itself is bigger than the number. If one divides exactly, the number is composite. | ROOT-factors-of-a-number | You tested small primes and stopped when one divided exactly. |
+| WHL-7.07/s3 | If none divides, it is prime. Remember: 1 is neither prime nor composite, and 2 is the only even prime. | stay (WHL-7.07) | You said prime when no prime divided it. |
+| WHL-7.07/s4 | For "smallest prime bigger than n": start at n + 1, move up one number at a time, test each with the steps above, and stop at the first prime. | stay (WHL-7.07) | You moved up one number at a time to the first prime. |
 
 ## I do
 **Example A (plain): Is 29 prime or composite?**

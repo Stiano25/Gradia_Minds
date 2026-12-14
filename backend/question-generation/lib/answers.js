@@ -78,6 +78,13 @@ export function formatPrimes(p, { sup = false } = {}) {
   const parts = Object.keys(p.f).map((k) => (p.f[k] === 1 ? k : sup ? k + toSup(p.f[k]) : `${k}^${p.f[k]}`));
   return parts.join(' × ') || '1';
 }
+// Show a decimal with the number of places the question asked for (12.7 becomes 12.70 for 2 d.p.).
+export function padDp(str, dp) {
+  if (!Number.isInteger(dp) || dp <= 0 || !/^-?\d+(\.\d+)?$/.test(str)) return str;
+  const [i, f = ''] = str.split('.');
+  return `${i}.${f.padEnd(dp, '0')}`;
+}
+
 export function format(a, opts = {}) {
   switch (a.t) {
     case 'rat':

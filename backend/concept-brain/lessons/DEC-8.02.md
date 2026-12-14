@@ -5,12 +5,12 @@ Family: Decimals (DEC) · Level 8.02 · Hard prerequisites: DEC-8.01 (fraction t
 **Notation used in this lesson.** A dot over the repeating digits is typed with brackets: 1/3 = 0.(3), 1/6 = 0.1(6), 3/11 = 0.(27). The brackets hold only the digits that repeat. In sums the exact fraction is used instead (1/3 for 0.(3)).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| DEC-8.02/s1 | Divide top ÷ bottom as in DEC-8.01 and write down each remainder | DEC-8.01 |
-| DEC-8.02/s2 | Stop when a remainder appears that you have seen before: the digits repeat from there | ROOT-long-division |
-| DEC-8.02/s3 | Write the answer with brackets round only the repeating digits | stay (DEC-8.02) |
-| DEC-8.02/s4 | Check: does the bottom (simplest form) have a prime factor other than 2 or 5? Then it recurs | WHL-7.13 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| DEC-8.02/s1 | Divide top ÷ bottom as in DEC-8.01 and write down each remainder | DEC-8.01 | You divided top by bottom and wrote down every remainder. |
+| DEC-8.02/s2 | Stop when a remainder appears that you have seen before: the digits repeat from there | ROOT-long-division | You stopped when a remainder you had already seen came back. |
+| DEC-8.02/s3 | Write the answer with brackets round only the repeating digits | stay (DEC-8.02) | You bracketed only the digits that repeat, not the ones before. |
+| DEC-8.02/s4 | Check: does the bottom (simplest form) have a prime factor other than 2 or 5? Then it recurs | WHL-7.13 | You checked the bottom for a prime factor other than 2 or 5. |
 
 ## I do
 **Example A (plain): Write 2/3 as a decimal.**

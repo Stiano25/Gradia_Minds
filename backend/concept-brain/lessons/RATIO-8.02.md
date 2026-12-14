@@ -3,12 +3,12 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.2 · Hard prere
 **Why this node:** a ratio compares part to part, a fraction compares part to whole. The famous wrong answer is "boys : girls = 3 : 5, so girls are 5/3". The whole is 3 + 5 = 8 parts, so girls are 5/8. It feeds dividing a quantity in a ratio (8.5), scale and similar shapes.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| RATIO-8.02/s1 | Ratio to fraction: add the ratio numbers to get the total parts | ROOT-add-whole-numbers |
-| RATIO-8.02/s2 | Put the part you want over the total parts | ROOT-fractions-write-one-number-as-a-fraction-of-another |
-| RATIO-8.02/s3 | Fraction to ratio: subtract the top from the bottom to find the rest, then write part : rest | ROOT-fractions-subtract-from-1 |
-| RATIO-8.02/s4 | Simplify the fraction or the ratio | RATIO-8.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| RATIO-8.02/s1 | Ratio to fraction: add the ratio numbers to get the total parts | ROOT-add-whole-numbers | You added the ratio numbers to get the whole, not one part. |
+| RATIO-8.02/s2 | Put the part you want over the total parts | ROOT-fractions-write-one-number-as-a-fraction-of-another | You put the part you wanted over the whole, not over the other part. |
+| RATIO-8.02/s3 | Fraction to ratio: subtract the top from the bottom to find the rest, then write part : rest | ROOT-fractions-subtract-from-1 | You subtracted the top from the bottom to find the rest. |
+| RATIO-8.02/s4 | Simplify the fraction or the ratio | RATIO-8.01 | You divided until the fraction or the ratio was simplest. |
 
 ## I do
 **Example A (ratio to fraction): The ratio of boys to girls in a class is 2 : 3. What fraction of the class are boys?**

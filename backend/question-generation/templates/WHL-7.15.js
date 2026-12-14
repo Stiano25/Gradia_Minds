@@ -113,10 +113,10 @@ export default {
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
     [M(1)]: { id: M(1), did: 'multiplied the numbers', step: S(3), reveals: ['WHL-7.15'], feedback: 'Shared primes are counted once. Is there a smaller number both divide into?' },
-    [M(2)]: { id: M(2), did: 'took the lowest powers or only the common primes (the GCD)', step: S(3), reveals: ['WHL-7.14'], feedback: 'An LCM must be a multiple of both numbers. Is your answer a multiple of the bigger one?' },
+    [M(2)]: { id: M(2), did: 'took the lowest powers or only the common primes (the GCD)', step: S(3), reveals: ['WHL-7.15'], feedback: 'An LCM must be a multiple of both numbers. Is your answer a multiple of the bigger one?' },
     [M(3)]: { id: M(3), did: 'lost a prime', step: S(2), reveals: ['WHL-7.13'], feedback: 'An LCM is never smaller than the bigger number. Check that every prime is still there.' },
     [M(4)]: { id: M(4), did: 'stopped factorising early', step: S(1), reveals: ['WHL-7.13', 'WHL-7.07'], feedback: 'Some of your factors can still be split. Keep going until every factor is prime.' },
-    [M(5)]: { id: M(5), did: 'slipped in the final multiplication', step: S(4), reveals: ['ROOT-multiplication-facts'], feedback: 'Recheck the multiplication of the kept powers.' },
+    [M(5)]: { id: M(5), did: 'slipped in the final multiplication', step: S(4), reveals: ['WHL-7.15'], feedback: 'Recheck the multiplication of the kept powers.' },
   },
   templates: [
     // ---------------- easy (4) ----------------

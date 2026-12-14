@@ -1,0 +1,1787 @@
+{
+  "nodeId": "RATIO-9.01",
+  "seed": 3203131771,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "RATIO-9.01/s1",
+    "RATIO-9.01/s2",
+    "RATIO-9.01/s3",
+    "RATIO-9.01/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "RATIO-9.01/m1",
+      "did": "treated every changing quantity as direct, so each factor was new ÷ old",
+      "step": "RATIO-9.01/s2",
+      "reveals": [
+        "RATIO-8.09"
+      ],
+      "feedback": "Not every quantity pulls the same way. More hands on the same job finish it sooner, so that factor must turn the answer down."
+    },
+    {
+      "id": "RATIO-9.01/m2",
+      "did": "changed one quantity and ignored another quantity that also changed",
+      "step": "RATIO-9.01/s1",
+      "reveals": [
+        "RATIO-9.01"
+      ],
+      "feedback": "Did every quantity change? List them all, old value and new value, before you write any factor."
+    },
+    {
+      "id": "RATIO-9.01/m3",
+      "did": "changed one quantity but left the first one alone",
+      "step": "RATIO-9.01/s1",
+      "reveals": [
+        "RATIO-9.01"
+      ],
+      "feedback": "One quantity was left at its old value. Every quantity that changes gets its own factor."
+    },
+    {
+      "id": "RATIO-9.01/m4",
+      "did": "flipped the direction of one quantity, using new ÷ old where it had to be old ÷ new",
+      "step": "RATIO-9.01/s2",
+      "reveals": [
+        "RATIO-8.09"
+      ],
+      "feedback": "Ask the same question for that quantity on its own: when it goes up, does the answer go up or down? Down means old ÷ new."
+    },
+    {
+      "id": "RATIO-9.01/m5",
+      "did": "got the first quantity right but treated the second one as direct",
+      "step": "RATIO-9.01/s2",
+      "reveals": [
+        "RATIO-8.09"
+      ],
+      "feedback": "Longer hours each day finish the job in fewer days. That quantity is indirect, so its factor is old ÷ new."
+    },
+    {
+      "id": "RATIO-9.01/m6",
+      "did": "multiplied the two factors and forgot the starting value",
+      "step": "RATIO-9.01/s4",
+      "reveals": [
+        "RATIO-9.01"
+      ],
+      "feedback": "The factors only scale something. Multiply them by the starting value you were given, not on their own."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RATIO-9.01/q01",
+      "nodeId": "RATIO-9.01",
+      "band": "easy",
+      "templateId": "RATIO-9.01/t-easy-bricks",
+      "kind": "word",
+      "wording": "Bricks from more workers and more hours",
+      "context": "workers-making-bricks",
+      "params": {
+        "s": 64,
+        "a1": 2,
+        "a2": 5,
+        "b1": 4,
+        "b2": 3,
+        "dirA": "direct",
+        "dirB": "direct",
+        "ans": 120,
+        "partA": 160,
+        "partB": 48
+      },
+      "stem": "Imagine 2 workers make 64 bricks in 4 hours.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many bricks do 5 workers make in 3 hours, each worker going at the same rate? Type the number only.",
+          "why": {
+            "RATIO-9.01/s1": "The workers go 2 to 5 and the hours 4 to 3; you want the bricks (start 64).",
+            "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
+            "RATIO-9.01/s3": "You wrote one factor for each: workers 5/2 and hours 3/4.",
+            "RATIO-9.01/s4": "You multiplied the starting value by both factors: 64 × 5/2 × 3/4 = 120 bricks."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 120,
+              "d": 1
+            },
+            "display": "120",
+            "display_sup": "120"
+          },
+          "accepted": [
+            "120",
+            "120.0",
+            "+120",
+            "120.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 48,
+                "d": 1
+              },
+              "display": "48",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 160,
+                "d": 1
+              },
+              "display": "160",
+              "mistakeId": "RATIO-9.01/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 640,
+                "d": 3
+              },
+              "display": "640/3",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.01/q02",
+      "nodeId": "RATIO-9.01",
+      "band": "easy",
+      "templateId": "RATIO-9.01/t-easy-wall",
+      "kind": "word",
+      "wording": "A wall, with the men and the hours both changing",
+      "context": "men-building-a-wall",
+      "params": {
+        "s": 9,
+        "a1": 5,
+        "a2": 6,
+        "b1": 4,
+        "b2": 10,
+        "dirA": "indirect",
+        "dirB": "indirect",
+        "ans": 3,
+        "partA": 7.5,
+        "partB": 3.6
+      },
+      "stem": "Imagine 5 men working 4 hours a day build a wall in 9 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days will 6 men working 10 hours a day need to build the same wall? Type the number only.",
+          "why": {
+            "RATIO-9.01/s1": "The men go 5 to 6 and the hours a day 4 to 10; you want the days (start 9).",
+            "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
+            "RATIO-9.01/s3": "You wrote one factor for each: men 5/6 and hours a day 4/10.",
+            "RATIO-9.01/s4": "You multiplied the starting value by both factors: 9 × 5/6 × 4/10 = 3 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 75,
+                "d": 4
+              },
+              "display": "18.75",
+              "mistakeId": "RATIO-9.01/m5",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 1
+              },
+              "display": "27",
+              "mistakeId": "RATIO-9.01/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.01/q03",
+      "nodeId": "RATIO-9.01",
+      "band": "easy",
+      "templateId": "RATIO-9.01/t-easy-tractors",
+      "kind": "word",
+      "wording": "Tractors ploughing longer days",
+      "context": "tractors-ploughing-a-farm",
+      "params": {
+        "s": 16,
+        "a1": 7,
+        "a2": 8,
+        "b1": 9,
+        "b2": 6,
+        "dirA": "indirect",
+        "dirB": "indirect",
+        "ans": 21,
+        "partA": 14,
+        "partB": 24
+      },
+      "stem": "Imagine 7 tractors ploughing 9 hours a day take 16 days to plough a field.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days will 8 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+          "why": {
+            "RATIO-9.01/s1": "The tractors go 7 to 8 and the hours a day 9 to 6; you want the days (start 16).",
+            "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
+            "RATIO-9.01/s3": "You wrote one factor for each: tractors 7/8 and hours a day 9/6.",
+            "RATIO-9.01/s4": "You multiplied the starting value by both factors: 16 × 7/8 × 9/6 = 21 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 21,
+              "d": 1
+            },
+            "display": "21",
+            "display_sup": "21"
+          },
+          "accepted": [
+            "21",
+            "21.0",
+            "+21",
+            "21.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 28,
+                "d": 3
+              },
+              "display": "28/3",
+              "mistakeId": "RATIO-9.01/m5",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 16
+              },
+              "display": "1.3125",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 256,
+                "d": 21
+              },
+              "display": "256/21",
+              "mistakeId": "RATIO-9.01/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.01/q04",
+      "nodeId": "RATIO-9.01",
+      "band": "easy",
+      "templateId": "RATIO-9.01/t-easy-lorries",
+      "kind": "word",
+      "wording": "Lorries carrying maize over more trips",
+      "context": "lorries-carrying-bags-of-maize",
+      "params": {
+        "s": 150,
+        "a1": 2,
+        "a2": 5,
+        "b1": 5,
+        "b2": 4,
+        "dirA": "direct",
+        "dirB": "direct",
+        "ans": 300,
+        "partA": 375,
+        "partB": 120
+      },
+      "stem": "Imagine 2 lorries carry 150 bags of maize in 5 trips.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many bags do 5 lorries carry in 4 trips, each lorry loading the same number of bags? Type the number only.",
+          "why": {
+            "RATIO-9.01/s1": "The lorries go 2 to 5 and the trips 5 to 4; you want the bags (start 150).",
+            "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
+            "RATIO-9.01/s3": "You wrote one factor for each: lorries 5/2 and trips 4/5.",
+            "RATIO-9.01/s4": "You multiplied the starting value by both factors: 150 × 5/2 × 4/5 = 300 bags."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 300,
+              "d": 1
+            },
+            "display": "300",
+            "display_sup": "300"
+          },
+          "accepted": [
+            "300",
+            "300.0",
+            "+300",
+            "300.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 120,
+                "d": 1
+              },
+              "display": "120",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 375,
+                "d": 1
+              },
+              "display": "375",
+              "mistakeId": "RATIO-9.01/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.01/q05",
+      "nodeId": "RATIO-9.01",
+      "band": "standard",
+      "templateId": "RATIO-9.01/t-std-classroom",
+      "kind": "word",
+      "wording": "A classroom block, men and hours per day",
+      "context": "county-classroom-block",
+      "params": {
+        "s": 14,
+        "a1": 6,
+        "a2": 4,
+        "b1": 8,
+        "b2": 6,
+        "dirA": "indirect",
+        "dirB": "indirect",
+        "ans": 28,
+        "partA": 21,
+        "partB": 18.666666666666668
+      },
+      "stem": "A contractor says 6 men working 8 hours a day can finish a classroom block in 14 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Working at the same rate, how many days do 4 men working 6 hours a day need for the same block? Type the number only.",
+          "why": {
+            "RATIO-9.01/s1": "The men go 6 to 4 and the hours a day 8 to 6; you want the days (start 14).",
+            "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
+            "RATIO-9.01/s3": "You wrote one factor for each: men 6/4 and hours a day 8/6.",
+            "RATIO-9.01/s4": "You multiplied the starting value by both factors: 14 × 6/4 × 8/6 = 28 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 28,
+              "d": 1
+            },
+            "display": "28",
+            "display_sup": "28"
+          },
+          "accepted": [
+            "28",
+            "28.0",
+            "+28",
+            "28.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 1
+              },
+              "display": "21",
+              "mistakeId": "RATIO-9.01/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 112,
+                "d": 9
+              },
+              "display": "112/9",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 63,
+                "d": 4
+              },
+              "display": "15.75",
+              "mistakeId": "RATIO-9.01/m5",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.01/q06",
+      "nodeId": "RATIO-9.01",
+      "band": "standard",
+      "templateId": "RATIO-9.01/t-std-boxes",
+      "kind": "word",
+      "wording": "Packing more boxes with more workers",
+      "context": "factory-packing-boxes",
+      "params": {
+        "s": 5,
+        "a1": 11,
+        "a2": 7,
+        "b1": 200,
+        "b2": 280,
+        "dirA": "indirect",
+        "dirB": "direct",
+        "ans": 11,
+        "partA": 7.857142857142857,
+        "partB": 7
+      },
+      "stem": "11 workers pack 200 boxes in 5 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days do 7 workers need to pack 280 boxes, each worker packing at the same rate? Type the number only.",
+          "why": {
+            "RATIO-9.01/s1": "The workers go 11 to 7 and the boxes 200 to 280; you want the days (start 5).",
+            "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
+            "RATIO-9.01/s3": "You wrote one factor for each: workers 11/7 and boxes 280/200.",
+            "RATIO-9.01/s4": "You multiplied the starting value by both factors: 5 × 11/7 × 280/200 = 11 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 11,
+              "d": 1
+            },
+            "display": "11",
+            "display_sup": "11"
+          },
+          "accepted": [
+            "11",
+            "11.0",
+            "+11",
+            "11.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 5
+              },
+              "display": "2.2",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 11
+              },
+              "display": "49/11",
+              "mistakeId": "RATIO-9.01/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.01/q07",
+      "nodeId": "RATIO-9.01",
+      "band": "standard",
+      "templateId": "RATIO-9.01/t-std-chairs",
+      "kind": "word",
+      "wording": "Carpenters making chairs",
+      "context": "carpenters-making-school-chairs",
+      "params": {
+        "s": 84,
+        "a1": 7,
+        "a2": 3,
+        "b1": 3,
+        "b2": 5,
+        "dirA": "direct",
+        "dirB": "direct",
+        "ans": 60,
+        "partA": 36,
+        "partB": 140
+      },
+      "stem": "7 carpenters make 84 chairs in 3 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many chairs do 3 carpenters make in 5 days, each working at the same rate? Type the number only.",
+          "why": {
+            "RATIO-9.01/s1": "The carpenters go 7 to 3 and the days 3 to 5; you want the chairs (start 84).",
+            "RATIO-9.01/s2": "For the chairs, the carpenters are direct and the days are direct.",
+            "RATIO-9.01/s3": "You wrote one factor for each: carpenters 3/7 and days 5/3.",
+            "RATIO-9.01/s4": "You multiplied the starting value by both factors: 84 × 3/7 × 5/3 = 60 chairs."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 60,
+              "d": 1
+            },
+            "display": "60",
+            "display_sup": "60"
+          },
+          "accepted": [
+            "60",
+            "60.0",
+            "+60",
+            "60.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 140,
+                "d": 1
+              },
+              "display": "140",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "RATIO-9.01/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 108,
+                "d": 5
+              },
+              "display": "21.6",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.01/q08",
+      "nodeId": "RATIO-9.01",
+      "band": "standard",
+      "templateId": "RATIO-9.01/t-std-printers",
+      "kind": "word",
+      "wording": "Printing newspapers with more machines",
+      "context": "printing-newspapers",
+      "params": {
+        "s": 600,
+        "a1": 4,
+        "a2": 5,
+        "b1": 5,
+        "b2": 6,
+        "dirA": "direct",
+        "dirB": "direct",
+        "ans": 900,
+        "partA": 750,
+        "partB": 720
+      },
+      "stem": "A press with 4 machines prints 600 newspapers in 5 hours.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many newspapers do 5 machines print in 6 hours, all working at the same speed? Type the number only.",
+          "why": {
+            "RATIO-9.01/s1": "The machines go 4 to 5 and the hours 5 to 6; you want the newspapers (start 600).",
+            "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
+            "RATIO-9.01/s3": "You wrote one factor for each: machines 5/4 and hours 6/5.",
+            "RATIO-9.01/s4": "You multiplied the starting value by both factors: 600 × 5/4 × 6/5 = 900 newspapers."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 900,
+              "d": 1
+            },
+            "display": "900",
+            "display_sup": "900"
+          },
+          "accepted": [
+            "900",
+            "900.0",
+            "+900",
+            "900.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 750,
+                "d": 1
+              },
+              "display": "750",
+              "mistakeId": "RATIO-9.01/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 625,
+                "d": 1
+              },
+              "display": "625",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1.5",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.01/q09",
+      "nodeId": "RATIO-9.01",
+      "band": "standard",
+      "templateId": "RATIO-9.01/t-std-water",
+      "kind": "word",
+      "wording": "A water tank for more households",
+      "context": "water-tank-for-households",
+      "params": {
+        "s": 10,
+        "a1": 40,
+        "a2": 20,
+        "b1": 200,
+        "b2": 500,
+        "dirA": "indirect",
+        "dirB": "direct",
+        "ans": 50,
+        "partA": 20,
+        "partB": 25
+      },
+      "stem": "A water tank holding 200 litres lasts 40 households 10 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days will 500 litres last 20 households, each household using the same amount every day? Type the number only.",
+          "why": {
+            "RATIO-9.01/s1": "The households go 40 to 20 and the litres 200 to 500; you want the days (start 10).",
+            "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
+            "RATIO-9.01/s3": "You wrote one factor for each: households 40/20 and litres 500/200.",
+            "RATIO-9.01/s4": "You multiplied the starting value by both factors: 10 × 40/20 × 500/200 = 50 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 50,
+              "d": 1
+            },
+            "display": "50",
+            "display_sup": "50"
+          },
+          "accepted": [
+            "50",
+            "50.0",
+            "+50",
+            "50.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "RATIO-9.01/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.01/q10",
+      "nodeId": "RATIO-9.01",
+      "band": "exam",
+      "templateId": "RATIO-9.01/t-exam-rice",
+      "kind": "word",
+      "wording": "The school feeding programme and its rice store",
+      "context": "school-feeding-programme-rice",
+      "params": {
+        "rate": 5,
+        "l1": 30,
+        "l2": 50,
+        "days1": 6,
+        "days2": 9,
+        "kg1": 90,
+        "partA": 150,
+        "partB": 225,
+        "store": 200,
+        "hold": 8
+      },
+      "stem": "A school feeding programme finds that 30 learners eat 90 kg of rice in 6 days. Every learner eats the same amount every day.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many kg of rice do 50 learners eat in 6 days? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.01/s1": "You listed what changes here: the learners go from 30 to 50, and you want the kg (start at 90).",
+            "RATIO-9.01/s2": "More learners means more kg, so this quantity is directly proportional.",
+            "RATIO-9.01/s3": "You wrote the factor 50/30, because direct is new ÷ old.",
+            "RATIO-9.01/s4": "You multiplied the starting value by that factor: 90 × 50/30 = 150 kg."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 150,
+              "d": 1
+            },
+            "display": "150",
+            "display_sup": "150"
+          },
+          "accepted": [
+            "150",
+            "150.0",
+            "+150",
+            "150.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 3
+              },
+              "display": "5/3",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 54,
+                "d": 1
+              },
+              "display": "54",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 90,
+                "d": 1
+              },
+              "display": "90",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Using your answer to (a), how many kg of rice do 50 learners eat in 9 days? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.01/s1": "You listed what changes here: the days go from 6 to 9, and you want the kg (start at 150).",
+            "RATIO-9.01/s2": "More days means more kg, so this quantity is directly proportional.",
+            "RATIO-9.01/s3": "You wrote the factor 9/6, because direct is new ÷ old.",
+            "RATIO-9.01/s4": "You multiplied the starting value by that factor: 150 × 9/6 = 225 kg."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 225,
+              "d": 1
+            },
+            "display": "225",
+            "display_sup": "225"
+          },
+          "accepted": [
+            "225",
+            "225.0",
+            "+225",
+            "225.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 100,
+                "d": 1
+              },
+              "display": "100",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 150,
+                "d": 1
+              },
+              "display": "150",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1.5",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "The store holds 200 kg of rice. For how many days can 50 learners eat from it? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.01/s1": "The learners go 30 to 50 and the kg of rice 90 to 200; you want the days (start 6).",
+            "RATIO-9.01/s2": "For the days, the learners are indirect and the kg of rice are direct.",
+            "RATIO-9.01/s3": "You wrote one factor for each: learners 30/50 and kg of rice 200/90.",
+            "RATIO-9.01/s4": "You multiplied the starting value by both factors: 6 × 30/50 × 200/90 = 8 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 3
+              },
+              "display": "4/3",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 200,
+                "d": 9
+              },
+              "display": "200/9",
+              "mistakeId": "RATIO-9.01/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 3
+              },
+              "display": "40/3",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 6
+    },
+    {
+      "id": "RATIO-9.01/q11",
+      "nodeId": "RATIO-9.01",
+      "band": "exam",
+      "templateId": "RATIO-9.01/t-exam-boxes",
+      "kind": "word",
+      "wording": "A warehouse, one quantity at a time then both",
+      "context": "warehouse-packing-boxes",
+      "params": {
+        "s": 6,
+        "a1": 6,
+        "a2": 4,
+        "b1": 80,
+        "b2": 240,
+        "dirA": "indirect",
+        "dirB": "direct",
+        "ans": 27,
+        "partA": 9,
+        "partB": 18
+      },
+      "stem": "In a warehouse 6 workers pack 80 boxes in 6 days.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many days do 4 workers need to pack the same 80 boxes? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.01/s1": "You listed what changes here: the workers go from 6 to 4, and you want the days (start at 6).",
+            "RATIO-9.01/s2": "More workers means fewer days, so this quantity is indirectly proportional.",
+            "RATIO-9.01/s3": "You wrote the factor 6/4, because indirect is old ÷ new.",
+            "RATIO-9.01/s4": "You multiplied the starting value by that factor: 6 × 6/4 = 9 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1.5",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many days do 6 workers need to pack 240 boxes? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.01/s1": "You listed what changes here: the boxes go from 80 to 240, and you want the days (start at 6).",
+            "RATIO-9.01/s2": "More boxes means more days, so this quantity is directly proportional.",
+            "RATIO-9.01/s3": "You wrote the factor 240/80, because direct is new ÷ old.",
+            "RATIO-9.01/s4": "You multiplied the starting value by that factor: 6 × 240/80 = 18 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 1
+            },
+            "display": "18",
+            "display_sup": "18"
+          },
+          "accepted": [
+            "18",
+            "18.0",
+            "+18",
+            "18.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many days do 4 workers need to pack 240 boxes? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.01/s1": "The workers go 6 to 4 and the boxes 80 to 240; you want the days (start 6).",
+            "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
+            "RATIO-9.01/s3": "You wrote one factor for each: workers 6/4 and boxes 240/80.",
+            "RATIO-9.01/s4": "You multiplied the starting value by both factors: 6 × 6/4 × 240/80 = 27 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 27,
+              "d": 1
+            },
+            "display": "27",
+            "display_sup": "27"
+          },
+          "accepted": [
+            "27",
+            "27.0",
+            "+27",
+            "27.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-9.01/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "RATIO-9.01/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 6
+    },
+    {
+      "id": "RATIO-9.01/q12",
+      "nodeId": "RATIO-9.01",
+      "band": "exam",
+      "templateId": "RATIO-9.01/t-exam-tractors",
+      "kind": "word",
+      "wording": "A county farm, tractors and hours per day",
+      "context": "county-farm-ploughing",
+      "params": {
+        "s": 12,
+        "a1": 6,
+        "a2": 4,
+        "b1": 9,
+        "b2": 6,
+        "dirA": "indirect",
+        "dirB": "indirect",
+        "ans": 27,
+        "partA": 18,
+        "partB": 18
+      },
+      "stem": "On a county farm 6 tractors ploughing 9 hours a day take 12 days to plough a field.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many days would 4 tractors ploughing 9 hours a day take on the same field? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.01/s1": "You listed what changes here: the tractors go from 6 to 4, and you want the days (start at 12).",
+            "RATIO-9.01/s2": "More tractors means fewer days, so this quantity is indirectly proportional.",
+            "RATIO-9.01/s3": "You wrote the factor 6/4, because indirect is old ÷ new.",
+            "RATIO-9.01/s4": "You multiplied the starting value by that factor: 12 × 6/4 = 18 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 1
+            },
+            "display": "18",
+            "display_sup": "18"
+          },
+          "accepted": [
+            "18",
+            "18.0",
+            "+18",
+            "18.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1.5",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many days would 6 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 9 to 6, and you want the days (start at 12).",
+            "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
+            "RATIO-9.01/s3": "You wrote the factor 9/6, because indirect is old ÷ new.",
+            "RATIO-9.01/s4": "You multiplied the starting value by that factor: 12 × 9/6 = 18 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 1
+            },
+            "display": "18",
+            "display_sup": "18"
+          },
+          "accepted": [
+            "18",
+            "18.0",
+            "+18",
+            "18.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1.5",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many days would 4 tractors ploughing 6 hours a day take on the same field? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.01/s1": "The tractors go 6 to 4 and the hours a day 9 to 6; you want the days (start 12).",
+            "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
+            "RATIO-9.01/s3": "You wrote one factor for each: tractors 6/4 and hours a day 9/6.",
+            "RATIO-9.01/s4": "You multiplied the starting value by both factors: 12 × 6/4 × 9/6 = 27 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 27,
+              "d": 1
+            },
+            "display": "27",
+            "display_sup": "27"
+          },
+          "accepted": [
+            "27",
+            "27.0",
+            "+27",
+            "27.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 4
+              },
+              "display": "2.25",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 6
+    },
+    {
+      "id": "RATIO-9.01/q13",
+      "nodeId": "RATIO-9.01",
+      "band": "exam",
+      "templateId": "RATIO-9.01/t-exam-road",
+      "kind": "word",
+      "wording": "A road gang, workers and hours per day",
+      "context": "county-road-gang",
+      "params": {
+        "s": 12,
+        "a1": 10,
+        "a2": 30,
+        "b1": 6,
+        "b2": 8,
+        "dirA": "indirect",
+        "dirB": "indirect",
+        "ans": 3,
+        "partA": 4,
+        "partB": 9
+      },
+      "stem": "A road gang of 10 workers working 6 hours a day take 12 days to grade a road.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many days would 30 workers take, still working 6 hours a day? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.01/s1": "You listed what changes here: the workers go from 10 to 30, and you want the days (start at 12).",
+            "RATIO-9.01/s2": "More workers means fewer days, so this quantity is indirectly proportional.",
+            "RATIO-9.01/s3": "You wrote the factor 10/30, because indirect is old ÷ new.",
+            "RATIO-9.01/s4": "You multiplied the starting value by that factor: 12 × 10/30 = 4 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many days would 10 workers take working 8 hours a day? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 6 to 8, and you want the days (start at 12).",
+            "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
+            "RATIO-9.01/s3": "You wrote the factor 6/8, because indirect is old ÷ new.",
+            "RATIO-9.01/s4": "You multiplied the starting value by that factor: 12 × 6/8 = 9 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "0.75",
+              "mistakeId": "RATIO-9.01/m6",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "RATIO-9.01/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many days would 30 workers working 8 hours a day take? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.01/s1": "The workers go 10 to 30 and the hours a day 6 to 8; you want the days (start 12).",
+            "RATIO-9.01/s2": "For the days, the workers are indirect and the hours a day are indirect.",
+            "RATIO-9.01/s3": "You wrote one factor for each: workers 10/30 and hours a day 6/8.",
+            "RATIO-9.01/s4": "You multiplied the starting value by both factors: 12 × 10/30 × 6/8 = 3 days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 48,
+                "d": 1
+              },
+              "display": "48",
+              "mistakeId": "RATIO-9.01/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-9.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "RATIO-9.01/m2",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "RATIO-9.01/m3",
+              "reveals": [
+                "RATIO-9.01"
+              ],
+              "failingStep": "RATIO-9.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 6
+    }
+  ]
+}

@@ -10,17 +10,20 @@
     {
       "id": "WHL-7.01/s1",
       "label": "Split the number into groups of three from the right and name the groups (ones, thousands, millions)",
-      "prereq": "ROOT-place-value-of-4-6-digit-numbers"
+      "prereq": "ROOT-place-value-of-4-6-digit-numbers",
+      "why": "You split the digits into groups of three from the right."
     },
     {
       "id": "WHL-7.01/s2",
       "label": "Find the place of the digit: count from the right (ones, tens, hundreds, then the next group)",
-      "prereq": "ROOT-place-value-of-4-6-digit-numbers"
+      "prereq": "ROOT-place-value-of-4-6-digit-numbers",
+      "why": "You counted the places from the right to find the digit."
     },
     {
       "id": "WHL-7.01/s3",
       "label": "Total value = the digit × the place value (write the digit, then the zeros)",
-      "prereq": "ROOT-multiplication-facts"
+      "prereq": "ROOT-multiplication-facts",
+      "why": "You multiplied the digit by its place value."
     }
   ],
   "iDo": {
@@ -477,6 +480,11 @@
           "100000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 721 thousands, 445 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 7 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the hundred thousands place, not 7 × 100,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "7",
@@ -522,6 +530,11 @@
           "8000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 8 thousands, 651 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 8 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 8 × 1,000 = 8,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-4digit",
         "numbers": [
           "8",
@@ -567,6 +580,11 @@
           "20000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 28 thousands, 490 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 2 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 2 × 10,000 = 20,000."
+        },
         "templateId": "WHL-7.01/t-easy-word-town",
         "numbers": [
           "28",
@@ -612,6 +630,11 @@
           "20000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 23 thousands, 503 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 2 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 2 × 10,000 = 20,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "2",
@@ -657,6 +680,11 @@
           "100000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 377 thousands, 8 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 3 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the hundred thousands place, not 3 × 100,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "3",
@@ -702,6 +730,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 15 thousands, 394 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 1 is in the ten thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the ten thousands place, not 1 × 10,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "1",
@@ -747,6 +780,11 @@
           "300.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 1 thousand, 379 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 3 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 100 = 300."
+        },
         "templateId": "WHL-7.01/t-easy-total-4digit",
         "numbers": [
           "3",
@@ -792,6 +830,11 @@
           "20000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 21 thousands, 757 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 2 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 2 × 10,000 = 20,000."
+        },
         "templateId": "WHL-7.01/t-easy-word-town",
         "numbers": [
           "21",
@@ -837,6 +880,11 @@
           "400.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 65 thousands, 418 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 4 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 4 × 100 = 400."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "4",
@@ -882,6 +930,11 @@
           "6000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 76 thousands, 743 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 6 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 1,000 = 6,000."
+        },
         "templateId": "WHL-7.01/t-easy-word-town",
         "numbers": [
           "76",
@@ -927,6 +980,11 @@
           "6000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 36 thousands, 7 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 6 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 1,000 = 6,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "6",
@@ -972,6 +1030,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 158 thousands, 486 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 5 is in the ten thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the ten thousands place, not 5 × 10,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "5",
@@ -1017,6 +1080,11 @@
           "600.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 15 thousands, 699 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 6 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 100 = 600."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "6",
@@ -1062,6 +1130,11 @@
           "7000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 7 thousands, 438 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 7 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 1,000 = 7,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-4digit",
         "numbers": [
           "7",
@@ -1107,6 +1180,11 @@
           "100000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 823 thousands, 343 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 8 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the hundred thousands place, not 8 × 100,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "8",
@@ -1152,6 +1230,11 @@
           "90.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 4 thousands, 93 ones.",
+          "WHL-7.01/s2": "You counted 1 place from the right: the 9 is in the tens place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 9 × 10 = 90."
+        },
         "templateId": "WHL-7.01/t-easy-total-4digit",
         "numbers": [
           "9",
@@ -1189,6 +1272,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 639 thousands, 664 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 9 is in the thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the thousands place, not 9 × 1,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "9",
@@ -1234,6 +1322,11 @@
           "300.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 42 thousands, 347 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 3 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 100 = 300."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "3",
@@ -1279,6 +1372,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 48 thousands, 950 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 8 is in the thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the thousands place, not 8 × 1,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "8",
@@ -1324,6 +1422,11 @@
           "20000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 26 thousands, 593 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 2 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 2 × 10,000 = 20,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "2",
@@ -1369,6 +1472,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 968 thousands, 875 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 6 is in the ten thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the ten thousands place, not 6 × 10,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "6",
@@ -1414,6 +1522,11 @@
           "7000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 7 thousands, 141 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 7 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 1,000 = 7,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-4digit",
         "numbers": [
           "7",
@@ -1459,6 +1572,11 @@
           "5000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 75 thousands, 866 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 5 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 1,000 = 5,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "5",
@@ -1504,6 +1622,11 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 1 thousand, 923 ones.",
+          "WHL-7.01/s2": "You counted 1 place from the right: the 2 is in the tens place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 2 × 10 = 20."
+        },
         "templateId": "WHL-7.01/t-easy-total-4digit",
         "numbers": [
           "2",
@@ -1541,6 +1664,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 17 thousands, 575 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 1 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 10,000 = 10,000."
+        },
         "templateId": "WHL-7.01/t-easy-word-town",
         "numbers": [
           "17",
@@ -1586,6 +1714,11 @@
           "4000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 4 thousands, 691 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 4 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 4 × 1,000 = 4,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-4digit",
         "numbers": [
           "4",
@@ -1631,6 +1764,11 @@
           "600.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 80 thousands, 641 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 6 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 100 = 600."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "6",
@@ -1676,6 +1814,11 @@
           "900.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 25 thousands, 980 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 9 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 9 × 100 = 900."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "9",
@@ -1721,6 +1864,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 10 thousands, 26 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 1 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 10,000 = 10,000."
+        },
         "templateId": "WHL-7.01/t-easy-word-town",
         "numbers": [
           "10",
@@ -1766,6 +1914,11 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 270 thousands, 365 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 3 is in the hundreds place.",
+          "WHL-7.01/s3": "You named the place itself, the hundreds place, not 3 × 100."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "3",
@@ -1811,6 +1964,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 82 thousands, 530 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 8 is in the ten thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the ten thousands place, not 8 × 10,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "8",
@@ -1856,6 +2014,11 @@
           "9000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 9 thousands, 686 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 9 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 9 × 1,000 = 9,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-4digit",
         "numbers": [
           "9",
@@ -1901,6 +2064,11 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 3 thousands, 184 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 1 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 100 = 100."
+        },
         "templateId": "WHL-7.01/t-easy-total-4digit",
         "numbers": [
           "1",
@@ -1946,6 +2114,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 18 thousands, 882 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 1 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 10,000 = 10,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "1",
@@ -1991,6 +2164,11 @@
           "7000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 87 thousands, 461 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 7 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 1,000 = 7,000."
+        },
         "templateId": "WHL-7.01/t-easy-word-town",
         "numbers": [
           "87",
@@ -2036,6 +2214,11 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 77 thousands, 174 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 1 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 100 = 100."
+        },
         "templateId": "WHL-7.01/t-easy-word-town",
         "numbers": [
           "77",
@@ -2081,6 +2264,11 @@
           "500.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 2 thousands, 587 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 5 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 100 = 500."
+        },
         "templateId": "WHL-7.01/t-easy-total-4digit",
         "numbers": [
           "5",
@@ -2126,6 +2314,11 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 72 thousands, 479 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 4 is in the hundreds place.",
+          "WHL-7.01/s3": "You named the place itself, the hundreds place, not 4 × 100."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "4",
@@ -2171,6 +2364,11 @@
           "200.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 46 thousands, 278 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 2 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 2 × 100 = 200."
+        },
         "templateId": "WHL-7.01/t-easy-word-town",
         "numbers": [
           "46",
@@ -2216,6 +2414,11 @@
           "5000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 5 thousands, 13 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 5 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 1,000 = 5,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-4digit",
         "numbers": [
           "5",
@@ -2261,6 +2464,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 31 thousands, 662 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 1 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 1,000 = 1,000."
+        },
         "templateId": "WHL-7.01/t-easy-word-town",
         "numbers": [
           "31",
@@ -2306,6 +2514,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 87 thousands, 82 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 7 is in the thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the thousands place, not 7 × 1,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "7",
@@ -2351,6 +2564,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 78 thousands, 442 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 8 is in the thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the thousands place, not 8 × 1,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "8",
@@ -2396,6 +2614,11 @@
           "50000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 56 thousands, 29 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 5 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 10,000 = 50,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "5",
@@ -2441,6 +2664,11 @@
           "70000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 75 thousands, 403 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 7 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 10,000 = 70,000."
+        },
         "templateId": "WHL-7.01/t-easy-word-town",
         "numbers": [
           "75",
@@ -2486,6 +2714,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 34 thousands, 892 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 3 is in the ten thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the ten thousands place, not 3 × 10,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "3",
@@ -2531,6 +2764,11 @@
           "100000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 780 thousands, 230 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 7 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the hundred thousands place, not 7 × 100,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "7",
@@ -2576,6 +2814,11 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 88 thousands, 720 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 7 is in the hundreds place.",
+          "WHL-7.01/s3": "You named the place itself, the hundreds place, not 7 × 100."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "7",
@@ -2621,6 +2864,11 @@
           "6000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 76 thousands, 33 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 6 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 1,000 = 6,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "6",
@@ -2666,6 +2914,11 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 4 thousands, 126 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 1 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 100 = 100."
+        },
         "templateId": "WHL-7.01/t-easy-total-4digit",
         "numbers": [
           "1",
@@ -2711,6 +2964,11 @@
           "6000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 86 thousands, 472 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 6 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 1,000 = 6,000."
+        },
         "templateId": "WHL-7.01/t-easy-word-town",
         "numbers": [
           "86",
@@ -2756,6 +3014,11 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 811 thousands, 643 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 6 is in the hundreds place.",
+          "WHL-7.01/s3": "You named the place itself, the hundreds place, not 6 × 100."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "6",
@@ -2801,6 +3064,11 @@
           "8000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 68 thousands, 164 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 8 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 8 × 1,000 = 8,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "8",
@@ -2846,6 +3114,11 @@
           "9000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 79 thousands, 585 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 9 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 9 × 1,000 = 9,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "9",
@@ -2891,6 +3164,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 731 thousands, 797 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 1 is in the thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the thousands place, not 1 × 1,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "1",
@@ -2936,6 +3214,11 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 98 thousands, 753 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 7 is in the hundreds place.",
+          "WHL-7.01/s3": "You named the place itself, the hundreds place, not 7 × 100."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "7",
@@ -2981,6 +3264,11 @@
           "3000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 23 thousands, 190 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 3 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 1,000 = 3,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "3",
@@ -3026,6 +3314,11 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 30 thousands, 159 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 1 is in the hundreds place.",
+          "WHL-7.01/s3": "You named the place itself, the hundreds place, not 1 × 100."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "1",
@@ -3071,6 +3364,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 98 thousands, 305 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 9 is in the ten thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the ten thousands place, not 9 × 10,000."
+        },
         "templateId": "WHL-7.01/t-easy-place-value",
         "numbers": [
           "9",
@@ -3116,6 +3414,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 91 thousands, 859 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 1 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 1,000 = 1,000."
+        },
         "templateId": "WHL-7.01/t-easy-total-5digit",
         "numbers": [
           "1",
@@ -3163,6 +3466,11 @@
           "500.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 20 thousands, 530 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 5 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 100 = 500."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "20",
@@ -3208,6 +3516,11 @@
           "50000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 76 millions, 151 thousands, 717 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 5 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 10,000 = 50,000."
+        },
         "templateId": "WHL-7.01/t-std-word-budget",
         "numbers": [
           "76",
@@ -3254,6 +3567,11 @@
           "1000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 92 millions, 833 thousands, 971 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 2 is in the millions place.",
+          "WHL-7.01/s3": "You named the place itself, the millions place, not 2 × 1,000,000."
+        },
         "templateId": "WHL-7.01/t-std-place-value",
         "numbers": [
           "2",
@@ -3300,6 +3618,11 @@
           "400000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 20 millions, 411 thousands, 255 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 4 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 4 × 100,000 = 400,000."
+        },
         "templateId": "WHL-7.01/t-std-word-budget",
         "numbers": [
           "20",
@@ -3346,6 +3669,11 @@
           "20000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 26 millions, 336 thousands, 354 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 2 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 2 × 10,000,000 = 20,000,000."
+        },
         "templateId": "WHL-7.01/t-std-word-budget",
         "numbers": [
           "26",
@@ -3392,6 +3720,11 @@
           "5000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 85 thousands, 878 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 5 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 1,000 = 5,000."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "85",
@@ -3437,6 +3770,11 @@
           "90000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 91 millions, 450 thousands, 477 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 9 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 9 × 10,000,000 = 90,000,000."
+        },
         "templateId": "WHL-7.01/t-std-total-8digit",
         "numbers": [
           "9",
@@ -3483,6 +3821,11 @@
           "6000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 8 millions, 906 thousands, 910 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 6 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 1,000 = 6,000."
+        },
         "templateId": "WHL-7.01/t-std-total-7digit",
         "numbers": [
           "6",
@@ -3529,6 +3872,11 @@
           "70000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 10 millions, 574 thousands, 939 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 7 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 10,000 = 70,000."
+        },
         "templateId": "WHL-7.01/t-std-total-8digit",
         "numbers": [
           "7",
@@ -3575,6 +3923,11 @@
           "20000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 29 thousands, 845 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 2 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 2 × 10,000 = 20,000."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "29",
@@ -3620,6 +3973,11 @@
           "90000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 94 millions, 123 thousands, 357 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 9 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 9 × 10,000,000 = 90,000,000."
+        },
         "templateId": "WHL-7.01/t-std-word-budget",
         "numbers": [
           "94",
@@ -3666,6 +4024,11 @@
           "30000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 26 millions, 530 thousands, 904 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 3 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 10,000 = 30,000."
+        },
         "templateId": "WHL-7.01/t-std-total-8digit",
         "numbers": [
           "3",
@@ -3712,6 +4075,11 @@
           "5000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 985 thousands, 340 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 5 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 1,000 = 5,000."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "985",
@@ -3757,6 +4125,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 5 millions, 135 thousands, 870 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 3 is in the ten thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the ten thousands place, not 3 × 10,000."
+        },
         "templateId": "WHL-7.01/t-std-place-value",
         "numbers": [
           "3",
@@ -3803,6 +4176,11 @@
           "70000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 88 millions, 379 thousands, 962 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 7 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 10,000 = 70,000."
+        },
         "templateId": "WHL-7.01/t-std-total-8digit",
         "numbers": [
           "7",
@@ -3849,6 +4227,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 75 millions, 383 thousands, 572 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 8 is in the ten thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the ten thousands place, not 8 × 10,000."
+        },
         "templateId": "WHL-7.01/t-std-place-value",
         "numbers": [
           "8",
@@ -3895,6 +4278,11 @@
           "300000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 4 millions, 346 thousands, 242 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 3 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 100,000 = 300,000."
+        },
         "templateId": "WHL-7.01/t-std-total-7digit",
         "numbers": [
           "3",
@@ -3941,6 +4329,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 61 thousands, 489 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 1 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 1,000 = 1,000."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "61",
@@ -3986,6 +4379,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 95 millions, 715 thousands, 357 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 1 is in the ten thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the ten thousands place, not 1 × 10,000."
+        },
         "templateId": "WHL-7.01/t-std-place-value",
         "numbers": [
           "1",
@@ -4032,6 +4430,11 @@
           "10000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 18 millions, 887 thousands, 542 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 1 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 10,000,000 = 10,000,000."
+        },
         "templateId": "WHL-7.01/t-std-total-8digit",
         "numbers": [
           "1",
@@ -4078,6 +4481,11 @@
           "7000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 7 millions, 141 thousands, 664 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 7 is in the millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 1,000,000 = 7,000,000."
+        },
         "templateId": "WHL-7.01/t-std-total-7digit",
         "numbers": [
           "7",
@@ -4124,6 +4532,11 @@
           "2000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 92 millions, 314 thousands, 14 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 2 is in the millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 2 × 1,000,000 = 2,000,000."
+        },
         "templateId": "WHL-7.01/t-std-total-8digit",
         "numbers": [
           "2",
@@ -4170,6 +4583,11 @@
           "1000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 6 millions, 779 thousands, 873 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 6 is in the millions place.",
+          "WHL-7.01/s3": "You named the place itself, the millions place, not 6 × 1,000,000."
+        },
         "templateId": "WHL-7.01/t-std-place-value",
         "numbers": [
           "6",
@@ -4216,6 +4634,11 @@
           "1000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 61 millions, 746 thousands, 998 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 1 is in the millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 1,000,000 = 1,000,000."
+        },
         "templateId": "WHL-7.01/t-std-total-8digit",
         "numbers": [
           "1",
@@ -4262,6 +4685,11 @@
           "600000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 675 thousands, 842 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 6 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 100,000 = 600,000."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "675",
@@ -4307,6 +4735,11 @@
           "600000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 2 millions, 670 thousands, 900 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 6 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 100,000 = 600,000."
+        },
         "templateId": "WHL-7.01/t-std-total-7digit",
         "numbers": [
           "6",
@@ -4353,6 +4786,11 @@
           "80000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 25 millions, 280 thousands, 904 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 8 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 8 × 10,000 = 80,000."
+        },
         "templateId": "WHL-7.01/t-std-total-8digit",
         "numbers": [
           "8",
@@ -4399,6 +4837,11 @@
           "300000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 354 thousands, 406 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 3 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 100,000 = 300,000."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "354",
@@ -4444,6 +4887,11 @@
           "1000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 7 millions, 142 thousands, 41 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 7 is in the millions place.",
+          "WHL-7.01/s3": "You named the place itself, the millions place, not 7 × 1,000,000."
+        },
         "templateId": "WHL-7.01/t-std-place-value",
         "numbers": [
           "7",
@@ -4490,6 +4938,11 @@
           "70000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 75 millions, 344 thousands, 295 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 7 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 10,000,000 = 70,000,000."
+        },
         "templateId": "WHL-7.01/t-std-total-8digit",
         "numbers": [
           "7",
@@ -4536,6 +4989,11 @@
           "300000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 50 millions, 368 thousands, 61 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 3 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 100,000 = 300,000."
+        },
         "templateId": "WHL-7.01/t-std-word-budget",
         "numbers": [
           "50",
@@ -4582,6 +5040,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 15 thousands, 372 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 1 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 10,000 = 10,000."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "15",
@@ -4627,6 +5090,11 @@
           "700.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 601 thousands, 724 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 7 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 100 = 700."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "601",
@@ -4672,6 +5140,11 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 74 thousands, 179 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 1 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 100 = 100."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "74",
@@ -4717,6 +5190,11 @@
           "10000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 76 millions, 621 thousands, 293 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 7 is in the ten millions place.",
+          "WHL-7.01/s3": "You named the place itself, the ten millions place, not 7 × 10,000,000."
+        },
         "templateId": "WHL-7.01/t-std-place-value",
         "numbers": [
           "7",
@@ -4763,6 +5241,11 @@
           "2000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 32 millions, 554 thousands, 596 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 2 is in the millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 2 × 1,000,000 = 2,000,000."
+        },
         "templateId": "WHL-7.01/t-std-word-budget",
         "numbers": [
           "32",
@@ -4809,6 +5292,11 @@
           "2000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 412 thousands, 937 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 2 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 2 × 1,000 = 2,000."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "412",
@@ -4854,6 +5342,11 @@
           "800.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 96 thousands, 862 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 8 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 8 × 100 = 800."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "96",
@@ -4899,6 +5392,11 @@
           "3000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 3 millions, 642 thousands, 469 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 3 is in the millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 1,000,000 = 3,000,000."
+        },
         "templateId": "WHL-7.01/t-std-total-7digit",
         "numbers": [
           "3",
@@ -4945,6 +5443,11 @@
           "70000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 2 millions, 876 thousands, 891 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 7 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 10,000 = 70,000."
+        },
         "templateId": "WHL-7.01/t-std-total-7digit",
         "numbers": [
           "7",
@@ -4991,6 +5494,11 @@
           "5000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 5 millions, 214 thousands, 363 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 5 is in the millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 1,000,000 = 5,000,000."
+        },
         "templateId": "WHL-7.01/t-std-total-7digit",
         "numbers": [
           "5",
@@ -5037,6 +5545,11 @@
           "600.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 584 thousands, 621 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 6 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 100 = 600."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "584",
@@ -5082,6 +5595,11 @@
           "100000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 37 millions, 540 thousands, 882 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 5 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the hundred thousands place, not 5 × 100,000."
+        },
         "templateId": "WHL-7.01/t-std-place-value",
         "numbers": [
           "5",
@@ -5128,6 +5646,11 @@
           "300.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 65 thousands, 324 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 3 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 100 = 300."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "65",
@@ -5173,6 +5696,11 @@
           "30000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 64 millions, 838 thousands, 297 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 3 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 10,000 = 30,000."
+        },
         "templateId": "WHL-7.01/t-std-word-budget",
         "numbers": [
           "64",
@@ -5219,6 +5747,11 @@
           "900000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 4 millions, 955 thousands, 55 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 9 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 9 × 100,000 = 900,000."
+        },
         "templateId": "WHL-7.01/t-std-total-7digit",
         "numbers": [
           "9",
@@ -5265,6 +5798,11 @@
           "400000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 86 millions, 402 thousands, 178 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 4 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 4 × 100,000 = 400,000."
+        },
         "templateId": "WHL-7.01/t-std-total-8digit",
         "numbers": [
           "4",
@@ -5311,6 +5849,11 @@
           "50000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 58 millions, 633 thousands, 467 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 5 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 10,000,000 = 50,000,000."
+        },
         "templateId": "WHL-7.01/t-std-word-budget",
         "numbers": [
           "58",
@@ -5357,6 +5900,11 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 398 thousands, 107 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 1 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 100 = 100."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "398",
@@ -5402,6 +5950,11 @@
           "100000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 8 millions, 624 thousands, 25 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 6 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the hundred thousands place, not 6 × 100,000."
+        },
         "templateId": "WHL-7.01/t-std-place-value",
         "numbers": [
           "6",
@@ -5448,6 +6001,11 @@
           "50000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 92 millions, 53 thousands, 644 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 5 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 10,000 = 50,000."
+        },
         "templateId": "WHL-7.01/t-std-total-8digit",
         "numbers": [
           "5",
@@ -5494,6 +6052,11 @@
           "30000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 82 millions, 32 thousands, 561 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 3 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 10,000 = 30,000."
+        },
         "templateId": "WHL-7.01/t-std-word-budget",
         "numbers": [
           "82",
@@ -5540,6 +6103,11 @@
           "4000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 4 millions, 383 thousands, 713 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 4 is in the millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 4 × 1,000,000 = 4,000,000."
+        },
         "templateId": "WHL-7.01/t-std-total-7digit",
         "numbers": [
           "4",
@@ -5586,6 +6154,11 @@
           "300.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 28 thousands, 310 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 3 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 100 = 300."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "28",
@@ -5631,6 +6204,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 812 thousands, 770 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 1 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 10,000 = 10,000."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "812",
@@ -5676,6 +6254,11 @@
           "80000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 25 millions, 583 thousands, 173 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 8 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 8 × 10,000 = 80,000."
+        },
         "templateId": "WHL-7.01/t-std-word-budget",
         "numbers": [
           "25",
@@ -5722,6 +6305,11 @@
           "900.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 10 thousands, 926 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 9 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 9 × 100 = 900."
+        },
         "templateId": "WHL-7.01/t-std-word-crowd",
         "numbers": [
           "10",
@@ -5767,6 +6355,11 @@
           "60000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 61 millions, 21 thousands, 149 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 6 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 10,000,000 = 60,000,000."
+        },
         "templateId": "WHL-7.01/t-std-word-budget",
         "numbers": [
           "61",
@@ -5813,6 +6406,11 @@
           "20000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 24 millions, 498 thousands, 818 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 2 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 2 × 10,000,000 = 20,000,000."
+        },
         "templateId": "WHL-7.01/t-std-word-budget",
         "numbers": [
           "24",
@@ -5859,6 +6457,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 38 millions, 615 thousands, 258 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 1 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 10,000 = 10,000."
+        },
         "templateId": "WHL-7.01/t-std-word-budget",
         "numbers": [
           "38",
@@ -5907,6 +6510,11 @@
           "1000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 81 millions, 400 thousands, 855 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 1 is in the millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 1,000,000 = 1,000,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "81",
@@ -5953,6 +6561,11 @@
           "400000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 81 millions, 400 thousands, 855 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 4 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 4 × 100,000 = 400,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "81",
@@ -6000,6 +6613,11 @@
           "600000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You kept every digit inside its own group of three while you worked.",
+          "WHL-7.01/s2": "You matched each digit to its place before subtracting: 1,000,000 and 400,000.",
+          "WHL-7.01/s3": "You subtracted the two total values: 1,000,000 − 400,000 = 600,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "81",
@@ -6047,6 +6665,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 50 millions, 923 thousands, 578 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 3 is in the thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the thousands place, not 3 × 1,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "50",
@@ -6093,6 +6716,11 @@
           "3000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 50 millions, 923 thousands, 578 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 3 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 1,000 = 3,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "50",
@@ -6140,6 +6768,11 @@
           "100000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 2 millions, 381 thousands, 256 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 3 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the hundred thousands place, not 3 × 100,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "2",
@@ -6186,6 +6819,11 @@
           "300000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 2 millions, 381 thousands, 256 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 3 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 100,000 = 300,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "2",
@@ -6233,6 +6871,11 @@
           "400000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 83 millions, 451 thousands, 25 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 4 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 4 × 100,000 = 400,000."
+        },
         "templateId": "WHL-7.01/t-exam-replace-zero",
         "numbers": [
           "83",
@@ -6279,6 +6922,11 @@
           "83051025.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You changed the digit inside its group and left the other groups alone.",
+          "WHL-7.01/s2": "You found the hundred thousands place and put 0 there: 83,051,025.",
+          "WHL-7.01/s3": "You took the digit's total value away: 83,451,025 − 400,000 = 83,051,025."
+        },
         "templateId": "WHL-7.01/t-exam-replace-zero",
         "numbers": [
           "83",
@@ -6327,6 +6975,11 @@
           "40000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 40 millions, 562 thousands, 777 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 4 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 4 × 10,000,000 = 40,000,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "40",
@@ -6373,6 +7026,11 @@
           "60000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 40 millions, 562 thousands, 777 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 6 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 10,000 = 60,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "40",
@@ -6420,6 +7078,11 @@
           "39940000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You kept every digit inside its own group of three while you worked.",
+          "WHL-7.01/s2": "You matched each digit to its place before subtracting: 40,000,000 and 60,000.",
+          "WHL-7.01/s3": "You subtracted the two total values: 40,000,000 − 60,000 = 39,940,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "40",
@@ -6467,6 +7130,11 @@
           "30000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 31 millions, 408 thousands, 689 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 3 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 10,000,000 = 30,000,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "31",
@@ -6513,6 +7181,11 @@
           "400000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 31 millions, 408 thousands, 689 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 4 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 4 × 100,000 = 400,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "31",
@@ -6560,6 +7233,11 @@
           "29600000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You kept every digit inside its own group of three while you worked.",
+          "WHL-7.01/s2": "You matched each digit to its place before subtracting: 30,000,000 and 400,000.",
+          "WHL-7.01/s3": "You subtracted the two total values: 30,000,000 − 400,000 = 29,600,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "31",
@@ -6607,6 +7285,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 2 millions, 160 thousands, 991 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 6 is in the ten thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the ten thousands place, not 6 × 10,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "2",
@@ -6653,6 +7336,11 @@
           "60000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 2 millions, 160 thousands, 991 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 6 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 10,000 = 60,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "2",
@@ -6700,6 +7388,11 @@
           "30000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 34 millions, 156 thousands, 70 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 3 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 10,000,000 = 30,000,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "34",
@@ -6746,6 +7439,11 @@
           "100000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 34 millions, 156 thousands, 70 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 1 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 100,000 = 100,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "34",
@@ -6793,6 +7491,11 @@
           "29900000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You kept every digit inside its own group of three while you worked.",
+          "WHL-7.01/s2": "You matched each digit to its place before subtracting: 30,000,000 and 100,000.",
+          "WHL-7.01/s3": "You subtracted the two total values: 30,000,000 − 100,000 = 29,900,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "34",
@@ -6840,6 +7543,11 @@
           "500000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 94 millions, 532 thousands, 727 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 5 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 100,000 = 500,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "94",
@@ -6886,6 +7594,11 @@
           "30000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 94 millions, 532 thousands, 727 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 3 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 10,000 = 30,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "94",
@@ -6933,6 +7646,11 @@
           "470000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You kept every digit inside its own group of three while you worked.",
+          "WHL-7.01/s2": "You matched each digit to its place before subtracting: 500,000 and 30,000.",
+          "WHL-7.01/s3": "You subtracted the two total values: 500,000 − 30,000 = 470,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "94",
@@ -6980,6 +7698,11 @@
           "2000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 82 millions, 168 thousands, 375 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 2 is in the millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 2 × 1,000,000 = 2,000,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "82",
@@ -7026,6 +7749,11 @@
           "60000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 82 millions, 168 thousands, 375 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 6 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 10,000 = 60,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "82",
@@ -7073,6 +7801,11 @@
           "1940000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You kept every digit inside its own group of three while you worked.",
+          "WHL-7.01/s2": "You matched each digit to its place before subtracting: 2,000,000 and 60,000.",
+          "WHL-7.01/s3": "You subtracted the two total values: 2,000,000 − 60,000 = 1,940,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "82",
@@ -7120,6 +7853,11 @@
           "70000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 70 millions, 640 thousands, 661 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 7 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 10,000,000 = 70,000,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "70",
@@ -7166,6 +7904,11 @@
           "40000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 70 millions, 640 thousands, 661 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 4 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 4 × 10,000 = 40,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "70",
@@ -7213,6 +7956,11 @@
           "69960000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You kept every digit inside its own group of three while you worked.",
+          "WHL-7.01/s2": "You matched each digit to its place before subtracting: 70,000,000 and 40,000.",
+          "WHL-7.01/s3": "You subtracted the two total values: 70,000,000 − 40,000 = 69,960,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "70",
@@ -7260,6 +8008,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 26 millions, 567 thousands, 962 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 7 is in the thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the thousands place, not 7 × 1,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "26",
@@ -7306,6 +8059,11 @@
           "7000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 26 millions, 567 thousands, 962 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 7 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 1,000 = 7,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "26",
@@ -7353,6 +8111,11 @@
           "10000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 8 millions, 374 thousands, 560 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 7 is in the ten thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the ten thousands place, not 7 × 10,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "8",
@@ -7399,6 +8162,11 @@
           "70000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 8 millions, 374 thousands, 560 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 7 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 10,000 = 70,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "8",
@@ -7446,6 +8214,11 @@
           "700000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 19 millions, 739 thousands, 62 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 7 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 100,000 = 700,000."
+        },
         "templateId": "WHL-7.01/t-exam-replace-zero",
         "numbers": [
           "19",
@@ -7492,6 +8265,11 @@
           "19039062.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You changed the digit inside its group and left the other groups alone.",
+          "WHL-7.01/s2": "You found the hundred thousands place and put 0 there: 19,039,062.",
+          "WHL-7.01/s3": "You took the digit's total value away: 19,739,062 − 700,000 = 19,039,062."
+        },
         "templateId": "WHL-7.01/t-exam-replace-zero",
         "numbers": [
           "19",
@@ -7540,6 +8318,11 @@
           "10000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 13 millions, 987 thousands, 66 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 1 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 10,000,000 = 10,000,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "13",
@@ -7586,6 +8369,11 @@
           "7000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 13 millions, 987 thousands, 66 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 7 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 1,000 = 7,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "13",
@@ -7633,6 +8421,11 @@
           "9993000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You kept every digit inside its own group of three while you worked.",
+          "WHL-7.01/s2": "You matched each digit to its place before subtracting: 10,000,000 and 7,000.",
+          "WHL-7.01/s3": "You subtracted the two total values: 10,000,000 − 7,000 = 9,993,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "13",
@@ -7680,6 +8473,11 @@
           "1000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 73 millions, 244 thousands, 47 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 3 is in the millions place.",
+          "WHL-7.01/s3": "You named the place itself, the millions place, not 3 × 1,000,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "73",
@@ -7726,6 +8524,11 @@
           "3000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 73 millions, 244 thousands, 47 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 3 is in the millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 1,000,000 = 3,000,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "73",
@@ -7773,6 +8576,11 @@
           "600000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 11 millions, 674 thousands, 398 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 6 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 100,000 = 600,000."
+        },
         "templateId": "WHL-7.01/t-exam-replace-zero",
         "numbers": [
           "11",
@@ -7819,6 +8627,11 @@
           "11074398.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You changed the digit inside its group and left the other groups alone.",
+          "WHL-7.01/s2": "You found the hundred thousands place and put 0 there: 11,074,398.",
+          "WHL-7.01/s3": "You took the digit's total value away: 11,674,398 − 600,000 = 11,074,398."
+        },
         "templateId": "WHL-7.01/t-exam-replace-zero",
         "numbers": [
           "11",
@@ -7867,6 +8680,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 2 millions, 386 thousands, 111 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 6 is in the thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the thousands place, not 6 × 1,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "2",
@@ -7913,6 +8731,11 @@
           "6000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 2 millions, 386 thousands, 111 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 6 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 1,000 = 6,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "2",
@@ -7960,6 +8783,11 @@
           "6000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 56 millions, 104 thousands, 82 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 6 is in the millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 1,000,000 = 6,000,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-probe",
         "numbers": [
           "56",
@@ -8006,6 +8834,11 @@
           "4000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 56 millions, 104 thousands, 82 ones.",
+          "WHL-7.01/s2": "You counted 3 places from the right: the 4 is in the thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 4 × 1,000 = 4,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-probe",
         "numbers": [
           "56",
@@ -8053,6 +8886,11 @@
           "6004000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You kept every digit inside its own group of three while you worked.",
+          "WHL-7.01/s2": "You matched each digit to its place before adding: 6,000,000 and 4,000.",
+          "WHL-7.01/s3": "You added the two total values: 6,000,000 + 4,000 = 6,004,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-probe",
         "numbers": [
           "56",
@@ -8100,6 +8938,11 @@
           "100000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 54 millions, 105 thousands, 768 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 1 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 1 × 100,000 = 100,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-probe",
         "numbers": [
           "54",
@@ -8146,6 +8989,11 @@
           "700.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 54 millions, 105 thousands, 768 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 7 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 7 × 100 = 700."
+        },
         "templateId": "WHL-7.01/t-exam-word-probe",
         "numbers": [
           "54",
@@ -8193,6 +9041,11 @@
           "100700.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You kept every digit inside its own group of three while you worked.",
+          "WHL-7.01/s2": "You matched each digit to its place before adding: 100,000 and 700.",
+          "WHL-7.01/s3": "You added the two total values: 100,000 + 700 = 100,700."
+        },
         "templateId": "WHL-7.01/t-exam-word-probe",
         "numbers": [
           "54",
@@ -8240,6 +9093,11 @@
           "30000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 38 millions, 696 thousands, 574 ones.",
+          "WHL-7.01/s2": "You counted 7 places from the right: the 3 is in the ten millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 3 × 10,000,000 = 30,000,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-probe",
         "numbers": [
           "38",
@@ -8286,6 +9144,11 @@
           "500.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 38 millions, 696 thousands, 574 ones.",
+          "WHL-7.01/s2": "You counted 2 places from the right: the 5 is in the hundreds place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 100 = 500."
+        },
         "templateId": "WHL-7.01/t-exam-word-probe",
         "numbers": [
           "38",
@@ -8333,6 +9196,11 @@
           "30000500.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You kept every digit inside its own group of three while you worked.",
+          "WHL-7.01/s2": "You matched each digit to its place before adding: 30,000,000 and 500.",
+          "WHL-7.01/s3": "You added the two total values: 30,000,000 + 500 = 30,000,500."
+        },
         "templateId": "WHL-7.01/t-exam-word-probe",
         "numbers": [
           "38",
@@ -8380,6 +9248,11 @@
           "1000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 36 millions, 511 thousands, 989 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 6 is in the millions place.",
+          "WHL-7.01/s3": "You named the place itself, the millions place, not 6 × 1,000,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "36",
@@ -8426,6 +9299,11 @@
           "6000000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 36 millions, 511 thousands, 989 ones.",
+          "WHL-7.01/s2": "You counted 6 places from the right: the 6 is in the millions place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 6 × 1,000,000 = 6,000,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "36",
@@ -8473,6 +9351,11 @@
           "100000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 2 millions, 506 thousands, 877 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 5 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You named the place itself, the hundred thousands place, not 5 × 100,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "2",
@@ -8519,6 +9402,11 @@
           "500000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 2 millions, 506 thousands, 877 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 5 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 5 × 100,000 = 500,000."
+        },
         "templateId": "WHL-7.01/t-exam-word-city",
         "numbers": [
           "2",
@@ -8566,6 +9454,11 @@
           "900000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 17 millions, 987 thousands, 626 ones.",
+          "WHL-7.01/s2": "You counted 5 places from the right: the 9 is in the hundred thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 9 × 100,000 = 900,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "17",
@@ -8612,6 +9505,11 @@
           "80000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You split the digits into groups of three: 17 millions, 987 thousands, 626 ones.",
+          "WHL-7.01/s2": "You counted 4 places from the right: the 8 is in the ten thousands place.",
+          "WHL-7.01/s3": "You multiplied the digit by its place value: 8 × 10,000 = 80,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "17",
@@ -8659,6 +9557,11 @@
           "820000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.01/s1": "You kept every digit inside its own group of three while you worked.",
+          "WHL-7.01/s2": "You matched each digit to its place before subtracting: 900,000 and 80,000.",
+          "WHL-7.01/s3": "You subtracted the two total values: 900,000 − 80,000 = 820,000."
+        },
         "templateId": "WHL-7.01/t-exam-difference",
         "numbers": [
           "17",

@@ -3,12 +3,12 @@ Family: Whole numbers and factors (WHL) · Level 7.14 · Hard prerequisites: WHL
 **Why this node:** it is the twin of LCM (7.15) with one step flipped: keep only the primes shared by every number, and take the lowest power. The famous wrong answers are the LCM (highest powers) and the product. It feeds simplifying fractions and ratios, and word problems (7.16).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| WHL-7.14/s1 | Write each number as a product of primes (index form) | WHL-7.13 |
-| WHL-7.14/s2 | List only the primes that appear in **every** number | WHL-7.13 |
-| WHL-7.14/s3 | For each of those primes, keep its **lowest** power | stay (WHL-7.14) |
-| WHL-7.14/s4 | Multiply the kept powers | ROOT-multiplication-facts |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| WHL-7.14/s1 | Write each number as a product of primes (index form) | WHL-7.13 | You wrote each number as a product of primes. |
+| WHL-7.14/s2 | List only the primes that appear in **every** number | WHL-7.13 | You listed only the primes common to every number. |
+| WHL-7.14/s3 | For each of those primes, keep its **lowest** power | stay (WHL-7.14) | You kept the lowest power of each common prime. |
+| WHL-7.14/s4 | Multiply the kept powers | ROOT-multiplication-facts | You multiplied the kept powers to get the GCD. |
 
 ## I do
 **Example A (plain): Find the GCD of 12 and 18.**

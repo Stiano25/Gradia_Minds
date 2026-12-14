@@ -3,12 +3,12 @@ Family: Fractions (FRAC) · Level 7.10 · Hard prerequisites: FRAC-7.05 (multipl
 **Why this node:** this is the full "keep, flip, multiply" rule. The famous wrong answers are "did not flip" (2/3 ÷ 1/4 = 1/6), "flipped the wrong fraction" and "flipped both". It feeds mixed numbers (7.11) and combined operations (8.2).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-7.10/s1 | Keep the first fraction exactly as it is | stay (FRAC-7.10) |
-| FRAC-7.10/s2 | Flip the second fraction and change ÷ to × | FRAC-7.07 |
-| FRAC-7.10/s3 | Multiply the tops and the bottoms (cancel first if you can) | FRAC-7.05 |
-| FRAC-7.10/s4 | Simplify; turn an improper fraction into a mixed number | FRAC-7.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-7.10/s1 | Keep the first fraction exactly as it is | stay (FRAC-7.10) | You kept the first fraction exactly as it was. |
+| FRAC-7.10/s2 | Flip the second fraction and change ÷ to × | FRAC-7.07 | You flipped only the second fraction and changed ÷ to ×. |
+| FRAC-7.10/s3 | Multiply the tops and the bottoms (cancel first if you can) | FRAC-7.05 | You multiplied the tops and the bottoms and cancelled as you went. |
+| FRAC-7.10/s4 | Simplify; turn an improper fraction into a mixed number | FRAC-7.01 | You simplified and wrote the improper answer as a mixed number. |
 
 ## I do
 **Example A (plain): 2/3 ÷ 1/4**

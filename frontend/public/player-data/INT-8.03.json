@@ -10,22 +10,26 @@
     {
       "id": "INT-8.03/s1",
       "label": "Put a dot at the first number, on its own side of 0",
-      "prereq": "INT-8.02"
+      "prereq": "INT-8.02",
+      "why": "You started on the first number's own side of zero."
     },
     {
       "id": "INT-8.03/s2",
       "label": "Look at the sign of the number you add: plus moves right, minus moves left",
-      "prereq": null
+      "prereq": null,
+      "why": "A plus moved you right and a minus moved you left."
     },
     {
       "id": "INT-8.03/s3",
       "label": "Move that many steps (count the jumps, not the dots)",
-      "prereq": "ROOT-whole-number-line"
+      "prereq": "ROOT-whole-number-line",
+      "why": "You counted jumps, not the dots they land on."
     },
     {
       "id": "INT-8.03/s4",
       "label": "Read the number you land on, with its sign",
-      "prereq": "INT-8.02"
+      "prereq": "INT-8.02",
+      "why": "You read the landing point with the sign it had."
     }
   ],
   "iDo": {
@@ -561,6 +565,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.03/s2": "Adding −6 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "5",
@@ -607,6 +617,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −8, on the left side of zero.",
+          "INT-8.03/s2": "Adding 4 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "8",
@@ -653,6 +669,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.03/s2": "Adding −6 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "3",
@@ -699,6 +721,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.03/s2": "Adding −7 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "3",
@@ -743,6 +771,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 9 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 9 jumps along the line.",
+          "INT-8.03/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-cross",
         "numbers": [
           "5",
@@ -789,6 +823,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 2 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "5",
@@ -835,6 +875,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.03/s2": "Adding −4 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on −6 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "2",
@@ -881,6 +927,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 1 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 1 jump along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "4",
@@ -925,6 +977,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.03/s2": "Adding 4 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on 2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-cross",
         "numbers": [
           "2",
@@ -971,6 +1029,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.03/s2": "Adding 4 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "6",
@@ -1017,6 +1081,12 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding −4 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on −9 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "5",
@@ -1063,6 +1133,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 1 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 1 jump along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "5",
@@ -1109,6 +1185,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "2",
@@ -1155,6 +1237,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding −1 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 1 jump along the line.",
+          "INT-8.03/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "4",
@@ -1201,6 +1289,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.03/s2": "Adding 5 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "7",
@@ -1247,6 +1341,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.03/s2": "Adding −4 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "2",
@@ -1291,6 +1391,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 7 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on 2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-cross",
         "numbers": [
           "5",
@@ -1337,6 +1443,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "2",
@@ -1383,6 +1495,12 @@
           "−11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on −11 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "6",
@@ -1429,6 +1547,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 3 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "5",
@@ -1473,6 +1597,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 8 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-cross",
         "numbers": [
           "4",
@@ -1519,6 +1649,12 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on −9 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "6",
@@ -1565,6 +1701,12 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.03/s2": "Adding −2 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on −8 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "6",
@@ -1611,6 +1753,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.03/s2": "Adding −9 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 9 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "5",
@@ -1655,6 +1803,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 6 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-cross",
         "numbers": [
           "5",
@@ -1699,6 +1853,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding 4 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-cross",
         "numbers": [
           "3",
@@ -1745,6 +1905,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding 2 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "3",
@@ -1791,6 +1957,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −1, on the left side of zero.",
+          "INT-8.03/s2": "Adding −1 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 1 jump along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "1",
@@ -1835,6 +2007,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.03/s2": "Adding 3 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-cross",
         "numbers": [
           "2",
@@ -1879,6 +2057,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.03/s2": "Adding 5 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on 3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-cross",
         "numbers": [
           "2",
@@ -1925,6 +2109,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.03/s2": "Adding −4 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "3",
@@ -1969,6 +2159,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 5 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-cross",
         "numbers": [
           "4",
@@ -2015,6 +2211,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding 1 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 1 jump along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "3",
@@ -2061,6 +2263,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.03/s2": "Adding −8 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "4",
@@ -2107,6 +2315,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −1, on the left side of zero.",
+          "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "1",
@@ -2153,6 +2367,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding −2 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "3",
@@ -2197,6 +2417,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −1, on the left side of zero.",
+          "INT-8.03/s2": "Adding 5 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-cross",
         "numbers": [
           "1",
@@ -2243,6 +2469,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.03/s2": "Adding −6 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "2",
@@ -2289,6 +2521,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.03/s2": "Adding −6 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "4",
@@ -2333,6 +2571,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding 7 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-cross",
         "numbers": [
           "3",
@@ -2377,6 +2621,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding 6 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on 3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-cross",
         "numbers": [
           "3",
@@ -2423,6 +2673,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.03/s2": "Adding −8 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "5",
@@ -2469,6 +2725,12 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.03/s2": "Adding −1 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 1 jump along the line.",
+          "INT-8.03/s4": "You landed on −7 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "6",
@@ -2515,6 +2777,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.03/s2": "Adding −8 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "6",
@@ -2561,6 +2829,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.03/s2": "Adding 1 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 1 jump along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "2",
@@ -2607,6 +2881,12 @@
           "−10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding −6 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on −10 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "4",
@@ -2653,6 +2933,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.03/s2": "Adding 3 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "6",
@@ -2699,6 +2985,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "4",
@@ -2743,6 +3035,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −1, on the left side of zero.",
+          "INT-8.03/s2": "Adding 4 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on 3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-cross",
         "numbers": [
           "1",
@@ -2789,6 +3087,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.03/s2": "Adding 4 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "7",
@@ -2835,6 +3139,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 2 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "4",
@@ -2881,6 +3191,12 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding −4 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on −7 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "3",
@@ -2927,6 +3243,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 4 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "5",
@@ -2973,6 +3295,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.03/s2": "Adding 2 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "6",
@@ -3019,6 +3347,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.03/s2": "Adding −7 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "6",
@@ -3065,6 +3399,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.03/s2": "Adding −7 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "4",
@@ -3111,6 +3451,12 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on −8 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "3",
@@ -3157,6 +3503,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −1, on the left side of zero.",
+          "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on −6 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-two-negatives",
         "numbers": [
           "1",
@@ -3203,6 +3555,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.03/s2": "Adding 3 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-plus-words",
         "numbers": [
           "7",
@@ -3249,6 +3607,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.03/s2": "Adding −9 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 9 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-easy-positive-first",
         "numbers": [
           "6",
@@ -3295,6 +3659,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding 4 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "3",
@@ -3342,6 +3712,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.03/s2": "Adding 3 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "7",
@@ -3389,6 +3765,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.03/s2": "Adding 5 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "7",
@@ -3436,6 +3818,12 @@
           "−18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −9, on the left side of zero.",
+          "INT-8.03/s2": "Adding −9 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 9 jumps along the line.",
+          "INT-8.03/s4": "You landed on −18 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-two-negatives",
         "numbers": [
           "9",
@@ -3482,6 +3870,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 3 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-football",
         "numbers": [
           "4",
@@ -3525,6 +3919,12 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 4 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on 0 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-football",
         "numbers": [
           "4",
@@ -3569,6 +3969,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −9, on the left side of zero.",
+          "INT-8.03/s2": "Adding 10 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 10 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "9",
@@ -3616,6 +4022,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −13, on the left side of zero.",
+          "INT-8.03/s2": "Adding 10 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 10 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "13",
@@ -3663,6 +4075,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.03/s2": "Adding 1 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 1 jump along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-football",
         "numbers": [
           "2",
@@ -3707,6 +4125,12 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 11 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 11 jumps along the line.",
+          "INT-8.03/s4": "You landed on 7 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "4",
@@ -3754,6 +4178,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.03/s2": "Adding 2 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-football",
         "numbers": [
           "6",
@@ -3800,6 +4230,12 @@
           "−21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −12, on the left side of zero.",
+          "INT-8.03/s2": "Adding −9 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 9 jumps along the line.",
+          "INT-8.03/s4": "You landed on −21 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-two-negatives",
         "numbers": [
           "12",
@@ -3846,6 +4282,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.03/s2": "Adding −8 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-positive-first",
         "numbers": [
           "5",
@@ -3892,6 +4334,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 2 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "4",
@@ -3937,6 +4385,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding 7 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-football",
         "numbers": [
           "3",
@@ -3983,6 +4437,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.03/s2": "Adding −10 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 10 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-positive-first",
         "numbers": [
           "6",
@@ -4029,6 +4489,12 @@
           "−15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.03/s2": "Adding −8 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on −15 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-two-negatives",
         "numbers": [
           "7",
@@ -4073,6 +4539,12 @@
           "13.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −39, on the left side of zero.",
+          "INT-8.03/s2": "Adding 52 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 52 jumps along the line.",
+          "INT-8.03/s4": "You landed on 13 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "39",
@@ -4120,6 +4592,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 7, on the right side of zero.",
+          "INT-8.03/s2": "Adding −8 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-positive-first",
         "numbers": [
           "7",
@@ -4166,6 +4644,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 8, on the right side of zero.",
+          "INT-8.03/s2": "Adding −9 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 9 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-positive-first",
         "numbers": [
           "8",
@@ -4212,6 +4696,12 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on −8 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-two-negatives",
         "numbers": [
           "5",
@@ -4258,6 +4748,12 @@
           "−34.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −39, on the left side of zero.",
+          "INT-8.03/s2": "Adding 5 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on −34 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "39",
@@ -4305,6 +4801,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-positive-first",
         "numbers": [
           "4",
@@ -4348,6 +4850,12 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 5 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on 0 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-football",
         "numbers": [
           "5",
@@ -4392,6 +4900,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.03/s2": "Adding 7 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on 5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-football",
         "numbers": [
           "2",
@@ -4438,6 +4952,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −9, on the left side of zero.",
+          "INT-8.03/s2": "Adding 8 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "9",
@@ -4485,6 +5005,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.03/s2": "Adding −8 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-positive-first",
         "numbers": [
           "6",
@@ -4529,6 +5055,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −21, on the left side of zero.",
+          "INT-8.03/s2": "Adding 26 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 26 jumps along the line.",
+          "INT-8.03/s4": "You landed on 5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "21",
@@ -4574,6 +5106,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 8 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on 3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-football",
         "numbers": [
           "5",
@@ -4618,6 +5156,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.03/s2": "Adding 12 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 12 jumps along the line.",
+          "INT-8.03/s4": "You landed on 5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "7",
@@ -4663,6 +5207,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −20, on the left side of zero.",
+          "INT-8.03/s2": "Adding 23 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 23 jumps along the line.",
+          "INT-8.03/s4": "You landed on 3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "20",
@@ -4710,6 +5260,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 7, on the right side of zero.",
+          "INT-8.03/s2": "Adding −12 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 12 jumps along the line.",
+          "INT-8.03/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-positive-first",
         "numbers": [
           "7",
@@ -4754,6 +5310,12 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −28, on the left side of zero.",
+          "INT-8.03/s2": "Adding 42 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 42 jumps along the line.",
+          "INT-8.03/s4": "You landed on 14 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "28",
@@ -4801,6 +5363,12 @@
           "−14.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −11, on the left side of zero.",
+          "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on −14 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-two-negatives",
         "numbers": [
           "11",
@@ -4845,6 +5413,12 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 11 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 11 jumps along the line.",
+          "INT-8.03/s4": "You landed on 6 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "5",
@@ -4890,6 +5464,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 6 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on 2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "4",
@@ -4937,6 +5517,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding 2 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-football",
         "numbers": [
           "3",
@@ -4983,6 +5569,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −8, on the left side of zero.",
+          "INT-8.03/s2": "Adding 3 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "8",
@@ -5028,6 +5620,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −8, on the left side of zero.",
+          "INT-8.03/s2": "Adding 9 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 9 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "8",
@@ -5073,6 +5671,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 5 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-football",
         "numbers": [
           "4",
@@ -5117,6 +5721,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −38, on the left side of zero.",
+          "INT-8.03/s2": "Adding 53 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 53 jumps along the line.",
+          "INT-8.03/s4": "You landed on 15 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "38",
@@ -5164,6 +5774,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 2 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-football",
         "numbers": [
           "4",
@@ -5210,6 +5826,12 @@
           "−14.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.03/s2": "Adding −7 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on −14 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-two-negatives",
         "numbers": [
           "7",
@@ -5256,6 +5878,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 2 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "5",
@@ -5303,6 +5931,12 @@
           "−11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on −11 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-two-negatives",
         "numbers": [
           "6",
@@ -5349,6 +5983,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.03/s2": "Adding −8 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-positive-first",
         "numbers": [
           "4",
@@ -5393,6 +6033,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.03/s2": "Adding 8 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "7",
@@ -5438,6 +6084,12 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.03/s2": "Adding 8 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on 6 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-football",
         "numbers": [
           "2",
@@ -5484,6 +6136,12 @@
           "−18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −10, on the left side of zero.",
+          "INT-8.03/s2": "Adding −8 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on −18 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-two-negatives",
         "numbers": [
           "10",
@@ -5528,6 +6186,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −32, on the left side of zero.",
+          "INT-8.03/s2": "Adding 33 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 33 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "32",
@@ -5575,6 +6239,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −16, on the left side of zero.",
+          "INT-8.03/s2": "Adding 10 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 10 jumps along the line.",
+          "INT-8.03/s4": "You landed on −6 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "16",
@@ -5622,6 +6292,12 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −31, on the left side of zero.",
+          "INT-8.03/s2": "Adding 22 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 22 jumps along the line.",
+          "INT-8.03/s4": "You landed on −9 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "31",
@@ -5667,6 +6343,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 9 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 9 jumps along the line.",
+          "INT-8.03/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "5",
@@ -5714,6 +6396,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.03/s2": "Adding −8 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-positive-first",
         "numbers": [
           "3",
@@ -5760,6 +6448,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.03/s2": "Adding 5 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-debt",
         "numbers": [
           "6",
@@ -5807,6 +6501,12 @@
           "−20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −11, on the left side of zero.",
+          "INT-8.03/s2": "Adding −9 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 9 jumps along the line.",
+          "INT-8.03/s4": "You landed on −20 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-two-negatives",
         "numbers": [
           "11",
@@ -5853,6 +6553,12 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −8, on the left side of zero.",
+          "INT-8.03/s2": "Adding −4 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on −12 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-two-negatives",
         "numbers": [
           "8",
@@ -5896,6 +6602,12 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.03/s2": "Adding 2 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on 0 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-football",
         "numbers": [
           "2",
@@ -5939,6 +6651,12 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −11, on the left side of zero.",
+          "INT-8.03/s2": "Adding 11 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 11 jumps along the line.",
+          "INT-8.03/s4": "You landed on 0 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "11",
@@ -5986,6 +6704,12 @@
           "−17.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −8, on the left side of zero.",
+          "INT-8.03/s2": "Adding −9 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 9 jumps along the line.",
+          "INT-8.03/s4": "You landed on −17 and read its sign there."
+        },
         "templateId": "INT-8.03/t-std-two-negatives",
         "numbers": [
           "8",
@@ -6032,6 +6756,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding 6 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on 3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "3",
@@ -6076,6 +6806,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.03/s2": "Adding −2 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "3",
@@ -6113,6 +6849,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding 5 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on 2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "3",
@@ -6159,6 +6901,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.03/s2": "Adding −6 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "3",
@@ -6204,6 +6952,12 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −8, on the left side of zero.",
+          "INT-8.03/s2": "Adding 14 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 14 jumps along the line.",
+          "INT-8.03/s4": "You landed on 6 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "8",
@@ -6251,6 +7005,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.03/s2": "Adding −7 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "8",
@@ -6297,6 +7057,12 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 14, on the right side of zero.",
+          "INT-8.03/s2": "Adding −7 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on 7 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "8",
@@ -6338,6 +7104,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.03/s2": "Adding 3 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "2",
@@ -6384,6 +7156,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "2",
@@ -6431,6 +7209,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −17, on the left side of zero.",
+          "INT-8.03/s2": "Adding 11 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 11 jumps along the line.",
+          "INT-8.03/s4": "You landed on −6 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-diver",
         "numbers": [
           "17",
@@ -6478,6 +7262,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.03/s2": "Adding 4 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-diver",
         "numbers": [
           "17",
@@ -6524,6 +7314,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 7 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on 2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "5",
@@ -6568,6 +7364,12 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.03/s2": "Adding −2 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on 0 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "5",
@@ -6606,6 +7408,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 7, on the right side of zero.",
+          "INT-8.03/s2": "Adding −2 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on 5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "5",
@@ -6647,6 +7455,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.03/s2": "Adding 4 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "3",
@@ -6693,6 +7507,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.03/s2": "Adding −4 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "3",
@@ -6738,6 +7558,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.03/s2": "Adding 11 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 11 jumps along the line.",
+          "INT-8.03/s4": "You landed on 5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "6",
@@ -6783,6 +7609,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.03/s2": "Adding −4 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "6",
@@ -6821,6 +7653,12 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 11, on the right side of zero.",
+          "INT-8.03/s2": "Adding −4 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on 7 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "6",
@@ -6862,6 +7700,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 6 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on 2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "4",
@@ -6908,6 +7752,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.03/s2": "Adding −6 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "4",
@@ -6953,6 +7803,12 @@
           "70.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −70, on the left side of zero.",
+          "INT-8.03/s2": "Adding 140 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 140 jumps along the line.",
+          "INT-8.03/s4": "You landed on 70 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-trader",
         "numbers": [
           "70",
@@ -6997,6 +7853,12 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 70, on the right side of zero.",
+          "INT-8.03/s2": "Adding −50 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 50 jumps along the line.",
+          "INT-8.03/s4": "You landed on 20 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-trader",
         "numbers": [
           "70",
@@ -7035,6 +7897,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 7 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on 3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "4",
@@ -7081,6 +7949,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.03/s2": "Adding −8 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "4",
@@ -7128,6 +8002,12 @@
           "−15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −23, on the left side of zero.",
+          "INT-8.03/s2": "Adding 8 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 8 jumps along the line.",
+          "INT-8.03/s4": "You landed on −15 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-diver",
         "numbers": [
           "23",
@@ -7175,6 +8055,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −15, on the left side of zero.",
+          "INT-8.03/s2": "Adding 11 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 11 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-diver",
         "numbers": [
           "23",
@@ -7221,6 +8107,12 @@
           "70.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −80, on the left side of zero.",
+          "INT-8.03/s2": "Adding 150 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 150 jumps along the line.",
+          "INT-8.03/s4": "You landed on 70 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-trader",
         "numbers": [
           "80",
@@ -7265,6 +8157,12 @@
           "50.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 70, on the right side of zero.",
+          "INT-8.03/s2": "Adding −20 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 20 jumps along the line.",
+          "INT-8.03/s4": "You landed on 50 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-trader",
         "numbers": [
           "80",
@@ -7303,6 +8201,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −8, on the left side of zero.",
+          "INT-8.03/s2": "Adding 12 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 12 jumps along the line.",
+          "INT-8.03/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "8",
@@ -7350,6 +8254,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.03/s2": "Adding −9 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 9 jumps along the line.",
+          "INT-8.03/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "8",
@@ -7396,6 +8306,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 12, on the right side of zero.",
+          "INT-8.03/s2": "Adding −9 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 9 jumps along the line.",
+          "INT-8.03/s4": "You landed on 3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "8",
@@ -7437,6 +8353,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.03/s2": "Adding 7 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on 5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "2",
@@ -7481,6 +8403,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.03/s2": "Adding −2 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 2 jumps along the line.",
+          "INT-8.03/s4": "You landed on 3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "2",
@@ -7518,6 +8446,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.03/s2": "Adding 9 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 9 jumps along the line.",
+          "INT-8.03/s4": "You landed on 5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "4",
@@ -7561,6 +8495,12 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on 0 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "4",
@@ -7600,6 +8540,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.03/s2": "Adding −6 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "4",
@@ -7645,6 +8591,12 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −30, on the left side of zero.",
+          "INT-8.03/s2": "Adding 60 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 60 jumps along the line.",
+          "INT-8.03/s4": "You landed on 30 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-trader",
         "numbers": [
           "30",
@@ -7689,6 +8641,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 30, on the right side of zero.",
+          "INT-8.03/s2": "Adding −20 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 20 jumps along the line.",
+          "INT-8.03/s4": "You landed on 10 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-trader",
         "numbers": [
           "30",
@@ -7729,6 +8687,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.03/s2": "Adding −7 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "4",
@@ -7774,6 +8738,12 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.03/s2": "Adding 13 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 13 jumps along the line.",
+          "INT-8.03/s4": "You landed on 6 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "7",
@@ -7819,6 +8789,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on 3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "7",
@@ -7857,6 +8833,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 13, on the right side of zero.",
+          "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on 10 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "7",
@@ -7898,6 +8880,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.03/s2": "Adding 12 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 12 jumps along the line.",
+          "INT-8.03/s4": "You landed on 5 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "7",
@@ -7943,6 +8931,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on 2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "7",
@@ -7981,6 +8975,12 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 12, on the right side of zero.",
+          "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on 9 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "7",
@@ -8022,6 +9022,12 @@
           "40.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −70, on the left side of zero.",
+          "INT-8.03/s2": "Adding 110 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 110 jumps along the line.",
+          "INT-8.03/s4": "You landed on 40 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-trader",
         "numbers": [
           "70",
@@ -8068,6 +9074,12 @@
           "−20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 40, on the right side of zero.",
+          "INT-8.03/s2": "Adding −60 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 60 jumps along the line.",
+          "INT-8.03/s4": "You landed on −20 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-trader",
         "numbers": [
           "70",
@@ -8114,6 +9126,12 @@
           "60.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −80, on the left side of zero.",
+          "INT-8.03/s2": "Adding 140 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 140 jumps along the line.",
+          "INT-8.03/s4": "You landed on 60 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-trader",
         "numbers": [
           "80",
@@ -8158,6 +9176,12 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 60, on the right side of zero.",
+          "INT-8.03/s2": "Adding −30 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 30 jumps along the line.",
+          "INT-8.03/s4": "You landed on 30 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-trader",
         "numbers": [
           "80",
@@ -8196,6 +9220,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 3 jumps along the line.",
+          "INT-8.03/s4": "You landed on 2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "2",
@@ -8233,6 +9263,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.03/s2": "Adding 6 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "2",
@@ -8279,6 +9315,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "2",
@@ -8324,6 +9366,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −30, on the left side of zero.",
+          "INT-8.03/s2": "Adding 40 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 40 jumps along the line.",
+          "INT-8.03/s4": "You landed on 10 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-trader",
         "numbers": [
           "30",
@@ -8370,6 +9418,12 @@
           "−80.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 10, on the right side of zero.",
+          "INT-8.03/s2": "Adding −90 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 90 jumps along the line.",
+          "INT-8.03/s4": "You landed on −80 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-trader",
         "numbers": [
           "30",
@@ -8416,6 +9470,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 6 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "5",
@@ -8462,6 +9522,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.03/s2": "Adding −4 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 4 jumps along the line.",
+          "INT-8.03/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-basement-lift",
         "numbers": [
           "5",
@@ -8507,6 +9573,12 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.03/s2": "Adding 12 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 12 jumps along the line.",
+          "INT-8.03/s4": "You landed on 7 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "5",
@@ -8552,6 +9624,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 7, on the right side of zero.",
+          "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on 2 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "5",
@@ -8590,6 +9668,12 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.03/s1": "You put the dot at 12, on the right side of zero.",
+          "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",
+          "INT-8.03/s3": "You counted 5 jumps along the line.",
+          "INT-8.03/s4": "You landed on 7 and read its sign there."
+        },
         "templateId": "INT-8.03/t-exam-day-temperature",
         "numbers": [
           "5",

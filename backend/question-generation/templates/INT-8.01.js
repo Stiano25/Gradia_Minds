@@ -15,6 +15,18 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // position when you have s and owe (or move down) d
 const pos = (s, d) => s - d;
 const walk = (s, d) => { let p = s; for (let i = 0; i < d; i++) p -= 1; return p; };
+const mn = (x) => (x < 0 ? `−${-x}` : `${x}`); // display with a real minus sign
+
+// Number-filled why lines for the three steps, from the two amounts in the question.
+// size = how far the position is from zero; the sign says which side of zero it is on.
+const whyPos = (s, d) => {
+  const ans = pos(s, d);
+  const big = Math.max(s, d), small = Math.min(s, d);
+  const out = { [S(2)]: `You took the smaller amount from the bigger: ${big} − ${small} = ${big - small}.` };
+  if (ans < 0) out[S(3)] = `It was below zero, so you gave that size a minus sign: ${mn(ans)}.`;
+  else if (ans > 0) out[S(3)] = `It was above zero, so that size kept a plus sign: ${ans}.`;
+  return out;
+};
 
 // wrong answers from the mistake map, tried in the order given; up to 3 different values
 function wrongs(s, d, order) {
@@ -39,7 +51,7 @@ function wrongs(s, d, order) {
   return out;
 }
 const part = (s, d, prompt, order, extra = {}) => ({
-  ...extra, prompt, answer: rat(pos(s, d)), check: rat(walk(s, d)), distractors: wrongs(s, d, order),
+  ...extra, prompt, answer: rat(pos(s, d)), check: rat(walk(s, d)), distractors: wrongs(s, d, order), why: whyPos(s, d),
 });
 const tens = (rng, lo, hi) => 10 * rng.int(lo, hi);
 
@@ -169,6 +181,10 @@ export default {
               label: '(c)', marks: 1,
               prompt: `By how many shillings is ${a}'s position lower than ${b}'s? Use your answers to (a) and (b).`,
               answer: rat(posB - posA), check: rat(gap - P),
+              why: {
+                [S(2)]: `You found the gap between the two positions: ${gap} − ${P} = ${gap - P}.`,
+                [S(3)]: 'Both positions were below zero, but the gap between them was positive.',
+              },
               distractors: (() => {
                 const out = [];
                 for (const [v, k] of [[gap + P, 2], [-(gap + P), 3], [gap, 4], [P, 5]]) if (v !== gap - P && !out.some((o) => same(o.value, rat(v)))) out.push({ value: rat(v), mistake: M(k) });

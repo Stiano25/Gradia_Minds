@@ -52,12 +52,24 @@ function wrongLists(xs, dir, order) {
   if (out.length < 2) throw new Error('too few distractors');
   return out;
 }
-const orderPart = (xs, dir, prompt, order, extra = {}) => ({
-  ...extra, prompt,
-  answer: list(...(dir === 'asc' ? sortAsc(xs) : sortAsc(xs).reverse()).map((x) => rat(x))),
-  check: list(...(dir === 'asc' ? rankAsc(xs) : rankAsc(xs).reverse()).map((x) => rat(x))),
-  distractors: wrongLists(xs, dir, order),
-});
+const orderPart = (xs, dir, prompt, order, extra = {}) => {
+  const asc = sortAsc(xs);
+  const first = dir === 'asc' ? asc[0] : asc[asc.length - 1];
+  const last = dir === 'asc' ? asc[asc.length - 1] : asc[0];
+  return {
+    ...extra, prompt,
+    answer: list(...(dir === 'asc' ? asc : [...asc].reverse()).map((x) => rat(x))),
+    check: list(...(dir === 'asc' ? rankAsc(xs) : rankAsc(xs).reverse()).map((x) => rat(x))),
+    distractors: wrongLists(xs, dir, order),
+    // Number-filled why lines: the number furthest left is always the smallest.
+    why: {
+      [S(3)]: dir === 'asc'
+        ? `You knew ${mn(asc[0])} was smallest, because it is furthest left on the line.`
+        : `You knew ${mn(asc[asc.length - 1])} was greatest, because it is furthest right on the line.`,
+      [S(4)]: `You put ${mn(first)} first and ${mn(last)} last, the way the question asked.`,
+    },
+  };
+};
 
 // ---- smallest of a list ----
 function wrongSmallest(xs, order) {
@@ -80,9 +92,14 @@ function wrongSmallest(xs, order) {
   if (out.length < 2) throw new Error('too few distractors');
   return out;
 }
-const smallestPart = (xs, prompt, order, extra = {}) => ({
-  ...extra, prompt, answer: rat(Math.min(...xs)), check: rat(xs.find((x) => xs.every((y) => y >= x))), distractors: wrongSmallest(xs, order),
-});
+const smallestPart = (xs, prompt, order, extra = {}) => {
+  const ans = Math.min(...xs);
+  return {
+    ...extra, prompt, answer: rat(ans), check: rat(xs.find((x) => xs.every((y) => y >= x))), distractors: wrongSmallest(xs, order),
+    // Number-filled why line: the smallest number sits furthest left.
+    why: { [S(3)]: `You picked ${mn(ans)}, the number furthest left on the line.` },
+  };
+};
 
 // ---- a number k steps left or right of s ----
 function stepPart(s, k, dir, prompt, extra = {}) {
@@ -94,7 +111,14 @@ function stepPart(s, k, dir, prompt, extra = {}) {
   const out = [], seen = [ans];
   for (const [v, m] of cands) { if (seen.includes(v)) continue; seen.push(v); out.push({ value: rat(v), mistake: M(m) }); }
   if (out.length < 2) throw new Error('too few distractors');
-  return { ...extra, prompt, answer: rat(ans), check: rat(p), distractors: out };
+  return {
+    ...extra, prompt, answer: rat(ans), check: rat(p), distractors: out,
+    // Number-filled why lines: steps are counted from the starting number, not from 0.
+    why: {
+      [S(2)]: `You started at ${mn(s)} and counted ${k} step${k === 1 ? '' : 's'}.`,
+      [S(3)]: `You moved ${dir}, so the number got ${dir === 'left' ? 'smaller' : 'bigger'}: ${mn(ans)}.`,
+    },
+  };
 }
 
 // ---- number of steps from a to b (a < b) ----
@@ -105,7 +129,11 @@ function gapPart(a, b, prompt, extra = {}) {
   const out = [], seen = [b - a];
   for (const v of [wrong, abs(a), abs(b)]) { if (seen.includes(v)) continue; seen.push(v); out.push({ value: rat(v), mistake: M(5) }); }
   if (out.length < 2) throw new Error('too few distractors');
-  return { ...extra, prompt, answer: rat(b - a), check: rat(c), distractors: out.slice(0, 3) };
+  return {
+    ...extra, prompt, answer: rat(b - a), check: rat(c), distractors: out.slice(0, 3),
+    // Number-filled why line: count the gaps between the two numbers, not from 0.
+    why: { [S(3)]: `You counted the steps from ${mn(a)} up to ${mn(b)}: ${b - a}.` },
+  };
 }
 
 export default {
@@ -130,6 +158,7 @@ export default {
           parts: [{
             prompt: `Which is greater, ${mn(a)} or ${mn(b)}?`,
             answer: rat(ans), check: rat([a, b].sort((x, y) => y - x)[0]),
+            why: { [S(3)]: `You knew ${mn(ans)} was greater, because it is further right on the line.` },
             distractors: [{ value: rat(other), mistake: M(1) }, { value: rat(abs(ans)), mistake: M(4) }],
           }],
         };
@@ -284,7 +313,13 @@ export default {
           wording: 'Write in order, then use your list',
           parts: [
             orderPart(xs, 'asc', `Write ${asList(xs)} in order of size, smallest first. Type the numbers with commas between them.`, [1, 2, 3], { label: '(a)', marks: 2 }),
-            { label: '(b)', marks: 1, prompt: 'Write the number that is 3 steps to the right of the smallest number in your list.', answer: rat(ans), check: rat(p), distractors: out },
+            { label: '(b)', marks: 1, prompt: 'Write the number that is 3 steps to the right of the smallest number in your list.', answer: rat(ans), check: rat(p), distractors: out,
+              // Number-filled why lines: the steps are counted from the smallest number, and right means bigger.
+              why: {
+                [S(2)]: `You started at the smallest number, ${mn(lowest)}, and counted 3 steps.`,
+                [S(3)]: `You moved right from ${mn(lowest)}, so the number got bigger: ${mn(ans)}.`,
+              },
+            },
           ],
         };
       },

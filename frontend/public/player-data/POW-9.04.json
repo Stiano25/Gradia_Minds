@@ -4752,7 +4752,7 @@
       },
       {
         "id": "POW-9.04/f14-01",
-        "prompt": "A rectangle has length 2a^2 cm and width 3a^3 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
+        "prompt": "Imagine a rectangle has length 2a^2 cm and width 3a^3 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
         "context": "rectangle",
         "answer": "6a^5",
         "accepted": [
@@ -5184,7 +5184,7 @@
       },
       {
         "id": "POW-9.04/f23-01",
-        "prompt": "A rectangle has length 2p^2 cm and width 6p^3 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
+        "prompt": "Imagine a rectangle has length 2p^2 cm and width 6p^3 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
         "context": "rectangle",
         "answer": "12p^5",
         "accepted": [
@@ -5231,7 +5231,7 @@
       },
       {
         "id": "POW-9.04/f24-01",
-        "prompt": "A rectangle has length 5x^4 cm and width 5x^3 cm. Find its area in terms of x. (Area = length × width. Leave out the units when you type.)",
+        "prompt": "Imagine a rectangle has length 5x^4 cm and width 5x^3 cm. Find its area in terms of x. (Area = length × width. Leave out the units when you type.)",
         "context": "rectangle",
         "answer": "25x^7",
         "accepted": [
@@ -5562,7 +5562,7 @@
       },
       {
         "id": "POW-9.04/f35-01",
-        "prompt": "A rectangle has length 4a^4 cm and width 2a^2 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
+        "prompt": "Imagine a rectangle has length 4a^4 cm and width 2a^2 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
         "context": "rectangle",
         "answer": "8a^6",
         "accepted": [
@@ -6034,7 +6034,7 @@
       },
       {
         "id": "POW-9.04/f47-01",
-        "prompt": "A rectangle has length 5p^4 cm and width 3p^3 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
+        "prompt": "Imagine a rectangle has length 5p^4 cm and width 3p^3 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
         "context": "rectangle",
         "answer": "15p^7",
         "accepted": [
@@ -6081,7 +6081,7 @@
       },
       {
         "id": "POW-9.04/f48-01",
-        "prompt": "A rectangle has length 4x^3 cm and width 3x^3 cm. Find its area in terms of x. (Area = length × width. Leave out the units when you type.)",
+        "prompt": "Imagine a rectangle has length 4x^3 cm and width 3x^3 cm. Find its area in terms of x. (Area = length × width. Leave out the units when you type.)",
         "context": "rectangle",
         "answer": "12x^6",
         "accepted": [
@@ -6128,7 +6128,7 @@
       },
       {
         "id": "POW-9.04/f49-01",
-        "prompt": "A rectangle has length 4a^2 cm and width 2a^3 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
+        "prompt": "Imagine a rectangle has length 4a^2 cm and width 2a^3 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
         "context": "rectangle",
         "answer": "8a^5",
         "accepted": [
@@ -6269,7 +6269,7 @@
       },
       {
         "id": "POW-9.04/f53-01",
-        "prompt": "A rectangle has length 3p^4 cm and width 4p^4 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
+        "prompt": "Imagine a rectangle has length 3p^4 cm and width 4p^4 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
         "context": "rectangle",
         "answer": "12p^8",
         "accepted": [
@@ -6362,7 +6362,7 @@
       },
       {
         "id": "POW-9.04/f56-01",
-        "prompt": "A rectangle has length 2p^4 cm and width 4p^3 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
+        "prompt": "Imagine a rectangle has length 2p^4 cm and width 4p^3 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
         "context": "rectangle",
         "answer": "8p^7",
         "accepted": [
@@ -6409,7 +6409,7 @@
       },
       {
         "id": "POW-9.04/f57-01",
-        "prompt": "A rectangle has length 3a^3 cm and width 6a^4 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
+        "prompt": "Imagine a rectangle has length 3a^3 cm and width 6a^4 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
         "context": "rectangle",
         "answer": "18a^7",
         "accepted": [
@@ -6648,7 +6648,7 @@
       },
       {
         "id": "POW-9.04/f64-01",
-        "prompt": "A rectangle has length 5p^3 cm and width 4p^4 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
+        "prompt": "Imagine a rectangle has length 5p^3 cm and width 4p^4 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
         "context": "rectangle",
         "answer": "20p^7",
         "accepted": [
@@ -6932,7 +6932,7 @@
       },
       {
         "id": "POW-9.04/f73-01",
-        "prompt": "A rectangle has length 3p^3 cm and width 3p^2 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
+        "prompt": "Imagine a rectangle has length 3p^3 cm and width 3p^2 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
         "context": "rectangle",
         "answer": "9p^5",
         "accepted": [
@@ -7396,7 +7396,7 @@
       },
       {
         "id": "POW-9.04/f8-01.1",
-        "prompt": "A photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.",
+        "prompt": "Imagine a photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.",
         "context": "photos",
         "answer": "2^6",
         "accepted": [
@@ -7441,7 +7441,7 @@
       },
       {
         "id": "POW-9.04/f8-01.2",
-        "prompt": "A photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size.\n(a) Answer: 2^6\n(b) Work out the total memory in KB.",
+        "prompt": "Imagine a photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size.\n(a) Answer: 2^6\n(b) Work out the total memory in KB.",
         "context": "photos",
         "answer": "64",
         "accepted": [
@@ -7631,7 +7631,7 @@
       },
       {
         "id": "POW-9.04/f16-01.1",
-        "prompt": "A photo on a phone takes up 2^2 KB of memory. A folder holds 2^3 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.",
+        "prompt": "Imagine a photo on a phone takes up 2^2 KB of memory. A folder holds 2^3 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.",
         "context": "photos",
         "answer": "2^5",
         "accepted": [
@@ -7676,7 +7676,7 @@
       },
       {
         "id": "POW-9.04/f16-01.2",
-        "prompt": "A photo on a phone takes up 2^2 KB of memory. A folder holds 2^3 photos of this size.\n(a) Answer: 2^5\n(b) Work out the total memory in KB.",
+        "prompt": "Imagine a photo on a phone takes up 2^2 KB of memory. A folder holds 2^3 photos of this size.\n(a) Answer: 2^5\n(b) Work out the total memory in KB.",
         "context": "photos",
         "answer": "32",
         "accepted": [
@@ -8193,7 +8193,7 @@
       },
       {
         "id": "POW-9.04/f34-01.1",
-        "prompt": "A photo on a phone takes up 2^3 KB of memory. A folder holds 2^3 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.",
+        "prompt": "Imagine a photo on a phone takes up 2^3 KB of memory. A folder holds 2^3 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.",
         "context": "photos",
         "answer": "2^6",
         "accepted": [
@@ -8238,7 +8238,7 @@
       },
       {
         "id": "POW-9.04/f34-01.2",
-        "prompt": "A photo on a phone takes up 2^3 KB of memory. A folder holds 2^3 photos of this size.\n(a) Answer: 2^6\n(b) Work out the total memory in KB.",
+        "prompt": "Imagine a photo on a phone takes up 2^3 KB of memory. A folder holds 2^3 photos of this size.\n(a) Answer: 2^6\n(b) Work out the total memory in KB.",
         "context": "photos",
         "answer": "64",
         "accepted": [

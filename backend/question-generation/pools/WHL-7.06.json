@@ -96,6 +96,11 @@
         {
           "label": null,
           "prompt": "Write the next even number after 25.",
+          "why": {
+            "WHL-7.06/s1": "You looked at the ones digit only: 25 ends in 5.",
+            "WHL-7.06/s2": "You checked the ones digit: 26 ends in 6.",
+            "WHL-7.06/s4": "You added 1 to the odd number: 25 + 1 = 26."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -173,6 +178,10 @@
         {
           "label": null,
           "prompt": "Write the next odd number after 62.",
+          "why": {
+            "WHL-7.06/s1": "You looked at the ones digit only: 62 ends in 2.",
+            "WHL-7.06/s4": "You added 1 to the even number: 62 + 1 = 63."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -262,6 +271,9 @@
         {
           "label": null,
           "prompt": "Without adding, how many of these sums are even: 74 + 69, 75 + 85, 55 + 19?",
+          "why": {
+            "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -337,6 +349,11 @@
         {
           "label": null,
           "prompt": "Imagine Wanjiru numbers 993 match tickets. Write the next even ticket number.",
+          "why": {
+            "WHL-7.06/s1": "You looked at the ones digit only: 993 ends in 3.",
+            "WHL-7.06/s2": "You checked the ones digit: 994 ends in 4.",
+            "WHL-7.06/s4": "You added 1 to the odd number: 993 + 1 = 994."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -414,6 +431,11 @@
         {
           "label": null,
           "prompt": "Write the next even number after 9933.",
+          "why": {
+            "WHL-7.06/s1": "You looked at the ones digit only: 9933 ends in 3.",
+            "WHL-7.06/s2": "You checked the ones digit: 9934 ends in 4.",
+            "WHL-7.06/s4": "You added 1 to the odd number: 9933 + 1 = 9934."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -504,6 +526,9 @@
         {
           "label": null,
           "prompt": "Without multiplying, how many of these products are odd: 16 × 42, 70 × 69, 57 × 62?",
+          "why": {
+            "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 odd products."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -565,6 +590,10 @@
         {
           "label": null,
           "prompt": "Write the largest even number smaller than 6791.",
+          "why": {
+            "WHL-7.06/s1": "You looked at the ones digit only: 6791 ends in 1.",
+            "WHL-7.06/s4": "You took 1 away from the odd number: 6791 - 1 = 6790."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -640,6 +669,10 @@
         {
           "label": null,
           "prompt": "Write the next odd number after 3486.",
+          "why": {
+            "WHL-7.06/s1": "You looked at the ones digit only: 3486 ends in 6.",
+            "WHL-7.06/s4": "You added 1 to the even number: 3486 + 1 = 3487."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -729,6 +762,9 @@
         {
           "label": null,
           "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 67 + 38, 42 + 70, 58 + 45?",
+          "why": {
+            "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -806,6 +842,11 @@
           "label": "(a)",
           "prompt": "Write the next even number after 95.",
           "marks": 1,
+          "why": {
+            "WHL-7.06/s1": "You looked at the ones digit only: 95 ends in 5.",
+            "WHL-7.06/s2": "You checked the ones digit: 96 ends in 6.",
+            "WHL-7.06/s4": "You added 1 to the odd number: 95 + 1 = 96."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -869,6 +910,11 @@
           "label": "(b)",
           "prompt": "Write the next even number after 65.",
           "marks": 1,
+          "why": {
+            "WHL-7.06/s1": "You looked at the ones digit only: 65 ends in 5.",
+            "WHL-7.06/s2": "You checked the ones digit: 66 ends in 6.",
+            "WHL-7.06/s4": "You added 1 to the odd number: 65 + 1 = 66."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -932,6 +978,10 @@
           "label": "(c)",
           "prompt": "Hence find the sum of your two answers.",
           "marks": 1,
+          "why": {
+            "WHL-7.06/s2": "You kept both answers even and added them: 96 + 66 = 162.",
+            "WHL-7.06/s4": "You added your two answers: 96 + 66 = 162."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1039,6 +1089,9 @@
           "label": "(a)",
           "prompt": "Without adding, how many of these sums are even: 24 + 54, 31 + 24, 48 + 74?",
           "marks": 2,
+          "why": {
+            "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1100,6 +1153,9 @@
           "label": "(b)",
           "prompt": "Without multiplying, how many of these products are odd: 55 × 89, 91 × 67, 68 × 15?",
           "marks": 2,
+          "why": {
+            "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 odd products."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1177,6 +1233,10 @@
           "label": "(a)",
           "prompt": "Write the largest even number smaller than the number of tickets.",
           "marks": 1,
+          "why": {
+            "WHL-7.06/s1": "You looked at the ones digit only: 4325 ends in 5.",
+            "WHL-7.06/s4": "You took 1 away from the odd number: 4325 - 1 = 4324."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1238,6 +1298,11 @@
           "label": "(b)",
           "prompt": "Hence write the next even number after your answer.",
           "marks": 2,
+          "why": {
+            "WHL-7.06/s1": "You looked at the ones digit: 4324 ends in 4.",
+            "WHL-7.06/s2": "You checked the ones digit of 4326: it ends in 6.",
+            "WHL-7.06/s4": "You added 1 to 4325: 4326."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1317,6 +1382,11 @@
           "label": "(a)",
           "prompt": "Write the next even number after 607.",
           "marks": 1,
+          "why": {
+            "WHL-7.06/s1": "You looked at the ones digit only: 607 ends in 7.",
+            "WHL-7.06/s2": "You checked the ones digit: 608 ends in 8.",
+            "WHL-7.06/s4": "You added 1 to the odd number: 607 + 1 = 608."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1380,6 +1450,10 @@
           "label": "(b)",
           "prompt": "Write the largest even number smaller than 6043.",
           "marks": 2,
+          "why": {
+            "WHL-7.06/s1": "You looked at the ones digit only: 6043 ends in 3.",
+            "WHL-7.06/s4": "You took 1 away from the odd number: 6043 - 1 = 6042."
+          },
           "answer": {
             "value": {
               "t": "rat",

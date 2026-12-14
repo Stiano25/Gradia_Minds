@@ -1,6 +1,6 @@
 // Builds one node's pool from its template module, and re-builds a question from stored params.
 import { makeRng, seedFromString } from './rng.js';
-import { equal, format, acceptedForms, inferForm } from './answers.js';
+import { equal, format, acceptedForms, inferForm, padDp } from './answers.js';
 
 export const BANDS = ['easy', 'standard', 'exam'];
 const pad = (n) => String(n).padStart(2, '0');
@@ -20,11 +20,13 @@ export function assemble(mod, tpl, params, index) { // index: number, or a full 
       // Rounding questions: how it rounds and the exact value before rounding (lets the player spot a rounding slip).
       ...(p.why ? { why: p.why } : {}),
       ...(p.round ? { round: p.round, exact: String(p.exact) } : {}),
-      answer: { value: p.answer, display: format(p.answer, st), display_sup: format(p.answer, { ...st, sup: true }) },
+      ...(p.dp !== undefined ? { dp: p.dp } : {}),
+      answer: { value: p.answer, display: padDp(format(p.answer, st), p.dp), display_sup: padDp(format(p.answer, { ...st, sup: true }), p.dp) },
       accepted: acceptedForms(p.answer),
       distractors: (p.distractors || []).map((d) => ({
         value: d.value,
-        display: format(d.value, st),
+        display: padDp(format(d.value, st), d.dp),
+        ...(d.dp !== undefined ? { dp: d.dp } : {}),
         mistakeId: d.mistake,
         reveals: mod.mistakes[d.mistake].reveals,
         failingStep: mod.mistakes[d.mistake].step,

@@ -1,0 +1,1469 @@
+{
+  "nodeId": "WHL-7.08",
+  "seed": 4020338472,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "WHL-7.08/s1",
+    "WHL-7.08/s2",
+    "WHL-7.08/s3",
+    "WHL-7.08/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "WHL-7.08/m1",
+      "did": "thought a number divisible by 5 must end in 0, mixing 5 with 10",
+      "step": "WHL-7.08/s3",
+      "reveals": [
+        "WHL-7.08"
+      ],
+      "feedback": "A 5 at the end passes the test for 5. Only a 0 at the end passes the test for 10."
+    },
+    {
+      "id": "WHL-7.08/m2",
+      "did": "used the test for 2 when the question asked about 5 or 10",
+      "step": "WHL-7.08/s2",
+      "reveals": [
+        "WHL-7.08",
+        "WHL-7.06"
+      ],
+      "feedback": "Even does not help here. Look for a 0 or a 5 at the end of the number."
+    },
+    {
+      "id": "WHL-7.08/m3",
+      "did": "added 5 to the number instead of moving to the next multiple",
+      "step": "WHL-7.08/s3",
+      "reveals": [
+        "WHL-7.08"
+      ],
+      "feedback": "Adding 5 does not keep you on the 5 times table. Look for a 0 or 5 at the end."
+    },
+    {
+      "id": "WHL-7.08/m4",
+      "did": "moved to the wrong side of the number",
+      "step": "WHL-7.08/s4",
+      "reveals": [
+        "WHL-7.08"
+      ],
+      "feedback": "Read the question again: does it ask for a number bigger than this one or smaller?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "WHL-7.08/q01",
+      "nodeId": "WHL-7.08",
+      "band": "easy",
+      "templateId": "WHL-7.08/t-easy-next5",
+      "kind": "plain",
+      "wording": "Find the next multiple of 5",
+      "context": null,
+      "params": {
+        "n": 7363
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write down the smallest number bigger than 7,363 that is divisible by 5.",
+          "why": {
+            "WHL-7.08/s4": "You moved up from 7,363 to 7,365, the first multiple of 5.",
+            "WHL-7.08/s3": "The ones digit of 7,365 is 5, so 5 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7365,
+              "d": 1
+            },
+            "display": "7365",
+            "display_sup": "7365"
+          },
+          "accepted": [
+            "7365",
+            "7365.0",
+            "+7365",
+            "7365.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7370,
+                "d": 1
+              },
+              "display": "7370",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7364,
+                "d": 1
+              },
+              "display": "7364",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7368,
+                "d": 1
+              },
+              "display": "7368",
+              "mistakeId": "WHL-7.08/m3",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7360,
+                "d": 1
+              },
+              "display": "7360",
+              "mistakeId": "WHL-7.08/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.08/q02",
+      "nodeId": "WHL-7.08",
+      "band": "easy",
+      "templateId": "WHL-7.08/t-easy-next10",
+      "kind": "plain",
+      "wording": "Find the next multiple of 10",
+      "context": null,
+      "params": {
+        "n": 1172
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write down the smallest number bigger than 1,172 that is divisible by 10.",
+          "why": {
+            "WHL-7.08/s4": "You moved up from 1,172 to 1,180, the first multiple of 10.",
+            "WHL-7.08/s3": "The ones digit of 1,180 is 0, so 10 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1180,
+              "d": 1
+            },
+            "display": "1180",
+            "display_sup": "1180"
+          },
+          "accepted": [
+            "1180",
+            "1180.0",
+            "+1180",
+            "1180.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1175,
+                "d": 1
+              },
+              "display": "1175",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1174,
+                "d": 1
+              },
+              "display": "1174",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1182,
+                "d": 1
+              },
+              "display": "1182",
+              "mistakeId": "WHL-7.08/m3",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1170,
+                "d": 1
+              },
+              "display": "1170",
+              "mistakeId": "WHL-7.08/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.08/q03",
+      "nodeId": "WHL-7.08",
+      "band": "easy",
+      "templateId": "WHL-7.08/t-easy-last5",
+      "kind": "plain",
+      "wording": "Find the last multiple of 5",
+      "context": null,
+      "params": {
+        "n": 2048
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write down the largest number smaller than 2,048 that is divisible by 5.",
+          "why": {
+            "WHL-7.08/s4": "You moved down from 2,048 to 2,045, the first multiple of 5.",
+            "WHL-7.08/s3": "The ones digit of 2,045 is 5, so 5 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2045,
+              "d": 1
+            },
+            "display": "2045",
+            "display_sup": "2045"
+          },
+          "accepted": [
+            "2045",
+            "2045.0",
+            "+2045",
+            "2045.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2040,
+                "d": 1
+              },
+              "display": "2040",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2046,
+                "d": 1
+              },
+              "display": "2046",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2043,
+                "d": 1
+              },
+              "display": "2043",
+              "mistakeId": "WHL-7.08/m3",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2050,
+                "d": 1
+              },
+              "display": "2050",
+              "mistakeId": "WHL-7.08/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.08/q04",
+      "nodeId": "WHL-7.08",
+      "band": "easy",
+      "templateId": "WHL-7.08/t-easy-which10",
+      "kind": "plain",
+      "wording": "Pick the number divisible by 10",
+      "context": null,
+      "params": {
+        "n": 4734,
+        "order": [
+          4735,
+          4740,
+          4738
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which of these numbers is divisible by 10: 4735, 4740 or 4738?",
+          "why": {
+            "WHL-7.08/s1": "You looked at the ones digit: 4735 and 4738 do not end in 0.",
+            "WHL-7.08/s3": "Only 4,740 ends in 0, so only 4,740 is divisible by 10."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4740,
+              "d": 1
+            },
+            "display": "4740",
+            "display_sup": "4740"
+          },
+          "accepted": [
+            "4740",
+            "4740.0",
+            "+4740",
+            "4740.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4735,
+                "d": 1
+              },
+              "display": "4735",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4738,
+                "d": 1
+              },
+              "display": "4738",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.08/q05",
+      "nodeId": "WHL-7.08",
+      "band": "standard",
+      "templateId": "WHL-7.08/t-std-next5-word",
+      "kind": "word",
+      "wording": "Fill the bags of 5",
+      "context": "beads",
+      "params": {
+        "n": 2384,
+        "who": "Grace"
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Grace has 2,384 beads. Grace buys a few more beads so that the bags of 5 are all full. What is the smallest number of beads bigger than 2,384 that fills bags of 5?",
+          "why": {
+            "WHL-7.08/s4": "You moved up from 2,384 to 2,385, the first multiple of 5.",
+            "WHL-7.08/s3": "The ones digit of 2,385 is 5, so 5 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2385,
+              "d": 1
+            },
+            "display": "2385",
+            "display_sup": "2385"
+          },
+          "accepted": [
+            "2385",
+            "2385.0",
+            "+2385",
+            "2385.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2390,
+                "d": 1
+              },
+              "display": "2390",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2386,
+                "d": 1
+              },
+              "display": "2386",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2389,
+                "d": 1
+              },
+              "display": "2389",
+              "mistakeId": "WHL-7.08/m3",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2380,
+                "d": 1
+              },
+              "display": "2380",
+              "mistakeId": "WHL-7.08/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.08/q06",
+      "nodeId": "WHL-7.08",
+      "band": "standard",
+      "templateId": "WHL-7.08/t-std-next10-word",
+      "kind": "word",
+      "wording": "Fill the boxes of 10",
+      "context": "boxes",
+      "params": {
+        "n": 1261,
+        "who": "Samuel"
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Samuel packs 1,261 pencils into boxes of 10. Samuel adds a few more pencils so that no box is left short. What is the smallest number of pencils bigger than 1,261 that fills boxes of 10?",
+          "why": {
+            "WHL-7.08/s4": "You moved up from 1,261 to 1,270, the first multiple of 10.",
+            "WHL-7.08/s3": "The ones digit of 1,270 is 0, so 10 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1270,
+              "d": 1
+            },
+            "display": "1270",
+            "display_sup": "1270"
+          },
+          "accepted": [
+            "1270",
+            "1270.0",
+            "+1270",
+            "1270.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1265,
+                "d": 1
+              },
+              "display": "1265",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1262,
+                "d": 1
+              },
+              "display": "1262",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1271,
+                "d": 1
+              },
+              "display": "1271",
+              "mistakeId": "WHL-7.08/m3",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1260,
+                "d": 1
+              },
+              "display": "1260",
+              "mistakeId": "WHL-7.08/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.08/q07",
+      "nodeId": "WHL-7.08",
+      "band": "standard",
+      "templateId": "WHL-7.08/t-std-biggest5",
+      "kind": "plain",
+      "wording": "Biggest 4-digit multiple of 5",
+      "context": null,
+      "params": {},
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write down the biggest 4-digit number that is divisible by 5.",
+          "why": {
+            "WHL-7.08/s4": "You stepped down from 9,999 to 9,995, the biggest one that works.",
+            "WHL-7.08/s3": "The ones digit of 9,995 is 5, so 5 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9995,
+              "d": 1
+            },
+            "display": "9995",
+            "display_sup": "9995"
+          },
+          "accepted": [
+            "9995",
+            "9995.0",
+            "+9995",
+            "9995.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9990,
+                "d": 1
+              },
+              "display": "9990",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9996,
+                "d": 1
+              },
+              "display": "9996",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.08/q08",
+      "nodeId": "WHL-7.08",
+      "band": "standard",
+      "templateId": "WHL-7.08/t-std-which10",
+      "kind": "plain",
+      "wording": "Pick the number divisible by 10",
+      "context": null,
+      "params": {
+        "n": 1414,
+        "order": [
+          1415,
+          1418,
+          1420
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which of these numbers is divisible by 10: 1415, 1418 or 1420?",
+          "why": {
+            "WHL-7.08/s1": "You looked at the ones digit: 1415 and 1418 do not end in 0.",
+            "WHL-7.08/s3": "Only 1,420 ends in 0, so only 1,420 is divisible by 10."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1420,
+              "d": 1
+            },
+            "display": "1420",
+            "display_sup": "1420"
+          },
+          "accepted": [
+            "1420",
+            "1420.0",
+            "+1420",
+            "1420.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1415,
+                "d": 1
+              },
+              "display": "1415",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1418,
+                "d": 1
+              },
+              "display": "1418",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.08/q09",
+      "nodeId": "WHL-7.08",
+      "band": "standard",
+      "templateId": "WHL-7.08/t-std-last10",
+      "kind": "plain",
+      "wording": "Find the last multiple of 10",
+      "context": null,
+      "params": {
+        "n": 2108
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write down the largest number smaller than 2,108 that is divisible by 10.",
+          "why": {
+            "WHL-7.08/s4": "You moved down from 2,108 to 2,100, the first multiple of 10.",
+            "WHL-7.08/s3": "The ones digit of 2,100 is 0, so 10 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2100,
+              "d": 1
+            },
+            "display": "2100",
+            "display_sup": "2100"
+          },
+          "accepted": [
+            "2100",
+            "2100.0",
+            "+2100",
+            "2100.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2105,
+                "d": 1
+              },
+              "display": "2105",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2106,
+                "d": 1
+              },
+              "display": "2106",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2098,
+                "d": 1
+              },
+              "display": "2098",
+              "mistakeId": "WHL-7.08/m3",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2110,
+                "d": 1
+              },
+              "display": "2110",
+              "mistakeId": "WHL-7.08/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.08/q10",
+      "nodeId": "WHL-7.08",
+      "band": "exam",
+      "templateId": "WHL-7.08/t-exam-next-both",
+      "kind": "plain",
+      "wording": "Next multiple of 5 and of 10",
+      "context": null,
+      "params": {
+        "n": 9431
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write down the smallest number bigger than 9,431 that is divisible by 5.",
+          "marks": 1,
+          "why": {
+            "WHL-7.08/s4": "You moved up from 9,431 to 9,435, the first multiple of 5.",
+            "WHL-7.08/s3": "The ones digit of 9,435 is 5, so 5 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9435,
+              "d": 1
+            },
+            "display": "9435",
+            "display_sup": "9435"
+          },
+          "accepted": [
+            "9435",
+            "9435.0",
+            "+9435",
+            "9435.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9440,
+                "d": 1
+              },
+              "display": "9440",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9432,
+                "d": 1
+              },
+              "display": "9432",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9436,
+                "d": 1
+              },
+              "display": "9436",
+              "mistakeId": "WHL-7.08/m3",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9430,
+                "d": 1
+              },
+              "display": "9430",
+              "mistakeId": "WHL-7.08/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write down the smallest number bigger than 9,431 that is divisible by 10.",
+          "marks": 2,
+          "why": {
+            "WHL-7.08/s4": "You moved up from 9,431 to 9,440, the first multiple of 10.",
+            "WHL-7.08/s3": "The ones digit of 9,440 is 0, so 10 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9440,
+              "d": 1
+            },
+            "display": "9440",
+            "display_sup": "9440"
+          },
+          "accepted": [
+            "9440",
+            "9440.0",
+            "+9440",
+            "9440.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9435,
+                "d": 1
+              },
+              "display": "9435",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9432,
+                "d": 1
+              },
+              "display": "9432",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9441,
+                "d": 1
+              },
+              "display": "9441",
+              "mistakeId": "WHL-7.08/m3",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9430,
+                "d": 1
+              },
+              "display": "9430",
+              "mistakeId": "WHL-7.08/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.08/q11",
+      "nodeId": "WHL-7.08",
+      "band": "exam",
+      "templateId": "WHL-7.08/t-exam-biggest4",
+      "kind": "plain",
+      "wording": "Biggest 4-digit multiples",
+      "context": null,
+      "params": {},
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write down the biggest 4-digit number that is divisible by 5.",
+          "marks": 2,
+          "why": {
+            "WHL-7.08/s4": "You stepped down from 9,999 to 9,995, the biggest one that works.",
+            "WHL-7.08/s3": "The ones digit of 9,995 is 5, so 5 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9995,
+              "d": 1
+            },
+            "display": "9995",
+            "display_sup": "9995"
+          },
+          "accepted": [
+            "9995",
+            "9995.0",
+            "+9995",
+            "9995.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9990,
+                "d": 1
+              },
+              "display": "9990",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9996,
+                "d": 1
+              },
+              "display": "9996",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write down the biggest 4-digit number that is divisible by 10.",
+          "marks": 1,
+          "why": {
+            "WHL-7.08/s4": "You stepped down from 9,999 to 9,990, the biggest one that works.",
+            "WHL-7.08/s3": "The ones digit of 9,990 is 0, so 10 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9990,
+              "d": 1
+            },
+            "display": "9990",
+            "display_sup": "9990"
+          },
+          "accepted": [
+            "9990",
+            "9990.0",
+            "+9990",
+            "9990.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9985,
+                "d": 1
+              },
+              "display": "9985",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9998,
+                "d": 1
+              },
+              "display": "9998",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.08/q12",
+      "nodeId": "WHL-7.08",
+      "band": "exam",
+      "templateId": "WHL-7.08/t-exam-two-last",
+      "kind": "plain",
+      "wording": "Last multiple of 5 and of 10",
+      "context": null,
+      "params": {
+        "n1": 3156,
+        "n2": 7518
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write down the largest number smaller than 3,156 that is divisible by 5.",
+          "marks": 2,
+          "why": {
+            "WHL-7.08/s4": "You moved down from 3,156 to 3,155, the first multiple of 5.",
+            "WHL-7.08/s3": "The ones digit of 3,155 is 5, so 5 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3155,
+              "d": 1
+            },
+            "display": "3155",
+            "display_sup": "3155"
+          },
+          "accepted": [
+            "3155",
+            "3155.0",
+            "+3155",
+            "3155.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3150,
+                "d": 1
+              },
+              "display": "3150",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3154,
+                "d": 1
+              },
+              "display": "3154",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3151,
+                "d": 1
+              },
+              "display": "3151",
+              "mistakeId": "WHL-7.08/m3",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3160,
+                "d": 1
+              },
+              "display": "3160",
+              "mistakeId": "WHL-7.08/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write down the largest number smaller than 7,518 that is divisible by 10.",
+          "marks": 1,
+          "why": {
+            "WHL-7.08/s4": "You moved down from 7,518 to 7,510, the first multiple of 10.",
+            "WHL-7.08/s3": "The ones digit of 7,510 is 0, so 10 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7510,
+              "d": 1
+            },
+            "display": "7510",
+            "display_sup": "7510"
+          },
+          "accepted": [
+            "7510",
+            "7510.0",
+            "+7510",
+            "7510.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7515,
+                "d": 1
+              },
+              "display": "7515",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7516,
+                "d": 1
+              },
+              "display": "7516",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7508,
+                "d": 1
+              },
+              "display": "7508",
+              "mistakeId": "WHL-7.08/m3",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7520,
+                "d": 1
+              },
+              "display": "7520",
+              "mistakeId": "WHL-7.08/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.08/q13",
+      "nodeId": "WHL-7.08",
+      "band": "exam",
+      "templateId": "WHL-7.08/t-exam-story",
+      "kind": "word",
+      "wording": "Fill bags of 5, then boxes of 10",
+      "context": "sachets",
+      "params": {
+        "n": 4953,
+        "who": "Ruth"
+      },
+      "stem": "Ruth is sorting 4,953 sachets.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What is the smallest number of sachets bigger than this that fills bags of 5?",
+          "marks": 2,
+          "why": {
+            "WHL-7.08/s4": "You moved up from 4,953 to 4,955, the first multiple of 5.",
+            "WHL-7.08/s3": "The ones digit of 4,955 is 5, so 5 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4955,
+              "d": 1
+            },
+            "display": "4955",
+            "display_sup": "4955"
+          },
+          "accepted": [
+            "4955",
+            "4955.0",
+            "+4955",
+            "4955.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4960,
+                "d": 1
+              },
+              "display": "4960",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4954,
+                "d": 1
+              },
+              "display": "4954",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4958,
+                "d": 1
+              },
+              "display": "4958",
+              "mistakeId": "WHL-7.08/m3",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4950,
+                "d": 1
+              },
+              "display": "4950",
+              "mistakeId": "WHL-7.08/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "What is the smallest number of sachets bigger than this that fills boxes of 10?",
+          "marks": 2,
+          "why": {
+            "WHL-7.08/s4": "You moved up from 4,953 to 4,960, the first multiple of 10.",
+            "WHL-7.08/s3": "The ones digit of 4,960 is 0, so 10 divides it."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4960,
+              "d": 1
+            },
+            "display": "4960",
+            "display_sup": "4960"
+          },
+          "accepted": [
+            "4960",
+            "4960.0",
+            "+4960",
+            "4960.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4955,
+                "d": 1
+              },
+              "display": "4955",
+              "mistakeId": "WHL-7.08/m1",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4954,
+                "d": 1
+              },
+              "display": "4954",
+              "mistakeId": "WHL-7.08/m2",
+              "reveals": [
+                "WHL-7.08",
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4963,
+                "d": 1
+              },
+              "display": "4963",
+              "mistakeId": "WHL-7.08/m3",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4950,
+                "d": 1
+              },
+              "display": "4950",
+              "mistakeId": "WHL-7.08/m4",
+              "reveals": [
+                "WHL-7.08"
+              ],
+              "failingStep": "WHL-7.08/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

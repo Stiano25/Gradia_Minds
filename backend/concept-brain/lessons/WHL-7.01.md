@@ -3,11 +3,11 @@ Family: Whole numbers and factors (WHL) · Level 7.01 · Hard prerequisites: ROO
 **Why this node:** it is the first node of the family. The new part is going past six digits and telling the place of a digit (its name) from its total value (digit × place). The famous wrong answer is giving the digit itself as its value. It feeds reading, rounding and big-number sums (7.02, 7.03, 7.04, 7.10).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| WHL-7.01/s1 | Split the number into groups of three from the right and name the groups (ones, thousands, millions) | ROOT-place-value-of-4-6-digit-numbers |
-| WHL-7.01/s2 | Find the place of the digit: count from the right (ones, tens, hundreds, then the next group) | ROOT-place-value-of-4-6-digit-numbers |
-| WHL-7.01/s3 | Total value = the digit × the place value (write the digit, then the zeros) | ROOT-multiplication-facts |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| WHL-7.01/s1 | Split the number into groups of three from the right and name the groups (ones, thousands, millions) | ROOT-place-value-of-4-6-digit-numbers | You split the digits into groups of three from the right. |
+| WHL-7.01/s2 | Find the place of the digit: count from the right (ones, tens, hundreds, then the next group) | ROOT-place-value-of-4-6-digit-numbers | You counted the places from the right to find the digit. |
+| WHL-7.01/s3 | Total value = the digit × the place value (write the digit, then the zeros) | ROOT-multiplication-facts | You multiplied the digit by its place value. |
 
 ## I do
 **Example A (plain): In 3,274,189, find the total value of the digit 7.**

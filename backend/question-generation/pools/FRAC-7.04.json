@@ -1,0 +1,1666 @@
+{
+  "nodeId": "FRAC-7.04",
+  "seed": 3017602393,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "FRAC-7.04/s1",
+    "FRAC-7.04/s2",
+    "FRAC-7.04/s3",
+    "FRAC-7.04/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "FRAC-7.04/m1",
+      "did": "multiplied the top and the bottom by the whole number",
+      "step": "FRAC-7.04/s2",
+      "reveals": [
+        "FRAC-7.04"
+      ],
+      "feedback": "Multiplying the bottom too just puts the fraction in different clothes. More lots must be more. Does the size of each piece change?"
+    },
+    {
+      "id": "FRAC-7.04/m2",
+      "did": "multiplied only the bottom",
+      "step": "FRAC-7.04/s2",
+      "reveals": [
+        "FRAC-7.04"
+      ],
+      "feedback": "That answer is smaller than one lot. More lots must be more, not less. Which number counts the pieces?"
+    },
+    {
+      "id": "FRAC-7.04/m3",
+      "did": "added the whole number to the top instead of multiplying",
+      "step": "FRAC-7.04/s1",
+      "reveals": [
+        "ROOT-fraction-of-a-quantity"
+      ],
+      "feedback": "Four lots of a fraction is not one extra piece. Write it as the fraction added to itself four times."
+    },
+    {
+      "id": "FRAC-7.04/m4",
+      "did": "put the whole number beside the fraction as a mixed number",
+      "step": "FRAC-7.04/s1",
+      "reveals": [
+        "ROOT-fraction-of-a-quantity"
+      ],
+      "feedback": "A mixed number means \"and\". The times sign means \"lots of\". How many lots does the question ask for?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "FRAC-7.04/q01",
+      "nodeId": "FRAC-7.04",
+      "band": "easy",
+      "templateId": "FRAC-7.04/t-easy-unit-lots",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "k": 2,
+        "f": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 2 × 1/4. Type the answer.",
+          "why": {
+            "FRAC-7.04/s1": "2 times 1/4 means 2 lots of 1/4, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 2 × 1 = 2, and the bottom stayed 4.",
+            "FRAC-7.04/s3": "You cancelled 2: 2/4 = 1/2.",
+            "FRAC-7.04/s4": "1/2 is less than one whole, so it stays as it is."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 2
+            },
+            "display": "1/2",
+            "display_sup": "1/2"
+          },
+          "accepted": [
+            "1/2",
+            "0.5",
+            "0.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 8
+              },
+              "display": "1/8",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 4
+              },
+              "display": "2 1/4",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.04/q02",
+      "nodeId": "FRAC-7.04",
+      "band": "easy",
+      "templateId": "FRAC-7.04/t-easy-times-proper",
+      "kind": "plain",
+      "wording": "Multiply",
+      "context": null,
+      "params": {
+        "k": 2,
+        "f": {
+          "w": 0,
+          "n": 1,
+          "d": 3
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Multiply 2 by 1/3. Type the answer.",
+          "why": {
+            "FRAC-7.04/s1": "2 times 1/3 means 2 lots of 1/3, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 2 × 1 = 2, and the bottom stayed 3.",
+            "FRAC-7.04/s3": "The top 2 and the bottom 3 share no factor, so 2/3 is already simplest.",
+            "FRAC-7.04/s4": "2/3 is less than one whole, so it stays as it is."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 3
+            },
+            "display": "2/3",
+            "display_sup": "2/3"
+          },
+          "accepted": [
+            "2/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 3
+              },
+              "display": "2 1/3",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.04/q03",
+      "nodeId": "FRAC-7.04",
+      "band": "easy",
+      "templateId": "FRAC-7.04/t-easy-mixed-answer",
+      "kind": "plain",
+      "wording": "Give the answer as a mixed number",
+      "context": null,
+      "params": {
+        "k": 4,
+        "f": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 4 times 3/4. Give the answer as a mixed number.",
+          "form": "mixed",
+          "why": {
+            "FRAC-7.04/s1": "4 times 3/4 means 4 lots of 3/4, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 4 × 3 = 12, and the bottom stayed 4.",
+            "FRAC-7.04/s3": "You cancelled 4: 12/4 = 3/1.",
+            "FRAC-7.04/s4": "The pieces came to a whole number: 3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 16
+              },
+              "display": "3/16",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 4
+              },
+              "display": "1 3/4",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 4
+              },
+              "display": "4 3/4",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.04/q04",
+      "nodeId": "FRAC-7.04",
+      "band": "easy",
+      "templateId": "FRAC-7.04/t-easy-jug-word",
+      "kind": "word",
+      "wording": "How many litres",
+      "context": "jug-34-5",
+      "params": {
+        "k": 5,
+        "f": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        }
+      },
+      "stem": "Imagine a jug holds 3/4 of a litre of milk.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many litres are in 5 jugs? Type the answer in litres.",
+          "why": {
+            "FRAC-7.04/s1": "5 times 3/4 means 5 lots of 3/4, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 5 × 3 = 15, and the bottom stayed 4.",
+            "FRAC-7.04/s3": "The top 15 and the bottom 4 share no factor, so 15/4 is already simplest.",
+            "FRAC-7.04/s4": "The top passed the bottom, so 15/4 became the mixed number 3 3/4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 4
+            },
+            "display": "3 3/4",
+            "display_sup": "3 3/4"
+          },
+          "accepted": [
+            "15/4",
+            "3 3/4",
+            "3.75",
+            "3.750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 20
+              },
+              "display": "3/20",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 23,
+                "d": 4
+              },
+              "display": "5 3/4",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.04/q05",
+      "nodeId": "FRAC-7.04",
+      "band": "standard",
+      "templateId": "FRAC-7.04/t-std-simplify",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "k": 8,
+        "f": {
+          "w": 0,
+          "n": 5,
+          "d": 6
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 8 × 5/6. Give your answer in its simplest form.",
+          "why": {
+            "FRAC-7.04/s1": "8 times 5/6 means 8 lots of 5/6, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 8 × 5 = 40, and the bottom stayed 6.",
+            "FRAC-7.04/s3": "You cancelled 2: 40/6 = 20/3.",
+            "FRAC-7.04/s4": "The top passed the bottom, so 40/6 became the mixed number 6 2/3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 3
+            },
+            "display": "6 2/3",
+            "display_sup": "6 2/3"
+          },
+          "accepted": [
+            "20/3",
+            "6 2/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 6
+              },
+              "display": "5/6",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 48
+              },
+              "display": "5/48",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 6
+              },
+              "display": "2 1/6",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 53,
+                "d": 6
+              },
+              "display": "8 5/6",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.04/q06",
+      "nodeId": "FRAC-7.04",
+      "band": "standard",
+      "templateId": "FRAC-7.04/t-std-mixed-number",
+      "kind": "plain",
+      "wording": "Give the answer as a mixed number",
+      "context": null,
+      "params": {
+        "k": 6,
+        "f": {
+          "w": 0,
+          "n": 1,
+          "d": 3
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is 6 lots of 1/3? Give the answer as a mixed number.",
+          "form": "mixed",
+          "why": {
+            "FRAC-7.04/s1": "6 times 1/3 means 6 lots of 1/3, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 3.",
+            "FRAC-7.04/s3": "You cancelled 3: 6/3 = 2/1.",
+            "FRAC-7.04/s4": "The pieces came to a whole number: 2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 18
+              },
+              "display": "1/18",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 3
+              },
+              "display": "2 1/3",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 3
+              },
+              "display": "6 1/3",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.04/q07",
+      "nodeId": "FRAC-7.04",
+      "band": "standard",
+      "templateId": "FRAC-7.04/t-std-of-amount",
+      "kind": "plain",
+      "wording": "Find the fraction of the amount",
+      "context": null,
+      "params": {
+        "k": 12,
+        "f": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find 1/4 of 12. Type the answer.",
+          "why": {
+            "FRAC-7.04/s1": "You read \"1/4 of 12\" as 1/4 × 12, which is the same as 12 lots of 1/4.",
+            "FRAC-7.04/s2": "You multiplied only the top: 12 × 1 = 12, and the bottom stayed 4.",
+            "FRAC-7.04/s3": "You cancelled 4: 12/4 = 3/1.",
+            "FRAC-7.04/s4": "The pieces came to a whole number: 3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 48
+              },
+              "display": "1/48",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 4
+              },
+              "display": "3 1/4",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 4
+              },
+              "display": "12 1/4",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.04/q08",
+      "nodeId": "FRAC-7.04",
+      "band": "standard",
+      "templateId": "FRAC-7.04/t-std-uniform-word",
+      "kind": "word",
+      "wording": "How much cloth",
+      "context": "uniform-35-7",
+      "params": {
+        "k": 7,
+        "f": {
+          "w": 0,
+          "n": 3,
+          "d": 5
+        }
+      },
+      "stem": "Imagine a school uniform uses 3/5 of a metre of cloth.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How much cloth do 7 uniforms need? Type the answer in metres.",
+          "why": {
+            "FRAC-7.04/s1": "7 times 3/5 means 7 lots of 3/5, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 7 × 3 = 21, and the bottom stayed 5.",
+            "FRAC-7.04/s3": "The top 21 and the bottom 5 share no factor, so 21/5 is already simplest.",
+            "FRAC-7.04/s4": "The top passed the bottom, so 21/5 became the mixed number 4 1/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 21,
+              "d": 5
+            },
+            "display": "4 1/5",
+            "display_sup": "4 1/5"
+          },
+          "accepted": [
+            "21/5",
+            "4 1/5",
+            "4.2",
+            "4.20"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 5
+              },
+              "display": "3/5",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 35
+              },
+              "display": "3/35",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 38,
+                "d": 5
+              },
+              "display": "7 3/5",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.04/q09",
+      "nodeId": "FRAC-7.04",
+      "band": "standard",
+      "templateId": "FRAC-7.04/t-std-rover-word",
+      "kind": "word",
+      "wording": "How far does it go",
+      "context": "rover-run-14-8",
+      "params": {
+        "k": 8,
+        "f": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": "Imagine a rover travels 1/4 of a kilometre in one hour.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How far does the rover travel in 8 hours? Type the answer in kilometres.",
+          "why": {
+            "FRAC-7.04/s1": "8 times 1/4 means 8 lots of 1/4, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 8 × 1 = 8, and the bottom stayed 4.",
+            "FRAC-7.04/s3": "You cancelled 4: 8/4 = 2/1.",
+            "FRAC-7.04/s4": "The pieces came to a whole number: 2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 32
+              },
+              "display": "1/32",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 4
+              },
+              "display": "2 1/4",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 33,
+                "d": 4
+              },
+              "display": "8 1/4",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.04/q10",
+      "nodeId": "FRAC-7.04",
+      "band": "exam",
+      "templateId": "FRAC-7.04/t-exam-bottle-word",
+      "kind": "word",
+      "wording": "How many litres",
+      "context": "bottle-25-4",
+      "params": {
+        "f": {
+          "w": 0,
+          "n": 2,
+          "d": 5
+        },
+        "k": 4,
+        "m": 3
+      },
+      "stem": "Imagine Achieng's water bottle holds 2/5 of a litre.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "She fills it 4 times on a hike. How many litres is that? Type the answer in litres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.04/s1": "4 times 2/5 means 4 lots of 2/5, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 4 × 2 = 8, and the bottom stayed 5.",
+            "FRAC-7.04/s3": "The top 8 and the bottom 5 share no factor, so 8/5 is already simplest.",
+            "FRAC-7.04/s4": "The top passed the bottom, so 8/5 became the mixed number 1 3/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 5
+            },
+            "display": "1 3/5",
+            "display_sup": "1 3/5"
+          },
+          "accepted": [
+            "8/5",
+            "1 3/5",
+            "1.6",
+            "1.60"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "2/5",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 10
+              },
+              "display": "1/10",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 5
+              },
+              "display": "1 1/5",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 22,
+                "d": 5
+              },
+              "display": "4 2/5",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.04/s1": "3 times 8/5 means 3 lots of 8/5, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 3 × 8 = 24, and the bottom stayed 5.",
+            "FRAC-7.04/s3": "The top 24 and the bottom 5 share no factor, so 24/5 is already simplest.",
+            "FRAC-7.04/s4": "The top passed the bottom, so 24/5 became the mixed number 4 4/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 24,
+              "d": 5
+            },
+            "display": "4 4/5",
+            "display_sup": "4 4/5"
+          },
+          "accepted": [
+            "24/5",
+            "4 4/5",
+            "4.8",
+            "4.80"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 5
+              },
+              "display": "1 3/5",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 15
+              },
+              "display": "8/15",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 5
+              },
+              "display": "2 1/5",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 23,
+                "d": 5
+              },
+              "display": "4 3/5",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.04/q11",
+      "nodeId": "FRAC-7.04",
+      "band": "exam",
+      "templateId": "FRAC-7.04/t-exam-uniform-word",
+      "kind": "word",
+      "wording": "How much cloth",
+      "context": "tailor-13-5",
+      "params": {
+        "f": {
+          "w": 0,
+          "n": 1,
+          "d": 3
+        },
+        "k": 5,
+        "extra": 2
+      },
+      "stem": "Imagine a tailor has an order for school uniforms. Each uniform uses 1/3 of a metre of cloth.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How much cloth is needed for 5 uniforms? Type the answer in metres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.04/s1": "5 times 1/3 means 5 lots of 1/3, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 5 × 1 = 5, and the bottom stayed 3.",
+            "FRAC-7.04/s3": "The top 5 and the bottom 3 share no factor, so 5/3 is already simplest.",
+            "FRAC-7.04/s4": "The top passed the bottom, so 5/3 became the mixed number 1 2/3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 3
+            },
+            "display": "1 2/3",
+            "display_sup": "1 2/3"
+          },
+          "accepted": [
+            "5/3",
+            "1 2/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 15
+              },
+              "display": "1/15",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 3
+              },
+              "display": "5 1/3",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.04/s1": "7 times 1/3 means 7 lots of 1/3, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 7 × 1 = 7, and the bottom stayed 3.",
+            "FRAC-7.04/s3": "The top 7 and the bottom 3 share no factor, so 7/3 is already simplest.",
+            "FRAC-7.04/s4": "The top passed the bottom, so 7/3 became the mixed number 2 1/3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 3
+            },
+            "display": "2 1/3",
+            "display_sup": "2 1/3"
+          },
+          "accepted": [
+            "7/3",
+            "2 1/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 21
+              },
+              "display": "1/21",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 3
+              },
+              "display": "2 2/3",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 22,
+                "d": 3
+              },
+              "display": "7 1/3",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.04/q12",
+      "nodeId": "FRAC-7.04",
+      "band": "exam",
+      "templateId": "FRAC-7.04/t-exam-rover-word",
+      "kind": "word",
+      "wording": "How far does it go",
+      "context": "rover-day-45-4",
+      "params": {
+        "f": {
+          "w": 0,
+          "n": 4,
+          "d": 5
+        },
+        "k": 4,
+        "later": 7
+      },
+      "stem": "Imagine a rover travels 4/5 of a kilometre in one hour at a steady speed.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How far does it travel in 4 hours? Type the answer in kilometres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.04/s1": "4 times 4/5 means 4 lots of 4/5, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 4 × 4 = 16, and the bottom stayed 5.",
+            "FRAC-7.04/s3": "The top 16 and the bottom 5 share no factor, so 16/5 is already simplest.",
+            "FRAC-7.04/s4": "The top passed the bottom, so 16/5 became the mixed number 3 1/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 16,
+              "d": 5
+            },
+            "display": "3 1/5",
+            "display_sup": "3 1/5"
+          },
+          "accepted": [
+            "16/5",
+            "3 1/5",
+            "3.2",
+            "3.20"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 5
+              },
+              "display": "4/5",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "1/5",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 5
+              },
+              "display": "1 3/5",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 5
+              },
+              "display": "4 4/5",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "The next day it drives for 7 hours at the same speed. How far does it go?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.04/s1": "7 times 4/5 means 7 lots of 4/5, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 7 × 4 = 28, and the bottom stayed 5.",
+            "FRAC-7.04/s3": "The top 28 and the bottom 5 share no factor, so 28/5 is already simplest.",
+            "FRAC-7.04/s4": "The top passed the bottom, so 28/5 became the mixed number 5 3/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 28,
+              "d": 5
+            },
+            "display": "5 3/5",
+            "display_sup": "5 3/5"
+          },
+          "accepted": [
+            "28/5",
+            "5 3/5",
+            "5.6",
+            "5.60"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 5
+              },
+              "display": "4/5",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 35
+              },
+              "display": "4/35",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 5
+              },
+              "display": "2 1/5",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 39,
+                "d": 5
+              },
+              "display": "7 4/5",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.04/q13",
+      "nodeId": "FRAC-7.04",
+      "band": "exam",
+      "templateId": "FRAC-7.04/t-exam-jerrycan-word",
+      "kind": "word",
+      "wording": "How many litres",
+      "context": "jerrycan-25-3",
+      "params": {
+        "f": {
+          "w": 0,
+          "n": 2,
+          "d": 5
+        },
+        "k": 3,
+        "twice": 6
+      },
+      "stem": "Imagine a jerrycan holds 2/5 of a litre of milk.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How much milk is in 3 full jerrycans? Type the answer in litres.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.04/s1": "3 times 2/5 means 3 lots of 2/5, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 3 × 2 = 6, and the bottom stayed 5.",
+            "FRAC-7.04/s3": "The top 6 and the bottom 5 share no factor, so 6/5 is already simplest.",
+            "FRAC-7.04/s4": "The top passed the bottom, so 6/5 became the mixed number 1 1/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 5
+            },
+            "display": "1 1/5",
+            "display_sup": "1 1/5"
+          },
+          "accepted": [
+            "6/5",
+            "1 1/5",
+            "1.2",
+            "1.20"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "2/5",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 15
+              },
+              "display": "2/15",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 5
+              },
+              "display": "3 2/5",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "A shop orders twice as many full jerrycans. How much milk is that?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.04/s1": "6 times 2/5 means 6 lots of 2/5, added together.",
+            "FRAC-7.04/s2": "You multiplied only the top: 6 × 2 = 12, and the bottom stayed 5.",
+            "FRAC-7.04/s3": "The top 12 and the bottom 5 share no factor, so 12/5 is already simplest.",
+            "FRAC-7.04/s4": "The top passed the bottom, so 12/5 became the mixed number 2 2/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 5
+            },
+            "display": "2 2/5",
+            "display_sup": "2 2/5"
+          },
+          "accepted": [
+            "12/5",
+            "2 2/5",
+            "2.4",
+            "2.40"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "2/5",
+              "mistakeId": "FRAC-7.04/m1",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 15
+              },
+              "display": "1/15",
+              "mistakeId": "FRAC-7.04/m2",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "FRAC-7.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 5
+              },
+              "display": "1 3/5",
+              "mistakeId": "FRAC-7.04/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 5
+              },
+              "display": "6 2/5",
+              "mistakeId": "FRAC-7.04/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "FRAC-7.04/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

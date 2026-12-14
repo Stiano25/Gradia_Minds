@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 7.01 · Hard prerequisites: ROOT-multipl
 **Why this node:** it is the first power a child meets: the small 2 means "multiply the number by itself", not "times 2". The famous wrong answer is 3² = 6. It feeds squaring fractions and decimals, square roots, and areas of squares and circles.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-7.01/s1 | Read the small 2: it says how many copies of the number to multiply (two copies) | stay (POW-7.01) |
-| POW-7.01/s2 | Write the number twice with × between: n × n | stay (POW-7.01) |
-| POW-7.01/s3 | Multiply, using a multiplication fact | ROOT-multiplication-facts |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-7.01/s1 | Read the small 2: it says how many copies of the number to multiply (two copies) | stay (POW-7.01) | You read the small 2 as two copies of the number, not times 2. |
+| POW-7.01/s2 | Write the number twice with × between: n × n | stay (POW-7.01) | You wrote the number twice with × between the copies. |
+| POW-7.01/s3 | Multiply, using a multiplication fact | ROOT-multiplication-facts | You used a multiplication fact you knew to find the square. |
 
 ## I do
 **Example A (plain): Work out 6².**

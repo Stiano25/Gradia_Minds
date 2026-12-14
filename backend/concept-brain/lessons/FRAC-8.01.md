@@ -3,12 +3,12 @@ Family: Fractions (FRAC) · Level 8.01 · Hard prerequisites: FRAC-7.06 (multipl
 **Why this node:** learners can flip a fraction, but a whole number or a mixed number has no visible top and bottom. The famous wrong answers are flipping only the fraction part of a mixed number and flipping without converting first. It feeds dividing by a mixed number and the gradient of a perpendicular line.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-8.01/s1 | Write the number as one fraction (a whole number n is n/1; a mixed number becomes improper) | ROOT-mixed-numbers-to-improper-fractions |
-| FRAC-8.01/s2 | Flip it: the top and bottom swap places | FRAC-7.07 |
-| FRAC-8.01/s3 | Check: the number times its reciprocal must be 1 | stay (FRAC-8.01) |
-| FRAC-8.01/s4 | To divide by the number, multiply by its reciprocal | FRAC-7.09 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-8.01/s1 | Write the number as one fraction (a whole number n is n/1; a mixed number becomes improper) | ROOT-mixed-numbers-to-improper-fractions | You wrote the number as one fraction: over 1, or improper. |
+| FRAC-8.01/s2 | Flip it: the top and bottom swap places | FRAC-7.07 | You flipped it by swapping the top and the bottom. |
+| FRAC-8.01/s3 | Check: the number times its reciprocal must be 1 | stay (FRAC-8.01) | You checked that the number times its reciprocal gave 1. |
+| FRAC-8.01/s4 | To divide by the number, multiply by its reciprocal | FRAC-7.09 | You divided by multiplying by the reciprocal, flipping only the number you divide by. |
 
 ## I do
 **Example A (plain): Find the reciprocal of 4.**

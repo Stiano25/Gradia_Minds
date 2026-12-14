@@ -5,12 +5,12 @@ Family: Decimals (DEC) · Level 8.06 · Hard prerequisites: DEC-R.01 (multiply a
 **Typing rule:** type the number, then x, then 10^ and the power. Example: 3.2 x 10^4 and 5.2 x 10^-4. Spaces do not matter, and x, × and * are all accepted. In the checked sums below it is written 3.2*10^4.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| DEC-8.06/s1 | Put the point after the first digit that is not zero (a number from 1 up to 10) | DEC-8.05 |
-| DEC-8.06/s2 | Count how many places the point moved | DEC-R.01 |
-| DEC-8.06/s3 | Big number (10 or more): power is positive. Small number (below 1): power is negative | stay (DEC-8.06) |
-| DEC-8.06/s4 | Write the number from s1, then x 10, then the power | DEC-R.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| DEC-8.06/s1 | Put the point after the first digit that is not zero (a number from 1 up to 10) | DEC-8.05 | You put the point after the first digit that is not zero. |
+| DEC-8.06/s2 | Count how many places the point moved | DEC-R.01 | You counted how many places the point moved. |
+| DEC-8.06/s3 | Big number (10 or more): power is positive. Small number (below 1): power is negative | stay (DEC-8.06) | You chose the sign of the power from the size of the number. |
+| DEC-8.06/s4 | Write the number from s1, then x 10, then the power | DEC-R.01 | You wrote the number, then times 10, then the power. |
 
 ## I do
 **Example A (plain): Write 3200000 in standard form.**

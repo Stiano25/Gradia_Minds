@@ -3,12 +3,12 @@ Family: Fractions (FRAC) · Level 7.04 · Hard prerequisites: ROOT-fraction-of-a
 **Why this node:** it is the first multiplication of fractions: "4 lots of 3/8". Only the top is multiplied; the bottom names the size of the piece and stays. The famous wrong answer multiplies the top and the bottom. It feeds multiplying fractions (7.05), reciprocals and areas.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-7.04/s1 | Read "whole × fraction" as that many lots of the fraction (repeated adding) | ROOT-fraction-of-a-quantity |
-| FRAC-7.04/s2 | Multiply the top by the whole number. Keep the bottom. | stay (FRAC-7.04) |
-| FRAC-7.04/s3 | Simplify (cancel common factors) | ROOT-fractions-simplify-fractions |
-| FRAC-7.04/s4 | If the top is bigger than the bottom, write it as a mixed number | ROOT-mixed-numbers-to-improper-fractions |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-7.04/s1 | Read "whole × fraction" as that many lots of the fraction (repeated adding) | ROOT-fraction-of-a-quantity | You read the times as that many lots of the same fraction. |
+| FRAC-7.04/s2 | Multiply the top by the whole number. Keep the bottom. | stay (FRAC-7.04) | You multiplied the top by the whole number and kept the bottom. |
+| FRAC-7.04/s3 | Simplify (cancel common factors) | ROOT-fractions-simplify-fractions | You cancelled a common factor so the fraction dropped to simplest form. |
+| FRAC-7.04/s4 | If the top is bigger than the bottom, write it as a mixed number | ROOT-mixed-numbers-to-improper-fractions | You wrote the top-heavy answer as a mixed number. |
 
 ## I do
 **Example A (plain): 3 × 1/4**

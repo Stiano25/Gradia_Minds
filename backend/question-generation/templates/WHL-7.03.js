@@ -33,10 +33,22 @@ const wrong = (n, p) => ({
   4: roundBy(n, p - 2),
 });
 
+// Number-filled why lines for the rounding, written from the same n the question used.
+function roundWhy(n) {
+  const h = digit(n, 5);
+  const t = digit(n, 4);
+  return {
+    [S(1)]: `You underlined the hundred thousands digit: the ${h} in ${fmt(n)}.`,
+    [S(2)]: `You looked at the digit just to its right: ${t}.`,
+    [S(3)]: t >= 5 ? `The ${t} next to it is 5 or more, so the ${h} became ${h + 1}.` : `The ${t} next to it is under 5, so the ${h} stayed.`,
+    [S(4)]: `You turned every digit after it into 0: ${fmt(roundRule(n, 5))}.`,
+  };
+}
+
 function roundPart(n, prompt, extra = {}, order = [1, 2, 3, 4]) {
   const A = roundRule(n, 5);
   const cands = order.map((k) => d(k, wrong(n, 5)[k]));
-  return { ...extra, prompt, round: { nearest: pow(5) }, exact: n, answer: rat(A), check: rat(roundBy(n, 5)), distractors: take(rat(A), cands) };
+  return { ...extra, prompt, round: { nearest: pow(5) }, exact: n, answer: rat(A), check: rat(roundBy(n, 5)), why: roundWhy(n), distractors: take(rat(A), cands) };
 }
 
 function sampleNumber(rng) {
@@ -140,6 +152,10 @@ export default {
               label: '(b)', marks: 1,
               prompt: 'Hence write the number that is 1,000,000 more than your answer.',
               answer: rat(A), check: rat(roundBy(n, 5) + 1000000),
+              why: {
+                [S(1)]: `You added 1,000,000 to your rounded ${fmt(r)}: ${fmt(A)}.`,
+                [S(3)]: `1,000,000 more than ${fmt(r)} is ${fmt(A)}.`,
+              },
               distractors: take(rat(A), [d(1, r), d(3, r + 100000), d(2, r + 10000000)]),
             },
           ],
@@ -161,6 +177,10 @@ export default {
               label: '(b)', marks: 2,
               prompt: 'Hence find how much the rounded number is above the real number.',
               answer: rat(A), check: rat(roundBy(n, 5) - n),
+              why: {
+                [S(1)]: `You compared your rounded ${fmt(r)} with the real ${fmt(n)}.`,
+                [S(3)]: `${fmt(r)} take away ${fmt(n)} is ${fmt(A)}.`,
+              },
               distractors: take(rat(A), [d(2, r), d(1, A + 10000), d(4, A + 100000)]),
             },
           ],
@@ -182,6 +202,10 @@ export default {
               label: '(b)', marks: 2,
               prompt: 'Hence estimate how many groups of 50 people there are.',
               answer: rat(A), check: rat(roundBy(n, 5) / 50),
+              why: {
+                [S(1)]: `You rounded the crowd first: ${fmt(n)} is about ${fmt(r)}.`,
+                [S(3)]: `${fmt(r)} shared into 50s gives ${fmt(A)} groups.`,
+              },
               distractors: take(rat(A), [d(1, r / 100), d(3, roundBy(n, 4) / 50), d(2, roundBy(n, 6) / 50)]),
             },
           ],
@@ -203,6 +227,10 @@ export default {
               label: '(b)', marks: 2,
               prompt: 'Hence round your answer to (a) to the nearest million.',
               answer: rat(A), check: rat(roundBy(roundBy(n, 5), 6)),
+              why: {
+                [S(1)]: `You underlined the millions digit of ${fmt(r)}: the ${digit(r, 6)}.`,
+                [S(3)]: `You rounded ${fmt(r)} to the nearest million: ${fmt(A)}.`,
+              },
               distractors: take(rat(A), [d(1, r), d(2, roundBy(n, 6)), d(2, roundBy(n, 7))]),
             },
           ],

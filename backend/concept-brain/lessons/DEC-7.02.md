@@ -3,12 +3,12 @@ Family: Decimals (DEC) · Level 7.2 · Hard prerequisites: DEC-7.01 (place value
 **Why this node:** this is the first decimal multiplication: ignore the point, multiply, then put the point back so the answer has the same number of decimal places as the decimal. The famous wrong answers are multiplying only the whole part (3.45 × 6 = 18.45) and losing or misplacing the point. It feeds decimal × decimal (7.03), area and length work.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| DEC-7.02/s1 | Ignore the point and multiply as whole numbers | WHL-7.04 |
-| DEC-7.02/s2 | Count the decimal places in the decimal | DEC-7.01 |
-| DEC-7.02/s3 | Put the point so the answer has the same number of places | DEC-7.01 |
-| DEC-7.02/s4 | Sense check by rounding | stay (DEC-7.02) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| DEC-7.02/s1 | Ignore the point and multiply as whole numbers | WHL-7.04 | You ignored the point and multiplied the digits as whole numbers. |
+| DEC-7.02/s2 | Count the decimal places in the decimal | DEC-7.01 | You counted the decimal places in the number you were multiplying. |
+| DEC-7.02/s3 | Put the point so the answer has the same number of places | DEC-7.01 | You put the point back so the answer had the same places. |
+| DEC-7.02/s4 | Sense check by rounding | stay (DEC-7.02) | You rounded to check the answer was about the right size. |
 
 ## I do
 **Example A: 2.4 × 3**

@@ -1,0 +1,1689 @@
+{
+  "nodeId": "RATIO-8.02",
+  "seed": 2540616039,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "RATIO-8.02/s1",
+    "RATIO-8.02/s2",
+    "RATIO-8.02/s3",
+    "RATIO-8.02/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "RATIO-8.02/m1",
+      "did": "wrote the part over the other part instead of over the whole",
+      "step": "RATIO-8.02/s2",
+      "reveals": [
+        "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+      ],
+      "feedback": "A fraction of the group is part over the whole group, not part over part. Add the parts first."
+    },
+    {
+      "id": "RATIO-8.02/m2",
+      "did": "picked the other part instead of the part the question named",
+      "step": "RATIO-8.02/s2",
+      "reveals": [
+        "RATIO-8.02"
+      ],
+      "feedback": "Read again which group the question asks about, and put that number on top."
+    },
+    {
+      "id": "RATIO-8.02/m3",
+      "did": "forgot to add the parts, used the other part as the bottom",
+      "step": "RATIO-8.02/s1",
+      "reveals": [
+        "ROOT-add-whole-numbers"
+      ],
+      "feedback": "The group is both parts together. Add the ratio numbers first."
+    },
+    {
+      "id": "RATIO-8.02/m4",
+      "did": "put the whole on top instead of the part",
+      "step": "RATIO-8.02/s2",
+      "reveals": [
+        "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+      ],
+      "feedback": "The part goes on top and the whole on the bottom. A part is less than the whole."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RATIO-8.02/q01",
+      "nodeId": "RATIO-8.02",
+      "band": "easy",
+      "templateId": "RATIO-8.02/t-easy-class",
+      "kind": "word",
+      "wording": "Ratio to fraction: boys and girls",
+      "context": "class-of-learners",
+      "params": {
+        "a": 1,
+        "b": 5
+      },
+      "stem": "In a class the ratio of boys to girls is 1 : 5.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What fraction of the class are girls? Type the fraction only, like 5/8.",
+          "why": {
+            "RATIO-8.02/s1": "You added 1 + 5 = 6 parts in the whole.",
+            "RATIO-8.02/s2": "You put 5 parts over the whole of 6 parts.",
+            "RATIO-8.02/s4": "You checked 5 and 6 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 6
+            },
+            "display": "5/6",
+            "display_sup": "5/6"
+          },
+          "accepted": [
+            "5/6"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "1/5",
+              "mistakeId": "RATIO-8.02/m3",
+              "reveals": [
+                "ROOT-add-whole-numbers"
+              ],
+              "failingStep": "RATIO-8.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.02/q02",
+      "nodeId": "RATIO-8.02",
+      "band": "easy",
+      "templateId": "RATIO-8.02/t-easy-flowers",
+      "kind": "word",
+      "wording": "Ratio to fraction: red flowers",
+      "context": "flowers-in-a-vase",
+      "params": {
+        "r": 7,
+        "w": 1
+      },
+      "stem": "In a vase the ratio of red flowers to white flowers is 7 : 1.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What fraction of the flowers are red? Type the fraction only, like 5/8.",
+          "why": {
+            "RATIO-8.02/s1": "You added 7 + 1 = 8 parts in the whole.",
+            "RATIO-8.02/s2": "You put 7 parts over the whole of 8 parts.",
+            "RATIO-8.02/s4": "You checked 7 and 8 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 8
+            },
+            "display": "7/8",
+            "display_sup": "7/8"
+          },
+          "accepted": [
+            "7/8",
+            "0.875",
+            "0.8750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 8
+              },
+              "display": "1/8",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 7
+              },
+              "display": "1/7",
+              "mistakeId": "RATIO-8.02/m3",
+              "reveals": [
+                "ROOT-add-whole-numbers"
+              ],
+              "failingStep": "RATIO-8.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.02/q03",
+      "nodeId": "RATIO-8.02",
+      "band": "easy",
+      "templateId": "RATIO-8.02/t-easy-farm",
+      "kind": "word",
+      "wording": "Fraction to ratio: maize and beans",
+      "context": "maize-and-beans-on-a-plot",
+      "params": {
+        "g": 7,
+        "w": 9
+      },
+      "stem": "A farmer plants 7/9 of a plot with maize and the rest with beans.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write maize : beans as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.02/s3": "You took 9 − 7 = 2 for the rest, so the ratio was 7 : 2.",
+            "RATIO-8.02/s4": "You checked 7 and 2 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "7 and 2",
+            "display_sup": "7 and 2"
+          },
+          "accepted": [
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ],
+            [
+              "2",
+              "2.0",
+              "+2",
+              "2.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "7 and 9",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 7",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "9 and 7",
+              "mistakeId": "RATIO-8.02/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.02/q04",
+      "nodeId": "RATIO-8.02",
+      "band": "easy",
+      "templateId": "RATIO-8.02/t-easy-cats",
+      "kind": "word",
+      "wording": "Ratio to fraction: cats at a shelter",
+      "context": "cats-and-dogs",
+      "params": {
+        "c": 9,
+        "d": 5
+      },
+      "stem": "At a shelter the ratio of cats to dogs is 9 : 5.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What fraction of the animals are cats? Type the fraction only, like 5/8.",
+          "why": {
+            "RATIO-8.02/s1": "You added 9 + 5 = 14 parts in the whole.",
+            "RATIO-8.02/s2": "You put 9 parts over the whole of 14 parts.",
+            "RATIO-8.02/s4": "You checked 9 and 14 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 14
+            },
+            "display": "9/14",
+            "display_sup": "9/14"
+          },
+          "accepted": [
+            "9/14"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 5
+              },
+              "display": "9/5",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 14
+              },
+              "display": "5/14",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 9
+              },
+              "display": "5/9",
+              "mistakeId": "RATIO-8.02/m3",
+              "reveals": [
+                "ROOT-add-whole-numbers"
+              ],
+              "failingStep": "RATIO-8.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.02/q05",
+      "nodeId": "RATIO-8.02",
+      "band": "standard",
+      "templateId": "RATIO-8.02/t-std-paint",
+      "kind": "word",
+      "wording": "Fraction to ratio: a paint mix",
+      "context": "paint-mix",
+      "params": {
+        "g": 9,
+        "w": 20
+      },
+      "stem": "A tin of paint is 9/20 white and the rest is blue.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write white : blue as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.02/s3": "You took 20 − 9 = 11 for the rest, so the ratio was 9 : 11.",
+            "RATIO-8.02/s4": "You checked 9 and 11 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 9,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 11,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "9 and 11",
+            "display_sup": "9 and 11"
+          },
+          "accepted": [
+            [
+              "9",
+              "9.0",
+              "+9",
+              "9.00"
+            ],
+            [
+              "11",
+              "11.0",
+              "+11",
+              "11.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 20,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "9 and 20",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 11,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "11 and 9",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 20,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "20 and 9",
+              "mistakeId": "RATIO-8.02/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.02/q06",
+      "nodeId": "RATIO-8.02",
+      "band": "standard",
+      "templateId": "RATIO-8.02/t-std-glasses",
+      "kind": "word",
+      "wording": "Fraction to ratio: learners with glasses",
+      "context": "learners-with-glasses",
+      "params": {
+        "g": 7,
+        "w": 16
+      },
+      "stem": "7/16 of the learners in a class wear glasses and the rest do not.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write glasses : no glasses as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.02/s3": "You took 16 − 7 = 9 for the rest, so the ratio was 7 : 9.",
+            "RATIO-8.02/s4": "You checked 7 and 9 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 9,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "7 and 9",
+            "display_sup": "7 and 9"
+          },
+          "accepted": [
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ],
+            [
+              "9",
+              "9.0",
+              "+9",
+              "9.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 16,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "7 and 16",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "9 and 7",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 16,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "16 and 7",
+              "mistakeId": "RATIO-8.02/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.02/q07",
+      "nodeId": "RATIO-8.02",
+      "band": "standard",
+      "templateId": "RATIO-8.02/t-std-three",
+      "kind": "word",
+      "wording": "Three-part ratio to fraction",
+      "context": "ribbon-in-three-colours",
+      "params": {
+        "rs": [
+          2,
+          4,
+          5
+        ]
+      },
+      "stem": "A ribbon is cut into red, blue and green parts in the ratio 2 : 4 : 5.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 5/8.",
+          "why": {
+            "RATIO-8.02/s1": "You added 2 + 4 + 5 = 11 parts in the whole.",
+            "RATIO-8.02/s2": "You put 5 parts over the whole of 11 parts.",
+            "RATIO-8.02/s4": "You checked 5 and 11 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 11
+            },
+            "display": "5/11",
+            "display_sup": "5/11"
+          },
+          "accepted": [
+            "5/11"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 6
+              },
+              "display": "5/6",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 11
+              },
+              "display": "2/11",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 2
+              },
+              "display": "5/2",
+              "mistakeId": "RATIO-8.02/m3",
+              "reveals": [
+                "ROOT-add-whole-numbers"
+              ],
+              "failingStep": "RATIO-8.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.02/q08",
+      "nodeId": "RATIO-8.02",
+      "band": "standard",
+      "templateId": "RATIO-8.02/t-std-club",
+      "kind": "word",
+      "wording": "Ratio to fraction: club members",
+      "context": "club-members",
+      "params": {
+        "b": 7,
+        "g": 12
+      },
+      "stem": "A club has boys and girls in the ratio 7 : 12.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What fraction of the members are boys? Type the fraction only, like 5/8.",
+          "why": {
+            "RATIO-8.02/s1": "You added 7 + 12 = 19 parts in the whole.",
+            "RATIO-8.02/s2": "You put 7 parts over the whole of 19 parts.",
+            "RATIO-8.02/s4": "You checked 7 and 19 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 19
+            },
+            "display": "7/19",
+            "display_sup": "7/19"
+          },
+          "accepted": [
+            "7/19"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 12
+              },
+              "display": "7/12",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 19
+              },
+              "display": "12/19",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 7
+              },
+              "display": "12/7",
+              "mistakeId": "RATIO-8.02/m3",
+              "reveals": [
+                "ROOT-add-whole-numbers"
+              ],
+              "failingStep": "RATIO-8.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.02/q09",
+      "nodeId": "RATIO-8.02",
+      "band": "standard",
+      "templateId": "RATIO-8.02/t-std-juice",
+      "kind": "word",
+      "wording": "Fraction to ratio: juice and water",
+      "context": "jug-of-mango-juice",
+      "params": {
+        "g": 1,
+        "w": 24,
+        "who": "Anna"
+      },
+      "stem": "Anna makes a drink that is 1/24 mango juice and the rest water.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write water : mango juice as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.02/s3": "You took 24 − 1 = 23 for the rest and put it first: 23 : 1.",
+            "RATIO-8.02/s4": "You checked 23 and 1 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 23,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "23 and 1",
+            "display_sup": "23 and 1"
+          },
+          "accepted": [
+            [
+              "23",
+              "23.0",
+              "+23",
+              "23.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 23,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "1 and 23",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 23,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 24,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "23 and 24",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 24,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 23,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "24 and 23",
+              "mistakeId": "RATIO-8.02/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.02/q10",
+      "nodeId": "RATIO-8.02",
+      "band": "exam",
+      "templateId": "RATIO-8.02/t-exam-paint",
+      "kind": "word",
+      "wording": "Exam: white and blue paint",
+      "context": "paint-in-a-tin",
+      "params": {
+        "g": 11,
+        "w": 12
+      },
+      "stem": "Paint is mixed so that 11/12 of it is white and the rest is blue.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What fraction of the paint is blue? Type the fraction only, like 5/8.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.02/s1": "You added the parts of the tin, 11 + 1 = 12.",
+            "RATIO-8.02/s3": "You took blue as 12 − 11 = 1 out of the 12 parts.",
+            "RATIO-8.02/s4": "You checked 1 and 12 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 12
+            },
+            "display": "1/12",
+            "display_sup": "1/12"
+          },
+          "accepted": [
+            "1/12"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 12
+              },
+              "display": "11/12",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-8.02/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write white : blue as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.02/s3": "You took 12 − 11 = 1 for the rest, so the ratio was 11 : 1.",
+            "RATIO-8.02/s4": "You checked 11 and 1 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 11,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "11 and 1",
+            "display_sup": "11 and 1"
+          },
+          "accepted": [
+            [
+              "11",
+              "11.0",
+              "+11",
+              "11.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 11,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 12,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "11 and 12",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 11,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "1 and 11",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 12,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 11,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "12 and 11",
+              "mistakeId": "RATIO-8.02/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "RATIO-8.02/q11",
+      "nodeId": "RATIO-8.02",
+      "band": "exam",
+      "templateId": "RATIO-8.02/t-exam-class",
+      "kind": "word",
+      "wording": "Exam: fraction of a class from a ratio",
+      "context": "boys-and-girls-in-a-class",
+      "params": {
+        "a": 5,
+        "b": 2
+      },
+      "stem": "In a class the ratio of boys to girls is 5 : 2.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What fraction of the class are girls? Type the fraction only, like 5/8.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.02/s1": "You added 5 + 2 = 7 parts in the whole.",
+            "RATIO-8.02/s2": "You put 2 parts over the whole of 7 parts.",
+            "RATIO-8.02/s4": "You checked 2 and 7 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 7
+            },
+            "display": "2/7",
+            "display_sup": "2/7"
+          },
+          "accepted": [
+            "2/7"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "2/5",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 7
+              },
+              "display": "5/7",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 2
+              },
+              "display": "5/2",
+              "mistakeId": "RATIO-8.02/m3",
+              "reveals": [
+                "ROOT-add-whole-numbers"
+              ],
+              "failingStep": "RATIO-8.02/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "What fraction of the class are boys? Type the fraction only, like 5/8.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.02/s1": "You added 5 + 2 = 7 parts in the whole.",
+            "RATIO-8.02/s2": "You put 5 parts over the whole of 7 parts.",
+            "RATIO-8.02/s4": "You checked 5 and 7 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 7
+            },
+            "display": "5/7",
+            "display_sup": "5/7"
+          },
+          "accepted": [
+            "5/7"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 2
+              },
+              "display": "5/2",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 7
+              },
+              "display": "2/7",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "2/5",
+              "mistakeId": "RATIO-8.02/m3",
+              "reveals": [
+                "ROOT-add-whole-numbers"
+              ],
+              "failingStep": "RATIO-8.02/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    },
+    {
+      "id": "RATIO-8.02/q12",
+      "nodeId": "RATIO-8.02",
+      "band": "exam",
+      "templateId": "RATIO-8.02/t-exam-farm",
+      "kind": "word",
+      "wording": "Exam: a fraction of a farm, both orders",
+      "context": "farm-in-two-crops",
+      "params": {
+        "g": 18,
+        "w": 20,
+        "who": "James"
+      },
+      "stem": "James has a farm where 18/20 of the land grows maize and the rest grows beans.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write maize : beans as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.02/s3": "You took 20 − 18 = 2 for the rest, so the ratio was 18 : 2.",
+            "RATIO-8.02/s4": "You divided 18 and 2 by 2 to get 9 : 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 9,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "9 and 1",
+            "display_sup": "9 and 1"
+          },
+          "accepted": [
+            [
+              "9",
+              "9.0",
+              "+9",
+              "9.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 10,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "9 and 10",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "1 and 9",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 10,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "10 and 9",
+              "mistakeId": "RATIO-8.02/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Now write beans : maize in its simplest form. Type the two numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.02/s3": "You took 20 − 18 = 2 for the rest and put it first: 2 : 18.",
+            "RATIO-8.02/s4": "You divided 2 and 18 by 2 to get 1 : 9."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 9,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "1 and 9",
+            "display_sup": "1 and 9"
+          },
+          "accepted": [
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ],
+            [
+              "9",
+              "9.0",
+              "+9",
+              "9.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "9 and 1",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 10,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "1 and 10",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 10,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "10 and 1",
+              "mistakeId": "RATIO-8.02/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "RATIO-8.02/q13",
+      "nodeId": "RATIO-8.02",
+      "band": "exam",
+      "templateId": "RATIO-8.02/t-exam-marbles",
+      "kind": "word",
+      "wording": "Exam: three colours of marbles",
+      "context": "bag-of-marbles",
+      "params": {
+        "rs": [
+          2,
+          4,
+          5
+        ]
+      },
+      "stem": "A bag holds red, yellow and blue marbles in the ratio 2 : 4 : 5.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 5/8.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.02/s1": "You added 2 + 4 + 5 = 11 parts in the whole.",
+            "RATIO-8.02/s2": "You put 2 parts over the whole of 11 parts.",
+            "RATIO-8.02/s4": "You checked 2 and 11 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 11
+            },
+            "display": "2/11",
+            "display_sup": "2/11"
+          },
+          "accepted": [
+            "2/11"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 9
+              },
+              "display": "2/9",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 11
+              },
+              "display": "4/11",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "RATIO-8.02/m3",
+              "reveals": [
+                "ROOT-add-whole-numbers"
+              ],
+              "failingStep": "RATIO-8.02/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 5/8.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.02/s1": "You added 2 + 4 + 5 = 11 parts in the whole.",
+            "RATIO-8.02/s2": "You took 9 parts that are left over the whole of 11 parts.",
+            "RATIO-8.02/s4": "You checked 9 and 11 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 11
+            },
+            "display": "9/11",
+            "display_sup": "9/11"
+          },
+          "accepted": [
+            "9/11"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 11
+              },
+              "display": "2/11",
+              "mistakeId": "RATIO-8.02/m2",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 9
+              },
+              "display": "11/9",
+              "mistakeId": "RATIO-8.02/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 9
+              },
+              "display": "2/9",
+              "mistakeId": "RATIO-8.02/m1",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

@@ -177,7 +177,7 @@ export default {
           wording: 'Write using indices',
           context: 'message',
           parts: [{
-            prompt: `A message is sent to ${b} people. Each of them sends it on to ${b} new people, and so on. After ${k} rounds the number of people reached is ${chain(b, k)}. Write this using indices.`,
+            prompt: `Imagine a message is sent to ${b} people. Each of them sends it on to ${b} new people, and so on. After ${k} rounds the number of people reached is ${chain(b, k)}. Write this using indices.`,
             answer: primes({ [b]: k }), check: primes({ [b]: countOf(repeat(b, k), b) }), why: whyOne(b, k),
             distractors: powerWrongs(b, k),
           }],
@@ -268,7 +268,7 @@ export default {
           wording: 'Find the number',
           context: 'robots',
           parts: [{
-            prompt: `Every minute each robot builds ${b - 1} new ${b === 2 ? 'robot' : 'robots'}, so the number of robots is multiplied by ${b} each minute. After ${k} minutes the number of robots is ${chain(b, k)}. How many robots is that?`,
+            prompt: `Imagine every minute each robot builds ${b - 1} new ${b === 2 ? 'robot' : 'robots'}, so the number of robots is multiplied by ${b} each minute. After ${k} minutes the number of robots is ${chain(b, k)}. How many robots is that?`,
             answer, check: rat(multiply(repeat(b, k))), why: whyValue(b, k),
             distractors: valueWrongs(b, k),
           }],
@@ -349,6 +349,6 @@ export default {
       },
     },
     growth('t-exam-viral-word', 'Write using indices, then extend', 'viral-video',
-      (b, k) => `A video is watched by ${b} people on day 1. Each day the number of people watching is multiplied by ${b}. The number on day ${k} is ${chain(b, k)}.`, [3, 4, 5], [2, 3, 4]),
+      (b, k) => `Imagine a video is watched by ${b} people on day 1. Each day the number of people watching is multiplied by ${b}. The number on day ${k} is ${chain(b, k)}.`, [3, 4, 5], [2, 3, 4]),
   ],
 };

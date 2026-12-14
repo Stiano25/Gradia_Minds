@@ -1,0 +1,2707 @@
+{
+  "nodeId": "RATIO-8.03",
+  "seed": 2523838420,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "RATIO-8.03/s1",
+    "RATIO-8.03/s2",
+    "RATIO-8.03/s3",
+    "RATIO-8.03/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "RATIO-8.03/m1",
+      "did": "compared the numbers on their own instead of the size of the ratios",
+      "step": "RATIO-8.03/s2",
+      "reveals": [
+        "FRAC-7.01"
+      ],
+      "feedback": "Bigger numbers do not make a bigger ratio. Give both ratios the same bottom number, then compare the tops."
+    },
+    {
+      "id": "RATIO-8.03/m2",
+      "did": "ordered by the second numbers only",
+      "step": "RATIO-8.03/s2",
+      "reveals": [
+        "FRAC-7.01"
+      ],
+      "feedback": "A bigger bottom number makes the fraction smaller. Same bottom first, then compare the tops."
+    },
+    {
+      "id": "RATIO-8.03/m3",
+      "did": "found the right order but started from the wrong end",
+      "step": "RATIO-8.03/s4",
+      "reveals": [
+        "RATIO-8.03"
+      ],
+      "feedback": "The question asks for one end of the order. Read again which end it asks for."
+    },
+    {
+      "id": "RATIO-8.03/m4",
+      "did": "wrote one ratio upside down",
+      "step": "RATIO-8.03/s1",
+      "reveals": [
+        "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+      ],
+      "feedback": "Every ratio must be written the same way round: first part over second part."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RATIO-8.03/q01",
+      "nodeId": "RATIO-8.03",
+      "band": "easy",
+      "templateId": "RATIO-8.03/t-easy-pair",
+      "kind": "plain",
+      "wording": "Which ratio is bigger?",
+      "context": null,
+      "params": {
+        "rs": [
+          [
+            3,
+            5
+          ],
+          [
+            6,
+            5
+          ]
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which ratio is bigger, 3 : 5 or 6 : 5? Type the two numbers of the bigger ratio, one in each box.",
+          "why": {
+            "RATIO-8.03/s1": "You wrote 3 : 5 as 3/5 and 6 : 5 as 6/5.",
+            "RATIO-8.03/s2": "You put both ratios over 5, which gave 3, 6.",
+            "RATIO-8.03/s3": "You compared the tops, so 6 : 5 is the bigger ratio."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 6,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "6 and 5",
+            "display_sup": "6 and 5"
+          },
+          "accepted": [
+            [
+              "6",
+              "6.0",
+              "+6",
+              "6.00"
+            ],
+            [
+              "5",
+              "5.0",
+              "+5",
+              "5.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "3 and 5",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "5 and 6",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "5 and 3",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.03/q02",
+      "nodeId": "RATIO-8.03",
+      "band": "easy",
+      "templateId": "RATIO-8.03/t-easy-mix",
+      "kind": "word",
+      "wording": "Which paint mix is whiter?",
+      "context": "two-paint-mixes",
+      "params": {
+        "rs": [
+          [
+            7,
+            2
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "who": [
+          "Mary",
+          "Joseph"
+        ]
+      },
+      "stem": "Mary mixes white and blue paint in the ratio 7 : 2. Joseph mixes them in the ratio 2 : 5.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which mix has more white for its blue? Type the two numbers of that mix's white : blue ratio, one in each box.",
+          "why": {
+            "RATIO-8.03/s1": "You wrote 7 : 2 as 7/2 and 2 : 5 as 2/5.",
+            "RATIO-8.03/s2": "You put both ratios over 10, which gave 35, 4.",
+            "RATIO-8.03/s3": "You compared the tops, so 7 : 2 is the bigger ratio."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "7 and 2",
+            "display_sup": "7 and 2"
+          },
+          "accepted": [
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ],
+            [
+              "2",
+              "2.0",
+              "+2",
+              "2.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 5",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 7",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "5 and 2",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.03/q03",
+      "nodeId": "RATIO-8.03",
+      "band": "easy",
+      "templateId": "RATIO-8.03/t-easy-wins",
+      "kind": "word",
+      "wording": "Which team wins more often?",
+      "context": "two-teams-win-rates",
+      "params": {
+        "rs": [
+          [
+            1,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "who": [
+          "Daniel",
+          "Faith"
+        ]
+      },
+      "stem": "Daniel's team wins 1 of every 8 matches. Faith's team wins 5 of every 8 matches.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which team wins more often? Type the two numbers of that team's wins : matches ratio, one in each box.",
+          "why": {
+            "RATIO-8.03/s1": "You wrote 1 : 8 as 1/8 and 5 : 8 as 5/8.",
+            "RATIO-8.03/s2": "You put both ratios over 8, which gave 1, 5.",
+            "RATIO-8.03/s3": "You compared the tops, so 5 : 8 is the bigger ratio."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 8,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "5 and 8",
+            "display_sup": "5 and 8"
+          },
+          "accepted": [
+            [
+              "5",
+              "5.0",
+              "+5",
+              "5.00"
+            ],
+            [
+              "8",
+              "8.0",
+              "+8",
+              "8.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "1 and 8",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "8 and 5",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "8 and 1",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.03/q04",
+      "nodeId": "RATIO-8.03",
+      "band": "easy",
+      "templateId": "RATIO-8.03/t-easy-small",
+      "kind": "plain",
+      "wording": "Which ratio is smaller?",
+      "context": null,
+      "params": {
+        "rs": [
+          [
+            7,
+            6
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which ratio is smaller, 7 : 6 or 2 : 1? Type the two numbers of the smaller ratio, one in each box.",
+          "why": {
+            "RATIO-8.03/s1": "You wrote 7 : 6 as 7/6 and 2 : 1 as 2/1.",
+            "RATIO-8.03/s2": "You put both ratios over 6, which gave 7, 12.",
+            "RATIO-8.03/s3": "You compared the tops, so 7 : 6 is the smaller ratio."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 6,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "7 and 6",
+            "display_sup": "7 and 6"
+          },
+          "accepted": [
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ],
+            [
+              "6",
+              "6.0",
+              "+6",
+              "6.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 1",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "6 and 7",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "1 and 2",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.03/q05",
+      "nodeId": "RATIO-8.03",
+      "band": "standard",
+      "templateId": "RATIO-8.03/t-std-order",
+      "kind": "plain",
+      "wording": "Order three ratios, smallest first",
+      "context": null,
+      "params": {
+        "rs": [
+          [
+            9,
+            8
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the ratios 9 : 8, 8 : 3, 5 : 6 in order, smallest first. Type the six numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.03/s1": "You wrote all three ratios the same way round, first part over second part.",
+            "RATIO-8.03/s2": "You put all three over 24, which gave 20, 27, 64.",
+            "RATIO-8.03/s3": "You compared the tops 20, 27, 64.",
+            "RATIO-8.03/s4": "You wrote the original ratios smallest first, as the question asked."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 6,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 9,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 8,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 8,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "5 and 6 and 9 and 8 and 8 and 3",
+            "display_sup": "5 and 6 and 9 and 8 and 8 and 3"
+          },
+          "accepted": [
+            [
+              "5",
+              "5.0",
+              "+5",
+              "5.00"
+            ],
+            [
+              "6",
+              "6.0",
+              "+6",
+              "6.00"
+            ],
+            [
+              "9",
+              "9.0",
+              "+9",
+              "9.00"
+            ],
+            [
+              "8",
+              "8.0",
+              "+8",
+              "8.00"
+            ],
+            [
+              "8",
+              "8.0",
+              "+8",
+              "8.00"
+            ],
+            [
+              "3",
+              "3.0",
+              "+3",
+              "3.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "5 and 6 and 8 and 3 and 9 and 8",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "8 and 3 and 5 and 6 and 9 and 8",
+              "mistakeId": "RATIO-8.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "8 and 3 and 9 and 8 and 5 and 6",
+              "mistakeId": "RATIO-8.03/m3",
+              "reveals": [
+                "RATIO-8.03"
+              ],
+              "failingStep": "RATIO-8.03/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.03/q06",
+      "nodeId": "RATIO-8.03",
+      "band": "standard",
+      "templateId": "RATIO-8.03/t-std-order-desc",
+      "kind": "plain",
+      "wording": "Order three ratios, biggest first",
+      "context": null,
+      "params": {
+        "rs": [
+          [
+            6,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Arrange the ratios 6 : 1, 2 : 1, 5 : 6 in order, starting with the biggest. Type the six numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.03/s1": "You wrote all three ratios the same way round, first part over second part.",
+            "RATIO-8.03/s2": "You put all three over 6, which gave 36, 12, 5.",
+            "RATIO-8.03/s3": "You compared the tops 36, 12, 5.",
+            "RATIO-8.03/s4": "You wrote the original ratios biggest first, as the question asked."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 6,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 6,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "6 and 1 and 2 and 1 and 5 and 6",
+            "display_sup": "6 and 1 and 2 and 1 and 5 and 6"
+          },
+          "accepted": [
+            [
+              "6",
+              "6.0",
+              "+6",
+              "6.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ],
+            [
+              "2",
+              "2.0",
+              "+2",
+              "2.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ],
+            [
+              "5",
+              "5.0",
+              "+5",
+              "5.00"
+            ],
+            [
+              "6",
+              "6.0",
+              "+6",
+              "6.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "6 and 1 and 5 and 6 and 2 and 1",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "5 and 6 and 6 and 1 and 2 and 1",
+              "mistakeId": "RATIO-8.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "5 and 6 and 2 and 1 and 6 and 1",
+              "mistakeId": "RATIO-8.03/m3",
+              "reveals": [
+                "RATIO-8.03"
+              ],
+              "failingStep": "RATIO-8.03/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.03/q07",
+      "nodeId": "RATIO-8.03",
+      "band": "standard",
+      "templateId": "RATIO-8.03/t-std-strong",
+      "kind": "word",
+      "wording": "Which drink is stronger?",
+      "context": "two-squash-jugs",
+      "params": {
+        "rs": [
+          [
+            12,
+            11
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "who": [
+          "Grace",
+          "David"
+        ]
+      },
+      "stem": "Grace mixes squash and water in the ratio 12 : 11. David mixes squash and water in the ratio 2 : 1.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Whose drink has more squash for its water? Type the two numbers of that squash : water ratio, one in each box.",
+          "why": {
+            "RATIO-8.03/s1": "You wrote 12 : 11 as 12/11 and 2 : 1 as 2/1.",
+            "RATIO-8.03/s2": "You put both ratios over 11, which gave 12, 22.",
+            "RATIO-8.03/s3": "You compared the tops, so 2 : 1 is the bigger ratio."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "2 and 1",
+            "display_sup": "2 and 1"
+          },
+          "accepted": [
+            [
+              "2",
+              "2.0",
+              "+2",
+              "2.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 12,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 11,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "12 and 11",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "1 and 2",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 11,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 12,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "11 and 12",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.03/q08",
+      "nodeId": "RATIO-8.03",
+      "band": "standard",
+      "templateId": "RATIO-8.03/t-std-smaller",
+      "kind": "plain",
+      "wording": "Which ratio is smaller?",
+      "context": null,
+      "params": {
+        "rs": [
+          [
+            1,
+            12
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which ratio is smaller, 1 : 12 or 2 : 5? Type the two numbers of the smaller ratio, one in each box.",
+          "why": {
+            "RATIO-8.03/s1": "You wrote 1 : 12 as 1/12 and 2 : 5 as 2/5.",
+            "RATIO-8.03/s2": "You put both ratios over 60, which gave 5, 24.",
+            "RATIO-8.03/s3": "You compared the tops, so 1 : 12 is the smaller ratio."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 12,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "1 and 12",
+            "display_sup": "1 and 12"
+          },
+          "accepted": [
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ],
+            [
+              "12",
+              "12.0",
+              "+12",
+              "12.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 5",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 12,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "12 and 1",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "5 and 2",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.03/q09",
+      "nodeId": "RATIO-8.03",
+      "band": "standard",
+      "templateId": "RATIO-8.03/t-std-same-first",
+      "kind": "plain",
+      "wording": "Same first number: which is greater?",
+      "context": null,
+      "params": {
+        "rs": [
+          [
+            4,
+            9
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Both ratios start with 4. Which is greater, 4 : 9 or 4 : 5? Type the two numbers of the bigger ratio, one in each box.",
+          "why": {
+            "RATIO-8.03/s1": "You wrote 4 : 9 as 4/9 and 4 : 5 as 4/5.",
+            "RATIO-8.03/s2": "You put both ratios over 45, which gave 20, 36.",
+            "RATIO-8.03/s3": "You compared the tops, so 4 : 5 is the bigger ratio."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "4 and 5",
+            "display_sup": "4 and 5"
+          },
+          "accepted": [
+            [
+              "4",
+              "4.0",
+              "+4",
+              "4.00"
+            ],
+            [
+              "5",
+              "5.0",
+              "+5",
+              "5.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "4 and 9",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "5 and 4",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "9 and 4",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.03/q10",
+      "nodeId": "RATIO-8.03",
+      "band": "exam",
+      "templateId": "RATIO-8.03/t-exam-paint",
+      "kind": "word",
+      "wording": "Exam: two paint mixes, compare and order",
+      "context": "paint-and-thinner",
+      "params": {
+        "rs": [
+          [
+            7,
+            8
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "who": [
+          "James",
+          "Anna"
+        ]
+      },
+      "stem": "James mixes 7 litres of paint with 8 litres of thinner. Anna mixes 4 litres of paint with 3 litres of thinner.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Whose mix has more paint for its thinner? Type the two numbers of that paint : thinner ratio, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.03/s1": "You wrote 7 : 8 as 7/8 and 4 : 3 as 4/3.",
+            "RATIO-8.03/s2": "You put both ratios over 24, which gave 21, 32.",
+            "RATIO-8.03/s3": "You compared the tops, so 4 : 3 is the bigger ratio."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "4 and 3",
+            "display_sup": "4 and 3"
+          },
+          "accepted": [
+            [
+              "4",
+              "4.0",
+              "+4",
+              "4.00"
+            ],
+            [
+              "3",
+              "3.0",
+              "+3",
+              "3.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "7 and 8",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "3 and 4",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "8 and 7",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the two ratios in order, smallest first. Type the four numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.03/s1": "You wrote both ratios the same way round, first part over second part.",
+            "RATIO-8.03/s2": "You put both over 24, which gave 21, 32.",
+            "RATIO-8.03/s3": "You compared the tops 21, 32.",
+            "RATIO-8.03/s4": "You wrote the original ratios smallest first, as the question asked."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 8,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "7 and 8 and 4 and 3",
+            "display_sup": "7 and 8 and 4 and 3"
+          },
+          "accepted": [
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ],
+            [
+              "8",
+              "8.0",
+              "+8",
+              "8.00"
+            ],
+            [
+              "4",
+              "4.0",
+              "+4",
+              "4.00"
+            ],
+            [
+              "3",
+              "3.0",
+              "+3",
+              "3.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "4 and 3 and 7 and 8",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "8 and 7 and 4 and 3",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "RATIO-8.03/q11",
+      "nodeId": "RATIO-8.03",
+      "band": "exam",
+      "templateId": "RATIO-8.03/t-exam-class",
+      "kind": "word",
+      "wording": "Exam: two classes, compare boys to girls",
+      "context": "boys-girls-two-classes",
+      "params": {
+        "rs": [
+          [
+            8,
+            7
+          ],
+          [
+            7,
+            2
+          ]
+        ],
+        "who": [
+          "John",
+          "David"
+        ]
+      },
+      "stem": "In John's class the ratio of boys to girls is 8 : 7. In David's class it is 7 : 2.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, one in each box.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.03/s1": "You wrote 8 : 7 as 8/7 and 7 : 2 as 7/2.",
+            "RATIO-8.03/s2": "You put both ratios over 14, which gave 16, 49.",
+            "RATIO-8.03/s3": "You compared the tops, so 7 : 2 is the bigger ratio."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "7 and 2",
+            "display_sup": "7 and 2"
+          },
+          "accepted": [
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ],
+            [
+              "2",
+              "2.0",
+              "+2",
+              "2.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "8 and 7",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 7",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "7 and 8",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the two ratios in order, biggest first. Type the four numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.03/s1": "You wrote both ratios the same way round, first part over second part.",
+            "RATIO-8.03/s2": "You put both over 14, which gave 49, 16.",
+            "RATIO-8.03/s3": "You compared the tops 49, 16.",
+            "RATIO-8.03/s4": "You wrote the original ratios biggest first, as the question asked."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 8,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "7 and 2 and 8 and 7",
+            "display_sup": "7 and 2 and 8 and 7"
+          },
+          "accepted": [
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ],
+            [
+              "2",
+              "2.0",
+              "+2",
+              "2.00"
+            ],
+            [
+              "8",
+              "8.0",
+              "+8",
+              "8.00"
+            ],
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "8 and 7 and 7 and 2",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 7 and 8 and 7",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "RATIO-8.03/q12",
+      "nodeId": "RATIO-8.03",
+      "band": "exam",
+      "templateId": "RATIO-8.03/t-exam-squash",
+      "kind": "word",
+      "wording": "Exam: three squash mixes, order and compare",
+      "context": "three-squash-jugs",
+      "params": {
+        "rs": [
+          [
+            7,
+            2
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            7,
+            10
+          ]
+        ]
+      },
+      "stem": "Three jugs of squash are mixed squash : water in the ratios 7 : 2, 2 : 5, 7 : 10.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the three ratios in order, smallest first. Type the six numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.03/s1": "You wrote all three ratios the same way round, first part over second part.",
+            "RATIO-8.03/s2": "You put all three over 10, which gave 4, 7, 35.",
+            "RATIO-8.03/s3": "You compared the tops 4, 7, 35.",
+            "RATIO-8.03/s4": "You wrote the original ratios smallest first, as the question asked."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 10,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "2 and 5 and 7 and 10 and 7 and 2",
+            "display_sup": "2 and 5 and 7 and 10 and 7 and 2"
+          },
+          "accepted": [
+            [
+              "2",
+              "2.0",
+              "+2",
+              "2.00"
+            ],
+            [
+              "5",
+              "5.0",
+              "+5",
+              "5.00"
+            ],
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ],
+            [
+              "10",
+              "10.0",
+              "+10",
+              "10.00"
+            ],
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ],
+            [
+              "2",
+              "2.0",
+              "+2",
+              "2.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 10,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 5 and 7 and 2 and 7 and 10",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 10,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "7 and 2 and 2 and 5 and 7 and 10",
+              "mistakeId": "RATIO-8.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 10,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "7 and 2 and 7 and 10 and 2 and 5",
+              "mistakeId": "RATIO-8.03/m3",
+              "reveals": [
+                "RATIO-8.03"
+              ],
+              "failingStep": "RATIO-8.03/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Which jug is the strongest? Type the two numbers of its squash : water ratio, one in each box.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.03/s1": "You wrote 7 : 2 as 7/2 and 2 : 5 as 2/5 and 7 : 10 as 7/10.",
+            "RATIO-8.03/s2": "You put all three ratios over 10, which gave 35, 4, 7.",
+            "RATIO-8.03/s3": "You compared the tops, so 7 : 2 is the biggest ratio."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "7 and 2",
+            "display_sup": "7 and 2"
+          },
+          "accepted": [
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ],
+            [
+              "2",
+              "2.0",
+              "+2",
+              "2.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 5",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 10,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "7 and 10",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 7",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "RATIO-8.03/q13",
+      "nodeId": "RATIO-8.03",
+      "band": "exam",
+      "templateId": "RATIO-8.03/t-exam-fuel",
+      "kind": "word",
+      "wording": "Exam: two rocket fuel mixes",
+      "context": "rocket-fuel",
+      "params": {
+        "rs": [
+          [
+            6,
+            1
+          ],
+          [
+            2,
+            11
+          ]
+        ]
+      },
+      "stem": "Imagine a rocket fuel mixed oxygen : fuel in the ratio 6 : 1 on one test stand, and 2 : 11 on another.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Which test stand has more oxygen for its fuel? Type the two numbers of that oxygen : fuel ratio, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.03/s1": "You wrote 6 : 1 as 6/1 and 2 : 11 as 2/11.",
+            "RATIO-8.03/s2": "You put both ratios over 11, which gave 66, 2.",
+            "RATIO-8.03/s3": "You compared the tops, so 6 : 1 is the bigger ratio."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 6,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "6 and 1",
+            "display_sup": "6 and 1"
+          },
+          "accepted": [
+            [
+              "6",
+              "6.0",
+              "+6",
+              "6.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 11,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 11",
+              "mistakeId": "RATIO-8.03/m1",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "1 and 6",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 11,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "11 and 2",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the two ratios in order, biggest first. Type the four numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.03/s1": "You wrote both ratios the same way round, first part over second part.",
+            "RATIO-8.03/s2": "You put both over 11, which gave 66, 2.",
+            "RATIO-8.03/s3": "You compared the tops 66, 2.",
+            "RATIO-8.03/s4": "You wrote the original ratios biggest first, as the question asked."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 6,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 11,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "6 and 1 and 2 and 11",
+            "display_sup": "6 and 1 and 2 and 11"
+          },
+          "accepted": [
+            [
+              "6",
+              "6.0",
+              "+6",
+              "6.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ],
+            [
+              "2",
+              "2.0",
+              "+2",
+              "2.00"
+            ],
+            [
+              "11",
+              "11.0",
+              "+11",
+              "11.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 11,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 11 and 6 and 1",
+              "mistakeId": "RATIO-8.03/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "RATIO-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 11,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "1 and 6 and 2 and 11",
+              "mistakeId": "RATIO-8.03/m4",
+              "reveals": [
+                "ROOT-fractions-write-one-number-as-a-fraction-of-another"
+              ],
+              "failingStep": "RATIO-8.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

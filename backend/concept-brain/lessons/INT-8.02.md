@@ -3,12 +3,12 @@ Family: Integers (INT) · Level 8.02 · Hard prerequisites: INT-8.01 (identify i
 **Why this node:** the number line makes negatives into places you can see. The famous wrong answer is thinking −8 is bigger than −2 because 8 is bigger than 2. It feeds adding and subtracting on the line (8.03, 8.04) and the axes of graphs.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| INT-8.02/s1 | Draw the line: mark 0, positives to the right, negatives to the left, equal gaps | ROOT-whole-number-line |
-| INT-8.02/s2 | Place each number by its distance from 0, on its own side | INT-8.01 |
-| INT-8.02/s3 | Read left to right: further left means smaller | stay (INT-8.02) |
-| INT-8.02/s4 | Write the answer in the order asked (smallest first, or largest first, or with < and >) | stay (INT-8.02) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| INT-8.02/s1 | Draw the line: mark 0, positives to the right, negatives to the left, equal gaps | ROOT-whole-number-line | You drew the line with zero in the middle and negatives left. |
+| INT-8.02/s2 | Place each number by its distance from 0, on its own side | INT-8.01 | You placed each number its own distance from zero. |
+| INT-8.02/s3 | Read left to right: further left means smaller | stay (INT-8.02) | You read left to right, so further left was smaller. |
+| INT-8.02/s4 | Write the answer in the order asked (smallest first, or largest first, or with < and >) | stay (INT-8.02) | You wrote the numbers in the order the question asked. |
 
 ## I do
 **Example A (plain): Put −3, 2, −1, 0 in order, smallest first.**

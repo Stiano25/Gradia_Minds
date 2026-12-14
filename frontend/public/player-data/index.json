@@ -1,9 +1,51 @@
 [
   {
+    "nodeId": "DEC-7.01",
+    "title": "Place value and total value of decimals",
+    "prereqNodeId": "ROOT-decimals-to-hundredths",
+    "prereqTitle": "decimals to hundredths"
+  },
+  {
+    "nodeId": "DEC-7.02",
+    "title": "Multiply a decimal by a whole number",
+    "prereqNodeId": "DEC-7.01",
+    "prereqTitle": "Place value and total value of decimals"
+  },
+  {
     "nodeId": "DEC-7.03",
     "title": "Multiply a decimal by a decimal",
     "prereqNodeId": "DEC-7.02",
     "prereqTitle": "Multiply a decimal by a whole number"
+  },
+  {
+    "nodeId": "DEC-7.04",
+    "title": "Divide a decimal by a whole number",
+    "prereqNodeId": "DEC-7.01",
+    "prereqTitle": "Place value and total value of decimals"
+  },
+  {
+    "nodeId": "DEC-7.05",
+    "title": "Divide a decimal by a decimal",
+    "prereqNodeId": "DEC-7.04",
+    "prereqTitle": "Divide a decimal by a whole number"
+  },
+  {
+    "nodeId": "DEC-8.01",
+    "title": "Change a fraction to a terminating decimal",
+    "prereqNodeId": "DEC-7.04",
+    "prereqTitle": "Divide a decimal by a whole number"
+  },
+  {
+    "nodeId": "DEC-8.02",
+    "title": "Change a fraction to a recurring decimal",
+    "prereqNodeId": "DEC-8.01",
+    "prereqTitle": "Change a fraction to a terminating decimal"
+  },
+  {
+    "nodeId": "DEC-8.03",
+    "title": "Change a recurring decimal to a fraction",
+    "prereqNodeId": "DEC-8.02",
+    "prereqTitle": "Change a fraction to a recurring decimal"
   },
   {
     "nodeId": "DEC-8.04",
@@ -18,10 +60,94 @@
     "prereqTitle": "Round to a given number of decimal places"
   },
   {
+    "nodeId": "DEC-8.06",
+    "title": "Write numbers in standard form",
+    "prereqNodeId": "DEC-R.01",
+    "prereqTitle": "multiply and divide by 10, 100, 1000"
+  },
+  {
+    "nodeId": "DEC-8.07",
+    "title": "Combined operations on decimals",
+    "prereqNodeId": "DEC-7.03",
+    "prereqTitle": "Multiply a decimal by a decimal"
+  },
+  {
+    "nodeId": "DEC-R.01",
+    "title": "multiply and divide by 10, 100, 1000",
+    "prereqNodeId": null,
+    "prereqTitle": null
+  },
+  {
+    "nodeId": "FRAC-7.01",
+    "title": "Compare fractions (unlike denominators)",
+    "prereqNodeId": "ROOT-equivalent-fractions",
+    "prereqTitle": "equivalent fractions"
+  },
+  {
     "nodeId": "FRAC-7.02",
     "title": "Add fractions and mixed numbers",
     "prereqNodeId": "FRAC-7.01",
     "prereqTitle": "Compare fractions (unlike denominators)"
+  },
+  {
+    "nodeId": "FRAC-7.03",
+    "title": "Subtract fractions and mixed numbers",
+    "prereqNodeId": "FRAC-7.02",
+    "prereqTitle": "Add fractions and mixed numbers"
+  },
+  {
+    "nodeId": "FRAC-7.04",
+    "title": "Multiply a fraction by a whole number",
+    "prereqNodeId": "ROOT-fraction-of-a-quantity",
+    "prereqTitle": "fraction of a quantity"
+  },
+  {
+    "nodeId": "FRAC-7.05",
+    "title": "Multiply a fraction by a fraction",
+    "prereqNodeId": "FRAC-7.04",
+    "prereqTitle": "Multiply a fraction by a whole number"
+  },
+  {
+    "nodeId": "FRAC-7.06",
+    "title": "Multiply mixed numbers",
+    "prereqNodeId": "FRAC-7.05",
+    "prereqTitle": "Multiply a fraction by a fraction"
+  },
+  {
+    "nodeId": "FRAC-7.07",
+    "title": "Reciprocal of a fraction",
+    "prereqNodeId": "FRAC-7.05",
+    "prereqTitle": "Multiply a fraction by a fraction"
+  },
+  {
+    "nodeId": "FRAC-7.08",
+    "title": "Divide a fraction by a whole number",
+    "prereqNodeId": "FRAC-7.07",
+    "prereqTitle": "Reciprocal of a fraction"
+  },
+  {
+    "nodeId": "FRAC-7.09",
+    "title": "Divide a whole number by a fraction",
+    "prereqNodeId": "FRAC-7.07",
+    "prereqTitle": "Reciprocal of a fraction"
+  },
+  {
+    "nodeId": "FRAC-7.10",
+    "title": "Divide a fraction by a fraction",
+    "prereqNodeId": "FRAC-7.05",
+    "prereqTitle": "Multiply a fraction by a fraction"
+  },
+  {
+    "nodeId": "FRAC-7.11",
+    "title": "Divide mixed numbers",
+    "prereqNodeId": "FRAC-7.06",
+    "prereqTitle": "Multiply mixed numbers"
+  },
+  {
+    "nodeId": "FRAC-7.12",
+    "title": "Fraction sequences",
+    "prereqNodeId": "FRAC-7.02",
+    "prereqTitle": "Add fractions and mixed numbers"
   },
   {
     "nodeId": "FRAC-8.01",
@@ -34,6 +160,12 @@
     "title": "Combined operations on fractions without brackets (order of operations)",
     "prereqNodeId": "FRAC-7.02",
     "prereqTitle": "Add fractions and mixed numbers"
+  },
+  {
+    "nodeId": "FRAC-8.03",
+    "title": "Combined operations on fractions with brackets and mixed numbers, in real life",
+    "prereqNodeId": "FRAC-7.11",
+    "prereqTitle": "Divide mixed numbers"
   },
   {
     "nodeId": "INT-8.01",
@@ -84,6 +216,48 @@
     "prereqTitle": "Add and subtract integers without a number line"
   },
   {
+    "nodeId": "POW-7.01",
+    "title": "Square a whole number",
+    "prereqNodeId": "ROOT-multiplication-facts",
+    "prereqTitle": "multiplication facts"
+  },
+  {
+    "nodeId": "POW-7.02",
+    "title": "Square a fraction",
+    "prereqNodeId": "FRAC-7.05",
+    "prereqTitle": "Multiply a fraction by a fraction"
+  },
+  {
+    "nodeId": "POW-7.03",
+    "title": "Square a decimal",
+    "prereqNodeId": "DEC-7.03",
+    "prereqTitle": "Multiply a decimal by a decimal"
+  },
+  {
+    "nodeId": "POW-7.04",
+    "title": "Square root of a perfect square (whole)",
+    "prereqNodeId": "POW-7.01",
+    "prereqTitle": "Square a whole number"
+  },
+  {
+    "nodeId": "POW-7.05",
+    "title": "Square root of a fraction or decimal perfect square",
+    "prereqNodeId": "POW-7.02",
+    "prereqTitle": "Square a fraction"
+  },
+  {
+    "nodeId": "POW-8.01",
+    "title": "Squares and square roots from tables",
+    "prereqNodeId": "POW-7.04",
+    "prereqTitle": "Square root of a perfect square (whole)"
+  },
+  {
+    "nodeId": "POW-8.02",
+    "title": "Squares and square roots by calculator",
+    "prereqNodeId": "POW-7.04",
+    "prereqTitle": "Square root of a perfect square (whole)"
+  },
+  {
     "nodeId": "POW-9.01",
     "title": "Cubes",
     "prereqNodeId": "POW-7.01",
@@ -108,10 +282,118 @@
     "prereqTitle": "Write repeated multiplication as a power"
   },
   {
+    "nodeId": "POW-9.05",
+    "title": "Law: divide same base, subtract indices",
+    "prereqNodeId": "POW-9.03",
+    "prereqTitle": "Write repeated multiplication as a power"
+  },
+  {
+    "nodeId": "POW-9.06",
+    "title": "Law: power of a power",
+    "prereqNodeId": "POW-9.04",
+    "prereqTitle": "Law: multiply same base, add indices"
+  },
+  {
+    "nodeId": "POW-9.07",
+    "title": "Zero index (a⁰ = 1)",
+    "prereqNodeId": "POW-9.05",
+    "prereqTitle": "Law: divide same base, subtract indices"
+  },
+  {
+    "nodeId": "POW-9.08",
+    "title": "Negative indices (a⁻ⁿ = 1/aⁿ)",
+    "prereqNodeId": "FRAC-8.01",
+    "prereqTitle": "Reciprocals of whole numbers and mixed numbers; product with reciprocal is 1"
+  },
+  {
+    "nodeId": "POW-9.09",
+    "title": "Fractional indices (a^(1/2), a^(1/3), a^(m/n))",
+    "prereqNodeId": "POW-7.04",
+    "prereqTitle": "Square root of a perfect square (whole)"
+  },
+  {
+    "nodeId": "POW-9.10",
+    "title": "Powers of 10 and common logarithms (log of 10ⁿ)",
+    "prereqNodeId": "POW-9.03",
+    "prereqTitle": "Write repeated multiplication as a power"
+  },
+  {
+    "nodeId": "RATIO-8.01",
+    "title": "Express a ratio in simplest form",
+    "prereqNodeId": "WHL-7.14",
+    "prereqTitle": "GCD by the factor method"
+  },
+  {
+    "nodeId": "RATIO-8.02",
+    "title": "Express a fraction as a ratio and a ratio as a fraction",
+    "prereqNodeId": "RATIO-8.01",
+    "prereqTitle": "Express a ratio in simplest form"
+  },
+  {
+    "nodeId": "RATIO-8.03",
+    "title": "Compare ratios",
+    "prereqNodeId": "FRAC-7.01",
+    "prereqTitle": "Compare fractions (unlike denominators)"
+  },
+  {
+    "nodeId": "RATIO-8.04",
+    "title": "Identify and work out rates (price per kg, km per litre)",
+    "prereqNodeId": "WHL-7.04",
+    "prereqTitle": "Operations on large whole numbers in real life"
+  },
+  {
     "nodeId": "RATIO-8.05",
     "title": "Divide a quantity in a given ratio",
     "prereqNodeId": "FRAC-7.04",
     "prereqTitle": "Multiply a fraction by a whole number"
+  },
+  {
+    "nodeId": "RATIO-8.06",
+    "title": "Increase or decrease a quantity in a given ratio",
+    "prereqNodeId": "RATIO-8.05",
+    "prereqTitle": "Divide a quantity in a given ratio"
+  },
+  {
+    "nodeId": "RATIO-8.07",
+    "title": "Percentage change (increase and decrease)",
+    "prereqNodeId": "RATIO-R.01",
+    "prereqTitle": "basic percentages (e.g. 10% of 350, 25% as a fraction)"
+  },
+  {
+    "nodeId": "RATIO-8.08",
+    "title": "Direct proportion",
+    "prereqNodeId": "RATIO-8.01",
+    "prereqTitle": "Express a ratio in simplest form"
+  },
+  {
+    "nodeId": "RATIO-8.09",
+    "title": "Indirect proportion",
+    "prereqNodeId": "RATIO-8.08",
+    "prereqTitle": "Direct proportion"
+  },
+  {
+    "nodeId": "RATIO-9.01",
+    "title": "Compound proportion by the ratio method",
+    "prereqNodeId": "RATIO-8.08",
+    "prereqTitle": "Direct proportion"
+  },
+  {
+    "nodeId": "RATIO-9.02",
+    "title": "Rate of work: workers, time and job size",
+    "prereqNodeId": "RATIO-8.09",
+    "prereqTitle": "Indirect proportion"
+  },
+  {
+    "nodeId": "RATIO-9.03",
+    "title": "Combined rate of work (workers or pipes together)",
+    "prereqNodeId": "FRAC-7.02",
+    "prereqTitle": "Add fractions and mixed numbers"
+  },
+  {
+    "nodeId": "RATIO-R.01",
+    "title": "basic percentages (e.g. 10% of 350, 25% as a fraction)",
+    "prereqNodeId": null,
+    "prereqTitle": null
   },
   {
     "nodeId": "WHL-7.01",
@@ -150,9 +432,63 @@
     "prereqTitle": "skip counting in 2s"
   },
   {
+    "nodeId": "WHL-7.07",
+    "title": "Prime and composite numbers",
+    "prereqNodeId": "ROOT-factors-of-a-number",
+    "prereqTitle": "factors of a number"
+  },
+  {
+    "nodeId": "WHL-7.08",
+    "title": "Divisibility tests for 2, 5 and 10",
+    "prereqNodeId": "WHL-7.06",
+    "prereqTitle": "Even and odd numbers"
+  },
+  {
+    "nodeId": "WHL-7.09",
+    "title": "Divisibility tests for 3 and 9 (digit sum)",
+    "prereqNodeId": "ROOT-add-several-digits",
+    "prereqTitle": "add several digits"
+  },
+  {
+    "nodeId": "WHL-7.10",
+    "title": "Divisibility tests for 4 and 8",
+    "prereqNodeId": "WHL-7.01",
+    "prereqTitle": "Place value and total value up to hundreds of millions"
+  },
+  {
+    "nodeId": "WHL-7.11",
+    "title": "Divisibility test for 6",
+    "prereqNodeId": "WHL-7.08",
+    "prereqTitle": "Divisibility tests for 2, 5 and 10"
+  },
+  {
+    "nodeId": "WHL-7.12",
+    "title": "Divisibility test for 11 (alternating sum)",
+    "prereqNodeId": "ROOT-add-and-subtract-whole-numbers",
+    "prereqTitle": "add and subtract whole numbers"
+  },
+  {
+    "nodeId": "WHL-7.13",
+    "title": "Prime factorisation",
+    "prereqNodeId": "WHL-7.07",
+    "prereqTitle": "Prime and composite numbers"
+  },
+  {
+    "nodeId": "WHL-7.14",
+    "title": "GCD by the factor method",
+    "prereqNodeId": "WHL-7.13",
+    "prereqTitle": "Prime factorisation"
+  },
+  {
     "nodeId": "WHL-7.15",
     "title": "LCM by the factor method",
     "prereqNodeId": "WHL-7.13",
     "prereqTitle": "Prime factorisation"
+  },
+  {
+    "nodeId": "WHL-7.16",
+    "title": "Apply GCD and LCM to word problems",
+    "prereqNodeId": "WHL-7.14",
+    "prereqTitle": "GCD by the factor method"
   }
 ]

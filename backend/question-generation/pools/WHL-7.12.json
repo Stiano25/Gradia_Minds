@@ -1,0 +1,1425 @@
+{
+  "nodeId": "WHL-7.12",
+  "seed": 3953375091,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "WHL-7.12/s1",
+    "WHL-7.12/s2",
+    "WHL-7.12/s3",
+    "WHL-7.12/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "WHL-7.12/m1",
+      "did": "added all the digits and looked for a multiple of 11",
+      "step": "WHL-7.12/s1",
+      "reveals": [
+        "WHL-7.12",
+        "WHL-7.09"
+      ],
+      "feedback": "That is the digit sum test, the one for 3 and 9. For 11 the digits take turns: plus, minus, plus."
+    },
+    {
+      "id": "WHL-7.12/m2",
+      "did": "paired the digits the wrong way round",
+      "step": "WHL-7.12/s1",
+      "reveals": [
+        "WHL-7.12"
+      ],
+      "feedback": "Alternate: the 1st and 3rd digits go together, the 2nd and 4th go together."
+    },
+    {
+      "id": "WHL-7.12/m3",
+      "did": "used the test for 3",
+      "step": "WHL-7.12/s4",
+      "reveals": [
+        "WHL-7.12",
+        "WHL-7.09"
+      ],
+      "feedback": "A digit sum in the 3 times table says nothing about 11. Subtract the two totals."
+    },
+    {
+      "id": "WHL-7.12/m4",
+      "did": "stopped after adding one set of digits and never subtracted",
+      "step": "WHL-7.12/s3",
+      "reveals": [
+        "WHL-7.12",
+        "ROOT-add-and-subtract-whole-numbers"
+      ],
+      "feedback": "One total is only half the test. Take the minus digits away from the plus digits."
+    }
+  ],
+  "questions": [
+    {
+      "id": "WHL-7.12/q01",
+      "nodeId": "WHL-7.12",
+      "band": "easy",
+      "templateId": "WHL-7.12/t-easy-plus",
+      "kind": "plain",
+      "wording": "Add the digits in the plus places",
+      "context": null,
+      "params": {
+        "n": 7423
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the sum of the digits in the plus places of 7,423 (plus, minus, plus ... from the left).",
+          "why": {
+            "WHL-7.12/s1": "You marked the digits plus in turns from the left.",
+            "WHL-7.12/s2": "You added the digits in the plus places: 9."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "WHL-7.12/m2",
+              "reveals": [
+                "WHL-7.12"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.12/q02",
+      "nodeId": "WHL-7.12",
+      "band": "easy",
+      "templateId": "WHL-7.12/t-easy-minus",
+      "kind": "plain",
+      "wording": "Add the digits in the minus places",
+      "context": null,
+      "params": {
+        "n": 8088
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the sum of the digits in the minus places of 8,088 (plus, minus, plus ... from the left).",
+          "why": {
+            "WHL-7.12/s1": "You marked the digits minus in turns from the left.",
+            "WHL-7.12/s2": "You added the digits in the minus places: 8."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "WHL-7.12/m2",
+              "reveals": [
+                "WHL-7.12"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.12/q03",
+      "nodeId": "WHL-7.12",
+      "band": "easy",
+      "templateId": "WHL-7.12/t-easy-alt",
+      "kind": "plain",
+      "wording": "Take the turns and subtract",
+      "context": null,
+      "params": {
+        "n": 816
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the alternating sum of 816 (plus, minus, plus ... from the left).",
+          "why": {
+            "WHL-7.12/s1": "You gave the digits their turns from the left: plus 14, minus 1.",
+            "WHL-7.12/s3": "You subtracted the two totals: 14 − 1 = 13.",
+            "WHL-7.12/s4": "13 is not 0 or a multiple of 11."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 13,
+              "d": 1
+            },
+            "display": "13",
+            "display_sup": "13"
+          },
+          "accepted": [
+            "13",
+            "13.0",
+            "+13",
+            "13.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "WHL-7.12/m4",
+              "reveals": [
+                "WHL-7.12",
+                "ROOT-add-and-subtract-whole-numbers"
+              ],
+              "failingStep": "WHL-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -13,
+                "d": 1
+              },
+              "display": "-13",
+              "mistakeId": "WHL-7.12/m2",
+              "reveals": [
+                "WHL-7.12"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.12/q04",
+      "nodeId": "WHL-7.12",
+      "band": "easy",
+      "templateId": "WHL-7.12/t-easy-digit",
+      "kind": "plain",
+      "wording": "Find the digit so it divides by 11",
+      "context": null,
+      "params": {
+        "mask": [
+          "1",
+          "7",
+          "4",
+          "x"
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The number 174■ is divisible by 11. Write the digit ■ can be.",
+          "why": {
+            "WHL-7.12/s1": "You gave the digits their plus and minus turns from the left.",
+            "WHL-7.12/s2": "You added the digits you can see: plus 5, minus 7.",
+            "WHL-7.12/s3": "You subtracted the totals: 5 − 16 = -11.",
+            "WHL-7.12/s4": "The difference -11 is a multiple of 11, so 1,749 divides by 11."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.12/m2",
+              "reveals": [
+                "WHL-7.12"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "WHL-7.12/m3",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.12/m4",
+              "reveals": [
+                "WHL-7.12",
+                "ROOT-add-and-subtract-whole-numbers"
+              ],
+              "failingStep": "WHL-7.12/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.12/q05",
+      "nodeId": "WHL-7.12",
+      "band": "standard",
+      "templateId": "WHL-7.12/t-std-alt5",
+      "kind": "plain",
+      "wording": "Alternating sum of a five-digit number",
+      "context": null,
+      "params": {
+        "n": 71053
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the alternating sum of 71,053 (plus, minus, plus ... from the left).",
+          "why": {
+            "WHL-7.12/s1": "You gave the digits their turns from the left: plus 10, minus 6.",
+            "WHL-7.12/s3": "You subtracted the two totals: 10 − 6 = 4.",
+            "WHL-7.12/s4": "4 is not 0 or a multiple of 11."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "WHL-7.12/m4",
+              "reveals": [
+                "WHL-7.12",
+                "ROOT-add-and-subtract-whole-numbers"
+              ],
+              "failingStep": "WHL-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -4,
+                "d": 1
+              },
+              "display": "-4",
+              "mistakeId": "WHL-7.12/m2",
+              "reveals": [
+                "WHL-7.12"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.12/q06",
+      "nodeId": "WHL-7.12",
+      "band": "standard",
+      "templateId": "WHL-7.12/t-std-digit5",
+      "kind": "plain",
+      "wording": "Find the digit so it divides by 11",
+      "context": null,
+      "params": {
+        "mask": [
+          "x",
+          "4",
+          "9",
+          "5",
+          "4"
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The number ■4954 is divisible by 11. Write the digit ■ can be.",
+          "why": {
+            "WHL-7.12/s1": "You gave the digits their plus and minus turns from the left.",
+            "WHL-7.12/s2": "You added the digits you can see: plus 13, minus 9.",
+            "WHL-7.12/s3": "You subtracted the totals: 20 − 9 = 11.",
+            "WHL-7.12/s4": "The difference 11 is a multiple of 11, so 74,954 divides by 11."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 1
+            },
+            "display": "7",
+            "display_sup": "7"
+          },
+          "accepted": [
+            "7",
+            "7.0",
+            "+7",
+            "7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.12/m3",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.12/q07",
+      "nodeId": "WHL-7.12",
+      "band": "standard",
+      "templateId": "WHL-7.12/t-std-which",
+      "kind": "plain",
+      "wording": "Which are divisible by 11",
+      "context": null,
+      "params": {
+        "nums": [
+          6160,
+          6169,
+          6250,
+          6162
+        ],
+        "traps": [
+          {
+            "n": 6169,
+            "k": 1
+          },
+          {
+            "n": 6250,
+            "k": 4
+          },
+          {
+            "n": 6162,
+            "k": 3
+          }
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which of these numbers is divisible by 11: 6160, 6169, 6250, 6162?",
+          "why": {
+            "WHL-7.12/s2": "The plus digits of 6,160 give 12, the minus digits give 1.",
+            "WHL-7.12/s3": "You subtracted the totals: 12 − 1 = 11.",
+            "WHL-7.12/s4": "11 is a multiple of 11, so 6,160 divides by 11 (6,160 ÷ 11 = 560)."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6160,
+              "d": 1
+            },
+            "display": "6160",
+            "display_sup": "6160"
+          },
+          "accepted": [
+            "6160",
+            "6160.0",
+            "+6160",
+            "6160.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6169,
+                "d": 1
+              },
+              "display": "6169",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6250,
+                "d": 1
+              },
+              "display": "6250",
+              "mistakeId": "WHL-7.12/m4",
+              "reveals": [
+                "WHL-7.12",
+                "ROOT-add-and-subtract-whole-numbers"
+              ],
+              "failingStep": "WHL-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6162,
+                "d": 1
+              },
+              "display": "6162",
+              "mistakeId": "WHL-7.12/m3",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.12/q08",
+      "nodeId": "WHL-7.12",
+      "band": "standard",
+      "templateId": "WHL-7.12/t-std-rem-word",
+      "kind": "word",
+      "wording": "Passengers left over from full matatus",
+      "context": "matatus",
+      "params": {
+        "n": 7467
+      },
+      "stem": "Imagine a stage in Nakuru fills matatus with 11 seats each, and 7,467 people are waiting.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Once every matatu is full, how many people are left waiting? Write the remainder when the number of people is divided by 11.",
+          "why": {
+            "WHL-7.12/s3": "You subtracted the two totals: 13 − 11 = 2.",
+            "WHL-7.12/s4": "The turns go against the number: 2 + 9 = 11, a multiple of 11, so the remainder is 9."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "WHL-7.12/m3",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.12/q09",
+      "nodeId": "WHL-7.12",
+      "band": "standard",
+      "templateId": "WHL-7.12/t-std-which-word",
+      "kind": "word",
+      "wording": "Which stack holds a number divisible by 11",
+      "context": "stacks",
+      "params": {
+        "nums": [
+          470,
+          467,
+          462
+        ],
+        "traps": [
+          {
+            "n": 470,
+            "k": 1
+          },
+          {
+            "n": 467,
+            "k": 4
+          }
+        ]
+      },
+      "stem": "Imagine a duka in Kisumu stacks exercise books in piles of 11 and writes the number on each label.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which label shows a number of books divisible by 11: 470, 467, 462?",
+          "why": {
+            "WHL-7.12/s2": "The plus digits of 462 give 6, the minus digits give 6.",
+            "WHL-7.12/s3": "You subtracted the totals: 6 − 6 = 0.",
+            "WHL-7.12/s4": "0 is a multiple of 11, so 462 divides by 11 (462 ÷ 11 = 42)."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 462,
+              "d": 1
+            },
+            "display": "462",
+            "display_sup": "462"
+          },
+          "accepted": [
+            "462",
+            "462.0",
+            "+462",
+            "462.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 470,
+                "d": 1
+              },
+              "display": "470",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 467,
+                "d": 1
+              },
+              "display": "467",
+              "mistakeId": "WHL-7.12/m4",
+              "reveals": [
+                "WHL-7.12",
+                "ROOT-add-and-subtract-whole-numbers"
+              ],
+              "failingStep": "WHL-7.12/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.12/q10",
+      "nodeId": "WHL-7.12",
+      "band": "exam",
+      "templateId": "WHL-7.12/t-exam-alt-rem",
+      "kind": "plain",
+      "wording": "Alternating sum, then the remainder",
+      "context": null,
+      "params": {
+        "n": 94992
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the alternating sum of 94,992 (plus, minus, plus ... from the left).",
+          "marks": 1,
+          "why": {
+            "WHL-7.12/s1": "You gave the digits their turns from the left: plus 20, minus 13.",
+            "WHL-7.12/s3": "You subtracted the two totals: 20 − 13 = 7.",
+            "WHL-7.12/s4": "7 is not 0 or a multiple of 11."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 1
+            },
+            "display": "7",
+            "display_sup": "7"
+          },
+          "accepted": [
+            "7",
+            "7.0",
+            "+7",
+            "7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 33,
+                "d": 1
+              },
+              "display": "33",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "WHL-7.12/m4",
+              "reveals": [
+                "WHL-7.12",
+                "ROOT-add-and-subtract-whole-numbers"
+              ],
+              "failingStep": "WHL-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -7,
+                "d": 1
+              },
+              "display": "-7",
+              "mistakeId": "WHL-7.12/m2",
+              "reveals": [
+                "WHL-7.12"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the remainder when 94,992 is divided by 11.",
+          "marks": 2,
+          "why": {
+            "WHL-7.12/s3": "You subtracted the two totals: 20 − 13 = 7.",
+            "WHL-7.12/s4": "The turns go along the number: 7 − 7 = 0, a multiple of 11, so the remainder is 7."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 1
+            },
+            "display": "7",
+            "display_sup": "7"
+          },
+          "accepted": [
+            "7",
+            "7.0",
+            "+7",
+            "7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.12/m2",
+              "reveals": [
+                "WHL-7.12"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "WHL-7.12/m4",
+              "reveals": [
+                "WHL-7.12",
+                "ROOT-add-and-subtract-whole-numbers"
+              ],
+              "failingStep": "WHL-7.12/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.12/q11",
+      "nodeId": "WHL-7.12",
+      "band": "exam",
+      "templateId": "WHL-7.12/t-exam-plus-minus",
+      "kind": "plain",
+      "wording": "Both totals, then the difference",
+      "context": null,
+      "params": {
+        "n": 3097
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the sum of the digits in the plus places of 3,097 (plus, minus, plus ... from the left).",
+          "marks": 1,
+          "why": {
+            "WHL-7.12/s1": "You marked the digits plus in turns from the left.",
+            "WHL-7.12/s2": "You added the digits in the plus places: 12."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 1
+            },
+            "display": "12",
+            "display_sup": "12"
+          },
+          "accepted": [
+            "12",
+            "12.0",
+            "+12",
+            "12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 1
+              },
+              "display": "19",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "WHL-7.12/m2",
+              "reveals": [
+                "WHL-7.12"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the sum of the digits in the minus places of 3,097 (plus, minus, plus ... from the left).",
+          "marks": 1,
+          "why": {
+            "WHL-7.12/s1": "You marked the digits minus in turns from the left.",
+            "WHL-7.12/s2": "You added the digits in the minus places: 7."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 1
+            },
+            "display": "7",
+            "display_sup": "7"
+          },
+          "accepted": [
+            "7",
+            "7.0",
+            "+7",
+            "7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 1
+              },
+              "display": "19",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "WHL-7.12/m2",
+              "reveals": [
+                "WHL-7.12"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Write the alternating sum of 3,097 (plus, minus, plus ... from the left).",
+          "marks": 1,
+          "why": {
+            "WHL-7.12/s1": "You gave the digits their turns from the left: plus 12, minus 7.",
+            "WHL-7.12/s3": "You subtracted the two totals: 12 − 7 = 5.",
+            "WHL-7.12/s4": "5 is not 0 or a multiple of 11."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 1
+              },
+              "display": "19",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "WHL-7.12/m4",
+              "reveals": [
+                "WHL-7.12",
+                "ROOT-add-and-subtract-whole-numbers"
+              ],
+              "failingStep": "WHL-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -5,
+                "d": 1
+              },
+              "display": "-5",
+              "mistakeId": "WHL-7.12/m2",
+              "reveals": [
+                "WHL-7.12"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.12/q12",
+      "nodeId": "WHL-7.12",
+      "band": "exam",
+      "templateId": "WHL-7.12/t-exam-digit-which",
+      "kind": "plain",
+      "wording": "Find the digit, then pick the multiple",
+      "context": null,
+      "params": {
+        "mask": [
+          "7",
+          "x",
+          "3",
+          "4"
+        ],
+        "nums": [
+          2091,
+          1914,
+          1939
+        ],
+        "traps": [
+          {
+            "n": 1939,
+            "k": 1
+          },
+          {
+            "n": 2091,
+            "k": 4
+          }
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "The number 7■34 is divisible by 11. Write the digit ■ can be.",
+          "marks": 2,
+          "why": {
+            "WHL-7.12/s1": "You gave the digits their plus and minus turns from the left.",
+            "WHL-7.12/s2": "You added the digits you can see: plus 10, minus 4.",
+            "WHL-7.12/s3": "You subtracted the totals: 10 − 10 = 0.",
+            "WHL-7.12/s4": "The difference 0 is a multiple of 11, so 7,634 divides by 11."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "WHL-7.12/m2",
+              "reveals": [
+                "WHL-7.12"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.12/m3",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Which of these numbers is divisible by 11: 2091, 1914, 1939?",
+          "marks": 2,
+          "why": {
+            "WHL-7.12/s2": "The plus digits of 1,914 give 2, the minus digits give 13.",
+            "WHL-7.12/s3": "You subtracted the totals: 2 − 13 = -11.",
+            "WHL-7.12/s4": "-11 is a multiple of 11, so 1,914 divides by 11 (1,914 ÷ 11 = 174)."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1914,
+              "d": 1
+            },
+            "display": "1914",
+            "display_sup": "1914"
+          },
+          "accepted": [
+            "1914",
+            "1914.0",
+            "+1914",
+            "1914.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1939,
+                "d": 1
+              },
+              "display": "1939",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2091,
+                "d": 1
+              },
+              "display": "2091",
+              "mistakeId": "WHL-7.12/m4",
+              "reveals": [
+                "WHL-7.12",
+                "ROOT-add-and-subtract-whole-numbers"
+              ],
+              "failingStep": "WHL-7.12/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.12/q13",
+      "nodeId": "WHL-7.12",
+      "band": "exam",
+      "templateId": "WHL-7.12/t-exam-story",
+      "kind": "word",
+      "wording": "Bags of 11 Kg: the turns, then what is left over",
+      "context": "sacks",
+      "params": {
+        "n": 20629
+      },
+      "stem": "Imagine a mill in Eldoret fills sacks with 11 kg of maize and has 20,629 kg in the store.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the alternating sum of the number of kilograms, 20,629 (plus, minus, plus ... from the left).",
+          "marks": 1,
+          "why": {
+            "WHL-7.12/s1": "You gave the digits their turns from the left: plus 17, minus 2.",
+            "WHL-7.12/s3": "You subtracted the two totals: 17 − 2 = 15.",
+            "WHL-7.12/s4": "15 is not 0 or a multiple of 11."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 1
+              },
+              "display": "19",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 1
+              },
+              "display": "17",
+              "mistakeId": "WHL-7.12/m4",
+              "reveals": [
+                "WHL-7.12",
+                "ROOT-add-and-subtract-whole-numbers"
+              ],
+              "failingStep": "WHL-7.12/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -15,
+                "d": 1
+              },
+              "display": "-15",
+              "mistakeId": "WHL-7.12/m2",
+              "reveals": [
+                "WHL-7.12"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "After every full sack is filled, how many kilograms are left? Write the remainder when the number of kilograms is divided by 11.",
+          "marks": 2,
+          "why": {
+            "WHL-7.12/s3": "You subtracted the two totals: 17 − 2 = 15.",
+            "WHL-7.12/s4": "The turns go along the number: 15 − 4 = 11, a multiple of 11, so the remainder is 4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "WHL-7.12/m1",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "WHL-7.12/m2",
+              "reveals": [
+                "WHL-7.12"
+              ],
+              "failingStep": "WHL-7.12/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.12/m3",
+              "reveals": [
+                "WHL-7.12",
+                "WHL-7.09"
+              ],
+              "failingStep": "WHL-7.12/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}
