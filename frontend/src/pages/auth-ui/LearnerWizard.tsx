@@ -65,8 +65,8 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   const side: Parameters<typeof AuthFrame>[0]['side'] =
     mode === 'onboard'
       ? {
-          head: step === 'pin' ? 'Settings stay' : 'Add your first',
-          green: step === 'pin' ? 'with you' : 'learner',
+          head: step === 'pin' ? 'Your PIN keeps' : 'Add your first',
+          green: step === 'pin' ? 'settings yours' : 'learner',
           text:
             step === 'pin'
               ? 'Your PIN stops learners changing settings or payments. You use it to add learners.'
