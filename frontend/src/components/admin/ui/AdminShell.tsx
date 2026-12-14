@@ -213,7 +213,7 @@ const DesktopBrand = ({ rail, isXl, collapsed, onToggle }: { rail: boolean; isXl
       <Logo
         variant="horizontal"
         alt={rail ? '' : 'Gradia Minds'}
-        className={`absolute left-6 top-6 h-11 w-auto transition-opacity duration-150 ease-out ${rail ? 'opacity-0' : 'opacity-100'}`}
+        className={`absolute left-6 top-[28px] h-8 w-auto transition-opacity duration-150 ease-out ${rail ? 'opacity-0' : 'opacity-100'}`}
       />
       <Logo
         variant="mark"
@@ -228,7 +228,7 @@ const DesktopBrand = ({ rail, isXl, collapsed, onToggle }: { rail: boolean; isXl
         aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         aria-expanded={!collapsed}
         className="press absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-xl text-adm-muted transition-transform duration-200 ease-out hover:bg-gradia-mint hover:text-brand-ink"
-        style={{ transform: collapsed ? 'translate(20px, 68px)' : 'translate(192px, 26px)' }}
+        style={{ transform: collapsed ? 'translate(20px, 68px)' : 'translate(198px, 24px)' }}
       >
         <SidebarSimple size={20} aria-hidden />
       </button>
