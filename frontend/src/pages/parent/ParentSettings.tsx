@@ -261,14 +261,14 @@ export const ParentSettings = () => {
                   {[0, 1].map((key) => <div key={key} className="gp-pulse h-[104px]" />)}
                 </div>
               ) : (
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-6">
                   {children.map((child) => (
                     <div key={child.id} className="gp-childtile gp-lift-sm">
                       <span className="gp-avtile is-md">
                         <Avatar id={child.avatar} name={child.name} size={64} />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="gp-h truncate text-lg leading-tight">{child.name}</p>
+                        <p className="gp-h break-words text-lg leading-tight">{child.name}</p>
                         <p className="gp-pill mt-1">Grade {child.grade || 7}</p>
                         <p className="mt-1 text-xs text-[#4A465C]">
                           Gradia ID:{' '}
