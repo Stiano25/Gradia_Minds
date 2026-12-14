@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PinBoxes } from '../../components/auth/PinBoxes'
 import { Link } from 'react-router-dom'
 import { AVATARS, Avatar, DEFAULT_AVATAR_ID } from '@/components/avatars'
 import { AuthFrame, AxError, AxField, AxTick, type SideStep } from './AuthFrame'
@@ -190,22 +191,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           : 'Pick 4 digits. You use this PIN to add learners and change settings. Learners never need it.',
       children: (
         <form onSubmit={submitPin} className="ax-form" noValidate>
-          <AxField
-            id="ob-pin"
-            label="Your 4-digit PIN"
-            size="big"
-            type="password"
-            inputMode="numeric"
-            maxLength={4}
-            value={parentPin}
-            onChange={(e) => {
-              setParentPin(e.target.value.replace(/\D/g, ''))
-              setError('')
-            }}
-            placeholder="••••"
-            autoComplete="off"
-            autoFocus
-          />
+          <PinBoxes id="ob-pin" label="Your 4-digit PIN" value={parentPin} onChange={(v) => { setParentPin(v); setError('') }} autoFocus />
           <AxError message={error} />
           <div className="ax-btns">
             <button type="submit" className="ax-btn" disabled={busy}>
@@ -288,22 +274,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       lead: `4 digits. You choose it, and ${first || 'your learner'} types it every time they log in.`,
       children: (
         <form onSubmit={submitLpin} className="ax-form" noValidate>
-          <AxField
-            id="cl-pin"
-            label="Learner's 4-digit PIN"
-            size="big"
-            type="password"
-            inputMode="numeric"
-            maxLength={4}
-            value={lpin}
-            onChange={(e) => {
-              setLpin(e.target.value.replace(/\D/g, ''))
-              setError('')
-            }}
-            placeholder="••••"
-            autoComplete="off"
-            autoFocus
-          />
+          <PinBoxes id="cl-pin" label="Learner's 4-digit PIN" value={lpin} onChange={(v) => { setLpin(v); setError('') }} autoFocus />
           <AxError message={error} />
           <div className="ax-btns">
             <button type="submit" className="ax-btn">

@@ -194,3 +194,17 @@
   .lg-pick .lg-sp { flex: 1; min-height: 40px; }
   .lg-pick .lg-hand { font-size: 24px; }
 }
+
+/* PIN boxes: four big green boxes on white pages (auth, registration, settings). */
+.pbx{position:relative;display:flex;gap:12px;justify-content:center;margin:18px 0 6px;cursor:text}
+.pbx-b{position:relative;display:grid;place-items:center;width:64px;height:76px;border-radius:20px;background:#E7F9EE;box-shadow:inset 0 0 0 2px #9FDDB8;transition:background .15s,box-shadow .15s,transform .15s}
+.pbx-b.on{background:#05BE55;box-shadow:0 4px 0 #038A43}
+.pbx-b.on i{display:block;width:16px;height:16px;border-radius:50%;background:#fff}
+.pbx-b.cur{box-shadow:inset 0 0 0 3px #05BE55,0 0 0 5px rgba(5,190,85,.18)}
+.pbx-b.cur::after{content:"";width:3px;height:36%;border-radius:2px;background:#038A43;animation:pbx-blink 1s steps(1) infinite}
+.pbx.danger .pbx-b.on{background:#D93B4A;box-shadow:0 4px 0 #A8232F}
+.pbx.shake{animation:lg-shake .45s}
+.pbx-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;clip:rect(0 0 0 0)}
+@keyframes pbx-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (min-width:900px){.pbx{gap:16px}.pbx-b{width:84px;height:100px;border-radius:24px}.pbx-b.on i{width:20px;height:20px}}
+@media (prefers-reduced-motion:reduce){.pbx.shake,.pbx-b.cur::after{animation:none}}
