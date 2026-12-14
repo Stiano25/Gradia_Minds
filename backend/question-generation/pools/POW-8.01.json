@@ -306,7 +306,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a square tile has sides of 3.34 m. Use tables to find its area in m^2. (Leave out the units when you type.)",
+          "prompt": "A square tile has sides of 3.34 m. Use tables to find its area in m^2. (Leave out the units when you type.)",
           "why": {
             "POW-8.01/s1": "The area of a square is a side times itself: 3.34 × 3.34. The table number is 3.34 itself.",
             "POW-8.01/s2": "Row 3.3, column 4: 3.34² = 11.16.",
@@ -386,7 +386,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a square plot has an area of 1.58 m^2. Use tables to find the length of one side in m. (Leave out the units when you type.)",
+          "prompt": "A square plot has an area of 1.58 m^2. Use tables to find the length of one side in m. (Leave out the units when you type.)",
           "why": {
             "POW-8.01/s1": "The side times itself gives 1.58, which is between 1 and 100, so the table number is 1.58.",
             "POW-8.01/s2": "Row 1.5, column 8: √1.58 = 1.257.",
@@ -1074,7 +1074,7 @@
         "a": 330,
         "c": 50
       },
-      "stem": "Imagine a square plot has sides of 33.0 m. Fencing costs KSh 50 for each metre.",
+      "stem": "A square plot has sides of 33.0 m. Fencing costs KSh 50 for each metre.",
       "parts": [
         {
           "label": "(a)",
@@ -1223,7 +1223,7 @@
         "a": 621,
         "c": 50
       },
-      "stem": "Imagine a square plot has an area of 621 m^2. Fencing costs KSh 50 for each metre.",
+      "stem": "A square plot has an area of 621 m^2. Fencing costs KSh 50 for each metre.",
       "parts": [
         {
           "label": "(a)",
@@ -1371,7 +1371,7 @@
       "params": {
         "a": 140
       },
-      "stem": "Imagine two square tiles: the first has sides of 1.40 cm and the second has sides of 14.0 cm.",
+      "stem": "Two square tiles: the first has sides of 1.40 cm and the second has sides of 14.0 cm.",
       "parts": [
         {
           "label": "(a)",

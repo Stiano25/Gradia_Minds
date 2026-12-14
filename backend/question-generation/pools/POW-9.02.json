@@ -364,7 +364,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a cube-shaped store has a volume of 1000 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+          "prompt": "A cube-shaped store has a volume of 1000 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
           "why": {
             "POW-9.02/s1": "You wrote 1000 in index form: 2^3 × 5^3.",
             "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
@@ -779,7 +779,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a cube-shaped water tank can hold 4096 m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)",
+          "prompt": "A cube-shaped water tank can hold 4096 m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)",
           "why": {
             "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
             "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
@@ -855,7 +855,7 @@
       "params": {
         "a": 18
       },
-      "stem": "Imagine a cube-shaped tank holds 5832 litres. One litre is 1000 cm^3.",
+      "stem": "A cube-shaped tank holds 5832 litres. One litre is 1000 cm^3.",
       "parts": [
         {
           "label": "(a)",
@@ -1193,7 +1193,7 @@
       "params": {
         "a": 9
       },
-      "stem": "Imagine a cube-shaped container has a volume of 729 m^3.",
+      "stem": "A cube-shaped container has a volume of 729 m^3.",
       "parts": [
         {
           "label": "(a)",

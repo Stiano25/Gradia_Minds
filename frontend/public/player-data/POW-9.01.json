@@ -753,7 +753,7 @@
       },
       {
         "id": "POW-9.01/f3-01",
-        "prompt": "Imagine a cube-shaped box has edges of 2 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
+        "prompt": "A cube-shaped box has edges of 2 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
         "context": "small-box",
         "answer": "8",
         "accepted": [
@@ -972,7 +972,7 @@
       },
       {
         "id": "POW-9.01/f7-01",
-        "prompt": "Imagine a cube-shaped box has edges of 6 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
+        "prompt": "A cube-shaped box has edges of 6 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
         "context": "small-box",
         "answer": "216",
         "accepted": [
@@ -1021,7 +1021,7 @@
       },
       {
         "id": "POW-9.01/f8-01",
-        "prompt": "Imagine a cube-shaped box has edges of 8 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
+        "prompt": "A cube-shaped box has edges of 8 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
         "context": "small-box",
         "answer": "512",
         "accepted": [
@@ -1070,7 +1070,7 @@
       },
       {
         "id": "POW-9.01/f9-01",
-        "prompt": "Imagine a cube-shaped box has edges of 7 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
+        "prompt": "A cube-shaped box has edges of 7 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
         "context": "small-box",
         "answer": "343",
         "accepted": [
@@ -1234,7 +1234,7 @@
       },
       {
         "id": "POW-9.01/f13-01",
-        "prompt": "Imagine a cube-shaped box has edges of 10 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
+        "prompt": "A cube-shaped box has edges of 10 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
         "context": "small-box",
         "answer": "1000",
         "accepted": [
@@ -1667,7 +1667,7 @@
       },
       {
         "id": "POW-9.01/f26-01",
-        "prompt": "Imagine a cube-shaped box has edges of 5 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
+        "prompt": "A cube-shaped box has edges of 5 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
         "context": "small-box",
         "answer": "125",
         "accepted": [
@@ -1878,7 +1878,7 @@
       },
       {
         "id": "POW-9.01/f41-01",
-        "prompt": "Imagine a cube-shaped box has edges of 3 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
+        "prompt": "A cube-shaped box has edges of 3 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
         "context": "small-box",
         "answer": "27",
         "accepted": [
@@ -2031,7 +2031,7 @@
       },
       {
         "id": "POW-9.01/f48-01",
-        "prompt": "Imagine a cube-shaped box has edges of 9 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
+        "prompt": "A cube-shaped box has edges of 9 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
         "context": "small-box",
         "answer": "729",
         "accepted": [
@@ -2421,7 +2421,7 @@
       },
       {
         "id": "POW-9.01/f88-01",
-        "prompt": "Imagine a cube-shaped box has edges of 4 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
+        "prompt": "A cube-shaped box has edges of 4 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
         "context": "small-box",
         "answer": "64",
         "accepted": [
@@ -2530,7 +2530,7 @@
     "standard": [
       {
         "id": "POW-9.01/f1-01",
-        "prompt": "Imagine a cube-shaped water tank has edges of 5 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
+        "prompt": "A cube-shaped water tank has edges of 5 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
         "context": "water-tank",
         "answer": "125",
         "accepted": [
@@ -2634,7 +2634,7 @@
       },
       {
         "id": "POW-9.01/f3-01",
-        "prompt": "Imagine a cube puzzle built from small cubes, 7 along each edge: 7 by 7 by 7. How many small cubes are there in all?",
+        "prompt": "A cube puzzle built from small cubes, 7 along each edge: 7 by 7 by 7. How many small cubes are there in all?",
         "context": "cube-puzzle",
         "answer": "343",
         "accepted": [
@@ -2806,7 +2806,7 @@
       },
       {
         "id": "POW-9.01/f6-01",
-        "prompt": "Imagine a cube puzzle built from small cubes, 4 along each edge: 4 by 4 by 4. How many small cubes are there in all?",
+        "prompt": "A cube puzzle built from small cubes, 4 along each edge: 4 by 4 by 4. How many small cubes are there in all?",
         "context": "cube-puzzle",
         "answer": "64",
         "accepted": [
@@ -2979,7 +2979,7 @@
       },
       {
         "id": "POW-9.01/f10-01",
-        "prompt": "Imagine a cube-shaped water tank has edges of 4 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
+        "prompt": "A cube-shaped water tank has edges of 4 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
         "context": "water-tank",
         "answer": "64",
         "accepted": [
@@ -3084,7 +3084,7 @@
       },
       {
         "id": "POW-9.01/f14-01",
-        "prompt": "Imagine a cube-shaped water tank has edges of 6 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
+        "prompt": "A cube-shaped water tank has edges of 6 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
         "context": "water-tank",
         "answer": "216",
         "accepted": [
@@ -3417,7 +3417,7 @@
       },
       {
         "id": "POW-9.01/f23-01",
-        "prompt": "Imagine a cube puzzle built from small cubes, 6 along each edge: 6 by 6 by 6. How many small cubes are there in all?",
+        "prompt": "A cube puzzle built from small cubes, 6 along each edge: 6 by 6 by 6. How many small cubes are there in all?",
         "context": "cube-puzzle",
         "answer": "216",
         "accepted": [
@@ -3476,7 +3476,7 @@
       },
       {
         "id": "POW-9.01/f25-01",
-        "prompt": "Imagine a cube-shaped water tank has edges of 3 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
+        "prompt": "A cube-shaped water tank has edges of 3 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
         "context": "water-tank",
         "answer": "27",
         "accepted": [
@@ -3516,7 +3516,7 @@
       },
       {
         "id": "POW-9.01/f26-01",
-        "prompt": "Imagine a cube puzzle built from small cubes, 5 along each edge: 5 by 5 by 5. How many small cubes are there in all?",
+        "prompt": "A cube puzzle built from small cubes, 5 along each edge: 5 by 5 by 5. How many small cubes are there in all?",
         "context": "cube-puzzle",
         "answer": "125",
         "accepted": [
@@ -3632,7 +3632,7 @@
       },
       {
         "id": "POW-9.01/f30-01",
-        "prompt": "Imagine a cube puzzle built from small cubes, 3 along each edge: 3 by 3 by 3. How many small cubes are there in all?",
+        "prompt": "A cube puzzle built from small cubes, 3 along each edge: 3 by 3 by 3. How many small cubes are there in all?",
         "context": "cube-puzzle",
         "answer": "27",
         "accepted": [
@@ -3739,7 +3739,7 @@
       },
       {
         "id": "POW-9.01/f45-01",
-        "prompt": "Imagine a cube-shaped water tank has edges of 2 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
+        "prompt": "A cube-shaped water tank has edges of 2 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
         "context": "water-tank",
         "answer": "8",
         "accepted": [
@@ -4289,7 +4289,7 @@
     "exam": [
       {
         "id": "POW-9.01/f1-01.1",
-        "prompt": "Imagine a big dice has edges of 4 cm and a small dice has edges of 3 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
+        "prompt": "A big dice has edges of 4 cm and a small dice has edges of 3 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
         "context": "dice",
         "answer": "27",
         "accepted": [
@@ -4331,7 +4331,7 @@
       },
       {
         "id": "POW-9.01/f1-01.2",
-        "prompt": "Imagine a big dice has edges of 4 cm and a small dice has edges of 3 cm. Both are cubes.\n(a) Answer: 27\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
+        "prompt": "A big dice has edges of 4 cm and a small dice has edges of 3 cm. Both are cubes.\n(a) Answer: 27\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
         "context": "dice",
         "answer": "37",
         "accepted": [
@@ -4381,7 +4381,7 @@
       },
       {
         "id": "POW-9.01/f2-01.1",
-        "prompt": "Imagine a cube-shaped crate has edges of 3 m.\n(a) Find the area of the floor of the crate in m^2.",
+        "prompt": "A cube-shaped crate has edges of 3 m.\n(a) Find the area of the floor of the crate in m^2.",
         "context": "crate",
         "answer": "9",
         "accepted": [
@@ -4421,7 +4421,7 @@
       },
       {
         "id": "POW-9.01/f2-01.2",
-        "prompt": "Imagine a cube-shaped crate has edges of 3 m.\n(a) Answer: 9\n(b) Use your answer to (a) to find the volume of the crate in m^3.",
+        "prompt": "A cube-shaped crate has edges of 3 m.\n(a) Answer: 9\n(b) Use your answer to (a) to find the volume of the crate in m^3.",
         "context": "crate",
         "answer": "27",
         "accepted": [
@@ -4462,7 +4462,7 @@
       },
       {
         "id": "POW-9.01/f3-01.1",
-        "prompt": "Imagine a big dice has edges of 4 cm and a small dice has edges of 2 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
+        "prompt": "A big dice has edges of 4 cm and a small dice has edges of 2 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
         "context": "dice",
         "answer": "8",
         "accepted": [
@@ -4512,7 +4512,7 @@
       },
       {
         "id": "POW-9.01/f3-01.2",
-        "prompt": "Imagine a big dice has edges of 4 cm and a small dice has edges of 2 cm. Both are cubes.\n(a) Answer: 8\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
+        "prompt": "A big dice has edges of 4 cm and a small dice has edges of 2 cm. Both are cubes.\n(a) Answer: 8\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
         "context": "dice",
         "answer": "56",
         "accepted": [
@@ -4661,7 +4661,7 @@
       },
       {
         "id": "POW-9.01/f5-01.1",
-        "prompt": "Imagine a big dice has edges of 5 cm and a small dice has edges of 3 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
+        "prompt": "A big dice has edges of 5 cm and a small dice has edges of 3 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
         "context": "dice",
         "answer": "27",
         "accepted": [
@@ -4703,7 +4703,7 @@
       },
       {
         "id": "POW-9.01/f5-01.2",
-        "prompt": "Imagine a big dice has edges of 5 cm and a small dice has edges of 3 cm. Both are cubes.\n(a) Answer: 27\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
+        "prompt": "A big dice has edges of 5 cm and a small dice has edges of 3 cm. Both are cubes.\n(a) Answer: 27\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
         "context": "dice",
         "answer": "98",
         "accepted": [
@@ -4753,7 +4753,7 @@
       },
       {
         "id": "POW-9.01/f6-01.1",
-        "prompt": "Imagine a big dice has edges of 6 cm and a small dice has edges of 4 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
+        "prompt": "A big dice has edges of 6 cm and a small dice has edges of 4 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
         "context": "dice",
         "answer": "64",
         "accepted": [
@@ -4803,7 +4803,7 @@
       },
       {
         "id": "POW-9.01/f6-01.2",
-        "prompt": "Imagine a big dice has edges of 6 cm and a small dice has edges of 4 cm. Both are cubes.\n(a) Answer: 64\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
+        "prompt": "A big dice has edges of 6 cm and a small dice has edges of 4 cm. Both are cubes.\n(a) Answer: 64\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
         "context": "dice",
         "answer": "152",
         "accepted": [
@@ -4853,7 +4853,7 @@
       },
       {
         "id": "POW-9.01/f7-01.1",
-        "prompt": "Imagine a cube-shaped crate has edges of 4 m.\n(a) Find the area of the floor of the crate in m^2.",
+        "prompt": "A cube-shaped crate has edges of 4 m.\n(a) Find the area of the floor of the crate in m^2.",
         "context": "crate",
         "answer": "16",
         "accepted": [
@@ -4893,7 +4893,7 @@
       },
       {
         "id": "POW-9.01/f7-01.2",
-        "prompt": "Imagine a cube-shaped crate has edges of 4 m.\n(a) Answer: 16\n(b) Use your answer to (a) to find the volume of the crate in m^3.",
+        "prompt": "A cube-shaped crate has edges of 4 m.\n(a) Answer: 16\n(b) Use your answer to (a) to find the volume of the crate in m^3.",
         "context": "crate",
         "answer": "64",
         "accepted": [
@@ -4942,7 +4942,7 @@
       },
       {
         "id": "POW-9.01/f8-01.1",
-        "prompt": "Imagine a cube-shaped box has edges of 4 cm.\n(a) Find the volume of one box in cm^3.",
+        "prompt": "A cube-shaped box has edges of 4 cm.\n(a) Find the volume of one box in cm^3.",
         "context": "packed-boxes",
         "answer": "64",
         "accepted": [
@@ -4991,7 +4991,7 @@
       },
       {
         "id": "POW-9.01/f8-01.2",
-        "prompt": "Imagine a cube-shaped box has edges of 4 cm.\n(a) Answer: 64\n(b) 2 of these boxes are packed together. Find the total volume of the 2 boxes in cm^3.",
+        "prompt": "A cube-shaped box has edges of 4 cm.\n(a) Answer: 64\n(b) 2 of these boxes are packed together. Find the total volume of the 2 boxes in cm^3.",
         "context": "packed-boxes",
         "answer": "128",
         "accepted": [
@@ -5141,7 +5141,7 @@
       },
       {
         "id": "POW-9.01/f10-01.2",
-        "prompt": "Imagine a cube-shaped box has edges of 4 cm.\n(a) Answer: 64\n(b) 5 of these boxes are packed together. Find the total volume of the 5 boxes in cm^3.",
+        "prompt": "A cube-shaped box has edges of 4 cm.\n(a) Answer: 64\n(b) 5 of these boxes are packed together. Find the total volume of the 5 boxes in cm^3.",
         "context": "packed-boxes",
         "answer": "320",
         "accepted": [
@@ -5192,7 +5192,7 @@
       },
       {
         "id": "POW-9.01/f12-01.2",
-        "prompt": "Imagine a cube-shaped box has edges of 4 cm.\n(a) Answer: 64\n(b) 4 of these boxes are packed together. Find the total volume of the 4 boxes in cm^3.",
+        "prompt": "A cube-shaped box has edges of 4 cm.\n(a) Answer: 64\n(b) 4 of these boxes are packed together. Find the total volume of the 4 boxes in cm^3.",
         "context": "packed-boxes",
         "answer": "256",
         "accepted": [
@@ -5243,7 +5243,7 @@
       },
       {
         "id": "POW-9.01/f13-01.1",
-        "prompt": "Imagine a big dice has edges of 5 cm and a small dice has edges of 4 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
+        "prompt": "A big dice has edges of 5 cm and a small dice has edges of 4 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
         "context": "dice",
         "answer": "64",
         "accepted": [
@@ -5293,7 +5293,7 @@
       },
       {
         "id": "POW-9.01/f13-01.2",
-        "prompt": "Imagine a big dice has edges of 5 cm and a small dice has edges of 4 cm. Both are cubes.\n(a) Answer: 64\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
+        "prompt": "A big dice has edges of 5 cm and a small dice has edges of 4 cm. Both are cubes.\n(a) Answer: 64\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
         "context": "dice",
         "answer": "61",
         "accepted": [
@@ -5476,7 +5476,7 @@
       },
       {
         "id": "POW-9.01/f16-01.1",
-        "prompt": "Imagine a cube-shaped crate has edges of 7 m.\n(a) Find the area of the floor of the crate in m^2.",
+        "prompt": "A cube-shaped crate has edges of 7 m.\n(a) Find the area of the floor of the crate in m^2.",
         "context": "crate",
         "answer": "49",
         "accepted": [
@@ -5516,7 +5516,7 @@
       },
       {
         "id": "POW-9.01/f16-01.2",
-        "prompt": "Imagine a cube-shaped crate has edges of 7 m.\n(a) Answer: 49\n(b) Use your answer to (a) to find the volume of the crate in m^3.",
+        "prompt": "A cube-shaped crate has edges of 7 m.\n(a) Answer: 49\n(b) Use your answer to (a) to find the volume of the crate in m^3.",
         "context": "crate",
         "answer": "343",
         "accepted": [
@@ -5664,7 +5664,7 @@
       },
       {
         "id": "POW-9.01/f21-01.1",
-        "prompt": "Imagine a cube-shaped box has edges of 2 cm.\n(a) Find the volume of one box in cm^3.",
+        "prompt": "A cube-shaped box has edges of 2 cm.\n(a) Find the volume of one box in cm^3.",
         "context": "packed-boxes",
         "answer": "8",
         "accepted": [
@@ -5713,7 +5713,7 @@
       },
       {
         "id": "POW-9.01/f21-01.2",
-        "prompt": "Imagine a cube-shaped box has edges of 2 cm.\n(a) Answer: 8\n(b) 2 of these boxes are packed together. Find the total volume of the 2 boxes in cm^3.",
+        "prompt": "A cube-shaped box has edges of 2 cm.\n(a) Answer: 8\n(b) 2 of these boxes are packed together. Find the total volume of the 2 boxes in cm^3.",
         "context": "packed-boxes",
         "answer": "16",
         "accepted": [
@@ -5764,7 +5764,7 @@
       },
       {
         "id": "POW-9.01/f22-01.1",
-        "prompt": "Imagine a big dice has edges of 8 cm and a small dice has edges of 6 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
+        "prompt": "A big dice has edges of 8 cm and a small dice has edges of 6 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
         "context": "dice",
         "answer": "216",
         "accepted": [
@@ -5814,7 +5814,7 @@
       },
       {
         "id": "POW-9.01/f22-01.2",
-        "prompt": "Imagine a big dice has edges of 8 cm and a small dice has edges of 6 cm. Both are cubes.\n(a) Answer: 216\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
+        "prompt": "A big dice has edges of 8 cm and a small dice has edges of 6 cm. Both are cubes.\n(a) Answer: 216\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
         "context": "dice",
         "answer": "296",
         "accepted": [
@@ -5864,7 +5864,7 @@
       },
       {
         "id": "POW-9.01/f23-01.1",
-        "prompt": "Imagine a big dice has edges of 8 cm and a small dice has edges of 5 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
+        "prompt": "A big dice has edges of 8 cm and a small dice has edges of 5 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
         "context": "dice",
         "answer": "125",
         "accepted": [
@@ -5914,7 +5914,7 @@
       },
       {
         "id": "POW-9.01/f23-01.2",
-        "prompt": "Imagine a big dice has edges of 8 cm and a small dice has edges of 5 cm. Both are cubes.\n(a) Answer: 125\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
+        "prompt": "A big dice has edges of 8 cm and a small dice has edges of 5 cm. Both are cubes.\n(a) Answer: 125\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
         "context": "dice",
         "answer": "387",
         "accepted": [
@@ -6014,7 +6014,7 @@
       },
       {
         "id": "POW-9.01/f28-01.1",
-        "prompt": "Imagine a big dice has edges of 6 cm and a small dice has edges of 2 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
+        "prompt": "A big dice has edges of 6 cm and a small dice has edges of 2 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
         "context": "dice",
         "answer": "8",
         "accepted": [
@@ -6064,7 +6064,7 @@
       },
       {
         "id": "POW-9.01/f28-01.2",
-        "prompt": "Imagine a big dice has edges of 6 cm and a small dice has edges of 2 cm. Both are cubes.\n(a) Answer: 8\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
+        "prompt": "A big dice has edges of 6 cm and a small dice has edges of 2 cm. Both are cubes.\n(a) Answer: 8\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
         "context": "dice",
         "answer": "208",
         "accepted": [
@@ -6114,7 +6114,7 @@
       },
       {
         "id": "POW-9.01/f32-01.1",
-        "prompt": "Imagine a cube-shaped box has edges of 5 cm.\n(a) Find the volume of one box in cm^3.",
+        "prompt": "A cube-shaped box has edges of 5 cm.\n(a) Find the volume of one box in cm^3.",
         "context": "packed-boxes",
         "answer": "125",
         "accepted": [
@@ -6163,7 +6163,7 @@
       },
       {
         "id": "POW-9.01/f32-01.2",
-        "prompt": "Imagine a cube-shaped box has edges of 5 cm.\n(a) Answer: 125\n(b) 3 of these boxes are packed together. Find the total volume of the 3 boxes in cm^3.",
+        "prompt": "A cube-shaped box has edges of 5 cm.\n(a) Answer: 125\n(b) 3 of these boxes are packed together. Find the total volume of the 3 boxes in cm^3.",
         "context": "packed-boxes",
         "answer": "375",
         "accepted": [
@@ -6214,7 +6214,7 @@
       },
       {
         "id": "POW-9.01/f33-01.1",
-        "prompt": "Imagine a cube-shaped crate has edges of 6 m.\n(a) Find the area of the floor of the crate in m^2.",
+        "prompt": "A cube-shaped crate has edges of 6 m.\n(a) Find the area of the floor of the crate in m^2.",
         "context": "crate",
         "answer": "36",
         "accepted": [
@@ -6254,7 +6254,7 @@
       },
       {
         "id": "POW-9.01/f33-01.2",
-        "prompt": "Imagine a cube-shaped crate has edges of 6 m.\n(a) Answer: 36\n(b) Use your answer to (a) to find the volume of the crate in m^3.",
+        "prompt": "A cube-shaped crate has edges of 6 m.\n(a) Answer: 36\n(b) Use your answer to (a) to find the volume of the crate in m^3.",
         "context": "crate",
         "answer": "216",
         "accepted": [
@@ -6303,7 +6303,7 @@
       },
       {
         "id": "POW-9.01/f34-01.2",
-        "prompt": "Imagine a cube-shaped box has edges of 5 cm.\n(a) Answer: 125\n(b) 2 of these boxes are packed together. Find the total volume of the 2 boxes in cm^3.",
+        "prompt": "A cube-shaped box has edges of 5 cm.\n(a) Answer: 125\n(b) 2 of these boxes are packed together. Find the total volume of the 2 boxes in cm^3.",
         "context": "packed-boxes",
         "answer": "250",
         "accepted": [
@@ -6354,7 +6354,7 @@
       },
       {
         "id": "POW-9.01/f37-01.1",
-        "prompt": "Imagine a big dice has edges of 7 cm and a small dice has edges of 4 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
+        "prompt": "A big dice has edges of 7 cm and a small dice has edges of 4 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
         "context": "dice",
         "answer": "64",
         "accepted": [
@@ -6404,7 +6404,7 @@
       },
       {
         "id": "POW-9.01/f37-01.2",
-        "prompt": "Imagine a big dice has edges of 7 cm and a small dice has edges of 4 cm. Both are cubes.\n(a) Answer: 64\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
+        "prompt": "A big dice has edges of 7 cm and a small dice has edges of 4 cm. Both are cubes.\n(a) Answer: 64\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
         "context": "dice",
         "answer": "279",
         "accepted": [
@@ -6454,7 +6454,7 @@
       },
       {
         "id": "POW-9.01/f38-01.1",
-        "prompt": "Imagine a cube-shaped box has edges of 3 cm.\n(a) Find the volume of one box in cm^3.",
+        "prompt": "A cube-shaped box has edges of 3 cm.\n(a) Find the volume of one box in cm^3.",
         "context": "packed-boxes",
         "answer": "27",
         "accepted": [
@@ -6495,7 +6495,7 @@
       },
       {
         "id": "POW-9.01/f38-01.2",
-        "prompt": "Imagine a cube-shaped box has edges of 3 cm.\n(a) Answer: 27\n(b) 5 of these boxes are packed together. Find the total volume of the 5 boxes in cm^3.",
+        "prompt": "A cube-shaped box has edges of 3 cm.\n(a) Answer: 27\n(b) 5 of these boxes are packed together. Find the total volume of the 5 boxes in cm^3.",
         "context": "packed-boxes",
         "answer": "135",
         "accepted": [
@@ -6546,7 +6546,7 @@
       },
       {
         "id": "POW-9.01/f42-01.1",
-        "prompt": "Imagine a big dice has edges of 8 cm and a small dice has edges of 2 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
+        "prompt": "A big dice has edges of 8 cm and a small dice has edges of 2 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
         "context": "dice",
         "answer": "8",
         "accepted": [
@@ -6596,7 +6596,7 @@
       },
       {
         "id": "POW-9.01/f42-01.2",
-        "prompt": "Imagine a big dice has edges of 8 cm and a small dice has edges of 2 cm. Both are cubes.\n(a) Answer: 8\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
+        "prompt": "A big dice has edges of 8 cm and a small dice has edges of 2 cm. Both are cubes.\n(a) Answer: 8\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
         "context": "dice",
         "answer": "504",
         "accepted": [
@@ -6646,7 +6646,7 @@
       },
       {
         "id": "POW-9.01/f45-01.2",
-        "prompt": "Imagine a cube-shaped box has edges of 3 cm.\n(a) Answer: 27\n(b) 3 of these boxes are packed together. Find the total volume of the 3 boxes in cm^3.",
+        "prompt": "A cube-shaped box has edges of 3 cm.\n(a) Answer: 27\n(b) 3 of these boxes are packed together. Find the total volume of the 3 boxes in cm^3.",
         "context": "packed-boxes",
         "answer": "81",
         "accepted": [
@@ -6697,7 +6697,7 @@
       },
       {
         "id": "POW-9.01/f47-01.2",
-        "prompt": "Imagine a cube-shaped box has edges of 5 cm.\n(a) Answer: 125\n(b) 5 of these boxes are packed together. Find the total volume of the 5 boxes in cm^3.",
+        "prompt": "A cube-shaped box has edges of 5 cm.\n(a) Answer: 125\n(b) 5 of these boxes are packed together. Find the total volume of the 5 boxes in cm^3.",
         "context": "packed-boxes",
         "answer": "625",
         "accepted": [
@@ -6798,7 +6798,7 @@
       },
       {
         "id": "POW-9.01/f50-01.2",
-        "prompt": "Imagine a cube-shaped box has edges of 5 cm.\n(a) Answer: 125\n(b) 4 of these boxes are packed together. Find the total volume of the 4 boxes in cm^3.",
+        "prompt": "A cube-shaped box has edges of 5 cm.\n(a) Answer: 125\n(b) 4 of these boxes are packed together. Find the total volume of the 4 boxes in cm^3.",
         "context": "packed-boxes",
         "answer": "500",
         "accepted": [
@@ -6891,7 +6891,7 @@
       },
       {
         "id": "POW-9.01/f57-01.1",
-        "prompt": "Imagine a big dice has edges of 7 cm and a small dice has edges of 5 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
+        "prompt": "A big dice has edges of 7 cm and a small dice has edges of 5 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
         "context": "dice",
         "answer": "125",
         "accepted": [
@@ -6941,7 +6941,7 @@
       },
       {
         "id": "POW-9.01/f57-01.2",
-        "prompt": "Imagine a big dice has edges of 7 cm and a small dice has edges of 5 cm. Both are cubes.\n(a) Answer: 125\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
+        "prompt": "A big dice has edges of 7 cm and a small dice has edges of 5 cm. Both are cubes.\n(a) Answer: 125\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
         "context": "dice",
         "answer": "218",
         "accepted": [
@@ -6991,7 +6991,7 @@
       },
       {
         "id": "POW-9.01/f58-01.1",
-        "prompt": "Imagine a big dice has edges of 6 cm and a small dice has edges of 3 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
+        "prompt": "A big dice has edges of 6 cm and a small dice has edges of 3 cm. Both are cubes.\n(a) Find the volume of the small dice in cm^3.",
         "context": "dice",
         "answer": "27",
         "accepted": [
@@ -7033,7 +7033,7 @@
       },
       {
         "id": "POW-9.01/f58-01.2",
-        "prompt": "Imagine a big dice has edges of 6 cm and a small dice has edges of 3 cm. Both are cubes.\n(a) Answer: 27\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
+        "prompt": "A big dice has edges of 6 cm and a small dice has edges of 3 cm. Both are cubes.\n(a) Answer: 27\n(b) Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
         "context": "dice",
         "answer": "189",
         "accepted": [
@@ -7083,7 +7083,7 @@
       },
       {
         "id": "POW-9.01/f61-01.2",
-        "prompt": "Imagine a cube-shaped box has edges of 2 cm.\n(a) Answer: 8\n(b) 3 of these boxes are packed together. Find the total volume of the 3 boxes in cm^3.",
+        "prompt": "A cube-shaped box has edges of 2 cm.\n(a) Answer: 8\n(b) 3 of these boxes are packed together. Find the total volume of the 3 boxes in cm^3.",
         "context": "packed-boxes",
         "answer": "24",
         "accepted": [
@@ -7134,7 +7134,7 @@
       },
       {
         "id": "POW-9.01/f66-01.1",
-        "prompt": "Imagine a cube-shaped crate has edges of 5 m.\n(a) Find the area of the floor of the crate in m^2.",
+        "prompt": "A cube-shaped crate has edges of 5 m.\n(a) Find the area of the floor of the crate in m^2.",
         "context": "crate",
         "answer": "25",
         "accepted": [

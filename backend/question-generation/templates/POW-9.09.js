@@ -248,7 +248,7 @@ const node = {
           wording: 'The edge of a cube-shaped tank',
           context: 'cube-tank',
           parts: [{
-            prompt: `Imagine a cube-shaped water tank holds ${n} m^3 of water. Its edge is ${n}^(1/3) m. Work out the edge in m.`,
+            prompt: `A cube-shaped water tank holds ${n} m^3 of water. Its edge is ${n}^(1/3) m. Work out the edge in m.`,
             answer: ans, check: rat(icbrt(n)),
             why: {
               [S(1)]: 'The volume of a cube is edge × edge × edge, so the index has a 3 on the bottom: a cube root.',
@@ -425,7 +425,7 @@ const node = {
         return {
           wording: 'A square field and a cube tank',
           context: 'field-and-tank',
-          stem: `Imagine a square field has an area of ${n} m^2. Next to it stands a cube-shaped water tank that holds ${m} m^3.`,
+          stem: `A square field has an area of ${n} m^2. Next to it stands a cube-shaped water tank that holds ${m} m^3.`,
           parts: [
             {
               label: '(a)', marks: 1,

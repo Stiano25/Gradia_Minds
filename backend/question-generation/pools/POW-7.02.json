@@ -315,7 +315,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a square sheet of paper has sides of 1/6 m. Find its area in m^2. (Leave out the units when you type.)",
+          "prompt": "A square sheet of paper has sides of 1/6 m. Find its area in m^2. (Leave out the units when you type.)",
           "why": {
             "POW-7.02/s1": "1/6 is already one fraction: 1 on top and 6 on the bottom.",
             "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -725,7 +725,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a square vegetable bed has sides of 5/8 m. Find its area in m^2. (Leave out the units when you type.)",
+          "prompt": "A square vegetable bed has sides of 5/8 m. Find its area in m^2. (Leave out the units when you type.)",
           "why": {
             "POW-7.02/s1": "5/8 is already one fraction: 5 on top and 8 on the bottom.",
             "POW-7.02/s2": "You squared the top: 5 × 5 = 25.",
@@ -892,7 +892,7 @@
         },
         "k": 25
       },
-      "stem": "Imagine 25 identical square cloths, each with sides of 4/5 m.",
+      "stem": "25 identical square cloths, each with sides of 4/5 m.",
       "parts": [
         {
           "label": "(a)",
@@ -1039,7 +1039,7 @@
         "a": 5,
         "b": 6
       },
-      "stem": "Imagine two square tiles: one has sides of 1/5 m and the other has sides of 1/6 m.",
+      "stem": "Two square tiles: one has sides of 1/5 m and the other has sides of 1/6 m.",
       "parts": [
         {
           "label": "(a)",
@@ -1250,7 +1250,7 @@
           "d": 3
         }
       },
-      "stem": "Imagine a square rug has sides of 1 2/3 m.",
+      "stem": "A square rug has sides of 1 2/3 m.",
       "parts": [
         {
           "label": "(a)",
@@ -1449,7 +1449,7 @@
         "k": 25,
         "c": 60
       },
-      "stem": "Imagine a square tile has sides of 1/5 m, and 25 of these tiles cover a floor.",
+      "stem": "A square tile has sides of 1/5 m, and 25 of these tiles cover a floor.",
       "parts": [
         {
           "label": "(a)",

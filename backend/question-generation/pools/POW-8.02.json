@@ -414,7 +414,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a square plot has an area of 230 m^2. Use a calculator to find the length of one side in m, correct to 2 decimal places. (Leave out the units when you type.)",
+          "prompt": "A square plot has an area of 230 m^2. Use a calculator to find the length of one side in m, correct to 2 decimal places. (Leave out the units when you type.)",
           "why": {
             "POW-8.02/s1": "The side multiplies by itself to give the area, so the key is √, not x².",
             "POW-8.02/s2": "Key √ ( 230 ) = , with the whole area inside the bracket.",
@@ -758,7 +758,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a rectangular football pitch is 104 m long and 63 m wide. A player runs from one corner to the opposite corner. Use a calculator to find how far the player runs, in m, correct to 2 decimal places. (Leave out the units when you type.)",
+          "prompt": "A rectangular football pitch is 104 m long and 63 m wide. A player runs from one corner to the opposite corner. Use a calculator to find how far the player runs, in m, correct to 2 decimal places. (Leave out the units when you type.)",
           "why": {
             "POW-8.02/s1": "The diagonal is the side of a square holding both squares, so press the root key at the end.",
             "POW-8.02/s2": "Both squares go inside one bracket: 104^2 + 63^2 = 10816 + 3969 = 14785.",
@@ -846,7 +846,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a square tile has sides of 46.0 cm. Use the x² key to find the area of the tile in cm^2. (Leave out the units when you type.)",
+          "prompt": "A square tile has sides of 46.0 cm. Use the x² key to find the area of the tile in cm^2. (Leave out the units when you type.)",
           "why": {
             "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
             "POW-8.02/s2": "Key the whole number with its point: 46.0 x² = .",
@@ -923,7 +923,7 @@
         "n": 73,
         "b": 128
       },
-      "stem": "Imagine a square field has an area of 73 m^2. A second square field has sides of 12.8 m.",
+      "stem": "A square field has an area of 73 m^2. A second square field has sides of 12.8 m.",
       "parts": [
         {
           "label": null,
@@ -1352,7 +1352,7 @@
         "n": 189,
         "c": 300
       },
-      "stem": "Imagine a square plot has an area of 189 m^2. A fence costs KSh 300 for each metre.",
+      "stem": "A square plot has an area of 189 m^2. A fence costs KSh 300 for each metre.",
       "parts": [
         {
           "label": null,
@@ -1577,7 +1577,7 @@
         "L": 66,
         "F": 26
       },
-      "stem": "Imagine a ladder is 6.6 m long. Its foot stands 2.6 m out from the bottom of a wall.",
+      "stem": "A ladder is 6.6 m long. Its foot stands 2.6 m out from the bottom of a wall.",
       "parts": [
         {
           "label": null,

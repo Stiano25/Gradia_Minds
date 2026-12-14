@@ -114,7 +114,7 @@ const node = {
           wording: 'Find the area',
           context: 'square-tile',
           parts: [{
-            prompt: `Imagine a square tile has sides of ${dec(n, p)} m. Find its area in m^2. (Leave out the units when you type.)`,
+            prompt: `A square tile has sides of ${dec(n, p)} m. Find its area in m^2. (Leave out the units when you type.)`,
             answer: sqDec(n, p), check: rat(times(n, 2), pow10(2 * p)),
             why: sqWhy(n, p),
             distractors: take(sqDec(n, p), [wrongDec(n, p).m2, wrongDec(n, p).m1, perimeter(n, p), wrongDec(n, p).m4]),
@@ -193,7 +193,7 @@ const node = {
           wording: 'Find the area',
           context: 'photo-frame',
           parts: [{
-            prompt: `Imagine a square photo frame has sides of ${dec(n, p)} m. Find its area in m^2. (Leave out the units when you type.)`,
+            prompt: `A square photo frame has sides of ${dec(n, p)} m. Find its area in m^2. (Leave out the units when you type.)`,
             answer: sqDec(n, p), check: rat(times(n, 2), pow10(2 * p)),
             why: sqWhy(n, p),
             distractors: take(sqDec(n, p), [perimeter(n, p), wrongDec(n, p).m2, wrongDec(n, p).m4]),
@@ -231,7 +231,7 @@ const node = {
         return {
           wording: 'Mats on a hall floor',
           context: 'mats-hall',
-          stem: `Imagine a square mat has sides of ${x} m, and ${k} of these mats are laid out on a hall floor.`,
+          stem: `A square mat has sides of ${x} m, and ${k} of these mats are laid out on a hall floor.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -271,7 +271,7 @@ const node = {
         return {
           wording: 'Two tiles and their total',
           context: 'two-decimals',
-          stem: `Imagine two square tiles: one has sides of ${xa} m and the other has sides of ${xb} m.`,
+          stem: `Two square tiles: one has sides of ${xa} m and the other has sides of ${xb} m.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -311,7 +311,7 @@ const node = {
         return {
           wording: 'Every side twice as long',
           context: 'cloth-doubled',
-          stem: `Imagine a square cloth has sides of ${x} m.`,
+          stem: `A square cloth has sides of ${x} m.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -350,7 +350,7 @@ const node = {
         return {
           wording: 'Floor area and polish cost',
           context: 'tile-floor',
-          stem: `Imagine a square tile has sides of ${x} m, and ${k} of these tiles cover a floor.`,
+          stem: `A square tile has sides of ${x} m, and ${k} of these tiles cover a floor.`,
           parts: [
             {
               label: '(a)', marks: 1,

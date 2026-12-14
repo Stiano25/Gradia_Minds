@@ -2059,7 +2059,7 @@
       },
       {
         "id": "POW-9.05/f7-01",
-        "prompt": "Imagine a computer file is 2^11 KB. It is shared equally between 2^3 phones. Work out how many KB each phone gets.",
+        "prompt": "A computer file is 2^11 KB. It is shared equally between 2^3 phones. Work out how many KB each phone gets.",
         "context": "file-share",
         "answer": "256",
         "accepted": [
@@ -3110,7 +3110,7 @@
       },
       {
         "id": "POW-9.05/f32-01",
-        "prompt": "Imagine a computer file is 2^12 KB. It is shared equally between 2^3 phones. Work out how many KB each phone gets.",
+        "prompt": "A computer file is 2^12 KB. It is shared equally between 2^3 phones. Work out how many KB each phone gets.",
         "context": "file-share",
         "answer": "512",
         "accepted": [
@@ -3306,7 +3306,7 @@
       },
       {
         "id": "POW-9.05/f37-01",
-        "prompt": "Imagine a computer file is 2^10 KB. It is shared equally between 2^3 phones. Work out how many KB each phone gets.",
+        "prompt": "A computer file is 2^10 KB. It is shared equally between 2^3 phones. Work out how many KB each phone gets.",
         "context": "file-share",
         "answer": "128",
         "accepted": [
@@ -3357,7 +3357,7 @@
       },
       {
         "id": "POW-9.05/f38-01",
-        "prompt": "Imagine a computer file is 2^10 KB. It is shared equally between 2^2 phones. Work out how many KB each phone gets.",
+        "prompt": "A computer file is 2^10 KB. It is shared equally between 2^2 phones. Work out how many KB each phone gets.",
         "context": "file-share",
         "answer": "256",
         "accepted": [
@@ -3587,7 +3587,7 @@
       },
       {
         "id": "POW-9.05/f44-01",
-        "prompt": "Imagine a computer file is 2^12 KB. It is shared equally between 2^4 phones. Work out how many KB each phone gets.",
+        "prompt": "A computer file is 2^12 KB. It is shared equally between 2^4 phones. Work out how many KB each phone gets.",
         "context": "file-share",
         "answer": "256",
         "accepted": [
@@ -3826,7 +3826,7 @@
       },
       {
         "id": "POW-9.05/f50-01",
-        "prompt": "Imagine a computer file is 2^8 KB. It is shared equally between 2^4 phones. Work out how many KB each phone gets.",
+        "prompt": "A computer file is 2^8 KB. It is shared equally between 2^4 phones. Work out how many KB each phone gets.",
         "context": "file-share",
         "answer": "16",
         "accepted": [
@@ -4172,7 +4172,7 @@
       },
       {
         "id": "POW-9.05/f58-01",
-        "prompt": "Imagine a computer file is 2^10 KB. It is shared equally between 2^4 phones. Work out how many KB each phone gets.",
+        "prompt": "A computer file is 2^10 KB. It is shared equally between 2^4 phones. Work out how many KB each phone gets.",
         "context": "file-share",
         "answer": "64",
         "accepted": [

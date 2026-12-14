@@ -318,7 +318,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a square plot has an area of 16 m^2. Find the length of one side in m. (Leave out the units when you type.)",
+          "prompt": "A square plot has an area of 16 m^2. Find the length of one side in m. (Leave out the units when you type.)",
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 16.",
             "POW-7.04/s2": "Split 16 into prime factors: 2 × 2 × 2 × 2.",
@@ -711,7 +711,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a square tile has an area of 361 cm^2. Find the length of one side in cm. (Leave out the units when you type.)",
+          "prompt": "A square tile has an area of 361 cm^2. Find the length of one side in cm. (Leave out the units when you type.)",
           "why": {
             "POW-7.04/s1": "The root is the number that multiplies by itself to give 361.",
             "POW-7.04/s2": "Split 361 into prime factors: 19 × 19.",
@@ -869,7 +869,7 @@
       "params": {
         "r": 15
       },
-      "stem": "Imagine a square vegetable garden has an area of 225 m^2.",
+      "stem": "A square vegetable garden has an area of 225 m^2.",
       "parts": [
         {
           "label": "(a)",
@@ -1013,7 +1013,7 @@
       "params": {
         "r": 18
       },
-      "stem": "Imagine a square field has an area of 324 m^2.",
+      "stem": "A square field has an area of 324 m^2.",
       "parts": [
         {
           "label": "(a)",
@@ -1216,7 +1216,7 @@
         "r1": 9,
         "r2": 18
       },
-      "stem": "Imagine two square plots: the first has an area of 81 m^2 and the second has an area of 324 m^2.",
+      "stem": "Two square plots: the first has an area of 81 m^2 and the second has an area of 324 m^2.",
       "parts": [
         {
           "label": "(a)",
@@ -1431,7 +1431,7 @@
         "a": 6,
         "k": 10
       },
-      "stem": "Imagine square tiles of area 36 cm^2 are used to cover a square floor of area 3600 cm^2, with no gaps.",
+      "stem": "Square tiles of area 36 cm^2 are used to cover a square floor of area 3600 cm^2, with no gaps.",
       "parts": [
         {
           "label": "(a)",
@@ -1646,7 +1646,7 @@
         "r": 13,
         "c": 60
       },
-      "stem": "Imagine a square plot has an area of 169 m^2. A fence costs KSh 60 for each metre.",
+      "stem": "A square plot has an area of 169 m^2. A fence costs KSh 60 for each metre.",
       "parts": [
         {
           "label": "(a)",

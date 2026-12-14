@@ -124,7 +124,7 @@ const node = {
           wording: 'Find the area',
           context: 'paper-sheet',
           parts: [{
-            prompt: `Imagine a square sheet of paper has sides of ${show(o)} m. Find its area in m^2. (Leave out the units when you type.)`,
+            prompt: `A square sheet of paper has sides of ${show(o)} m. Find its area in m^2. (Leave out the units when you type.)`,
             answer: sqFrac(o), check: rat(times(top(o), 2), times(o.d, 2)),
             why: sqWhy(o),
             distractors: wordDist(o),
@@ -204,7 +204,7 @@ const node = {
           wording: 'Find the area',
           context: 'vegetable-bed',
           parts: [{
-            prompt: `Imagine a square vegetable bed has sides of ${show(o)} m. Find its area in m^2. (Leave out the units when you type.)`,
+            prompt: `A square vegetable bed has sides of ${show(o)} m. Find its area in m^2. (Leave out the units when you type.)`,
             answer: sqFrac(o), check: rat(times(top(o), 2), times(o.d, 2)),
             why: sqWhy(o),
             distractors: wordDist(o),
@@ -245,7 +245,7 @@ const node = {
         return {
           wording: 'Area of many cloths',
           context: 'cloth-stack',
-          stem: `Imagine ${k} identical square cloths, each with sides of ${show(o)} m.`,
+          stem: `${k} identical square cloths, each with sides of ${show(o)} m.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -278,7 +278,7 @@ const node = {
         return {
           wording: 'Two tiles and their total',
           context: 'two-tiles',
-          stem: `Imagine two square tiles: one has sides of 1/${a} m and the other has sides of 1/${b} m.`,
+          stem: `Two square tiles: one has sides of 1/${a} m and the other has sides of 1/${b} m.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -327,7 +327,7 @@ const node = {
         return {
           wording: 'Mixed number sides, area and twice the sides',
           context: 'rug-doubled',
-          stem: `Imagine a square rug has sides of ${show(o)} m.`,
+          stem: `A square rug has sides of ${show(o)} m.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -385,7 +385,7 @@ const node = {
         return {
           wording: 'Tiles and polish cost',
           context: 'tile-floor',
-          stem: `Imagine a square tile has sides of ${show(o)} m, and ${k} of these tiles cover a floor.`,
+          stem: `A square tile has sides of ${show(o)} m, and ${k} of these tiles cover a floor.`,
           parts: [
             {
               label: '(a)', marks: 1,

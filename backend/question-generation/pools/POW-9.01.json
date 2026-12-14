@@ -389,7 +389,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a cube-shaped box has edges of 4 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
+          "prompt": "A cube-shaped box has edges of 4 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
           "why": {
             "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
             "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
@@ -747,7 +747,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a cube-shaped water tank has edges of 4 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
+          "prompt": "A cube-shaped water tank has edges of 4 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
           "why": {
             "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
             "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
@@ -827,7 +827,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a cube puzzle built from small cubes, 3 along each edge: 3 by 3 by 3. How many small cubes are there in all?",
+          "prompt": "A cube puzzle built from small cubes, 3 along each edge: 3 by 3 by 3. How many small cubes are there in all?",
           "why": {
             "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
             "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
@@ -904,7 +904,7 @@
         "n": 4,
         "k": 5
       },
-      "stem": "Imagine a cube-shaped box has edges of 4 cm.",
+      "stem": "A cube-shaped box has edges of 4 cm.",
       "parts": [
         {
           "label": "(a)",
@@ -1051,7 +1051,7 @@
       "params": {
         "n": 5
       },
-      "stem": "Imagine a cube-shaped crate has edges of 5 m.",
+      "stem": "A cube-shaped crate has edges of 5 m.",
       "parts": [
         {
           "label": "(a)",
@@ -1185,7 +1185,7 @@
         "n": 6,
         "m": 5
       },
-      "stem": "Imagine a big dice has edges of 6 cm and a small dice has edges of 5 cm. Both are cubes.",
+      "stem": "A big dice has edges of 6 cm and a small dice has edges of 5 cm. Both are cubes.",
       "parts": [
         {
           "label": "(a)",

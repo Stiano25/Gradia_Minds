@@ -149,7 +149,7 @@ const node = {
           wording: 'Area of a square tile',
           context: 'table-tile',
           parts: [{
-            prompt: `Imagine a square tile has sides of ${dec(a, 2)} m. Use tables to find its area in m^2. (Leave out the units when you type.)`,
+            prompt: `A square tile has sides of ${dec(a, 2)} m. Use tables to find its area in m^2. (Leave out the units when you type.)`,
             answer: sqAt(a, 0), check: sqCheck(a, 0),
             why: {
               ...sqWhy(a, 0),
@@ -169,7 +169,7 @@ const node = {
           wording: 'Side of a square plot',
           context: 'table-plot',
           parts: [{
-            prompt: `Imagine a square plot has an area of ${dec(a, 2)} m^2. Use tables to find the length of one side in m. (Leave out the units when you type.)`,
+            prompt: `A square plot has an area of ${dec(a, 2)} m^2. Use tables to find the length of one side in m. (Leave out the units when you type.)`,
             answer: rtAt(a, 0), check: rtCheck(a, 0),
             why: {
               ...rtWhy(a, 0),
@@ -325,7 +325,7 @@ const node = {
         return {
           wording: 'Area of a plot, then the fencing',
           context: 'plot-fence',
-          stem: `Imagine a square plot has sides of ${sideTxt} m. Fencing costs KSh ${c} for each metre.`,
+          stem: `A square plot has sides of ${sideTxt} m. Fencing costs KSh ${c} for each metre.`,
           parts: [
             {
               label: '(a)', marks: 2,
@@ -371,7 +371,7 @@ const node = {
         return {
           wording: 'Side of a plot from its area, then the fencing',
           context: 'plot-root-fence',
-          stem: `Imagine a square plot has an area of ${a} m^2. Fencing costs KSh ${c} for each metre.`,
+          stem: `A square plot has an area of ${a} m^2. Fencing costs KSh ${c} for each metre.`,
           parts: [
             {
               label: '(a)', marks: 2,
@@ -418,7 +418,7 @@ const node = {
         return {
           wording: 'Two squares ten times apart',
           context: 'two-squares',
-          stem: `Imagine two square tiles: the first has sides of ${smallTxt} cm and the second has sides of ${bigTxt} cm.`,
+          stem: `Two square tiles: the first has sides of ${smallTxt} cm and the second has sides of ${bigTxt} cm.`,
           parts: [
             {
               label: '(a)', marks: 1,

@@ -258,7 +258,7 @@ const node = {
           wording: 'A millimetre as a power of ten',
           context: 'millimetre',
           parts: [{
-            prompt: `Imagine a length is written as 10^-${n} m, which is a fraction of a metre. Write that length as a fraction of a metre.`,
+            prompt: `A length is written as 10^-${n} m, which is a fraction of a metre. Write that length as a fraction of a metre.`,
             answer: ans, check: acc,
             why: {
               [S(1)]: `The minus index belongs to the 10.`,

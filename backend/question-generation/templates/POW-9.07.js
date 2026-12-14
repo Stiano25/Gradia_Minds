@@ -239,7 +239,7 @@ const node = {
           wording: 'Read a shrinking pattern',
           context: 'shrinking-pattern',
           parts: [{
-            prompt: `Imagine a pattern runs ${row}, and each step divides by ${b}. Write the value shown when the index reaches 0, that is ${b}^0.`,
+            prompt: `A pattern runs ${row}, and each step divides by ${b}. Write the value shown when the index reaches 0, that is ${b}^0.`,
             answer: ans, check: rat(power(b, 4) / power(b, 4)),
             why: {
               [S(1)]: `Each step divides by ${b}, so the row keeps shrinking but never reaches 0.`,
@@ -399,7 +399,7 @@ const node = {
         return {
           wording: 'The shrinking row of powers',
           context: 'shrinking-row',
-          stem: `Imagine the row ${b}^3 = ${power(b, 3)}, ${b}^2 = ${power(b, 2)}, ${b}^1 = ${b}, where every step divides by ${b}.`,
+          stem: `The row ${b}^3 = ${power(b, 3)}, ${b}^2 = ${power(b, 2)}, ${b}^1 = ${b}, where every step divides by ${b}.`,
           parts: [
             {
               label: '(a)', marks: 1,

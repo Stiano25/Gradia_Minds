@@ -354,7 +354,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a message is sent to 4 people. Each of them sends it on to 4 new people, and so on. After 5 rounds the number of people reached is 4 × 4 × 4 × 4 × 4. Write this using indices.",
+          "prompt": "A message is sent to 4 people. Each of them sends it on to 4 new people, and so on. After 5 rounds the number of people reached is 4 × 4 × 4 × 4 × 4. Write this using indices.",
           "why": {
             "POW-9.03/s1": "The factor that repeats is 4, so the base is 4.",
             "POW-9.03/s2": "You counted 5 of the 4s, so the index is 5.",
@@ -1463,7 +1463,7 @@
         "b": 5,
         "k": 2
       },
-      "stem": "Imagine a video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 2 is 5 × 5.",
+      "stem": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 2 is 5 × 5.",
       "parts": [
         {
           "label": "(a)",

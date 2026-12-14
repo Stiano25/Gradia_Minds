@@ -6041,7 +6041,7 @@
       },
       {
         "id": "POW-9.06/f3-01.1",
-        "prompt": "Imagine a square tile has sides of 2^4 cm. A second square tile has sides as long as the area of the first tile.\n(a) Write the area of the first tile as a power of 2.",
+        "prompt": "A square tile has sides of 2^4 cm. A second square tile has sides as long as the area of the first tile.\n(a) Write the area of the first tile as a power of 2.",
         "context": "two-tiles",
         "answer": "2^8",
         "accepted": [
@@ -6081,7 +6081,7 @@
       },
       {
         "id": "POW-9.06/f3-01.2",
-        "prompt": "Imagine a square tile has sides of 2^4 cm. A second square tile has sides as long as the area of the first tile.\n(a) Answer: 2^8\n(b) Write the area of the second tile as a power of 2.",
+        "prompt": "A square tile has sides of 2^4 cm. A second square tile has sides as long as the area of the first tile.\n(a) Answer: 2^8\n(b) Write the area of the second tile as a power of 2.",
         "context": "two-tiles",
         "answer": "2^16",
         "accepted": [

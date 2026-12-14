@@ -4998,7 +4998,7 @@
       },
       {
         "id": "POW-9.10/f2-01.1",
-        "prompt": "Imagine a prize draw is worth KSh 100000. A second prize is 1/100 of the first prize.\n(a) Write the first prize in the form 10^k, and state the value of k.",
+        "prompt": "A prize draw is worth KSh 100000. A second prize is 1/100 of the first prize.\n(a) Write the first prize in the form 10^k, and state the value of k.",
         "context": "prize-draw",
         "answer": "5",
         "accepted": [
@@ -5041,7 +5041,7 @@
       },
       {
         "id": "POW-9.10/f2-01.2",
-        "prompt": "Imagine a prize draw is worth KSh 100000. A second prize is 1/100 of the first prize.\n(a) Answer: 5\n(b) Find log 0.01, the fraction of the first prize that the second prize is worth.",
+        "prompt": "A prize draw is worth KSh 100000. A second prize is 1/100 of the first prize.\n(a) Answer: 5\n(b) Find log 0.01, the fraction of the first prize that the second prize is worth.",
         "context": "prize-draw",
         "answer": "-2",
         "accepted": [
@@ -5095,7 +5095,7 @@
       },
       {
         "id": "POW-9.10/f2-01.3",
-        "prompt": "Imagine a prize draw is worth KSh 100000. A second prize is 1/100 of the first prize.\n(a) Answer: 5\n(b) Answer: -2\n(c) Use your two answers to work out log 0.01 + log 100.",
+        "prompt": "A prize draw is worth KSh 100000. A second prize is 1/100 of the first prize.\n(a) Answer: 5\n(b) Answer: -2\n(c) Use your two answers to work out log 0.01 + log 100.",
         "context": "prize-draw",
         "answer": "0",
         "accepted": [
@@ -6331,7 +6331,7 @@
       },
       {
         "id": "POW-9.10/f20-01.1",
-        "prompt": "Imagine a prize draw is worth KSh 1000000. A second prize is 1/100 of the first prize.\n(a) Write the first prize in the form 10^k, and state the value of k.",
+        "prompt": "A prize draw is worth KSh 1000000. A second prize is 1/100 of the first prize.\n(a) Write the first prize in the form 10^k, and state the value of k.",
         "context": "prize-draw",
         "answer": "6",
         "accepted": [
@@ -6374,7 +6374,7 @@
       },
       {
         "id": "POW-9.10/f20-01.2",
-        "prompt": "Imagine a prize draw is worth KSh 1000000. A second prize is 1/100 of the first prize.\n(a) Answer: 6\n(b) Find log 0.01, the fraction of the first prize that the second prize is worth.",
+        "prompt": "A prize draw is worth KSh 1000000. A second prize is 1/100 of the first prize.\n(a) Answer: 6\n(b) Find log 0.01, the fraction of the first prize that the second prize is worth.",
         "context": "prize-draw",
         "answer": "-2",
         "accepted": [
@@ -6428,7 +6428,7 @@
       },
       {
         "id": "POW-9.10/f20-01.3",
-        "prompt": "Imagine a prize draw is worth KSh 1000000. A second prize is 1/100 of the first prize.\n(a) Answer: 6\n(b) Answer: -2\n(c) Use your two answers to work out log 0.01 + log 100.",
+        "prompt": "A prize draw is worth KSh 1000000. A second prize is 1/100 of the first prize.\n(a) Answer: 6\n(b) Answer: -2\n(c) Use your two answers to work out log 0.01 + log 100.",
         "context": "prize-draw",
         "answer": "0",
         "accepted": [
