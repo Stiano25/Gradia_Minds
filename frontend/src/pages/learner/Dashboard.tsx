@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { WelcomeBubble, givenName, type BubbleMode } from '@/components/learner/WelcomeHeader'
 import { QuestNextCard } from '@/components/learner/QuestNextCard'
-import { ModalityPreferencePrompt } from '@/components/learner/ModalityPreferencePrompt'
 import { prefersReducedMotion, useLearnerFrame } from '@/components/learner/home/FrameContext'
 import {
   ASK_ERR,
@@ -162,9 +161,6 @@ export const LearnerDashboard = () => {
             <QuestNextCard view={view} onRetry={() => void load()} />
           </div>
           {/* Practice card hidden until a real quick-round endpoint exists. */}
-        </div>
-        <div className="print:hidden">
-          <ModalityPreferencePrompt />
         </div>
       </LearnerPage>
     </>
