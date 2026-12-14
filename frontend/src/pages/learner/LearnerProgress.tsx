@@ -212,32 +212,34 @@ export const LearnerProgress = () => {
             </div>
           )}
 
-          {practice.length > 0 && (
-            <>
-              <div className="ls-h">
-                <h2>Worth another go</h2>
+          <div className={`ls-split ${practice.length > 0 && scores.length >= 2 ? 'is-two' : ''}`}>
+            {practice.length > 0 && (
+              <div>
+                <div className="ls-h">
+                  <h2>Worth another go</h2>
+                </div>
+                <div className="ls-list">
+                  {practice.slice(0, 6).map((s) => (
+                    <div key={s.learningOutcomeKey} className="ls-row">
+                      <span className="ls-row-ic y">
+                        <Target strokeWidth={2} aria-hidden />
+                      </span>
+                      <span className="ls-row-t">{s.skillFocus}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="ls-list">
-                {practice.slice(0, 6).map((s) => (
-                  <div key={s.learningOutcomeKey} className="ls-row">
-                    <span className="ls-row-ic y">
-                      <Target strokeWidth={2} aria-hidden />
-                    </span>
-                    <span className="ls-row-t">{s.skillFocus}</span>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
+            )}
 
-          {scores.length >= 2 && (
-            <>
-              <div className="ls-h">
-                <h2>Recent scores</h2>
+            {scores.length >= 2 && (
+              <div>
+                <div className="ls-h">
+                  <h2>Recent scores</h2>
+                </div>
+                <ScoresChart points={scores} />
               </div>
-              <ScoresChart points={scores} />
-            </>
-          )}
+            )}
+          </div>
         </>
       )}
     </PageFrame>
