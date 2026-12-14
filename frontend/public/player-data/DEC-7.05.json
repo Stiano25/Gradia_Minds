@@ -173,7 +173,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 17.1 ÷ 0.9 became 171 ÷ 9.",
-          "DEC-7.05/s3": "You divided 171 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 171 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 17.1, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -223,7 +223,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 8.1 ÷ 0.9 became 81 ÷ 9.",
-          "DEC-7.05/s3": "You divided 81 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 81 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 8.1, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-jug",
@@ -273,7 +273,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 2.4 ÷ 0.3 became 24 ÷ 3.",
-          "DEC-7.05/s3": "You divided 24 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 24 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.4, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-jug",
@@ -323,7 +323,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 9.6 ÷ 0.4 became 96 ÷ 4.",
-          "DEC-7.05/s3": "You divided 96 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 96 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 9.6, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -373,7 +373,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 11.7 ÷ 0.9 became 117 ÷ 9.",
-          "DEC-7.05/s3": "You divided 117 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 117 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 11.7, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-divide",
@@ -423,7 +423,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 22.4 ÷ 0.8 became 224 ÷ 8.",
-          "DEC-7.05/s3": "You divided 224 by 8 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 224 by 8 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 22.4, because 0.8 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -473,7 +473,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 5.6 ÷ 0.7 became 56 ÷ 7.",
-          "DEC-7.05/s3": "You divided 56 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 56 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 5.6, because 0.7 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-jug",
@@ -523,7 +523,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 2.8 ÷ 0.4 became 28 ÷ 4.",
-          "DEC-7.05/s3": "You divided 28 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 28 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.8, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -573,7 +573,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 2.4 ÷ 0.4 became 24 ÷ 4.",
-          "DEC-7.05/s3": "You divided 24 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 24 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.4, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-divide",
@@ -623,7 +623,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.8 ÷ 0.9 became 18 ÷ 9.",
-          "DEC-7.05/s3": "You divided 18 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 18 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.8, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -673,7 +673,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 10.8 ÷ 0.4 became 108 ÷ 4.",
-          "DEC-7.05/s3": "You divided 108 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 108 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 10.8, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -723,7 +723,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 5.6 ÷ 0.7 became 56 ÷ 7.",
-          "DEC-7.05/s3": "You divided 56 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 56 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 5.6, because 0.7 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-divide",
@@ -773,7 +773,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 9.6 ÷ 0.6 became 96 ÷ 6.",
-          "DEC-7.05/s3": "You divided 96 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 96 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 9.6, because 0.6 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-divide",
@@ -823,7 +823,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 3.6 ÷ 0.2 became 36 ÷ 2.",
-          "DEC-7.05/s3": "You divided 36 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 36 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.6, because 0.2 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-jug",
@@ -873,7 +873,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.2 ÷ 0.2 became 12 ÷ 2.",
-          "DEC-7.05/s3": "You divided 12 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 12 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.2, because 0.2 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -923,7 +923,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 9.2 ÷ 0.4 became 92 ÷ 4.",
-          "DEC-7.05/s3": "You divided 92 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 92 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 9.2, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -973,7 +973,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 6.3 ÷ 0.7 became 63 ÷ 7.",
-          "DEC-7.05/s3": "You divided 63 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 63 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 6.3, because 0.7 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -1023,7 +1023,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 5.6 ÷ 0.4 became 56 ÷ 4.",
-          "DEC-7.05/s3": "You divided 56 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 56 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 5.6, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -1073,7 +1073,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 6.4 ÷ 0.8 became 64 ÷ 8.",
-          "DEC-7.05/s3": "You divided 64 by 8 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 64 by 8 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 6.4, because 0.8 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-jug",
@@ -1123,7 +1123,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 8.4 ÷ 0.6 became 84 ÷ 6.",
-          "DEC-7.05/s3": "You divided 84 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 84 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 8.4, because 0.6 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -1173,7 +1173,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 3.9 ÷ 0.3 became 39 ÷ 3.",
-          "DEC-7.05/s3": "You divided 39 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 39 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.9, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -1223,7 +1223,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 2.8 ÷ 0.7 became 28 ÷ 7.",
-          "DEC-7.05/s3": "You divided 28 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 28 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.8, because 0.7 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-divide",
@@ -1273,7 +1273,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 3.5 ÷ 0.7 became 35 ÷ 7.",
-          "DEC-7.05/s3": "You divided 35 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 35 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.5, because 0.7 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-divide",
@@ -1323,7 +1323,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.8 ÷ 0.9 became 18 ÷ 9.",
-          "DEC-7.05/s3": "You divided 18 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 18 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.8, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-jug",
@@ -1373,7 +1373,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 12.6 ÷ 0.6 became 126 ÷ 6.",
-          "DEC-7.05/s3": "You divided 126 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 126 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 12.6, because 0.6 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -1423,7 +1423,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.5 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 9.5 ÷ 0.5 became 95 ÷ 5.",
-          "DEC-7.05/s3": "You divided 95 by 5 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 95 by 5 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 9.5, because 0.5 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -1473,7 +1473,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 15.2 ÷ 0.8 became 152 ÷ 8.",
-          "DEC-7.05/s3": "You divided 152 by 8 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 152 by 8 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 15.2, because 0.8 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-divide",
@@ -1523,7 +1523,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.6 ÷ 0.8 became 16 ÷ 8.",
-          "DEC-7.05/s3": "You divided 16 by 8 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 16 by 8 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.6, because 0.8 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-jug",
@@ -1573,7 +1573,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 3.3 ÷ 0.3 became 33 ÷ 3.",
-          "DEC-7.05/s3": "You divided 33 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 33 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.3, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-jug",
@@ -1623,7 +1623,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 9.9 ÷ 0.9 became 99 ÷ 9.",
-          "DEC-7.05/s3": "You divided 99 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 99 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 9.9, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -1673,7 +1673,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.5 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 10.5 ÷ 0.5 became 105 ÷ 5.",
-          "DEC-7.05/s3": "You divided 105 by 5 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 105 by 5 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 10.5, because 0.5 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -1723,7 +1723,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 3.8 ÷ 0.2 became 38 ÷ 2.",
-          "DEC-7.05/s3": "You divided 38 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 38 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.8, because 0.2 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-jug",
@@ -1773,7 +1773,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 2.1 ÷ 0.3 became 21 ÷ 3.",
-          "DEC-7.05/s3": "You divided 21 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 21 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.1, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -1823,7 +1823,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 14.4 ÷ 0.9 became 144 ÷ 9.",
-          "DEC-7.05/s3": "You divided 144 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 144 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 14.4, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -1873,7 +1873,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 11.2 ÷ 0.4 became 112 ÷ 4.",
-          "DEC-7.05/s3": "You divided 112 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 112 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 11.2, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -1923,7 +1923,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.5 ÷ 0.3 became 15 ÷ 3.",
-          "DEC-7.05/s3": "You divided 15 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 15 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.5, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -1973,7 +1973,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 14.4 ÷ 0.8 became 144 ÷ 8.",
-          "DEC-7.05/s3": "You divided 144 by 8 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 144 by 8 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 14.4, because 0.8 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-divide",
@@ -2023,7 +2023,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 4.2 ÷ 0.3 became 42 ÷ 3.",
-          "DEC-7.05/s3": "You divided 42 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 42 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 4.2, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -2073,7 +2073,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.5 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 13.5 ÷ 0.5 became 135 ÷ 5.",
-          "DEC-7.05/s3": "You divided 135 by 5 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 135 by 5 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 13.5, because 0.5 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -2123,7 +2123,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 11.2 ÷ 0.8 became 112 ÷ 8.",
-          "DEC-7.05/s3": "You divided 112 by 8 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 112 by 8 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 11.2, because 0.8 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -2173,7 +2173,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 2.8 ÷ 0.7 became 28 ÷ 7.",
-          "DEC-7.05/s3": "You divided 28 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 28 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.8, because 0.7 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -2223,7 +2223,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 18.4 ÷ 0.8 became 184 ÷ 8.",
-          "DEC-7.05/s3": "You divided 184 by 8 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 184 by 8 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 18.4, because 0.8 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -2273,7 +2273,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 4.2 ÷ 0.3 became 42 ÷ 3.",
-          "DEC-7.05/s3": "You divided 42 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 42 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 4.2, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -2323,7 +2323,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 26.1 ÷ 0.9 became 261 ÷ 9.",
-          "DEC-7.05/s3": "You divided 261 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 261 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 26.1, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -2373,7 +2373,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 18.4 ÷ 0.8 became 184 ÷ 8.",
-          "DEC-7.05/s3": "You divided 184 by 8 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 184 by 8 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 18.4, because 0.8 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -2423,7 +2423,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 13.5 ÷ 0.9 became 135 ÷ 9.",
-          "DEC-7.05/s3": "You divided 135 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 135 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 13.5, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -2473,7 +2473,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 4.8 ÷ 0.6 became 48 ÷ 6.",
-          "DEC-7.05/s3": "You divided 48 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 48 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 4.8, because 0.6 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-jug",
@@ -2523,7 +2523,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 7.8 ÷ 0.6 became 78 ÷ 6.",
-          "DEC-7.05/s3": "You divided 78 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 78 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 7.8, because 0.6 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -2573,7 +2573,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 5.4 ÷ 0.3 became 54 ÷ 3.",
-          "DEC-7.05/s3": "You divided 54 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 54 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 5.4, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-divide",
@@ -2623,7 +2623,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 10.8 ÷ 0.9 became 108 ÷ 9.",
-          "DEC-7.05/s3": "You divided 108 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 108 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 10.8, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -2673,7 +2673,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 15.4 ÷ 0.7 became 154 ÷ 7.",
-          "DEC-7.05/s3": "You divided 154 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 154 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 15.4, because 0.7 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -2723,7 +2723,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 0.6 ÷ 0.3 became 6 ÷ 3.",
-          "DEC-7.05/s3": "You divided 6 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 6 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.6, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-jug",
@@ -2773,7 +2773,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 7.2 ÷ 0.4 became 72 ÷ 4.",
-          "DEC-7.05/s3": "You divided 72 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 72 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 7.2, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -2823,7 +2823,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 4.9 ÷ 0.7 became 49 ÷ 7.",
-          "DEC-7.05/s3": "You divided 49 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 49 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 4.9, because 0.7 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -2873,7 +2873,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 10.8 ÷ 0.6 became 108 ÷ 6.",
-          "DEC-7.05/s3": "You divided 108 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 108 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 10.8, because 0.6 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-divide",
@@ -2923,7 +2923,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 4.8 ÷ 0.3 became 48 ÷ 3.",
-          "DEC-7.05/s3": "You divided 48 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 48 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 4.8, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -2973,7 +2973,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 5.4 ÷ 0.3 became 54 ÷ 3.",
-          "DEC-7.05/s3": "You divided 54 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 54 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 5.4, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-how-many",
@@ -3023,7 +3023,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 5.4 ÷ 0.9 became 54 ÷ 9.",
-          "DEC-7.05/s3": "You divided 54 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 54 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 5.4, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-divide",
@@ -3073,7 +3073,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 7.2 ÷ 0.4 became 72 ÷ 4.",
-          "DEC-7.05/s3": "You divided 72 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 72 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 7.2, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-divide",
@@ -3123,7 +3123,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.5 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 3.5 ÷ 0.5 became 35 ÷ 5.",
-          "DEC-7.05/s3": "You divided 35 by 5 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 35 by 5 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.5, because 0.5 is less than 1."
         },
         "templateId": "DEC-7.05/t-easy-work-out",
@@ -3175,7 +3175,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.19 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 7.41 ÷ 0.19 became 741 ÷ 19.",
-          "DEC-7.05/s3": "You divided 741 by 19 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 741 by 19 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 7.41, because 0.19 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -3225,7 +3225,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.07 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 2.59 ÷ 0.07 became 259 ÷ 7.",
-          "DEC-7.05/s3": "You divided 259 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 259 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.59, because 0.07 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -3275,7 +3275,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.06 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.6 ÷ 0.06 became 60 ÷ 6.",
-          "DEC-7.05/s3": "You divided 60 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 60 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.6, because 0.06 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -3325,7 +3325,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.17 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 2.21 ÷ 0.17 became 221 ÷ 17.",
-          "DEC-7.05/s3": "You divided 221 by 17 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 221 by 17 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.21, because 0.17 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -3375,7 +3375,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.72 ÷ 0.4 became 17.2 ÷ 4.",
-          "DEC-7.05/s3": "You divided 17.2 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 17.2 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.72, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-decimal-answer",
@@ -3425,7 +3425,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 6.64 ÷ 0.8 became 66.4 ÷ 8.",
-          "DEC-7.05/s3": "You divided 66.4 by 8 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 66.4 by 8 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 6.64, because 0.8 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-decimal-answer",
@@ -3475,7 +3475,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.04 ÷ 0.8 became 10.4 ÷ 8.",
-          "DEC-7.05/s3": "You divided 10.4 by 8 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 10.4 by 8 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.04, because 0.8 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-decimal-answer",
@@ -3525,7 +3525,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.02 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.34 ÷ 0.02 became 34 ÷ 2.",
-          "DEC-7.05/s3": "You divided 34 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 34 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.34, because 0.02 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -3575,7 +3575,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.13 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 4.55 ÷ 0.13 became 455 ÷ 13.",
-          "DEC-7.05/s3": "You divided 455 by 13 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 455 by 13 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 4.55, because 0.13 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-drum",
@@ -3625,7 +3625,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.03 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.36 ÷ 0.03 became 36 ÷ 3.",
-          "DEC-7.05/s3": "You divided 36 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 36 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.36, because 0.03 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -3675,7 +3675,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 4.38 ÷ 0.6 became 43.8 ÷ 6.",
-          "DEC-7.05/s3": "You divided 43.8 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 43.8 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 4.38, because 0.6 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-decimal-answer",
@@ -3725,7 +3725,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 3.4 ÷ 0.2 became 34 ÷ 2.",
-          "DEC-7.05/s3": "You divided 34 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 34 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.4, because 0.2 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-drum",
@@ -3775,7 +3775,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 7.2 ÷ 0.4 became 72 ÷ 4.",
-          "DEC-7.05/s3": "You divided 72 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 72 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 7.2, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-drum",
@@ -3825,7 +3825,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.04 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.76 ÷ 0.04 became 76 ÷ 4.",
-          "DEC-7.05/s3": "You divided 76 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 76 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.76, because 0.04 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -3875,7 +3875,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.15 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.75 ÷ 0.15 became 75 ÷ 15.",
-          "DEC-7.05/s3": "You divided 75 by 15 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 75 by 15 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.75, because 0.15 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -3925,7 +3925,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.02 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.2 ÷ 0.02 became 20 ÷ 2.",
-          "DEC-7.05/s3": "You divided 20 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 20 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.2, because 0.02 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -3975,7 +3975,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 7.2 ÷ 0.6 became 72 ÷ 6.",
-          "DEC-7.05/s3": "You divided 72 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 72 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 7.2, because 0.6 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-drum",
@@ -4025,7 +4025,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.04 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.72 ÷ 0.04 became 72 ÷ 4.",
-          "DEC-7.05/s3": "You divided 72 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 72 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.72, because 0.04 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -4075,7 +4075,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.12 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 1.32 ÷ 0.12 became 132 ÷ 12.",
-          "DEC-7.05/s3": "You divided 132 by 12 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 132 by 12 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.32, because 0.12 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -4125,7 +4125,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.19 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.38 ÷ 0.19 became 38 ÷ 19.",
-          "DEC-7.05/s3": "You divided 38 by 19 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 38 by 19 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.38, because 0.19 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-evaluate",
@@ -4175,7 +4175,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.2 ÷ 0.3 became 12 ÷ 3.",
-          "DEC-7.05/s3": "You divided 12 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 12 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.2, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-drum",
@@ -4225,7 +4225,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.18 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 2.16 ÷ 0.18 became 216 ÷ 18.",
-          "DEC-7.05/s3": "You divided 216 by 18 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 216 by 18 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.16, because 0.18 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -4275,7 +4275,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 7.74 ÷ 0.9 became 77.4 ÷ 9.",
-          "DEC-7.05/s3": "You divided 77.4 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 77.4 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 7.74, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-decimal-answer",
@@ -4325,7 +4325,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.86 ÷ 0.3 became 18.6 ÷ 3.",
-          "DEC-7.05/s3": "You divided 18.6 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 18.6 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.86, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-decimal-answer",
@@ -4375,7 +4375,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.06 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.72 ÷ 0.06 became 72 ÷ 6.",
-          "DEC-7.05/s3": "You divided 72 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 72 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.72, because 0.06 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-drum",
@@ -4425,7 +4425,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.15 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 4.95 ÷ 0.15 became 495 ÷ 15.",
-          "DEC-7.05/s3": "You divided 495 by 15 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 495 by 15 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 4.95, because 0.15 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -4475,7 +4475,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.06 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.6 ÷ 0.06 became 60 ÷ 6.",
-          "DEC-7.05/s3": "You divided 60 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 60 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.6, because 0.06 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -4525,7 +4525,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.13 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 3.51 ÷ 0.13 became 351 ÷ 13.",
-          "DEC-7.05/s3": "You divided 351 by 13 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 351 by 13 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.51, because 0.13 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-drum",
@@ -4575,7 +4575,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.25 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 8.25 ÷ 0.25 became 825 ÷ 25.",
-          "DEC-7.05/s3": "You divided 825 by 25 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 825 by 25 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 8.25, because 0.25 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -4625,7 +4625,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.15 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 4.2 ÷ 0.15 became 420 ÷ 15.",
-          "DEC-7.05/s3": "You divided 420 by 15 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 420 by 15 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 4.2, because 0.15 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -4675,7 +4675,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.18 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.72 ÷ 0.18 became 72 ÷ 18.",
-          "DEC-7.05/s3": "You divided 72 by 18 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 72 by 18 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.72, because 0.18 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -4725,7 +4725,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.04 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 1.48 ÷ 0.04 became 148 ÷ 4.",
-          "DEC-7.05/s3": "You divided 148 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 148 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.48, because 0.04 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -4775,7 +4775,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 12.6 ÷ 0.6 became 126 ÷ 6.",
-          "DEC-7.05/s3": "You divided 126 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 126 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 12.6, because 0.6 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-drum",
@@ -4825,7 +4825,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.24 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 6.48 ÷ 0.24 became 648 ÷ 24.",
-          "DEC-7.05/s3": "You divided 648 by 24 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 648 by 24 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 6.48, because 0.24 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -4875,7 +4875,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 0.62 ÷ 0.2 became 6.2 ÷ 2.",
-          "DEC-7.05/s3": "You divided 6.2 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 6.2 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.62, because 0.2 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-evaluate",
@@ -4925,7 +4925,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 9.8 ÷ 0.7 became 98 ÷ 7.",
-          "DEC-7.05/s3": "You divided 98 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 98 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 9.8, because 0.7 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-drum",
@@ -4975,7 +4975,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.23 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 3.45 ÷ 0.23 became 345 ÷ 23.",
-          "DEC-7.05/s3": "You divided 345 by 23 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 345 by 23 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.45, because 0.23 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -5025,7 +5025,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.17 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 3.23 ÷ 0.17 became 323 ÷ 17.",
-          "DEC-7.05/s3": "You divided 323 by 17 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 323 by 17 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.23, because 0.17 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -5075,7 +5075,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.17 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 2.21 ÷ 0.17 became 221 ÷ 17.",
-          "DEC-7.05/s3": "You divided 221 by 17 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 221 by 17 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.21, because 0.17 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -5125,7 +5125,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.4 ÷ 0.2 became 14 ÷ 2.",
-          "DEC-7.05/s3": "You divided 14 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 14 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.4, because 0.2 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-drum",
@@ -5175,7 +5175,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.24 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 8.4 ÷ 0.24 became 840 ÷ 24.",
-          "DEC-7.05/s3": "You divided 840 by 24 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 840 by 24 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 8.4, because 0.24 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -5225,7 +5225,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.23 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 3.68 ÷ 0.23 became 368 ÷ 23.",
-          "DEC-7.05/s3": "You divided 368 by 23 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 368 by 23 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.68, because 0.23 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -5275,7 +5275,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.5 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 13.5 ÷ 0.5 became 135 ÷ 5.",
-          "DEC-7.05/s3": "You divided 135 by 5 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 135 by 5 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 13.5, because 0.5 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-drum",
@@ -5325,7 +5325,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.08 ÷ 0.2 became 10.8 ÷ 2.",
-          "DEC-7.05/s3": "You divided 10.8 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 10.8 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.08, because 0.2 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-decimal-answer",
@@ -5375,7 +5375,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.21 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.84 ÷ 0.21 became 84 ÷ 21.",
-          "DEC-7.05/s3": "You divided 84 by 21 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 84 by 21 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.84, because 0.21 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -5425,7 +5425,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 7.6 ÷ 0.4 became 76 ÷ 4.",
-          "DEC-7.05/s3": "You divided 76 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 76 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 7.6, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-evaluate",
@@ -5475,7 +5475,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 3.36 ÷ 0.4 became 33.6 ÷ 4.",
-          "DEC-7.05/s3": "You divided 33.6 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 33.6 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.36, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-decimal-answer",
@@ -5525,7 +5525,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 6.2 ÷ 0.2 became 62 ÷ 2.",
-          "DEC-7.05/s3": "You divided 62 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 62 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 6.2, because 0.2 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-drum",
@@ -5575,7 +5575,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.21 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 8.19 ÷ 0.21 became 819 ÷ 21.",
-          "DEC-7.05/s3": "You divided 819 by 21 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 819 by 21 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 8.19, because 0.21 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -5625,7 +5625,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 22.5 ÷ 0.9 became 225 ÷ 9.",
-          "DEC-7.05/s3": "You divided 225 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 225 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 22.5, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-drum",
@@ -5675,7 +5675,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 2.8 ÷ 0.7 became 28 ÷ 7.",
-          "DEC-7.05/s3": "You divided 28 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 28 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.8, because 0.7 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-evaluate",
@@ -5725,7 +5725,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.96 ÷ 0.4 became 19.6 ÷ 4.",
-          "DEC-7.05/s3": "You divided 19.6 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 19.6 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.96, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-evaluate",
@@ -5775,7 +5775,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.07 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 1.82 ÷ 0.07 became 182 ÷ 7.",
-          "DEC-7.05/s3": "You divided 182 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 182 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.82, because 0.07 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -5825,7 +5825,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.02 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.32 ÷ 0.02 became 32 ÷ 2.",
-          "DEC-7.05/s3": "You divided 32 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 32 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.32, because 0.02 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -5875,7 +5875,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 52.2 ÷ 0.9 became 522 ÷ 9.",
-          "DEC-7.05/s3": "You divided 522 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 522 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 52.2, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-evaluate",
@@ -5925,7 +5925,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.12 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 3.72 ÷ 0.12 became 372 ÷ 12.",
-          "DEC-7.05/s3": "You divided 372 by 12 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 372 by 12 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.72, because 0.12 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-tea",
@@ -5975,7 +5975,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 43.2 ÷ 0.9 became 432 ÷ 9.",
-          "DEC-7.05/s3": "You divided 432 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 432 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 43.2, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-evaluate",
@@ -6025,7 +6025,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.08 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 1.92 ÷ 0.08 became 192 ÷ 8.",
-          "DEC-7.05/s3": "You divided 192 by 8 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 192 by 8 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.92, because 0.08 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -6075,7 +6075,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.06 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 1.62 ÷ 0.06 became 162 ÷ 6.",
-          "DEC-7.05/s3": "You divided 162 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 162 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.62, because 0.06 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-two-places",
@@ -6125,7 +6125,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.07 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.238 ÷ 0.07 became 23.8 ÷ 7.",
-          "DEC-7.05/s3": "You divided 23.8 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 23.8 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.238, because 0.07 is less than 1."
         },
         "templateId": "DEC-7.05/t-std-evaluate",
@@ -6177,7 +6177,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.19 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 4.56 ÷ 0.19 became 456 ÷ 19.",
-          "DEC-7.05/s3": "You divided 456 by 19 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 456 by 19 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 4.56, because 0.19 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-time-steps",
@@ -6214,7 +6214,7 @@
       },
       {
         "id": "DEC-7.05/f1-01.2",
-        "prompt": "Imagine a simulation has 4.56 seconds to run, in equal steps of 0.19 s each.\n(a) Answer: 24\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 4.56 seconds to run, in equal steps of 0.19 s each.\n(a) How many steps does the simulation take?\nAnswer: 24\n(b) Hence, find the number of steps in 100 times as long.",
         "context": "simulation",
         "answer": "2400",
         "accepted": [
@@ -6273,7 +6273,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 29.7 ÷ 0.9 became 297 ÷ 9.",
-          "DEC-7.05/s3": "You divided 297 by 9 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 297 by 9 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 29.7, because 0.9 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-time-steps",
@@ -6310,7 +6310,7 @@
       },
       {
         "id": "DEC-7.05/f2-01.2",
-        "prompt": "Imagine a simulation has 29.7 seconds to run, in equal steps of 0.9 s each.\n(a) Answer: 33\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 29.7 seconds to run, in equal steps of 0.9 s each.\n(a) How many steps does the simulation take?\nAnswer: 33\n(b) Hence, find the number of steps in 100 times as long.",
         "context": "simulation",
         "answer": "3300",
         "accepted": [
@@ -6369,7 +6369,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 5.4 ÷ 0.6 became 54 ÷ 6.",
-          "DEC-7.05/s3": "You divided 54 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 54 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 5.4, because 0.6 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-ten-times",
@@ -6408,7 +6408,7 @@
       },
       {
         "id": "DEC-7.05/f3-01.2",
-        "prompt": "The numbers are 5.4 and 0.6.\n(a) Answer: 9\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 5.4 and 0.6.\n(a) Work out 5.4 ÷ 0.6.\nAnswer: 9\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "90",
         "accepted": [
@@ -6467,7 +6467,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.08 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 2.96 ÷ 0.08 became 296 ÷ 8.",
-          "DEC-7.05/s3": "You divided 296 by 8 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 296 by 8 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.96, because 0.08 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-time-steps",
@@ -6504,7 +6504,7 @@
       },
       {
         "id": "DEC-7.05/f4-01.2",
-        "prompt": "Imagine a simulation has 2.96 seconds to run, in equal steps of 0.08 s each.\n(a) Answer: 37\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 2.96 seconds to run, in equal steps of 0.08 s each.\n(a) How many steps does the simulation take?\nAnswer: 37\n(b) Hence, find the number of steps in 100 times as long.",
         "context": "simulation",
         "answer": "3700",
         "accepted": [
@@ -6563,7 +6563,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 15.6 ÷ 0.4 became 156 ÷ 4.",
-          "DEC-7.05/s3": "You divided 156 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 156 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 15.6, because 0.4 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-ten-times",
@@ -6602,7 +6602,7 @@
       },
       {
         "id": "DEC-7.05/f5-01.2",
-        "prompt": "The numbers are 15.6 and 0.4.\n(a) Answer: 39\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 15.6 and 0.4.\n(a) Work out 15.6 ÷ 0.4.\nAnswer: 39\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "390",
         "accepted": [
@@ -6661,7 +6661,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.22 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 5.72 ÷ 0.22 became 572 ÷ 22.",
-          "DEC-7.05/s3": "You divided 572 by 22 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 572 by 22 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 5.72, because 0.22 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-drum-cups",
@@ -6699,7 +6699,7 @@
       },
       {
         "id": "DEC-7.05/f6-01.2",
-        "prompt": "Imagine a tank holds 5.72 litres of water. Cups that hold 0.22 litres each are filled from it, and each cup is sold for KSh 19.\n(a) Answer: 26\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 5.72 litres of water. Cups that hold 0.22 litres each are filled from it, and each cup is sold for KSh 19.\n(a) How many cups are filled?\nAnswer: 26\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
         "context": "tank",
         "answer": "494",
         "accepted": [
@@ -6745,7 +6745,7 @@
       },
       {
         "id": "DEC-7.05/f6-01.3",
-        "prompt": "Imagine a tank holds 5.72 litres of water. Cups that hold 0.22 litres each are filled from it, and each cup is sold for KSh 19.\n(a) Answer: 26\n(b) Answer: 494\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "prompt": "Imagine a tank holds 5.72 litres of water. Cups that hold 0.22 litres each are filled from it, and each cup is sold for KSh 19.\n(a) How many cups are filled?\nAnswer: 26\n(b) Hence, find the money from selling all the cups in (a), in KSh.\nAnswer: 494\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
         "context": "tank",
         "answer": "13",
         "accepted": [
@@ -6805,7 +6805,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.8 ÷ 0.2 became 18 ÷ 2.",
-          "DEC-7.05/s3": "You divided 18 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 18 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.8, because 0.2 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-ten-times",
@@ -6844,7 +6844,7 @@
       },
       {
         "id": "DEC-7.05/f7-01.2",
-        "prompt": "The numbers are 1.8 and 0.2.\n(a) Answer: 9\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 1.8 and 0.2.\n(a) Work out 1.8 ÷ 0.2.\nAnswer: 9\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "90",
         "accepted": [
@@ -6903,7 +6903,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.5 ÷ 0.3 became 15 ÷ 3.",
-          "DEC-7.05/s3": "You divided 15 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 15 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.5, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-ten-times",
@@ -6942,7 +6942,7 @@
       },
       {
         "id": "DEC-7.05/f8-01.2",
-        "prompt": "The numbers are 1.5 and 0.3.\n(a) Answer: 5\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 1.5 and 0.3.\n(a) Work out 1.5 ÷ 0.3.\nAnswer: 5\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "50",
         "accepted": [
@@ -7001,7 +7001,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.25 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 7.5 ÷ 0.25 became 750 ÷ 25.",
-          "DEC-7.05/s3": "You divided 750 by 25 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 750 by 25 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 7.5, because 0.25 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-drum-cups",
@@ -7039,7 +7039,7 @@
       },
       {
         "id": "DEC-7.05/f9-01.2",
-        "prompt": "Imagine a tank holds 7.5 litres of water. Cups that hold 0.25 litres each are filled from it, and each cup is sold for KSh 7.\n(a) Answer: 30\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 7.5 litres of water. Cups that hold 0.25 litres each are filled from it, and each cup is sold for KSh 7.\n(a) How many cups are filled?\nAnswer: 30\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
         "context": "tank",
         "answer": "210",
         "accepted": [
@@ -7085,7 +7085,7 @@
       },
       {
         "id": "DEC-7.05/f9-01.3",
-        "prompt": "Imagine a tank holds 7.5 litres of water. Cups that hold 0.25 litres each are filled from it, and each cup is sold for KSh 7.\n(a) Answer: 30\n(b) Answer: 210\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "prompt": "Imagine a tank holds 7.5 litres of water. Cups that hold 0.25 litres each are filled from it, and each cup is sold for KSh 7.\n(a) How many cups are filled?\nAnswer: 30\n(b) Hence, find the money from selling all the cups in (a), in KSh.\nAnswer: 210\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
         "context": "tank",
         "answer": "15",
         "accepted": [
@@ -7145,7 +7145,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 8.1 ÷ 0.3 became 81 ÷ 3.",
-          "DEC-7.05/s3": "You divided 81 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 81 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 8.1, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-ten-times",
@@ -7184,7 +7184,7 @@
       },
       {
         "id": "DEC-7.05/f10-01.2",
-        "prompt": "The numbers are 8.1 and 0.3.\n(a) Answer: 27\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 8.1 and 0.3.\n(a) Work out 8.1 ÷ 0.3.\nAnswer: 27\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "270",
         "accepted": [
@@ -7243,7 +7243,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.23 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 5.29 ÷ 0.23 became 529 ÷ 23.",
-          "DEC-7.05/s3": "You divided 529 by 23 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 529 by 23 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 5.29, because 0.23 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-time-steps",
@@ -7280,7 +7280,7 @@
       },
       {
         "id": "DEC-7.05/f11-01.2",
-        "prompt": "Imagine a simulation has 5.29 seconds to run, in equal steps of 0.23 s each.\n(a) Answer: 23\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 5.29 seconds to run, in equal steps of 0.23 s each.\n(a) How many steps does the simulation take?\nAnswer: 23\n(b) Hence, find the number of steps in 100 times as long.",
         "context": "simulation",
         "answer": "2300",
         "accepted": [
@@ -7339,7 +7339,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.5 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 13.5 ÷ 0.5 became 135 ÷ 5.",
-          "DEC-7.05/s3": "You divided 135 by 5 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 135 by 5 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 13.5, because 0.5 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-time-steps",
@@ -7376,7 +7376,7 @@
       },
       {
         "id": "DEC-7.05/f12-01.2",
-        "prompt": "Imagine a simulation has 13.5 seconds to run, in equal steps of 0.5 s each.\n(a) Answer: 27\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 13.5 seconds to run, in equal steps of 0.5 s each.\n(a) How many steps does the simulation take?\nAnswer: 27\n(b) Hence, find the number of steps in 100 times as long.",
         "context": "simulation",
         "answer": "2700",
         "accepted": [
@@ -7435,7 +7435,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.16 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 2.88 ÷ 0.16 became 288 ÷ 16.",
-          "DEC-7.05/s3": "You divided 288 by 16 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 288 by 16 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.88, because 0.16 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-drum-cups",
@@ -7473,7 +7473,7 @@
       },
       {
         "id": "DEC-7.05/f13-01.2",
-        "prompt": "Imagine a tank holds 2.88 litres of water. Cups that hold 0.16 litres each are filled from it, and each cup is sold for KSh 15.\n(a) Answer: 18\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 2.88 litres of water. Cups that hold 0.16 litres each are filled from it, and each cup is sold for KSh 15.\n(a) How many cups are filled?\nAnswer: 18\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
         "context": "tank",
         "answer": "270",
         "accepted": [
@@ -7519,7 +7519,7 @@
       },
       {
         "id": "DEC-7.05/f13-01.3",
-        "prompt": "Imagine a tank holds 2.88 litres of water. Cups that hold 0.16 litres each are filled from it, and each cup is sold for KSh 15.\n(a) Answer: 18\n(b) Answer: 270\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "prompt": "Imagine a tank holds 2.88 litres of water. Cups that hold 0.16 litres each are filled from it, and each cup is sold for KSh 15.\n(a) How many cups are filled?\nAnswer: 18\n(b) Hence, find the money from selling all the cups in (a), in KSh.\nAnswer: 270\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
         "context": "tank",
         "answer": "9",
         "accepted": [
@@ -7579,7 +7579,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.18 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 7.2 ÷ 0.18 became 720 ÷ 18.",
-          "DEC-7.05/s3": "You divided 720 by 18 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 720 by 18 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 7.2, because 0.18 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-drum-cups",
@@ -7617,7 +7617,7 @@
       },
       {
         "id": "DEC-7.05/f14-01.2",
-        "prompt": "Imagine a tank holds 7.2 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 8.\n(a) Answer: 40\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 7.2 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 8.\n(a) How many cups are filled?\nAnswer: 40\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
         "context": "tank",
         "answer": "320",
         "accepted": [
@@ -7663,7 +7663,7 @@
       },
       {
         "id": "DEC-7.05/f14-01.3",
-        "prompt": "Imagine a tank holds 7.2 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 8.\n(a) Answer: 40\n(b) Answer: 320\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "prompt": "Imagine a tank holds 7.2 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 8.\n(a) How many cups are filled?\nAnswer: 40\n(b) Hence, find the money from selling all the cups in (a), in KSh.\nAnswer: 320\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
         "context": "tank",
         "answer": "20",
         "accepted": [
@@ -7723,7 +7723,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.02 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.14 ÷ 0.02 became 14 ÷ 2.",
-          "DEC-7.05/s3": "You divided 14 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 14 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.14, because 0.02 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-time-steps",
@@ -7760,7 +7760,7 @@
       },
       {
         "id": "DEC-7.05/f15-01.2",
-        "prompt": "Imagine a simulation has 0.14 seconds to run, in equal steps of 0.02 s each.\n(a) Answer: 7\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 0.14 seconds to run, in equal steps of 0.02 s each.\n(a) How many steps does the simulation take?\nAnswer: 7\n(b) Hence, find the number of steps in 100 times as long.",
         "context": "simulation",
         "answer": "700",
         "accepted": [
@@ -7819,7 +7819,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 11.4 ÷ 0.3 became 114 ÷ 3.",
-          "DEC-7.05/s3": "You divided 114 by 3 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 114 by 3 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 11.4, because 0.3 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-ten-times",
@@ -7858,7 +7858,7 @@
       },
       {
         "id": "DEC-7.05/f16-01.2",
-        "prompt": "The numbers are 11.4 and 0.3.\n(a) Answer: 38\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 11.4 and 0.3.\n(a) Work out 11.4 ÷ 0.3.\nAnswer: 38\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "380",
         "accepted": [
@@ -7917,7 +7917,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.18 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 1.26 ÷ 0.18 became 126 ÷ 18.",
-          "DEC-7.05/s3": "You divided 126 by 18 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 126 by 18 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 1.26, because 0.18 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-tiles",
@@ -7955,7 +7955,7 @@
       },
       {
         "id": "DEC-7.05/f17-01.2",
-        "prompt": "Imagine a wall is 1.26 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 37.\n(a) Answer: 7\n(b) Hence, find the total cost of the tiles, in KSh.",
+        "prompt": "Imagine a wall is 1.26 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 37.\n(a) How many tiles fit along the wall?\nAnswer: 7\n(b) Hence, find the total cost of the tiles, in KSh.",
         "context": "tiles",
         "answer": "259",
         "accepted": [
@@ -8014,7 +8014,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.04 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.72 ÷ 0.04 became 72 ÷ 4.",
-          "DEC-7.05/s3": "You divided 72 by 4 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 72 by 4 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.72, because 0.04 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-time-steps",
@@ -8051,7 +8051,7 @@
       },
       {
         "id": "DEC-7.05/f18-01.2",
-        "prompt": "Imagine a simulation has 0.72 seconds to run, in equal steps of 0.04 s each.\n(a) Answer: 18\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 0.72 seconds to run, in equal steps of 0.04 s each.\n(a) How many steps does the simulation take?\nAnswer: 18\n(b) Hence, find the number of steps in 100 times as long.",
         "context": "simulation",
         "answer": "1800",
         "accepted": [
@@ -8110,7 +8110,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.05 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.65 ÷ 0.05 became 65 ÷ 5.",
-          "DEC-7.05/s3": "You divided 65 by 5 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 65 by 5 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 0.65, because 0.05 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-drum-cups",
@@ -8148,7 +8148,7 @@
       },
       {
         "id": "DEC-7.05/f19-01.2",
-        "prompt": "Imagine a tank holds 0.65 litres of water. Cups that hold 0.05 litres each are filled from it, and each cup is sold for KSh 17.\n(a) Answer: 13\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 0.65 litres of water. Cups that hold 0.05 litres each are filled from it, and each cup is sold for KSh 17.\n(a) How many cups are filled?\nAnswer: 13\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
         "context": "tank",
         "answer": "221",
         "accepted": [
@@ -8194,7 +8194,7 @@
       },
       {
         "id": "DEC-7.05/f19-01.3",
-        "prompt": "Imagine a tank holds 0.65 litres of water. Cups that hold 0.05 litres each are filled from it, and each cup is sold for KSh 17.\n(a) Answer: 13\n(b) Answer: 221\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "prompt": "Imagine a tank holds 0.65 litres of water. Cups that hold 0.05 litres each are filled from it, and each cup is sold for KSh 17.\n(a) How many cups are filled?\nAnswer: 13\n(b) Hence, find the money from selling all the cups in (a), in KSh.\nAnswer: 221\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
         "context": "tank",
         "answer": "6.5",
         "accepted": [
@@ -8254,7 +8254,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 8.4 ÷ 0.7 became 84 ÷ 7.",
-          "DEC-7.05/s3": "You divided 84 by 7 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 84 by 7 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 8.4, because 0.7 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-ten-times",
@@ -8293,7 +8293,7 @@
       },
       {
         "id": "DEC-7.05/f20-01.2",
-        "prompt": "The numbers are 8.4 and 0.7.\n(a) Answer: 12\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 8.4 and 0.7.\n(a) Work out 8.4 ÷ 0.7.\nAnswer: 12\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "120",
         "accepted": [
@@ -8352,7 +8352,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 13.8 ÷ 0.6 became 138 ÷ 6.",
-          "DEC-7.05/s3": "You divided 138 by 6 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 138 by 6 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 13.8, because 0.6 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-time-steps",
@@ -8389,7 +8389,7 @@
       },
       {
         "id": "DEC-7.05/f21-01.2",
-        "prompt": "Imagine a simulation has 13.8 seconds to run, in equal steps of 0.6 s each.\n(a) Answer: 23\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 13.8 seconds to run, in equal steps of 0.6 s each.\n(a) How many steps does the simulation take?\nAnswer: 23\n(b) Hence, find the number of steps in 100 times as long.",
         "context": "simulation",
         "answer": "2300",
         "accepted": [
@@ -8448,7 +8448,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.5 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 19.5 ÷ 0.5 became 195 ÷ 5.",
-          "DEC-7.05/s3": "You divided 195 by 5 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 195 by 5 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 19.5, because 0.5 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-ten-times",
@@ -8487,7 +8487,7 @@
       },
       {
         "id": "DEC-7.05/f22-01.2",
-        "prompt": "The numbers are 19.5 and 0.5.\n(a) Answer: 39\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 19.5 and 0.5.\n(a) Work out 19.5 ÷ 0.5.\nAnswer: 39\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "390",
         "accepted": [
@@ -8546,7 +8546,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.18 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 2.16 ÷ 0.18 became 216 ÷ 18.",
-          "DEC-7.05/s3": "You divided 216 by 18 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 216 by 18 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.16, because 0.18 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-drum-cups",
@@ -8584,7 +8584,7 @@
       },
       {
         "id": "DEC-7.05/f23-01.2",
-        "prompt": "Imagine a tank holds 2.16 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 6.\n(a) Answer: 12\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 2.16 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 6.\n(a) How many cups are filled?\nAnswer: 12\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
         "context": "tank",
         "answer": "72",
         "accepted": [
@@ -8630,7 +8630,7 @@
       },
       {
         "id": "DEC-7.05/f23-01.3",
-        "prompt": "Imagine a tank holds 2.16 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 6.\n(a) Answer: 12\n(b) Answer: 72\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "prompt": "Imagine a tank holds 2.16 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 6.\n(a) How many cups are filled?\nAnswer: 12\n(b) Hence, find the money from selling all the cups in (a), in KSh.\nAnswer: 72\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
         "context": "tank",
         "answer": "6",
         "accepted": [
@@ -8690,7 +8690,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 2.6 ÷ 0.2 became 26 ÷ 2.",
-          "DEC-7.05/s3": "You divided 26 by 2 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 26 by 2 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 2.6, because 0.2 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-ten-times",
@@ -8729,7 +8729,7 @@
       },
       {
         "id": "DEC-7.05/f24-01.2",
-        "prompt": "The numbers are 2.6 and 0.2.\n(a) Answer: 13\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 2.6 and 0.2.\n(a) Work out 2.6 ÷ 0.2.\nAnswer: 13\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "130",
         "accepted": [
@@ -8788,7 +8788,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.18 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 5.04 ÷ 0.18 became 504 ÷ 18.",
-          "DEC-7.05/s3": "You divided 504 by 18 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 504 by 18 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 5.04, because 0.18 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-tiles",
@@ -8826,7 +8826,7 @@
       },
       {
         "id": "DEC-7.05/f25-01.2",
-        "prompt": "Imagine a wall is 5.04 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 79.\n(a) Answer: 28\n(b) Hence, find the total cost of the tiles, in KSh.",
+        "prompt": "Imagine a wall is 5.04 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 79.\n(a) How many tiles fit along the wall?\nAnswer: 28\n(b) Hence, find the total cost of the tiles, in KSh.",
         "context": "tiles",
         "answer": "2212",
         "accepted": [
@@ -8885,7 +8885,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.24 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 5.76 ÷ 0.24 became 576 ÷ 24.",
-          "DEC-7.05/s3": "You divided 576 by 24 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 576 by 24 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 5.76, because 0.24 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-tiles",
@@ -8923,7 +8923,7 @@
       },
       {
         "id": "DEC-7.05/f26-01.2",
-        "prompt": "Imagine a wall is 5.76 m long. Square tiles 0.24 m wide are fixed in one row along it, and each tile costs KSh 26.\n(a) Answer: 24\n(b) Hence, find the total cost of the tiles, in KSh.",
+        "prompt": "Imagine a wall is 5.76 m long. Square tiles 0.24 m wide are fixed in one row along it, and each tile costs KSh 26.\n(a) How many tiles fit along the wall?\nAnswer: 24\n(b) Hence, find the total cost of the tiles, in KSh.",
         "context": "tiles",
         "answer": "624",
         "accepted": [
@@ -8982,7 +8982,7 @@
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.17 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 3.74 ÷ 0.17 became 374 ÷ 17.",
-          "DEC-7.05/s3": "You divided 374 by 17 as in DEC-7.04.",
+          "DEC-7.05/s3": "You divided 374 by 17 one digit at a time.",
           "DEC-7.05/s4": "You checked the answer is bigger than 3.74, because 0.17 is less than 1."
         },
         "templateId": "DEC-7.05/t-exam-drum-cups",
@@ -9020,7 +9020,7 @@
       },
       {
         "id": "DEC-7.05/f27-01.2",
-        "prompt": "Imagine a tank holds 3.74 litres of water. Cups that hold 0.17 litres each are filled from it, and each cup is sold for KSh 9.\n(a) Answer: 22\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 3.74 litres of water. Cups that hold 0.17 litres each are filled from it, and each cup is sold for KSh 9.\n(a) How many cups are filled?\nAnswer: 22\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
         "context": "tank",
         "answer": "198",
         "accepted": [

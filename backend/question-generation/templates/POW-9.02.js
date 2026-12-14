@@ -33,12 +33,12 @@ const rootWhy = (idx, withForm = true) => {
   const ps = Object.keys(idx).map(Number).sort((a, b) => a - b);
   const out = {};
   if (withForm) out[`${N}/s1`] = `You wrote ${value(idx)} in index form: ${showPrimes(idx)}.`;
-  const moved = ps.map((p) => `${p}^${idx[p]} became ${idx[p] === 3 ? p : `${p}^${idx[p] / 3}`}`);
-  out[`${N}/s2`] = `You divided the ${ps.length === 1 ? 'index' : 'indices'} by 3: ${moved.join(' and ')}.`;
+  const thirds = ps.map((p) => (idx[p] === 3 ? `${p}` : `${p}^${idx[p] / 3}`));
+  out[`${N}/s2`] = `${value(idx)} = ${showPrimes(idx)}. Divide each index by 3 to get ${thirds.join(' × ')}.`;
   const kept = ps.map((p) => p ** (idx[p] / 3));
   out[`${N}/s3`] = kept.length === 1
-    ? `You kept ${ps[0]}^${idx[ps[0]] / 3} = ${kept[0]}.`
-    : `You multiplied the primes left: ${kept.join(' × ')} = ${kept.reduce((v, x) => v * x, 1)}.`;
+    ? `${kept[0]} × ${kept[0]} × ${kept[0]} = ${value(idx)}, so the cube root is ${kept[0]}.`
+    : `${value(idx)} = ${showPrimes(idx)}. The cube root is ${kept.join(' × ')} = ${kept.reduce((v, x) => v * x, 1)}.`;
   return out;
 };
 // a part that only asks for the index form
@@ -48,8 +48,8 @@ const formWhy = (idx) => ({
 });
 // a part that also takes the cube root of r^3 and multiplies by it
 const timesRoot = (a, r) => ({
-  [`${N}/s2`]: `You divided each index by 3 first, then brought in the cube root of ${r ** 3}: ${a} × ${r} = ${a * r}.`,
-  [`${N}/s3`]: `You also took the cube root of ${r ** 3}: ${a} × ${r} = ${a * r}.`,
+  [`${N}/s2`]: `∛${a ** 3} = ${a} and ∛${r ** 3} = ${r}, so multiply them: ${a} × ${r} = ${a * r}.`,
+  [`${N}/s3`]: `∛${a ** 3} = ${a} and ∛${r ** 3} = ${r}, so the answer is ${a} × ${r} = ${a * r}.`,
 });
 
 // Wrong answers for the cube root of a number given by its prime indices (idx = {prime: index}).

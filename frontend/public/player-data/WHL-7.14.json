@@ -192,8 +192,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "15 = 3 × 5 and 45 = 3^2 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5.",
+          "WHL-7.14/s2": "15 = 3 × 5 and 45 = 3^2 × 5. Every number has 3 and 5.",
+          "WHL-7.14/s3": "15 = 3 × 5 and 45 = 3^2 × 5. Lowest shared powers: 3 × 5.",
           "WHL-7.14/s4": "3 × 5 = 15, so the GCD is 15. ✓"
         },
         "templateId": "WHL-7.14/t-easy-divisor",
@@ -243,8 +243,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "45 = 3^2 × 5 and 90 = 2 × 3^2 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3^2 × 5.",
+          "WHL-7.14/s2": "45 = 3^2 × 5 and 90 = 2 × 3^2 × 5. Every number has 3 and 5.",
+          "WHL-7.14/s3": "45 = 3^2 × 5 and 90 = 2 × 3^2 × 5. Lowest shared powers: 3^2 × 5.",
           "WHL-7.14/s4": "3^2 × 5 = 45, so the GCD is 45. ✓"
         },
         "templateId": "WHL-7.14/t-easy-divisor",
@@ -294,8 +294,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "20 = 2^2 × 5 and 60 = 2^2 × 3 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 5.",
+          "WHL-7.14/s2": "20 = 2^2 × 5 and 60 = 2^2 × 3 × 5. Every number has 2 and 5.",
+          "WHL-7.14/s3": "20 = 2^2 × 5 and 60 = 2^2 × 3 × 5. Lowest shared powers: 2^2 × 5.",
           "WHL-7.14/s4": "2^2 × 5 = 20, so the GCD is 20. ✓"
         },
         "templateId": "WHL-7.14/t-easy-divisor",
@@ -345,8 +345,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "14 = 2 × 7 and 42 = 2 × 3 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 7.",
+          "WHL-7.14/s2": "14 = 2 × 7 and 42 = 2 × 3 × 7. Every number has 2 and 7.",
+          "WHL-7.14/s3": "14 = 2 × 7 and 42 = 2 × 3 × 7. Lowest shared powers: 2 × 7.",
           "WHL-7.14/s4": "2 × 7 = 14, so the GCD is 14. ✓"
         },
         "templateId": "WHL-7.14/t-easy-divisor",
@@ -396,7 +396,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "42 = 2 × 3 × 7 and 56 = 2^3 × 7.",
-          "WHL-7.14/s3": "The powers of 2 are 1 × 3; the lowest is 1."
+          "WHL-7.14/s3": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. The lowest power of 2 is 1."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
@@ -435,8 +435,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 3 × 5 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 3 × 5."
+          "WHL-7.14/s2": "30 = 2 × 3 × 5 and 45 = 3^2 × 5. Keep only the shared primes: 3, 5.",
+          "WHL-7.14/s3": "30 = 2 × 3 × 5 and 45 = 3^2 × 5. Lowest shared powers: 3 × 5."
         },
         "templateId": "WHL-7.14/t-easy-primes",
         "numbers": [
@@ -485,8 +485,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "45 = 3^2 × 5 and 75 = 3 × 5^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5.",
+          "WHL-7.14/s2": "45 = 3^2 × 5 and 75 = 3 × 5^2. Every number has 3 and 5.",
+          "WHL-7.14/s3": "45 = 3^2 × 5 and 75 = 3 × 5^2. Lowest shared powers: 3 × 5.",
           "WHL-7.14/s4": "3 × 5 = 15, so the GCD is 15. ✓"
         },
         "templateId": "WHL-7.14/t-easy-gcd",
@@ -536,8 +536,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "42 = 2 × 3 × 7 and 56 = 2^3 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 7.",
+          "WHL-7.14/s2": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. Every number has 2 and 7.",
+          "WHL-7.14/s3": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. Lowest shared powers: 2 × 7.",
           "WHL-7.14/s4": "2 × 7 = 14, so the GCD is 14. ✓"
         },
         "templateId": "WHL-7.14/t-easy-gcd",
@@ -587,8 +587,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "24 = 2^3 × 3 and 48 = 2^4 × 3.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^3 × 3.",
+          "WHL-7.14/s2": "24 = 2^3 × 3 and 48 = 2^4 × 3. Every number has 2 and 3.",
+          "WHL-7.14/s3": "24 = 2^3 × 3 and 48 = 2^4 × 3. Lowest shared powers: 2^3 × 3.",
           "WHL-7.14/s4": "2^3 × 3 = 24, so the GCD is 24. ✓"
         },
         "templateId": "WHL-7.14/t-easy-divisor",
@@ -635,8 +635,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2 × 7."
+          "WHL-7.14/s2": "28 = 2^2 × 7 and 42 = 2 × 3 × 7. Keep only the shared primes: 2, 7.",
+          "WHL-7.14/s3": "28 = 2^2 × 7 and 42 = 2 × 3 × 7. Lowest shared powers: 2 × 7."
         },
         "templateId": "WHL-7.14/t-easy-primes",
         "numbers": [
@@ -685,8 +685,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "24 = 2^3 × 3 and 36 = 2^2 × 3^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3.",
+          "WHL-7.14/s2": "24 = 2^3 × 3 and 36 = 2^2 × 3^2. Every number has 2 and 3.",
+          "WHL-7.14/s3": "24 = 2^3 × 3 and 36 = 2^2 × 3^2. Lowest shared powers: 2^2 × 3.",
           "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
         },
         "templateId": "WHL-7.14/t-easy-gcd",
@@ -734,8 +734,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2 × 3^2."
+          "WHL-7.14/s2": "54 = 2 × 3^3 and 72 = 2^3 × 3^2. Keep only the shared primes: 2, 3.",
+          "WHL-7.14/s3": "54 = 2 × 3^3 and 72 = 2^3 × 3^2. Lowest shared powers: 2 × 3^2."
         },
         "templateId": "WHL-7.14/t-easy-primes",
         "numbers": [
@@ -783,7 +783,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7.",
-          "WHL-7.14/s3": "The powers of 2 are 0 × 2; the lowest is 0."
+          "WHL-7.14/s3": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. The lowest power of 2 is 0."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
@@ -824,8 +824,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "30 = 2 × 3 × 5 and 45 = 3^2 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5.",
+          "WHL-7.14/s2": "30 = 2 × 3 × 5 and 45 = 3^2 × 5. Every number has 3 and 5.",
+          "WHL-7.14/s3": "30 = 2 × 3 × 5 and 45 = 3^2 × 5. Lowest shared powers: 3 × 5.",
           "WHL-7.14/s4": "3 × 5 = 15, so the GCD is 15. ✓"
         },
         "templateId": "WHL-7.14/t-easy-gcd",
@@ -875,8 +875,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "12 = 2^2 × 3 and 36 = 2^2 × 3^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3.",
+          "WHL-7.14/s2": "12 = 2^2 × 3 and 36 = 2^2 × 3^2. Every number has 2 and 3.",
+          "WHL-7.14/s3": "12 = 2^2 × 3 and 36 = 2^2 × 3^2. Lowest shared powers: 2^2 × 3.",
           "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
         },
         "templateId": "WHL-7.14/t-easy-divisor",
@@ -926,7 +926,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "36 = 2^2 × 3^2 and 48 = 2^4 × 3.",
-          "WHL-7.14/s3": "The powers of 2 are 2 × 4; the lowest is 2."
+          "WHL-7.14/s3": "36 = 2^2 × 3^2 and 48 = 2^4 × 3. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
@@ -976,8 +976,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^3 × 3.",
+          "WHL-7.14/s2": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Every number has 2 and 3.",
+          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Lowest shared powers: 2^3 × 3.",
           "WHL-7.14/s4": "2^3 × 3 = 24, so the GCD is 24. ✓"
         },
         "templateId": "WHL-7.14/t-easy-gcd",
@@ -1027,7 +1027,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "48 = 2^4 × 3 and 72 = 2^3 × 3^2.",
-          "WHL-7.14/s3": "The powers of 2 are 4 × 3; the lowest is 3."
+          "WHL-7.14/s3": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. The lowest power of 2 is 3."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
@@ -1077,8 +1077,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "48 = 2^4 × 3 and 72 = 2^3 × 3^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^3 × 3.",
+          "WHL-7.14/s2": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. Every number has 2 and 3.",
+          "WHL-7.14/s3": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. Lowest shared powers: 2^3 × 3.",
           "WHL-7.14/s4": "2^3 × 3 = 24, so the GCD is 24. ✓"
         },
         "templateId": "WHL-7.14/t-easy-gcd",
@@ -1128,8 +1128,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "35 = 5 × 7 and 105 = 3 × 5 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 5 × 7.",
+          "WHL-7.14/s2": "35 = 5 × 7 and 105 = 3 × 5 × 7. Every number has 5 and 7.",
+          "WHL-7.14/s3": "35 = 5 × 7 and 105 = 3 × 5 × 7. Lowest shared powers: 5 × 7.",
           "WHL-7.14/s4": "5 × 7 = 35, so the GCD is 35. ✓"
         },
         "templateId": "WHL-7.14/t-easy-divisor",
@@ -1176,8 +1176,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2 × 7."
+          "WHL-7.14/s2": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. Keep only the shared primes: 2, 7.",
+          "WHL-7.14/s3": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. Lowest shared powers: 2 × 7."
         },
         "templateId": "WHL-7.14/t-easy-primes",
         "numbers": [
@@ -1226,8 +1226,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "25 = 5^2 and 75 = 3 × 5^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 5^2.",
+          "WHL-7.14/s2": "25 = 5^2 and 75 = 3 × 5^2. Every number has 5.",
+          "WHL-7.14/s3": "25 = 5^2 and 75 = 3 × 5^2. Lowest shared powers: 5^2.",
           "WHL-7.14/s4": "5^2 = 25, so the GCD is 25. ✓"
         },
         "templateId": "WHL-7.14/t-easy-divisor",
@@ -1277,7 +1277,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "24 = 2^3 × 3 and 36 = 2^2 × 3^2.",
-          "WHL-7.14/s3": "The powers of 2 are 3 × 2; the lowest is 2."
+          "WHL-7.14/s3": "24 = 2^3 × 3 and 36 = 2^2 × 3^2. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
@@ -1318,8 +1318,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "18 = 2 × 3^2 and 30 = 2 × 3 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3.",
+          "WHL-7.14/s2": "18 = 2 × 3^2 and 30 = 2 × 3 × 5. Every number has 2 and 3.",
+          "WHL-7.14/s3": "18 = 2 × 3^2 and 30 = 2 × 3 × 5. Lowest shared powers: 2 × 3.",
           "WHL-7.14/s4": "2 × 3 = 6, so the GCD is 6. ✓"
         },
         "templateId": "WHL-7.14/t-easy-gcd",
@@ -1369,8 +1369,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "40 = 2^3 × 5 and 60 = 2^2 × 3 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 5.",
+          "WHL-7.14/s2": "40 = 2^3 × 5 and 60 = 2^2 × 3 × 5. Every number has 2 and 5.",
+          "WHL-7.14/s3": "40 = 2^3 × 5 and 60 = 2^2 × 3 × 5. Lowest shared powers: 2^2 × 5.",
           "WHL-7.14/s4": "2^2 × 5 = 20, so the GCD is 20. ✓"
         },
         "templateId": "WHL-7.14/t-easy-gcd",
@@ -1420,7 +1420,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
-          "WHL-7.14/s3": "The powers of 2 are 3 × 5; the lowest is 3."
+          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. The lowest power of 2 is 3."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
@@ -1470,7 +1470,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "54 = 2 × 3^3 and 72 = 2^3 × 3^2.",
-          "WHL-7.14/s3": "The powers of 2 are 1 × 3; the lowest is 1."
+          "WHL-7.14/s3": "54 = 2 × 3^3 and 72 = 2^3 × 3^2. The lowest power of 2 is 1."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
@@ -1510,8 +1510,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^3 × 3."
+          "WHL-7.14/s2": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. Keep only the shared primes: 2, 3.",
+          "WHL-7.14/s3": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. Lowest shared powers: 2^3 × 3."
         },
         "templateId": "WHL-7.14/t-easy-primes",
         "numbers": [
@@ -1560,8 +1560,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "36 = 2^2 × 3^2 and 48 = 2^4 × 3.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3.",
+          "WHL-7.14/s2": "36 = 2^2 × 3^2 and 48 = 2^4 × 3. Every number has 2 and 3.",
+          "WHL-7.14/s3": "36 = 2^2 × 3^2 and 48 = 2^4 × 3. Lowest shared powers: 2^2 × 3.",
           "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
         },
         "templateId": "WHL-7.14/t-easy-gcd",
@@ -1609,8 +1609,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^2 × 3."
+          "WHL-7.14/s2": "36 = 2^2 × 3^2 and 48 = 2^4 × 3. Keep only the shared primes: 2, 3.",
+          "WHL-7.14/s3": "36 = 2^2 × 3^2 and 48 = 2^4 × 3. Lowest shared powers: 2^2 × 3."
         },
         "templateId": "WHL-7.14/t-easy-primes",
         "numbers": [
@@ -1656,8 +1656,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 3 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 3 × 7."
+          "WHL-7.14/s2": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. Keep only the shared primes: 3, 7.",
+          "WHL-7.14/s3": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. Lowest shared powers: 3 × 7."
         },
         "templateId": "WHL-7.14/t-easy-primes",
         "numbers": [
@@ -1706,8 +1706,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "28 = 2^2 × 7 and 42 = 2 × 3 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 7.",
+          "WHL-7.14/s2": "28 = 2^2 × 7 and 42 = 2 × 3 × 7. Every number has 2 and 7.",
+          "WHL-7.14/s3": "28 = 2^2 × 7 and 42 = 2 × 3 × 7. Lowest shared powers: 2 × 7.",
           "WHL-7.14/s4": "2 × 7 = 14, so the GCD is 14. ✓"
         },
         "templateId": "WHL-7.14/t-easy-gcd",
@@ -1755,8 +1755,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^2 × 3."
+          "WHL-7.14/s2": "24 = 2^3 × 3 and 36 = 2^2 × 3^2. Keep only the shared primes: 2, 3.",
+          "WHL-7.14/s3": "24 = 2^3 × 3 and 36 = 2^2 × 3^2. Lowest shared powers: 2^2 × 3."
         },
         "templateId": "WHL-7.14/t-easy-primes",
         "numbers": [
@@ -1805,8 +1805,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "21 = 3 × 7 and 63 = 3^2 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 7.",
+          "WHL-7.14/s2": "21 = 3 × 7 and 63 = 3^2 × 7. Every number has 3 and 7.",
+          "WHL-7.14/s3": "21 = 3 × 7 and 63 = 3^2 × 7. Lowest shared powers: 3 × 7.",
           "WHL-7.14/s4": "3 × 7 = 21, so the GCD is 21. ✓"
         },
         "templateId": "WHL-7.14/t-easy-divisor",
@@ -1856,7 +1856,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "40 = 2^3 × 5 and 60 = 2^2 × 3 × 5.",
-          "WHL-7.14/s3": "The powers of 2 are 3 × 2; the lowest is 2."
+          "WHL-7.14/s3": "40 = 2^3 × 5 and 60 = 2^2 × 3 × 5. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
@@ -1895,8 +1895,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^3 × 3."
+          "WHL-7.14/s2": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Keep only the shared primes: 2, 3.",
+          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Lowest shared powers: 2^3 × 3."
         },
         "templateId": "WHL-7.14/t-easy-primes",
         "numbers": [
@@ -1943,8 +1943,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 5 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^2 × 5."
+          "WHL-7.14/s2": "40 = 2^3 × 5 and 60 = 2^2 × 3 × 5. Keep only the shared primes: 2, 5.",
+          "WHL-7.14/s3": "40 = 2^3 × 5 and 60 = 2^2 × 3 × 5. Lowest shared powers: 2^2 × 5."
         },
         "templateId": "WHL-7.14/t-easy-primes",
         "numbers": [
@@ -1990,8 +1990,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2 × 3."
+          "WHL-7.14/s2": "18 = 2 × 3^2 and 30 = 2 × 3 × 5. Keep only the shared primes: 2, 3.",
+          "WHL-7.14/s3": "18 = 2 × 3^2 and 30 = 2 × 3 × 5. Lowest shared powers: 2 × 3."
         },
         "templateId": "WHL-7.14/t-easy-primes",
         "numbers": [
@@ -2040,8 +2040,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "16 = 2^4 and 48 = 2^4 × 3.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^4.",
+          "WHL-7.14/s2": "16 = 2^4 and 48 = 2^4 × 3. Every number has 2.",
+          "WHL-7.14/s3": "16 = 2^4 and 48 = 2^4 × 3. Lowest shared powers: 2^4.",
           "WHL-7.14/s4": "2^4 = 16, so the GCD is 16. ✓"
         },
         "templateId": "WHL-7.14/t-easy-divisor",
@@ -2088,8 +2088,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 3 × 5 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 3 × 5."
+          "WHL-7.14/s2": "45 = 3^2 × 5 and 75 = 3 × 5^2. Keep only the shared primes: 3, 5.",
+          "WHL-7.14/s3": "45 = 3^2 × 5 and 75 = 3 × 5^2. Lowest shared powers: 3 × 5."
         },
         "templateId": "WHL-7.14/t-easy-primes",
         "numbers": [
@@ -2138,8 +2138,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 7.",
+          "WHL-7.14/s2": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. Every number has 3 and 7.",
+          "WHL-7.14/s3": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. Lowest shared powers: 3 × 7.",
           "WHL-7.14/s4": "3 × 7 = 21, so the GCD is 21. ✓"
         },
         "templateId": "WHL-7.14/t-easy-gcd",
@@ -2189,8 +2189,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "32 = 2^5 and 96 = 2^5 × 3.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^5.",
+          "WHL-7.14/s2": "32 = 2^5 and 96 = 2^5 × 3. Every number has 2.",
+          "WHL-7.14/s3": "32 = 2^5 and 96 = 2^5 × 3. Lowest shared powers: 2^5.",
           "WHL-7.14/s4": "2^5 = 32, so the GCD is 32. ✓"
         },
         "templateId": "WHL-7.14/t-easy-divisor",
@@ -2240,8 +2240,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "54 = 2 × 3^3 and 72 = 2^3 × 3^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3^2.",
+          "WHL-7.14/s2": "54 = 2 × 3^3 and 72 = 2^3 × 3^2. Every number has 2 and 3.",
+          "WHL-7.14/s3": "54 = 2 × 3^3 and 72 = 2^3 × 3^2. Lowest shared powers: 2 × 3^2.",
           "WHL-7.14/s4": "2 × 3^2 = 18, so the GCD is 18. ✓"
         },
         "templateId": "WHL-7.14/t-easy-gcd",
@@ -2291,8 +2291,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "18 = 2 × 3^2 and 54 = 2 × 3^3.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3^2.",
+          "WHL-7.14/s2": "18 = 2 × 3^2 and 54 = 2 × 3^3. Every number has 2 and 3.",
+          "WHL-7.14/s3": "18 = 2 × 3^2 and 54 = 2 × 3^3. Lowest shared powers: 2 × 3^2.",
           "WHL-7.14/s4": "2 × 3^2 = 18, so the GCD is 18. ✓"
         },
         "templateId": "WHL-7.14/t-easy-divisor",
@@ -2344,8 +2344,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "144 = 2^4 × 3^2, 180 = 2^2 × 3^2 × 5 and 216 = 2^3 × 3^3.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+          "WHL-7.14/s2": "144 = 2^4 × 3^2, 180 = 2^2 × 3^2 × 5 and 216 = 2^3 × 3^3. Every number has 2 and 3.",
+          "WHL-7.14/s3": "144 = 2^4 × 3^2, 180 = 2^2 × 3^2 × 5 and 216 = 2^3 × 3^3. Lowest shared powers: 2^2 × 3^2.",
           "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
         },
         "templateId": "WHL-7.14/t-std-three",
@@ -2396,7 +2396,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5.",
-          "WHL-7.14/s3": "The powers of 2 are 4 × 3; the lowest is 3."
+          "WHL-7.14/s3": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5. The lowest power of 2 is 3."
         },
         "templateId": "WHL-7.14/t-std-lowest",
         "numbers": [
@@ -2447,8 +2447,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "30 = 2 × 3 × 5, 45 = 3^2 × 5 and 75 = 3 × 5^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5.",
+          "WHL-7.14/s2": "30 = 2 × 3 × 5, 45 = 3^2 × 5 and 75 = 3 × 5^2. Every number has 3 and 5.",
+          "WHL-7.14/s3": "30 = 2 × 3 × 5, 45 = 3^2 × 5 and 75 = 3 × 5^2. Lowest shared powers: 3 × 5.",
           "WHL-7.14/s4": "3 × 5 = 15, so the GCD is 15. ✓"
         },
         "templateId": "WHL-7.14/t-std-three",
@@ -2499,7 +2499,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "90 = 2 × 3^2 × 5 and 135 = 3^3 × 5.",
-          "WHL-7.14/s3": "The powers of 3 are 2 × 3; the lowest is 2."
+          "WHL-7.14/s3": "90 = 2 × 3^2 × 5 and 135 = 3^3 × 5. The lowest power of 3 is 2."
         },
         "templateId": "WHL-7.14/t-std-lowest",
         "numbers": [
@@ -2540,8 +2540,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+          "WHL-7.14/s2": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Every number has 2 and 3.",
+          "WHL-7.14/s3": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Lowest shared powers: 2^2 × 3^2.",
           "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -2593,7 +2593,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "324 = 2^2 × 3^4 and 216 = 2^3 × 3^3.",
-          "WHL-7.14/s3": "The powers of 3 are 4 × 3; the lowest is 3."
+          "WHL-7.14/s3": "324 = 2^2 × 3^4 and 216 = 2^3 × 3^3. The lowest power of 3 is 3."
         },
         "templateId": "WHL-7.14/t-std-lowest",
         "numbers": [
@@ -2640,8 +2640,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 5 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 5 × 7."
+          "WHL-7.14/s2": "105 = 3 × 5 × 7 and 140 = 2^2 × 5 × 7. Keep only the shared primes: 5, 7.",
+          "WHL-7.14/s3": "105 = 3 × 5 × 7 and 140 = 2^2 × 5 × 7. Lowest shared powers: 5 × 7."
         },
         "templateId": "WHL-7.14/t-std-primes",
         "numbers": [
@@ -2682,8 +2682,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "165 = 3 × 5 × 11 and 275 = 5^2 × 11.",
-          "WHL-7.14/s2": "The primes that appear in every number are 5 × 11.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 5 × 11.",
+          "WHL-7.14/s2": "165 = 3 × 5 × 11 and 275 = 5^2 × 11. Every number has 5 and 11.",
+          "WHL-7.14/s3": "165 = 3 × 5 × 11 and 275 = 5^2 × 11. Lowest shared powers: 5 × 11.",
           "WHL-7.14/s4": "5 × 11 = 55, so the GCD is 55. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -2735,7 +2735,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2.",
-          "WHL-7.14/s3": "The powers of 2 are 2 × 4; the lowest is 2."
+          "WHL-7.14/s3": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-std-lowest",
         "numbers": [
@@ -2785,8 +2785,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "175 = 5^2 × 7 and 245 = 5 × 7^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 5 × 7.",
+          "WHL-7.14/s2": "175 = 5^2 × 7 and 245 = 5 × 7^2. Every number has 5 and 7.",
+          "WHL-7.14/s3": "175 = 5^2 × 7 and 245 = 5 × 7^2. Lowest shared powers: 5 × 7.",
           "WHL-7.14/s4": "5 × 7 = 35, so the GCD is 35. ✓"
         },
         "templateId": "WHL-7.14/t-std-gcd",
@@ -2836,8 +2836,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5 × 7.",
+          "WHL-7.14/s2": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7. Every number has 3, 5 and 7.",
+          "WHL-7.14/s3": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7. Lowest shared powers: 3 × 5 × 7.",
           "WHL-7.14/s4": "3 × 5 × 7 = 105, so the GCD is 105. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -2889,8 +2889,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "90 = 2 × 3^2 × 5 and 126 = 2 × 3^2 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3^2.",
+          "WHL-7.14/s2": "90 = 2 × 3^2 × 5 and 126 = 2 × 3^2 × 7. Every number has 2 and 3.",
+          "WHL-7.14/s3": "90 = 2 × 3^2 × 5 and 126 = 2 × 3^2 × 7. Lowest shared powers: 2 × 3^2.",
           "WHL-7.14/s4": "2 × 3^2 = 18, so the GCD is 18. ✓"
         },
         "templateId": "WHL-7.14/t-std-gcd",
@@ -2938,8 +2938,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 × 5 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^3 × 3^2 × 5."
+          "WHL-7.14/s2": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5. Keep only the shared primes: 2, 3, 5.",
+          "WHL-7.14/s3": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5. Lowest shared powers: 2^3 × 3^2 × 5."
         },
         "templateId": "WHL-7.14/t-std-primes",
         "numbers": [
@@ -2989,8 +2989,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+          "WHL-7.14/s2": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3. Every number has 2 and 3.",
+          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3. Lowest shared powers: 2^2 × 3^2.",
           "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -3040,8 +3040,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^2 × 3 × 7."
+          "WHL-7.14/s2": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7. Keep only the shared primes: 2, 3, 7.",
+          "WHL-7.14/s3": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7. Lowest shared powers: 2^2 × 3 × 7."
         },
         "templateId": "WHL-7.14/t-std-primes",
         "numbers": [
@@ -3090,8 +3090,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "36 = 2^2 × 3^2, 48 = 2^4 × 3 and 60 = 2^2 × 3 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3.",
+          "WHL-7.14/s2": "36 = 2^2 × 3^2, 48 = 2^4 × 3 and 60 = 2^2 × 3 × 5. Every number has 2 and 3.",
+          "WHL-7.14/s3": "36 = 2^2 × 3^2, 48 = 2^4 × 3 and 60 = 2^2 × 3 × 5. Lowest shared powers: 2^2 × 3.",
           "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
         },
         "templateId": "WHL-7.14/t-std-three",
@@ -3142,7 +3142,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "90 = 2 × 3^2 × 5 and 126 = 2 × 3^2 × 7.",
-          "WHL-7.14/s3": "The powers of 3 are 2 × 2; the lowest is 2."
+          "WHL-7.14/s3": "90 = 2 × 3^2 × 5 and 126 = 2 × 3^2 × 7. The lowest power of 3 is 2."
         },
         "templateId": "WHL-7.14/t-std-lowest",
         "numbers": [
@@ -3184,8 +3184,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 7.",
+          "WHL-7.14/s2": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7. Every number has 2 and 7.",
+          "WHL-7.14/s3": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7. Lowest shared powers: 2^2 × 7.",
           "WHL-7.14/s4": "2^2 × 7 = 28, so the GCD is 28. ✓"
         },
         "templateId": "WHL-7.14/t-std-gcd",
@@ -3235,8 +3235,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "120 = 2^3 × 3 × 5 and 180 = 2^2 × 3^2 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3 × 5.",
+          "WHL-7.14/s2": "120 = 2^3 × 3 × 5 and 180 = 2^2 × 3^2 × 5. Every number has 2, 3 and 5.",
+          "WHL-7.14/s3": "120 = 2^3 × 3 × 5 and 180 = 2^2 × 3^2 × 5. Lowest shared powers: 2^2 × 3 × 5.",
           "WHL-7.14/s4": "2^2 × 3 × 5 = 60, so the GCD is 60. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -3286,8 +3286,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^2 × 3^3."
+          "WHL-7.14/s2": "324 = 2^2 × 3^4 and 216 = 2^3 × 3^3. Keep only the shared primes: 2, 3.",
+          "WHL-7.14/s3": "324 = 2^2 × 3^4 and 216 = 2^3 × 3^3. Lowest shared powers: 2^2 × 3^3."
         },
         "templateId": "WHL-7.14/t-std-primes",
         "numbers": [
@@ -3336,8 +3336,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "132 = 2^2 × 3 × 11, 198 = 2 × 3^2 × 11 and 264 = 2^3 × 3 × 11.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 11.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3 × 11.",
+          "WHL-7.14/s2": "132 = 2^2 × 3 × 11, 198 = 2 × 3^2 × 11 and 264 = 2^3 × 3 × 11. Every number has 2, 3 and 11.",
+          "WHL-7.14/s3": "132 = 2^2 × 3 × 11, 198 = 2 × 3^2 × 11 and 264 = 2^3 × 3 × 11. Lowest shared powers: 2 × 3 × 11.",
           "WHL-7.14/s4": "2 × 3 × 11 = 66, so the GCD is 66. ✓"
         },
         "templateId": "WHL-7.14/t-std-three",
@@ -3388,8 +3388,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "150 = 2 × 3 × 5^2, 225 = 3^2 × 5^2 and 300 = 2^2 × 3 × 5^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5^2.",
+          "WHL-7.14/s2": "150 = 2 × 3 × 5^2, 225 = 3^2 × 5^2 and 300 = 2^2 × 3 × 5^2. Every number has 3 and 5.",
+          "WHL-7.14/s3": "150 = 2 × 3 × 5^2, 225 = 3^2 × 5^2 and 300 = 2^2 × 3 × 5^2. Lowest shared powers: 3 × 5^2.",
           "WHL-7.14/s4": "3 × 5^2 = 75, so the GCD is 75. ✓"
         },
         "templateId": "WHL-7.14/t-std-three",
@@ -3440,8 +3440,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "105 = 3 × 5 × 7 and 140 = 2^2 × 5 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 5 × 7.",
+          "WHL-7.14/s2": "105 = 3 × 5 × 7 and 140 = 2^2 × 5 × 7. Every number has 5 and 7.",
+          "WHL-7.14/s3": "105 = 3 × 5 × 7 and 140 = 2^2 × 5 × 7. Lowest shared powers: 5 × 7.",
           "WHL-7.14/s4": "5 × 7 = 35, so the GCD is 35. ✓"
         },
         "templateId": "WHL-7.14/t-std-gcd",
@@ -3491,8 +3491,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+          "WHL-7.14/s2": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Every number has 2 and 3.",
+          "WHL-7.14/s3": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Lowest shared powers: 2^2 × 3^2.",
           "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -3544,8 +3544,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "210 = 2 × 3 × 5 × 7, 315 = 3^2 × 5 × 7 and 420 = 2^2 × 3 × 5 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5 × 7.",
+          "WHL-7.14/s2": "210 = 2 × 3 × 5 × 7, 315 = 3^2 × 5 × 7 and 420 = 2^2 × 3 × 5 × 7. Every number has 3, 5 and 7.",
+          "WHL-7.14/s3": "210 = 2 × 3 × 5 × 7, 315 = 3^2 × 5 × 7 and 420 = 2^2 × 3 × 5 × 7. Lowest shared powers: 3 × 5 × 7.",
           "WHL-7.14/s4": "3 × 5 × 7 = 105, so the GCD is 105. ✓"
         },
         "templateId": "WHL-7.14/t-std-three",
@@ -3593,8 +3593,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 5 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 5 × 7."
+          "WHL-7.14/s2": "175 = 5^2 × 7 and 245 = 5 × 7^2. Keep only the shared primes: 5, 7.",
+          "WHL-7.14/s3": "175 = 5^2 × 7 and 245 = 5 × 7^2. Lowest shared powers: 5 × 7."
         },
         "templateId": "WHL-7.14/t-std-primes",
         "numbers": [
@@ -3643,8 +3643,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 7.",
+          "WHL-7.14/s2": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7. Every number has 2 and 7.",
+          "WHL-7.14/s3": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7. Lowest shared powers: 2^2 × 7.",
           "WHL-7.14/s4": "2^2 × 7 = 28, so the GCD is 28. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -3696,7 +3696,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "324 = 2^2 × 3^4 and 216 = 2^3 × 3^3.",
-          "WHL-7.14/s3": "The powers of 2 are 2 × 3; the lowest is 2."
+          "WHL-7.14/s3": "324 = 2^2 × 3^4 and 216 = 2^3 × 3^3. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-std-lowest",
         "numbers": [
@@ -3737,8 +3737,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+          "WHL-7.14/s2": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Every number has 2 and 3.",
+          "WHL-7.14/s3": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Lowest shared powers: 2^2 × 3^2.",
           "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
         },
         "templateId": "WHL-7.14/t-std-gcd",
@@ -3788,8 +3788,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "72 = 2^3 × 3^2, 108 = 2^2 × 3^3 and 144 = 2^4 × 3^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+          "WHL-7.14/s2": "72 = 2^3 × 3^2, 108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Every number has 2 and 3.",
+          "WHL-7.14/s3": "72 = 2^3 × 3^2, 108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Lowest shared powers: 2^2 × 3^2.",
           "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
         },
         "templateId": "WHL-7.14/t-std-three",
@@ -3840,7 +3840,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "120 = 2^3 × 3 × 5 and 180 = 2^2 × 3^2 × 5.",
-          "WHL-7.14/s3": "The powers of 2 are 3 × 2; the lowest is 2."
+          "WHL-7.14/s3": "120 = 2^3 × 3 × 5 and 180 = 2^2 × 3^2 × 5. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-std-lowest",
         "numbers": [
@@ -3881,8 +3881,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "144 = 2^4 × 3^2 and 180 = 2^2 × 3^2 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+          "WHL-7.14/s2": "144 = 2^4 × 3^2 and 180 = 2^2 × 3^2 × 5. Every number has 2 and 3.",
+          "WHL-7.14/s3": "144 = 2^4 × 3^2 and 180 = 2^2 × 3^2 × 5. Lowest shared powers: 2^2 × 3^2.",
           "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
         },
         "templateId": "WHL-7.14/t-std-gcd",
@@ -3932,8 +3932,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "175 = 5^2 × 7 and 245 = 5 × 7^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 5 × 7.",
+          "WHL-7.14/s2": "175 = 5^2 × 7 and 245 = 5 × 7^2. Every number has 5 and 7.",
+          "WHL-7.14/s3": "175 = 5^2 × 7 and 245 = 5 × 7^2. Lowest shared powers: 5 × 7.",
           "WHL-7.14/s4": "5 × 7 = 35, so the GCD is 35. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -3985,8 +3985,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "90 = 2 × 3^2 × 5 and 135 = 3^3 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3^2 × 5.",
+          "WHL-7.14/s2": "90 = 2 × 3^2 × 5 and 135 = 3^3 × 5. Every number has 3 and 5.",
+          "WHL-7.14/s3": "90 = 2 × 3^2 × 5 and 135 = 3^3 × 5. Lowest shared powers: 3^2 × 5.",
           "WHL-7.14/s4": "3^2 × 5 = 45, so the GCD is 45. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -4038,8 +4038,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5 × 7.",
+          "WHL-7.14/s2": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7. Every number has 3, 5 and 7.",
+          "WHL-7.14/s3": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7. Lowest shared powers: 3 × 5 × 7.",
           "WHL-7.14/s4": "3 × 5 × 7 = 105, so the GCD is 105. ✓"
         },
         "templateId": "WHL-7.14/t-std-gcd",
@@ -4087,8 +4087,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^2 × 7."
+          "WHL-7.14/s2": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7. Keep only the shared primes: 2, 7.",
+          "WHL-7.14/s3": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7. Lowest shared powers: 2^2 × 7."
         },
         "templateId": "WHL-7.14/t-std-primes",
         "numbers": [
@@ -4135,8 +4135,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 3 × 5 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 3 × 5^2."
+          "WHL-7.14/s2": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2. Keep only the shared primes: 3, 5.",
+          "WHL-7.14/s3": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2. Lowest shared powers: 3 × 5^2."
         },
         "templateId": "WHL-7.14/t-std-primes",
         "numbers": [
@@ -4185,8 +4185,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5 × 7.",
+          "WHL-7.14/s2": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7. Every number has 3, 5 and 7.",
+          "WHL-7.14/s3": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7. Lowest shared powers: 3 × 5 × 7.",
           "WHL-7.14/s4": "3 × 5 × 7 = 105, so the GCD is 105. ✓"
         },
         "templateId": "WHL-7.14/t-std-gcd",
@@ -4236,8 +4236,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3 × 7.",
+          "WHL-7.14/s2": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7. Every number has 2, 3 and 7.",
+          "WHL-7.14/s3": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7. Lowest shared powers: 2^2 × 3 × 7.",
           "WHL-7.14/s4": "2^2 × 3 × 7 = 84, so the GCD is 84. ✓"
         },
         "templateId": "WHL-7.14/t-std-gcd",
@@ -4287,8 +4287,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "24 = 2^3 × 3, 36 = 2^2 × 3^2 and 60 = 2^2 × 3 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3.",
+          "WHL-7.14/s2": "24 = 2^3 × 3, 36 = 2^2 × 3^2 and 60 = 2^2 × 3 × 5. Every number has 2 and 3.",
+          "WHL-7.14/s3": "24 = 2^3 × 3, 36 = 2^2 × 3^2 and 60 = 2^2 × 3 × 5. Lowest shared powers: 2^2 × 3.",
           "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
         },
         "templateId": "WHL-7.14/t-std-three",
@@ -4339,7 +4339,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "96 = 2^5 × 3 and 144 = 2^4 × 3^2.",
-          "WHL-7.14/s3": "The powers of 2 are 5 × 4; the lowest is 4."
+          "WHL-7.14/s3": "96 = 2^5 × 3 and 144 = 2^4 × 3^2. The lowest power of 2 is 4."
         },
         "templateId": "WHL-7.14/t-std-lowest",
         "numbers": [
@@ -4389,8 +4389,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "242 = 2 × 11^2 and 88 = 2^3 × 11.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 11.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 11.",
+          "WHL-7.14/s2": "242 = 2 × 11^2 and 88 = 2^3 × 11. Every number has 2 and 11.",
+          "WHL-7.14/s3": "242 = 2 × 11^2 and 88 = 2^3 × 11. Lowest shared powers: 2 × 11.",
           "WHL-7.14/s4": "2 × 11 = 22, so the GCD is 22. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -4442,7 +4442,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "144 = 2^4 × 3^2 and 180 = 2^2 × 3^2 × 5.",
-          "WHL-7.14/s3": "The powers of 3 are 2 × 2; the lowest is 2."
+          "WHL-7.14/s3": "144 = 2^4 × 3^2 and 180 = 2^2 × 3^2 × 5. The lowest power of 3 is 2."
         },
         "templateId": "WHL-7.14/t-std-lowest",
         "numbers": [
@@ -4481,8 +4481,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 5 × 11 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 5 × 11."
+          "WHL-7.14/s2": "165 = 3 × 5 × 11 and 275 = 5^2 × 11. Keep only the shared primes: 5, 11.",
+          "WHL-7.14/s3": "165 = 3 × 5 × 11 and 275 = 5^2 × 11. Lowest shared powers: 5 × 11."
         },
         "templateId": "WHL-7.14/t-std-primes",
         "numbers": [
@@ -4531,7 +4531,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2.",
-          "WHL-7.14/s3": "The powers of 5 are 2 × 2; the lowest is 2."
+          "WHL-7.14/s3": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2. The lowest power of 5 is 2."
         },
         "templateId": "WHL-7.14/t-std-lowest",
         "numbers": [
@@ -4571,8 +4571,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^2 × 3^2."
+          "WHL-7.14/s2": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Keep only the shared primes: 2, 3.",
+          "WHL-7.14/s3": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Lowest shared powers: 2^2 × 3^2."
         },
         "templateId": "WHL-7.14/t-std-primes",
         "numbers": [
@@ -4618,8 +4618,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 3 × 5 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 3 × 5 × 7."
+          "WHL-7.14/s2": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7. Keep only the shared primes: 3, 5, 7.",
+          "WHL-7.14/s3": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7. Lowest shared powers: 3 × 5 × 7."
         },
         "templateId": "WHL-7.14/t-std-primes",
         "numbers": [
@@ -4669,8 +4669,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "144 = 2^4 × 3^2 and 180 = 2^2 × 3^2 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+          "WHL-7.14/s2": "144 = 2^4 × 3^2 and 180 = 2^2 × 3^2 × 5. Every number has 2 and 3.",
+          "WHL-7.14/s3": "144 = 2^4 × 3^2 and 180 = 2^2 × 3^2 × 5. Lowest shared powers: 2^2 × 3^2.",
           "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -4722,7 +4722,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "84 = 2^2 × 3 × 7 and 120 = 2^3 × 3 × 5.",
-          "WHL-7.14/s3": "The powers of 2 are 2 × 3; the lowest is 2."
+          "WHL-7.14/s3": "84 = 2^2 × 3 × 7 and 120 = 2^3 × 3 × 5. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-std-lowest",
         "numbers": [
@@ -4763,7 +4763,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2.",
-          "WHL-7.14/s3": "The powers of 3 are 3 × 2; the lowest is 2."
+          "WHL-7.14/s3": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. The lowest power of 3 is 2."
         },
         "templateId": "WHL-7.14/t-std-lowest",
         "numbers": [
@@ -4804,7 +4804,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5.",
-          "WHL-7.14/s3": "The powers of 2 are 3 × 2; the lowest is 2."
+          "WHL-7.14/s3": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-std-lowest",
         "numbers": [
@@ -4845,8 +4845,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+          "WHL-7.14/s2": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Every number has 2 and 3.",
+          "WHL-7.14/s3": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Lowest shared powers: 2^2 × 3^2.",
           "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
         },
         "templateId": "WHL-7.14/t-std-gcd",
@@ -4896,8 +4896,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "420 = 2^2 × 3 × 5 × 7 and 630 = 2 × 3^2 × 5 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3 × 5 × 7.",
+          "WHL-7.14/s2": "420 = 2^2 × 3 × 5 × 7 and 630 = 2 × 3^2 × 5 × 7. Every number has 2, 3, 5 and 7.",
+          "WHL-7.14/s3": "420 = 2^2 × 3 × 5 × 7 and 630 = 2 × 3^2 × 5 × 7. Lowest shared powers: 2 × 3 × 5 × 7.",
           "WHL-7.14/s4": "2 × 3 × 5 × 7 = 210, so the GCD is 210. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -4949,8 +4949,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "84 = 2^2 × 3 × 7 and 120 = 2^3 × 3 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3.",
+          "WHL-7.14/s2": "84 = 2^2 × 3 × 7 and 120 = 2^3 × 3 × 5. Every number has 2 and 3.",
+          "WHL-7.14/s3": "84 = 2^2 × 3 × 7 and 120 = 2^3 × 3 × 5. Lowest shared powers: 2^2 × 3.",
           "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
         },
         "templateId": "WHL-7.14/t-std-gcd",
@@ -5000,8 +5000,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3 × 7.",
+          "WHL-7.14/s2": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7. Every number has 2, 3 and 7.",
+          "WHL-7.14/s3": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7. Lowest shared powers: 2^2 × 3 × 7.",
           "WHL-7.14/s4": "2^2 × 3 × 7 = 84, so the GCD is 84. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -5050,8 +5050,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 3 × 5 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 3 × 5 × 7."
+          "WHL-7.14/s2": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7. Keep only the shared primes: 3, 5, 7.",
+          "WHL-7.14/s3": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7. Lowest shared powers: 3 × 5 × 7."
         },
         "templateId": "WHL-7.14/t-std-primes",
         "numbers": [
@@ -5101,8 +5101,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "60 = 2^2 × 3 × 5, 90 = 2 × 3^2 × 5 and 150 = 2 × 3 × 5^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3 × 5.",
+          "WHL-7.14/s2": "60 = 2^2 × 3 × 5, 90 = 2 × 3^2 × 5 and 150 = 2 × 3 × 5^2. Every number has 2, 3 and 5.",
+          "WHL-7.14/s3": "60 = 2^2 × 3 × 5, 90 = 2 × 3^2 × 5 and 150 = 2 × 3 × 5^2. Lowest shared powers: 2 × 3 × 5.",
           "WHL-7.14/s4": "2 × 3 × 5 = 30, so the GCD is 30. ✓"
         },
         "templateId": "WHL-7.14/t-std-three",
@@ -5153,8 +5153,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "48 = 2^4 × 3, 72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^3 × 3.",
+          "WHL-7.14/s2": "48 = 2^4 × 3, 72 = 2^3 × 3^2 and 96 = 2^5 × 3. Every number has 2 and 3.",
+          "WHL-7.14/s3": "48 = 2^4 × 3, 72 = 2^3 × 3^2 and 96 = 2^5 × 3. Lowest shared powers: 2^3 × 3.",
           "WHL-7.14/s4": "2^3 × 3 = 24, so the GCD is 24. ✓"
         },
         "templateId": "WHL-7.14/t-std-three",
@@ -5205,8 +5205,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "96 = 2^5 × 3 and 144 = 2^4 × 3^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^4 × 3.",
+          "WHL-7.14/s2": "96 = 2^5 × 3 and 144 = 2^4 × 3^2. Every number has 2 and 3.",
+          "WHL-7.14/s3": "96 = 2^5 × 3 and 144 = 2^4 × 3^2. Lowest shared powers: 2^4 × 3.",
           "WHL-7.14/s4": "2^4 × 3 = 48, so the GCD is 48. ✓"
         },
         "templateId": "WHL-7.14/t-std-word-ribbon",
@@ -5256,8 +5256,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^2 × 3^2."
+          "WHL-7.14/s2": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3. Keep only the shared primes: 2, 3.",
+          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3. Lowest shared powers: 2^2 × 3^2."
         },
         "templateId": "WHL-7.14/t-std-primes",
         "numbers": [
@@ -5308,8 +5308,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "96 = 2^5 × 3 and 144 = 2^4 × 3^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^4 × 3.",
+          "WHL-7.14/s2": "96 = 2^5 × 3 and 144 = 2^4 × 3^2. Every number has 2 and 3.",
+          "WHL-7.14/s3": "96 = 2^5 × 3 and 144 = 2^4 × 3^2. Lowest shared powers: 2^4 × 3.",
           "WHL-7.14/s4": "2^4 × 3 = 48, so the GCD is 48. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -5349,7 +5349,7 @@
       },
       {
         "id": "WHL-7.14/f1-01.2",
-        "prompt": "Imagine Faith has 96 tomatoes and 144 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) Answer: 48\n(b) How many tomatoes go into each basket?",
+        "prompt": "Imagine Faith has 96 tomatoes and 144 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) How many baskets does Faith use? Write the highest common factor of 96 and 144.\nAnswer: 48\n(b) How many tomatoes go into each basket?",
         "context": "baskets",
         "answer": "2",
         "accepted": [
@@ -5360,7 +5360,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The GCD is 48, so each group takes 2 of the 96.",
+          "WHL-7.14/s3": "The biggest number that divides them all is 48. 96 ÷ 48 = 2.",
           "WHL-7.14/s4": "48 × 2 = 96, so nothing is left over. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -5408,8 +5408,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 × 5 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2 × 3 × 5 × 7."
+          "WHL-7.14/s2": "420 = 2^2 × 3 × 5 × 7 and 630 = 2 × 3^2 × 5 × 7. Keep only the shared primes: 2, 3, 5, 7.",
+          "WHL-7.14/s3": "420 = 2^2 × 3 × 5 × 7 and 630 = 2 × 3^2 × 5 × 7. Lowest shared powers: 2 × 3 × 5 × 7."
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
         "numbers": [
@@ -5447,7 +5447,7 @@
       },
       {
         "id": "WHL-7.14/f2-01.2",
-        "prompt": "(a) Answer: 2 × 3 × 5 × 7\n(b) Hence write the GCD of 420 and 630 as a number.",
+        "prompt": "(a) Write the GCD of 420 and 630 as a product of prime factors, in index form.\nAnswer: 2 × 3 × 5 × 7\n(b) Hence write the GCD of 420 and 630 as a number.",
         "context": null,
         "answer": "210",
         "accepted": [
@@ -5459,8 +5459,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "420 = 2^2 × 3 × 5 × 7 and 630 = 2 × 3^2 × 5 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3 × 5 × 7.",
+          "WHL-7.14/s2": "420 = 2^2 × 3 × 5 × 7 and 630 = 2 × 3^2 × 5 × 7. Every number has 2, 3, 5 and 7.",
+          "WHL-7.14/s3": "420 = 2^2 × 3 × 5 × 7 and 630 = 2 × 3^2 × 5 × 7. Lowest shared powers: 2 × 3 × 5 × 7.",
           "WHL-7.14/s4": "2 × 3 × 5 × 7 = 210, so the GCD is 210. ✓"
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
@@ -5514,8 +5514,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "242 = 2 × 11^2 and 88 = 2^3 × 11.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 11.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 11.",
+          "WHL-7.14/s2": "242 = 2 × 11^2 and 88 = 2^3 × 11. Every number has 2 and 11.",
+          "WHL-7.14/s3": "242 = 2 × 11^2 and 88 = 2^3 × 11. Lowest shared powers: 2 × 11.",
           "WHL-7.14/s4": "2 × 11 = 22, so the GCD is 22. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
@@ -5553,7 +5553,7 @@
       },
       {
         "id": "WHL-7.14/f3-01.2",
-        "prompt": "Imagine a room 242 cm by 88 cm is tiled with square tiles, all the same size and none cut.\n(a) Answer: 22\n(b) Write how many tiles cover the floor.",
+        "prompt": "Imagine a room 242 cm by 88 cm is tiled with square tiles, all the same size and none cut.\n(a) What is the side of the biggest tile that fits exactly? Write the highest common factor of the two lengths, in cm.\nAnswer: 22\n(b) Write how many tiles cover the floor.",
         "context": "tiles",
         "answer": "44",
         "accepted": [
@@ -5564,8 +5564,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The side of the biggest tile is 22 cm, so the floor is 11 tiles by 4 tiles.",
-          "WHL-7.14/s4": "11 × 4 = 44, so 44 tiles are needed. ✓"
+          "WHL-7.14/s3": "Biggest tile side: 22 cm. 242 ÷ 22 = 11 and 88 ÷ 22 = 4 tiles.",
+          "WHL-7.14/s4": "Biggest tile side 22 cm: (242 ÷ 22) × (88 ÷ 22) = 44 tiles. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
         "numbers": [
@@ -5615,8 +5615,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "175 = 5^2 × 7 and 245 = 5 × 7^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 5 × 7.",
+          "WHL-7.14/s2": "175 = 5^2 × 7 and 245 = 5 × 7^2. Every number has 5 and 7.",
+          "WHL-7.14/s3": "175 = 5^2 × 7 and 245 = 5 × 7^2. Lowest shared powers: 5 × 7.",
           "WHL-7.14/s4": "5 × 7 = 35, so the GCD is 35. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -5656,7 +5656,7 @@
       },
       {
         "id": "WHL-7.14/f4-01.2",
-        "prompt": "Imagine Daniel has 175 tomatoes and 245 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) Answer: 35\n(b) How many tomatoes go into each basket?",
+        "prompt": "Imagine Daniel has 175 tomatoes and 245 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) How many baskets does Daniel use? Write the highest common factor of 175 and 245.\nAnswer: 35\n(b) How many tomatoes go into each basket?",
         "context": "baskets",
         "answer": "5",
         "accepted": [
@@ -5667,7 +5667,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The GCD is 35, so each group takes 5 of the 175.",
+          "WHL-7.14/s3": "The biggest number that divides them all is 35. 175 ÷ 35 = 5.",
           "WHL-7.14/s4": "35 × 5 = 175, so nothing is left over. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -5716,8 +5716,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 × 5 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^3 × 3^2 × 5."
+          "WHL-7.14/s2": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5. Keep only the shared primes: 2, 3, 5.",
+          "WHL-7.14/s3": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5. Lowest shared powers: 2^3 × 3^2 × 5."
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
         "numbers": [
@@ -5755,7 +5755,7 @@
       },
       {
         "id": "WHL-7.14/f5-01.2",
-        "prompt": "(a) Answer: 2^3 × 3^2 × 5\n(b) Hence write the GCD of 720 and 1,080 as a number.",
+        "prompt": "(a) Write the GCD of 720 and 1,080 as a product of prime factors, in index form.\nAnswer: 2^3 × 3^2 × 5\n(b) Hence write the GCD of 720 and 1,080 as a number.",
         "context": null,
         "answer": "360",
         "accepted": [
@@ -5767,8 +5767,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^3 × 3^2 × 5.",
+          "WHL-7.14/s2": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5. Every number has 2, 3 and 5.",
+          "WHL-7.14/s3": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5. Lowest shared powers: 2^3 × 3^2 × 5.",
           "WHL-7.14/s4": "2^3 × 3^2 × 5 = 360, so the GCD is 360. ✓"
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
@@ -5822,8 +5822,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^2 × 3 × 7."
+          "WHL-7.14/s2": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7. Keep only the shared primes: 2, 3, 7.",
+          "WHL-7.14/s3": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7. Lowest shared powers: 2^2 × 3 × 7."
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
         "numbers": [
@@ -5860,7 +5860,7 @@
       },
       {
         "id": "WHL-7.14/f6-01.2",
-        "prompt": "(a) Answer: 2^2 × 3 × 7\n(b) Hence write the GCD of 252 and 168 as a number.",
+        "prompt": "(a) Write the GCD of 252 and 168 as a product of prime factors, in index form.\nAnswer: 2^2 × 3 × 7\n(b) Hence write the GCD of 252 and 168 as a number.",
         "context": null,
         "answer": "84",
         "accepted": [
@@ -5872,8 +5872,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3 × 7.",
+          "WHL-7.14/s2": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7. Every number has 2, 3 and 7.",
+          "WHL-7.14/s3": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7. Lowest shared powers: 2^2 × 3 × 7.",
           "WHL-7.14/s4": "2^2 × 3 × 7 = 84, so the GCD is 84. ✓"
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
@@ -5927,8 +5927,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "175 = 5^2 × 7 and 245 = 5 × 7^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 5 × 7.",
+          "WHL-7.14/s2": "175 = 5^2 × 7 and 245 = 5 × 7^2. Every number has 5 and 7.",
+          "WHL-7.14/s3": "175 = 5^2 × 7 and 245 = 5 × 7^2. Lowest shared powers: 5 × 7.",
           "WHL-7.14/s4": "5 × 7 = 35, so the GCD is 35. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
@@ -5966,7 +5966,7 @@
       },
       {
         "id": "WHL-7.14/f7-01.2",
-        "prompt": "Imagine a room 175 cm by 245 cm is tiled with square tiles, all the same size and none cut.\n(a) Answer: 35\n(b) Write how many tiles cover the floor.",
+        "prompt": "Imagine a room 175 cm by 245 cm is tiled with square tiles, all the same size and none cut.\n(a) What is the side of the biggest tile that fits exactly? Write the highest common factor of the two lengths, in cm.\nAnswer: 35\n(b) Write how many tiles cover the floor.",
         "context": "tiles",
         "answer": "35",
         "accepted": [
@@ -5977,8 +5977,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The side of the biggest tile is 35 cm, so the floor is 5 tiles by 7 tiles.",
-          "WHL-7.14/s4": "5 × 7 = 35, so 35 tiles are needed. ✓"
+          "WHL-7.14/s3": "Biggest tile side: 35 cm. 175 ÷ 35 = 5 and 245 ÷ 35 = 7 tiles.",
+          "WHL-7.14/s4": "Biggest tile side 35 cm: (175 ÷ 35) × (245 ÷ 35) = 35 tiles. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
         "numbers": [
@@ -6020,8 +6020,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5 × 7.",
+          "WHL-7.14/s2": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7. Every number has 3, 5 and 7.",
+          "WHL-7.14/s3": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7. Lowest shared powers: 3 × 5 × 7.",
           "WHL-7.14/s4": "3 × 5 × 7 = 105, so the GCD is 105. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -6061,7 +6061,7 @@
       },
       {
         "id": "WHL-7.14/f8-01.2",
-        "prompt": "Imagine John has 315 tomatoes and 105 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) Answer: 105\n(b) How many tomatoes go into each basket?",
+        "prompt": "Imagine John has 315 tomatoes and 105 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) How many baskets does John use? Write the highest common factor of 315 and 105.\nAnswer: 105\n(b) How many tomatoes go into each basket?",
         "context": "baskets",
         "answer": "3",
         "accepted": [
@@ -6072,7 +6072,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The GCD is 105, so each group takes 3 of the 315.",
+          "WHL-7.14/s3": "The biggest number that divides them all is 105. 315 ÷ 105 = 3.",
           "WHL-7.14/s4": "105 × 3 = 315, so nothing is left over. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -6123,7 +6123,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "42 = 2 × 3 × 7 and 56 = 2^3 × 7.",
-          "WHL-7.14/s3": "The powers of 2 are 1 × 3; the lowest is 1."
+          "WHL-7.14/s3": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. The lowest power of 2 is 1."
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
@@ -6153,7 +6153,7 @@
       },
       {
         "id": "WHL-7.14/f9-01.2",
-        "prompt": "(a) Answer: 1\n(b) Hence write the highest common factor of 42 and 56.",
+        "prompt": "(a) In the prime factorisations of 42 and 56, write the lowest power of 2 that appears.\nAnswer: 1\n(b) Hence write the highest common factor of 42 and 56.",
         "context": null,
         "answer": "14",
         "accepted": [
@@ -6165,8 +6165,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "42 = 2 × 3 × 7 and 56 = 2^3 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 7.",
+          "WHL-7.14/s2": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. Every number has 2 and 7.",
+          "WHL-7.14/s3": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. Lowest shared powers: 2 × 7.",
           "WHL-7.14/s4": "2 × 7 = 14, so the GCD is 14. ✓"
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
@@ -6217,8 +6217,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5 × 7.",
+          "WHL-7.14/s2": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7. Every number has 3, 5 and 7.",
+          "WHL-7.14/s3": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7. Lowest shared powers: 3 × 5 × 7.",
           "WHL-7.14/s4": "3 × 5 × 7 = 105, so the GCD is 105. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -6258,7 +6258,7 @@
       },
       {
         "id": "WHL-7.14/f10-01.2",
-        "prompt": "Imagine Anna has 210 tomatoes and 315 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) Answer: 105\n(b) How many tomatoes go into each basket?",
+        "prompt": "Imagine Anna has 210 tomatoes and 315 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) How many baskets does Anna use? Write the highest common factor of 210 and 315.\nAnswer: 105\n(b) How many tomatoes go into each basket?",
         "context": "baskets",
         "answer": "2",
         "accepted": [
@@ -6269,7 +6269,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The GCD is 105, so each group takes 2 of the 210.",
+          "WHL-7.14/s3": "The biggest number that divides them all is 105. 210 ÷ 105 = 2.",
           "WHL-7.14/s4": "105 × 2 = 210, so nothing is left over. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -6320,7 +6320,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "40 = 2^3 × 5 and 60 = 2^2 × 3 × 5.",
-          "WHL-7.14/s3": "The powers of 2 are 3 × 2; the lowest is 2."
+          "WHL-7.14/s3": "40 = 2^3 × 5 and 60 = 2^2 × 3 × 5. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
@@ -6361,8 +6361,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "120 = 2^3 × 3 × 5 and 180 = 2^2 × 3^2 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3 × 5.",
+          "WHL-7.14/s2": "120 = 2^3 × 3 × 5 and 180 = 2^2 × 3^2 × 5. Every number has 2, 3 and 5.",
+          "WHL-7.14/s3": "120 = 2^3 × 3 × 5 and 180 = 2^2 × 3^2 × 5. Lowest shared powers: 2^2 × 3 × 5.",
           "WHL-7.14/s4": "2^2 × 3 × 5 = 60, so the GCD is 60. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -6402,7 +6402,7 @@
       },
       {
         "id": "WHL-7.14/f12-01.2",
-        "prompt": "Imagine Joseph has 120 tomatoes and 180 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) Answer: 60\n(b) How many tomatoes go into each basket?",
+        "prompt": "Imagine Joseph has 120 tomatoes and 180 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) How many baskets does Joseph use? Write the highest common factor of 120 and 180.\nAnswer: 60\n(b) How many tomatoes go into each basket?",
         "context": "baskets",
         "answer": "2",
         "accepted": [
@@ -6413,7 +6413,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The GCD is 60, so each group takes 2 of the 120.",
+          "WHL-7.14/s3": "The biggest number that divides them all is 60. 120 ÷ 60 = 2.",
           "WHL-7.14/s4": "60 × 2 = 120, so nothing is left over. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -6461,8 +6461,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 11 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2 × 11."
+          "WHL-7.14/s2": "242 = 2 × 11^2 and 88 = 2^3 × 11. Keep only the shared primes: 2, 11.",
+          "WHL-7.14/s3": "242 = 2 × 11^2 and 88 = 2^3 × 11. Lowest shared powers: 2 × 11."
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
         "numbers": [
@@ -6499,7 +6499,7 @@
       },
       {
         "id": "WHL-7.14/f13-01.2",
-        "prompt": "(a) Answer: 2 × 11\n(b) Hence write the GCD of 242 and 88 as a number.",
+        "prompt": "(a) Write the GCD of 242 and 88 as a product of prime factors, in index form.\nAnswer: 2 × 11\n(b) Hence write the GCD of 242 and 88 as a number.",
         "context": null,
         "answer": "22",
         "accepted": [
@@ -6511,8 +6511,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "242 = 2 × 11^2 and 88 = 2^3 × 11.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 11.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 11.",
+          "WHL-7.14/s2": "242 = 2 × 11^2 and 88 = 2^3 × 11. Every number has 2 and 11.",
+          "WHL-7.14/s3": "242 = 2 × 11^2 and 88 = 2^3 × 11. Lowest shared powers: 2 × 11.",
           "WHL-7.14/s4": "2 × 11 = 22, so the GCD is 22. ✓"
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
@@ -6562,8 +6562,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 3 × 5 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 3 × 5^2."
+          "WHL-7.14/s2": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2. Keep only the shared primes: 3, 5.",
+          "WHL-7.14/s3": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2. Lowest shared powers: 3 × 5^2."
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
         "numbers": [
@@ -6600,7 +6600,7 @@
       },
       {
         "id": "WHL-7.14/f14-01.2",
-        "prompt": "(a) Answer: 3 × 5^2\n(b) Hence write the GCD of 150 and 225 as a number.",
+        "prompt": "(a) Write the GCD of 150 and 225 as a product of prime factors, in index form.\nAnswer: 3 × 5^2\n(b) Hence write the GCD of 150 and 225 as a number.",
         "context": null,
         "answer": "75",
         "accepted": [
@@ -6612,8 +6612,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5^2.",
+          "WHL-7.14/s2": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2. Every number has 3 and 5.",
+          "WHL-7.14/s3": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2. Lowest shared powers: 3 × 5^2.",
           "WHL-7.14/s4": "3 × 5^2 = 75, so the GCD is 75. ✓"
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
@@ -6664,8 +6664,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^2 × 3^2."
+          "WHL-7.14/s2": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Keep only the shared primes: 2, 3.",
+          "WHL-7.14/s3": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Lowest shared powers: 2^2 × 3^2."
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
         "numbers": [
@@ -6702,7 +6702,7 @@
       },
       {
         "id": "WHL-7.14/f15-01.2",
-        "prompt": "(a) Answer: 2^2 × 3^2\n(b) Hence write the GCD of 108 and 144 as a number.",
+        "prompt": "(a) Write the GCD of 108 and 144 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^2\n(b) Hence write the GCD of 108 and 144 as a number.",
         "context": null,
         "answer": "36",
         "accepted": [
@@ -6714,8 +6714,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+          "WHL-7.14/s2": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Every number has 2 and 3.",
+          "WHL-7.14/s3": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Lowest shared powers: 2^2 × 3^2.",
           "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
@@ -6769,8 +6769,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^3 × 3^2 × 5.",
+          "WHL-7.14/s2": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5. Every number has 2, 3 and 5.",
+          "WHL-7.14/s3": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5. Lowest shared powers: 2^3 × 3^2 × 5.",
           "WHL-7.14/s4": "2^3 × 3^2 × 5 = 360, so the GCD is 360. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -6812,7 +6812,7 @@
       },
       {
         "id": "WHL-7.14/f17-01.2",
-        "prompt": "Imagine John has 720 tomatoes and 1,080 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) Answer: 360\n(b) How many tomatoes go into each basket?",
+        "prompt": "Imagine John has 720 tomatoes and 1,080 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) How many baskets does John use? Write the highest common factor of 720 and 1,080.\nAnswer: 360\n(b) How many tomatoes go into each basket?",
         "context": "baskets",
         "answer": "2",
         "accepted": [
@@ -6823,7 +6823,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The GCD is 360, so each group takes 2 of the 720.",
+          "WHL-7.14/s3": "The biggest number that divides them all is 360. 720 ÷ 360 = 2.",
           "WHL-7.14/s4": "360 × 2 = 720, so nothing is left over. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -6875,7 +6875,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "36 = 2^2 × 3^2 and 48 = 2^4 × 3.",
-          "WHL-7.14/s3": "The powers of 2 are 2 × 4; the lowest is 2."
+          "WHL-7.14/s3": "36 = 2^2 × 3^2 and 48 = 2^4 × 3. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
@@ -6925,8 +6925,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+          "WHL-7.14/s2": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Every number has 2 and 3.",
+          "WHL-7.14/s3": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Lowest shared powers: 2^2 × 3^2.",
           "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -6966,7 +6966,7 @@
       },
       {
         "id": "WHL-7.14/f19-01.2",
-        "prompt": "Imagine Grace has 108 tomatoes and 144 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) Answer: 36\n(b) How many tomatoes go into each basket?",
+        "prompt": "Imagine Grace has 108 tomatoes and 144 onions and packs them into identical baskets, every basket the same, with nothing left over, using as many baskets as possible.\n(a) How many baskets does Grace use? Write the highest common factor of 108 and 144.\nAnswer: 36\n(b) How many tomatoes go into each basket?",
         "context": "baskets",
         "answer": "3",
         "accepted": [
@@ -6977,7 +6977,7 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The GCD is 36, so each group takes 3 of the 108.",
+          "WHL-7.14/s3": "The biggest number that divides them all is 36. 108 ÷ 36 = 3.",
           "WHL-7.14/s4": "36 × 3 = 108, so nothing is left over. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-baskets",
@@ -7025,8 +7025,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 5 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 5 × 7."
+          "WHL-7.14/s2": "175 = 5^2 × 7 and 245 = 5 × 7^2. Keep only the shared primes: 5, 7.",
+          "WHL-7.14/s3": "175 = 5^2 × 7 and 245 = 5 × 7^2. Lowest shared powers: 5 × 7."
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
         "numbers": [
@@ -7063,7 +7063,7 @@
       },
       {
         "id": "WHL-7.14/f21-01.2",
-        "prompt": "(a) Answer: 5 × 7\n(b) Hence write the GCD of 175 and 245 as a number.",
+        "prompt": "(a) Write the GCD of 175 and 245 as a product of prime factors, in index form.\nAnswer: 5 × 7\n(b) Hence write the GCD of 175 and 245 as a number.",
         "context": null,
         "answer": "35",
         "accepted": [
@@ -7075,8 +7075,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "175 = 5^2 × 7 and 245 = 5 × 7^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 5 × 7.",
+          "WHL-7.14/s2": "175 = 5^2 × 7 and 245 = 5 × 7^2. Every number has 5 and 7.",
+          "WHL-7.14/s3": "175 = 5^2 × 7 and 245 = 5 × 7^2. Lowest shared powers: 5 × 7.",
           "WHL-7.14/s4": "5 × 7 = 35, so the GCD is 35. ✓"
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
@@ -7125,8 +7125,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 5 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 5 × 7."
+          "WHL-7.14/s2": "105 = 3 × 5 × 7 and 140 = 2^2 × 5 × 7. Keep only the shared primes: 5, 7.",
+          "WHL-7.14/s3": "105 = 3 × 5 × 7 and 140 = 2^2 × 5 × 7. Lowest shared powers: 5 × 7."
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
         "numbers": [
@@ -7155,7 +7155,7 @@
       },
       {
         "id": "WHL-7.14/f23-01.2",
-        "prompt": "(a) Answer: 5 × 7\n(b) Hence write the GCD of 105 and 140 as a number.",
+        "prompt": "(a) Write the GCD of 105 and 140 as a product of prime factors, in index form.\nAnswer: 5 × 7\n(b) Hence write the GCD of 105 and 140 as a number.",
         "context": null,
         "answer": "35",
         "accepted": [
@@ -7167,8 +7167,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "105 = 3 × 5 × 7 and 140 = 2^2 × 5 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 5 × 7.",
+          "WHL-7.14/s2": "105 = 3 × 5 × 7 and 140 = 2^2 × 5 × 7. Every number has 5 and 7.",
+          "WHL-7.14/s3": "105 = 3 × 5 × 7 and 140 = 2^2 × 5 × 7. Lowest shared powers: 5 × 7.",
           "WHL-7.14/s4": "5 × 7 = 35, so the GCD is 35. ✓"
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
@@ -7218,8 +7218,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 3 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^2 × 3^2."
+          "WHL-7.14/s2": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Keep only the shared primes: 2, 3.",
+          "WHL-7.14/s3": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Lowest shared powers: 2^2 × 3^2."
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
         "numbers": [
@@ -7256,7 +7256,7 @@
       },
       {
         "id": "WHL-7.14/f24-01.2",
-        "prompt": "(a) Answer: 2^2 × 3^2\n(b) Hence write the GCD of 216 and 180 as a number.",
+        "prompt": "(a) Write the GCD of 216 and 180 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^2\n(b) Hence write the GCD of 216 and 180 as a number.",
         "context": null,
         "answer": "36",
         "accepted": [
@@ -7268,8 +7268,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+          "WHL-7.14/s2": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Every number has 2 and 3.",
+          "WHL-7.14/s3": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Lowest shared powers: 2^2 × 3^2.",
           "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
@@ -7323,8 +7323,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "96 = 2^5 × 3 and 144 = 2^4 × 3^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^4 × 3.",
+          "WHL-7.14/s2": "96 = 2^5 × 3 and 144 = 2^4 × 3^2. Every number has 2 and 3.",
+          "WHL-7.14/s3": "96 = 2^5 × 3 and 144 = 2^4 × 3^2. Lowest shared powers: 2^4 × 3.",
           "WHL-7.14/s4": "2^4 × 3 = 48, so the GCD is 48. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
@@ -7362,7 +7362,7 @@
       },
       {
         "id": "WHL-7.14/f25-01.2",
-        "prompt": "Imagine a room 96 cm by 144 cm is tiled with square tiles, all the same size and none cut.\n(a) Answer: 48\n(b) Write how many tiles cover the floor.",
+        "prompt": "Imagine a room 96 cm by 144 cm is tiled with square tiles, all the same size and none cut.\n(a) What is the side of the biggest tile that fits exactly? Write the highest common factor of the two lengths, in cm.\nAnswer: 48\n(b) Write how many tiles cover the floor.",
         "context": "tiles",
         "answer": "6",
         "accepted": [
@@ -7373,8 +7373,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The side of the biggest tile is 48 cm, so the floor is 2 tiles by 3 tiles.",
-          "WHL-7.14/s4": "2 × 3 = 6, so 6 tiles are needed. ✓"
+          "WHL-7.14/s3": "Biggest tile side: 48 cm. 96 ÷ 48 = 2 and 144 ÷ 48 = 3 tiles.",
+          "WHL-7.14/s4": "Biggest tile side 48 cm: (96 ÷ 48) × (144 ÷ 48) = 6 tiles. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
         "numbers": [
@@ -7424,7 +7424,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
-          "WHL-7.14/s3": "The powers of 2 are 3 × 5; the lowest is 3."
+          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. The lowest power of 2 is 3."
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
@@ -7462,7 +7462,7 @@
       },
       {
         "id": "WHL-7.14/f26-01.2",
-        "prompt": "(a) Answer: 3\n(b) Hence write the highest common factor of 72 and 96.",
+        "prompt": "(a) In the prime factorisations of 72 and 96, write the lowest power of 2 that appears.\nAnswer: 3\n(b) Hence write the highest common factor of 72 and 96.",
         "context": null,
         "answer": "24",
         "accepted": [
@@ -7474,8 +7474,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^3 × 3.",
+          "WHL-7.14/s2": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Every number has 2 and 3.",
+          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Lowest shared powers: 2^3 × 3.",
           "WHL-7.14/s4": "2^3 × 3 = 24, so the GCD is 24. ✓"
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
@@ -7526,7 +7526,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "48 = 2^4 × 3 and 72 = 2^3 × 3^2.",
-          "WHL-7.14/s3": "The powers of 2 are 4 × 3; the lowest is 3."
+          "WHL-7.14/s3": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. The lowest power of 2 is 3."
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
@@ -7564,7 +7564,7 @@
       },
       {
         "id": "WHL-7.14/f28-01.2",
-        "prompt": "(a) Answer: 3\n(b) Hence write the highest common factor of 48 and 72.",
+        "prompt": "(a) In the prime factorisations of 48 and 72, write the lowest power of 2 that appears.\nAnswer: 3\n(b) Hence write the highest common factor of 48 and 72.",
         "context": null,
         "answer": "24",
         "accepted": [
@@ -7576,8 +7576,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "48 = 2^4 × 3 and 72 = 2^3 × 3^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^3 × 3.",
+          "WHL-7.14/s2": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. Every number has 2 and 3.",
+          "WHL-7.14/s3": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. Lowest shared powers: 2^3 × 3.",
           "WHL-7.14/s4": "2^3 × 3 = 24, so the GCD is 24. ✓"
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
@@ -7628,8 +7628,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5^2.",
+          "WHL-7.14/s2": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2. Every number has 3 and 5.",
+          "WHL-7.14/s3": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2. Lowest shared powers: 3 × 5^2.",
           "WHL-7.14/s4": "3 × 5^2 = 75, so the GCD is 75. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
@@ -7667,7 +7667,7 @@
       },
       {
         "id": "WHL-7.14/f29-01.2",
-        "prompt": "Imagine a room 150 cm by 225 cm is tiled with square tiles, all the same size and none cut.\n(a) Answer: 75\n(b) Write how many tiles cover the floor.",
+        "prompt": "Imagine a room 150 cm by 225 cm is tiled with square tiles, all the same size and none cut.\n(a) What is the side of the biggest tile that fits exactly? Write the highest common factor of the two lengths, in cm.\nAnswer: 75\n(b) Write how many tiles cover the floor.",
         "context": "tiles",
         "answer": "6",
         "accepted": [
@@ -7678,8 +7678,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The side of the biggest tile is 75 cm, so the floor is 2 tiles by 3 tiles.",
-          "WHL-7.14/s4": "2 × 3 = 6, so 6 tiles are needed. ✓"
+          "WHL-7.14/s3": "Biggest tile side: 75 cm. 150 ÷ 75 = 2 and 225 ÷ 75 = 3 tiles.",
+          "WHL-7.14/s4": "Biggest tile side 75 cm: (150 ÷ 75) × (225 ÷ 75) = 6 tiles. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
         "numbers": [
@@ -7728,7 +7728,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7.",
-          "WHL-7.14/s3": "The powers of 2 are 0 × 2; the lowest is 0."
+          "WHL-7.14/s3": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. The lowest power of 2 is 0."
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
@@ -7757,7 +7757,7 @@
       },
       {
         "id": "WHL-7.14/f31-01.2",
-        "prompt": "(a) Answer: 0\n(b) Hence write the highest common factor of 63 and 84.",
+        "prompt": "(a) In the prime factorisations of 63 and 84, write the lowest power of 2 that appears.\nAnswer: 0\n(b) Hence write the highest common factor of 63 and 84.",
         "context": null,
         "answer": "21",
         "accepted": [
@@ -7769,8 +7769,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 7.",
+          "WHL-7.14/s2": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. Every number has 3 and 7.",
+          "WHL-7.14/s3": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. Lowest shared powers: 3 × 7.",
           "WHL-7.14/s4": "3 × 7 = 21, so the GCD is 21. ✓"
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
@@ -7821,8 +7821,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "132 = 2^2 × 3 × 11 and 198 = 2 × 3^2 × 11.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3 × 11.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3 × 11.",
+          "WHL-7.14/s2": "132 = 2^2 × 3 × 11 and 198 = 2 × 3^2 × 11. Every number has 2, 3 and 11.",
+          "WHL-7.14/s3": "132 = 2^2 × 3 × 11 and 198 = 2 × 3^2 × 11. Lowest shared powers: 2 × 3 × 11.",
           "WHL-7.14/s4": "2 × 3 × 11 = 66, so the GCD is 66. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
@@ -7860,7 +7860,7 @@
       },
       {
         "id": "WHL-7.14/f32-01.2",
-        "prompt": "Imagine a room 132 cm by 198 cm is tiled with square tiles, all the same size and none cut.\n(a) Answer: 66\n(b) Write how many tiles cover the floor.",
+        "prompt": "Imagine a room 132 cm by 198 cm is tiled with square tiles, all the same size and none cut.\n(a) What is the side of the biggest tile that fits exactly? Write the highest common factor of the two lengths, in cm.\nAnswer: 66\n(b) Write how many tiles cover the floor.",
         "context": "tiles",
         "answer": "6",
         "accepted": [
@@ -7871,8 +7871,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The side of the biggest tile is 66 cm, so the floor is 2 tiles by 3 tiles.",
-          "WHL-7.14/s4": "2 × 3 = 6, so 6 tiles are needed. ✓"
+          "WHL-7.14/s3": "Biggest tile side: 66 cm. 132 ÷ 66 = 2 and 198 ÷ 66 = 3 tiles.",
+          "WHL-7.14/s4": "Biggest tile side 66 cm: (132 ÷ 66) × (198 ÷ 66) = 6 tiles. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
         "numbers": [
@@ -7922,8 +7922,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 3 × 5 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 3 × 5 × 7.",
+          "WHL-7.14/s2": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7. Every number has 3, 5 and 7.",
+          "WHL-7.14/s3": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7. Lowest shared powers: 3 × 5 × 7.",
           "WHL-7.14/s4": "3 × 5 × 7 = 105, so the GCD is 105. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
@@ -7961,7 +7961,7 @@
       },
       {
         "id": "WHL-7.14/f33-01.2",
-        "prompt": "Imagine a room 315 cm by 105 cm is tiled with square tiles, all the same size and none cut.\n(a) Answer: 105\n(b) Write how many tiles cover the floor.",
+        "prompt": "Imagine a room 315 cm by 105 cm is tiled with square tiles, all the same size and none cut.\n(a) What is the side of the biggest tile that fits exactly? Write the highest common factor of the two lengths, in cm.\nAnswer: 105\n(b) Write how many tiles cover the floor.",
         "context": "tiles",
         "answer": "3",
         "accepted": [
@@ -7972,8 +7972,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The side of the biggest tile is 105 cm, so the floor is 3 tiles by 1 tiles.",
-          "WHL-7.14/s4": "3 × 1 = 3, so 3 tiles are needed. ✓"
+          "WHL-7.14/s3": "Biggest tile side: 105 cm. 315 ÷ 105 = 3 and 105 ÷ 105 = 1 tiles.",
+          "WHL-7.14/s4": "Biggest tile side 105 cm: (315 ÷ 105) × (105 ÷ 105) = 3 tiles. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
         "numbers": [
@@ -8023,7 +8023,7 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "24 = 2^3 × 3 and 36 = 2^2 × 3^2.",
-          "WHL-7.14/s3": "The powers of 2 are 3 × 2; the lowest is 2."
+          "WHL-7.14/s3": "24 = 2^3 × 3 and 36 = 2^2 × 3^2. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
@@ -8064,8 +8064,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 3^2.",
+          "WHL-7.14/s2": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3. Every number has 2 and 3.",
+          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3. Lowest shared powers: 2^2 × 3^2.",
           "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
@@ -8103,7 +8103,7 @@
       },
       {
         "id": "WHL-7.14/f35-01.2",
-        "prompt": "Imagine a room 72 cm by 108 cm is tiled with square tiles, all the same size and none cut.\n(a) Answer: 36\n(b) Write how many tiles cover the floor.",
+        "prompt": "Imagine a room 72 cm by 108 cm is tiled with square tiles, all the same size and none cut.\n(a) What is the side of the biggest tile that fits exactly? Write the highest common factor of the two lengths, in cm.\nAnswer: 36\n(b) Write how many tiles cover the floor.",
         "context": "tiles",
         "answer": "6",
         "accepted": [
@@ -8114,8 +8114,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s3": "The side of the biggest tile is 36 cm, so the floor is 2 tiles by 3 tiles.",
-          "WHL-7.14/s4": "2 × 3 = 6, so 6 tiles are needed. ✓"
+          "WHL-7.14/s3": "Biggest tile side: 36 cm. 72 ÷ 36 = 2 and 108 ÷ 36 = 3 tiles.",
+          "WHL-7.14/s4": "Biggest tile side 36 cm: (72 ÷ 36) × (108 ÷ 36) = 6 tiles. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",
         "numbers": [
@@ -8163,8 +8163,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s2": "Only 2 × 7 appear in both lists, so the other primes are no use.",
-          "WHL-7.14/s3": "The lowest power of each of them is 2^2 × 7."
+          "WHL-7.14/s2": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7. Keep only the shared primes: 2, 7.",
+          "WHL-7.14/s3": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7. Lowest shared powers: 2^2 × 7."
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
         "numbers": [
@@ -8201,7 +8201,7 @@
       },
       {
         "id": "WHL-7.14/f36-01.2",
-        "prompt": "(a) Answer: 2^2 × 7\n(b) Hence write the GCD of 196 and 84 as a number.",
+        "prompt": "(a) Write the GCD of 196 and 84 as a product of prime factors, in index form.\nAnswer: 2^2 × 7\n(b) Hence write the GCD of 196 and 84 as a number.",
         "context": null,
         "answer": "28",
         "accepted": [
@@ -8213,8 +8213,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 7.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2^2 × 7.",
+          "WHL-7.14/s2": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7. Every number has 2 and 7.",
+          "WHL-7.14/s3": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7. Lowest shared powers: 2^2 × 7.",
           "WHL-7.14/s4": "2^2 × 7 = 28, so the GCD is 28. ✓"
         },
         "templateId": "WHL-7.14/t-exam-primes-gcd",
@@ -8267,8 +8267,8 @@
         "form": null,
         "whys": {
           "WHL-7.14/s1": "90 = 2 × 3^2 × 5 and 126 = 2 × 3^2 × 7.",
-          "WHL-7.14/s2": "The primes that appear in every number are 2 × 3.",
-          "WHL-7.14/s3": "The lowest power of each of them gives 2 × 3^2.",
+          "WHL-7.14/s2": "90 = 2 × 3^2 × 5 and 126 = 2 × 3^2 × 7. Every number has 2 and 3.",
+          "WHL-7.14/s3": "90 = 2 × 3^2 × 5 and 126 = 2 × 3^2 × 7. Lowest shared powers: 2 × 3^2.",
           "WHL-7.14/s4": "2 × 3^2 = 18, so the GCD is 18. ✓"
         },
         "templateId": "WHL-7.14/t-exam-word-tiles",

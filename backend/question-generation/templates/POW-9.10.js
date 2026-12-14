@@ -331,7 +331,7 @@ const node = {
               answer: rat(a + b), check: rat(countTens(10 ** a) - -countTens(10 ** b)),
               why: {
                 [S(1)]: `log ${tenTxt(a)} = ${a} and log ${smallTxt(b)} = −${b}.`,
-                [S(2)]: `Subtracting a negative adds: ${a} + ${b}.`,
+                [S(2)]: `Subtracting a negative adds: ${a} + ${b} = ${a + b}.`,
                 [S(3)]: `The answer is ${a + b}.`,
               },
               distractors: take(rat(a + b), [
@@ -345,7 +345,7 @@ const node = {
               prompt: `Now work out log ${smallTxt(b)} − log ${tenTxt(a)}.`,
               answer: rat(-(a + b)), check: rat(-countTens(10 ** b) - countTens(10 ** a)),
               why: {
-                [S(1)]: `Now the small log comes first: −${b} − ${a}.`,
+                [S(1)]: `The small log comes first: −${b} − ${a} = −${a + b}.`,
                 [S(2)]: `Both parts are negative, so the answer is negative: −${a + b}.`,
                 [S(3)]: `The answer is −${a + b}.`,
               },

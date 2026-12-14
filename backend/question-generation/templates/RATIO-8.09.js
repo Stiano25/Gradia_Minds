@@ -73,8 +73,8 @@ function daysKit(n1, d1, n2, lab) {
     why: whys(N, {
       s1: lab.s1 || `The ${lab.who} go from ${n1} to ${n2}, so the ${lab.what} go the other way: indirect.`,
       s2: `You multiplied the known pair to get the total that stays the same: ${n1} × ${d1} = ${nf(total)} ${lab.unit}.`,
-      s3: `You divided that total by ${n2}: ${nf(total)} ÷ ${n2} = ${ans} ${lab.what}.`,
-      s4: lab.s4 || `Check: ${n2} is ${n2 > n1 ? 'more' : 'fewer'} ${lab.who} than ${n1}, so ${ans} ${lab.what} is ${ans < d1 ? 'fewer' : 'more'} than ${d1}.`,
+      s3: `${n1} × ${d1} = ${nf(total)}, and ${nf(total)} ÷ ${n2} = ${Number.isInteger(ans) ? ans : `about ${Number(ans.toFixed(2))}`} ${lab.what}.`,
+      s4: lab.s4 || `Check: ${n2} is ${n2 > n1 ? 'more' : 'fewer'} ${lab.who} than ${n1}, so ${Number.isInteger(ans) ? ans : `about ${Number(ans.toFixed(2))}`} ${lab.what} is ${ans < d1 ? 'fewer' : 'more'} than ${d1}.`,
     }),
   };
 }
@@ -96,7 +96,7 @@ function crewKit(n1, d1, d2, lab) {
     why: whys(N, {
       s1: `Finishing in ${d2} ${lab.what}, not ${d1}, needs more ${lab.who}: indirect.`,
       s2: `You multiplied the known pair to get the total that stays the same: ${n1} × ${d1} = ${nf(total)} ${lab.unit}.`,
-      s3: `You divided that total by the new time: ${nf(total)} ÷ ${d2} = ${total / d2} ${lab.who}.`,
+      s3: `${n1} × ${d1} = ${nf(total)}, and ${nf(total)} ÷ ${d2} = ${total / d2} ${lab.who}.`,
       s4: `You checked that the answer moved the opposite way: fewer ${lab.what} needs more ${lab.who} (${total / d2} is more than ${n1}).`,
     }),
   };
@@ -113,8 +113,8 @@ function restKit({ n1, d1, total, worked, left, rest, crew, lab }) {
     check: rat(n1 * (d1 - worked), left),
     distractors: take(answer, all),
     why: whys(N, {
-      s2: `Total ${nf(total)} less ${n1 * worked} done in ${worked} days leaves ${nf(rest)} ${lab.unit}.`,
-      s3: `You divided the work that is left by the days that are left: ${nf(rest)} ÷ ${left} = ${crew} ${lab.who}.`,
+      s2: `${n1} × ${d1} = ${nf(total)}. Take off ${n1} × ${worked} = ${n1 * worked}: ${nf(rest)} ${lab.unit} left.`,
+      s3: `${n1} × ${d1} − ${n1} × ${worked} = ${nf(rest)} left, and ${nf(rest)} ÷ ${left} = ${crew} ${lab.who}.`,
       s4: `You checked that more ${lab.who} than the original ${n1} are needed, because the rest of the job must be done in fewer days.`,
     }),
   };

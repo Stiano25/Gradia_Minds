@@ -19,12 +19,14 @@ function divFW(a, k, prompt, extra = {}) {
       a.w > 0
         ? `You turned ${show(a)} into ${top(a)}/${a.d}, then wrote ${k} as ${k}/1.`
         : `You wrote the whole number ${k} as ${k}/1, so both numbers were fractions.`,
-    [S(2)]: `You kept ${top(a)}/${a.d} as it was and flipped ${k}/1 to 1/${k}, and ÷ became ×.`,
-    [S(3)]: `You multiplied: ${top(a)}/${a.d} × 1/${k} = ${A.n}/${A.d * k}.`,
+    [S(2)]: a.w > 0
+        ? `${show(a)} = ${top(a)}/${a.d}. Keep it, flip ${k}/1 to 1/${k}, and change ÷ to ×.`
+        : `You kept ${top(a)}/${a.d} as it was and flipped ${k}/1 to 1/${k}, and ÷ became ×.`,
+    [S(3)]: `${show(a)} ÷ ${k} = ${top(a)}/${a.d} × 1/${k} = ${A.n}/${A.d * k}.`,
     [S(4)]:
       g > 1
-        ? `You cancelled ${g}, so ${A.n}/${A.d * k} = ${pair(ans)}.`
-        : `The top ${A.n} and the bottom ${A.d * k} share no factor, so ${pair(ans)} is already simplest.`,
+        ? `${show(a)} ÷ ${k} = ${A.n}/${A.d * k}. Cancel ${g} to get ${pair(ans)}.`
+        : `${show(a)} ÷ ${k} = ${pair(ans)}. Nothing cancels, so it is already simplest.`,
   };
   const cands = [
     // flipped the wrong fraction: flipped the first one, then multiplied by the whole number

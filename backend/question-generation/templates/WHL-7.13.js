@@ -60,8 +60,8 @@ function countPart(n, extra = {}) {
     prompt: extra.prompt || `How many primes are in the prime factorisation of ${fmt(n)}? Count repeats too.`,
     answer: rat(A), check: rat(bySieve),
     why: {
-      [S(2)]: `The primes you divided by were ${timesTxt(list)}.`,
-      [S(4)]: `There are ${A} of them, which is why the powers in ${indexTxt(f)} add to ${A}.`,
+      [S(2)]: `${fmt(n)} = ${timesTxt(list)}. These are the primes you divide by.`,
+      [S(4)]: `${fmt(n)} = ${timesTxt(list)}. That is ${A} primes, counting repeats.`,
     },
     distractors: take(rat(A), [dB(1, 2), dB(3, A - 1), dB(2, A - 1), dB(1, A * 2)]),
   };
@@ -76,7 +76,7 @@ function backPart(n, extra = {}) {
     prompt: extra.prompt || `A learner wrote ${indexTxt(f)}. Multiply the factors back. What number do they get?`,
     answer: rat(n), check: rat(back),
     why: {
-      [S(2)]: `The list behind ${indexTxt(f)} is ${timesTxt(list)}.`,
+      [S(2)]: `${indexTxt(f)} means ${timesTxt(list)}.`,
       [S(4)]: `${timesTxt(list)} = ${fmt(n)}, so ${indexTxt(f)} is the factorisation of ${fmt(n)}. ✓`,
     },
     distractors: take(rat(n), [dB(5, sumOf(list)), dB(3, n / ps[ps.length - 1]), dB(1, n / ps[0])]),
@@ -92,8 +92,8 @@ function biggestPart(n, extra = {}) {
     prompt: extra.prompt || `Write the biggest prime factor of ${fmt(n)}.`,
     answer: rat(A), check: rat(psorted(factoriseSieve(n)).pop()),
     why: {
-      [S(3)]: `The primes that divide ${fmt(n)} are ${timesTxt(ps)}.`,
-      [S(4)]: `The biggest of them is ${A}, and ${indexTxt(f)} is the whole product.`,
+      [S(3)]: `${fmt(n)} = ${indexTxt(f)}, so its primes are ${ps.join(', ')}.`,
+      [S(4)]: `${fmt(n)} = ${indexTxt(f)}, and the biggest prime there is ${A}.`,
     },
     distractors: take(rat(A), [dB(3, ps[ps.length - 2]), n % 4 === 0 ? dm(2, 4) : null, dB(1, n / ps[0]), dB(5, sumOf(ps))]),
   };

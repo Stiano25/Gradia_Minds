@@ -70,9 +70,9 @@
           "label": null,
           "prompt": "Work out 5.8 × 6.",
           "why": {
-            "DEC-7.02/s1": "You ignored the point and multiplied 58 × 6 = 348.",
+            "DEC-7.02/s1": "Without the point: 58 × 6 = 348.",
             "DEC-7.02/s2": "You counted 1 decimal place in 5.8.",
-            "DEC-7.02/s3": "You put the point back in 348 to give 1 decimal place: 34.8.",
+            "DEC-7.02/s3": "58 × 6 = 348. Then give it 1 decimal place: 34.8.",
             "DEC-7.02/s4": "You rounded 5.8 to 6, and 6 × 6 is near 34.8."
           },
           "answer": {
@@ -153,9 +153,9 @@
           "label": null,
           "prompt": "Calculate 6 × 4.2.",
           "why": {
-            "DEC-7.02/s1": "You ignored the point and multiplied 42 × 6 = 252.",
+            "DEC-7.02/s1": "Without the point: 42 × 6 = 252.",
             "DEC-7.02/s2": "You counted 1 decimal place in 4.2.",
-            "DEC-7.02/s3": "You put the point back in 252 to give 1 decimal place: 25.2.",
+            "DEC-7.02/s3": "42 × 6 = 252. Then give it 1 decimal place: 25.2.",
             "DEC-7.02/s4": "You rounded 4.2 to 4, and 4 × 6 is near 25.2."
           },
           "answer": {
@@ -236,9 +236,9 @@
           "label": null,
           "prompt": "Find the product of 2.58 and 4.",
           "why": {
-            "DEC-7.02/s1": "You ignored the point and multiplied 258 × 4 = 1032.",
+            "DEC-7.02/s1": "Without the point: 258 × 4 = 1032.",
             "DEC-7.02/s2": "You counted 2 decimal places in 2.58.",
-            "DEC-7.02/s3": "You put the point back in 1032 to give 2 decimal places: 10.32.",
+            "DEC-7.02/s3": "258 × 4 = 1032. Then give it 2 decimal places: 10.32.",
             "DEC-7.02/s4": "You rounded 2.58 to 3, and 3 × 4 is near 10.32."
           },
           "answer": {
@@ -320,9 +320,9 @@
           "label": null,
           "prompt": "How many litres are in the bottles altogether?",
           "why": {
-            "DEC-7.02/s1": "You ignored the point and multiplied 167 × 4 = 668.",
+            "DEC-7.02/s1": "Without the point: 167 × 4 = 668.",
             "DEC-7.02/s2": "You counted 2 decimal places in 1.67.",
-            "DEC-7.02/s3": "You put the point back in 668 to give 2 decimal places: 6.68.",
+            "DEC-7.02/s3": "167 × 4 = 668. Then give it 2 decimal places: 6.68.",
             "DEC-7.02/s4": "You rounded 1.67 to 2, and 2 × 4 is near 6.68."
           },
           "answer": {
@@ -403,9 +403,9 @@
           "label": null,
           "prompt": "Work out 5.71 × 5.",
           "why": {
-            "DEC-7.02/s1": "You ignored the point and multiplied 571 × 5 = 2855.",
+            "DEC-7.02/s1": "Without the point: 571 × 5 = 2855.",
             "DEC-7.02/s2": "You counted 2 decimal places in 5.71.",
-            "DEC-7.02/s3": "You put the point back in 2855 to give 2 decimal places: 28.55.",
+            "DEC-7.02/s3": "571 × 5 = 2855. Then give it 2 decimal places: 28.55.",
             "DEC-7.02/s4": "You rounded 5.71 to 6, and 6 × 5 is near 28.55."
           },
           "answer": {
@@ -486,9 +486,9 @@
           "label": null,
           "prompt": "Evaluate 4 lots of 3.928.",
           "why": {
-            "DEC-7.02/s1": "You ignored the point and multiplied 3928 × 4 = 15712.",
+            "DEC-7.02/s1": "Without the point: 3928 × 4 = 15712.",
             "DEC-7.02/s2": "You counted 3 decimal places in 3.928.",
-            "DEC-7.02/s3": "You put the point back in 15712 to give 3 decimal places: 15.712.",
+            "DEC-7.02/s3": "3928 × 4 = 15712. Then give it 3 decimal places: 15.712.",
             "DEC-7.02/s4": "You rounded 3.928 to 4, and 4 × 4 is near 15.712."
           },
           "answer": {
@@ -569,9 +569,9 @@
           "label": null,
           "prompt": "How many litres does it use in 6 trips of 100 km?",
           "why": {
-            "DEC-7.02/s1": "You ignored the point and multiplied 45 × 6 = 270.",
+            "DEC-7.02/s1": "Without the point: 45 × 6 = 270.",
             "DEC-7.02/s2": "You counted 1 decimal place in 4.5.",
-            "DEC-7.02/s3": "You put the point back in 270 to give 1 decimal place: 27.",
+            "DEC-7.02/s3": "45 × 6 = 270. Then give it 1 decimal place: 27.",
             "DEC-7.02/s4": "You rounded 4.5 to 5, and 5 × 6 is near 27."
           },
           "answer": {
@@ -652,9 +652,9 @@
           "label": null,
           "prompt": "What is the total mass of 5 such bags, in kg?",
           "why": {
-            "DEC-7.02/s1": "You ignored the point and multiplied 378 × 5 = 1890.",
+            "DEC-7.02/s1": "Without the point: 378 × 5 = 1890.",
             "DEC-7.02/s2": "You counted 2 decimal places in 3.78.",
-            "DEC-7.02/s3": "You put the point back in 1890 to give 2 decimal places: 18.9.",
+            "DEC-7.02/s3": "378 × 5 = 1890. Then give it 2 decimal places: 18.9.",
             "DEC-7.02/s4": "You rounded 3.78 to 4, and 4 × 5 is near 18.9."
           },
           "answer": {
@@ -735,9 +735,9 @@
           "label": null,
           "prompt": "How much range does it gain in 5 hours?",
           "why": {
-            "DEC-7.02/s1": "You ignored the point and multiplied 793 × 5 = 3965.",
+            "DEC-7.02/s1": "Without the point: 793 × 5 = 3965.",
             "DEC-7.02/s2": "You counted 2 decimal places in 7.93.",
-            "DEC-7.02/s3": "You put the point back in 3965 to give 2 decimal places: 39.65.",
+            "DEC-7.02/s3": "793 × 5 = 3965. Then give it 2 decimal places: 39.65.",
             "DEC-7.02/s4": "You rounded 7.93 to 8, and 8 × 5 is near 39.65."
           },
           "answer": {
@@ -820,9 +820,9 @@
           "prompt": "Work out the total length of the ribbons, in metres.",
           "marks": 2,
           "why": {
-            "DEC-7.02/s1": "You ignored the point and multiplied 223 × 7 = 1561.",
+            "DEC-7.02/s1": "Without the point: 223 × 7 = 1561.",
             "DEC-7.02/s2": "You counted 2 decimal places in 2.23.",
-            "DEC-7.02/s3": "You put the point back in 1561 to give 2 decimal places: 15.61.",
+            "DEC-7.02/s3": "223 × 7 = 1561. Then give it 2 decimal places: 15.61.",
             "DEC-7.02/s4": "You rounded 2.23 to 2, and 2 × 7 is near 15.61."
           },
           "answer": {
@@ -1027,9 +1027,9 @@
           "prompt": "Work out 3.85 × 5.",
           "marks": 2,
           "why": {
-            "DEC-7.02/s1": "You ignored the point and multiplied 385 × 5 = 1925.",
+            "DEC-7.02/s1": "Without the point: 385 × 5 = 1925.",
             "DEC-7.02/s2": "You counted 2 decimal places in 3.85.",
-            "DEC-7.02/s3": "You put the point back in 1925 to give 2 decimal places: 19.25.",
+            "DEC-7.02/s3": "385 × 5 = 1925. Then give it 2 decimal places: 19.25.",
             "DEC-7.02/s4": "You rounded 3.85 to 4, and 4 × 5 is near 19.25."
           },
           "answer": {
@@ -1173,9 +1173,9 @@
           "prompt": "Find the product of 7 and 9.8.",
           "marks": 2,
           "why": {
-            "DEC-7.02/s1": "You ignored the point and multiplied 98 × 7 = 686.",
+            "DEC-7.02/s1": "Without the point: 98 × 7 = 686.",
             "DEC-7.02/s2": "You counted 1 decimal place in 9.8.",
-            "DEC-7.02/s3": "You put the point back in 686 to give 1 decimal place: 68.6.",
+            "DEC-7.02/s3": "98 × 7 = 686. Then give it 1 decimal place: 68.6.",
             "DEC-7.02/s4": "You rounded 9.8 to 10, and 10 × 7 is near 68.6."
           },
           "answer": {
@@ -1319,9 +1319,9 @@
           "prompt": "Work out the litres of milk from the herd in one day.",
           "marks": 2,
           "why": {
-            "DEC-7.02/s1": "You ignored the point and multiplied 548 × 9 = 4932.",
+            "DEC-7.02/s1": "Without the point: 548 × 9 = 4932.",
             "DEC-7.02/s2": "You counted 2 decimal places in 5.48.",
-            "DEC-7.02/s3": "You put the point back in 4932 to give 2 decimal places: 49.32.",
+            "DEC-7.02/s3": "548 × 9 = 4932. Then give it 2 decimal places: 49.32.",
             "DEC-7.02/s4": "You rounded 5.48 to 5, and 5 × 9 is near 49.32."
           },
           "answer": {

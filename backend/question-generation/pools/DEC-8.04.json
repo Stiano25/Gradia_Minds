@@ -80,7 +80,7 @@
           "why": {
             "DEC-8.04/s1": "You kept 1 place after the point and wrote 8.8.",
             "DEC-8.04/s2": "You looked at the 7 only, the digit just after that place.",
-            "DEC-8.04/s3": "The decider 7 is 5 or more, so 8.8 went up to 8.9.",
+            "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 8.8 went up to 8.9.",
             "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 8.9."
           },
           "round": {
@@ -170,7 +170,7 @@
           "why": {
             "DEC-8.04/s1": "You kept 2 places after the point and wrote 3.52.",
             "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
-            "DEC-8.04/s3": "The decider 3 is 4 or less, so 3.52 stayed as it was.",
+            "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 3.52 stayed as it was.",
             "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 3.52."
           },
           "round": {
@@ -260,7 +260,7 @@
           "why": {
             "DEC-8.04/s1": "You kept 2 places after the point and wrote 8.12.",
             "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
-            "DEC-8.04/s3": "The decider 6 is 5 or more, so 8.12 went up to 8.13.",
+            "DEC-8.04/s3": "The next digit is 6, which is 5 or more, so 8.12 went up to 8.13.",
             "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 8.13."
           },
           "round": {
@@ -350,7 +350,7 @@
           "why": {
             "DEC-8.04/s1": "You kept 2 places after the point and wrote 160.55.",
             "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
-            "DEC-8.04/s3": "The decider 3 is 4 or less, so 160.55 stayed as it was.",
+            "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 160.55 stayed as it was.",
             "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 160.55."
           },
           "round": {
@@ -440,7 +440,7 @@
           "why": {
             "DEC-8.04/s1": "You kept 2 places after the point and wrote 83.61.",
             "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
-            "DEC-8.04/s3": "The decider 9 is 5 or more, so 83.61 went up to 83.62.",
+            "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 83.61 went up to 83.62.",
             "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 83.62."
           },
           "round": {
@@ -530,7 +530,7 @@
           "why": {
             "DEC-8.04/s1": "You kept 1 place after the point and wrote 2.6.",
             "DEC-8.04/s2": "You looked at the 8 only, the digit just after that place.",
-            "DEC-8.04/s3": "The decider 8 is 5 or more, so 2.6 went up to 2.7.",
+            "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 2.6 went up to 2.7.",
             "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 2.7."
           },
           "round": {
@@ -620,7 +620,7 @@
           "why": {
             "DEC-8.04/s1": "You kept 2 places after the point and wrote 12.69.",
             "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-            "DEC-8.04/s3": "The decider 7 is 5 or more, so 12.69 went up to 12.70.",
+            "DEC-8.04/s3": "The next digit is 7, which is 5 or more, so 12.69 went up to 12.70.",
             "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 12.70."
           },
           "round": {
@@ -710,7 +710,7 @@
           "why": {
             "DEC-8.04/s1": "You kept 3 places after the point and wrote 9.558.",
             "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
-            "DEC-8.04/s3": "The decider 9 is 5 or more, so 9.558 went up to 9.559.",
+            "DEC-8.04/s3": "The next digit is 9, which is 5 or more, so 9.558 went up to 9.559.",
             "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 9.559."
           },
           "round": {
@@ -800,7 +800,7 @@
           "why": {
             "DEC-8.04/s1": "You kept 1 place after the point and wrote 87.7.",
             "DEC-8.04/s2": "You looked at the 3 only, the digit just after that place.",
-            "DEC-8.04/s3": "The decider 3 is 4 or less, so 87.7 stayed as it was.",
+            "DEC-8.04/s3": "The next digit is 3, which is 4 or less, so 87.7 stayed as it was.",
             "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 87.7."
           },
           "round": {
@@ -877,7 +877,7 @@
           "why": {
             "DEC-8.04/s1": "You kept 2 places after the point and wrote 92.23.",
             "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
-            "DEC-8.04/s3": "The decider 8 is 5 or more, so 92.23 went up to 92.24.",
+            "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 92.23 went up to 92.24.",
             "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 92.24."
           },
           "round": {
@@ -1102,7 +1102,7 @@
           "why": {
             "DEC-8.04/s1": "You kept 1 place after the point and wrote 75.4.",
             "DEC-8.04/s2": "You looked at the 5 only, the digit just after that place.",
-            "DEC-8.04/s3": "The decider 5 is 5 or more, so 75.4 went up to 75.5.",
+            "DEC-8.04/s3": "The next digit is 5, which is 5 or more, so 75.4 went up to 75.5.",
             "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 75.5."
           },
           "round": {
@@ -1259,7 +1259,7 @@
           "why": {
             "DEC-8.04/s1": "You kept 2 places after the point and wrote 866.24.",
             "DEC-8.04/s2": "You looked at the 2 only, the digit just after those places.",
-            "DEC-8.04/s3": "The decider 2 is 4 or less, so 866.24 stayed as it was.",
+            "DEC-8.04/s3": "The next digit is 2, which is 4 or less, so 866.24 stayed as it was.",
             "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 866.24."
           },
           "round": {
@@ -1416,7 +1416,7 @@
           "why": {
             "DEC-8.04/s1": "You kept 2 places after the point and wrote 43.69.",
             "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
-            "DEC-8.04/s3": "The decider 8 is 5 or more, so 43.69 went up to 43.70.",
+            "DEC-8.04/s3": "The next digit is 8, which is 5 or more, so 43.69 went up to 43.70.",
             "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 43.70."
           },
           "round": {

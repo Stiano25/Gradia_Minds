@@ -107,9 +107,9 @@ function fracWhy(whole, pre, rep, step) {
   const lines = {
     [S(1)]: `You called ${showEx(whole, pre, rep)} x and counted ${R} digit${R === 1 ? '' : 's'} in the repeat.`,
     [S(2)]: L
-      ? `You multiplied by ${10 ** L} first, then by ${10 ** R} again, so the tails lined up.`
-      : `You multiplied by ${10 ** R} so the two tails lined up and could cancel.`,
-    [S(3)]: `You subtracted and got ${10 ** L * (10 ** R - 1)}x, so the endless tail cancelled.`,
+      ? `You multiplied by ${10 ** L} and by ${10 ** (L + R)}, so the repeating parts lined up.`
+      : `${R} digit${R === 1 ? ' repeats' : 's repeat'}, so you multiplied by ${10 ** R}. Then the repeating parts line up.`,
+    [S(3)]: `${10 ** (L + R)}x - ${10 ** L === 1 ? '' : 10 ** L}x = ${10 ** L * (10 ** R - 1)}x, so the repeating part cancelled.`,
     [S(4)]: `You solved for x and wrote the fraction in its simplest form.`,
   };
   if (!lines[step]) throw new Error(`${N}: no why line for step ${step}`);

@@ -435,7 +435,7 @@ const node = {
               why: {
                 [S(1)]: 'Press the root key once, at the end, and let it cover the whole bracket.',
                 [S(2)]: `${dec(a2, s)}^2 + ${dec(b2, s)}^2 = ${dec(a2 * a2, 2 * s)} + ${dec(b2 * b2, 2 * s)} = ${dec(num, 2 * s)}.`,
-                [S(3)]: `√${dec(num, 2 * s)} = ${dec(c2, s)} exactly: it is the 8, 15, 17 triangle with the point moved ${s === 1 ? 'one place' : 'two places'} in.`,
+                [S(3)]: `√${dec(num, 2 * s)} = ${dec(c2, s)} exactly, because ${dec(c2, s)} × ${dec(c2, s)} = ${dec(num, 2 * s)}.`,
               },
               distractors: take(rat(c2, scale), [
                 D(rat(c2), M(14)),

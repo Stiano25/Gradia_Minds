@@ -117,7 +117,7 @@
           "why": {
             "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
             "FRAC-8.02/s2": "You worked the × part first: 1/2 × 1/2 = 1/4.",
-            "FRAC-8.02/s3": "You then added 1/3 and 1/4 on a common bottom: 7/12.",
+            "FRAC-8.02/s3": "1/2 × 1/2 = 1/4, then 1/3 + 1/4 = 7/12.",
             "FRAC-8.02/s4": "You checked 7/12 had no common factor left to cancel."
           },
           "answer": {
@@ -215,7 +215,7 @@
           "why": {
             "FRAC-8.02/s1": "You did the × before the -: × and ÷ go before + and -.",
             "FRAC-8.02/s2": "You worked the × part first: 2/3 × 1/2 = 1/3.",
-            "FRAC-8.02/s3": "You then took 1/3 away from 5/6 on a common bottom: 1/2.",
+            "FRAC-8.02/s3": "2/3 × 1/2 = 1/3, then 5/6 - 1/3 = 1/2.",
             "FRAC-8.02/s4": "You checked 1/2 had no common factor left to cancel."
           },
           "answer": {
@@ -315,7 +315,7 @@
           "why": {
             "FRAC-8.02/s1": "You did the ÷ before the +: × and ÷ go before + and -.",
             "FRAC-8.02/s2": "You worked the ÷ part first: 1/2 ÷ 1/4 = 2.",
-            "FRAC-8.02/s3": "You then added 1/4 and 2: 9/4.",
+            "FRAC-8.02/s3": "1/2 ÷ 1/4 = 2, then 1/4 + 2 = 9/4.",
             "FRAC-8.02/s4": "You wrote 9/4 as the mixed number 2 1/4."
           },
           "answer": {
@@ -416,7 +416,7 @@
           "why": {
             "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
             "FRAC-8.02/s2": "You worked the × part first: 4/5 × 3 = 12/5.",
-            "FRAC-8.02/s3": "You then added 3/4 and 12/5 on a common bottom: 63/20.",
+            "FRAC-8.02/s3": "4/5 × 3 = 12/5, then 3/4 + 12/5 = 63/20.",
             "FRAC-8.02/s4": "You wrote 63/20 as the mixed number 3 3/20."
           },
           "answer": {
@@ -517,7 +517,7 @@
           "why": {
             "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
             "FRAC-8.02/s2": "You worked the × part first: 1/2 × 3/5 = 3/10.",
-            "FRAC-8.02/s3": "You then added 2 1/6 and 3/10 on a common bottom: 37/15.",
+            "FRAC-8.02/s3": "1/2 × 3/5 = 3/10, then 2 1/6 + 3/10 = 37/15.",
             "FRAC-8.02/s4": "You wrote 37/15 as the mixed number 2 7/15."
           },
           "answer": {
@@ -616,7 +616,7 @@
           "why": {
             "FRAC-8.02/s1": "You did the ÷ before the -: × and ÷ go before + and -.",
             "FRAC-8.02/s2": "You worked the ÷ part first: 4/5 ÷ 1/2 = 8/5.",
-            "FRAC-8.02/s3": "You then took 8/5 away from 2 2/5 on a common bottom: 4/5.",
+            "FRAC-8.02/s3": "4/5 ÷ 1/2 = 8/5, then 2 2/5 - 8/5 = 4/5.",
             "FRAC-8.02/s4": "You checked 4/5 had no common factor left to cancel."
           },
           "answer": {
@@ -717,7 +717,7 @@
           "why": {
             "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
             "FRAC-8.02/s2": "You worked the × part first: 1 1/2 × 2/3 = 1.",
-            "FRAC-8.02/s3": "You then added 1 and 5/6: 11/6.",
+            "FRAC-8.02/s3": "1 1/2 × 2/3 = 1, then 1 + 5/6 = 11/6.",
             "FRAC-8.02/s4": "You wrote 11/6 as the mixed number 1 5/6."
           },
           "answer": {
@@ -816,7 +816,7 @@
           "why": {
             "FRAC-8.02/s1": "You did the ÷ before the -: × and ÷ go before + and -.",
             "FRAC-8.02/s2": "You worked the ÷ part first: 5/6 ÷ 1/2 = 5/3.",
-            "FRAC-8.02/s3": "You then took 1/5 away from 5/3: 22/15.",
+            "FRAC-8.02/s3": "5/6 ÷ 1/2 = 5/3, then 5/3 - 1/5 = 22/15.",
             "FRAC-8.02/s4": "You wrote 22/15 as the mixed number 1 7/15."
           },
           "answer": {
@@ -921,7 +921,7 @@
           "why": {
             "FRAC-8.02/s1": "You did the × in the middle before the - and the +.",
             "FRAC-8.02/s2": "You worked 5/6 × 2/3 = 5/9.",
-            "FRAC-8.02/s3": "You finished left to right: 3 1/4 - 5/9 + 1/2 = 115/36.",
+            "FRAC-8.02/s3": "5/6 × 2/3 = 5/9, then 3 1/4 - 5/9 + 1/2 = 115/36.",
             "FRAC-8.02/s4": "You wrote 115/36 as the mixed number 3 7/36."
           },
           "answer": {
@@ -1018,7 +1018,7 @@
           "prompt": "Work out 4/5 ÷ 2/5.",
           "marks": 2,
           "why": {
-            "FRAC-8.02/s2": "You flipped only 2/5 to 5/2 and multiplied: 2.",
+            "FRAC-8.02/s2": "4/5 ÷ 2/5 = 4/5 × 5/2 = 2.",
             "FRAC-8.02/s4": "You saw the answer came out as the whole number 2."
           },
           "answer": {
@@ -1072,7 +1072,7 @@
           "why": {
             "FRAC-8.02/s1": "You did the ÷ in the middle before the - and the +.",
             "FRAC-8.02/s2": "You worked 4/5 ÷ 2/5 = 2.",
-            "FRAC-8.02/s3": "You finished left to right: 3 1/2 - 2 + 1/2 = 2.",
+            "FRAC-8.02/s3": "4/5 ÷ 2/5 = 2, then 3 1/2 - 2 + 1/2 = 2.",
             "FRAC-8.02/s4": "You saw the answer came out as the whole number 2."
           },
           "answer": {
@@ -1173,7 +1173,7 @@
           "prompt": "Work out 3/4 ÷ 4/5.",
           "marks": 2,
           "why": {
-            "FRAC-8.02/s2": "You flipped only 4/5 to 5/4 and multiplied: 15/16.",
+            "FRAC-8.02/s2": "3/4 ÷ 4/5 = 3/4 × 5/4 = 15/16.",
             "FRAC-8.02/s4": "You checked 15/16 had no common factor left to cancel."
           },
           "answer": {
@@ -1226,7 +1226,7 @@
           "why": {
             "FRAC-8.02/s1": "You did the ÷ before the +: × and ÷ go before + and -.",
             "FRAC-8.02/s2": "You worked the ÷ part first: 3/4 ÷ 4/5 = 15/16.",
-            "FRAC-8.02/s3": "You then added 15/16 and 3/8: 21/16.",
+            "FRAC-8.02/s3": "3/4 ÷ 4/5 = 15/16, then 15/16 + 3/8 = 21/16.",
             "FRAC-8.02/s4": "You wrote 21/16 as the mixed number 1 5/16."
           },
           "answer": {
@@ -1322,7 +1322,7 @@
           "prompt": "How many batches of scones can Grace make with the milk?",
           "marks": 2,
           "why": {
-            "FRAC-8.02/s2": "You flipped only 3/5 to 5/3 and multiplied: 5.",
+            "FRAC-8.02/s2": "3 ÷ 3/5 = 3 × 5/3 = 5.",
             "FRAC-8.02/s4": "You saw the answer came out as the whole number 5."
           },
           "answer": {
@@ -1376,7 +1376,7 @@
           "why": {
             "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
             "FRAC-8.02/s2": "You worked the × part first: 5 × 2/5 = 2.",
-            "FRAC-8.02/s3": "You then added 1 1/4 and 2: 13/4.",
+            "FRAC-8.02/s3": "5 × 2/5 = 2, then 1 1/4 + 2 = 13/4.",
             "FRAC-8.02/s4": "You wrote 13/4 as the mixed number 3 1/4."
           },
           "answer": {
@@ -1472,7 +1472,7 @@
           "prompt": "How many bracelets can Peter make with the string?",
           "marks": 2,
           "why": {
-            "FRAC-8.02/s2": "You flipped only 5/6 to 6/5 and multiplied: 12.",
+            "FRAC-8.02/s2": "10 ÷ 5/6 = 10 × 6/5 = 12.",
             "FRAC-8.02/s4": "You saw the answer came out as the whole number 12."
           },
           "answer": {
@@ -1526,7 +1526,7 @@
           "why": {
             "FRAC-8.02/s1": "You did the × before the -: × and ÷ go before + and -.",
             "FRAC-8.02/s2": "You worked the × part first: 12 × 1/4 = 3.",
-            "FRAC-8.02/s3": "You then took 3 away from 7 1/4: 17/4.",
+            "FRAC-8.02/s3": "12 × 1/4 = 3, then 7 1/4 - 3 = 17/4.",
             "FRAC-8.02/s4": "You wrote 17/4 as the mixed number 4 1/4."
           },
           "answer": {

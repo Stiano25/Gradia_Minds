@@ -228,7 +228,7 @@
           "label": null,
           "prompt": "Write 9.68 x 10^7 as an ordinary number.",
           "why": {
-            "DEC-8.06/s1": "You kept the first number 9.68 and moved its point instead.",
+            "DEC-8.06/s1": "You started with 9.68 and moved its point.",
             "DEC-8.06/s2": "You moved the point 7 places to the right.",
             "DEC-8.06/s3": "A positive power moves the point right, so the answer is bigger.",
             "DEC-8.06/s4": "You wrote the digits without the power: 96800000."
@@ -535,10 +535,10 @@
           "label": null,
           "prompt": "Write 4.36 x 10^-5 as an ordinary number.",
           "why": {
-            "DEC-8.06/s1": "You kept the first number 4.36 and moved its point instead.",
+            "DEC-8.06/s1": "You started with 4.36 and moved its point.",
             "DEC-8.06/s2": "You moved the point 5 places to the left.",
             "DEC-8.06/s3": "A negative power moves the point left, so the answer is below 1.",
-            "DEC-8.06/s4": "You wrote the digits without the power: 0.00004360000000000001."
+            "DEC-8.06/s4": "You wrote the digits without the power: 0.0000436."
           },
           "answer": {
             "value": {

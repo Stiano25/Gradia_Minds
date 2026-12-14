@@ -29,13 +29,13 @@ function seqNext(v1, v2, v3, prompt, extra = {}) {
   const why = {
     [S(1)]: `You found the jump by taking ${mixedTxt(v1)} from ${mixedTxt(v2)}, which gave ${mixedTxt(d)}.`,
     [S(2)]: `You checked that ${mixedTxt(v3)} minus ${mixedTxt(v2)} gives the same jump of ${mixedTxt(d)}.`,
-    [S(3)]: `You added ${jump} to ${mixedTxt(v3)} to get ${mixedTxt(ans)}.`,
+    [S(3)]: `The jump is ${mixedTxt(v2)} - ${mixedTxt(v1)} = ${mixedTxt(d)}. Add ${k === 1 ? 'it' : `it ${k} times`} to ${mixedTxt(v3)}: ${mixedTxt(ans)}.`,
     [S(4)]:
       ans.d === 1
         ? `Your answer came out as the whole number ${pair(ans)}, so no mixed number was needed.`
         : ans.n < ans.d
           ? `Your answer ${pair(ans)} is less than 1, so it stays a fraction.`
-          : `You wrote ${pair(ans)} in its simplest form as the mixed number ${mixedTxt(ans)}.`,
+          : `The term you want is ${pair(ans)}, which is the mixed number ${mixedTxt(ans)}.`,
   };
   const cands = [
     // tops and bottoms subtracted separately
@@ -59,9 +59,9 @@ function seqDiff(v1, v2, prompt, extra = {}) {
   const check = rat(v2.n * (L / v2.d) - v1.n * (L / v1.d), L);
   const why = {
     [S(1)]: `You subtracted the earlier term ${mixedTxt(v1)} from the later one ${mixedTxt(v2)} to get ${mixedTxt(d)}.`,
-    [S(2)]: `Your jump of ${mixedTxt(d)} will give the next term when it is added on.`,
-    [S(3)]: `You kept the jump ${mixedTxt(d)} ready to add to the last term of the sequence.`,
-    [S(4)]: `You wrote the jump ${mixedTxt(d)} in its simplest form, which is what the sequence grows by.`,
+    [S(2)]: `${mixedTxt(v2)} - ${mixedTxt(v1)} = ${mixedTxt(d)}. Add this jump to get the next term.`,
+    [S(3)]: `${mixedTxt(v2)} - ${mixedTxt(v1)} = ${mixedTxt(d)}, the jump to add to the last term.`,
+    [S(4)]: `${mixedTxt(v2)} - ${mixedTxt(v1)} = ${mixedTxt(d)}. That is the jump in its simplest form.`,
   };
   const cands = [
     // tops and bottoms subtracted separately

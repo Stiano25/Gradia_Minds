@@ -84,8 +84,8 @@ function dpWhy(n, p, k) {
     [S(1)]: `You kept ${places} after the point and wrote ${cut}.`,
     [S(2)]: `You looked at the ${decider} only, the digit just after ${after}.`,
     [S(3)]: Number(decider) >= 5
-      ? `The decider ${decider} is 5 or more, so ${cut} went up to ${ans}.`
-      : `The decider ${decider} is 4 or less, so ${cut} stayed as it was.`,
+      ? `The next digit is ${decider}, which is 5 or more, so ${cut} went up to ${ans}.`
+      : `The next digit is ${decider}, which is 4 or less, so ${cut} stayed as it was.`,
     [S(4)]: `You dropped the digits after ${after}, so the answer is ${ans}.`,
   };
 }

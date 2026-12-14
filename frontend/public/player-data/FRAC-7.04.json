@@ -165,8 +165,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 4/5 means 4 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 4 = 16, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 16 and the bottom 5 share no factor, so 16/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 16/5 became the mixed number 3 1/5."
+          "FRAC-7.04/s3": "4 × 4/5 = 16/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "4 × 4/5 = 16/5, which is the mixed number 3 1/5."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
         "numbers": [
@@ -224,8 +224,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 1/2 means 5 lots of 1/2, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 1 = 5, and the bottom stayed 2.",
-          "FRAC-7.04/s3": "The top 5 and the bottom 2 share no factor, so 5/2 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 5/2 became the mixed number 2 1/2."
+          "FRAC-7.04/s3": "5 × 1/2 = 5/2. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 1/2 = 5/2, which is the mixed number 2 1/2."
         },
         "templateId": "FRAC-7.04/t-easy-unit-lots",
         "numbers": [
@@ -283,7 +283,7 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 3/4 means 4 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 3 = 12, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 4: 12/4 = 3/1.",
+          "FRAC-7.04/s3": "4 × 3/4 = 12/4. Cancel 4 to get 3.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 3."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
@@ -342,8 +342,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 3/4 means 3 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 3 = 9, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 9 and the bottom 4 share no factor, so 9/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 9/4 became the mixed number 2 1/4."
+          "FRAC-7.04/s3": "3 × 3/4 = 9/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 3/4 = 9/4, which is the mixed number 2 1/4."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -400,7 +400,7 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 1/5 means 3 lots of 1/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 1 = 3, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 3 and the bottom 5 share no factor, so 3/5 is already simplest.",
+          "FRAC-7.04/s3": "3 × 1/5 = 3/5. Nothing cancels, so it is already simplest.",
           "FRAC-7.04/s4": "3/5 is less than one whole, so it stays as it is."
         },
         "templateId": "FRAC-7.04/t-easy-unit-lots",
@@ -459,8 +459,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 1/4 means 5 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 1 = 5, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 5 and the bottom 4 share no factor, so 5/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 5/4 became the mixed number 1 1/4."
+          "FRAC-7.04/s3": "5 × 1/4 = 5/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 1/4 = 5/4, which is the mixed number 1 1/4."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -518,8 +518,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 1/5 means 6 lots of 1/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 6 and the bottom 5 share no factor, so 6/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 6/5 became the mixed number 1 1/5."
+          "FRAC-7.04/s3": "6 × 1/5 = 6/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 1/5 = 6/5, which is the mixed number 1 1/5."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
         "numbers": [
@@ -577,8 +577,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 4/5 means 4 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 4 = 16, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 16 and the bottom 5 share no factor, so 16/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 16/5 became the mixed number 3 1/5."
+          "FRAC-7.04/s3": "4 × 4/5 = 16/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "4 × 4/5 = 16/5, which is the mixed number 3 1/5."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
         "numbers": [
@@ -634,8 +634,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 1/3 means 4 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 1 = 4, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 4 and the bottom 3 share no factor, so 4/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 4/3 became the mixed number 1 1/3."
+          "FRAC-7.04/s3": "4 × 1/3 = 4/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "4 × 1/3 = 4/3, which is the mixed number 1 1/3."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -693,8 +693,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 1/4 means 5 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 1 = 5, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 5 and the bottom 4 share no factor, so 5/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 5/4 became the mixed number 1 1/4."
+          "FRAC-7.04/s3": "5 × 1/4 = 5/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 1/4 = 5/4, which is the mixed number 1 1/4."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
         "numbers": [
@@ -751,7 +751,7 @@
         "whys": {
           "FRAC-7.04/s1": "2 times 1/4 means 2 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 2 × 1 = 2, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 2: 2/4 = 1/2.",
+          "FRAC-7.04/s3": "2 × 1/4 = 2/4. Cancel 2 to get 1/2.",
           "FRAC-7.04/s4": "1/2 is less than one whole, so it stays as it is."
         },
         "templateId": "FRAC-7.04/t-easy-unit-lots",
@@ -810,8 +810,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 3/4 means 3 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 3 = 9, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 9 and the bottom 4 share no factor, so 9/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 9/4 became the mixed number 2 1/4."
+          "FRAC-7.04/s3": "3 × 3/4 = 9/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 3/4 = 9/4, which is the mixed number 2 1/4."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
         "numbers": [
@@ -867,8 +867,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 1/3 means 4 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 1 = 4, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 4 and the bottom 3 share no factor, so 4/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 4/3 became the mixed number 1 1/3."
+          "FRAC-7.04/s3": "4 × 1/3 = 4/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "4 × 1/3 = 4/3, which is the mixed number 1 1/3."
         },
         "templateId": "FRAC-7.04/t-easy-unit-lots",
         "numbers": [
@@ -926,8 +926,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 3/5 means 6 lots of 3/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 3 = 18, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 18 and the bottom 5 share no factor, so 18/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 18/5 became the mixed number 3 3/5."
+          "FRAC-7.04/s3": "6 × 3/5 = 18/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 3/5 = 18/5, which is the mixed number 3 3/5."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
         "numbers": [
@@ -985,8 +985,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 3/5 means 3 lots of 3/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 3 = 9, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 9 and the bottom 5 share no factor, so 9/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 9/5 became the mixed number 1 4/5."
+          "FRAC-7.04/s3": "3 × 3/5 = 9/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 3/5 = 9/5, which is the mixed number 1 4/5."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
         "numbers": [
@@ -1043,7 +1043,7 @@
         "whys": {
           "FRAC-7.04/s1": "2 times 1/4 means 2 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 2 × 1 = 2, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 2: 2/4 = 1/2.",
+          "FRAC-7.04/s3": "2 × 1/4 = 2/4. Cancel 2 to get 1/2.",
           "FRAC-7.04/s4": "1/2 is less than one whole, so it stays as it is."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
@@ -1100,8 +1100,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 2/3 means 4 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 2 = 8, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 8 and the bottom 3 share no factor, so 8/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 8/3 became the mixed number 2 2/3."
+          "FRAC-7.04/s3": "4 × 2/3 = 8/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "4 × 2/3 = 8/3, which is the mixed number 2 2/3."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -1159,7 +1159,7 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 1/2 means 4 lots of 1/2, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 1 = 4, and the bottom stayed 2.",
-          "FRAC-7.04/s3": "You cancelled 2: 4/2 = 2/1.",
+          "FRAC-7.04/s3": "4 × 1/2 = 4/2. Cancel 2 to get 2.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 2."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
@@ -1218,7 +1218,7 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 3/4 means 4 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 3 = 12, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 4: 12/4 = 3/1.",
+          "FRAC-7.04/s3": "4 × 3/4 = 12/4. Cancel 4 to get 3.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 3."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
@@ -1277,7 +1277,7 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 2/5 means 5 lots of 2/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 2 = 10, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "You cancelled 5: 10/5 = 2/1.",
+          "FRAC-7.04/s3": "5 × 2/5 = 10/5. Cancel 5 to get 2.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 2."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
@@ -1336,8 +1336,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 3/4 means 5 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 3 = 15, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 15 and the bottom 4 share no factor, so 15/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 15/4 became the mixed number 3 3/4."
+          "FRAC-7.04/s3": "5 × 3/4 = 15/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 3/4 = 15/4, which is the mixed number 3 3/4."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -1395,8 +1395,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 4/5 means 6 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 4 = 24, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 24 and the bottom 5 share no factor, so 24/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 24/5 became the mixed number 4 4/5."
+          "FRAC-7.04/s3": "6 × 4/5 = 24/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 4/5 = 24/5, which is the mixed number 4 4/5."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
         "numbers": [
@@ -1454,7 +1454,7 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 1/2 means 6 lots of 1/2, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 2.",
-          "FRAC-7.04/s3": "You cancelled 2: 6/2 = 3/1.",
+          "FRAC-7.04/s3": "6 × 1/2 = 6/2. Cancel 2 to get 3.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 3."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
@@ -1513,8 +1513,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 1/4 means 6 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 2: 6/4 = 3/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 6/4 became the mixed number 1 1/2."
+          "FRAC-7.04/s3": "6 × 1/4 = 6/4. Cancel 2 to get 3/2.",
+          "FRAC-7.04/s4": "6 × 1/4 = 6/4, which is the mixed number 1 1/2."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
         "numbers": [
@@ -1572,7 +1572,7 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 1/3 means 6 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 6/3 = 2/1.",
+          "FRAC-7.04/s3": "6 × 1/3 = 6/3. Cancel 3 to get 2.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 2."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
@@ -1631,8 +1631,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 1/5 means 7 lots of 1/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 1 = 7, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 7 and the bottom 5 share no factor, so 7/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 7/5 became the mixed number 1 2/5."
+          "FRAC-7.04/s3": "7 × 1/5 = 7/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 1/5 = 7/5, which is the mixed number 1 2/5."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -1689,7 +1689,7 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 1/5 means 4 lots of 1/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 1 = 4, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 4 and the bottom 5 share no factor, so 4/5 is already simplest.",
+          "FRAC-7.04/s3": "4 × 1/5 = 4/5. Nothing cancels, so it is already simplest.",
           "FRAC-7.04/s4": "4/5 is less than one whole, so it stays as it is."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
@@ -1748,8 +1748,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 3/4 means 5 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 3 = 15, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 15 and the bottom 4 share no factor, so 15/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 15/4 became the mixed number 3 3/4."
+          "FRAC-7.04/s3": "5 × 3/4 = 15/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 3/4 = 15/4, which is the mixed number 3 3/4."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
         "numbers": [
@@ -1807,8 +1807,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 1/5 means 6 lots of 1/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 6 and the bottom 5 share no factor, so 6/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 6/5 became the mixed number 1 1/5."
+          "FRAC-7.04/s3": "6 × 1/5 = 6/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 1/5 = 6/5, which is the mixed number 1 1/5."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -1866,8 +1866,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 1/2 means 3 lots of 1/2, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 1 = 3, and the bottom stayed 2.",
-          "FRAC-7.04/s3": "The top 3 and the bottom 2 share no factor, so 3/2 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 3/2 became the mixed number 1 1/2."
+          "FRAC-7.04/s3": "3 × 1/2 = 3/2. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 1/2 = 3/2, which is the mixed number 1 1/2."
         },
         "templateId": "FRAC-7.04/t-easy-unit-lots",
         "numbers": [
@@ -1922,7 +1922,7 @@
         "whys": {
           "FRAC-7.04/s1": "2 times 1/3 means 2 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 2 × 1 = 2, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 2 and the bottom 3 share no factor, so 2/3 is already simplest.",
+          "FRAC-7.04/s3": "2 × 1/3 = 2/3. Nothing cancels, so it is already simplest.",
           "FRAC-7.04/s4": "2/3 is less than one whole, so it stays as it is."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
@@ -1981,8 +1981,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 2/5 means 4 lots of 2/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 2 = 8, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 8 and the bottom 5 share no factor, so 8/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 8/5 became the mixed number 1 3/5."
+          "FRAC-7.04/s3": "4 × 2/5 = 8/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "4 × 2/5 = 8/5, which is the mixed number 1 3/5."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -2040,8 +2040,8 @@
         "whys": {
           "FRAC-7.04/s1": "2 times 4/5 means 2 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 2 × 4 = 8, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 8 and the bottom 5 share no factor, so 8/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 8/5 became the mixed number 1 3/5."
+          "FRAC-7.04/s3": "2 × 4/5 = 8/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "2 × 4/5 = 8/5, which is the mixed number 1 3/5."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
         "numbers": [
@@ -2099,8 +2099,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 5/6 means 3 lots of 5/6, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 5 = 15, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "You cancelled 3: 15/6 = 5/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 15/6 became the mixed number 2 1/2."
+          "FRAC-7.04/s3": "3 × 5/6 = 15/6. Cancel 3 to get 5/2.",
+          "FRAC-7.04/s4": "3 × 5/6 = 15/6, which is the mixed number 2 1/2."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -2158,8 +2158,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 1/2 means 5 lots of 1/2, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 1 = 5, and the bottom stayed 2.",
-          "FRAC-7.04/s3": "The top 5 and the bottom 2 share no factor, so 5/2 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 5/2 became the mixed number 2 1/2."
+          "FRAC-7.04/s3": "5 × 1/2 = 5/2. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 1/2 = 5/2, which is the mixed number 2 1/2."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
         "numbers": [
@@ -2217,7 +2217,7 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 1/5 means 5 lots of 1/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 1 = 5, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "You cancelled 5: 5/5 = 1/1.",
+          "FRAC-7.04/s3": "5 × 1/5 = 5/5. Cancel 5 to get 1.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 1."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
@@ -2276,7 +2276,7 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 2/3 means 3 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 2 = 6, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 6/3 = 2/1.",
+          "FRAC-7.04/s3": "3 × 2/3 = 6/3. Cancel 3 to get 2.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 2."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
@@ -2334,7 +2334,7 @@
         "whys": {
           "FRAC-7.04/s1": "2 times 1/5 means 2 lots of 1/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 2 × 1 = 2, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 2 and the bottom 5 share no factor, so 2/5 is already simplest.",
+          "FRAC-7.04/s3": "2 × 1/5 = 2/5. Nothing cancels, so it is already simplest.",
           "FRAC-7.04/s4": "2/5 is less than one whole, so it stays as it is."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
@@ -2393,8 +2393,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 1/4 means 5 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 1 = 5, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 5 and the bottom 4 share no factor, so 5/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 5/4 became the mixed number 1 1/4."
+          "FRAC-7.04/s3": "5 × 1/4 = 5/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 1/4 = 5/4, which is the mixed number 1 1/4."
         },
         "templateId": "FRAC-7.04/t-easy-unit-lots",
         "numbers": [
@@ -2450,8 +2450,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 1/3 means 4 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 1 = 4, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 4 and the bottom 3 share no factor, so 4/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 4/3 became the mixed number 1 1/3."
+          "FRAC-7.04/s3": "4 × 1/3 = 4/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "4 × 1/3 = 4/3, which is the mixed number 1 1/3."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
         "numbers": [
@@ -2507,8 +2507,8 @@
         "whys": {
           "FRAC-7.04/s1": "2 times 2/3 means 2 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 2 × 2 = 4, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 4 and the bottom 3 share no factor, so 4/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 4/3 became the mixed number 1 1/3."
+          "FRAC-7.04/s3": "2 × 2/3 = 4/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "2 × 2/3 = 4/3, which is the mixed number 1 1/3."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
         "numbers": [
@@ -2558,8 +2558,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 4/5 means 6 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 4 = 24, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 24 and the bottom 5 share no factor, so 24/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 24/5 became the mixed number 4 4/5."
+          "FRAC-7.04/s3": "6 × 4/5 = 24/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 4/5 = 24/5, which is the mixed number 4 4/5."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -2617,8 +2617,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 3/4 means 6 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 3 = 18, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 2: 18/4 = 9/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 18/4 became the mixed number 4 1/2."
+          "FRAC-7.04/s3": "6 × 3/4 = 18/4. Cancel 2 to get 9/2.",
+          "FRAC-7.04/s4": "6 × 3/4 = 18/4, which is the mixed number 4 1/2."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
         "numbers": [
@@ -2676,8 +2676,8 @@
         "whys": {
           "FRAC-7.04/s1": "2 times 3/4 means 2 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 2 × 3 = 6, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 2: 6/4 = 3/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 6/4 became the mixed number 1 1/2."
+          "FRAC-7.04/s3": "2 × 3/4 = 6/4. Cancel 2 to get 3/2.",
+          "FRAC-7.04/s4": "2 × 3/4 = 6/4, which is the mixed number 1 1/2."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
         "numbers": [
@@ -2735,7 +2735,7 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 5/6 means 6 lots of 5/6, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 5 = 30, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "You cancelled 6: 30/6 = 5/1.",
+          "FRAC-7.04/s3": "6 × 5/6 = 30/6. Cancel 6 to get 5.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 5."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
@@ -2794,8 +2794,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 4/5 means 3 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 4 = 12, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 12 and the bottom 5 share no factor, so 12/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 12/5 became the mixed number 2 2/5."
+          "FRAC-7.04/s3": "3 × 4/5 = 12/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 4/5 = 12/5, which is the mixed number 2 2/5."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
         "numbers": [
@@ -2853,8 +2853,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 3/5 means 3 lots of 3/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 3 = 9, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 9 and the bottom 5 share no factor, so 9/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 9/5 became the mixed number 1 4/5."
+          "FRAC-7.04/s3": "3 × 3/5 = 9/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 3/5 = 9/5, which is the mixed number 1 4/5."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -2912,7 +2912,7 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 3/4 means 4 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 3 = 12, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 4: 12/4 = 3/1.",
+          "FRAC-7.04/s3": "4 × 3/4 = 12/4. Cancel 4 to get 3.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 3."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
@@ -2969,8 +2969,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 5/6 means 5 lots of 5/6, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 5 = 25, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "The top 25 and the bottom 6 share no factor, so 25/6 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 25/6 became the mixed number 4 1/6."
+          "FRAC-7.04/s3": "5 × 5/6 = 25/6. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 5/6 = 25/6, which is the mixed number 4 1/6."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -3026,8 +3026,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 1/6 means 7 lots of 1/6, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 1 = 7, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "The top 7 and the bottom 6 share no factor, so 7/6 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 7/6 became the mixed number 1 1/6."
+          "FRAC-7.04/s3": "7 × 1/6 = 7/6. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 1/6 = 7/6, which is the mixed number 1 1/6."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -3083,8 +3083,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 2/3 means 7 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 2 = 14, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 14 and the bottom 3 share no factor, so 14/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 14/3 became the mixed number 4 2/3."
+          "FRAC-7.04/s3": "7 × 2/3 = 14/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 2/3 = 14/3, which is the mixed number 4 2/3."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -3142,8 +3142,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 2/5 means 6 lots of 2/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 2 = 12, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 12 and the bottom 5 share no factor, so 12/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 12/5 became the mixed number 2 2/5."
+          "FRAC-7.04/s3": "6 × 2/5 = 12/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 2/5 = 12/5, which is the mixed number 2 2/5."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -3199,8 +3199,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 1/3 means 7 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 1 = 7, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 7 and the bottom 3 share no factor, so 7/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 7/3 became the mixed number 2 1/3."
+          "FRAC-7.04/s3": "7 × 1/3 = 7/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 1/3 = 7/3, which is the mixed number 2 1/3."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -3257,7 +3257,7 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 1/5 means 3 lots of 1/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 1 = 3, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 3 and the bottom 5 share no factor, so 3/5 is already simplest.",
+          "FRAC-7.04/s3": "3 × 1/5 = 3/5. Nothing cancels, so it is already simplest.",
           "FRAC-7.04/s4": "3/5 is less than one whole, so it stays as it is."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
@@ -3316,8 +3316,8 @@
         "whys": {
           "FRAC-7.04/s1": "2 times 3/5 means 2 lots of 3/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 2 × 3 = 6, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 6 and the bottom 5 share no factor, so 6/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 6/5 became the mixed number 1 1/5."
+          "FRAC-7.04/s3": "2 × 3/5 = 6/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "2 × 3/5 = 6/5, which is the mixed number 1 1/5."
         },
         "templateId": "FRAC-7.04/t-easy-times-proper",
         "numbers": [
@@ -3375,7 +3375,7 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 1/4 means 4 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 1 = 4, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 4: 4/4 = 1/1.",
+          "FRAC-7.04/s3": "4 × 1/4 = 4/4. Cancel 4 to get 1.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 1."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
@@ -3434,7 +3434,7 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 4/5 means 5 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 4 = 20, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "You cancelled 5: 20/5 = 4/1.",
+          "FRAC-7.04/s3": "5 × 4/5 = 20/5. Cancel 5 to get 4.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 4."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
@@ -3493,8 +3493,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 3/5 means 7 lots of 3/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 3 = 21, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 21 and the bottom 5 share no factor, so 21/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 21/5 became the mixed number 4 1/5."
+          "FRAC-7.04/s3": "7 × 3/5 = 21/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 3/5 = 21/5, which is the mixed number 4 1/5."
         },
         "templateId": "FRAC-7.04/t-easy-mixed-answer",
         "numbers": [
@@ -3552,8 +3552,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 2/5 means 6 lots of 2/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 2 = 12, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 12 and the bottom 5 share no factor, so 12/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 12/5 became the mixed number 2 2/5."
+          "FRAC-7.04/s3": "6 × 2/5 = 12/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 2/5 = 12/5, which is the mixed number 2 2/5."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
         "numbers": [
@@ -3611,7 +3611,7 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 3/5 means 5 lots of 3/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 3 = 15, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "You cancelled 5: 15/5 = 3/1.",
+          "FRAC-7.04/s3": "5 × 3/5 = 15/5. Cancel 5 to get 3.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 3."
         },
         "templateId": "FRAC-7.04/t-easy-jug-word",
@@ -3672,8 +3672,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 7/10 means 6 lots of 7/10, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 7 = 42, and the bottom stayed 10.",
-          "FRAC-7.04/s3": "You cancelled 2: 42/10 = 21/5.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 42/10 became the mixed number 4 1/5."
+          "FRAC-7.04/s3": "6 × 7/10 = 42/10. Cancel 2 to get 21/5.",
+          "FRAC-7.04/s4": "6 × 7/10 = 42/10, which is the mixed number 4 1/5."
         },
         "templateId": "FRAC-7.04/t-std-simplify",
         "numbers": [
@@ -3731,7 +3731,7 @@
         "whys": {
           "FRAC-7.04/s1": "9 times 1/9 means 9 lots of 1/9, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 9 × 1 = 9, and the bottom stayed 9.",
-          "FRAC-7.04/s3": "You cancelled 9: 9/9 = 1/1.",
+          "FRAC-7.04/s3": "9 × 1/9 = 9/9. Cancel 9 to get 1.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 1."
         },
         "templateId": "FRAC-7.04/t-std-simplify",
@@ -3790,7 +3790,7 @@
         "whys": {
           "FRAC-7.04/s1": "You read \"1/6 of 12\" as 1/6 × 12, which is the same as 12 lots of 1/6.",
           "FRAC-7.04/s2": "You multiplied only the top: 12 × 1 = 12, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "You cancelled 6: 12/6 = 2/1.",
+          "FRAC-7.04/s3": "12 × 1/6 = 12/6. Cancel 6 to get 2.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 2."
         },
         "templateId": "FRAC-7.04/t-std-of-amount",
@@ -3849,7 +3849,7 @@
         "whys": {
           "FRAC-7.04/s1": "You read \"5/6 of 18\" as 5/6 × 18, which is the same as 18 lots of 5/6.",
           "FRAC-7.04/s2": "You multiplied only the top: 18 × 5 = 90, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "You cancelled 6: 90/6 = 15/1.",
+          "FRAC-7.04/s3": "18 × 5/6 = 90/6. Cancel 6 to get 15.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 15."
         },
         "templateId": "FRAC-7.04/t-std-of-amount",
@@ -3908,7 +3908,7 @@
         "whys": {
           "FRAC-7.04/s1": "You read \"1/6 of 18\" as 1/6 × 18, which is the same as 18 lots of 1/6.",
           "FRAC-7.04/s2": "You multiplied only the top: 18 × 1 = 18, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "You cancelled 6: 18/6 = 3/1.",
+          "FRAC-7.04/s3": "18 × 1/6 = 18/6. Cancel 6 to get 3.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 3."
         },
         "templateId": "FRAC-7.04/t-std-of-amount",
@@ -3967,8 +3967,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 1/4 means 7 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 1 = 7, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 7 and the bottom 4 share no factor, so 7/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 7/4 became the mixed number 1 3/4."
+          "FRAC-7.04/s3": "7 × 1/4 = 7/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 1/4 = 7/4, which is the mixed number 1 3/4."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
         "numbers": [
@@ -4026,8 +4026,8 @@
         "whys": {
           "FRAC-7.04/s1": "9 times 1/5 means 9 lots of 1/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 9 × 1 = 9, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 9 and the bottom 5 share no factor, so 9/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 9/5 became the mixed number 1 4/5."
+          "FRAC-7.04/s3": "9 × 1/5 = 9/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "9 × 1/5 = 9/5, which is the mixed number 1 4/5."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
         "numbers": [
@@ -4085,8 +4085,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 1/4 means 6 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 2: 6/4 = 3/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 6/4 became the mixed number 1 1/2."
+          "FRAC-7.04/s3": "6 × 1/4 = 6/4. Cancel 2 to get 3/2.",
+          "FRAC-7.04/s4": "6 × 1/4 = 6/4, which is the mixed number 1 1/2."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
         "numbers": [
@@ -4144,7 +4144,7 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 3/8 means 8 lots of 3/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 3 = 24, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "You cancelled 8: 24/8 = 3/1.",
+          "FRAC-7.04/s3": "8 × 3/8 = 24/8. Cancel 8 to get 3.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 3."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
@@ -4203,7 +4203,7 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 3/8 means 8 lots of 3/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 3 = 24, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "You cancelled 8: 24/8 = 3/1.",
+          "FRAC-7.04/s3": "8 × 3/8 = 24/8. Cancel 8 to get 3.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 3."
         },
         "templateId": "FRAC-7.04/t-std-simplify",
@@ -4262,7 +4262,7 @@
         "whys": {
           "FRAC-7.04/s1": "You read \"1/4 of 12\" as 1/4 × 12, which is the same as 12 lots of 1/4.",
           "FRAC-7.04/s2": "You multiplied only the top: 12 × 1 = 12, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 4: 12/4 = 3/1.",
+          "FRAC-7.04/s3": "12 × 1/4 = 12/4. Cancel 4 to get 3.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 3."
         },
         "templateId": "FRAC-7.04/t-std-of-amount",
@@ -4321,7 +4321,7 @@
         "whys": {
           "FRAC-7.04/s1": "You read \"1/2 of 4\" as 1/2 × 4, which is the same as 4 lots of 1/2.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 1 = 4, and the bottom stayed 2.",
-          "FRAC-7.04/s3": "You cancelled 2: 4/2 = 2/1.",
+          "FRAC-7.04/s3": "4 × 1/2 = 4/2. Cancel 2 to get 2.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 2."
         },
         "templateId": "FRAC-7.04/t-std-of-amount",
@@ -4380,8 +4380,8 @@
         "whys": {
           "FRAC-7.04/s1": "9 times 7/12 means 9 lots of 7/12, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 9 × 7 = 63, and the bottom stayed 12.",
-          "FRAC-7.04/s3": "You cancelled 3: 63/12 = 21/4.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 63/12 became the mixed number 5 1/4."
+          "FRAC-7.04/s3": "9 × 7/12 = 63/12. Cancel 3 to get 21/4.",
+          "FRAC-7.04/s4": "9 × 7/12 = 63/12, which is the mixed number 5 1/4."
         },
         "templateId": "FRAC-7.04/t-std-simplify",
         "numbers": [
@@ -4439,7 +4439,7 @@
         "whys": {
           "FRAC-7.04/s1": "You read \"1/3 of 12\" as 1/3 × 12, which is the same as 12 lots of 1/3.",
           "FRAC-7.04/s2": "You multiplied only the top: 12 × 1 = 12, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 12/3 = 4/1.",
+          "FRAC-7.04/s3": "12 × 1/3 = 12/3. Cancel 3 to get 4.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 4."
         },
         "templateId": "FRAC-7.04/t-std-of-amount",
@@ -4498,8 +4498,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 1/4 means 6 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 2: 6/4 = 3/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 6/4 became the mixed number 1 1/2."
+          "FRAC-7.04/s3": "6 × 1/4 = 6/4. Cancel 2 to get 3/2.",
+          "FRAC-7.04/s4": "6 × 1/4 = 6/4, which is the mixed number 1 1/2."
         },
         "templateId": "FRAC-7.04/t-std-uniform-word",
         "numbers": [
@@ -4557,7 +4557,7 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 1/8 means 8 lots of 1/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 1 = 8, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "You cancelled 8: 8/8 = 1/1.",
+          "FRAC-7.04/s3": "8 × 1/8 = 8/8. Cancel 8 to get 1.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 1."
         },
         "templateId": "FRAC-7.04/t-std-simplify",
@@ -4616,8 +4616,8 @@
         "whys": {
           "FRAC-7.04/s1": "9 times 1/4 means 9 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 9 × 1 = 9, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 9 and the bottom 4 share no factor, so 9/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 9/4 became the mixed number 2 1/4."
+          "FRAC-7.04/s3": "9 × 1/4 = 9/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "9 × 1/4 = 9/4, which is the mixed number 2 1/4."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
         "numbers": [
@@ -4675,7 +4675,7 @@
         "whys": {
           "FRAC-7.04/s1": "You read \"3/5 of 15\" as 3/5 × 15, which is the same as 15 lots of 3/5.",
           "FRAC-7.04/s2": "You multiplied only the top: 15 × 3 = 45, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "You cancelled 5: 45/5 = 9/1.",
+          "FRAC-7.04/s3": "15 × 3/5 = 45/5. Cancel 5 to get 9.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 9."
         },
         "templateId": "FRAC-7.04/t-std-of-amount",
@@ -4733,7 +4733,7 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 1/10 means 5 lots of 1/10, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 1 = 5, and the bottom stayed 10.",
-          "FRAC-7.04/s3": "You cancelled 5: 5/10 = 1/2.",
+          "FRAC-7.04/s3": "5 × 1/10 = 5/10. Cancel 5 to get 1/2.",
           "FRAC-7.04/s4": "1/2 is less than one whole, so it stays as it is."
         },
         "templateId": "FRAC-7.04/t-std-simplify",
@@ -4792,8 +4792,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 2/5 means 7 lots of 2/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 2 = 14, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 14 and the bottom 5 share no factor, so 14/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 14/5 became the mixed number 2 4/5."
+          "FRAC-7.04/s3": "7 × 2/5 = 14/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 2/5 = 14/5, which is the mixed number 2 4/5."
         },
         "templateId": "FRAC-7.04/t-std-rover-word",
         "numbers": [
@@ -4851,7 +4851,7 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 1/4 means 8 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 1 = 8, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 4: 8/4 = 2/1.",
+          "FRAC-7.04/s3": "8 × 1/4 = 8/4. Cancel 4 to get 2.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 2."
         },
         "templateId": "FRAC-7.04/t-std-rover-word",
@@ -4910,8 +4910,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 3/4 means 7 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 3 = 21, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 21 and the bottom 4 share no factor, so 21/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 21/4 became the mixed number 5 1/4."
+          "FRAC-7.04/s3": "7 × 3/4 = 21/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 3/4 = 21/4, which is the mixed number 5 1/4."
         },
         "templateId": "FRAC-7.04/t-std-rover-word",
         "numbers": [
@@ -4969,8 +4969,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 9/10 means 5 lots of 9/10, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 9 = 45, and the bottom stayed 10.",
-          "FRAC-7.04/s3": "You cancelled 5: 45/10 = 9/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 45/10 became the mixed number 4 1/2."
+          "FRAC-7.04/s3": "5 × 9/10 = 45/10. Cancel 5 to get 9/2.",
+          "FRAC-7.04/s4": "5 × 9/10 = 45/10, which is the mixed number 4 1/2."
         },
         "templateId": "FRAC-7.04/t-std-simplify",
         "numbers": [
@@ -5026,8 +5026,8 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 1/3 means 8 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 1 = 8, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 8 and the bottom 3 share no factor, so 8/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 8/3 became the mixed number 2 2/3."
+          "FRAC-7.04/s3": "8 × 1/3 = 8/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "8 × 1/3 = 8/3, which is the mixed number 2 2/3."
         },
         "templateId": "FRAC-7.04/t-std-uniform-word",
         "numbers": [
@@ -5085,8 +5085,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 7/8 means 7 lots of 7/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 7 = 49, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "The top 49 and the bottom 8 share no factor, so 49/8 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 49/8 became the mixed number 6 1/8."
+          "FRAC-7.04/s3": "7 × 7/8 = 49/8. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 7/8 = 49/8, which is the mixed number 6 1/8."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
         "numbers": [
@@ -5144,8 +5144,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 3/10 means 5 lots of 3/10, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 3 = 15, and the bottom stayed 10.",
-          "FRAC-7.04/s3": "You cancelled 5: 15/10 = 3/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 15/10 became the mixed number 1 1/2."
+          "FRAC-7.04/s3": "5 × 3/10 = 15/10. Cancel 5 to get 3/2.",
+          "FRAC-7.04/s4": "5 × 3/10 = 15/10, which is the mixed number 1 1/2."
         },
         "templateId": "FRAC-7.04/t-std-simplify",
         "numbers": [
@@ -5203,8 +5203,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 5/8 means 6 lots of 5/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 5 = 30, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "You cancelled 2: 30/8 = 15/4.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 30/8 became the mixed number 3 3/4."
+          "FRAC-7.04/s3": "6 × 5/8 = 30/8. Cancel 2 to get 15/4.",
+          "FRAC-7.04/s4": "6 × 5/8 = 30/8, which is the mixed number 3 3/4."
         },
         "templateId": "FRAC-7.04/t-std-uniform-word",
         "numbers": [
@@ -5262,7 +5262,7 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 5/6 means 6 lots of 5/6, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 5 = 30, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "You cancelled 6: 30/6 = 5/1.",
+          "FRAC-7.04/s3": "6 × 5/6 = 30/6. Cancel 6 to get 5.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 5."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
@@ -5321,7 +5321,7 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 3/4 means 8 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 3 = 24, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 4: 24/4 = 6/1.",
+          "FRAC-7.04/s3": "8 × 3/4 = 24/4. Cancel 4 to get 6.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 6."
         },
         "templateId": "FRAC-7.04/t-std-uniform-word",
@@ -5380,8 +5380,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 5/8 means 5 lots of 5/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 5 = 25, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "The top 25 and the bottom 8 share no factor, so 25/8 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 25/8 became the mixed number 3 1/8."
+          "FRAC-7.04/s3": "5 × 5/8 = 25/8. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 5/8 = 25/8, which is the mixed number 3 1/8."
         },
         "templateId": "FRAC-7.04/t-std-rover-word",
         "numbers": [
@@ -5439,8 +5439,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 7/8 means 6 lots of 7/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 7 = 42, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "You cancelled 2: 42/8 = 21/4.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 42/8 became the mixed number 5 1/4."
+          "FRAC-7.04/s3": "6 × 7/8 = 42/8. Cancel 2 to get 21/4.",
+          "FRAC-7.04/s4": "6 × 7/8 = 42/8, which is the mixed number 5 1/4."
         },
         "templateId": "FRAC-7.04/t-std-rover-word",
         "numbers": [
@@ -5496,8 +5496,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 1/3 means 7 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 1 = 7, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 7 and the bottom 3 share no factor, so 7/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 7/3 became the mixed number 2 1/3."
+          "FRAC-7.04/s3": "7 × 1/3 = 7/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 1/3 = 7/3, which is the mixed number 2 1/3."
         },
         "templateId": "FRAC-7.04/t-std-uniform-word",
         "numbers": [
@@ -5555,7 +5555,7 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 3/5 means 5 lots of 3/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 3 = 15, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "You cancelled 5: 15/5 = 3/1.",
+          "FRAC-7.04/s3": "5 × 3/5 = 15/5. Cancel 5 to get 3.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 3."
         },
         "templateId": "FRAC-7.04/t-std-uniform-word",
@@ -5614,8 +5614,8 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 2/5 means 8 lots of 2/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 2 = 16, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 16 and the bottom 5 share no factor, so 16/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 16/5 became the mixed number 3 1/5."
+          "FRAC-7.04/s3": "8 × 2/5 = 16/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "8 × 2/5 = 16/5, which is the mixed number 3 1/5."
         },
         "templateId": "FRAC-7.04/t-std-uniform-word",
         "numbers": [
@@ -5673,8 +5673,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 2/5 means 7 lots of 2/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 2 = 14, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 14 and the bottom 5 share no factor, so 14/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 14/5 became the mixed number 2 4/5."
+          "FRAC-7.04/s3": "7 × 2/5 = 14/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 2/5 = 14/5, which is the mixed number 2 4/5."
         },
         "templateId": "FRAC-7.04/t-std-uniform-word",
         "numbers": [
@@ -5730,8 +5730,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 5/6 means 4 lots of 5/6, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 5 = 20, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "You cancelled 2: 20/6 = 10/3.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 20/6 became the mixed number 3 1/3."
+          "FRAC-7.04/s3": "4 × 5/6 = 20/6. Cancel 2 to get 10/3.",
+          "FRAC-7.04/s4": "4 × 5/6 = 20/6, which is the mixed number 3 1/3."
         },
         "templateId": "FRAC-7.04/t-std-simplify",
         "numbers": [
@@ -5789,7 +5789,7 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 1/4 means 8 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 1 = 8, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 4: 8/4 = 2/1.",
+          "FRAC-7.04/s3": "8 × 1/4 = 8/4. Cancel 4 to get 2.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 2."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
@@ -5848,8 +5848,8 @@
         "whys": {
           "FRAC-7.04/s1": "9 times 7/8 means 9 lots of 7/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 9 × 7 = 63, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "The top 63 and the bottom 8 share no factor, so 63/8 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 63/8 became the mixed number 7 7/8."
+          "FRAC-7.04/s3": "9 × 7/8 = 63/8. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "9 × 7/8 = 63/8, which is the mixed number 7 7/8."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
         "numbers": [
@@ -5907,7 +5907,7 @@
         "whys": {
           "FRAC-7.04/s1": "You read \"1/2 of 6\" as 1/2 × 6, which is the same as 6 lots of 1/2.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 2.",
-          "FRAC-7.04/s3": "You cancelled 2: 6/2 = 3/1.",
+          "FRAC-7.04/s3": "6 × 1/2 = 6/2. Cancel 2 to get 3.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 3."
         },
         "templateId": "FRAC-7.04/t-std-of-amount",
@@ -5964,8 +5964,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 7/12 means 4 lots of 7/12, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 7 = 28, and the bottom stayed 12.",
-          "FRAC-7.04/s3": "You cancelled 4: 28/12 = 7/3.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 28/12 became the mixed number 2 1/3."
+          "FRAC-7.04/s3": "4 × 7/12 = 28/12. Cancel 4 to get 7/3.",
+          "FRAC-7.04/s4": "4 × 7/12 = 28/12, which is the mixed number 2 1/3."
         },
         "templateId": "FRAC-7.04/t-std-simplify",
         "numbers": [
@@ -6023,8 +6023,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 3/4 means 6 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 3 = 18, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 2: 18/4 = 9/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 18/4 became the mixed number 4 1/2."
+          "FRAC-7.04/s3": "6 × 3/4 = 18/4. Cancel 2 to get 9/2.",
+          "FRAC-7.04/s4": "6 × 3/4 = 18/4, which is the mixed number 4 1/2."
         },
         "templateId": "FRAC-7.04/t-std-rover-word",
         "numbers": [
@@ -6082,7 +6082,7 @@
         "whys": {
           "FRAC-7.04/s1": "You read \"2/3 of 12\" as 2/3 × 12, which is the same as 12 lots of 2/3.",
           "FRAC-7.04/s2": "You multiplied only the top: 12 × 2 = 24, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 24/3 = 8/1.",
+          "FRAC-7.04/s3": "12 × 2/3 = 24/3. Cancel 3 to get 8.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 8."
         },
         "templateId": "FRAC-7.04/t-std-of-amount",
@@ -6141,8 +6141,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 3/5 means 6 lots of 3/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 3 = 18, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 18 and the bottom 5 share no factor, so 18/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 18/5 became the mixed number 3 3/5."
+          "FRAC-7.04/s3": "6 × 3/5 = 18/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 3/5 = 18/5, which is the mixed number 3 3/5."
         },
         "templateId": "FRAC-7.04/t-std-rover-word",
         "numbers": [
@@ -6200,8 +6200,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 5/8 means 6 lots of 5/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 5 = 30, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "You cancelled 2: 30/8 = 15/4.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 30/8 became the mixed number 3 3/4."
+          "FRAC-7.04/s3": "6 × 5/8 = 30/8. Cancel 2 to get 15/4.",
+          "FRAC-7.04/s4": "6 × 5/8 = 30/8, which is the mixed number 3 3/4."
         },
         "templateId": "FRAC-7.04/t-std-simplify",
         "numbers": [
@@ -6257,8 +6257,8 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 2/3 means 8 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 2 = 16, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 16 and the bottom 3 share no factor, so 16/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 16/3 became the mixed number 5 1/3."
+          "FRAC-7.04/s3": "8 × 2/3 = 16/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "8 × 2/3 = 16/3, which is the mixed number 5 1/3."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
         "numbers": [
@@ -6316,7 +6316,7 @@
         "whys": {
           "FRAC-7.04/s1": "9 times 5/9 means 9 lots of 5/9, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 9 × 5 = 45, and the bottom stayed 9.",
-          "FRAC-7.04/s3": "You cancelled 9: 45/9 = 5/1.",
+          "FRAC-7.04/s3": "9 × 5/9 = 45/9. Cancel 9 to get 5.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 5."
         },
         "templateId": "FRAC-7.04/t-std-simplify",
@@ -6375,7 +6375,7 @@
         "whys": {
           "FRAC-7.04/s1": "9 times 1/3 means 9 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 9 × 1 = 9, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 9/3 = 3/1.",
+          "FRAC-7.04/s3": "9 × 1/3 = 9/3. Cancel 3 to get 3.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 3."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
@@ -6434,8 +6434,8 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 2/5 means 8 lots of 2/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 2 = 16, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 16 and the bottom 5 share no factor, so 16/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 16/5 became the mixed number 3 1/5."
+          "FRAC-7.04/s3": "8 × 2/5 = 16/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "8 × 2/5 = 16/5, which is the mixed number 3 1/5."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
         "numbers": [
@@ -6493,8 +6493,8 @@
         "whys": {
           "FRAC-7.04/s1": "9 times 5/6 means 9 lots of 5/6, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 9 × 5 = 45, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "You cancelled 3: 45/6 = 15/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 45/6 became the mixed number 7 1/2."
+          "FRAC-7.04/s3": "9 × 5/6 = 45/6. Cancel 3 to get 15/2.",
+          "FRAC-7.04/s4": "9 × 5/6 = 45/6, which is the mixed number 7 1/2."
         },
         "templateId": "FRAC-7.04/t-std-simplify",
         "numbers": [
@@ -6552,7 +6552,7 @@
         "whys": {
           "FRAC-7.04/s1": "You read \"1/4 of 8\" as 1/4 × 8, which is the same as 8 lots of 1/4.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 1 = 8, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 4: 8/4 = 2/1.",
+          "FRAC-7.04/s3": "8 × 1/4 = 8/4. Cancel 4 to get 2.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 2."
         },
         "templateId": "FRAC-7.04/t-std-of-amount",
@@ -6611,8 +6611,8 @@
         "whys": {
           "FRAC-7.04/s1": "9 times 3/4 means 9 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 9 × 3 = 27, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 27 and the bottom 4 share no factor, so 27/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 27/4 became the mixed number 6 3/4."
+          "FRAC-7.04/s3": "9 × 3/4 = 27/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "9 × 3/4 = 27/4, which is the mixed number 6 3/4."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
         "numbers": [
@@ -6670,7 +6670,7 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 2/3 means 6 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 2 = 12, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 12/3 = 4/1.",
+          "FRAC-7.04/s3": "6 × 2/3 = 12/3. Cancel 3 to get 4.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 4."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
@@ -6727,8 +6727,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 2/3 means 5 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 2 = 10, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 10 and the bottom 3 share no factor, so 10/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 10/3 became the mixed number 3 1/3."
+          "FRAC-7.04/s3": "5 × 2/3 = 10/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 2/3 = 10/3, which is the mixed number 3 1/3."
         },
         "templateId": "FRAC-7.04/t-std-rover-word",
         "numbers": [
@@ -6786,7 +6786,7 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 1/3 means 6 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 6/3 = 2/1.",
+          "FRAC-7.04/s3": "6 × 1/3 = 6/3. Cancel 3 to get 2.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 2."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
@@ -6845,7 +6845,7 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 7/8 means 8 lots of 7/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 7 = 56, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "You cancelled 8: 56/8 = 7/1.",
+          "FRAC-7.04/s3": "8 × 7/8 = 56/8. Cancel 8 to get 7.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 7."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
@@ -6902,8 +6902,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 2/3 means 7 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 2 = 14, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 14 and the bottom 3 share no factor, so 14/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 14/3 became the mixed number 4 2/3."
+          "FRAC-7.04/s3": "7 × 2/3 = 14/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 2/3 = 14/3, which is the mixed number 4 2/3."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
         "numbers": [
@@ -6961,8 +6961,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 2/5 means 6 lots of 2/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 2 = 12, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 12 and the bottom 5 share no factor, so 12/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 12/5 became the mixed number 2 2/5."
+          "FRAC-7.04/s3": "6 × 2/5 = 12/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 2/5 = 12/5, which is the mixed number 2 2/5."
         },
         "templateId": "FRAC-7.04/t-std-mixed-number",
         "numbers": [
@@ -7020,8 +7020,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 3/4 means 5 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 3 = 15, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 15 and the bottom 4 share no factor, so 15/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 15/4 became the mixed number 3 3/4."
+          "FRAC-7.04/s3": "5 × 3/4 = 15/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 3/4 = 15/4, which is the mixed number 3 3/4."
         },
         "templateId": "FRAC-7.04/t-std-uniform-word",
         "numbers": [
@@ -7077,8 +7077,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 5/6 means 7 lots of 5/6, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 5 = 35, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "The top 35 and the bottom 6 share no factor, so 35/6 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 35/6 became the mixed number 5 5/6."
+          "FRAC-7.04/s3": "7 × 5/6 = 35/6. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 5/6 = 35/6, which is the mixed number 5 5/6."
         },
         "templateId": "FRAC-7.04/t-std-rover-word",
         "numbers": [
@@ -7136,7 +7136,7 @@
         "whys": {
           "FRAC-7.04/s1": "You read \"2/3 of 9\" as 2/3 × 9, which is the same as 9 lots of 2/3.",
           "FRAC-7.04/s2": "You multiplied only the top: 9 × 2 = 18, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 18/3 = 6/1.",
+          "FRAC-7.04/s3": "9 × 2/3 = 18/3. Cancel 3 to get 6.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 6."
         },
         "templateId": "FRAC-7.04/t-std-of-amount",
@@ -7197,8 +7197,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 7/8 means 6 lots of 7/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 7 = 42, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "You cancelled 2: 42/8 = 21/4.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 42/8 became the mixed number 5 1/4."
+          "FRAC-7.04/s3": "6 × 7/8 = 42/8. Cancel 2 to get 21/4.",
+          "FRAC-7.04/s4": "6 × 7/8 = 42/8, which is the mixed number 5 1/4."
         },
         "templateId": "FRAC-7.04/t-exam-uniform-word",
         "numbers": [
@@ -7243,7 +7243,7 @@
       },
       {
         "id": "FRAC-7.04/f1-01.2",
-        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 7/8 of a metre of cloth.\n(a) Answer: 5 1/4\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 7/8 of a metre of cloth.\n(a) How much cloth is needed for 6 uniforms?\nAnswer: 5 1/4\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
         "context": "tailor-78-6",
         "answer": "7",
         "accepted": [
@@ -7256,7 +7256,7 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 7/8 means 8 lots of 7/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 7 = 56, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "You cancelled 8: 56/8 = 7/1.",
+          "FRAC-7.04/s3": "8 × 7/8 = 56/8. Cancel 8 to get 7.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 7."
         },
         "templateId": "FRAC-7.04/t-exam-uniform-word",
@@ -7316,8 +7316,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 2/3 means 5 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 2 = 10, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 10 and the bottom 3 share no factor, so 10/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 10/3 became the mixed number 3 1/3."
+          "FRAC-7.04/s3": "5 × 2/3 = 10/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 2/3 = 10/3, which is the mixed number 3 1/3."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -7362,7 +7362,7 @@
       },
       {
         "id": "FRAC-7.04/f2-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 2/3 of a litre.\n(a) Answer: 3 1/3\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 2/3 of a litre.\n(a) She fills it 5 times on a hike. How many litres is that?\nAnswer: 3 1/3\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
         "context": "bottle-23-5",
         "answer": "10",
         "accepted": [
@@ -7375,7 +7375,7 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 10/3 means 3 lots of 10/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 10 = 30, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 30/3 = 10/1.",
+          "FRAC-7.04/s3": "3 × 10/3 = 30/3. Cancel 3 to get 10.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 10."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
@@ -7435,8 +7435,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 1/3 means 4 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 1 = 4, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 4 and the bottom 3 share no factor, so 4/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 4/3 became the mixed number 1 1/3."
+          "FRAC-7.04/s3": "4 × 1/3 = 4/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "4 × 1/3 = 4/3, which is the mixed number 1 1/3."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
         "numbers": [
@@ -7481,7 +7481,7 @@
       },
       {
         "id": "FRAC-7.04/f3-01.2",
-        "prompt": "Imagine a rover travels 1/3 of a kilometre in one hour at a steady speed.\n(a) Answer: 1 1/3\n(b) The next day it drives for 7 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 1/3 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 4 hours?\nAnswer: 1 1/3\n(b) The next day it drives for 7 hours at the same speed. How far does it go?",
         "context": "rover-day-13-4",
         "answer": "2 1/3",
         "accepted": [
@@ -7492,8 +7492,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 1/3 means 7 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 1 = 7, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 7 and the bottom 3 share no factor, so 7/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 7/3 became the mixed number 2 1/3."
+          "FRAC-7.04/s3": "7 × 1/3 = 7/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 1/3 = 7/3, which is the mixed number 2 1/3."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
         "numbers": [
@@ -7552,8 +7552,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 5/6 means 4 lots of 5/6, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 5 = 20, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "You cancelled 2: 20/6 = 10/3.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 20/6 became the mixed number 3 1/3."
+          "FRAC-7.04/s3": "4 × 5/6 = 20/6. Cancel 2 to get 10/3.",
+          "FRAC-7.04/s4": "4 × 5/6 = 20/6, which is the mixed number 3 1/3."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
         "numbers": [
@@ -7598,7 +7598,7 @@
       },
       {
         "id": "FRAC-7.04/f4-01.2",
-        "prompt": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.\n(a) Answer: 3 1/3\n(b) The next day it drives for 7 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 4 hours?\nAnswer: 3 1/3\n(b) The next day it drives for 7 hours at the same speed. How far does it go?",
         "context": "rover-day-56-4",
         "answer": "5 5/6",
         "accepted": [
@@ -7609,8 +7609,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 5/6 means 7 lots of 5/6, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 5 = 35, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "The top 35 and the bottom 6 share no factor, so 35/6 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 35/6 became the mixed number 5 5/6."
+          "FRAC-7.04/s3": "7 × 5/6 = 35/6. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 5/6 = 35/6, which is the mixed number 5 5/6."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
         "numbers": [
@@ -7671,7 +7671,7 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 4/5 means 5 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 4 = 20, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "You cancelled 5: 20/5 = 4/1.",
+          "FRAC-7.04/s3": "5 × 4/5 = 20/5. Cancel 5 to get 4.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 4."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
@@ -7717,7 +7717,7 @@
       },
       {
         "id": "FRAC-7.04/f5-01.2",
-        "prompt": "Imagine a rover travels 4/5 of a kilometre in one hour at a steady speed.\n(a) Answer: 4\n(b) The next day it drives for 8 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 4/5 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 5 hours?\nAnswer: 4\n(b) The next day it drives for 8 hours at the same speed. How far does it go?",
         "context": "rover-day-45-5",
         "answer": "6 2/5",
         "accepted": [
@@ -7730,8 +7730,8 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 4/5 means 8 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 4 = 32, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 32 and the bottom 5 share no factor, so 32/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 32/5 became the mixed number 6 2/5."
+          "FRAC-7.04/s3": "8 × 4/5 = 32/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "8 × 4/5 = 32/5, which is the mixed number 6 2/5."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
         "numbers": [
@@ -7788,8 +7788,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 2/3 means 5 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 2 = 10, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 10 and the bottom 3 share no factor, so 10/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 10/3 became the mixed number 3 1/3."
+          "FRAC-7.04/s3": "5 × 2/3 = 10/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 2/3 = 10/3, which is the mixed number 3 1/3."
         },
         "templateId": "FRAC-7.04/t-exam-uniform-word",
         "numbers": [
@@ -7834,7 +7834,7 @@
       },
       {
         "id": "FRAC-7.04/f6-01.2",
-        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.\n(a) Answer: 3 1/3\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.\n(a) How much cloth is needed for 5 uniforms?\nAnswer: 3 1/3\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
         "context": "tailor-23-5",
         "answer": "4 2/3",
         "accepted": [
@@ -7845,8 +7845,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 2/3 means 7 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 2 = 14, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 14 and the bottom 3 share no factor, so 14/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 14/3 became the mixed number 4 2/3."
+          "FRAC-7.04/s3": "7 × 2/3 = 14/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 2/3 = 14/3, which is the mixed number 4 2/3."
         },
         "templateId": "FRAC-7.04/t-exam-uniform-word",
         "numbers": [
@@ -7907,8 +7907,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 3/4 means 6 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 3 = 18, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 2: 18/4 = 9/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 18/4 became the mixed number 4 1/2."
+          "FRAC-7.04/s3": "6 × 3/4 = 18/4. Cancel 2 to get 9/2.",
+          "FRAC-7.04/s4": "6 × 3/4 = 18/4, which is the mixed number 4 1/2."
         },
         "templateId": "FRAC-7.04/t-exam-uniform-word",
         "numbers": [
@@ -7953,7 +7953,7 @@
       },
       {
         "id": "FRAC-7.04/f7-01.2",
-        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 3/4 of a metre of cloth.\n(a) Answer: 4 1/2\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 3/4 of a metre of cloth.\n(a) How much cloth is needed for 6 uniforms?\nAnswer: 4 1/2\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
         "context": "tailor-34-6",
         "answer": "6",
         "accepted": [
@@ -7966,7 +7966,7 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 3/4 means 8 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 3 = 24, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 4: 24/4 = 6/1.",
+          "FRAC-7.04/s3": "8 × 3/4 = 24/4. Cancel 4 to get 6.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 6."
         },
         "templateId": "FRAC-7.04/t-exam-uniform-word",
@@ -8028,8 +8028,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 4/5 means 3 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 4 = 12, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 12 and the bottom 5 share no factor, so 12/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 12/5 became the mixed number 2 2/5."
+          "FRAC-7.04/s3": "3 × 4/5 = 12/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 4/5 = 12/5, which is the mixed number 2 2/5."
         },
         "templateId": "FRAC-7.04/t-exam-jerrycan-word",
         "numbers": [
@@ -8074,7 +8074,7 @@
       },
       {
         "id": "FRAC-7.04/f8-01.2",
-        "prompt": "Imagine a jerrycan holds 4/5 of a litre of milk.\n(a) Answer: 2 2/5\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 4/5 of a litre of milk.\n(a) How much milk is in 3 full jerrycans?\nAnswer: 2 2/5\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
         "context": "jerrycan-45-3",
         "answer": "4 4/5",
         "accepted": [
@@ -8087,8 +8087,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 4/5 means 6 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 4 = 24, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 24 and the bottom 5 share no factor, so 24/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 24/5 became the mixed number 4 4/5."
+          "FRAC-7.04/s3": "6 × 4/5 = 24/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 4/5 = 24/5, which is the mixed number 4 4/5."
         },
         "templateId": "FRAC-7.04/t-exam-jerrycan-word",
         "numbers": [
@@ -8148,8 +8148,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 4/5 means 6 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 4 = 24, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 24 and the bottom 5 share no factor, so 24/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 24/5 became the mixed number 4 4/5."
+          "FRAC-7.04/s3": "6 × 4/5 = 24/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 4/5 = 24/5, which is the mixed number 4 4/5."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -8194,7 +8194,7 @@
       },
       {
         "id": "FRAC-7.04/f9-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 4/5 of a litre.\n(a) Answer: 4 4/5\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 4/5 of a litre.\n(a) She fills it 6 times on a hike. How many litres is that?\nAnswer: 4 4/5\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
         "context": "bottle-45-6",
         "answer": "14 2/5",
         "accepted": [
@@ -8207,8 +8207,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 24/5 means 3 lots of 24/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 24 = 72, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 72 and the bottom 5 share no factor, so 72/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 72/5 became the mixed number 14 2/5."
+          "FRAC-7.04/s3": "3 × 24/5 = 72/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 24/5 = 72/5, which is the mixed number 14 2/5."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -8269,7 +8269,7 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 1/3 means 6 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 6/3 = 2/1.",
+          "FRAC-7.04/s3": "6 × 1/3 = 6/3. Cancel 3 to get 2.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 2."
         },
         "templateId": "FRAC-7.04/t-exam-uniform-word",
@@ -8315,7 +8315,7 @@
       },
       {
         "id": "FRAC-7.04/f10-01.2",
-        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 1/3 of a metre of cloth.\n(a) Answer: 2\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 1/3 of a metre of cloth.\n(a) How much cloth is needed for 6 uniforms?\nAnswer: 2\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
         "context": "tailor-13-6",
         "answer": "2 2/3",
         "accepted": [
@@ -8326,8 +8326,8 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 1/3 means 8 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 1 = 8, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 8 and the bottom 3 share no factor, so 8/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 8/3 became the mixed number 2 2/3."
+          "FRAC-7.04/s3": "8 × 1/3 = 8/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "8 × 1/3 = 8/3, which is the mixed number 2 2/3."
         },
         "templateId": "FRAC-7.04/t-exam-uniform-word",
         "numbers": [
@@ -8384,8 +8384,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 1/3 means 4 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 1 = 4, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 4 and the bottom 3 share no factor, so 4/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 4/3 became the mixed number 1 1/3."
+          "FRAC-7.04/s3": "4 × 1/3 = 4/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "4 × 1/3 = 4/3, which is the mixed number 1 1/3."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -8430,7 +8430,7 @@
       },
       {
         "id": "FRAC-7.04/f11-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(a) Answer: 1 1/3\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(a) She fills it 4 times on a hike. How many litres is that?\nAnswer: 1 1/3\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
         "context": "bottle-13-4",
         "answer": "4",
         "accepted": [
@@ -8443,7 +8443,7 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 4/3 means 3 lots of 4/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 4 = 12, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 12/3 = 4/1.",
+          "FRAC-7.04/s3": "3 × 4/3 = 12/3. Cancel 3 to get 4.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 4."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
@@ -8505,8 +8505,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 3/8 means 5 lots of 3/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 3 = 15, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "The top 15 and the bottom 8 share no factor, so 15/8 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 15/8 became the mixed number 1 7/8."
+          "FRAC-7.04/s3": "5 × 3/8 = 15/8. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 3/8 = 15/8, which is the mixed number 1 7/8."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -8551,7 +8551,7 @@
       },
       {
         "id": "FRAC-7.04/f13-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 3/8 of a litre.\n(a) Answer: 1 7/8\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 3/8 of a litre.\n(a) She fills it 5 times on a hike. How many litres is that?\nAnswer: 1 7/8\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
         "context": "bottle-38-5",
         "answer": "5 5/8",
         "accepted": [
@@ -8564,8 +8564,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 15/8 means 3 lots of 15/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 15 = 45, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "The top 45 and the bottom 8 share no factor, so 45/8 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 45/8 became the mixed number 5 5/8."
+          "FRAC-7.04/s3": "3 × 15/8 = 45/8. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 15/8 = 45/8, which is the mixed number 5 5/8."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -8613,7 +8613,7 @@
       },
       {
         "id": "FRAC-7.04/f14-01.2",
-        "prompt": "Imagine a jerrycan holds 3/4 of a litre of milk.\n(a) Answer: 3 3/4\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 3/4 of a litre of milk.\n(a) How much milk is in 5 full jerrycans?\nAnswer: 3 3/4\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
         "context": "jerrycan-34-5",
         "answer": "7 1/2",
         "accepted": [
@@ -8626,8 +8626,8 @@
         "whys": {
           "FRAC-7.04/s1": "10 times 3/4 means 10 lots of 3/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 10 × 3 = 30, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 2: 30/4 = 15/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 30/4 became the mixed number 7 1/2."
+          "FRAC-7.04/s3": "10 × 3/4 = 30/4. Cancel 2 to get 15/2.",
+          "FRAC-7.04/s4": "10 × 3/4 = 30/4, which is the mixed number 7 1/2."
         },
         "templateId": "FRAC-7.04/t-exam-jerrycan-word",
         "numbers": [
@@ -8687,8 +8687,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 1/4 means 5 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 1 = 5, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 5 and the bottom 4 share no factor, so 5/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 5/4 became the mixed number 1 1/4."
+          "FRAC-7.04/s3": "5 × 1/4 = 5/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 1/4 = 5/4, which is the mixed number 1 1/4."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
         "numbers": [
@@ -8733,7 +8733,7 @@
       },
       {
         "id": "FRAC-7.04/f15-01.2",
-        "prompt": "Imagine a rover travels 1/4 of a kilometre in one hour at a steady speed.\n(a) Answer: 1 1/4\n(b) The next day it drives for 8 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 1/4 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 5 hours?\nAnswer: 1 1/4\n(b) The next day it drives for 8 hours at the same speed. How far does it go?",
         "context": "rover-day-14-5",
         "answer": "2",
         "accepted": [
@@ -8746,7 +8746,7 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 1/4 means 8 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 1 = 8, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 4: 8/4 = 2/1.",
+          "FRAC-7.04/s3": "8 × 1/4 = 8/4. Cancel 4 to get 2.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 2."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
@@ -8808,8 +8808,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 4/5 means 4 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 4 = 16, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 16 and the bottom 5 share no factor, so 16/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 16/5 became the mixed number 3 1/5."
+          "FRAC-7.04/s3": "4 × 4/5 = 16/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "4 × 4/5 = 16/5, which is the mixed number 3 1/5."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -8854,7 +8854,7 @@
       },
       {
         "id": "FRAC-7.04/f16-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 4/5 of a litre.\n(a) Answer: 3 1/5\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 4/5 of a litre.\n(a) She fills it 4 times on a hike. How many litres is that?\nAnswer: 3 1/5\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
         "context": "bottle-45-4",
         "answer": "9 3/5",
         "accepted": [
@@ -8867,8 +8867,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 16/5 means 3 lots of 16/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 16 = 48, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 48 and the bottom 5 share no factor, so 48/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 48/5 became the mixed number 9 3/5."
+          "FRAC-7.04/s3": "3 × 16/5 = 48/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 16/5 = 48/5, which is the mixed number 9 3/5."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -8927,8 +8927,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 2/3 means 4 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 2 = 8, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 8 and the bottom 3 share no factor, so 8/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 8/3 became the mixed number 2 2/3."
+          "FRAC-7.04/s3": "4 × 2/3 = 8/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "4 × 2/3 = 8/3, which is the mixed number 2 2/3."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
         "numbers": [
@@ -8973,7 +8973,7 @@
       },
       {
         "id": "FRAC-7.04/f17-01.2",
-        "prompt": "Imagine a rover travels 2/3 of a kilometre in one hour at a steady speed.\n(a) Answer: 2 2/3\n(b) The next day it drives for 7 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 2/3 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 4 hours?\nAnswer: 2 2/3\n(b) The next day it drives for 7 hours at the same speed. How far does it go?",
         "context": "rover-day-23-4",
         "answer": "4 2/3",
         "accepted": [
@@ -8984,8 +8984,8 @@
         "whys": {
           "FRAC-7.04/s1": "7 times 2/3 means 7 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 7 × 2 = 14, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 14 and the bottom 3 share no factor, so 14/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 14/3 became the mixed number 4 2/3."
+          "FRAC-7.04/s3": "7 × 2/3 = 14/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "7 × 2/3 = 14/3, which is the mixed number 4 2/3."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
         "numbers": [
@@ -9046,7 +9046,7 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 1/3 means 6 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 6/3 = 2/1.",
+          "FRAC-7.04/s3": "6 × 1/3 = 6/3. Cancel 3 to get 2.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 2."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
@@ -9092,7 +9092,7 @@
       },
       {
         "id": "FRAC-7.04/f18-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(a) Answer: 2\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(a) She fills it 6 times on a hike. How many litres is that?\nAnswer: 2\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
         "context": "bottle-13-6",
         "answer": "6",
         "accepted": [
@@ -9105,7 +9105,7 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 2/1 means 3 lots of 2/1, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 2 = 6, and the bottom stayed 1.",
-          "FRAC-7.04/s3": "The top 6 and the bottom 1 share no factor, so 6/1 is already simplest.",
+          "FRAC-7.04/s3": "3 × 2/1 = 6/1. Nothing cancels, so it is already simplest.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 6."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
@@ -9157,8 +9157,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 2/5 means 3 lots of 2/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 2 = 6, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 6 and the bottom 5 share no factor, so 6/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 6/5 became the mixed number 1 1/5."
+          "FRAC-7.04/s3": "3 × 2/5 = 6/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 2/5 = 6/5, which is the mixed number 1 1/5."
         },
         "templateId": "FRAC-7.04/t-exam-jerrycan-word",
         "numbers": [
@@ -9203,7 +9203,7 @@
       },
       {
         "id": "FRAC-7.04/f20-01.2",
-        "prompt": "Imagine a jerrycan holds 2/5 of a litre of milk.\n(a) Answer: 1 1/5\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 2/5 of a litre of milk.\n(a) How much milk is in 3 full jerrycans?\nAnswer: 1 1/5\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
         "context": "jerrycan-25-3",
         "answer": "2 2/5",
         "accepted": [
@@ -9216,8 +9216,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 2/5 means 6 lots of 2/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 2 = 12, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 12 and the bottom 5 share no factor, so 12/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 12/5 became the mixed number 2 2/5."
+          "FRAC-7.04/s3": "6 × 2/5 = 12/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 2/5 = 12/5, which is the mixed number 2 2/5."
         },
         "templateId": "FRAC-7.04/t-exam-jerrycan-word",
         "numbers": [
@@ -9275,8 +9275,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 2/3 means 4 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 2 = 8, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 8 and the bottom 3 share no factor, so 8/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 8/3 became the mixed number 2 2/3."
+          "FRAC-7.04/s3": "4 × 2/3 = 8/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "4 × 2/3 = 8/3, which is the mixed number 2 2/3."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -9321,7 +9321,7 @@
       },
       {
         "id": "FRAC-7.04/f22-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 2/3 of a litre.\n(a) Answer: 2 2/3\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 2/3 of a litre.\n(a) She fills it 4 times on a hike. How many litres is that?\nAnswer: 2 2/3\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
         "context": "bottle-23-4",
         "answer": "8",
         "accepted": [
@@ -9334,7 +9334,7 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 8/3 means 3 lots of 8/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 8 = 24, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 24/3 = 8/1.",
+          "FRAC-7.04/s3": "3 × 8/3 = 24/3. Cancel 3 to get 8.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 8."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
@@ -9394,8 +9394,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 1/3 means 5 lots of 1/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 1 = 5, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 5 and the bottom 3 share no factor, so 5/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 5/3 became the mixed number 1 2/3."
+          "FRAC-7.04/s3": "5 × 1/3 = 5/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 1/3 = 5/3, which is the mixed number 1 2/3."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -9440,7 +9440,7 @@
       },
       {
         "id": "FRAC-7.04/f23-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(a) Answer: 1 2/3\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(a) She fills it 5 times on a hike. How many litres is that?\nAnswer: 1 2/3\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
         "context": "bottle-13-5",
         "answer": "5",
         "accepted": [
@@ -9453,7 +9453,7 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 5/3 means 3 lots of 5/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 5 = 15, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 15/3 = 5/1.",
+          "FRAC-7.04/s3": "3 × 5/3 = 15/3. Cancel 3 to get 5.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 5."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
@@ -9515,8 +9515,8 @@
         "whys": {
           "FRAC-7.04/s1": "4 times 5/8 means 4 lots of 5/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 4 × 5 = 20, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "You cancelled 4: 20/8 = 5/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 20/8 became the mixed number 2 1/2."
+          "FRAC-7.04/s3": "4 × 5/8 = 20/8. Cancel 4 to get 5/2.",
+          "FRAC-7.04/s4": "4 × 5/8 = 20/8, which is the mixed number 2 1/2."
         },
         "templateId": "FRAC-7.04/t-exam-jerrycan-word",
         "numbers": [
@@ -9561,7 +9561,7 @@
       },
       {
         "id": "FRAC-7.04/f24-01.2",
-        "prompt": "Imagine a jerrycan holds 5/8 of a litre of milk.\n(a) Answer: 2 1/2\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 5/8 of a litre of milk.\n(a) How much milk is in 4 full jerrycans?\nAnswer: 2 1/2\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
         "context": "jerrycan-58-4",
         "answer": "5",
         "accepted": [
@@ -9574,7 +9574,7 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 5/8 means 8 lots of 5/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 5 = 40, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "You cancelled 8: 40/8 = 5/1.",
+          "FRAC-7.04/s3": "8 × 5/8 = 40/8. Cancel 8 to get 5.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 5."
         },
         "templateId": "FRAC-7.04/t-exam-jerrycan-word",
@@ -9635,8 +9635,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 1/4 means 5 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 1 = 5, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 5 and the bottom 4 share no factor, so 5/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 5/4 became the mixed number 1 1/4."
+          "FRAC-7.04/s3": "5 × 1/4 = 5/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 1/4 = 5/4, which is the mixed number 1 1/4."
         },
         "templateId": "FRAC-7.04/t-exam-jerrycan-word",
         "numbers": [
@@ -9681,7 +9681,7 @@
       },
       {
         "id": "FRAC-7.04/f25-01.2",
-        "prompt": "Imagine a jerrycan holds 1/4 of a litre of milk.\n(a) Answer: 1 1/4\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 1/4 of a litre of milk.\n(a) How much milk is in 5 full jerrycans?\nAnswer: 1 1/4\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
         "context": "jerrycan-14-5",
         "answer": "2 1/2",
         "accepted": [
@@ -9694,8 +9694,8 @@
         "whys": {
           "FRAC-7.04/s1": "10 times 1/4 means 10 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 10 × 1 = 10, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 2: 10/4 = 5/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 10/4 became the mixed number 2 1/2."
+          "FRAC-7.04/s3": "10 × 1/4 = 10/4. Cancel 2 to get 5/2.",
+          "FRAC-7.04/s4": "10 × 1/4 = 10/4, which is the mixed number 2 1/2."
         },
         "templateId": "FRAC-7.04/t-exam-jerrycan-word",
         "numbers": [
@@ -9755,7 +9755,7 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 2/3 means 6 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 2 = 12, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "You cancelled 3: 12/3 = 4/1.",
+          "FRAC-7.04/s3": "6 × 2/3 = 12/3. Cancel 3 to get 4.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 4."
         },
         "templateId": "FRAC-7.04/t-exam-uniform-word",
@@ -9801,7 +9801,7 @@
       },
       {
         "id": "FRAC-7.04/f26-01.2",
-        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.\n(a) Answer: 4\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.\n(a) How much cloth is needed for 6 uniforms?\nAnswer: 4\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
         "context": "tailor-23-6",
         "answer": "5 1/3",
         "accepted": [
@@ -9812,8 +9812,8 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 2/3 means 8 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 2 = 16, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 16 and the bottom 3 share no factor, so 16/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 16/3 became the mixed number 5 1/3."
+          "FRAC-7.04/s3": "8 × 2/3 = 16/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "8 × 2/3 = 16/3, which is the mixed number 5 1/3."
         },
         "templateId": "FRAC-7.04/t-exam-uniform-word",
         "numbers": [
@@ -9872,8 +9872,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 7/8 means 3 lots of 7/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 7 = 21, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "The top 21 and the bottom 8 share no factor, so 21/8 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 21/8 became the mixed number 2 5/8."
+          "FRAC-7.04/s3": "3 × 7/8 = 21/8. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 7/8 = 21/8, which is the mixed number 2 5/8."
         },
         "templateId": "FRAC-7.04/t-exam-jerrycan-word",
         "numbers": [
@@ -9918,7 +9918,7 @@
       },
       {
         "id": "FRAC-7.04/f27-01.2",
-        "prompt": "Imagine a jerrycan holds 7/8 of a litre of milk.\n(a) Answer: 2 5/8\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 7/8 of a litre of milk.\n(a) How much milk is in 3 full jerrycans?\nAnswer: 2 5/8\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
         "context": "jerrycan-78-3",
         "answer": "5 1/4",
         "accepted": [
@@ -9931,8 +9931,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 7/8 means 6 lots of 7/8, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 7 = 42, and the bottom stayed 8.",
-          "FRAC-7.04/s3": "You cancelled 2: 42/8 = 21/4.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 42/8 became the mixed number 5 1/4."
+          "FRAC-7.04/s3": "6 × 7/8 = 42/8. Cancel 2 to get 21/4.",
+          "FRAC-7.04/s4": "6 × 7/8 = 42/8, which is the mixed number 5 1/4."
         },
         "templateId": "FRAC-7.04/t-exam-jerrycan-word",
         "numbers": [
@@ -9992,7 +9992,7 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 3/5 means 5 lots of 3/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 3 = 15, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "You cancelled 5: 15/5 = 3/1.",
+          "FRAC-7.04/s3": "5 × 3/5 = 15/5. Cancel 5 to get 3.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 3."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
@@ -10038,7 +10038,7 @@
       },
       {
         "id": "FRAC-7.04/f28-01.2",
-        "prompt": "Imagine a rover travels 3/5 of a kilometre in one hour at a steady speed.\n(a) Answer: 3\n(b) The next day it drives for 8 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 3/5 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 5 hours?\nAnswer: 3\n(b) The next day it drives for 8 hours at the same speed. How far does it go?",
         "context": "rover-day-35-5",
         "answer": "4 4/5",
         "accepted": [
@@ -10051,8 +10051,8 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 3/5 means 8 lots of 3/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 3 = 24, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 24 and the bottom 5 share no factor, so 24/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 24/5 became the mixed number 4 4/5."
+          "FRAC-7.04/s3": "8 × 3/5 = 24/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "8 × 3/5 = 24/5, which is the mixed number 4 4/5."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
         "numbers": [
@@ -10111,8 +10111,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 1/4 means 6 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "You cancelled 2: 6/4 = 3/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 6/4 became the mixed number 1 1/2."
+          "FRAC-7.04/s3": "6 × 1/4 = 6/4. Cancel 2 to get 3/2.",
+          "FRAC-7.04/s4": "6 × 1/4 = 6/4, which is the mixed number 1 1/2."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -10157,7 +10157,7 @@
       },
       {
         "id": "FRAC-7.04/f29-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 1/4 of a litre.\n(a) Answer: 1 1/2\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 1/4 of a litre.\n(a) She fills it 6 times on a hike. How many litres is that?\nAnswer: 1 1/2\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
         "context": "bottle-14-6",
         "answer": "4 1/2",
         "accepted": [
@@ -10170,8 +10170,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 3/2 means 3 lots of 3/2, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 3 = 9, and the bottom stayed 2.",
-          "FRAC-7.04/s3": "The top 9 and the bottom 2 share no factor, so 9/2 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 9/2 became the mixed number 4 1/2."
+          "FRAC-7.04/s3": "3 × 3/2 = 9/2. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 3/2 = 9/2, which is the mixed number 4 1/2."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -10224,8 +10224,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 1/5 means 6 lots of 1/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 1 = 6, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 6 and the bottom 5 share no factor, so 6/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 6/5 became the mixed number 1 1/5."
+          "FRAC-7.04/s3": "6 × 1/5 = 6/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 1/5 = 6/5, which is the mixed number 1 1/5."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -10270,7 +10270,7 @@
       },
       {
         "id": "FRAC-7.04/f32-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 1/5 of a litre.\n(a) Answer: 1 1/5\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 1/5 of a litre.\n(a) She fills it 6 times on a hike. How many litres is that?\nAnswer: 1 1/5\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
         "context": "bottle-15-6",
         "answer": "3 3/5",
         "accepted": [
@@ -10283,8 +10283,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 6/5 means 3 lots of 6/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 6 = 18, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 18 and the bottom 5 share no factor, so 18/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 18/5 became the mixed number 3 3/5."
+          "FRAC-7.04/s3": "3 × 6/5 = 18/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 6/5 = 18/5, which is the mixed number 3 3/5."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -10345,8 +10345,8 @@
         "whys": {
           "FRAC-7.04/s1": "5 times 1/4 means 5 lots of 1/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 5 × 1 = 5, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 5 and the bottom 4 share no factor, so 5/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 5/4 became the mixed number 1 1/4."
+          "FRAC-7.04/s3": "5 × 1/4 = 5/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 1/4 = 5/4, which is the mixed number 1 1/4."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -10391,7 +10391,7 @@
       },
       {
         "id": "FRAC-7.04/f33-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 1/4 of a litre.\n(a) Answer: 1 1/4\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 1/4 of a litre.\n(a) She fills it 5 times on a hike. How many litres is that?\nAnswer: 1 1/4\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
         "context": "bottle-14-5",
         "answer": "3 3/4",
         "accepted": [
@@ -10404,8 +10404,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 5/4 means 3 lots of 5/4, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 5 = 15, and the bottom stayed 4.",
-          "FRAC-7.04/s3": "The top 15 and the bottom 4 share no factor, so 15/4 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 15/4 became the mixed number 3 3/4."
+          "FRAC-7.04/s3": "3 × 5/4 = 15/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "3 × 5/4 = 15/4, which is the mixed number 3 3/4."
         },
         "templateId": "FRAC-7.04/t-exam-bottle-word",
         "numbers": [
@@ -10466,8 +10466,8 @@
         "whys": {
           "FRAC-7.04/s1": "3 times 5/6 means 3 lots of 5/6, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 3 × 5 = 15, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "You cancelled 3: 15/6 = 5/2.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 15/6 became the mixed number 2 1/2."
+          "FRAC-7.04/s3": "3 × 5/6 = 15/6. Cancel 3 to get 5/2.",
+          "FRAC-7.04/s4": "3 × 5/6 = 15/6, which is the mixed number 2 1/2."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
         "numbers": [
@@ -10512,7 +10512,7 @@
       },
       {
         "id": "FRAC-7.04/f34-01.2",
-        "prompt": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.\n(a) Answer: 2 1/2\n(b) The next day it drives for 6 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 3 hours?\nAnswer: 2 1/2\n(b) The next day it drives for 6 hours at the same speed. How far does it go?",
         "context": "rover-day-56-3",
         "answer": "5",
         "accepted": [
@@ -10525,7 +10525,7 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 5/6 means 6 lots of 5/6, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 5 = 30, and the bottom stayed 6.",
-          "FRAC-7.04/s3": "You cancelled 6: 30/6 = 5/1.",
+          "FRAC-7.04/s3": "6 × 5/6 = 30/6. Cancel 6 to get 5.",
           "FRAC-7.04/s4": "The pieces came to a whole number: 5."
         },
         "templateId": "FRAC-7.04/t-exam-rover-word",
@@ -10574,7 +10574,7 @@
       },
       {
         "id": "FRAC-7.04/f35-01.2",
-        "prompt": "Imagine a jerrycan holds 3/5 of a litre of milk.\n(a) Answer: 2 2/5\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 3/5 of a litre of milk.\n(a) How much milk is in 4 full jerrycans?\nAnswer: 2 2/5\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
         "context": "jerrycan-35-4",
         "answer": "4 4/5",
         "accepted": [
@@ -10587,8 +10587,8 @@
         "whys": {
           "FRAC-7.04/s1": "8 times 3/5 means 8 lots of 3/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 8 × 3 = 24, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 24 and the bottom 5 share no factor, so 24/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 24/5 became the mixed number 4 4/5."
+          "FRAC-7.04/s3": "8 × 3/5 = 24/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "8 × 3/5 = 24/5, which is the mixed number 4 4/5."
         },
         "templateId": "FRAC-7.04/t-exam-jerrycan-word",
         "numbers": [
@@ -10635,7 +10635,7 @@
       },
       {
         "id": "FRAC-7.04/f36-01.2",
-        "prompt": "Imagine a jerrycan holds 2/3 of a litre of milk.\n(a) Answer: 3 1/3\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 2/3 of a litre of milk.\n(a) How much milk is in 5 full jerrycans?\nAnswer: 3 1/3\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
         "context": "jerrycan-23-5",
         "answer": "6 2/3",
         "accepted": [
@@ -10646,8 +10646,8 @@
         "whys": {
           "FRAC-7.04/s1": "10 times 2/3 means 10 lots of 2/3, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 10 × 2 = 20, and the bottom stayed 3.",
-          "FRAC-7.04/s3": "The top 20 and the bottom 3 share no factor, so 20/3 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 20/3 became the mixed number 6 2/3."
+          "FRAC-7.04/s3": "10 × 2/3 = 20/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "10 × 2/3 = 20/3, which is the mixed number 6 2/3."
         },
         "templateId": "FRAC-7.04/t-exam-jerrycan-word",
         "numbers": [
@@ -10707,8 +10707,8 @@
         "whys": {
           "FRAC-7.04/s1": "6 times 4/5 means 6 lots of 4/5, added together.",
           "FRAC-7.04/s2": "You multiplied only the top: 6 × 4 = 24, and the bottom stayed 5.",
-          "FRAC-7.04/s3": "The top 24 and the bottom 5 share no factor, so 24/5 is already simplest.",
-          "FRAC-7.04/s4": "The top passed the bottom, so 24/5 became the mixed number 4 4/5."
+          "FRAC-7.04/s3": "6 × 4/5 = 24/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "6 × 4/5 = 24/5, which is the mixed number 4 4/5."
         },
         "templateId": "FRAC-7.04/t-exam-uniform-word",
         "numbers": [

@@ -24,8 +24,8 @@ const ratioWhy = (rs, T, steps) => {
   const one = T / parts;
   const all = {
     [`${N}/s1`]: `You added the ratio numbers: ${rs.join(' + ')} = ${parts} parts.`,
-    [`${N}/s2`]: `You divided ${T} by ${parts}: one part is ${one}.`,
-    [`${N}/s3`]: `You multiplied one part by each number: ${rs.map((r) => `${r} x ${one} = ${r * one}`).join(' and ')}.`,
+    [`${N}/s2`]: `${rs.join(' + ')} = ${parts} parts, so one part is ${T} ÷ ${parts} = ${one}.`,
+    [`${N}/s3`]: `One part is ${T} ÷ ${parts} = ${one}. Then ${rs.map((r) => `${r} x ${one} = ${r * one}`).join(' and ')}.`,
   };
   const out = {};
   for (const s of steps) out[`${N}/${s}`] = all[`${N}/${s}`];
@@ -107,7 +107,7 @@ const node = {
         return {
           wording: 'Share in the ratio',
           parts: [{
-            prompt: `Share ${T} in the ratio ${rs[0]} : ${rs[1]}. Type the two shares in order, one in each box.`,
+            prompt: `Share ${T} in the ratio ${rs[0]} : ${rs[1]}. Type the two shares in order, with a comma between them.`,
             answer: sharesAnswer(T, rs), check: sharesCheck(T, rs),
             distractors: wrongLists(T, rs, [1, 2, 4, 5, 6]),
           }],
@@ -121,7 +121,7 @@ const node = {
         return {
           wording: 'Divide in the ratio',
           parts: [{
-            prompt: `Divide ${T} in the ratio ${rs[0]} to ${rs[1]}. Type the two shares in order, one in each box.`,
+            prompt: `Divide ${T} in the ratio ${rs[0]} to ${rs[1]}. Type the two shares in order, with a comma between them.`,
             answer: sharesAnswer(T, rs), check: sharesCheck(T, rs),
             distractors: wrongLists(T, rs, [4, 1, 5, 2, 6]),
           }],
@@ -166,7 +166,7 @@ const node = {
         return {
           wording: 'Share in the ratio',
           parts: [{
-            prompt: `Share ${money(T)} in the ratio ${rs.join(' : ')}. Type the three shares in order, one in each box.`,
+            prompt: `Share ${money(T)} in the ratio ${rs.join(' : ')}. Type the three shares in order, with a comma between them.`,
             answer: sharesAnswer(T, rs), check: sharesCheck(T, rs),
             distractors: wrongLists(T, rs, [1, 5, 2, 4, 6]),
           }],
@@ -249,7 +249,7 @@ const node = {
           stem: `KSh ${money(T)} is shared among A, B and C in the ratio ${rs.join(' : ')}.`,
           parts: [{
             marks: 3,
-            prompt: 'Find the share of each person. Type the shares for A, B and C in order, one in each box. Leave out the units when you type.',
+            prompt: 'Find the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.',
             answer: sharesAnswer(T, rs), check: sharesCheck(T, rs),
             distractors: wrongLists(T, rs, [1, 5, 2, 4, 6]),
           }],

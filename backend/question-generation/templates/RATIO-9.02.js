@@ -36,9 +36,9 @@ function rateKit(n1, j1, d1, n2, j2, lab) {
     distractors: take(answer, [...all.slice(k), ...all.slice(0, k)]),
     why: whys(N, {
       s1: `You found the work of one ${sing(lab.who)} in one ${lab.day}: ${j1} ÷ (${n1} × ${d1}) = ${perTxt} ${lab.unit}.`,
-      s2: `You multiplied that by the new group: ${n2} × ${perTxt} = ${aDayTxt} ${lab.unit} ${art(lab.day)} ${lab.day}.`,
-      s3: `You divided the job by that: ${j2} ÷ ${aDayTxt} = ${ansTxt} ${lab.days}.`,
-      s4: `You checked it back: ${n2} × ${ansTxt} × ${perTxt} = ${j2} ${lab.unit}.`,
+      s2: `One does ${j1} ÷ (${n1} × ${d1}) = ${perTxt}, so ${n2} do ${n2} × ${perTxt} = ${aDayTxt} ${art(lab.day)} ${lab.day}.`,
+      s3: `One does ${j1} ÷ (${n1} × ${d1}) = ${perTxt}. Then ${j2} ÷ (${n2} × ${perTxt}) = ${ansTxt} ${lab.days}.`,
+      s4: `One does ${j1} ÷ (${n1} × ${d1}) = ${perTxt}. Check: ${n2} × ${ansTxt} × ${perTxt} = ${j2}.`,
     }),
   };
 }
@@ -59,8 +59,8 @@ function perKit(j1, n1, d1, lab) {
     distractors: take(answer, [...all.slice(k), ...all.slice(0, k)]),
     why: whys(N, {
       s1: `You divided the whole job by the ${lab.who} and then by the ${lab.days}: ${j1} ÷ (${n1} × ${d1}) = ${perTxt} ${lab.unit}.`,
-      s2: `Only after that do you multiply by a group: this ${perTxt} ${lab.unit} is what one ${sing(lab.who)} gets through in one ${lab.day}.`,
-      s4: `You checked it back: ${perTxt} × ${n1} × ${d1} = ${j1} ${lab.unit}.`,
+      s2: `${j1} ÷ (${n1} × ${d1}) = ${perTxt} ${lab.unit} is what one ${sing(lab.who)} does in one ${lab.day}.`,
+      s4: `${j1} ÷ (${n1} × ${d1}) = ${perTxt}. Check: ${perTxt} × ${n1} × ${d1} = ${j1}.`,
     }),
   };
 }
@@ -80,9 +80,9 @@ function outputKit(n1, j1, d1, n2, d2, lab) {
     distractors: take(answer, [...all.slice(k), ...all.slice(0, k)]),
     why: whys(N, {
       s1: `You found the work of one ${sing(lab.who)} in one ${lab.day}: ${j1} ÷ (${n1} × ${d1}) = ${j1 / (n1 * d1)} ${lab.unit}.`,
-      s2: `You multiplied that by the new group: ${n2} × ${j1 / (n1 * d1)} = ${(j1 * n2) / (n1 * d1)} ${lab.unit} ${art(lab.day)} ${lab.day}.`,
-      s3: `You multiplied by the ${d2} ${lab.days}: ${(j1 * n2) / (n1 * d1)} × ${d2} = ${(j1 * n2 * d2) / (n1 * d1)} ${lab.unit}.`,
-      s4: `You checked it back: ${(j1 * n2 * d2) / (n1 * d1)} ÷ ${d2} ÷ ${n2} = ${j1 / (n1 * d1)} ${lab.unit}.`,
+      s2: `One does ${j1} ÷ (${n1} × ${d1}) = ${j1 / (n1 * d1)}, so ${n2} do ${n2} × ${j1 / (n1 * d1)} = ${(j1 * n2) / (n1 * d1)} ${art(lab.day)} ${lab.day}.`,
+      s3: `One does ${j1} ÷ (${n1} × ${d1}) = ${j1 / (n1 * d1)}. Then ${n2} × ${d2} × ${j1 / (n1 * d1)} = ${(j1 * n2 * d2) / (n1 * d1)} ${lab.unit}.`,
+      s4: `Check: ${n2} × ${d2} × ${j1 / (n1 * d1)} = ${(j1 * n2 * d2) / (n1 * d1)}, and one does ${j1} ÷ (${n1} × ${d1}) = ${j1 / (n1 * d1)}.`,
     }),
   };
 }
@@ -122,9 +122,9 @@ function restKit({ n1, d1, total, worked, per, crew, left, lab }) {
     distractors: take(answer, [...all.slice(k), ...all.slice(0, k)]),
     why: whys(N, {
       s1: `You found the whole job first: ${n1} × ${d1}${perTxt} = ${total} ${lab.unit}.`,
-      s2: `You took off what the ${n1} ${lab.who} had already done in ${worked} ${lab.days}: ${n1} × ${worked}${perTxt} = ${(n1 * worked * per)}, so ${left} ${lab.unit} was left.`,
-      s3: `You divided what is left by what the crew that stayed gets through in one ${lab.day}: ${left} ÷ (${crew}${per === 1 ? '' : ` × ${per}`}) = ${days} more ${lab.days}.`,
-      s4: `You checked it: ${crew} × ${days}${perTxt} = ${left} ${lab.unit}, which is the part still to do.`,
+      s2: `Take off the work done: ${n1} × ${d1}${perTxt} − ${n1} × ${worked}${perTxt} = ${left} ${lab.unit} left.`,
+      s3: `${n1} × ${d1}${perTxt} − ${n1} × ${worked}${perTxt} = ${left} left. ${left} ÷ ${per === 1 ? crew : `(${crew}${perTxt})`} = ${days} more ${lab.days}.`,
+      s4: `Check: ${crew} × ${days}${perTxt} = ${left}, the same as ${n1} × ${d1}${perTxt} − ${n1} × ${worked}${perTxt}.`,
     }),
   };
 }
@@ -162,7 +162,7 @@ function needKit(job, per, want, lab) {
     why: whys(N, {
       s1: `You kept the one-${lab.day} rate of ${per} ${lab.unit} per ${sing(lab.who)}.`,
       s2: `Every ${lab.day} of the deadline adds one more worker's share, so the group must clear ${per} × ${want} = ${per * want} ${lab.unit} ${art(lab.day)} ${lab.day}.`,
-      s3: `You divided the job by that: ${job} ÷ ${per * want} = ${job / (per * want)} ${lab.who}.`,
+      s3: `${job} ÷ (${per} × ${want}) = ${job / (per * want)} ${lab.who}.`,
       s4: `You checked it: ${job / (per * want)} × ${per} × ${want} = ${job} ${lab.unit}.`,
     }),
   };

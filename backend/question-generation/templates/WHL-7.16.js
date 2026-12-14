@@ -73,8 +73,8 @@ function eachPart(xs, extra = {}) {
     prompt: extra.prompt || `Write how many of the ${fmt(xs[0])} go into each group.`,
     answer: rat(A), check: rat(xs[0] / gcdByList(xs)),
     why: {
-      [S(3)]: `The groups are as big as the GCD allows: ${fmt(g)} groups.`,
-      [S(4)]: `${fmt(xs[0])} ÷ ${fmt(g)} = ${fmt(A)}, so each group gets ${fmt(A)} (and ${fmt(xs[1])} ÷ ${fmt(g)} = ${fmt(xs[1] / g)} of the other). ✓`,
+      [S(3)]: `The biggest number that divides ${fmt(xs[0])} and ${fmt(xs[1])} is ${fmt(g)}, so make ${fmt(g)} groups.`,
+      [S(4)]: `The biggest number that divides both is ${fmt(g)}. ${fmt(xs[0])} ÷ ${fmt(g)} = ${fmt(A)} in each group. ✓`,
     },
     distractors: take(rat(A), [dB(4, g), dB(2, product(xs)), dB(5, xs[0] + xs[1])]),
   };
@@ -89,7 +89,7 @@ function sharePart(xs, extra = {}) {
     answer: rat(A), check: rat(lcmPlain(xs) / xs[0]),
     why: {
       [S(3)]: `The LCM of ${pickList(xs)} is ${fmt(l)}.`,
-      [S(4)]: `${fmt(l)} ÷ ${fmt(xs[0])} = ${fmt(A)}, and the other one fits ${fmt(l / xs[1])} times. ✓`,
+      [S(4)]: `The LCM of ${pickList(xs)} is ${fmt(l)}, and ${fmt(l)} ÷ ${fmt(xs[0])} = ${fmt(A)}. ✓`,
     },
     distractors: take(rat(A), [dB(4, l), dB(1, gcdByPrimes(xs)), dB(5, xs[0] + xs[1])]),
   };
@@ -103,7 +103,7 @@ function piecesPart(xs, extra = {}) {
     prompt: extra.prompt || `Write how many pieces of ${fmt(g)} come out of ${pickList(xs)}.`,
     answer: rat(A), check: rat((xs[0] + xs[1]) / gcdByList(xs)),
     why: {
-      [S(3)]: `The longest piece both lengths allow is the GCD, ${fmt(g)}.`,
+      [S(3)]: `The longest piece that fits both lengths exactly is ${fmt(g)}, their GCD.`,
       [S(4)]: `${fmt(xs[0])} ÷ ${fmt(g)} = ${fmt(xs[0] / g)} pieces and ${fmt(xs[1])} ÷ ${fmt(g)} = ${fmt(xs[1] / g)} pieces, so ${A} pieces altogether. ✓`,
     },
     distractors: take(rat(A), [dB(4, g), dB(2, product(xs)), dB(1, lcmByPrimes(xs)), dB(5, xs[0] + xs[1])]),
@@ -120,7 +120,7 @@ function primeFormPart(n, extra = {}) {
     prompt: extra.prompt || `Write ${fmt(n)} as a product of prime factors, in index form.`,
     answer: primes(f), check: primes(factoriseSieve(n)),
     why: {
-      [S(3)]: `Try the primes in turn: ${timesTxt(ps)} all divide it.`,
+      [S(3)]: `Try the primes in turn: ${fmt(n)} divides by ${ps.join(', ')}.`,
       [S(4)]: `${indexTxt(f)} = ${fmt(n)}, so ${indexTxt(f)} is the factorisation. ✓`,
     },
     distractors: take(primes(f), [pp(3, lost), pp(2, { [n]: 1 }), pp(1, Object.fromEntries(ps.filter((p) => p !== last).map((p) => [p, 1])))]),

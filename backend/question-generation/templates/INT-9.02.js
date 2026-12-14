@@ -24,7 +24,7 @@ const slip = (xs) => { // times-table slip: first size multiplied one time too m
 };
 const bracket = (x) => (x < 0 ? `(${x})` : `${x}`);
 // Number-filled why lines for s1 (multiply the sizes) and s2 (decide the sign), from the question's own numbers.
-const sizeWhy = (xs) => `You multiplied the sizes: ${xs.map(abs).join(' x ')} = ${xs.reduce((s, x) => s * abs(x), 1)}.`;
+const sizeWhy = (xs) => `Multiply without the signs first: ${xs.map(abs).join(' x ')} = ${xs.reduce((s, x) => s * abs(x), 1)}.`;
 const signWhy = (xs) => (xs.filter((x) => x < 0).length % 2 ? 'The signs were different, so the answer is negative.' : 'The signs were the same, so the answer is positive.');
 const intWhy = (xs, withSign = true) => {
   const w = { [`${N}/s1`]: sizeWhy(xs) };

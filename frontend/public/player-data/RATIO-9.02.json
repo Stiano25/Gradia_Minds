@@ -58,7 +58,7 @@
     }
   },
   "youDoCheck": {
-    "prompt": "\"5 workers dig 300 m of trench in 4 days. How many days do 8 workers need to dig 960 m?\"",
+    "prompt": "5 workers dig 300 m of trench in 4 days. How many days do 8 workers need to dig 960 m?",
     "answer": "8",
     "accepted": [
       "8",
@@ -102,29 +102,36 @@
   },
   "weDo": [
     {
-      "prompt": "\"4 workers weed a farm in 6 days. How many days do 3 workers need?\"",
+      "prompt": "4 workers weed a farm in 6 days. How many days do 3 workers need?",
       "stepId": "RATIO-9.02/s1",
       "answer": "8 days",
       "accepted": [
-        "8adsy",
+        "8",
+        "8.0",
+        "+8",
+        "8.00",
         "8 days"
       ]
     },
     {
-      "prompt": "\"2 pumps lift 400 litres in 5 hours. How many litres do 5 pumps lift in 4 hours?\"",
+      "prompt": "2 pumps lift 400 litres in 5 hours. How many litres do 5 pumps lift in 4 hours?",
       "stepId": "RATIO-9.02/s1",
       "answer": "800 litres",
       "accepted": [
-        "800eilrst",
+        "800",
+        "800.0",
+        "+800",
+        "800.00",
         "800 litres"
       ]
     },
     {
-      "prompt": "\"10 workers finish a job in 12 days. After 4 days, 5 more workers join. How many more days to finish?\"",
+      "prompt": "10 workers finish a job in 12 days. After 4 days, 5 more workers join. How many more days to finish?",
       "stepId": "RATIO-9.02/s3",
       "answer": "5 1/3 days",
       "accepted": [
-        "17adsy",
+        "5 1/3",
+        "16/3",
         "5 1/3 days"
       ]
     }
@@ -190,9 +197,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 660 ÷ (2 × 6) = 55 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 55 = 165 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 990 ÷ 165 = 6 hours.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 6 × 55 = 990 litres."
+          "RATIO-9.02/s2": "One does 660 ÷ (2 × 6) = 55, so 3 do 3 × 55 = 165 an hour.",
+          "RATIO-9.02/s3": "One does 660 ÷ (2 × 6) = 55. Then 990 ÷ (3 × 55) = 6 hours.",
+          "RATIO-9.02/s4": "One does 660 ÷ (2 × 6) = 55. Check: 3 × 6 × 55 = 990."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -243,9 +250,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 144 ÷ (2 × 4) = 18 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 18 = 90 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 630 ÷ 90 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 7 × 18 = 630 m²."
+          "RATIO-9.02/s2": "One does 144 ÷ (2 × 4) = 18, so 5 do 5 × 18 = 90 a day.",
+          "RATIO-9.02/s3": "One does 144 ÷ (2 × 4) = 18. Then 630 ÷ (5 × 18) = 7 days.",
+          "RATIO-9.02/s4": "One does 144 ÷ (2 × 4) = 18. Check: 5 × 7 × 18 = 630."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -296,9 +303,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 135 ÷ (3 × 3) = 15 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 15 = 60 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 300 ÷ 60 = 5 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 5 × 15 = 300 m²."
+          "RATIO-9.02/s2": "One does 135 ÷ (3 × 3) = 15, so 4 do 4 × 15 = 60 a day.",
+          "RATIO-9.02/s3": "One does 135 ÷ (3 × 3) = 15. Then 300 ÷ (4 × 15) = 5 days.",
+          "RATIO-9.02/s4": "One does 135 ÷ (3 × 3) = 15. Check: 4 × 5 × 15 = 300."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -349,9 +356,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 48 ÷ (2 × 2) = 12 m of pipe.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 12 = 36 m of pipe a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 108 ÷ 36 = 3 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 3 × 12 = 108 m of pipe."
+          "RATIO-9.02/s2": "One does 48 ÷ (2 × 2) = 12, so 3 do 3 × 12 = 36 a day.",
+          "RATIO-9.02/s3": "One does 48 ÷ (2 × 2) = 12. Then 108 ÷ (3 × 12) = 3 days.",
+          "RATIO-9.02/s4": "One does 48 ÷ (2 × 2) = 12. Check: 3 × 3 × 12 = 108."
         },
         "templateId": "RATIO-9.02/t-easy-pipe",
         "numbers": [
@@ -402,9 +409,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 162 ÷ (3 × 3) = 18 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 18 = 72 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 360 ÷ 72 = 5 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 5 × 18 = 360 m²."
+          "RATIO-9.02/s2": "One does 162 ÷ (3 × 3) = 18, so 4 do 4 × 18 = 72 a day.",
+          "RATIO-9.02/s3": "One does 162 ÷ (3 × 3) = 18. Then 360 ÷ (4 × 18) = 5 days.",
+          "RATIO-9.02/s4": "One does 162 ÷ (3 × 3) = 18. Check: 4 × 5 × 18 = 360."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -455,9 +462,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 352 ÷ (4 × 4) = 22 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 22 = 44 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 88 ÷ 44 = 2 hours.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 2 × 22 = 88 litres."
+          "RATIO-9.02/s2": "One does 352 ÷ (4 × 4) = 22, so 2 do 2 × 22 = 44 an hour.",
+          "RATIO-9.02/s3": "One does 352 ÷ (4 × 4) = 22. Then 88 ÷ (2 × 22) = 2 hours.",
+          "RATIO-9.02/s4": "One does 352 ÷ (4 × 4) = 22. Check: 2 × 2 × 22 = 88."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -508,9 +515,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 360 ÷ (5 × 4) = 18 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 18 = 54 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 324 ÷ 54 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 6 × 18 = 324 m²."
+          "RATIO-9.02/s2": "One does 360 ÷ (5 × 4) = 18, so 3 do 3 × 18 = 54 a day.",
+          "RATIO-9.02/s3": "One does 360 ÷ (5 × 4) = 18. Then 324 ÷ (3 × 18) = 6 days.",
+          "RATIO-9.02/s4": "One does 360 ÷ (5 × 4) = 18. Check: 3 × 6 × 18 = 324."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -561,9 +568,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 72 ÷ (3 × 2) = 12 m of pipe.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 12 = 24 m of pipe a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 96 ÷ 24 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 4 × 12 = 96 m of pipe."
+          "RATIO-9.02/s2": "One does 72 ÷ (3 × 2) = 12, so 2 do 2 × 12 = 24 a day.",
+          "RATIO-9.02/s3": "One does 72 ÷ (3 × 2) = 12. Then 96 ÷ (2 × 12) = 4 days.",
+          "RATIO-9.02/s4": "One does 72 ÷ (3 × 2) = 12. Check: 2 × 4 × 12 = 96."
         },
         "templateId": "RATIO-9.02/t-easy-pipe",
         "numbers": [
@@ -614,9 +621,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 128 ÷ (2 × 4) = 16 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 16 = 64 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 256 ÷ 64 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 4 × 16 = 256 m²."
+          "RATIO-9.02/s2": "One does 128 ÷ (2 × 4) = 16, so 4 do 4 × 16 = 64 a day.",
+          "RATIO-9.02/s3": "One does 128 ÷ (2 × 4) = 16. Then 256 ÷ (4 × 16) = 4 days.",
+          "RATIO-9.02/s4": "One does 128 ÷ (2 × 4) = 16. Check: 4 × 4 × 16 = 256."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -667,9 +674,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 120 ÷ (4 × 3) = 10 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 10 = 20 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 60 ÷ 20 = 3 days.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 3 × 10 = 60 m²."
+          "RATIO-9.02/s2": "One does 120 ÷ (4 × 3) = 10, so 2 do 2 × 10 = 20 a day.",
+          "RATIO-9.02/s3": "One does 120 ÷ (4 × 3) = 10. Then 60 ÷ (2 × 10) = 3 days.",
+          "RATIO-9.02/s4": "One does 120 ÷ (4 × 3) = 10. Check: 2 × 3 × 10 = 60."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -720,9 +727,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 300 ÷ (5 × 5) = 12 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 12 = 24 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 144 ÷ 24 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 6 × 12 = 144 m²."
+          "RATIO-9.02/s2": "One does 300 ÷ (5 × 5) = 12, so 2 do 2 × 12 = 24 a day.",
+          "RATIO-9.02/s3": "One does 300 ÷ (5 × 5) = 12. Then 144 ÷ (2 × 12) = 6 days.",
+          "RATIO-9.02/s4": "One does 300 ÷ (5 × 5) = 12. Check: 2 × 6 × 12 = 144."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -773,9 +780,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 72 ÷ (2 × 3) = 12 m of pipe.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 12 = 48 m of pipe a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 192 ÷ 48 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 4 × 12 = 192 m of pipe."
+          "RATIO-9.02/s2": "One does 72 ÷ (2 × 3) = 12, so 4 do 4 × 12 = 48 a day.",
+          "RATIO-9.02/s3": "One does 72 ÷ (2 × 3) = 12. Then 192 ÷ (4 × 12) = 4 days.",
+          "RATIO-9.02/s4": "One does 72 ÷ (2 × 3) = 12. Check: 4 × 4 × 12 = 192."
         },
         "templateId": "RATIO-9.02/t-easy-pipe",
         "numbers": [
@@ -826,9 +833,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 360 ÷ (2 × 4) = 45 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 45 = 135 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 540 ÷ 135 = 4 hours.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 4 × 45 = 540 litres."
+          "RATIO-9.02/s2": "One does 360 ÷ (2 × 4) = 45, so 3 do 3 × 45 = 135 an hour.",
+          "RATIO-9.02/s3": "One does 360 ÷ (2 × 4) = 45. Then 540 ÷ (3 × 45) = 4 hours.",
+          "RATIO-9.02/s4": "One does 360 ÷ (2 × 4) = 45. Check: 3 × 4 × 45 = 540."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -879,9 +886,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 350 ÷ (5 × 5) = 14 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 14 = 84 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 588 ÷ 84 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 6 × 7 × 14 = 588 trees."
+          "RATIO-9.02/s2": "One does 350 ÷ (5 × 5) = 14, so 6 do 6 × 14 = 84 a day.",
+          "RATIO-9.02/s3": "One does 350 ÷ (5 × 5) = 14. Then 588 ÷ (6 × 14) = 7 days.",
+          "RATIO-9.02/s4": "One does 350 ÷ (5 × 5) = 14. Check: 6 × 7 × 14 = 588."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -932,9 +939,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 180 ÷ (4 × 3) = 15 m of pipe.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 15 = 45 m of pipe a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 90 ÷ 45 = 2 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 2 × 15 = 90 m of pipe."
+          "RATIO-9.02/s2": "One does 180 ÷ (4 × 3) = 15, so 3 do 3 × 15 = 45 a day.",
+          "RATIO-9.02/s3": "One does 180 ÷ (4 × 3) = 15. Then 90 ÷ (3 × 15) = 2 days.",
+          "RATIO-9.02/s4": "One does 180 ÷ (4 × 3) = 15. Check: 3 × 2 × 15 = 90."
         },
         "templateId": "RATIO-9.02/t-easy-pipe",
         "numbers": [
@@ -985,9 +992,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 648 ÷ (3 × 6) = 36 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 36 = 72 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 144 ÷ 72 = 2 hours.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 2 × 36 = 144 litres."
+          "RATIO-9.02/s2": "One does 648 ÷ (3 × 6) = 36, so 2 do 2 × 36 = 72 an hour.",
+          "RATIO-9.02/s3": "One does 648 ÷ (3 × 6) = 36. Then 144 ÷ (2 × 36) = 2 hours.",
+          "RATIO-9.02/s4": "One does 648 ÷ (3 × 6) = 36. Check: 2 × 2 × 36 = 144."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -1038,9 +1045,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 132 ÷ (3 × 4) = 11 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 11 = 55 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 440 ÷ 55 = 8 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 8 × 11 = 440 trees."
+          "RATIO-9.02/s2": "One does 132 ÷ (3 × 4) = 11, so 5 do 5 × 11 = 55 a day.",
+          "RATIO-9.02/s3": "One does 132 ÷ (3 × 4) = 11. Then 440 ÷ (5 × 11) = 8 days.",
+          "RATIO-9.02/s4": "One does 132 ÷ (3 × 4) = 11. Check: 5 × 8 × 11 = 440."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -1091,9 +1098,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 104 ÷ (2 × 4) = 13 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 13 = 39 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 273 ÷ 39 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 7 × 13 = 273 m²."
+          "RATIO-9.02/s2": "One does 104 ÷ (2 × 4) = 13, so 3 do 3 × 13 = 39 a day.",
+          "RATIO-9.02/s3": "One does 104 ÷ (2 × 4) = 13. Then 273 ÷ (3 × 13) = 7 days.",
+          "RATIO-9.02/s4": "One does 104 ÷ (2 × 4) = 13. Check: 3 × 7 × 13 = 273."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -1144,9 +1151,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 552 ÷ (4 × 6) = 23 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 23 = 69 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 207 ÷ 69 = 3 hours.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 3 × 23 = 207 litres."
+          "RATIO-9.02/s2": "One does 552 ÷ (4 × 6) = 23, so 3 do 3 × 23 = 69 an hour.",
+          "RATIO-9.02/s3": "One does 552 ÷ (4 × 6) = 23. Then 207 ÷ (3 × 23) = 3 hours.",
+          "RATIO-9.02/s4": "One does 552 ÷ (4 × 6) = 23. Check: 3 × 3 × 23 = 207."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -1197,9 +1204,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 150 ÷ (5 × 3) = 10 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 10 = 30 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 120 ÷ 30 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 4 × 10 = 120 trees."
+          "RATIO-9.02/s2": "One does 150 ÷ (5 × 3) = 10, so 3 do 3 × 10 = 30 a day.",
+          "RATIO-9.02/s3": "One does 150 ÷ (5 × 3) = 10. Then 120 ÷ (3 × 10) = 4 days.",
+          "RATIO-9.02/s4": "One does 150 ÷ (5 × 3) = 10. Check: 3 × 4 × 10 = 120."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -1250,9 +1257,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 180 ÷ (6 × 6) = 5 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 5 = 20 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 160 ÷ 20 = 8 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 8 × 5 = 160 trees."
+          "RATIO-9.02/s2": "One does 180 ÷ (6 × 6) = 5, so 4 do 4 × 5 = 20 a day.",
+          "RATIO-9.02/s3": "One does 180 ÷ (6 × 6) = 5. Then 160 ÷ (4 × 5) = 8 days.",
+          "RATIO-9.02/s4": "One does 180 ÷ (6 × 6) = 5. Check: 4 × 8 × 5 = 160."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -1303,9 +1310,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 285 ÷ (5 × 3) = 19 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 19 = 76 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 608 ÷ 76 = 8 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 8 × 19 = 608 trees."
+          "RATIO-9.02/s2": "One does 285 ÷ (5 × 3) = 19, so 4 do 4 × 19 = 76 a day.",
+          "RATIO-9.02/s3": "One does 285 ÷ (5 × 3) = 19. Then 608 ÷ (4 × 19) = 8 days.",
+          "RATIO-9.02/s4": "One does 285 ÷ (5 × 3) = 19. Check: 4 × 8 × 19 = 608."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -1356,9 +1363,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 240 ÷ (6 × 4) = 10 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 10 = 50 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 250 ÷ 50 = 5 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 5 × 10 = 250 trees."
+          "RATIO-9.02/s2": "One does 240 ÷ (6 × 4) = 10, so 5 do 5 × 10 = 50 a day.",
+          "RATIO-9.02/s3": "One does 240 ÷ (6 × 4) = 10. Then 250 ÷ (5 × 10) = 5 days.",
+          "RATIO-9.02/s4": "One does 240 ÷ (6 × 4) = 10. Check: 5 × 5 × 10 = 250."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -1409,9 +1416,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 80 ÷ (4 × 2) = 10 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 10 = 30 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 60 ÷ 30 = 2 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 2 × 10 = 60 m²."
+          "RATIO-9.02/s2": "One does 80 ÷ (4 × 2) = 10, so 3 do 3 × 10 = 30 a day.",
+          "RATIO-9.02/s3": "One does 80 ÷ (4 × 2) = 10. Then 60 ÷ (3 × 10) = 2 days.",
+          "RATIO-9.02/s4": "One does 80 ÷ (4 × 2) = 10. Check: 3 × 2 × 10 = 60."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -1462,9 +1469,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 96 ÷ (3 × 4) = 8 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 8 = 48 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 192 ÷ 48 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 6 × 4 × 8 = 192 trees."
+          "RATIO-9.02/s2": "One does 96 ÷ (3 × 4) = 8, so 6 do 6 × 8 = 48 a day.",
+          "RATIO-9.02/s3": "One does 96 ÷ (3 × 4) = 8. Then 192 ÷ (6 × 8) = 4 days.",
+          "RATIO-9.02/s4": "One does 96 ÷ (3 × 4) = 8. Check: 6 × 4 × 8 = 192."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -1515,9 +1522,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 300 ÷ (5 × 4) = 15 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 15 = 45 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 90 ÷ 45 = 2 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 2 × 15 = 90 trees."
+          "RATIO-9.02/s2": "One does 300 ÷ (5 × 4) = 15, so 3 do 3 × 15 = 45 a day.",
+          "RATIO-9.02/s3": "One does 300 ÷ (5 × 4) = 15. Then 90 ÷ (3 × 15) = 2 days.",
+          "RATIO-9.02/s4": "One does 300 ÷ (5 × 4) = 15. Check: 3 × 2 × 15 = 90."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -1568,9 +1575,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 64 ÷ (4 × 2) = 8 m of pipe.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 8 = 16 m of pipe a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 96 ÷ 16 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 6 × 8 = 96 m of pipe."
+          "RATIO-9.02/s2": "One does 64 ÷ (4 × 2) = 8, so 2 do 2 × 8 = 16 a day.",
+          "RATIO-9.02/s3": "One does 64 ÷ (4 × 2) = 8. Then 96 ÷ (2 × 8) = 6 days.",
+          "RATIO-9.02/s4": "One does 64 ÷ (4 × 2) = 8. Check: 2 × 6 × 8 = 96."
         },
         "templateId": "RATIO-9.02/t-easy-pipe",
         "numbers": [
@@ -1621,9 +1628,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 195 ÷ (5 × 3) = 13 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 13 = 26 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 182 ÷ 26 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 7 × 13 = 182 m²."
+          "RATIO-9.02/s2": "One does 195 ÷ (5 × 3) = 13, so 2 do 2 × 13 = 26 a day.",
+          "RATIO-9.02/s3": "One does 195 ÷ (5 × 3) = 13. Then 182 ÷ (2 × 13) = 7 days.",
+          "RATIO-9.02/s4": "One does 195 ÷ (5 × 3) = 13. Check: 2 × 7 × 13 = 182."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -1674,9 +1681,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 325 ÷ (5 × 5) = 13 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 13 = 78 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 312 ÷ 78 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 6 × 4 × 13 = 312 trees."
+          "RATIO-9.02/s2": "One does 325 ÷ (5 × 5) = 13, so 6 do 6 × 13 = 78 a day.",
+          "RATIO-9.02/s3": "One does 325 ÷ (5 × 5) = 13. Then 312 ÷ (6 × 13) = 4 days.",
+          "RATIO-9.02/s4": "One does 325 ÷ (5 × 5) = 13. Check: 6 × 4 × 13 = 312."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -1727,9 +1734,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 360 ÷ (4 × 3) = 30 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 30 = 60 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 180 ÷ 60 = 3 hours.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 3 × 30 = 180 litres."
+          "RATIO-9.02/s2": "One does 360 ÷ (4 × 3) = 30, so 2 do 2 × 30 = 60 an hour.",
+          "RATIO-9.02/s3": "One does 360 ÷ (4 × 3) = 30. Then 180 ÷ (2 × 30) = 3 hours.",
+          "RATIO-9.02/s4": "One does 360 ÷ (4 × 3) = 30. Check: 2 × 3 × 30 = 180."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -1780,9 +1787,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 220 ÷ (4 × 5) = 11 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 11 = 33 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 66 ÷ 33 = 2 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 2 × 11 = 66 m²."
+          "RATIO-9.02/s2": "One does 220 ÷ (4 × 5) = 11, so 3 do 3 × 11 = 33 a day.",
+          "RATIO-9.02/s3": "One does 220 ÷ (4 × 5) = 11. Then 66 ÷ (3 × 11) = 2 days.",
+          "RATIO-9.02/s4": "One does 220 ÷ (4 × 5) = 11. Check: 3 × 2 × 11 = 66."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -1833,9 +1840,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 300 ÷ (5 × 3) = 20 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 20 = 40 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 240 ÷ 40 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 6 × 20 = 240 m²."
+          "RATIO-9.02/s2": "One does 300 ÷ (5 × 3) = 20, so 2 do 2 × 20 = 40 a day.",
+          "RATIO-9.02/s3": "One does 300 ÷ (5 × 3) = 20. Then 240 ÷ (2 × 20) = 6 days.",
+          "RATIO-9.02/s4": "One does 300 ÷ (5 × 3) = 20. Check: 2 × 6 × 20 = 240."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -1886,9 +1893,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 54 ÷ (3 × 2) = 9 m of pipe.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 9 = 18 m of pipe a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 108 ÷ 18 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 6 × 9 = 108 m of pipe."
+          "RATIO-9.02/s2": "One does 54 ÷ (3 × 2) = 9, so 2 do 2 × 9 = 18 a day.",
+          "RATIO-9.02/s3": "One does 54 ÷ (3 × 2) = 9. Then 108 ÷ (2 × 9) = 6 days.",
+          "RATIO-9.02/s4": "One does 54 ÷ (3 × 2) = 9. Check: 2 × 6 × 9 = 108."
         },
         "templateId": "RATIO-9.02/t-easy-pipe",
         "numbers": [
@@ -1939,9 +1946,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 240 ÷ (4 × 3) = 20 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 20 = 60 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 300 ÷ 60 = 5 hours.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 5 × 20 = 300 litres."
+          "RATIO-9.02/s2": "One does 240 ÷ (4 × 3) = 20, so 3 do 3 × 20 = 60 an hour.",
+          "RATIO-9.02/s3": "One does 240 ÷ (4 × 3) = 20. Then 300 ÷ (3 × 20) = 5 hours.",
+          "RATIO-9.02/s4": "One does 240 ÷ (4 × 3) = 20. Check: 3 × 5 × 20 = 300."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -1992,9 +1999,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 275 ÷ (5 × 5) = 11 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 11 = 44 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 352 ÷ 44 = 8 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 8 × 11 = 352 trees."
+          "RATIO-9.02/s2": "One does 275 ÷ (5 × 5) = 11, so 4 do 4 × 11 = 44 a day.",
+          "RATIO-9.02/s3": "One does 275 ÷ (5 × 5) = 11. Then 352 ÷ (4 × 11) = 8 days.",
+          "RATIO-9.02/s4": "One does 275 ÷ (5 × 5) = 11. Check: 4 × 8 × 11 = 352."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -2045,9 +2052,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 54 ÷ (3 × 3) = 6 m of pipe.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 6 = 24 m of pipe a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 144 ÷ 24 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 6 × 6 = 144 m of pipe."
+          "RATIO-9.02/s2": "One does 54 ÷ (3 × 3) = 6, so 4 do 4 × 6 = 24 a day.",
+          "RATIO-9.02/s3": "One does 54 ÷ (3 × 3) = 6. Then 144 ÷ (4 × 6) = 6 days.",
+          "RATIO-9.02/s4": "One does 54 ÷ (3 × 3) = 6. Check: 4 × 6 × 6 = 144."
         },
         "templateId": "RATIO-9.02/t-easy-pipe",
         "numbers": [
@@ -2098,9 +2105,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 342 ÷ (3 × 6) = 19 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 19 = 95 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 285 ÷ 95 = 3 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 3 × 19 = 285 trees."
+          "RATIO-9.02/s2": "One does 342 ÷ (3 × 6) = 19, so 5 do 5 × 19 = 95 a day.",
+          "RATIO-9.02/s3": "One does 342 ÷ (3 × 6) = 19. Then 285 ÷ (5 × 19) = 3 days.",
+          "RATIO-9.02/s4": "One does 342 ÷ (3 × 6) = 19. Check: 5 × 3 × 19 = 285."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -2151,9 +2158,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 48 ÷ (2 × 2) = 12 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 12 = 48 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 240 ÷ 48 = 5 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 5 × 12 = 240 m²."
+          "RATIO-9.02/s2": "One does 48 ÷ (2 × 2) = 12, so 4 do 4 × 12 = 48 a day.",
+          "RATIO-9.02/s3": "One does 48 ÷ (2 × 2) = 12. Then 240 ÷ (4 × 12) = 5 days.",
+          "RATIO-9.02/s4": "One does 48 ÷ (2 × 2) = 12. Check: 4 × 5 × 12 = 240."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -2204,9 +2211,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 72 ÷ (3 × 2) = 12 m of pipe.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 12 = 24 m of pipe a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 48 ÷ 24 = 2 days.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 2 × 12 = 48 m of pipe."
+          "RATIO-9.02/s2": "One does 72 ÷ (3 × 2) = 12, so 2 do 2 × 12 = 24 a day.",
+          "RATIO-9.02/s3": "One does 72 ÷ (3 × 2) = 12. Then 48 ÷ (2 × 12) = 2 days.",
+          "RATIO-9.02/s4": "One does 72 ÷ (3 × 2) = 12. Check: 2 × 2 × 12 = 48."
         },
         "templateId": "RATIO-9.02/t-easy-pipe",
         "numbers": [
@@ -2257,9 +2264,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 576 ÷ (3 × 4) = 48 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 48 = 192 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 960 ÷ 192 = 5 hours.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 5 × 48 = 960 litres."
+          "RATIO-9.02/s2": "One does 576 ÷ (3 × 4) = 48, so 4 do 4 × 48 = 192 an hour.",
+          "RATIO-9.02/s3": "One does 576 ÷ (3 × 4) = 48. Then 960 ÷ (4 × 48) = 5 hours.",
+          "RATIO-9.02/s4": "One does 576 ÷ (3 × 4) = 48. Check: 4 × 5 × 48 = 960."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -2310,9 +2317,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 54 ÷ (2 × 3) = 9 m of pipe.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 9 = 36 m of pipe a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 180 ÷ 36 = 5 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 5 × 9 = 180 m of pipe."
+          "RATIO-9.02/s2": "One does 54 ÷ (2 × 3) = 9, so 4 do 4 × 9 = 36 a day.",
+          "RATIO-9.02/s3": "One does 54 ÷ (2 × 3) = 9. Then 180 ÷ (4 × 9) = 5 days.",
+          "RATIO-9.02/s4": "One does 54 ÷ (2 × 3) = 9. Check: 4 × 5 × 9 = 180."
         },
         "templateId": "RATIO-9.02/t-easy-pipe",
         "numbers": [
@@ -2363,9 +2370,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 240 ÷ (4 × 6) = 10 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 10 = 50 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 350 ÷ 50 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 7 × 10 = 350 trees."
+          "RATIO-9.02/s2": "One does 240 ÷ (4 × 6) = 10, so 5 do 5 × 10 = 50 a day.",
+          "RATIO-9.02/s3": "One does 240 ÷ (4 × 6) = 10. Then 350 ÷ (5 × 10) = 7 days.",
+          "RATIO-9.02/s4": "One does 240 ÷ (4 × 6) = 10. Check: 5 × 7 × 10 = 350."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -2416,9 +2423,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 200 ÷ (5 × 5) = 8 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 8 = 24 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 48 ÷ 24 = 2 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 2 × 8 = 48 m²."
+          "RATIO-9.02/s2": "One does 200 ÷ (5 × 5) = 8, so 3 do 3 × 8 = 24 a day.",
+          "RATIO-9.02/s3": "One does 200 ÷ (5 × 5) = 8. Then 48 ÷ (3 × 8) = 2 days.",
+          "RATIO-9.02/s4": "One does 200 ÷ (5 × 5) = 8. Check: 3 × 2 × 8 = 48."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -2469,9 +2476,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 136 ÷ (2 × 4) = 17 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 17 = 85 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 425 ÷ 85 = 5 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 5 × 17 = 425 m²."
+          "RATIO-9.02/s2": "One does 136 ÷ (2 × 4) = 17, so 5 do 5 × 17 = 85 a day.",
+          "RATIO-9.02/s3": "One does 136 ÷ (2 × 4) = 17. Then 425 ÷ (5 × 17) = 5 days.",
+          "RATIO-9.02/s4": "One does 136 ÷ (2 × 4) = 17. Check: 5 × 5 × 17 = 425."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -2522,9 +2529,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 456 ÷ (2 × 6) = 38 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 38 = 114 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 342 ÷ 114 = 3 hours.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 3 × 38 = 342 litres."
+          "RATIO-9.02/s2": "One does 456 ÷ (2 × 6) = 38, so 3 do 3 × 38 = 114 an hour.",
+          "RATIO-9.02/s3": "One does 456 ÷ (2 × 6) = 38. Then 342 ÷ (3 × 38) = 3 hours.",
+          "RATIO-9.02/s4": "One does 456 ÷ (2 × 6) = 38. Check: 3 × 3 × 38 = 342."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -2575,9 +2582,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 390 ÷ (6 × 5) = 13 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 13 = 65 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 195 ÷ 65 = 3 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 3 × 13 = 195 trees."
+          "RATIO-9.02/s2": "One does 390 ÷ (6 × 5) = 13, so 5 do 5 × 13 = 65 a day.",
+          "RATIO-9.02/s3": "One does 390 ÷ (6 × 5) = 13. Then 195 ÷ (5 × 13) = 3 days.",
+          "RATIO-9.02/s4": "One does 390 ÷ (6 × 5) = 13. Check: 5 × 3 × 13 = 195."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -2628,9 +2635,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 340 ÷ (2 × 5) = 34 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 34 = 136 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 272 ÷ 136 = 2 hours.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 2 × 34 = 272 litres."
+          "RATIO-9.02/s2": "One does 340 ÷ (2 × 5) = 34, so 4 do 4 × 34 = 136 an hour.",
+          "RATIO-9.02/s3": "One does 340 ÷ (2 × 5) = 34. Then 272 ÷ (4 × 34) = 2 hours.",
+          "RATIO-9.02/s4": "One does 340 ÷ (2 × 5) = 34. Check: 4 × 2 × 34 = 272."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -2681,9 +2688,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 432 ÷ (3 × 4) = 36 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 36 = 72 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 216 ÷ 72 = 3 hours.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 3 × 36 = 216 litres."
+          "RATIO-9.02/s2": "One does 432 ÷ (3 × 4) = 36, so 2 do 2 × 36 = 72 an hour.",
+          "RATIO-9.02/s3": "One does 432 ÷ (3 × 4) = 36. Then 216 ÷ (2 × 36) = 3 hours.",
+          "RATIO-9.02/s4": "One does 432 ÷ (3 × 4) = 36. Check: 2 × 3 × 36 = 216."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -2734,9 +2741,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 576 ÷ (4 × 6) = 24 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 24 = 48 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 288 ÷ 48 = 6 hours.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 6 × 24 = 288 litres."
+          "RATIO-9.02/s2": "One does 576 ÷ (4 × 6) = 24, so 2 do 2 × 24 = 48 an hour.",
+          "RATIO-9.02/s3": "One does 576 ÷ (4 × 6) = 24. Then 288 ÷ (2 × 24) = 6 hours.",
+          "RATIO-9.02/s4": "One does 576 ÷ (4 × 6) = 24. Check: 2 × 6 × 24 = 288."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -2787,9 +2794,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 324 ÷ (2 × 6) = 27 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 27 = 108 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 540 ÷ 108 = 5 hours.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 5 × 27 = 540 litres."
+          "RATIO-9.02/s2": "One does 324 ÷ (2 × 6) = 27, so 4 do 4 × 27 = 108 an hour.",
+          "RATIO-9.02/s3": "One does 324 ÷ (2 × 6) = 27. Then 540 ÷ (4 × 27) = 5 hours.",
+          "RATIO-9.02/s4": "One does 324 ÷ (2 × 6) = 27. Check: 4 × 5 × 27 = 540."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -2840,9 +2847,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 120 ÷ (3 × 2) = 20 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 20 = 100 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 700 ÷ 100 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 7 × 20 = 700 m²."
+          "RATIO-9.02/s2": "One does 120 ÷ (3 × 2) = 20, so 5 do 5 × 20 = 100 a day.",
+          "RATIO-9.02/s3": "One does 120 ÷ (3 × 2) = 20. Then 700 ÷ (5 × 20) = 7 days.",
+          "RATIO-9.02/s4": "One does 120 ÷ (3 × 2) = 20. Check: 5 × 7 × 20 = 700."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -2893,9 +2900,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 108 ÷ (4 × 3) = 9 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 9 = 45 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 270 ÷ 45 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 6 × 9 = 270 trees."
+          "RATIO-9.02/s2": "One does 108 ÷ (4 × 3) = 9, so 5 do 5 × 9 = 45 a day.",
+          "RATIO-9.02/s3": "One does 108 ÷ (4 × 3) = 9. Then 270 ÷ (5 × 9) = 6 days.",
+          "RATIO-9.02/s4": "One does 108 ÷ (4 × 3) = 9. Check: 5 × 6 × 9 = 270."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -2946,9 +2953,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 972 ÷ (3 × 6) = 54 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 54 = 216 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 1296 ÷ 216 = 6 hours.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 6 × 54 = 1296 litres."
+          "RATIO-9.02/s2": "One does 972 ÷ (3 × 6) = 54, so 4 do 4 × 54 = 216 an hour.",
+          "RATIO-9.02/s3": "One does 972 ÷ (3 × 6) = 54. Then 1296 ÷ (4 × 54) = 6 hours.",
+          "RATIO-9.02/s4": "One does 972 ÷ (3 × 6) = 54. Check: 4 × 6 × 54 = 1296."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -2999,9 +3006,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 400 ÷ (5 × 4) = 20 m².",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 20 = 60 m² a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 240 ÷ 60 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 4 × 20 = 240 m²."
+          "RATIO-9.02/s2": "One does 400 ÷ (5 × 4) = 20, so 3 do 3 × 20 = 60 a day.",
+          "RATIO-9.02/s3": "One does 400 ÷ (5 × 4) = 20. Then 240 ÷ (3 × 20) = 4 days.",
+          "RATIO-9.02/s4": "One does 400 ÷ (5 × 4) = 20. Check: 3 × 4 × 20 = 240."
         },
         "templateId": "RATIO-9.02/t-easy-weeding",
         "numbers": [
@@ -3052,9 +3059,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 432 ÷ (6 × 6) = 12 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 12 = 36 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 252 ÷ 36 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 7 × 12 = 252 trees."
+          "RATIO-9.02/s2": "One does 432 ÷ (6 × 6) = 12, so 3 do 3 × 12 = 36 a day.",
+          "RATIO-9.02/s3": "One does 432 ÷ (6 × 6) = 12. Then 252 ÷ (3 × 12) = 7 days.",
+          "RATIO-9.02/s4": "One does 432 ÷ (6 × 6) = 12. Check: 3 × 7 × 12 = 252."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -3105,9 +3112,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 592 ÷ (4 × 4) = 37 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 37 = 111 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 444 ÷ 111 = 4 hours.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 4 × 37 = 444 litres."
+          "RATIO-9.02/s2": "One does 592 ÷ (4 × 4) = 37, so 3 do 3 × 37 = 111 an hour.",
+          "RATIO-9.02/s3": "One does 592 ÷ (4 × 4) = 37. Then 444 ÷ (3 × 37) = 4 hours.",
+          "RATIO-9.02/s4": "One does 592 ÷ (4 × 4) = 37. Check: 3 × 4 × 37 = 444."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -3158,9 +3165,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 504 ÷ (4 × 3) = 42 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 42 = 126 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 252 ÷ 126 = 2 hours.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 2 × 42 = 252 litres."
+          "RATIO-9.02/s2": "One does 504 ÷ (4 × 3) = 42, so 3 do 3 × 42 = 126 an hour.",
+          "RATIO-9.02/s3": "One does 504 ÷ (4 × 3) = 42. Then 252 ÷ (3 × 42) = 2 hours.",
+          "RATIO-9.02/s4": "One does 504 ÷ (4 × 3) = 42. Check: 3 × 2 × 42 = 252."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -3211,9 +3218,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 216 ÷ (4 × 3) = 18 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 18 = 54 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 378 ÷ 54 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 7 × 18 = 378 trees."
+          "RATIO-9.02/s2": "One does 216 ÷ (4 × 3) = 18, so 3 do 3 × 18 = 54 a day.",
+          "RATIO-9.02/s3": "One does 216 ÷ (4 × 3) = 18. Then 378 ÷ (3 × 18) = 7 days.",
+          "RATIO-9.02/s4": "One does 216 ÷ (4 × 3) = 18. Check: 3 × 7 × 18 = 378."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -3264,9 +3271,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 264 ÷ (4 × 6) = 11 trees.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 11 = 55 trees a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 440 ÷ 55 = 8 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 8 × 11 = 440 trees."
+          "RATIO-9.02/s2": "One does 264 ÷ (4 × 6) = 11, so 5 do 5 × 11 = 55 a day.",
+          "RATIO-9.02/s3": "One does 264 ÷ (4 × 6) = 11. Then 440 ÷ (5 × 11) = 8 days.",
+          "RATIO-9.02/s4": "One does 264 ÷ (4 × 6) = 11. Check: 5 × 8 × 11 = 440."
         },
         "templateId": "RATIO-9.02/t-easy-trees",
         "numbers": [
@@ -3317,9 +3324,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one pump in one hour: 1040 ÷ (4 × 5) = 52 litres.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 52 = 104 litres an hour.",
-          "RATIO-9.02/s3": "You divided the job by that: 416 ÷ 104 = 4 hours.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 4 × 52 = 416 litres."
+          "RATIO-9.02/s2": "One does 1040 ÷ (4 × 5) = 52, so 2 do 2 × 52 = 104 an hour.",
+          "RATIO-9.02/s3": "One does 1040 ÷ (4 × 5) = 52. Then 416 ÷ (2 × 52) = 4 hours.",
+          "RATIO-9.02/s4": "One does 1040 ÷ (4 × 5) = 52. Check: 2 × 4 × 52 = 416."
         },
         "templateId": "RATIO-9.02/t-easy-pumps",
         "numbers": [
@@ -3372,9 +3379,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 828 ÷ (6 × 6) = 23 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 23 = 92 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 5 days: 92 × 5 = 460 books.",
-          "RATIO-9.02/s4": "You checked it back: 460 ÷ 5 ÷ 4 = 23 books."
+          "RATIO-9.02/s2": "One does 828 ÷ (6 × 6) = 23, so 4 do 4 × 23 = 92 a day.",
+          "RATIO-9.02/s3": "One does 828 ÷ (6 × 6) = 23. Then 4 × 5 × 23 = 460 books.",
+          "RATIO-9.02/s4": "Check: 4 × 5 × 23 = 460, and one does 828 ÷ (6 × 6) = 23."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -3425,9 +3432,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one porter in one day: 315 ÷ (5 × 3) = 21 bags of cement.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 21 = 63 bags of cement a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 126 ÷ 63 = 2 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 2 × 21 = 126 bags of cement."
+          "RATIO-9.02/s2": "One does 315 ÷ (5 × 3) = 21, so 3 do 3 × 21 = 63 a day.",
+          "RATIO-9.02/s3": "One does 315 ÷ (5 × 3) = 21. Then 126 ÷ (3 × 21) = 2 days.",
+          "RATIO-9.02/s4": "One does 315 ÷ (5 × 3) = 21. Check: 3 × 2 × 21 = 126."
         },
         "templateId": "RATIO-9.02/t-std-cement",
         "numbers": [
@@ -3478,9 +3485,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 330 ÷ (5 × 3) = 22 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 22 = 132 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 5 days: 132 × 5 = 660 books.",
-          "RATIO-9.02/s4": "You checked it back: 660 ÷ 5 ÷ 6 = 22 books."
+          "RATIO-9.02/s2": "One does 330 ÷ (5 × 3) = 22, so 6 do 6 × 22 = 132 a day.",
+          "RATIO-9.02/s3": "One does 330 ÷ (5 × 3) = 22. Then 6 × 5 × 22 = 660 books.",
+          "RATIO-9.02/s4": "Check: 6 × 5 × 22 = 660, and one does 330 ÷ (5 × 3) = 22."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -3531,9 +3538,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 240 ÷ (10 × 4) = 6 m of fence.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 11 × 6 = 66 m of fence a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 330 ÷ 66 = 5 days.",
-          "RATIO-9.02/s4": "You checked it back: 11 × 5 × 6 = 330 m of fence."
+          "RATIO-9.02/s2": "One does 240 ÷ (10 × 4) = 6, so 11 do 11 × 6 = 66 a day.",
+          "RATIO-9.02/s3": "One does 240 ÷ (10 × 4) = 6. Then 330 ÷ (11 × 6) = 5 days.",
+          "RATIO-9.02/s4": "One does 240 ÷ (10 × 4) = 6. Check: 11 × 5 × 6 = 330."
         },
         "templateId": "RATIO-9.02/t-std-fence",
         "numbers": [
@@ -3584,9 +3591,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one picker in one day: 1232 ÷ (11 × 8) = 14 kg of tea.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 16 × 14 = 224 kg of tea a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 2240 ÷ 224 = 10 days.",
-          "RATIO-9.02/s4": "You checked it back: 16 × 10 × 14 = 2240 kg of tea."
+          "RATIO-9.02/s2": "One does 1232 ÷ (11 × 8) = 14, so 16 do 16 × 14 = 224 a day.",
+          "RATIO-9.02/s3": "One does 1232 ÷ (11 × 8) = 14. Then 2240 ÷ (16 × 14) = 10 days.",
+          "RATIO-9.02/s4": "One does 1232 ÷ (11 × 8) = 14. Check: 16 × 10 × 14 = 2240."
         },
         "templateId": "RATIO-9.02/t-std-tea",
         "numbers": [
@@ -3637,9 +3644,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 900 ÷ (4 × 5) = 45 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 45 = 225 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 3 days: 225 × 3 = 675 books.",
-          "RATIO-9.02/s4": "You checked it back: 675 ÷ 3 ÷ 5 = 45 books."
+          "RATIO-9.02/s2": "One does 900 ÷ (4 × 5) = 45, so 5 do 5 × 45 = 225 a day.",
+          "RATIO-9.02/s3": "One does 900 ÷ (4 × 5) = 45. Then 5 × 3 × 45 = 675 books.",
+          "RATIO-9.02/s4": "Check: 5 × 3 × 45 = 675, and one does 900 ÷ (4 × 5) = 45."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -3690,9 +3697,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 1368 ÷ (6 × 6) = 38 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 38 = 190 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 3 days: 190 × 3 = 570 books.",
-          "RATIO-9.02/s4": "You checked it back: 570 ÷ 3 ÷ 5 = 38 books."
+          "RATIO-9.02/s2": "One does 1368 ÷ (6 × 6) = 38, so 5 do 5 × 38 = 190 a day.",
+          "RATIO-9.02/s3": "One does 1368 ÷ (6 × 6) = 38. Then 5 × 3 × 38 = 570 books.",
+          "RATIO-9.02/s4": "Check: 5 × 3 × 38 = 570, and one does 1368 ÷ (6 × 6) = 38."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -3743,9 +3750,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one porter in one day: 114 ÷ (3 × 2) = 19 bags of cement.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 19 = 76 bags of cement a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 152 ÷ 76 = 2 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 2 × 19 = 152 bags of cement."
+          "RATIO-9.02/s2": "One does 114 ÷ (3 × 2) = 19, so 4 do 4 × 19 = 76 a day.",
+          "RATIO-9.02/s3": "One does 114 ÷ (3 × 2) = 19. Then 152 ÷ (4 × 19) = 2 days.",
+          "RATIO-9.02/s4": "One does 114 ÷ (3 × 2) = 19. Check: 4 × 2 × 19 = 152."
         },
         "templateId": "RATIO-9.02/t-std-cement",
         "numbers": [
@@ -3796,9 +3803,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 468 ÷ (3 × 3) = 52 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 52 = 208 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 5 days: 208 × 5 = 1040 books.",
-          "RATIO-9.02/s4": "You checked it back: 1040 ÷ 5 ÷ 4 = 52 books."
+          "RATIO-9.02/s2": "One does 468 ÷ (3 × 3) = 52, so 4 do 4 × 52 = 208 a day.",
+          "RATIO-9.02/s3": "One does 468 ÷ (3 × 3) = 52. Then 4 × 5 × 52 = 1040 books.",
+          "RATIO-9.02/s4": "Check: 4 × 5 × 52 = 1040, and one does 468 ÷ (3 × 3) = 52."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -3849,9 +3856,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 572 ÷ (11 × 4) = 13 m of fence.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 13 = 78 m of fence a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 390 ÷ 78 = 5 days.",
-          "RATIO-9.02/s4": "You checked it back: 6 × 5 × 13 = 390 m of fence."
+          "RATIO-9.02/s2": "One does 572 ÷ (11 × 4) = 13, so 6 do 6 × 13 = 78 a day.",
+          "RATIO-9.02/s3": "One does 572 ÷ (11 × 4) = 13. Then 390 ÷ (6 × 13) = 5 days.",
+          "RATIO-9.02/s4": "One does 572 ÷ (11 × 4) = 13. Check: 6 × 5 × 13 = 390."
         },
         "templateId": "RATIO-9.02/t-std-fence",
         "numbers": [
@@ -3902,9 +3909,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 1260 ÷ (6 × 6) = 35 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 35 = 105 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 3 days: 105 × 3 = 315 books.",
-          "RATIO-9.02/s4": "You checked it back: 315 ÷ 3 ÷ 3 = 35 books."
+          "RATIO-9.02/s2": "One does 1260 ÷ (6 × 6) = 35, so 3 do 3 × 35 = 105 a day.",
+          "RATIO-9.02/s3": "One does 1260 ÷ (6 × 6) = 35. Then 3 × 3 × 35 = 315 books.",
+          "RATIO-9.02/s4": "Check: 3 × 3 × 35 = 315, and one does 1260 ÷ (6 × 6) = 35."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -3955,9 +3962,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one porter in one day: 300 ÷ (4 × 5) = 15 bags of cement.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 15 = 75 bags of cement a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 450 ÷ 75 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 6 × 15 = 450 bags of cement."
+          "RATIO-9.02/s2": "One does 300 ÷ (4 × 5) = 15, so 5 do 5 × 15 = 75 a day.",
+          "RATIO-9.02/s3": "One does 300 ÷ (4 × 5) = 15. Then 450 ÷ (5 × 15) = 6 days.",
+          "RATIO-9.02/s4": "One does 300 ÷ (4 × 5) = 15. Check: 5 × 6 × 15 = 450."
         },
         "templateId": "RATIO-9.02/t-std-cement",
         "numbers": [
@@ -4008,9 +4015,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one porter in one day: 400 ÷ (5 × 5) = 16 bags of cement.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 16 = 64 bags of cement a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 384 ÷ 64 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 6 × 16 = 384 bags of cement."
+          "RATIO-9.02/s2": "One does 400 ÷ (5 × 5) = 16, so 4 do 4 × 16 = 64 a day.",
+          "RATIO-9.02/s3": "One does 400 ÷ (5 × 5) = 16. Then 384 ÷ (4 × 16) = 6 days.",
+          "RATIO-9.02/s4": "One does 400 ÷ (5 × 5) = 16. Check: 4 × 6 × 16 = 384."
         },
         "templateId": "RATIO-9.02/t-std-cement",
         "numbers": [
@@ -4061,9 +4068,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one picker in one day: 2160 ÷ (10 × 8) = 27 kg of tea.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 14 × 27 = 378 kg of tea a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 3780 ÷ 378 = 10 days.",
-          "RATIO-9.02/s4": "You checked it back: 14 × 10 × 27 = 3780 kg of tea."
+          "RATIO-9.02/s2": "One does 2160 ÷ (10 × 8) = 27, so 14 do 14 × 27 = 378 a day.",
+          "RATIO-9.02/s3": "One does 2160 ÷ (10 × 8) = 27. Then 3780 ÷ (14 × 27) = 10 days.",
+          "RATIO-9.02/s4": "One does 2160 ÷ (10 × 8) = 27. Check: 14 × 10 × 27 = 3780."
         },
         "templateId": "RATIO-9.02/t-std-tea",
         "numbers": [
@@ -4114,9 +4121,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 1110 ÷ (5 × 6) = 37 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 37 = 222 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 4 days: 222 × 4 = 888 books.",
-          "RATIO-9.02/s4": "You checked it back: 888 ÷ 4 ÷ 6 = 37 books."
+          "RATIO-9.02/s2": "One does 1110 ÷ (5 × 6) = 37, so 6 do 6 × 37 = 222 a day.",
+          "RATIO-9.02/s3": "One does 1110 ÷ (5 × 6) = 37. Then 6 × 4 × 37 = 888 books.",
+          "RATIO-9.02/s4": "Check: 6 × 4 × 37 = 888, and one does 1110 ÷ (5 × 6) = 37."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -4167,9 +4174,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 768 ÷ (6 × 4) = 32 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 32 = 96 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 3 days: 96 × 3 = 288 books.",
-          "RATIO-9.02/s4": "You checked it back: 288 ÷ 3 ÷ 3 = 32 books."
+          "RATIO-9.02/s2": "One does 768 ÷ (6 × 4) = 32, so 3 do 3 × 32 = 96 a day.",
+          "RATIO-9.02/s3": "One does 768 ÷ (6 × 4) = 32. Then 3 × 3 × 32 = 288 books.",
+          "RATIO-9.02/s4": "Check: 3 × 3 × 32 = 288, and one does 768 ÷ (6 × 4) = 32."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -4220,9 +4227,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one porter in one day: 216 ÷ (3 × 2) = 36 bags of cement.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 36 = 180 bags of cement a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1260 ÷ 180 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 7 × 36 = 1260 bags of cement."
+          "RATIO-9.02/s2": "One does 216 ÷ (3 × 2) = 36, so 5 do 5 × 36 = 180 a day.",
+          "RATIO-9.02/s3": "One does 216 ÷ (3 × 2) = 36. Then 1260 ÷ (5 × 36) = 7 days.",
+          "RATIO-9.02/s4": "One does 216 ÷ (3 × 2) = 36. Check: 5 × 7 × 36 = 1260."
         },
         "templateId": "RATIO-9.02/t-std-cement",
         "numbers": [
@@ -4273,9 +4280,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 325 ÷ (5 × 5) = 13 m of trench.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 7 × 13 = 91 m of trench a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 364 ÷ 91 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 7 × 4 × 13 = 364 m of trench."
+          "RATIO-9.02/s2": "One does 325 ÷ (5 × 5) = 13, so 7 do 7 × 13 = 91 a day.",
+          "RATIO-9.02/s3": "One does 325 ÷ (5 × 5) = 13. Then 364 ÷ (7 × 13) = 4 days.",
+          "RATIO-9.02/s4": "One does 325 ÷ (5 × 5) = 13. Check: 7 × 4 × 13 = 364."
         },
         "templateId": "RATIO-9.02/t-std-trench",
         "numbers": [
@@ -4326,9 +4333,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 288 ÷ (4 × 4) = 18 m of trench.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 8 × 18 = 144 m of trench a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1152 ÷ 144 = 8 days.",
-          "RATIO-9.02/s4": "You checked it back: 8 × 8 × 18 = 1152 m of trench."
+          "RATIO-9.02/s2": "One does 288 ÷ (4 × 4) = 18, so 8 do 8 × 18 = 144 a day.",
+          "RATIO-9.02/s3": "One does 288 ÷ (4 × 4) = 18. Then 1152 ÷ (8 × 18) = 8 days.",
+          "RATIO-9.02/s4": "One does 288 ÷ (4 × 4) = 18. Check: 8 × 8 × 18 = 1152."
         },
         "templateId": "RATIO-9.02/t-std-trench",
         "numbers": [
@@ -4379,9 +4386,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 576 ÷ (3 × 4) = 48 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 48 = 192 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 3 days: 192 × 3 = 576 books.",
-          "RATIO-9.02/s4": "You checked it back: 576 ÷ 3 ÷ 4 = 48 books."
+          "RATIO-9.02/s2": "One does 576 ÷ (3 × 4) = 48, so 4 do 4 × 48 = 192 a day.",
+          "RATIO-9.02/s3": "One does 576 ÷ (3 × 4) = 48. Then 4 × 3 × 48 = 576 books.",
+          "RATIO-9.02/s4": "Check: 4 × 3 × 48 = 576, and one does 576 ÷ (3 × 4) = 48."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -4432,9 +4439,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 540 ÷ (6 × 6) = 15 m of trench.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 8 × 15 = 120 m of trench a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 720 ÷ 120 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 8 × 6 × 15 = 720 m of trench."
+          "RATIO-9.02/s2": "One does 540 ÷ (6 × 6) = 15, so 8 do 8 × 15 = 120 a day.",
+          "RATIO-9.02/s3": "One does 540 ÷ (6 × 6) = 15. Then 720 ÷ (8 × 15) = 6 days.",
+          "RATIO-9.02/s4": "One does 540 ÷ (6 × 6) = 15. Check: 8 × 6 × 15 = 720."
         },
         "templateId": "RATIO-9.02/t-std-trench",
         "numbers": [
@@ -4485,9 +4492,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 660 ÷ (4 × 5) = 33 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 33 = 198 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 3 days: 198 × 3 = 594 books.",
-          "RATIO-9.02/s4": "You checked it back: 594 ÷ 3 ÷ 6 = 33 books."
+          "RATIO-9.02/s2": "One does 660 ÷ (4 × 5) = 33, so 6 do 6 × 33 = 198 a day.",
+          "RATIO-9.02/s3": "One does 660 ÷ (4 × 5) = 33. Then 6 × 3 × 33 = 594 books.",
+          "RATIO-9.02/s4": "Check: 6 × 3 × 33 = 594, and one does 660 ÷ (4 × 5) = 33."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -4538,9 +4545,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 486 ÷ (3 × 6) = 27 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 27 = 108 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 4 days: 108 × 4 = 432 books.",
-          "RATIO-9.02/s4": "You checked it back: 432 ÷ 4 ÷ 4 = 27 books."
+          "RATIO-9.02/s2": "One does 486 ÷ (3 × 6) = 27, so 4 do 4 × 27 = 108 a day.",
+          "RATIO-9.02/s3": "One does 486 ÷ (3 × 6) = 27. Then 4 × 4 × 27 = 432 books.",
+          "RATIO-9.02/s4": "Check: 4 × 4 × 27 = 432, and one does 486 ÷ (3 × 6) = 27."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -4591,9 +4598,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 180 ÷ (4 × 3) = 15 m of trench.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 15 = 75 m of trench a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 225 ÷ 75 = 3 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 3 × 15 = 225 m of trench."
+          "RATIO-9.02/s2": "One does 180 ÷ (4 × 3) = 15, so 5 do 5 × 15 = 75 a day.",
+          "RATIO-9.02/s3": "One does 180 ÷ (4 × 3) = 15. Then 225 ÷ (5 × 15) = 3 days.",
+          "RATIO-9.02/s4": "One does 180 ÷ (4 × 3) = 15. Check: 5 × 3 × 15 = 225."
         },
         "templateId": "RATIO-9.02/t-std-trench",
         "numbers": [
@@ -4644,9 +4651,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one picker in one day: 660 ÷ (11 × 6) = 10 kg of tea.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 13 × 10 = 130 kg of tea a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1170 ÷ 130 = 9 days.",
-          "RATIO-9.02/s4": "You checked it back: 13 × 9 × 10 = 1170 kg of tea."
+          "RATIO-9.02/s2": "One does 660 ÷ (11 × 6) = 10, so 13 do 13 × 10 = 130 a day.",
+          "RATIO-9.02/s3": "One does 660 ÷ (11 × 6) = 10. Then 1170 ÷ (13 × 10) = 9 days.",
+          "RATIO-9.02/s4": "One does 660 ÷ (11 × 6) = 10. Check: 13 × 9 × 10 = 1170."
         },
         "templateId": "RATIO-9.02/t-std-tea",
         "numbers": [
@@ -4697,9 +4704,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 1500 ÷ (5 × 5) = 60 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 60 = 240 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 4 days: 240 × 4 = 960 books.",
-          "RATIO-9.02/s4": "You checked it back: 960 ÷ 4 ÷ 4 = 60 books."
+          "RATIO-9.02/s2": "One does 1500 ÷ (5 × 5) = 60, so 4 do 4 × 60 = 240 a day.",
+          "RATIO-9.02/s3": "One does 1500 ÷ (5 × 5) = 60. Then 4 × 4 × 60 = 960 books.",
+          "RATIO-9.02/s4": "Check: 4 × 4 × 60 = 960, and one does 1500 ÷ (5 × 5) = 60."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -4750,9 +4757,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 240 ÷ (5 × 3) = 16 m of trench.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 7 × 16 = 112 m of trench a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1008 ÷ 112 = 9 days.",
-          "RATIO-9.02/s4": "You checked it back: 7 × 9 × 16 = 1008 m of trench."
+          "RATIO-9.02/s2": "One does 240 ÷ (5 × 3) = 16, so 7 do 7 × 16 = 112 a day.",
+          "RATIO-9.02/s3": "One does 240 ÷ (5 × 3) = 16. Then 1008 ÷ (7 × 16) = 9 days.",
+          "RATIO-9.02/s4": "One does 240 ÷ (5 × 3) = 16. Check: 7 × 9 × 16 = 1008."
         },
         "templateId": "RATIO-9.02/t-std-trench",
         "numbers": [
@@ -4803,9 +4810,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one porter in one day: 345 ÷ (3 × 5) = 23 bags of cement.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 23 = 46 bags of cement a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 276 ÷ 46 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 6 × 23 = 276 bags of cement."
+          "RATIO-9.02/s2": "One does 345 ÷ (3 × 5) = 23, so 2 do 2 × 23 = 46 a day.",
+          "RATIO-9.02/s3": "One does 345 ÷ (3 × 5) = 23. Then 276 ÷ (2 × 23) = 6 days.",
+          "RATIO-9.02/s4": "One does 345 ÷ (3 × 5) = 23. Check: 2 × 6 × 23 = 276."
         },
         "templateId": "RATIO-9.02/t-std-cement",
         "numbers": [
@@ -4856,9 +4863,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 726 ÷ (11 × 6) = 11 m of fence.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 12 × 11 = 132 m of fence a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 660 ÷ 132 = 5 days.",
-          "RATIO-9.02/s4": "You checked it back: 12 × 5 × 11 = 660 m of fence."
+          "RATIO-9.02/s2": "One does 726 ÷ (11 × 6) = 11, so 12 do 12 × 11 = 132 a day.",
+          "RATIO-9.02/s3": "One does 726 ÷ (11 × 6) = 11. Then 660 ÷ (12 × 11) = 5 days.",
+          "RATIO-9.02/s4": "One does 726 ÷ (11 × 6) = 11. Check: 12 × 5 × 11 = 660."
         },
         "templateId": "RATIO-9.02/t-std-fence",
         "numbers": [
@@ -4909,9 +4916,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one picker in one day: 910 ÷ (14 × 5) = 13 kg of tea.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 15 × 13 = 195 kg of tea a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1950 ÷ 195 = 10 days.",
-          "RATIO-9.02/s4": "You checked it back: 15 × 10 × 13 = 1950 kg of tea."
+          "RATIO-9.02/s2": "One does 910 ÷ (14 × 5) = 13, so 15 do 15 × 13 = 195 a day.",
+          "RATIO-9.02/s3": "One does 910 ÷ (14 × 5) = 13. Then 1950 ÷ (15 × 13) = 10 days.",
+          "RATIO-9.02/s4": "One does 910 ÷ (14 × 5) = 13. Check: 15 × 10 × 13 = 1950."
         },
         "templateId": "RATIO-9.02/t-std-tea",
         "numbers": [
@@ -4962,9 +4969,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 240 ÷ (6 × 4) = 10 m of trench.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 8 × 10 = 80 m of trench a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 720 ÷ 80 = 9 days.",
-          "RATIO-9.02/s4": "You checked it back: 8 × 9 × 10 = 720 m of trench."
+          "RATIO-9.02/s2": "One does 240 ÷ (6 × 4) = 10, so 8 do 8 × 10 = 80 a day.",
+          "RATIO-9.02/s3": "One does 240 ÷ (6 × 4) = 10. Then 720 ÷ (8 × 10) = 9 days.",
+          "RATIO-9.02/s4": "One does 240 ÷ (6 × 4) = 10. Check: 8 × 9 × 10 = 720."
         },
         "templateId": "RATIO-9.02/t-std-trench",
         "numbers": [
@@ -5015,9 +5022,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 364 ÷ (7 × 4) = 13 m of trench.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 8 × 13 = 104 m of trench a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 312 ÷ 104 = 3 days.",
-          "RATIO-9.02/s4": "You checked it back: 8 × 3 × 13 = 312 m of trench."
+          "RATIO-9.02/s2": "One does 364 ÷ (7 × 4) = 13, so 8 do 8 × 13 = 104 a day.",
+          "RATIO-9.02/s3": "One does 364 ÷ (7 × 4) = 13. Then 312 ÷ (8 × 13) = 3 days.",
+          "RATIO-9.02/s4": "One does 364 ÷ (7 × 4) = 13. Check: 8 × 3 × 13 = 312."
         },
         "templateId": "RATIO-9.02/t-std-trench",
         "numbers": [
@@ -5068,9 +5075,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one picker in one day: 810 ÷ (9 × 5) = 18 kg of tea.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 15 × 18 = 270 kg of tea a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 2430 ÷ 270 = 9 days.",
-          "RATIO-9.02/s4": "You checked it back: 15 × 9 × 18 = 2430 kg of tea."
+          "RATIO-9.02/s2": "One does 810 ÷ (9 × 5) = 18, so 15 do 15 × 18 = 270 a day.",
+          "RATIO-9.02/s3": "One does 810 ÷ (9 × 5) = 18. Then 2430 ÷ (15 × 18) = 9 days.",
+          "RATIO-9.02/s4": "One does 810 ÷ (9 × 5) = 18. Check: 15 × 9 × 18 = 2430."
         },
         "templateId": "RATIO-9.02/t-std-tea",
         "numbers": [
@@ -5121,9 +5128,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 1908 ÷ (6 × 6) = 53 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 53 = 159 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 4 days: 159 × 4 = 636 books.",
-          "RATIO-9.02/s4": "You checked it back: 636 ÷ 4 ÷ 3 = 53 books."
+          "RATIO-9.02/s2": "One does 1908 ÷ (6 × 6) = 53, so 3 do 3 × 53 = 159 a day.",
+          "RATIO-9.02/s3": "One does 1908 ÷ (6 × 6) = 53. Then 3 × 4 × 53 = 636 books.",
+          "RATIO-9.02/s4": "Check: 3 × 4 × 53 = 636, and one does 1908 ÷ (6 × 6) = 53."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -5174,9 +5181,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one porter in one day: 152 ÷ (2 × 4) = 19 bags of cement.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 19 = 76 bags of cement a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 532 ÷ 76 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 7 × 19 = 532 bags of cement."
+          "RATIO-9.02/s2": "One does 152 ÷ (2 × 4) = 19, so 4 do 4 × 19 = 76 a day.",
+          "RATIO-9.02/s3": "One does 152 ÷ (2 × 4) = 19. Then 532 ÷ (4 × 19) = 7 days.",
+          "RATIO-9.02/s4": "One does 152 ÷ (2 × 4) = 19. Check: 4 × 7 × 19 = 532."
         },
         "templateId": "RATIO-9.02/t-std-cement",
         "numbers": [
@@ -5227,9 +5234,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one porter in one day: 700 ÷ (5 × 4) = 35 bags of cement.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 2 × 35 = 70 bags of cement a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 280 ÷ 70 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 2 × 4 × 35 = 280 bags of cement."
+          "RATIO-9.02/s2": "One does 700 ÷ (5 × 4) = 35, so 2 do 2 × 35 = 70 a day.",
+          "RATIO-9.02/s3": "One does 700 ÷ (5 × 4) = 35. Then 280 ÷ (2 × 35) = 4 days.",
+          "RATIO-9.02/s4": "One does 700 ÷ (5 × 4) = 35. Check: 2 × 4 × 35 = 280."
         },
         "templateId": "RATIO-9.02/t-std-cement",
         "numbers": [
@@ -5280,9 +5287,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one picker in one day: 1624 ÷ (8 × 7) = 29 kg of tea.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 13 × 29 = 377 kg of tea a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1508 ÷ 377 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 13 × 4 × 29 = 1508 kg of tea."
+          "RATIO-9.02/s2": "One does 1624 ÷ (8 × 7) = 29, so 13 do 13 × 29 = 377 a day.",
+          "RATIO-9.02/s3": "One does 1624 ÷ (8 × 7) = 29. Then 1508 ÷ (13 × 29) = 4 days.",
+          "RATIO-9.02/s4": "One does 1624 ÷ (8 × 7) = 29. Check: 13 × 4 × 29 = 1508."
         },
         "templateId": "RATIO-9.02/t-std-tea",
         "numbers": [
@@ -5333,9 +5340,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 648 ÷ (6 × 6) = 18 m of trench.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 18 = 72 m of trench a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 432 ÷ 72 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 6 × 18 = 432 m of trench."
+          "RATIO-9.02/s2": "One does 648 ÷ (6 × 6) = 18, so 4 do 4 × 18 = 72 a day.",
+          "RATIO-9.02/s3": "One does 648 ÷ (6 × 6) = 18. Then 432 ÷ (4 × 18) = 6 days.",
+          "RATIO-9.02/s4": "One does 648 ÷ (6 × 6) = 18. Check: 4 × 6 × 18 = 432."
         },
         "templateId": "RATIO-9.02/t-std-trench",
         "numbers": [
@@ -5386,9 +5393,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 840 ÷ (10 × 7) = 12 m of fence.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 12 = 72 m of fence a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 576 ÷ 72 = 8 days.",
-          "RATIO-9.02/s4": "You checked it back: 6 × 8 × 12 = 576 m of fence."
+          "RATIO-9.02/s2": "One does 840 ÷ (10 × 7) = 12, so 6 do 6 × 12 = 72 a day.",
+          "RATIO-9.02/s3": "One does 840 ÷ (10 × 7) = 12. Then 576 ÷ (6 × 12) = 8 days.",
+          "RATIO-9.02/s4": "One does 840 ÷ (10 × 7) = 12. Check: 6 × 8 × 12 = 576."
         },
         "templateId": "RATIO-9.02/t-std-fence",
         "numbers": [
@@ -5439,9 +5446,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 336 ÷ (3 × 4) = 28 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 28 = 112 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 3 days: 112 × 3 = 336 books.",
-          "RATIO-9.02/s4": "You checked it back: 336 ÷ 3 ÷ 4 = 28 books."
+          "RATIO-9.02/s2": "One does 336 ÷ (3 × 4) = 28, so 4 do 4 × 28 = 112 a day.",
+          "RATIO-9.02/s3": "One does 336 ÷ (3 × 4) = 28. Then 4 × 3 × 28 = 336 books.",
+          "RATIO-9.02/s4": "Check: 4 × 3 × 28 = 336, and one does 336 ÷ (3 × 4) = 28."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -5492,9 +5499,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 400 ÷ (5 × 4) = 20 m of trench.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 7 × 20 = 140 m of trench a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1260 ÷ 140 = 9 days.",
-          "RATIO-9.02/s4": "You checked it back: 7 × 9 × 20 = 1260 m of trench."
+          "RATIO-9.02/s2": "One does 400 ÷ (5 × 4) = 20, so 7 do 7 × 20 = 140 a day.",
+          "RATIO-9.02/s3": "One does 400 ÷ (5 × 4) = 20. Then 1260 ÷ (7 × 20) = 9 days.",
+          "RATIO-9.02/s4": "One does 400 ÷ (5 × 4) = 20. Check: 7 × 9 × 20 = 1260."
         },
         "templateId": "RATIO-9.02/t-std-trench",
         "numbers": [
@@ -5545,9 +5552,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one picker in one day: 576 ÷ (12 × 4) = 12 kg of tea.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 13 × 12 = 156 kg of tea a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1404 ÷ 156 = 9 days.",
-          "RATIO-9.02/s4": "You checked it back: 13 × 9 × 12 = 1404 kg of tea."
+          "RATIO-9.02/s2": "One does 576 ÷ (12 × 4) = 12, so 13 do 13 × 12 = 156 a day.",
+          "RATIO-9.02/s3": "One does 576 ÷ (12 × 4) = 12. Then 1404 ÷ (13 × 12) = 9 days.",
+          "RATIO-9.02/s4": "One does 576 ÷ (12 × 4) = 12. Check: 13 × 9 × 12 = 1404."
         },
         "templateId": "RATIO-9.02/t-std-tea",
         "numbers": [
@@ -5598,9 +5605,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one porter in one day: 360 ÷ (4 × 5) = 18 bags of cement.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 18 = 54 bags of cement a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 324 ÷ 54 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 6 × 18 = 324 bags of cement."
+          "RATIO-9.02/s2": "One does 360 ÷ (4 × 5) = 18, so 3 do 3 × 18 = 54 a day.",
+          "RATIO-9.02/s3": "One does 360 ÷ (4 × 5) = 18. Then 324 ÷ (3 × 18) = 6 days.",
+          "RATIO-9.02/s4": "One does 360 ÷ (4 × 5) = 18. Check: 3 × 6 × 18 = 324."
         },
         "templateId": "RATIO-9.02/t-std-cement",
         "numbers": [
@@ -5651,9 +5658,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one porter in one day: 500 ÷ (5 × 4) = 25 bags of cement.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 25 = 75 bags of cement a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 450 ÷ 75 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 6 × 25 = 450 bags of cement."
+          "RATIO-9.02/s2": "One does 500 ÷ (5 × 4) = 25, so 3 do 3 × 25 = 75 a day.",
+          "RATIO-9.02/s3": "One does 500 ÷ (5 × 4) = 25. Then 450 ÷ (3 × 25) = 6 days.",
+          "RATIO-9.02/s4": "One does 500 ÷ (5 × 4) = 25. Check: 3 × 6 × 25 = 450."
         },
         "templateId": "RATIO-9.02/t-std-cement",
         "numbers": [
@@ -5704,9 +5711,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 864 ÷ (9 × 8) = 12 m of fence.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 12 × 12 = 144 m of fence a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 576 ÷ 144 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 12 × 4 × 12 = 576 m of fence."
+          "RATIO-9.02/s2": "One does 864 ÷ (9 × 8) = 12, so 12 do 12 × 12 = 144 a day.",
+          "RATIO-9.02/s3": "One does 864 ÷ (9 × 8) = 12. Then 576 ÷ (12 × 12) = 4 days.",
+          "RATIO-9.02/s4": "One does 864 ÷ (9 × 8) = 12. Check: 12 × 4 × 12 = 576."
         },
         "templateId": "RATIO-9.02/t-std-fence",
         "numbers": [
@@ -5757,9 +5764,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 420 ÷ (10 × 7) = 6 m of fence.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 12 × 6 = 72 m of fence a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 504 ÷ 72 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 12 × 7 × 6 = 504 m of fence."
+          "RATIO-9.02/s2": "One does 420 ÷ (10 × 7) = 6, so 12 do 12 × 6 = 72 a day.",
+          "RATIO-9.02/s3": "One does 420 ÷ (10 × 7) = 6. Then 504 ÷ (12 × 6) = 7 days.",
+          "RATIO-9.02/s4": "One does 420 ÷ (10 × 7) = 6. Check: 12 × 7 × 6 = 504."
         },
         "templateId": "RATIO-9.02/t-std-fence",
         "numbers": [
@@ -5810,9 +5817,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one picker in one day: 1120 ÷ (14 × 5) = 16 kg of tea.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 12 × 16 = 192 kg of tea a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1920 ÷ 192 = 10 days.",
-          "RATIO-9.02/s4": "You checked it back: 12 × 10 × 16 = 1920 kg of tea."
+          "RATIO-9.02/s2": "One does 1120 ÷ (14 × 5) = 16, so 12 do 12 × 16 = 192 a day.",
+          "RATIO-9.02/s3": "One does 1120 ÷ (14 × 5) = 16. Then 1920 ÷ (12 × 16) = 10 days.",
+          "RATIO-9.02/s4": "One does 1120 ÷ (14 × 5) = 16. Check: 12 × 10 × 16 = 1920."
         },
         "templateId": "RATIO-9.02/t-std-tea",
         "numbers": [
@@ -5863,9 +5870,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 1025 ÷ (5 × 5) = 41 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 41 = 164 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 4 days: 164 × 4 = 656 books.",
-          "RATIO-9.02/s4": "You checked it back: 656 ÷ 4 ÷ 4 = 41 books."
+          "RATIO-9.02/s2": "One does 1025 ÷ (5 × 5) = 41, so 4 do 4 × 41 = 164 a day.",
+          "RATIO-9.02/s3": "One does 1025 ÷ (5 × 5) = 41. Then 4 × 4 × 41 = 656 books.",
+          "RATIO-9.02/s4": "Check: 4 × 4 × 41 = 656, and one does 1025 ÷ (5 × 5) = 41."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -5916,9 +5923,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one porter in one day: 192 ÷ (2 × 3) = 32 bags of cement.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 32 = 128 bags of cement a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 896 ÷ 128 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 7 × 32 = 896 bags of cement."
+          "RATIO-9.02/s2": "One does 192 ÷ (2 × 3) = 32, so 4 do 4 × 32 = 128 a day.",
+          "RATIO-9.02/s3": "One does 192 ÷ (2 × 3) = 32. Then 896 ÷ (4 × 32) = 7 days.",
+          "RATIO-9.02/s4": "One does 192 ÷ (2 × 3) = 32. Check: 4 × 7 × 32 = 896."
         },
         "templateId": "RATIO-9.02/t-std-cement",
         "numbers": [
@@ -5969,9 +5976,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 504 ÷ (7 × 8) = 9 m of fence.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 9 = 54 m of fence a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 324 ÷ 54 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 6 × 6 × 9 = 324 m of fence."
+          "RATIO-9.02/s2": "One does 504 ÷ (7 × 8) = 9, so 6 do 6 × 9 = 54 a day.",
+          "RATIO-9.02/s3": "One does 504 ÷ (7 × 8) = 9. Then 324 ÷ (6 × 9) = 6 days.",
+          "RATIO-9.02/s4": "One does 504 ÷ (7 × 8) = 9. Check: 6 × 6 × 9 = 324."
         },
         "templateId": "RATIO-9.02/t-std-fence",
         "numbers": [
@@ -6022,9 +6029,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 1078 ÷ (11 × 7) = 14 m of fence.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 14 = 84 m of fence a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 336 ÷ 84 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 6 × 4 × 14 = 336 m of fence."
+          "RATIO-9.02/s2": "One does 1078 ÷ (11 × 7) = 14, so 6 do 6 × 14 = 84 a day.",
+          "RATIO-9.02/s3": "One does 1078 ÷ (11 × 7) = 14. Then 336 ÷ (6 × 14) = 4 days.",
+          "RATIO-9.02/s4": "One does 1078 ÷ (11 × 7) = 14. Check: 6 × 4 × 14 = 336."
         },
         "templateId": "RATIO-9.02/t-std-fence",
         "numbers": [
@@ -6075,9 +6082,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 630 ÷ (5 × 3) = 42 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 42 = 126 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 5 days: 126 × 5 = 630 books.",
-          "RATIO-9.02/s4": "You checked it back: 630 ÷ 5 ÷ 3 = 42 books."
+          "RATIO-9.02/s2": "One does 630 ÷ (5 × 3) = 42, so 3 do 3 × 42 = 126 a day.",
+          "RATIO-9.02/s3": "One does 630 ÷ (5 × 3) = 42. Then 3 × 5 × 42 = 630 books.",
+          "RATIO-9.02/s4": "Check: 3 × 5 × 42 = 630, and one does 630 ÷ (5 × 3) = 42."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -6128,9 +6135,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 360 ÷ (10 × 6) = 6 m of fence.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 6 = 36 m of fence a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 108 ÷ 36 = 3 days.",
-          "RATIO-9.02/s4": "You checked it back: 6 × 3 × 6 = 108 m of fence."
+          "RATIO-9.02/s2": "One does 360 ÷ (10 × 6) = 6, so 6 do 6 × 6 = 36 a day.",
+          "RATIO-9.02/s3": "One does 360 ÷ (10 × 6) = 6. Then 108 ÷ (6 × 6) = 3 days.",
+          "RATIO-9.02/s4": "One does 360 ÷ (10 × 6) = 6. Check: 6 × 3 × 6 = 108."
         },
         "templateId": "RATIO-9.02/t-std-fence",
         "numbers": [
@@ -6181,9 +6188,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 288 ÷ (9 × 4) = 8 m of fence.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 10 × 8 = 80 m of fence a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 560 ÷ 80 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 10 × 7 × 8 = 560 m of fence."
+          "RATIO-9.02/s2": "One does 288 ÷ (9 × 4) = 8, so 10 do 10 × 8 = 80 a day.",
+          "RATIO-9.02/s3": "One does 288 ÷ (9 × 4) = 8. Then 560 ÷ (10 × 8) = 7 days.",
+          "RATIO-9.02/s4": "One does 288 ÷ (9 × 4) = 8. Check: 10 × 7 × 8 = 560."
         },
         "templateId": "RATIO-9.02/t-std-fence",
         "numbers": [
@@ -6234,9 +6241,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one porter in one day: 420 ÷ (4 × 5) = 21 bags of cement.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 21 = 105 bags of cement a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 210 ÷ 105 = 2 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 2 × 21 = 210 bags of cement."
+          "RATIO-9.02/s2": "One does 420 ÷ (4 × 5) = 21, so 5 do 5 × 21 = 105 a day.",
+          "RATIO-9.02/s3": "One does 420 ÷ (4 × 5) = 21. Then 210 ÷ (5 × 21) = 2 days.",
+          "RATIO-9.02/s4": "One does 420 ÷ (4 × 5) = 21. Check: 5 × 2 × 21 = 210."
         },
         "templateId": "RATIO-9.02/t-std-cement",
         "numbers": [
@@ -6287,9 +6294,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one worker in one day: 1080 ÷ (9 × 8) = 15 m of fence.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 7 × 15 = 105 m of fence a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 420 ÷ 105 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 7 × 4 × 15 = 420 m of fence."
+          "RATIO-9.02/s2": "One does 1080 ÷ (9 × 8) = 15, so 7 do 7 × 15 = 105 a day.",
+          "RATIO-9.02/s3": "One does 1080 ÷ (9 × 8) = 15. Then 420 ÷ (7 × 15) = 4 days.",
+          "RATIO-9.02/s4": "One does 1080 ÷ (9 × 8) = 15. Check: 7 × 4 × 15 = 420."
         },
         "templateId": "RATIO-9.02/t-std-fence",
         "numbers": [
@@ -6340,9 +6347,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one picker in one day: 2088 ÷ (12 × 6) = 29 kg of tea.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 10 × 29 = 290 kg of tea a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 2610 ÷ 290 = 9 days.",
-          "RATIO-9.02/s4": "You checked it back: 10 × 9 × 29 = 2610 kg of tea."
+          "RATIO-9.02/s2": "One does 2088 ÷ (12 × 6) = 29, so 10 do 10 × 29 = 290 a day.",
+          "RATIO-9.02/s3": "One does 2088 ÷ (12 × 6) = 29. Then 2610 ÷ (10 × 29) = 9 days.",
+          "RATIO-9.02/s4": "One does 2088 ÷ (12 × 6) = 29. Check: 10 × 9 × 29 = 2610."
         },
         "templateId": "RATIO-9.02/t-std-tea",
         "numbers": [
@@ -6393,9 +6400,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one picker in one day: 1729 ÷ (13 × 7) = 19 kg of tea.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 16 × 19 = 304 kg of tea a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 2432 ÷ 304 = 8 days.",
-          "RATIO-9.02/s4": "You checked it back: 16 × 8 × 19 = 2432 kg of tea."
+          "RATIO-9.02/s2": "One does 1729 ÷ (13 × 7) = 19, so 16 do 16 × 19 = 304 a day.",
+          "RATIO-9.02/s3": "One does 1729 ÷ (13 × 7) = 19. Then 2432 ÷ (16 × 19) = 8 days.",
+          "RATIO-9.02/s4": "One does 1729 ÷ (13 × 7) = 19. Check: 16 × 8 × 19 = 2432."
         },
         "templateId": "RATIO-9.02/t-std-tea",
         "numbers": [
@@ -6446,9 +6453,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one porter in one day: 304 ÷ (2 × 4) = 38 bags of cement.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 38 = 152 bags of cement a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1064 ÷ 152 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 7 × 38 = 1064 bags of cement."
+          "RATIO-9.02/s2": "One does 304 ÷ (2 × 4) = 38, so 4 do 4 × 38 = 152 a day.",
+          "RATIO-9.02/s3": "One does 304 ÷ (2 × 4) = 38. Then 1064 ÷ (4 × 38) = 7 days.",
+          "RATIO-9.02/s4": "One does 304 ÷ (2 × 4) = 38. Check: 4 × 7 × 38 = 1064."
         },
         "templateId": "RATIO-9.02/t-std-cement",
         "numbers": [
@@ -6499,9 +6506,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one machine in one day: 870 ÷ (5 × 3) = 58 books.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 3 × 58 = 174 books a day.",
-          "RATIO-9.02/s3": "You multiplied by the 5 days: 174 × 5 = 870 books.",
-          "RATIO-9.02/s4": "You checked it back: 870 ÷ 5 ÷ 3 = 58 books."
+          "RATIO-9.02/s2": "One does 870 ÷ (5 × 3) = 58, so 3 do 3 × 58 = 174 a day.",
+          "RATIO-9.02/s3": "One does 870 ÷ (5 × 3) = 58. Then 3 × 5 × 58 = 870 books.",
+          "RATIO-9.02/s4": "Check: 3 × 5 × 58 = 870, and one does 870 ÷ (5 × 3) = 58."
         },
         "templateId": "RATIO-9.02/t-std-printers",
         "numbers": [
@@ -6582,7 +6589,7 @@
       },
       {
         "id": "RATIO-9.02/f1-01.2",
-        "prompt": "20 workers can harvest a farm in 18 days.\n(a) Answer: 360\n(b) They work for 6 days. Then 4 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
+        "prompt": "20 workers can harvest a farm in 18 days.\n(a) How many worker-days is the whole job?\nAnswer: 360\n(b) They work for 6 days. Then 4 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "15",
         "accepted": [
@@ -6594,9 +6601,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the whole job first: 20 × 18 = 360 worker-days.",
-          "RATIO-9.02/s2": "You took off what the 20 workers had already done in 6 days: 20 × 6 = 120, so 240 worker-days was left.",
-          "RATIO-9.02/s3": "You divided what is left by what the crew that stayed gets through in one day: 240 ÷ (16) = 15 more days.",
-          "RATIO-9.02/s4": "You checked it: 16 × 15 = 240 worker-days, which is the part still to do."
+          "RATIO-9.02/s2": "Take off the work done: 20 × 18 − 20 × 6 = 240 worker-days left.",
+          "RATIO-9.02/s3": "20 × 18 − 20 × 6 = 240 left. 240 ÷ 16 = 15 more days.",
+          "RATIO-9.02/s4": "Check: 16 × 15 = 240, the same as 20 × 18 − 20 × 6."
         },
         "templateId": "RATIO-9.02/t-exam-harvest",
         "numbers": [
@@ -6635,7 +6642,7 @@
       },
       {
         "id": "RATIO-9.02/f1-01.3",
-        "prompt": "20 workers can harvest a farm in 18 days.\n(a) Answer: 360\n(b) Answer: 15\n(c) The farmer now wants the whole job done in 15 days. How many workers must she hire from the start? Type the number only.",
+        "prompt": "20 workers can harvest a farm in 18 days.\n(a) How many worker-days is the whole job?\nAnswer: 360\n(b) They work for 6 days. Then 4 of the workers are sent to another farm. How many more days does the crew that is left need?\nAnswer: 15\n(c) The farmer now wants the whole job done in 15 days. How many workers must she hire from the start? Type the number only.",
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "24",
         "accepted": [
@@ -6691,8 +6698,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the workers and then by the days: 396 ÷ (9 × 11) = 4 m of road.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 4 m of road is what one worker gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 9 × 11 = 396 m of road."
+          "RATIO-9.02/s2": "396 ÷ (9 × 11) = 4 m of road is what one worker does in one day.",
+          "RATIO-9.02/s4": "396 ÷ (9 × 11) = 4. Check: 4 × 9 × 11 = 396."
         },
         "templateId": "RATIO-9.02/t-exam-road",
         "numbers": [
@@ -6729,7 +6736,7 @@
       },
       {
         "id": "RATIO-9.02/f2-01.2",
-        "prompt": "9 workers can build 396 m of road in 11 days.\n(a) Answer: 4\n(b) After 6 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "prompt": "9 workers can build 396 m of road in 11 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 4\n(b) After 6 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
         "context": "workers-building-a-village-access-road",
         "answer": "9",
         "accepted": [
@@ -6741,9 +6748,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the whole job first: 9 × 11 × 4 = 396 m of road.",
-          "RATIO-9.02/s2": "You took off what the 9 workers had already done in 6 days: 9 × 6 × 4 = 216, so 180 m of road was left.",
-          "RATIO-9.02/s3": "You divided what is left by what the crew that stayed gets through in one day: 180 ÷ (5 × 4) = 9 more days.",
-          "RATIO-9.02/s4": "You checked it: 5 × 9 × 4 = 180 m of road, which is the part still to do."
+          "RATIO-9.02/s2": "Take off the work done: 9 × 11 × 4 − 9 × 6 × 4 = 180 m of road left.",
+          "RATIO-9.02/s3": "9 × 11 × 4 − 9 × 6 × 4 = 180 left. 180 ÷ (5 × 4) = 9 more days.",
+          "RATIO-9.02/s4": "Check: 5 × 9 × 4 = 180, the same as 9 × 11 × 4 − 9 × 6 × 4."
         },
         "templateId": "RATIO-9.02/t-exam-road",
         "numbers": [
@@ -6783,7 +6790,7 @@
       },
       {
         "id": "RATIO-9.02/f2-01.3",
-        "prompt": "9 workers can build 396 m of road in 11 days.\n(a) Answer: 4\n(b) Answer: 9\n(c) Suppose no one leaves and the chief wants the road finished in 9 days instead. How many workers would the gang need from the start? Type the number only.",
+        "prompt": "9 workers can build 396 m of road in 11 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 4\n(b) After 6 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?\nAnswer: 9\n(c) Suppose no one leaves and the chief wants the road finished in 9 days instead. How many workers would the gang need from the start? Type the number only.",
         "context": "workers-building-a-village-access-road",
         "answer": "11",
         "accepted": [
@@ -6796,7 +6803,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 4 m of road per worker.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 4 × 9 = 36 m of road a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 396 ÷ 36 = 11 workers.",
+          "RATIO-9.02/s3": "396 ÷ (4 × 9) = 11 workers.",
           "RATIO-9.02/s4": "You checked it: 11 × 4 × 9 = 396 m of road."
         },
         "templateId": "RATIO-9.02/t-exam-road",
@@ -6869,7 +6876,7 @@
       },
       {
         "id": "RATIO-9.02/f3-01.2",
-        "prompt": "12 workers can harvest a farm in 15 days.\n(a) Answer: 180\n(b) They work for 3 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
+        "prompt": "12 workers can harvest a farm in 15 days.\n(a) How many worker-days is the whole job?\nAnswer: 180\n(b) They work for 3 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "16",
         "accepted": [
@@ -6881,9 +6888,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the whole job first: 12 × 15 = 180 worker-days.",
-          "RATIO-9.02/s2": "You took off what the 12 workers had already done in 3 days: 12 × 3 = 36, so 144 worker-days was left.",
-          "RATIO-9.02/s3": "You divided what is left by what the crew that stayed gets through in one day: 144 ÷ (9) = 16 more days.",
-          "RATIO-9.02/s4": "You checked it: 9 × 16 = 144 worker-days, which is the part still to do."
+          "RATIO-9.02/s2": "Take off the work done: 12 × 15 − 12 × 3 = 144 worker-days left.",
+          "RATIO-9.02/s3": "12 × 15 − 12 × 3 = 144 left. 144 ÷ 9 = 16 more days.",
+          "RATIO-9.02/s4": "Check: 9 × 16 = 144, the same as 12 × 15 − 12 × 3."
         },
         "templateId": "RATIO-9.02/t-exam-harvest",
         "numbers": [
@@ -6922,7 +6929,7 @@
       },
       {
         "id": "RATIO-9.02/f3-01.3",
-        "prompt": "12 workers can harvest a farm in 15 days.\n(a) Answer: 180\n(b) Answer: 16\n(c) The farmer now wants the whole job done in 12 days. How many workers must she hire from the start? Type the number only.",
+        "prompt": "12 workers can harvest a farm in 15 days.\n(a) How many worker-days is the whole job?\nAnswer: 180\n(b) They work for 3 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need?\nAnswer: 16\n(c) The farmer now wants the whole job done in 12 days. How many workers must she hire from the start? Type the number only.",
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "15",
         "accepted": [
@@ -6978,8 +6985,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the drones and then by the days: 525 ÷ (3 × 5) = 35 seedlings.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 35 seedlings is what one drone gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 35 × 3 × 5 = 525 seedlings."
+          "RATIO-9.02/s2": "525 ÷ (3 × 5) = 35 seedlings is what one drone does in one day.",
+          "RATIO-9.02/s4": "525 ÷ (3 × 5) = 35. Check: 35 × 3 × 5 = 525."
         },
         "templateId": "RATIO-9.02/t-exam-drones",
         "numbers": [
@@ -7016,7 +7023,7 @@
       },
       {
         "id": "RATIO-9.02/f4-01.2",
-        "prompt": "In a trial, 3 drones plant 525 seedlings on a hillside in 5 days.\n(a) Answer: 35\n(b) How many days would 4 drones need to plant 840 seedlings, each working at the same rate? Type the number only.",
+        "prompt": "In a trial, 3 drones plant 525 seedlings on a hillside in 5 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 35\n(b) How many days would 4 drones need to plant 840 seedlings, each working at the same rate? Type the number only.",
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "6",
         "accepted": [
@@ -7028,9 +7035,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one drone in one day: 525 ÷ (3 × 5) = 35 seedlings.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 35 = 140 seedlings a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 840 ÷ 140 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 6 × 35 = 840 seedlings."
+          "RATIO-9.02/s2": "One does 525 ÷ (3 × 5) = 35, so 4 do 4 × 35 = 140 a day.",
+          "RATIO-9.02/s3": "One does 525 ÷ (3 × 5) = 35. Then 840 ÷ (4 × 35) = 6 days.",
+          "RATIO-9.02/s4": "One does 525 ÷ (3 × 5) = 35. Check: 4 × 6 × 35 = 840."
         },
         "templateId": "RATIO-9.02/t-exam-drones",
         "numbers": [
@@ -7070,7 +7077,7 @@
       },
       {
         "id": "RATIO-9.02/f4-01.3",
-        "prompt": "In a trial, 3 drones plant 525 seedlings on a hillside in 5 days.\n(a) Answer: 35\n(b) Answer: 6\n(c) The whole hillside needs 525 seedlings in 3 days. How many drones would be needed? Type the number only.",
+        "prompt": "In a trial, 3 drones plant 525 seedlings on a hillside in 5 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 35\n(b) How many days would 4 drones need to plant 840 seedlings, each working at the same rate?\nAnswer: 6\n(c) The whole hillside needs 525 seedlings in 3 days. How many drones would be needed? Type the number only.",
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "5",
         "accepted": [
@@ -7083,7 +7090,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 35 seedlings per drone.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 35 × 3 = 105 seedlings a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 525 ÷ 105 = 5 drones.",
+          "RATIO-9.02/s3": "525 ÷ (35 × 3) = 5 drones.",
           "RATIO-9.02/s4": "You checked it: 5 × 35 × 3 = 525 seedlings."
         },
         "templateId": "RATIO-9.02/t-exam-drones",
@@ -7129,8 +7136,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the carpenters and then by the days: 324 ÷ (6 × 6) = 9 desks.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 9 desks is what one carpenter gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 9 × 6 × 6 = 324 desks."
+          "RATIO-9.02/s2": "324 ÷ (6 × 6) = 9 desks is what one carpenter does in one day.",
+          "RATIO-9.02/s4": "324 ÷ (6 × 6) = 9. Check: 9 × 6 × 6 = 324."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
         "numbers": [
@@ -7167,7 +7174,7 @@
       },
       {
         "id": "RATIO-9.02/f5-01.2",
-        "prompt": "6 carpenters make 324 desks in 6 days.\n(a) Answer: 9\n(b) How many days do 7 carpenters need to make 378 desks, each working at the same rate? Type the number only.",
+        "prompt": "6 carpenters make 324 desks in 6 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 9\n(b) How many days do 7 carpenters need to make 378 desks, each working at the same rate? Type the number only.",
         "context": "carpenters-making-school-desks",
         "answer": "6",
         "accepted": [
@@ -7179,9 +7186,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one carpenter in one day: 324 ÷ (6 × 6) = 9 desks.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 7 × 9 = 63 desks a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 378 ÷ 63 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 7 × 6 × 9 = 378 desks."
+          "RATIO-9.02/s2": "One does 324 ÷ (6 × 6) = 9, so 7 do 7 × 9 = 63 a day.",
+          "RATIO-9.02/s3": "One does 324 ÷ (6 × 6) = 9. Then 378 ÷ (7 × 9) = 6 days.",
+          "RATIO-9.02/s4": "One does 324 ÷ (6 × 6) = 9. Check: 7 × 6 × 9 = 378."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
         "numbers": [
@@ -7221,7 +7228,7 @@
       },
       {
         "id": "RATIO-9.02/f5-01.3",
-        "prompt": "6 carpenters make 324 desks in 6 days.\n(a) Answer: 9\n(b) Answer: 6\n(c) The school needs all 324 desks in 9 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "prompt": "6 carpenters make 324 desks in 6 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 9\n(b) How many days do 7 carpenters need to make 378 desks, each working at the same rate?\nAnswer: 6\n(c) The school needs all 324 desks in 9 days. How many carpenters must the workshop put on the job? Type the number only.",
         "context": "carpenters-making-school-desks",
         "answer": "4",
         "accepted": [
@@ -7234,7 +7241,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 9 desks per carpenter.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 9 × 9 = 81 desks a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 324 ÷ 81 = 4 carpenters.",
+          "RATIO-9.02/s3": "324 ÷ (9 × 9) = 4 carpenters.",
           "RATIO-9.02/s4": "You checked it: 4 × 9 × 9 = 324 desks."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
@@ -7280,8 +7287,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the carpenters and then by the days: 512 ÷ (8 × 8) = 8 desks.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 8 desks is what one carpenter gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 8 × 8 × 8 = 512 desks."
+          "RATIO-9.02/s2": "512 ÷ (8 × 8) = 8 desks is what one carpenter does in one day.",
+          "RATIO-9.02/s4": "512 ÷ (8 × 8) = 8. Check: 8 × 8 × 8 = 512."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
         "numbers": [
@@ -7310,7 +7317,7 @@
       },
       {
         "id": "RATIO-9.02/f6-01.2",
-        "prompt": "8 carpenters make 512 desks in 8 days.\n(a) Answer: 8\n(b) How many days do 5 carpenters need to make 160 desks, each working at the same rate? Type the number only.",
+        "prompt": "8 carpenters make 512 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 8\n(b) How many days do 5 carpenters need to make 160 desks, each working at the same rate? Type the number only.",
         "context": "carpenters-making-school-desks",
         "answer": "4",
         "accepted": [
@@ -7322,9 +7329,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one carpenter in one day: 512 ÷ (8 × 8) = 8 desks.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 8 = 40 desks a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 160 ÷ 40 = 4 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 4 × 8 = 160 desks."
+          "RATIO-9.02/s2": "One does 512 ÷ (8 × 8) = 8, so 5 do 5 × 8 = 40 a day.",
+          "RATIO-9.02/s3": "One does 512 ÷ (8 × 8) = 8. Then 160 ÷ (5 × 8) = 4 days.",
+          "RATIO-9.02/s4": "One does 512 ÷ (8 × 8) = 8. Check: 5 × 4 × 8 = 160."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
         "numbers": [
@@ -7364,7 +7371,7 @@
       },
       {
         "id": "RATIO-9.02/f6-01.3",
-        "prompt": "8 carpenters make 512 desks in 8 days.\n(a) Answer: 8\n(b) Answer: 4\n(c) The school needs all 512 desks in 2 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "prompt": "8 carpenters make 512 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 8\n(b) How many days do 5 carpenters need to make 160 desks, each working at the same rate?\nAnswer: 4\n(c) The school needs all 512 desks in 2 days. How many carpenters must the workshop put on the job? Type the number only.",
         "context": "carpenters-making-school-desks",
         "answer": "32",
         "accepted": [
@@ -7377,7 +7384,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 8 desks per carpenter.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 8 × 2 = 16 desks a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 512 ÷ 16 = 32 carpenters.",
+          "RATIO-9.02/s3": "512 ÷ (8 × 2) = 32 carpenters.",
           "RATIO-9.02/s4": "You checked it: 32 × 8 × 2 = 512 desks."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
@@ -7423,8 +7430,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the drones and then by the days: 580 ÷ (4 × 5) = 29 seedlings.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 29 seedlings is what one drone gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 29 × 4 × 5 = 580 seedlings."
+          "RATIO-9.02/s2": "580 ÷ (4 × 5) = 29 seedlings is what one drone does in one day.",
+          "RATIO-9.02/s4": "580 ÷ (4 × 5) = 29. Check: 29 × 4 × 5 = 580."
         },
         "templateId": "RATIO-9.02/t-exam-drones",
         "numbers": [
@@ -7461,7 +7468,7 @@
       },
       {
         "id": "RATIO-9.02/f7-01.2",
-        "prompt": "In a trial, 4 drones plant 580 seedlings on a hillside in 5 days.\n(a) Answer: 29\n(b) How many days would 6 drones need to plant 1044 seedlings, each working at the same rate? Type the number only.",
+        "prompt": "In a trial, 4 drones plant 580 seedlings on a hillside in 5 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 29\n(b) How many days would 6 drones need to plant 1044 seedlings, each working at the same rate? Type the number only.",
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "6",
         "accepted": [
@@ -7473,9 +7480,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one drone in one day: 580 ÷ (4 × 5) = 29 seedlings.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 29 = 174 seedlings a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1044 ÷ 174 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 6 × 6 × 29 = 1044 seedlings."
+          "RATIO-9.02/s2": "One does 580 ÷ (4 × 5) = 29, so 6 do 6 × 29 = 174 a day.",
+          "RATIO-9.02/s3": "One does 580 ÷ (4 × 5) = 29. Then 1044 ÷ (6 × 29) = 6 days.",
+          "RATIO-9.02/s4": "One does 580 ÷ (4 × 5) = 29. Check: 6 × 6 × 29 = 1044."
         },
         "templateId": "RATIO-9.02/t-exam-drones",
         "numbers": [
@@ -7515,7 +7522,7 @@
       },
       {
         "id": "RATIO-9.02/f7-01.3",
-        "prompt": "In a trial, 4 drones plant 580 seedlings on a hillside in 5 days.\n(a) Answer: 29\n(b) Answer: 6\n(c) The whole hillside needs 580 seedlings in 4 days. How many drones would be needed? Type the number only.",
+        "prompt": "In a trial, 4 drones plant 580 seedlings on a hillside in 5 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 29\n(b) How many days would 6 drones need to plant 1044 seedlings, each working at the same rate?\nAnswer: 6\n(c) The whole hillside needs 580 seedlings in 4 days. How many drones would be needed? Type the number only.",
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "5",
         "accepted": [
@@ -7528,7 +7535,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 29 seedlings per drone.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 29 × 4 = 116 seedlings a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 580 ÷ 116 = 5 drones.",
+          "RATIO-9.02/s3": "580 ÷ (29 × 4) = 5 drones.",
           "RATIO-9.02/s4": "You checked it: 5 × 29 × 4 = 580 seedlings."
         },
         "templateId": "RATIO-9.02/t-exam-drones",
@@ -7574,8 +7581,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the workers and then by the days: 576 ÷ (8 × 18) = 4 m of road.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 4 m of road is what one worker gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 8 × 18 = 576 m of road."
+          "RATIO-9.02/s2": "576 ÷ (8 × 18) = 4 m of road is what one worker does in one day.",
+          "RATIO-9.02/s4": "576 ÷ (8 × 18) = 4. Check: 4 × 8 × 18 = 576."
         },
         "templateId": "RATIO-9.02/t-exam-road",
         "numbers": [
@@ -7612,7 +7619,7 @@
       },
       {
         "id": "RATIO-9.02/f8-01.2",
-        "prompt": "8 workers can build 576 m of road in 18 days.\n(a) Answer: 4\n(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "prompt": "8 workers can build 576 m of road in 18 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 4\n(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
         "context": "workers-building-a-village-access-road",
         "answer": "48",
         "accepted": [
@@ -7624,9 +7631,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the whole job first: 8 × 18 × 4 = 576 m of road.",
-          "RATIO-9.02/s2": "You took off what the 8 workers had already done in 6 days: 8 × 6 × 4 = 192, so 384 m of road was left.",
-          "RATIO-9.02/s3": "You divided what is left by what the crew that stayed gets through in one day: 384 ÷ (2 × 4) = 48 more days.",
-          "RATIO-9.02/s4": "You checked it: 2 × 48 × 4 = 384 m of road, which is the part still to do."
+          "RATIO-9.02/s2": "Take off the work done: 8 × 18 × 4 − 8 × 6 × 4 = 384 m of road left.",
+          "RATIO-9.02/s3": "8 × 18 × 4 − 8 × 6 × 4 = 384 left. 384 ÷ (2 × 4) = 48 more days.",
+          "RATIO-9.02/s4": "Check: 2 × 48 × 4 = 384, the same as 8 × 18 × 4 − 8 × 6 × 4."
         },
         "templateId": "RATIO-9.02/t-exam-road",
         "numbers": [
@@ -7666,7 +7673,7 @@
       },
       {
         "id": "RATIO-9.02/f8-01.3",
-        "prompt": "8 workers can build 576 m of road in 18 days.\n(a) Answer: 4\n(b) Answer: 48\n(c) Suppose no one leaves and the chief wants the road finished in 16 days instead. How many workers would the gang need from the start? Type the number only.",
+        "prompt": "8 workers can build 576 m of road in 18 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 4\n(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?\nAnswer: 48\n(c) Suppose no one leaves and the chief wants the road finished in 16 days instead. How many workers would the gang need from the start? Type the number only.",
         "context": "workers-building-a-village-access-road",
         "answer": "9",
         "accepted": [
@@ -7679,7 +7686,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 4 m of road per worker.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 4 × 16 = 64 m of road a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 576 ÷ 64 = 9 workers.",
+          "RATIO-9.02/s3": "576 ÷ (4 × 16) = 9 workers.",
           "RATIO-9.02/s4": "You checked it: 9 × 4 × 16 = 576 m of road."
         },
         "templateId": "RATIO-9.02/t-exam-road",
@@ -7724,8 +7731,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the drones and then by the days: 546 ÷ (3 × 7) = 26 seedlings.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 26 seedlings is what one drone gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 26 × 3 × 7 = 546 seedlings."
+          "RATIO-9.02/s2": "546 ÷ (3 × 7) = 26 seedlings is what one drone does in one day.",
+          "RATIO-9.02/s4": "546 ÷ (3 × 7) = 26. Check: 26 × 3 × 7 = 546."
         },
         "templateId": "RATIO-9.02/t-exam-drones",
         "numbers": [
@@ -7762,7 +7769,7 @@
       },
       {
         "id": "RATIO-9.02/f9-01.2",
-        "prompt": "In a trial, 3 drones plant 546 seedlings on a hillside in 7 days.\n(a) Answer: 26\n(b) How many days would 5 drones need to plant 1040 seedlings, each working at the same rate? Type the number only.",
+        "prompt": "In a trial, 3 drones plant 546 seedlings on a hillside in 7 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 26\n(b) How many days would 5 drones need to plant 1040 seedlings, each working at the same rate? Type the number only.",
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "8",
         "accepted": [
@@ -7774,9 +7781,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one drone in one day: 546 ÷ (3 × 7) = 26 seedlings.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 5 × 26 = 130 seedlings a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1040 ÷ 130 = 8 days.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 8 × 26 = 1040 seedlings."
+          "RATIO-9.02/s2": "One does 546 ÷ (3 × 7) = 26, so 5 do 5 × 26 = 130 a day.",
+          "RATIO-9.02/s3": "One does 546 ÷ (3 × 7) = 26. Then 1040 ÷ (5 × 26) = 8 days.",
+          "RATIO-9.02/s4": "One does 546 ÷ (3 × 7) = 26. Check: 5 × 8 × 26 = 1040."
         },
         "templateId": "RATIO-9.02/t-exam-drones",
         "numbers": [
@@ -7816,7 +7823,7 @@
       },
       {
         "id": "RATIO-9.02/f9-01.3",
-        "prompt": "In a trial, 3 drones plant 546 seedlings on a hillside in 7 days.\n(a) Answer: 26\n(b) Answer: 8\n(c) The whole hillside needs 546 seedlings in 3 days. How many drones would be needed? Type the number only.",
+        "prompt": "In a trial, 3 drones plant 546 seedlings on a hillside in 7 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 26\n(b) How many days would 5 drones need to plant 1040 seedlings, each working at the same rate?\nAnswer: 8\n(c) The whole hillside needs 546 seedlings in 3 days. How many drones would be needed? Type the number only.",
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "7",
         "accepted": [
@@ -7829,7 +7836,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 26 seedlings per drone.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 26 × 3 = 78 seedlings a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 546 ÷ 78 = 7 drones.",
+          "RATIO-9.02/s3": "546 ÷ (26 × 3) = 7 drones.",
           "RATIO-9.02/s4": "You checked it: 7 × 26 × 3 = 546 seedlings."
         },
         "templateId": "RATIO-9.02/t-exam-drones",
@@ -7875,8 +7882,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the carpenters and then by the days: 240 ÷ (5 × 8) = 6 desks.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 6 desks is what one carpenter gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 6 × 5 × 8 = 240 desks."
+          "RATIO-9.02/s2": "240 ÷ (5 × 8) = 6 desks is what one carpenter does in one day.",
+          "RATIO-9.02/s4": "240 ÷ (5 × 8) = 6. Check: 6 × 5 × 8 = 240."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
         "numbers": [
@@ -7913,7 +7920,7 @@
       },
       {
         "id": "RATIO-9.02/f10-01.2",
-        "prompt": "5 carpenters make 240 desks in 8 days.\n(a) Answer: 6\n(b) How many days do 7 carpenters need to make 294 desks, each working at the same rate? Type the number only.",
+        "prompt": "5 carpenters make 240 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 6\n(b) How many days do 7 carpenters need to make 294 desks, each working at the same rate? Type the number only.",
         "context": "carpenters-making-school-desks",
         "answer": "7",
         "accepted": [
@@ -7925,9 +7932,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one carpenter in one day: 240 ÷ (5 × 8) = 6 desks.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 7 × 6 = 42 desks a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 294 ÷ 42 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 7 × 7 × 6 = 294 desks."
+          "RATIO-9.02/s2": "One does 240 ÷ (5 × 8) = 6, so 7 do 7 × 6 = 42 a day.",
+          "RATIO-9.02/s3": "One does 240 ÷ (5 × 8) = 6. Then 294 ÷ (7 × 6) = 7 days.",
+          "RATIO-9.02/s4": "One does 240 ÷ (5 × 8) = 6. Check: 7 × 7 × 6 = 294."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
         "numbers": [
@@ -7967,7 +7974,7 @@
       },
       {
         "id": "RATIO-9.02/f10-01.3",
-        "prompt": "5 carpenters make 240 desks in 8 days.\n(a) Answer: 6\n(b) Answer: 7\n(c) The school needs all 240 desks in 5 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "prompt": "5 carpenters make 240 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 6\n(b) How many days do 7 carpenters need to make 294 desks, each working at the same rate?\nAnswer: 7\n(c) The school needs all 240 desks in 5 days. How many carpenters must the workshop put on the job? Type the number only.",
         "context": "carpenters-making-school-desks",
         "answer": "8",
         "accepted": [
@@ -7980,7 +7987,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 6 desks per carpenter.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 6 × 5 = 30 desks a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 240 ÷ 30 = 8 carpenters.",
+          "RATIO-9.02/s3": "240 ÷ (6 × 5) = 8 carpenters.",
           "RATIO-9.02/s4": "You checked it: 8 × 6 × 5 = 240 desks."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
@@ -8054,7 +8061,7 @@
       },
       {
         "id": "RATIO-9.02/f11-01.2",
-        "prompt": "16 workers can harvest a farm in 18 days.\n(a) Answer: 288\n(b) They work for 4 days. Then 2 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
+        "prompt": "16 workers can harvest a farm in 18 days.\n(a) How many worker-days is the whole job?\nAnswer: 288\n(b) They work for 4 days. Then 2 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "16",
         "accepted": [
@@ -8066,9 +8073,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the whole job first: 16 × 18 = 288 worker-days.",
-          "RATIO-9.02/s2": "You took off what the 16 workers had already done in 4 days: 16 × 4 = 64, so 224 worker-days was left.",
-          "RATIO-9.02/s3": "You divided what is left by what the crew that stayed gets through in one day: 224 ÷ (14) = 16 more days.",
-          "RATIO-9.02/s4": "You checked it: 14 × 16 = 224 worker-days, which is the part still to do."
+          "RATIO-9.02/s2": "Take off the work done: 16 × 18 − 16 × 4 = 224 worker-days left.",
+          "RATIO-9.02/s3": "16 × 18 − 16 × 4 = 224 left. 224 ÷ 14 = 16 more days.",
+          "RATIO-9.02/s4": "Check: 14 × 16 = 224, the same as 16 × 18 − 16 × 4."
         },
         "templateId": "RATIO-9.02/t-exam-harvest",
         "numbers": [
@@ -8107,7 +8114,7 @@
       },
       {
         "id": "RATIO-9.02/f11-01.3",
-        "prompt": "16 workers can harvest a farm in 18 days.\n(a) Answer: 288\n(b) Answer: 16\n(c) The farmer now wants the whole job done in 16 days. How many workers must she hire from the start? Type the number only.",
+        "prompt": "16 workers can harvest a farm in 18 days.\n(a) How many worker-days is the whole job?\nAnswer: 288\n(b) They work for 4 days. Then 2 of the workers are sent to another farm. How many more days does the crew that is left need?\nAnswer: 16\n(c) The farmer now wants the whole job done in 16 days. How many workers must she hire from the start? Type the number only.",
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "18",
         "accepted": [
@@ -8191,7 +8198,7 @@
       },
       {
         "id": "RATIO-9.02/f12-01.2",
-        "prompt": "15 workers can harvest a farm in 14 days.\n(a) Answer: 210\n(b) They work for 6 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
+        "prompt": "15 workers can harvest a farm in 14 days.\n(a) How many worker-days is the whole job?\nAnswer: 210\n(b) They work for 6 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "10",
         "accepted": [
@@ -8203,9 +8210,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the whole job first: 15 × 14 = 210 worker-days.",
-          "RATIO-9.02/s2": "You took off what the 15 workers had already done in 6 days: 15 × 6 = 90, so 120 worker-days was left.",
-          "RATIO-9.02/s3": "You divided what is left by what the crew that stayed gets through in one day: 120 ÷ (12) = 10 more days.",
-          "RATIO-9.02/s4": "You checked it: 12 × 10 = 120 worker-days, which is the part still to do."
+          "RATIO-9.02/s2": "Take off the work done: 15 × 14 − 15 × 6 = 120 worker-days left.",
+          "RATIO-9.02/s3": "15 × 14 − 15 × 6 = 120 left. 120 ÷ 12 = 10 more days.",
+          "RATIO-9.02/s4": "Check: 12 × 10 = 120, the same as 15 × 14 − 15 × 6."
         },
         "templateId": "RATIO-9.02/t-exam-harvest",
         "numbers": [
@@ -8244,7 +8251,7 @@
       },
       {
         "id": "RATIO-9.02/f12-01.3",
-        "prompt": "15 workers can harvest a farm in 14 days.\n(a) Answer: 210\n(b) Answer: 10\n(c) The farmer now wants the whole job done in 10 days. How many workers must she hire from the start? Type the number only.",
+        "prompt": "15 workers can harvest a farm in 14 days.\n(a) How many worker-days is the whole job?\nAnswer: 210\n(b) They work for 6 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need?\nAnswer: 10\n(c) The farmer now wants the whole job done in 10 days. How many workers must she hire from the start? Type the number only.",
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "21",
         "accepted": [
@@ -8300,8 +8307,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the carpenters and then by the days: 528 ÷ (6 × 8) = 11 desks.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 11 desks is what one carpenter gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 11 × 6 × 8 = 528 desks."
+          "RATIO-9.02/s2": "528 ÷ (6 × 8) = 11 desks is what one carpenter does in one day.",
+          "RATIO-9.02/s4": "528 ÷ (6 × 8) = 11. Check: 11 × 6 × 8 = 528."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
         "numbers": [
@@ -8338,7 +8345,7 @@
       },
       {
         "id": "RATIO-9.02/f14-01.2",
-        "prompt": "6 carpenters make 528 desks in 8 days.\n(a) Answer: 11\n(b) How many days do 4 carpenters need to make 264 desks, each working at the same rate? Type the number only.",
+        "prompt": "6 carpenters make 528 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 11\n(b) How many days do 4 carpenters need to make 264 desks, each working at the same rate? Type the number only.",
         "context": "carpenters-making-school-desks",
         "answer": "6",
         "accepted": [
@@ -8350,9 +8357,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one carpenter in one day: 528 ÷ (6 × 8) = 11 desks.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 11 = 44 desks a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 264 ÷ 44 = 6 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 6 × 11 = 264 desks."
+          "RATIO-9.02/s2": "One does 528 ÷ (6 × 8) = 11, so 4 do 4 × 11 = 44 a day.",
+          "RATIO-9.02/s3": "One does 528 ÷ (6 × 8) = 11. Then 264 ÷ (4 × 11) = 6 days.",
+          "RATIO-9.02/s4": "One does 528 ÷ (6 × 8) = 11. Check: 4 × 6 × 11 = 264."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
         "numbers": [
@@ -8392,7 +8399,7 @@
       },
       {
         "id": "RATIO-9.02/f14-01.3",
-        "prompt": "6 carpenters make 528 desks in 8 days.\n(a) Answer: 11\n(b) Answer: 6\n(c) The school needs all 528 desks in 4 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "prompt": "6 carpenters make 528 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 11\n(b) How many days do 4 carpenters need to make 264 desks, each working at the same rate?\nAnswer: 6\n(c) The school needs all 528 desks in 4 days. How many carpenters must the workshop put on the job? Type the number only.",
         "context": "carpenters-making-school-desks",
         "answer": "12",
         "accepted": [
@@ -8405,7 +8412,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 11 desks per carpenter.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 11 × 4 = 44 desks a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 528 ÷ 44 = 12 carpenters.",
+          "RATIO-9.02/s3": "528 ÷ (11 × 4) = 12 carpenters.",
           "RATIO-9.02/s4": "You checked it: 12 × 11 × 4 = 528 desks."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
@@ -8451,8 +8458,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the workers and then by the days: 432 ÷ (8 × 18) = 3 m of road.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 3 m of road is what one worker gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 3 × 8 × 18 = 432 m of road."
+          "RATIO-9.02/s2": "432 ÷ (8 × 18) = 3 m of road is what one worker does in one day.",
+          "RATIO-9.02/s4": "432 ÷ (8 × 18) = 3. Check: 3 × 8 × 18 = 432."
         },
         "templateId": "RATIO-9.02/t-exam-road",
         "numbers": [
@@ -8489,7 +8496,7 @@
       },
       {
         "id": "RATIO-9.02/f15-01.2",
-        "prompt": "8 workers can build 432 m of road in 18 days.\n(a) Answer: 3\n(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "prompt": "8 workers can build 432 m of road in 18 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 3\n(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
         "context": "workers-building-a-village-access-road",
         "answer": "48",
         "accepted": [
@@ -8501,9 +8508,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the whole job first: 8 × 18 × 3 = 432 m of road.",
-          "RATIO-9.02/s2": "You took off what the 8 workers had already done in 6 days: 8 × 6 × 3 = 144, so 288 m of road was left.",
-          "RATIO-9.02/s3": "You divided what is left by what the crew that stayed gets through in one day: 288 ÷ (2 × 3) = 48 more days.",
-          "RATIO-9.02/s4": "You checked it: 2 × 48 × 3 = 288 m of road, which is the part still to do."
+          "RATIO-9.02/s2": "Take off the work done: 8 × 18 × 3 − 8 × 6 × 3 = 288 m of road left.",
+          "RATIO-9.02/s3": "8 × 18 × 3 − 8 × 6 × 3 = 288 left. 288 ÷ (2 × 3) = 48 more days.",
+          "RATIO-9.02/s4": "Check: 2 × 48 × 3 = 288, the same as 8 × 18 × 3 − 8 × 6 × 3."
         },
         "templateId": "RATIO-9.02/t-exam-road",
         "numbers": [
@@ -8543,7 +8550,7 @@
       },
       {
         "id": "RATIO-9.02/f15-01.3",
-        "prompt": "8 workers can build 432 m of road in 18 days.\n(a) Answer: 3\n(b) Answer: 48\n(c) Suppose no one leaves and the chief wants the road finished in 16 days instead. How many workers would the gang need from the start? Type the number only.",
+        "prompt": "8 workers can build 432 m of road in 18 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 3\n(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?\nAnswer: 48\n(c) Suppose no one leaves and the chief wants the road finished in 16 days instead. How many workers would the gang need from the start? Type the number only.",
         "context": "workers-building-a-village-access-road",
         "answer": "9",
         "accepted": [
@@ -8556,7 +8563,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 3 m of road per worker.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 3 × 16 = 48 m of road a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 432 ÷ 48 = 9 workers.",
+          "RATIO-9.02/s3": "432 ÷ (3 × 16) = 9 workers.",
           "RATIO-9.02/s4": "You checked it: 9 × 3 × 16 = 432 m of road."
         },
         "templateId": "RATIO-9.02/t-exam-road",
@@ -8601,8 +8608,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the carpenters and then by the days: 320 ÷ (5 × 8) = 8 desks.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 8 desks is what one carpenter gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 8 × 5 × 8 = 320 desks."
+          "RATIO-9.02/s2": "320 ÷ (5 × 8) = 8 desks is what one carpenter does in one day.",
+          "RATIO-9.02/s4": "320 ÷ (5 × 8) = 8. Check: 8 × 5 × 8 = 320."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
         "numbers": [
@@ -8639,7 +8646,7 @@
       },
       {
         "id": "RATIO-9.02/f17-01.2",
-        "prompt": "5 carpenters make 320 desks in 8 days.\n(a) Answer: 8\n(b) How many days do 4 carpenters need to make 224 desks, each working at the same rate? Type the number only.",
+        "prompt": "5 carpenters make 320 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 8\n(b) How many days do 4 carpenters need to make 224 desks, each working at the same rate? Type the number only.",
         "context": "carpenters-making-school-desks",
         "answer": "7",
         "accepted": [
@@ -8651,9 +8658,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one carpenter in one day: 320 ÷ (5 × 8) = 8 desks.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 8 = 32 desks a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 224 ÷ 32 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 7 × 8 = 224 desks."
+          "RATIO-9.02/s2": "One does 320 ÷ (5 × 8) = 8, so 4 do 4 × 8 = 32 a day.",
+          "RATIO-9.02/s3": "One does 320 ÷ (5 × 8) = 8. Then 224 ÷ (4 × 8) = 7 days.",
+          "RATIO-9.02/s4": "One does 320 ÷ (5 × 8) = 8. Check: 4 × 7 × 8 = 224."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
         "numbers": [
@@ -8693,7 +8700,7 @@
       },
       {
         "id": "RATIO-9.02/f17-01.3",
-        "prompt": "5 carpenters make 320 desks in 8 days.\n(a) Answer: 8\n(b) Answer: 7\n(c) The school needs all 320 desks in 2 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "prompt": "5 carpenters make 320 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 8\n(b) How many days do 4 carpenters need to make 224 desks, each working at the same rate?\nAnswer: 7\n(c) The school needs all 320 desks in 2 days. How many carpenters must the workshop put on the job? Type the number only.",
         "context": "carpenters-making-school-desks",
         "answer": "20",
         "accepted": [
@@ -8706,7 +8713,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 8 desks per carpenter.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 8 × 2 = 16 desks a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 320 ÷ 16 = 20 carpenters.",
+          "RATIO-9.02/s3": "320 ÷ (8 × 2) = 20 carpenters.",
           "RATIO-9.02/s4": "You checked it: 20 × 8 × 2 = 320 desks."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
@@ -8752,8 +8759,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the workers and then by the days: 720 ÷ (12 × 10) = 6 m of road.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 6 m of road is what one worker gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 6 × 12 × 10 = 720 m of road."
+          "RATIO-9.02/s2": "720 ÷ (12 × 10) = 6 m of road is what one worker does in one day.",
+          "RATIO-9.02/s4": "720 ÷ (12 × 10) = 6. Check: 6 × 12 × 10 = 720."
         },
         "templateId": "RATIO-9.02/t-exam-road",
         "numbers": [
@@ -8790,7 +8797,7 @@
       },
       {
         "id": "RATIO-9.02/f18-01.2",
-        "prompt": "12 workers can build 720 m of road in 10 days.\n(a) Answer: 6\n(b) After 4 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "prompt": "12 workers can build 720 m of road in 10 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 6\n(b) After 4 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
         "context": "workers-building-a-village-access-road",
         "answer": "9",
         "accepted": [
@@ -8802,9 +8809,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the whole job first: 12 × 10 × 6 = 720 m of road.",
-          "RATIO-9.02/s2": "You took off what the 12 workers had already done in 4 days: 12 × 4 × 6 = 288, so 432 m of road was left.",
-          "RATIO-9.02/s3": "You divided what is left by what the crew that stayed gets through in one day: 432 ÷ (8 × 6) = 9 more days.",
-          "RATIO-9.02/s4": "You checked it: 8 × 9 × 6 = 432 m of road, which is the part still to do."
+          "RATIO-9.02/s2": "Take off the work done: 12 × 10 × 6 − 12 × 4 × 6 = 432 m of road left.",
+          "RATIO-9.02/s3": "12 × 10 × 6 − 12 × 4 × 6 = 432 left. 432 ÷ (8 × 6) = 9 more days.",
+          "RATIO-9.02/s4": "Check: 8 × 9 × 6 = 432, the same as 12 × 10 × 6 − 12 × 4 × 6."
         },
         "templateId": "RATIO-9.02/t-exam-road",
         "numbers": [
@@ -8844,7 +8851,7 @@
       },
       {
         "id": "RATIO-9.02/f18-01.3",
-        "prompt": "12 workers can build 720 m of road in 10 days.\n(a) Answer: 6\n(b) Answer: 9\n(c) Suppose no one leaves and the chief wants the road finished in 8 days instead. How many workers would the gang need from the start? Type the number only.",
+        "prompt": "12 workers can build 720 m of road in 10 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 6\n(b) After 4 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?\nAnswer: 9\n(c) Suppose no one leaves and the chief wants the road finished in 8 days instead. How many workers would the gang need from the start? Type the number only.",
         "context": "workers-building-a-village-access-road",
         "answer": "15",
         "accepted": [
@@ -8857,7 +8864,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 6 m of road per worker.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 6 × 8 = 48 m of road a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 720 ÷ 48 = 15 workers.",
+          "RATIO-9.02/s3": "720 ÷ (6 × 8) = 15 workers.",
           "RATIO-9.02/s4": "You checked it: 15 × 6 × 8 = 720 m of road."
         },
         "templateId": "RATIO-9.02/t-exam-road",
@@ -8902,8 +8909,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the carpenters and then by the days: 224 ÷ (4 × 8) = 7 desks.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 7 desks is what one carpenter gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 7 × 4 × 8 = 224 desks."
+          "RATIO-9.02/s2": "224 ÷ (4 × 8) = 7 desks is what one carpenter does in one day.",
+          "RATIO-9.02/s4": "224 ÷ (4 × 8) = 7. Check: 7 × 4 × 8 = 224."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
         "numbers": [
@@ -8940,7 +8947,7 @@
       },
       {
         "id": "RATIO-9.02/f19-01.2",
-        "prompt": "4 carpenters make 224 desks in 8 days.\n(a) Answer: 7\n(b) How many days do 6 carpenters need to make 294 desks, each working at the same rate? Type the number only.",
+        "prompt": "4 carpenters make 224 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 7\n(b) How many days do 6 carpenters need to make 294 desks, each working at the same rate? Type the number only.",
         "context": "carpenters-making-school-desks",
         "answer": "7",
         "accepted": [
@@ -8952,9 +8959,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one carpenter in one day: 224 ÷ (4 × 8) = 7 desks.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 6 × 7 = 42 desks a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 294 ÷ 42 = 7 days.",
-          "RATIO-9.02/s4": "You checked it back: 6 × 7 × 7 = 294 desks."
+          "RATIO-9.02/s2": "One does 224 ÷ (4 × 8) = 7, so 6 do 6 × 7 = 42 a day.",
+          "RATIO-9.02/s3": "One does 224 ÷ (4 × 8) = 7. Then 294 ÷ (6 × 7) = 7 days.",
+          "RATIO-9.02/s4": "One does 224 ÷ (4 × 8) = 7. Check: 6 × 7 × 7 = 294."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
         "numbers": [
@@ -8994,7 +9001,7 @@
       },
       {
         "id": "RATIO-9.02/f19-01.3",
-        "prompt": "4 carpenters make 224 desks in 8 days.\n(a) Answer: 7\n(b) Answer: 7\n(c) The school needs all 224 desks in 2 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "prompt": "4 carpenters make 224 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 7\n(b) How many days do 6 carpenters need to make 294 desks, each working at the same rate?\nAnswer: 7\n(c) The school needs all 224 desks in 2 days. How many carpenters must the workshop put on the job? Type the number only.",
         "context": "carpenters-making-school-desks",
         "answer": "16",
         "accepted": [
@@ -9007,7 +9014,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 7 desks per carpenter.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 7 × 2 = 14 desks a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 224 ÷ 14 = 16 carpenters.",
+          "RATIO-9.02/s3": "224 ÷ (7 × 2) = 16 carpenters.",
           "RATIO-9.02/s4": "You checked it: 16 × 7 × 2 = 224 desks."
         },
         "templateId": "RATIO-9.02/t-exam-machines",
@@ -9053,8 +9060,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the workers and then by the days: 1920 ÷ (16 × 20) = 6 m of road.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 6 m of road is what one worker gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 6 × 16 × 20 = 1920 m of road."
+          "RATIO-9.02/s2": "1920 ÷ (16 × 20) = 6 m of road is what one worker does in one day.",
+          "RATIO-9.02/s4": "1920 ÷ (16 × 20) = 6. Check: 6 × 16 × 20 = 1920."
         },
         "templateId": "RATIO-9.02/t-exam-road",
         "numbers": [
@@ -9091,7 +9098,7 @@
       },
       {
         "id": "RATIO-9.02/f20-01.2",
-        "prompt": "16 workers can build 1920 m of road in 20 days.\n(a) Answer: 6\n(b) After 5 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "prompt": "16 workers can build 1920 m of road in 20 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 6\n(b) After 5 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
         "context": "workers-building-a-village-access-road",
         "answer": "24",
         "accepted": [
@@ -9103,9 +9110,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the whole job first: 16 × 20 × 6 = 1920 m of road.",
-          "RATIO-9.02/s2": "You took off what the 16 workers had already done in 5 days: 16 × 5 × 6 = 480, so 1440 m of road was left.",
-          "RATIO-9.02/s3": "You divided what is left by what the crew that stayed gets through in one day: 1440 ÷ (10 × 6) = 24 more days.",
-          "RATIO-9.02/s4": "You checked it: 10 × 24 × 6 = 1440 m of road, which is the part still to do."
+          "RATIO-9.02/s2": "Take off the work done: 16 × 20 × 6 − 16 × 5 × 6 = 1440 m of road left.",
+          "RATIO-9.02/s3": "16 × 20 × 6 − 16 × 5 × 6 = 1440 left. 1440 ÷ (10 × 6) = 24 more days.",
+          "RATIO-9.02/s4": "Check: 10 × 24 × 6 = 1440, the same as 16 × 20 × 6 − 16 × 5 × 6."
         },
         "templateId": "RATIO-9.02/t-exam-road",
         "numbers": [
@@ -9145,7 +9152,7 @@
       },
       {
         "id": "RATIO-9.02/f20-01.3",
-        "prompt": "16 workers can build 1920 m of road in 20 days.\n(a) Answer: 6\n(b) Answer: 24\n(c) Suppose no one leaves and the chief wants the road finished in 16 days instead. How many workers would the gang need from the start? Type the number only.",
+        "prompt": "16 workers can build 1920 m of road in 20 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 6\n(b) After 5 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?\nAnswer: 24\n(c) Suppose no one leaves and the chief wants the road finished in 16 days instead. How many workers would the gang need from the start? Type the number only.",
         "context": "workers-building-a-village-access-road",
         "answer": "20",
         "accepted": [
@@ -9158,7 +9165,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 6 m of road per worker.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 6 × 16 = 96 m of road a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1920 ÷ 96 = 20 workers.",
+          "RATIO-9.02/s3": "1920 ÷ (6 × 16) = 20 workers.",
           "RATIO-9.02/s4": "You checked it: 20 × 6 × 16 = 1920 m of road."
         },
         "templateId": "RATIO-9.02/t-exam-road",
@@ -9203,8 +9210,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the drones and then by the days: 1110 ÷ (5 × 6) = 37 seedlings.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 37 seedlings is what one drone gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 37 × 5 × 6 = 1110 seedlings."
+          "RATIO-9.02/s2": "1110 ÷ (5 × 6) = 37 seedlings is what one drone does in one day.",
+          "RATIO-9.02/s4": "1110 ÷ (5 × 6) = 37. Check: 37 × 5 × 6 = 1110."
         },
         "templateId": "RATIO-9.02/t-exam-drones",
         "numbers": [
@@ -9241,7 +9248,7 @@
       },
       {
         "id": "RATIO-9.02/f21-01.2",
-        "prompt": "In a trial, 5 drones plant 1110 seedlings on a hillside in 6 days.\n(a) Answer: 37\n(b) How many days would 4 drones need to plant 1184 seedlings, each working at the same rate? Type the number only.",
+        "prompt": "In a trial, 5 drones plant 1110 seedlings on a hillside in 6 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 37\n(b) How many days would 4 drones need to plant 1184 seedlings, each working at the same rate? Type the number only.",
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "8",
         "accepted": [
@@ -9253,9 +9260,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the work of one drone in one day: 1110 ÷ (5 × 6) = 37 seedlings.",
-          "RATIO-9.02/s2": "You multiplied that by the new group: 4 × 37 = 148 seedlings a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1184 ÷ 148 = 8 days.",
-          "RATIO-9.02/s4": "You checked it back: 4 × 8 × 37 = 1184 seedlings."
+          "RATIO-9.02/s2": "One does 1110 ÷ (5 × 6) = 37, so 4 do 4 × 37 = 148 a day.",
+          "RATIO-9.02/s3": "One does 1110 ÷ (5 × 6) = 37. Then 1184 ÷ (4 × 37) = 8 days.",
+          "RATIO-9.02/s4": "One does 1110 ÷ (5 × 6) = 37. Check: 4 × 8 × 37 = 1184."
         },
         "templateId": "RATIO-9.02/t-exam-drones",
         "numbers": [
@@ -9295,7 +9302,7 @@
       },
       {
         "id": "RATIO-9.02/f21-01.3",
-        "prompt": "In a trial, 5 drones plant 1110 seedlings on a hillside in 6 days.\n(a) Answer: 37\n(b) Answer: 8\n(c) The whole hillside needs 1110 seedlings in 5 days. How many drones would be needed? Type the number only.",
+        "prompt": "In a trial, 5 drones plant 1110 seedlings on a hillside in 6 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 37\n(b) How many days would 4 drones need to plant 1184 seedlings, each working at the same rate?\nAnswer: 8\n(c) The whole hillside needs 1110 seedlings in 5 days. How many drones would be needed? Type the number only.",
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "6",
         "accepted": [
@@ -9308,7 +9315,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 37 seedlings per drone.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 37 × 5 = 185 seedlings a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 1110 ÷ 185 = 6 drones.",
+          "RATIO-9.02/s3": "1110 ÷ (37 × 5) = 6 drones.",
           "RATIO-9.02/s4": "You checked it: 6 × 37 × 5 = 1110 seedlings."
         },
         "templateId": "RATIO-9.02/t-exam-drones",
@@ -9354,8 +9361,8 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You divided the whole job by the workers and then by the days: 900 ÷ (10 × 18) = 5 m of road.",
-          "RATIO-9.02/s2": "Only after that do you multiply by a group: this 5 m of road is what one worker gets through in one day.",
-          "RATIO-9.02/s4": "You checked it back: 5 × 10 × 18 = 900 m of road."
+          "RATIO-9.02/s2": "900 ÷ (10 × 18) = 5 m of road is what one worker does in one day.",
+          "RATIO-9.02/s4": "900 ÷ (10 × 18) = 5. Check: 5 × 10 × 18 = 900."
         },
         "templateId": "RATIO-9.02/t-exam-road",
         "numbers": [
@@ -9392,7 +9399,7 @@
       },
       {
         "id": "RATIO-9.02/f22-01.2",
-        "prompt": "10 workers can build 900 m of road in 18 days.\n(a) Answer: 5\n(b) After 4 days, 3 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "prompt": "10 workers can build 900 m of road in 18 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 5\n(b) After 4 days, 3 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
         "context": "workers-building-a-village-access-road",
         "answer": "20",
         "accepted": [
@@ -9404,9 +9411,9 @@
         "form": null,
         "whys": {
           "RATIO-9.02/s1": "You found the whole job first: 10 × 18 × 5 = 900 m of road.",
-          "RATIO-9.02/s2": "You took off what the 10 workers had already done in 4 days: 10 × 4 × 5 = 200, so 700 m of road was left.",
-          "RATIO-9.02/s3": "You divided what is left by what the crew that stayed gets through in one day: 700 ÷ (7 × 5) = 20 more days.",
-          "RATIO-9.02/s4": "You checked it: 7 × 20 × 5 = 700 m of road, which is the part still to do."
+          "RATIO-9.02/s2": "Take off the work done: 10 × 18 × 5 − 10 × 4 × 5 = 700 m of road left.",
+          "RATIO-9.02/s3": "10 × 18 × 5 − 10 × 4 × 5 = 700 left. 700 ÷ (7 × 5) = 20 more days.",
+          "RATIO-9.02/s4": "Check: 7 × 20 × 5 = 700, the same as 10 × 18 × 5 − 10 × 4 × 5."
         },
         "templateId": "RATIO-9.02/t-exam-road",
         "numbers": [
@@ -9446,7 +9453,7 @@
       },
       {
         "id": "RATIO-9.02/f22-01.3",
-        "prompt": "10 workers can build 900 m of road in 18 days.\n(a) Answer: 5\n(b) Answer: 20\n(c) Suppose no one leaves and the chief wants the road finished in 15 days instead. How many workers would the gang need from the start? Type the number only.",
+        "prompt": "10 workers can build 900 m of road in 18 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 5\n(b) After 4 days, 3 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?\nAnswer: 20\n(c) Suppose no one leaves and the chief wants the road finished in 15 days instead. How many workers would the gang need from the start? Type the number only.",
         "context": "workers-building-a-village-access-road",
         "answer": "12",
         "accepted": [
@@ -9459,7 +9466,7 @@
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 5 m of road per worker.",
           "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 5 × 15 = 75 m of road a day.",
-          "RATIO-9.02/s3": "You divided the job by that: 900 ÷ 75 = 12 workers.",
+          "RATIO-9.02/s3": "900 ÷ (5 × 15) = 12 workers.",
           "RATIO-9.02/s4": "You checked it: 12 × 5 × 15 = 900 m of road."
         },
         "templateId": "RATIO-9.02/t-exam-road",

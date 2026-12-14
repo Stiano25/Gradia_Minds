@@ -2594,7 +2594,7 @@
       },
       {
         "id": "DEC-8.02/f11-01.2",
-        "prompt": "Imagine Kiptoo jogs at a steady pace and finishes a whole lap in 3 minutes.\nAnswer: 0.(3)\n(b) Write the fraction of a lap Kiptoo covers in 5 minutes as a recurring decimal.",
+        "prompt": "Imagine Kiptoo jogs at a steady pace and finishes a whole lap in 3 minutes.\n(a) Write the fraction of a lap Kiptoo covers in one minute as a recurring decimal.\nAnswer: 0.(3)\n(b) Write the fraction of a lap Kiptoo covers in 5 minutes as a recurring decimal.",
         "context": "laps",
         "answer": "1.(6)",
         "accepted": [
@@ -2971,7 +2971,7 @@
       },
       {
         "id": "DEC-8.02/f19-01.2",
-        "prompt": "Imagine Achieng jogs at a steady pace and finishes a whole lap in 11 minutes.\nAnswer: 0.(09)\n(b) Write the fraction of a lap Achieng covers in 5 minutes as a recurring decimal.",
+        "prompt": "Imagine Achieng jogs at a steady pace and finishes a whole lap in 11 minutes.\n(a) Write the fraction of a lap Achieng covers in one minute as a recurring decimal.\nAnswer: 0.(09)\n(b) Write the fraction of a lap Achieng covers in 5 minutes as a recurring decimal.",
         "context": "laps",
         "answer": "0.(45)",
         "accepted": [
@@ -3395,7 +3395,7 @@
       },
       {
         "id": "DEC-8.02/f30-01.2",
-        "prompt": "Imagine Achieng jogs at a steady pace and finishes a whole lap in 6 minutes.\nAnswer: 0.1(6)\n(b) Write the fraction of a lap Achieng covers in 5 minutes as a recurring decimal.",
+        "prompt": "Imagine Achieng jogs at a steady pace and finishes a whole lap in 6 minutes.\n(a) Write the fraction of a lap Achieng covers in one minute as a recurring decimal.\nAnswer: 0.1(6)\n(b) Write the fraction of a lap Achieng covers in 5 minutes as a recurring decimal.",
         "context": "laps",
         "answer": "0.8(3)",
         "accepted": [
@@ -3537,7 +3537,7 @@
       },
       {
         "id": "DEC-8.02/f34-01.2",
-        "prompt": "Imagine Achieng jogs at a steady pace and finishes a whole lap in 9 minutes.\nAnswer: 0.(1)\n(b) Write the fraction of a lap Achieng covers in 5 minutes as a recurring decimal.",
+        "prompt": "Imagine Achieng jogs at a steady pace and finishes a whole lap in 9 minutes.\n(a) Write the fraction of a lap Achieng covers in one minute as a recurring decimal.\nAnswer: 0.(1)\n(b) Write the fraction of a lap Achieng covers in 5 minutes as a recurring decimal.",
         "context": "laps",
         "answer": "0.(5)",
         "accepted": [
@@ -4951,7 +4951,7 @@
       },
       {
         "id": "DEC-8.02/f1-01.2",
-        "prompt": "Answer: 0.1(6)\n(b) Hence write 5/6 as a recurring decimal.",
+        "prompt": "(a) Change 1/6 to a recurring decimal.\nAnswer: 0.1(6)\n(b) Hence write 5/6 as a recurring decimal.",
         "context": null,
         "answer": "0.8(3)",
         "accepted": [
@@ -5047,7 +5047,7 @@
       },
       {
         "id": "DEC-8.02/f2-01.2",
-        "prompt": "Answer: 0.(27)\n(b) Write 8/11 as a recurring decimal.",
+        "prompt": "(a) Write 3/11 as a recurring decimal.\nAnswer: 0.(27)\n(b) Write 8/11 as a recurring decimal.",
         "context": null,
         "answer": "0.(72)",
         "accepted": [
@@ -5143,7 +5143,7 @@
       },
       {
         "id": "DEC-8.02/f3-01.2",
-        "prompt": "Answer: 1.(4)\n(b) Write 22/9 as a recurring decimal.",
+        "prompt": "(a) Write 13/9 as a recurring decimal.\nAnswer: 1.(4)\n(b) Write 22/9 as a recurring decimal.",
         "context": null,
         "answer": "2.(4)",
         "accepted": [
@@ -5239,7 +5239,7 @@
       },
       {
         "id": "DEC-8.02/f4-01.2",
-        "prompt": "Answer: 0.(63)\n(b) Write 4/11 as a recurring decimal.",
+        "prompt": "(a) Write 7/11 as a recurring decimal.\nAnswer: 0.(63)\n(b) Write 4/11 as a recurring decimal.",
         "context": null,
         "answer": "0.(36)",
         "accepted": [
@@ -5335,7 +5335,7 @@
       },
       {
         "id": "DEC-8.02/f5-01.2",
-        "prompt": "Answer: 2.(4)\n(b) Write 31/9 as a recurring decimal.",
+        "prompt": "(a) Write 22/9 as a recurring decimal.\nAnswer: 2.(4)\n(b) Write 31/9 as a recurring decimal.",
         "context": null,
         "answer": "3.(4)",
         "accepted": [
@@ -5431,7 +5431,7 @@
       },
       {
         "id": "DEC-8.02/f6-01.2",
-        "prompt": "Answer: 0.(54)\n(b) Write 7/11 as a recurring decimal.",
+        "prompt": "(a) Write 6/11 as a recurring decimal.\nAnswer: 0.(54)\n(b) Write 7/11 as a recurring decimal.",
         "context": null,
         "answer": "0.(63)",
         "accepted": [
@@ -5527,7 +5527,7 @@
       },
       {
         "id": "DEC-8.02/f7-01.2",
-        "prompt": "Answer: 0.(3)\n(b) Write 8/15 as a recurring decimal.",
+        "prompt": "(a) Write 1/3 as a recurring decimal.\nAnswer: 0.(3)\n(b) Write 8/15 as a recurring decimal.",
         "context": null,
         "answer": "0.5(3)",
         "accepted": [
@@ -5576,7 +5576,7 @@
       },
       {
         "id": "DEC-8.02/f8-01.2",
-        "prompt": "Answer: 0.(3)\n(b) Write 3/7 as a recurring decimal.",
+        "prompt": "(a) Write 1/3 as a recurring decimal.\nAnswer: 0.(3)\n(b) Write 3/7 as a recurring decimal.",
         "context": null,
         "answer": "0.(428571)",
         "accepted": [
@@ -5672,7 +5672,7 @@
       },
       {
         "id": "DEC-8.02/f9-01.2",
-        "prompt": "Answer: 1.(1)\n(b) Write 19/9 as a recurring decimal.",
+        "prompt": "(a) Write 10/9 as a recurring decimal.\nAnswer: 1.(1)\n(b) Write 19/9 as a recurring decimal.",
         "context": null,
         "answer": "2.(1)",
         "accepted": [
@@ -5768,7 +5768,7 @@
       },
       {
         "id": "DEC-8.02/f10-01.2",
-        "prompt": "Answer: 0.(6)\n(b) Write 1/15 as a recurring decimal.",
+        "prompt": "(a) Write 2/3 as a recurring decimal.\nAnswer: 0.(6)\n(b) Write 1/15 as a recurring decimal.",
         "context": null,
         "answer": "0.0(6)",
         "accepted": [
@@ -5864,7 +5864,7 @@
       },
       {
         "id": "DEC-8.02/f12-01.2",
-        "prompt": "Answer: 0.(36)\n(b) Write 5/11 as a recurring decimal.",
+        "prompt": "(a) Write 4/11 as a recurring decimal.\nAnswer: 0.(36)\n(b) Write 5/11 as a recurring decimal.",
         "context": null,
         "answer": "0.(45)",
         "accepted": [
@@ -5960,7 +5960,7 @@
       },
       {
         "id": "DEC-8.02/f13-01.2",
-        "prompt": "Answer: 1.8(3)\n(b) Write 17/6 as a recurring decimal.",
+        "prompt": "(a) Write 11/6 as a recurring decimal.\nAnswer: 1.8(3)\n(b) Write 17/6 as a recurring decimal.",
         "context": null,
         "answer": "2.8(3)",
         "accepted": [
@@ -6056,7 +6056,7 @@
       },
       {
         "id": "DEC-8.02/f14-01.2",
-        "prompt": "Answer: 1.1(6)\n(b) Write 13/6 as a recurring decimal.",
+        "prompt": "(a) Write 7/6 as a recurring decimal.\nAnswer: 1.1(6)\n(b) Write 13/6 as a recurring decimal.",
         "context": null,
         "answer": "2.1(6)",
         "accepted": [
@@ -6152,7 +6152,7 @@
       },
       {
         "id": "DEC-8.02/f16-01.2",
-        "prompt": "Answer: 0.(8)\n(b) Write 1/7 as a recurring decimal.",
+        "prompt": "(a) Write 8/9 as a recurring decimal.\nAnswer: 0.(8)\n(b) Write 1/7 as a recurring decimal.",
         "context": null,
         "answer": "0.(142857)",
         "accepted": [
@@ -6248,7 +6248,7 @@
       },
       {
         "id": "DEC-8.02/f17-01.2",
-        "prompt": "Answer: 2.(3)\n(b) Write 10/3 as a recurring decimal.",
+        "prompt": "(a) Write 7/3 as a recurring decimal.\nAnswer: 2.(3)\n(b) Write 10/3 as a recurring decimal.",
         "context": null,
         "answer": "3.(3)",
         "accepted": [
@@ -6344,7 +6344,7 @@
       },
       {
         "id": "DEC-8.02/f18-01.2",
-        "prompt": "Answer: 3.(4)\n(b) Write 40/9 as a recurring decimal.",
+        "prompt": "(a) Write 31/9 as a recurring decimal.\nAnswer: 3.(4)\n(b) Write 40/9 as a recurring decimal.",
         "context": null,
         "answer": "4.(4)",
         "accepted": [
@@ -6393,7 +6393,7 @@
       },
       {
         "id": "DEC-8.02/f20-01.2",
-        "prompt": "Answer: 0.(8)\n(b) Write 1/15 as a recurring decimal.",
+        "prompt": "(a) Write 8/9 as a recurring decimal.\nAnswer: 0.(8)\n(b) Write 1/15 as a recurring decimal.",
         "context": null,
         "answer": "0.0(6)",
         "accepted": [
@@ -6489,7 +6489,7 @@
       },
       {
         "id": "DEC-8.02/f22-01.2",
-        "prompt": "Answer: 3.1(6)\n(b) Write 25/6 as a recurring decimal.",
+        "prompt": "(a) Write 19/6 as a recurring decimal.\nAnswer: 3.1(6)\n(b) Write 25/6 as a recurring decimal.",
         "context": null,
         "answer": "4.1(6)",
         "accepted": [
@@ -6585,7 +6585,7 @@
       },
       {
         "id": "DEC-8.02/f23-01.2",
-        "prompt": "Answer: 0.8(3)\n(b) Write 7/12 as a recurring decimal.",
+        "prompt": "(a) Write 5/6 as a recurring decimal.\nAnswer: 0.8(3)\n(b) Write 7/12 as a recurring decimal.",
         "context": null,
         "answer": "0.58(3)",
         "accepted": [
@@ -6681,7 +6681,7 @@
       },
       {
         "id": "DEC-8.02/f24-01.2",
-        "prompt": "Answer: 1.(2)\n(b) Write 20/9 as a recurring decimal.",
+        "prompt": "(a) Write 11/9 as a recurring decimal.\nAnswer: 1.(2)\n(b) Write 20/9 as a recurring decimal.",
         "context": null,
         "answer": "2.(2)",
         "accepted": [
@@ -6777,7 +6777,7 @@
       },
       {
         "id": "DEC-8.02/f25-01.2",
-        "prompt": "Answer: 2.(8)\n(b) Write 35/9 as a recurring decimal.",
+        "prompt": "(a) Write 26/9 as a recurring decimal.\nAnswer: 2.(8)\n(b) Write 35/9 as a recurring decimal.",
         "context": null,
         "answer": "3.(8)",
         "accepted": [
@@ -6873,7 +6873,7 @@
       },
       {
         "id": "DEC-8.02/f26-01.2",
-        "prompt": "Answer: 0.(72)\n(b) Write 9/11 as a recurring decimal.",
+        "prompt": "(a) Write 8/11 as a recurring decimal.\nAnswer: 0.(72)\n(b) Write 9/11 as a recurring decimal.",
         "context": null,
         "answer": "0.(81)",
         "accepted": [
@@ -6969,7 +6969,7 @@
       },
       {
         "id": "DEC-8.02/f32-01.2",
-        "prompt": "Answer: 3.(6)\n(b) Write 14/3 as a recurring decimal.",
+        "prompt": "(a) Write 11/3 as a recurring decimal.\nAnswer: 3.(6)\n(b) Write 14/3 as a recurring decimal.",
         "context": null,
         "answer": "4.(6)",
         "accepted": [
@@ -7065,7 +7065,7 @@
       },
       {
         "id": "DEC-8.02/f33-01.2",
-        "prompt": "Answer: 1.(3)\n(b) Write 7/3 as a recurring decimal.",
+        "prompt": "(a) Write 4/3 as a recurring decimal.\nAnswer: 1.(3)\n(b) Write 7/3 as a recurring decimal.",
         "context": null,
         "answer": "2.(3)",
         "accepted": [
@@ -7161,7 +7161,7 @@
       },
       {
         "id": "DEC-8.02/f35-01.2",
-        "prompt": "Answer: 0.(7)\n(b) Write 5/12 as a recurring decimal.",
+        "prompt": "(a) Write 7/9 as a recurring decimal.\nAnswer: 0.(7)\n(b) Write 5/12 as a recurring decimal.",
         "context": null,
         "answer": "0.41(6)",
         "accepted": [
@@ -7210,7 +7210,7 @@
       },
       {
         "id": "DEC-8.02/f36-01.2",
-        "prompt": "Answer: 0.(3)\n(b) Write 7/12 as a recurring decimal.",
+        "prompt": "(a) Write 1/3 as a recurring decimal.\nAnswer: 0.(3)\n(b) Write 7/12 as a recurring decimal.",
         "context": null,
         "answer": "0.58(3)",
         "accepted": [
@@ -7306,7 +7306,7 @@
       },
       {
         "id": "DEC-8.02/f38-01.2",
-        "prompt": "Answer: 1.(6)\n(b) Write 8/3 as a recurring decimal.",
+        "prompt": "(a) Write 5/3 as a recurring decimal.\nAnswer: 1.(6)\n(b) Write 8/3 as a recurring decimal.",
         "context": null,
         "answer": "2.(6)",
         "accepted": [
@@ -7402,7 +7402,7 @@
       },
       {
         "id": "DEC-8.02/f39-01.2",
-        "prompt": "Answer: 2.(1)\n(b) Write 28/9 as a recurring decimal.",
+        "prompt": "(a) Write 19/9 as a recurring decimal.\nAnswer: 2.(1)\n(b) Write 28/9 as a recurring decimal.",
         "context": null,
         "answer": "3.(1)",
         "accepted": [
@@ -7451,7 +7451,7 @@
       },
       {
         "id": "DEC-8.02/f40-01.2",
-        "prompt": "Answer: 0.8(3)\n(b) Write 11/12 as a recurring decimal.",
+        "prompt": "(a) Write 5/6 as a recurring decimal.\nAnswer: 0.8(3)\n(b) Write 11/12 as a recurring decimal.",
         "context": null,
         "answer": "0.91(6)",
         "accepted": [
@@ -7547,7 +7547,7 @@
       },
       {
         "id": "DEC-8.02/f41-01.2",
-        "prompt": "Answer: 1.(5)\n(b) Write 23/9 as a recurring decimal.",
+        "prompt": "(a) Write 14/9 as a recurring decimal.\nAnswer: 1.(5)\n(b) Write 23/9 as a recurring decimal.",
         "context": null,
         "answer": "2.(5)",
         "accepted": [
@@ -7643,7 +7643,7 @@
       },
       {
         "id": "DEC-8.02/f43-01.2",
-        "prompt": "Answer: 2.1(6)\n(b) Write 19/6 as a recurring decimal.",
+        "prompt": "(a) Write 13/6 as a recurring decimal.\nAnswer: 2.1(6)\n(b) Write 19/6 as a recurring decimal.",
         "context": null,
         "answer": "3.1(6)",
         "accepted": [
@@ -7692,7 +7692,7 @@
       },
       {
         "id": "DEC-8.02/f44-01.2",
-        "prompt": "Answer: 0.(3)\n(b) Write 6/7 as a recurring decimal.",
+        "prompt": "(a) Write 1/3 as a recurring decimal.\nAnswer: 0.(3)\n(b) Write 6/7 as a recurring decimal.",
         "context": null,
         "answer": "0.(857142)",
         "accepted": [

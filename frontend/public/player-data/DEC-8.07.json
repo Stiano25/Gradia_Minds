@@ -184,8 +184,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 3 x 3 = 9.",
-          "DEC-8.07/s3": "Then you subtracted: 16.1 - 9 = 7.1.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 16.1, as it should be."
+          "DEC-8.07/s3": "3 x 3 = 9, then 16.1 - 9 = 7.1.",
+          "DEC-8.07/s4": "Check: the answer is less than 16.1, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -234,8 +234,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 3.4 x 4 = 13.6.",
-          "DEC-8.07/s3": "Then you subtracted: 21.1 - 13.6 = 7.5.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 21.1, as it should be."
+          "DEC-8.07/s3": "3.4 x 4 = 13.6, then 21.1 - 13.6 = 7.5.",
+          "DEC-8.07/s4": "Check: the answer is less than 21.1, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -284,8 +284,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 9.4 - 0.5 = 8.9.",
-          "DEC-8.07/s2": "Then you multiplied: 3.2 x 8.9 = 28.48.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 8.9, and 3.2 of those is 28.48."
+          "DEC-8.07/s2": "9.4 - 0.5 = 8.9, then 3.2 x 8.9 = 28.48.",
+          "DEC-8.07/s4": "Check: 9.4 - 0.5 = 8.9, and 3.2 lots of 8.9 is 28.48."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -334,8 +334,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1 x 4 = 4.",
-          "DEC-8.07/s3": "Then you subtracted: 6.5 - 4 = 2.5.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 6.5, as it should be."
+          "DEC-8.07/s3": "1 x 4 = 4, then 6.5 - 4 = 2.5.",
+          "DEC-8.07/s4": "Check: the answer is less than 6.5, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -384,8 +384,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 13 x 3 = 39.",
-          "DEC-8.07/s3": "Then you subtracted: 200 - 39 = 161.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 200, as it should be."
+          "DEC-8.07/s3": "13 x 3 = 39, then 200 - 39 = 161.",
+          "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -426,8 +426,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 18 x 2 = 36.",
-          "DEC-8.07/s3": "Then you subtracted: 200 - 36 = 164.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 200, as it should be."
+          "DEC-8.07/s3": "18 x 2 = 36, then 200 - 36 = 164.",
+          "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -468,8 +468,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.2 x 3 = 3.6.",
-          "DEC-8.07/s3": "Then you subtracted: 11.1 - 3.6 = 7.5.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 11.1, as it should be."
+          "DEC-8.07/s3": "1.2 x 3 = 3.6, then 11.1 - 3.6 = 7.5.",
+          "DEC-8.07/s4": "Check: the answer is less than 11.1, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -518,8 +518,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 19 x 3 = 57.",
-          "DEC-8.07/s3": "Then you subtracted: 100 - 57 = 43.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 100, as it should be."
+          "DEC-8.07/s3": "19 x 3 = 57, then 100 - 57 = 43.",
+          "DEC-8.07/s4": "Check: the answer is less than 100, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -560,8 +560,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 19 x 5 = 95.",
-          "DEC-8.07/s3": "Then you subtracted: 200 - 95 = 105.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 200, as it should be."
+          "DEC-8.07/s3": "19 x 5 = 95, then 200 - 95 = 105.",
+          "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -602,8 +602,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 6.3 - 1.4 = 4.9.",
-          "DEC-8.07/s2": "Then you multiplied: 1.8 x 4.9 = 8.82.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 4.9, and 1.8 of those is 8.82."
+          "DEC-8.07/s2": "6.3 - 1.4 = 4.9, then 1.8 x 4.9 = 8.82.",
+          "DEC-8.07/s4": "Check: 6.3 - 1.4 = 4.9, and 1.8 lots of 4.9 is 8.82."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -652,8 +652,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.6 x 2 = 3.2.",
-          "DEC-8.07/s3": "Then you subtracted: 7.6 - 3.2 = 4.4.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 7.6, as it should be."
+          "DEC-8.07/s3": "1.6 x 2 = 3.2, then 7.6 - 3.2 = 4.4.",
+          "DEC-8.07/s4": "Check: the answer is less than 7.6, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -702,8 +702,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2.6 x 3 = 7.8.",
-          "DEC-8.07/s3": "Then you added: 2.2 + 7.8 = 10.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 2.2, as it should be."
+          "DEC-8.07/s3": "2.6 x 3 = 7.8, then 2.2 + 7.8 = 10.",
+          "DEC-8.07/s4": "Check: the answer is more than 2.2, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -752,8 +752,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 0.3 x 4 = 1.2.",
-          "DEC-8.07/s3": "Then you subtracted: 5 - 1.2 = 3.8.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 5, as it should be."
+          "DEC-8.07/s3": "0.3 x 4 = 1.2, then 5 - 1.2 = 3.8.",
+          "DEC-8.07/s4": "Check: the answer is less than 5, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -802,8 +802,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 8.4 - 4 = 4.4.",
-          "DEC-8.07/s2": "Then you multiplied: 5.6 x 4.4 = 24.64.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 4.4, and 5.6 of those is 24.64."
+          "DEC-8.07/s2": "8.4 - 4 = 4.4, then 5.6 x 4.4 = 24.64.",
+          "DEC-8.07/s4": "Check: 8.4 - 4 = 4.4, and 5.6 lots of 4.4 is 24.64."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -852,8 +852,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 14 x 2 = 28.",
-          "DEC-8.07/s3": "Then you subtracted: 50 - 28 = 22.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 50, as it should be."
+          "DEC-8.07/s3": "14 x 2 = 28, then 50 - 28 = 22.",
+          "DEC-8.07/s4": "Check: the answer is less than 50, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -894,8 +894,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2.8 x 3 = 8.4.",
-          "DEC-8.07/s3": "Then you added: 9.1 + 8.4 = 17.5.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 9.1, as it should be."
+          "DEC-8.07/s3": "2.8 x 3 = 8.4, then 9.1 + 8.4 = 17.5.",
+          "DEC-8.07/s4": "Check: the answer is more than 9.1, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -944,8 +944,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2.4 x 2 = 4.8.",
-          "DEC-8.07/s3": "Then you subtracted: 11.3 - 4.8 = 6.5.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 11.3, as it should be."
+          "DEC-8.07/s3": "2.4 x 2 = 4.8, then 11.3 - 4.8 = 6.5.",
+          "DEC-8.07/s4": "Check: the answer is less than 11.3, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -994,8 +994,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2.9 x 4 = 11.6.",
-          "DEC-8.07/s3": "Then you added: 3.8 + 11.6 = 15.4.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 3.8, as it should be."
+          "DEC-8.07/s3": "2.9 x 4 = 11.6, then 3.8 + 11.6 = 15.4.",
+          "DEC-8.07/s4": "Check: the answer is more than 3.8, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -1044,8 +1044,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 0.5 x 5 = 2.5.",
-          "DEC-8.07/s3": "Then you added: 4.7 + 2.5 = 7.2.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 4.7, as it should be."
+          "DEC-8.07/s3": "0.5 x 5 = 2.5, then 4.7 + 2.5 = 7.2.",
+          "DEC-8.07/s4": "Check: the answer is more than 4.7, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -1094,8 +1094,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2.4 x 4 = 9.6.",
-          "DEC-8.07/s3": "Then you subtracted: 13.4 - 9.6 = 3.8.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 13.4, as it should be."
+          "DEC-8.07/s3": "2.4 x 4 = 9.6, then 13.4 - 9.6 = 3.8.",
+          "DEC-8.07/s4": "Check: the answer is less than 13.4, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -1144,8 +1144,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 16 x 4 = 64.",
-          "DEC-8.07/s3": "Then you subtracted: 200 - 64 = 136.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 200, as it should be."
+          "DEC-8.07/s3": "16 x 4 = 64, then 200 - 64 = 136.",
+          "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -1186,8 +1186,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.4 x 4 = 5.6.",
-          "DEC-8.07/s3": "Then you subtracted: 13 - 5.6 = 7.4.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 13, as it should be."
+          "DEC-8.07/s3": "1.4 x 4 = 5.6, then 13 - 5.6 = 7.4.",
+          "DEC-8.07/s4": "Check: the answer is less than 13, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -1236,8 +1236,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 17 x 3 = 51.",
-          "DEC-8.07/s3": "Then you subtracted: 200 - 51 = 149.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 200, as it should be."
+          "DEC-8.07/s3": "17 x 3 = 51, then 200 - 51 = 149.",
+          "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -1278,8 +1278,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 4.4 - 0.5 = 3.9.",
-          "DEC-8.07/s2": "Then you multiplied: 7.6 x 3.9 = 29.64.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 3.9, and 7.6 of those is 29.64."
+          "DEC-8.07/s2": "4.4 - 0.5 = 3.9, then 7.6 x 3.9 = 29.64.",
+          "DEC-8.07/s4": "Check: 4.4 - 0.5 = 3.9, and 7.6 lots of 3.9 is 29.64."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -1327,8 +1327,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 3.7 x 4 = 14.8.",
-          "DEC-8.07/s3": "Then you subtracted: 15.6 - 14.8 = 0.8.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 15.6, as it should be."
+          "DEC-8.07/s3": "3.7 x 4 = 14.8, then 15.6 - 14.8 = 0.8.",
+          "DEC-8.07/s4": "Check: the answer is less than 15.6, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -1377,8 +1377,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2.4 x 2 = 4.8.",
-          "DEC-8.07/s3": "Then you added: 5 + 4.8 = 9.8.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 5, as it should be."
+          "DEC-8.07/s3": "2.4 x 2 = 4.8, then 5 + 4.8 = 9.8.",
+          "DEC-8.07/s4": "Check: the answer is more than 5, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -1427,8 +1427,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2.4 x 4 = 9.6.",
-          "DEC-8.07/s3": "Then you added: 6.1 + 9.6 = 15.7.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 6.1, as it should be."
+          "DEC-8.07/s3": "2.4 x 4 = 9.6, then 6.1 + 9.6 = 15.7.",
+          "DEC-8.07/s4": "Check: the answer is more than 6.1, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -1477,8 +1477,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.2 x 4 = 4.8.",
-          "DEC-8.07/s3": "Then you added: 2.4 + 4.8 = 7.2.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 2.4, as it should be."
+          "DEC-8.07/s3": "1.2 x 4 = 4.8, then 2.4 + 4.8 = 7.2.",
+          "DEC-8.07/s4": "Check: the answer is more than 2.4, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -1527,8 +1527,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.1 x 4 = 4.4.",
-          "DEC-8.07/s3": "Then you added: 6.3 + 4.4 = 10.7.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 6.3, as it should be."
+          "DEC-8.07/s3": "1.1 x 4 = 4.4, then 6.3 + 4.4 = 10.7.",
+          "DEC-8.07/s4": "Check: the answer is more than 6.3, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -1577,8 +1577,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 18 x 5 = 90.",
-          "DEC-8.07/s3": "Then you subtracted: 200 - 90 = 110.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 200, as it should be."
+          "DEC-8.07/s3": "18 x 5 = 90, then 200 - 90 = 110.",
+          "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -1619,8 +1619,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 15 x 3 = 45.",
-          "DEC-8.07/s3": "Then you subtracted: 100 - 45 = 55.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 100, as it should be."
+          "DEC-8.07/s3": "15 x 3 = 45, then 100 - 45 = 55.",
+          "DEC-8.07/s4": "Check: the answer is less than 100, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -1661,8 +1661,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 8.2 - 3.2 = 5.",
-          "DEC-8.07/s2": "Then you multiplied: 9.7 x 5 = 48.5.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 5, and 9.7 of those is 48.5."
+          "DEC-8.07/s2": "8.2 - 3.2 = 5, then 9.7 x 5 = 48.5.",
+          "DEC-8.07/s4": "Check: 8.2 - 3.2 = 5, and 9.7 lots of 5 is 48.5."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -1711,8 +1711,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 3.5 - 0.9 = 2.6.",
-          "DEC-8.07/s2": "Then you multiplied: 1.4 x 2.6 = 3.64.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 2.6, and 1.4 of those is 3.64."
+          "DEC-8.07/s2": "3.5 - 0.9 = 2.6, then 1.4 x 2.6 = 3.64.",
+          "DEC-8.07/s4": "Check: 3.5 - 0.9 = 2.6, and 1.4 lots of 2.6 is 3.64."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -1761,8 +1761,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 10.2 - 2.1 = 8.1.",
-          "DEC-8.07/s2": "Then you multiplied: 9.6 x 8.1 = 77.76.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 8.1, and 9.6 of those is 77.76."
+          "DEC-8.07/s2": "10.2 - 2.1 = 8.1, then 9.6 x 8.1 = 77.76.",
+          "DEC-8.07/s4": "Check: 10.2 - 2.1 = 8.1, and 9.6 lots of 8.1 is 77.76."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -1811,8 +1811,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 19 x 2 = 38.",
-          "DEC-8.07/s3": "Then you subtracted: 50 - 38 = 12.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 50, as it should be."
+          "DEC-8.07/s3": "19 x 2 = 38, then 50 - 38 = 12.",
+          "DEC-8.07/s4": "Check: the answer is less than 50, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -1853,8 +1853,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 10.4 - 4 = 6.4.",
-          "DEC-8.07/s2": "Then you multiplied: 1.3 x 6.4 = 8.32.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 6.4, and 1.3 of those is 8.32."
+          "DEC-8.07/s2": "10.4 - 4 = 6.4, then 1.3 x 6.4 = 8.32.",
+          "DEC-8.07/s4": "Check: 10.4 - 4 = 6.4, and 1.3 lots of 6.4 is 8.32."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -1903,8 +1903,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 6.2 - 3.7 = 2.5.",
-          "DEC-8.07/s2": "Then you multiplied: 2.1 x 2.5 = 5.25.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 2.5, and 2.1 of those is 5.25."
+          "DEC-8.07/s2": "6.2 - 3.7 = 2.5, then 2.1 x 2.5 = 5.25.",
+          "DEC-8.07/s4": "Check: 6.2 - 3.7 = 2.5, and 2.1 lots of 2.5 is 5.25."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -1953,8 +1953,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 3.8 - 0.7 = 3.1.",
-          "DEC-8.07/s2": "Then you multiplied: 6.2 x 3.1 = 19.22.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 3.1, and 6.2 of those is 19.22."
+          "DEC-8.07/s2": "3.8 - 0.7 = 3.1, then 6.2 x 3.1 = 19.22.",
+          "DEC-8.07/s4": "Check: 3.8 - 0.7 = 3.1, and 6.2 lots of 3.1 is 19.22."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -2003,8 +2003,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.7 x 3 = 5.1.",
-          "DEC-8.07/s3": "Then you subtracted: 12.6 - 5.1 = 7.5.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 12.6, as it should be."
+          "DEC-8.07/s3": "1.7 x 3 = 5.1, then 12.6 - 5.1 = 7.5.",
+          "DEC-8.07/s4": "Check: the answer is less than 12.6, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -2053,8 +2053,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.3 x 4 = 5.2.",
-          "DEC-8.07/s3": "Then you added: 8.3 + 5.2 = 13.5.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 8.3, as it should be."
+          "DEC-8.07/s3": "1.3 x 4 = 5.2, then 8.3 + 5.2 = 13.5.",
+          "DEC-8.07/s4": "Check: the answer is more than 8.3, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -2103,8 +2103,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2.7 x 3 = 8.1.",
-          "DEC-8.07/s3": "Then you added: 1.3 + 8.1 = 9.4.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 1.3, as it should be."
+          "DEC-8.07/s3": "2.7 x 3 = 8.1, then 1.3 + 8.1 = 9.4.",
+          "DEC-8.07/s4": "Check: the answer is more than 1.3, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -2153,8 +2153,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2.3 x 2 = 4.6.",
-          "DEC-8.07/s3": "Then you subtracted: 12.6 - 4.6 = 8.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 12.6, as it should be."
+          "DEC-8.07/s3": "2.3 x 2 = 4.6, then 12.6 - 4.6 = 8.",
+          "DEC-8.07/s4": "Check: the answer is less than 12.6, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -2203,8 +2203,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 13 x 3 = 39.",
-          "DEC-8.07/s3": "Then you subtracted: 50 - 39 = 11.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 50, as it should be."
+          "DEC-8.07/s3": "13 x 3 = 39, then 50 - 39 = 11.",
+          "DEC-8.07/s4": "Check: the answer is less than 50, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -2245,8 +2245,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.3 x 2 = 2.6.",
-          "DEC-8.07/s3": "Then you added: 6.3 + 2.6 = 8.9.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 6.3, as it should be."
+          "DEC-8.07/s3": "1.3 x 2 = 2.6, then 6.3 + 2.6 = 8.9.",
+          "DEC-8.07/s4": "Check: the answer is more than 6.3, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -2295,8 +2295,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 3.6 x 2 = 7.2.",
-          "DEC-8.07/s3": "Then you subtracted: 9.7 - 7.2 = 2.5.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 9.7, as it should be."
+          "DEC-8.07/s3": "3.6 x 2 = 7.2, then 9.7 - 7.2 = 2.5.",
+          "DEC-8.07/s4": "Check: the answer is less than 9.7, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -2345,8 +2345,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 3.3 x 4 = 13.2.",
-          "DEC-8.07/s3": "Then you subtracted: 16.8 - 13.2 = 3.6.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 16.8, as it should be."
+          "DEC-8.07/s3": "3.3 x 4 = 13.2, then 16.8 - 13.2 = 3.6.",
+          "DEC-8.07/s4": "Check: the answer is less than 16.8, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -2395,8 +2395,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 3.5 x 4 = 14.",
-          "DEC-8.07/s3": "Then you subtracted: 19.7 - 14 = 5.7.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 19.7, as it should be."
+          "DEC-8.07/s3": "3.5 x 4 = 14, then 19.7 - 14 = 5.7.",
+          "DEC-8.07/s4": "Check: the answer is less than 19.7, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -2445,8 +2445,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 2 - 0.6 = 1.4.",
-          "DEC-8.07/s2": "Then you multiplied: 6.5 x 1.4 = 9.1.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 1.4, and 6.5 of those is 9.1."
+          "DEC-8.07/s2": "2 - 0.6 = 1.4, then 6.5 x 1.4 = 9.1.",
+          "DEC-8.07/s4": "Check: 2 - 0.6 = 1.4, and 6.5 lots of 1.4 is 9.1."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -2495,8 +2495,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 0.3 x 5 = 1.5.",
-          "DEC-8.07/s3": "Then you added: 7.7 + 1.5 = 9.2.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 7.7, as it should be."
+          "DEC-8.07/s3": "0.3 x 5 = 1.5, then 7.7 + 1.5 = 9.2.",
+          "DEC-8.07/s4": "Check: the answer is more than 7.7, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -2545,8 +2545,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 15 x 5 = 75.",
-          "DEC-8.07/s3": "Then you subtracted: 100 - 75 = 25.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 100, as it should be."
+          "DEC-8.07/s3": "15 x 5 = 75, then 100 - 75 = 25.",
+          "DEC-8.07/s4": "Check: the answer is less than 100, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -2587,8 +2587,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 4.1 - 1.2 = 2.9.",
-          "DEC-8.07/s2": "Then you multiplied: 7.6 x 2.9 = 22.04.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 2.9, and 7.6 of those is 22.04."
+          "DEC-8.07/s2": "4.1 - 1.2 = 2.9, then 7.6 x 2.9 = 22.04.",
+          "DEC-8.07/s4": "Check: 4.1 - 1.2 = 2.9, and 7.6 lots of 2.9 is 22.04."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -2637,8 +2637,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 4 - 3.2 = 0.8.",
-          "DEC-8.07/s2": "Then you multiplied: 7.3 x 0.8 = 5.84.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 0.8, and 7.3 of those is 5.84."
+          "DEC-8.07/s2": "4 - 3.2 = 0.8, then 7.3 x 0.8 = 5.84.",
+          "DEC-8.07/s4": "Check: 4 - 3.2 = 0.8, and 7.3 lots of 0.8 is 5.84."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -2687,8 +2687,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2 x 4 = 8.",
-          "DEC-8.07/s3": "Then you subtracted: 10.7 - 8 = 2.7.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 10.7, as it should be."
+          "DEC-8.07/s3": "2 x 4 = 8, then 10.7 - 8 = 2.7.",
+          "DEC-8.07/s4": "Check: the answer is less than 10.7, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -2737,8 +2737,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 4.3 - 2.6 = 1.7.",
-          "DEC-8.07/s2": "Then you multiplied: 8.1 x 1.7 = 13.77.",
-          "DEC-8.07/s4": "Sense-check: the bracket gave 1.7, and 8.1 of those is 13.77."
+          "DEC-8.07/s2": "4.3 - 2.6 = 1.7, then 8.1 x 1.7 = 13.77.",
+          "DEC-8.07/s4": "Check: 4.3 - 2.6 = 1.7, and 8.1 lots of 1.7 is 13.77."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -2787,8 +2787,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 0.6 x 3 = 1.8.",
-          "DEC-8.07/s3": "Then you added: 9.4 + 1.8 = 11.2.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 9.4, as it should be."
+          "DEC-8.07/s3": "0.6 x 3 = 1.8, then 9.4 + 1.8 = 11.2.",
+          "DEC-8.07/s4": "Check: the answer is more than 9.4, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -2837,8 +2837,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.4 x 2 = 2.8.",
-          "DEC-8.07/s3": "Then you subtracted: 10.1 - 2.8 = 7.3.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 10.1, as it should be."
+          "DEC-8.07/s3": "1.4 x 2 = 2.8, then 10.1 - 2.8 = 7.3.",
+          "DEC-8.07/s4": "Check: the answer is less than 10.1, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
         "numbers": [
@@ -2887,8 +2887,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 14 x 5 = 70.",
-          "DEC-8.07/s3": "Then you subtracted: 100 - 70 = 30.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 100, as it should be."
+          "DEC-8.07/s3": "14 x 5 = 70, then 100 - 70 = 30.",
+          "DEC-8.07/s4": "Check: the answer is less than 100, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -2929,8 +2929,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2.9 x 5 = 14.5.",
-          "DEC-8.07/s3": "Then you added: 5.1 + 14.5 = 19.6.",
-          "DEC-8.07/s4": "Sense-check: the answer is more than 5.1, as it should be."
+          "DEC-8.07/s3": "2.9 x 5 = 14.5, then 5.1 + 14.5 = 19.6.",
+          "DEC-8.07/s4": "Check: the answer is more than 5.1, as it should be."
         },
         "templateId": "DEC-8.07/e-plus-times",
         "numbers": [
@@ -2979,8 +2979,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 19 x 3 = 57.",
-          "DEC-8.07/s3": "Then you subtracted: 200 - 57 = 143.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 200, as it should be."
+          "DEC-8.07/s3": "19 x 3 = 57, then 200 - 57 = 143.",
+          "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -3021,8 +3021,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 14 x 2 = 28.",
-          "DEC-8.07/s3": "Then you subtracted: 200 - 28 = 172.",
-          "DEC-8.07/s4": "Sense-check: the answer is less than 200, as it should be."
+          "DEC-8.07/s3": "14 x 2 = 28, then 200 - 28 = 172.",
+          "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
         "numbers": [
@@ -3065,8 +3065,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 2 + 0.8 = 2.8.",
-          "DEC-8.07/s2": "Then you divided: 2.8 ÷ 0.4 = 7.",
-          "DEC-8.07/s4": "Sense-check: 7 x 0.4 gives back 2.8, so the division is right."
+          "DEC-8.07/s2": "2 + 0.8 = 2.8, then 2.8 ÷ 0.4 = 7.",
+          "DEC-8.07/s4": "Check: 7 x 0.4 = 2.8, the same as 2 + 0.8."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -3115,8 +3115,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 13 ÷ 0.5 = 26, and multiplied: 1.3 x 2 = 2.6.",
-          "DEC-8.07/s3": "Then you subtracted: 26 - 2.6 = 23.4.",
-          "DEC-8.07/s4": "Sense-check: 23.4 is less than 26, because something was taken away."
+          "DEC-8.07/s3": "13 ÷ 0.5 = 26 and 1.3 x 2 = 2.6. 26 - 2.6 = 23.4.",
+          "DEC-8.07/s4": "Check: 23.4 + 1.3 x 2 gives back 13 ÷ 0.5."
         },
         "templateId": "DEC-8.07/s-div-product",
         "numbers": [
@@ -3166,8 +3166,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 8.4 ÷ 0.4 = 21, and multiplied: 0.6 x 3 = 1.8.",
-          "DEC-8.07/s3": "Then you subtracted: 21 - 1.8 = 19.2.",
-          "DEC-8.07/s4": "Sense-check: 19.2 is less than 21, because something was taken away."
+          "DEC-8.07/s3": "8.4 ÷ 0.4 = 21 and 0.6 x 3 = 1.8. 21 - 1.8 = 19.2.",
+          "DEC-8.07/s4": "Check: 19.2 + 0.6 x 3 gives back 8.4 ÷ 0.4."
         },
         "templateId": "DEC-8.07/s-div-product",
         "numbers": [
@@ -3217,8 +3217,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 2 + 4 = 6.",
-          "DEC-8.07/s2": "Then you divided: 6 ÷ 0.5 = 12.",
-          "DEC-8.07/s4": "Sense-check: 12 x 0.5 gives back 6, so the division is right."
+          "DEC-8.07/s2": "2 + 4 = 6, then 6 ÷ 0.5 = 12.",
+          "DEC-8.07/s4": "Check: 12 x 0.5 = 6, the same as 2 + 4."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -3271,8 +3271,8 @@
         "exact": "8.496",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 2.22 x 6.8 = 15.096.",
-          "DEC-8.07/s3": "Then you subtracted, which gave 8.496 before any rounding.",
-          "DEC-8.07/s4": "Only at the end did you round 8.496 to 3 significant figures: 8.5."
+          "DEC-8.07/s3": "2.22 x 6.8 = 15.096, then 15.096 - 6.6 = 8.496.",
+          "DEC-8.07/s4": "2.22 x 6.8 - 6.6 = 8.496. Round only at the end: 8.5."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -3326,8 +3326,8 @@
         "exact": "8.985",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 7.39 x 1.5 = 11.085.",
-          "DEC-8.07/s3": "Then you subtracted, which gave 8.985 before any rounding.",
-          "DEC-8.07/s4": "Only at the end did you round 8.985 to 3 significant figures: 8.99."
+          "DEC-8.07/s3": "7.39 x 1.5 = 11.085, then 11.085 - 2.1 = 8.985.",
+          "DEC-8.07/s4": "7.39 x 1.5 - 2.1 = 8.985. Round only at the end: 8.99."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -3377,8 +3377,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 28 x 5 = 140 and 7 x 4 = 28.",
-          "DEC-8.07/s3": "Then you added them: 140 + 28 = 168.",
-          "DEC-8.07/s4": "Sense-check: 168 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "28 x 5 = 140, 7 x 4 = 28, and 140 + 28 = 168.",
+          "DEC-8.07/s4": "Check: 168 is bigger than 28 x 5 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -3428,8 +3428,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 13 x 5 = 65 and 8 x 5 = 40.",
-          "DEC-8.07/s3": "Then you added them: 65 + 40 = 105.",
-          "DEC-8.07/s4": "Sense-check: 105 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "13 x 5 = 65, 8 x 5 = 40, and 65 + 40 = 105.",
+          "DEC-8.07/s4": "Check: 105 is bigger than 13 x 5 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -3479,8 +3479,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 4.4 x 1.8 = 7.92, then x 7 = 55.44.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 55.44 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 7.92 is about 7.92, and 7 of them is 55.44."
+          "DEC-8.07/s3": "Nothing to add or subtract: 4.4 x 1.8 x 7 = 55.44 is the answer.",
+          "DEC-8.07/s4": "Check: 4.4 x 1.8 = 7.92, and 7.92 x 7 = 55.44."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -3529,8 +3529,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 21 ÷ 0.7 = 30, and multiplied: 1.8 x 2 = 3.6.",
-          "DEC-8.07/s3": "Then you subtracted: 30 - 3.6 = 26.4.",
-          "DEC-8.07/s4": "Sense-check: 26.4 is less than 30, because something was taken away."
+          "DEC-8.07/s3": "21 ÷ 0.7 = 30 and 1.8 x 2 = 3.6. 30 - 3.6 = 26.4.",
+          "DEC-8.07/s4": "Check: 26.4 + 1.8 x 2 gives back 21 ÷ 0.7."
         },
         "templateId": "DEC-8.07/s-div-product",
         "numbers": [
@@ -3580,8 +3580,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 1.7 x 4.2 = 7.14, then x 4 = 28.56.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 28.56 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 7.14 is about 7.14, and 4 of them is 28.56."
+          "DEC-8.07/s3": "Nothing to add or subtract: 1.7 x 4.2 x 4 = 28.56 is the answer.",
+          "DEC-8.07/s4": "Check: 1.7 x 4.2 = 7.14, and 7.14 x 4 = 28.56."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -3630,8 +3630,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 0.4 + 7.6 = 8.",
-          "DEC-8.07/s2": "Then you divided: 8 ÷ 0.5 = 16.",
-          "DEC-8.07/s4": "Sense-check: 16 x 0.5 gives back 8, so the division is right."
+          "DEC-8.07/s2": "0.4 + 7.6 = 8, then 8 ÷ 0.5 = 16.",
+          "DEC-8.07/s4": "Check: 16 x 0.5 = 8, the same as 0.4 + 7.6."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -3684,8 +3684,8 @@
         "exact": "15.935",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 7.95 x 3.3 = 26.235.",
-          "DEC-8.07/s3": "Then you subtracted, which gave 15.935 before any rounding.",
-          "DEC-8.07/s4": "Only at the end did you round 15.935 to 3 significant figures: 15.9."
+          "DEC-8.07/s3": "7.95 x 3.3 = 26.235, then 26.235 - 10.3 = 15.935.",
+          "DEC-8.07/s4": "7.95 x 3.3 - 10.3 = 15.935. Round only at the end: 15.9."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -3735,8 +3735,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 7.6 ÷ 0.4 = 19, and multiplied: 0.5 x 2 = 1.",
-          "DEC-8.07/s3": "Then you subtracted: 19 - 1 = 18.",
-          "DEC-8.07/s4": "Sense-check: 18 is less than 19, because something was taken away."
+          "DEC-8.07/s3": "7.6 ÷ 0.4 = 19 and 0.5 x 2 = 1. 19 - 1 = 18.",
+          "DEC-8.07/s4": "Check: 18 + 0.5 x 2 gives back 7.6 ÷ 0.4."
         },
         "templateId": "DEC-8.07/s-div-product",
         "numbers": [
@@ -3790,8 +3790,8 @@
         "exact": "10.36",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 3.6 x 4.6 = 16.56.",
-          "DEC-8.07/s3": "Then you subtracted, which gave 10.36 before any rounding.",
-          "DEC-8.07/s4": "Only at the end did you round 10.36 to 3 significant figures: 10.4."
+          "DEC-8.07/s3": "3.6 x 4.6 = 16.56, then 16.56 - 6.2 = 10.36.",
+          "DEC-8.07/s4": "3.6 x 4.6 - 6.2 = 10.36. Round only at the end: 10.4."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -3841,8 +3841,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 14 x 2 = 28 and 7 x 4 = 28.",
-          "DEC-8.07/s3": "Then you added them: 28 + 28 = 56.",
-          "DEC-8.07/s4": "Sense-check: 56 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "14 x 2 = 28, 7 x 4 = 28, and 28 + 28 = 56.",
+          "DEC-8.07/s4": "Check: 56 is bigger than 14 x 2 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -3892,8 +3892,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 12 x 3 = 36 and 9 x 4 = 36.",
-          "DEC-8.07/s3": "Then you added them: 36 + 36 = 72.",
-          "DEC-8.07/s4": "Sense-check: 72 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "12 x 3 = 36, 9 x 4 = 36, and 36 + 36 = 72.",
+          "DEC-8.07/s4": "Check: 72 is bigger than 12 x 3 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -3943,8 +3943,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 4.9 x 2.3 = 11.27, then x 2 = 22.54.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 22.54 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 11.27 is about 11.27, and 2 of them is 22.54."
+          "DEC-8.07/s3": "Nothing to add or subtract: 4.9 x 2.3 x 2 = 22.54 is the answer.",
+          "DEC-8.07/s4": "Check: 4.9 x 2.3 = 11.27, and 11.27 x 2 = 22.54."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -3997,8 +3997,8 @@
         "exact": "32.685",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 9.23 x 9.5 = 87.685.",
-          "DEC-8.07/s3": "Then you subtracted, which gave 32.685 before any rounding.",
-          "DEC-8.07/s4": "Only at the end did you round 32.685 to 3 significant figures: 32.7."
+          "DEC-8.07/s3": "9.23 x 9.5 = 87.685, then 87.685 - 55 = 32.685.",
+          "DEC-8.07/s4": "9.23 x 9.5 - 55 = 32.685. Round only at the end: 32.7."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -4048,8 +4048,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 1.1 + 1.3 = 2.4.",
-          "DEC-8.07/s2": "Then you divided: 2.4 ÷ 0.6 = 4.",
-          "DEC-8.07/s4": "Sense-check: 4 x 0.6 gives back 2.4, so the division is right."
+          "DEC-8.07/s2": "1.1 + 1.3 = 2.4, then 2.4 ÷ 0.6 = 4.",
+          "DEC-8.07/s4": "Check: 4 x 0.6 = 2.4, the same as 1.1 + 1.3."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -4090,8 +4090,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 1.1 + 2.9 = 4.",
-          "DEC-8.07/s2": "Then you divided: 4 ÷ 0.5 = 8.",
-          "DEC-8.07/s4": "Sense-check: 8 x 0.5 gives back 4, so the division is right."
+          "DEC-8.07/s2": "1.1 + 2.9 = 4, then 4 ÷ 0.5 = 8.",
+          "DEC-8.07/s4": "Check: 8 x 0.5 = 4, the same as 1.1 + 2.9."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -4144,8 +4144,8 @@
         "exact": "5.316",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 2.96 x 4.6 = 13.616.",
-          "DEC-8.07/s3": "Then you subtracted, which gave 5.316 before any rounding.",
-          "DEC-8.07/s4": "Only at the end did you round 5.316 to 3 significant figures: 5.32."
+          "DEC-8.07/s3": "2.96 x 4.6 = 13.616, then 13.616 - 8.3 = 5.316.",
+          "DEC-8.07/s4": "2.96 x 4.6 - 8.3 = 5.316. Round only at the end: 5.32."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -4195,8 +4195,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 1.9 x 4.4 = 8.36, then x 6 = 50.16.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 50.16 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 8.36 is about 8.36, and 6 of them is 50.16."
+          "DEC-8.07/s3": "Nothing to add or subtract: 1.9 x 4.4 x 6 = 50.16 is the answer.",
+          "DEC-8.07/s4": "Check: 1.9 x 4.4 = 8.36, and 8.36 x 6 = 50.16."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -4245,8 +4245,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 28 x 3 = 84 and 10 x 4 = 40.",
-          "DEC-8.07/s3": "Then you added them: 84 + 40 = 124.",
-          "DEC-8.07/s4": "Sense-check: 124 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "28 x 3 = 84, 10 x 4 = 40, and 84 + 40 = 124.",
+          "DEC-8.07/s4": "Check: 124 is bigger than 28 x 3 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -4296,8 +4296,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 1.9 x 4 = 7.6, then x 8 = 60.8.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 60.8 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 7.6 is about 7.6, and 8 of them is 60.8."
+          "DEC-8.07/s3": "Nothing to add or subtract: 1.9 x 4 x 8 = 60.8 is the answer.",
+          "DEC-8.07/s4": "Check: 1.9 x 4 = 7.6, and 7.6 x 8 = 60.8."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -4346,8 +4346,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 3.2 x 2.7 = 8.64, then x 3 = 25.92.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 25.92 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 8.64 is about 8.64, and 3 of them is 25.92."
+          "DEC-8.07/s3": "Nothing to add or subtract: 3.2 x 2.7 x 3 = 25.92 is the answer.",
+          "DEC-8.07/s4": "Check: 3.2 x 2.7 = 8.64, and 8.64 x 3 = 25.92."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -4396,8 +4396,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 1.3 x 1 = 1.3, then x 3 = 3.9.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 3.9 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 1.3 is about 1.3, and 3 of them is 3.9."
+          "DEC-8.07/s3": "Nothing to add or subtract: 1.3 x 1 x 3 = 3.9 is the answer.",
+          "DEC-8.07/s4": "Check: 1.3 x 1 = 1.3, and 1.3 x 3 = 3.9."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -4446,8 +4446,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 4.5 x 0.6 = 2.7, then x 3 = 8.1.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 8.1 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 2.7 is about 2.7, and 3 of them is 8.1."
+          "DEC-8.07/s3": "Nothing to add or subtract: 4.5 x 0.6 x 3 = 8.1 is the answer.",
+          "DEC-8.07/s4": "Check: 4.5 x 0.6 = 2.7, and 2.7 x 3 = 8.1."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -4496,8 +4496,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 4.9 + 1.5 = 6.4.",
-          "DEC-8.07/s2": "Then you divided: 6.4 ÷ 0.8 = 8.",
-          "DEC-8.07/s4": "Sense-check: 8 x 0.8 gives back 6.4, so the division is right."
+          "DEC-8.07/s2": "4.9 + 1.5 = 6.4, then 6.4 ÷ 0.8 = 8.",
+          "DEC-8.07/s4": "Check: 8 x 0.8 = 6.4, the same as 4.9 + 1.5."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -4546,8 +4546,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 4.3 x 0.8 = 3.44, then x 7 = 24.08.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 24.08 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 3.44 is about 3.44, and 7 of them is 24.08."
+          "DEC-8.07/s3": "Nothing to add or subtract: 4.3 x 0.8 x 7 = 24.08 is the answer.",
+          "DEC-8.07/s4": "Check: 4.3 x 0.8 = 3.44, and 3.44 x 7 = 24.08."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -4596,8 +4596,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 25 x 2 = 50 and 12 x 2 = 24.",
-          "DEC-8.07/s3": "Then you added them: 50 + 24 = 74.",
-          "DEC-8.07/s4": "Sense-check: 74 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "25 x 2 = 50, 12 x 2 = 24, and 50 + 24 = 74.",
+          "DEC-8.07/s4": "Check: 74 is bigger than 25 x 2 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -4647,8 +4647,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 1 x 1.2 = 1.2, then x 3 = 3.6.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 3.6 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 1.2 is about 1.2, and 3 of them is 3.6."
+          "DEC-8.07/s3": "Nothing to add or subtract: 1 x 1.2 x 3 = 3.6 is the answer.",
+          "DEC-8.07/s4": "Check: 1 x 1.2 = 1.2, and 1.2 x 3 = 3.6."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -4697,8 +4697,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 29 x 5 = 145 and 10 x 6 = 60.",
-          "DEC-8.07/s3": "Then you added them: 145 + 60 = 205.",
-          "DEC-8.07/s4": "Sense-check: 205 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "29 x 5 = 145, 10 x 6 = 60, and 145 + 60 = 205.",
+          "DEC-8.07/s4": "Check: 205 is bigger than 29 x 5 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -4748,8 +4748,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 5.9 x 2.8 = 16.52, then x 3 = 49.56.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 49.56 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 16.52 is about 16.52, and 3 of them is 49.56."
+          "DEC-8.07/s3": "Nothing to add or subtract: 5.9 x 2.8 x 3 = 49.56 is the answer.",
+          "DEC-8.07/s4": "Check: 5.9 x 2.8 = 16.52, and 16.52 x 3 = 49.56."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -4802,8 +4802,8 @@
         "exact": "3.604",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 9.54 x 2.6 = 24.804.",
-          "DEC-8.07/s3": "Then you subtracted, which gave 3.604 before any rounding.",
-          "DEC-8.07/s4": "Only at the end did you round 3.604 to 3 significant figures: 3.6."
+          "DEC-8.07/s3": "9.54 x 2.6 = 24.804, then 24.804 - 21.2 = 3.604.",
+          "DEC-8.07/s4": "9.54 x 2.6 - 21.2 = 3.604. Round only at the end: 3.6."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -4853,8 +4853,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 16 x 3 = 48 and 10 x 5 = 50.",
-          "DEC-8.07/s3": "Then you added them: 48 + 50 = 98.",
-          "DEC-8.07/s4": "Sense-check: 98 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "16 x 3 = 48, 10 x 5 = 50, and 48 + 50 = 98.",
+          "DEC-8.07/s4": "Check: 98 is bigger than 16 x 3 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -4904,8 +4904,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 12 x 3 = 36 and 8 x 3 = 24.",
-          "DEC-8.07/s3": "Then you added them: 36 + 24 = 60.",
-          "DEC-8.07/s4": "Sense-check: 60 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "12 x 3 = 36, 8 x 3 = 24, and 36 + 24 = 60.",
+          "DEC-8.07/s4": "Check: 60 is bigger than 12 x 3 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -4955,8 +4955,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 11 x 4 = 44 and 13 x 2 = 26.",
-          "DEC-8.07/s3": "Then you added them: 44 + 26 = 70.",
-          "DEC-8.07/s4": "Sense-check: 70 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "11 x 4 = 44, 13 x 2 = 26, and 44 + 26 = 70.",
+          "DEC-8.07/s4": "Check: 70 is bigger than 11 x 4 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -5006,8 +5006,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 5.2 x 0.5 = 2.6, then x 3 = 7.8.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 7.8 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 2.6 is about 2.6, and 3 of them is 7.8."
+          "DEC-8.07/s3": "Nothing to add or subtract: 5.2 x 0.5 x 3 = 7.8 is the answer.",
+          "DEC-8.07/s4": "Check: 5.2 x 0.5 = 2.6, and 2.6 x 3 = 7.8."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -5056,8 +5056,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 9.9 ÷ 0.3 = 33, and multiplied: 0.3 x 2 = 0.6.",
-          "DEC-8.07/s3": "Then you subtracted: 33 - 0.6 = 32.4.",
-          "DEC-8.07/s4": "Sense-check: 32.4 is less than 33, because something was taken away."
+          "DEC-8.07/s3": "9.9 ÷ 0.3 = 33 and 0.3 x 2 = 0.6. 33 - 0.6 = 32.4.",
+          "DEC-8.07/s4": "Check: 32.4 + 0.3 x 2 gives back 9.9 ÷ 0.3."
         },
         "templateId": "DEC-8.07/s-div-product",
         "numbers": [
@@ -5107,8 +5107,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 12 + 3.2 = 15.2.",
-          "DEC-8.07/s2": "Then you divided: 15.2 ÷ 0.8 = 19.",
-          "DEC-8.07/s4": "Sense-check: 19 x 0.8 gives back 15.2, so the division is right."
+          "DEC-8.07/s2": "12 + 3.2 = 15.2, then 15.2 ÷ 0.8 = 19.",
+          "DEC-8.07/s4": "Check: 19 x 0.8 = 15.2, the same as 12 + 3.2."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -5157,8 +5157,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 21 x 3 = 63 and 7 x 2 = 14.",
-          "DEC-8.07/s3": "Then you added them: 63 + 14 = 77.",
-          "DEC-8.07/s4": "Sense-check: 77 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "21 x 3 = 63, 7 x 2 = 14, and 63 + 14 = 77.",
+          "DEC-8.07/s4": "Check: 77 is bigger than 21 x 3 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -5208,8 +5208,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 0.2 x 4.1 = 0.82, then x 5 = 4.1.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 4.1 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 0.82 is about 0.82, and 5 of them is 4.1."
+          "DEC-8.07/s3": "Nothing to add or subtract: 0.2 x 4.1 x 5 = 4.1 is the answer.",
+          "DEC-8.07/s4": "Check: 0.2 x 4.1 = 0.82, and 0.82 x 5 = 4.1."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -5258,8 +5258,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 11 x 2 = 22 and 10 x 5 = 50.",
-          "DEC-8.07/s3": "Then you added them: 22 + 50 = 72.",
-          "DEC-8.07/s4": "Sense-check: 72 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "11 x 2 = 22, 10 x 5 = 50, and 22 + 50 = 72.",
+          "DEC-8.07/s4": "Check: 72 is bigger than 11 x 2 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -5309,8 +5309,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 2.3 + 8.1 = 10.4.",
-          "DEC-8.07/s2": "Then you divided: 10.4 ÷ 0.8 = 13.",
-          "DEC-8.07/s4": "Sense-check: 13 x 0.8 gives back 10.4, so the division is right."
+          "DEC-8.07/s2": "2.3 + 8.1 = 10.4, then 10.4 ÷ 0.8 = 13.",
+          "DEC-8.07/s4": "Check: 13 x 0.8 = 10.4, the same as 2.3 + 8.1."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -5359,8 +5359,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 7 + 0.6 = 7.6.",
-          "DEC-8.07/s2": "Then you divided: 7.6 ÷ 0.4 = 19.",
-          "DEC-8.07/s4": "Sense-check: 19 x 0.4 gives back 7.6, so the division is right."
+          "DEC-8.07/s2": "7 + 0.6 = 7.6, then 7.6 ÷ 0.4 = 19.",
+          "DEC-8.07/s4": "Check: 19 x 0.4 = 7.6, the same as 7 + 0.6."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -5413,8 +5413,8 @@
         "exact": "10.67",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 1.78 x 6.5 = 11.57.",
-          "DEC-8.07/s3": "Then you subtracted, which gave 10.67 before any rounding.",
-          "DEC-8.07/s4": "Only at the end did you round 10.67 to 3 significant figures: 10.7."
+          "DEC-8.07/s3": "1.78 x 6.5 = 11.57, then 11.57 - 0.9 = 10.67.",
+          "DEC-8.07/s4": "1.78 x 6.5 - 0.9 = 10.67. Round only at the end: 10.7."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -5468,8 +5468,8 @@
         "exact": "18.645",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 4.55 x 5.9 = 26.845.",
-          "DEC-8.07/s3": "Then you subtracted, which gave 18.645 before any rounding.",
-          "DEC-8.07/s4": "Only at the end did you round 18.645 to 3 significant figures: 18.6."
+          "DEC-8.07/s3": "4.55 x 5.9 = 26.845, then 26.845 - 8.2 = 18.645.",
+          "DEC-8.07/s4": "4.55 x 5.9 - 8.2 = 18.645. Round only at the end: 18.6."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -5519,8 +5519,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 10.8 ÷ 0.9 = 12, and multiplied: 1.9 x 3 = 5.7.",
-          "DEC-8.07/s3": "Then you subtracted: 12 - 5.7 = 6.3.",
-          "DEC-8.07/s4": "Sense-check: 6.3 is less than 12, because something was taken away."
+          "DEC-8.07/s3": "10.8 ÷ 0.9 = 12 and 1.9 x 3 = 5.7. 12 - 5.7 = 6.3.",
+          "DEC-8.07/s4": "Check: 6.3 + 1.9 x 3 gives back 10.8 ÷ 0.9."
         },
         "templateId": "DEC-8.07/s-div-product",
         "numbers": [
@@ -5574,8 +5574,8 @@
         "exact": "11.105",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 8.65 x 3.7 = 32.005.",
-          "DEC-8.07/s3": "Then you subtracted, which gave 11.105 before any rounding.",
-          "DEC-8.07/s4": "Only at the end did you round 11.105 to 3 significant figures: 11.1."
+          "DEC-8.07/s3": "8.65 x 3.7 = 32.005, then 32.005 - 20.9 = 11.105.",
+          "DEC-8.07/s4": "8.65 x 3.7 - 20.9 = 11.105. Round only at the end: 11.1."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -5625,8 +5625,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 3.1 + 0.9 = 4.",
-          "DEC-8.07/s2": "Then you divided: 4 ÷ 0.8 = 5.",
-          "DEC-8.07/s4": "Sense-check: 5 x 0.8 gives back 4, so the division is right."
+          "DEC-8.07/s2": "3.1 + 0.9 = 4, then 4 ÷ 0.8 = 5.",
+          "DEC-8.07/s4": "Check: 5 x 0.8 = 4, the same as 3.1 + 0.9."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -5675,8 +5675,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 25 x 2 = 50 and 6 x 6 = 36.",
-          "DEC-8.07/s3": "Then you added them: 50 + 36 = 86.",
-          "DEC-8.07/s4": "Sense-check: 86 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "25 x 2 = 50, 6 x 6 = 36, and 50 + 36 = 86.",
+          "DEC-8.07/s4": "Check: 86 is bigger than 25 x 2 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -5726,8 +5726,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 19 x 2 = 38 and 7 x 6 = 42.",
-          "DEC-8.07/s3": "Then you added them: 38 + 42 = 80.",
-          "DEC-8.07/s4": "Sense-check: 80 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "19 x 2 = 38, 7 x 6 = 42, and 38 + 42 = 80.",
+          "DEC-8.07/s4": "Check: 80 is bigger than 19 x 2 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/s-market",
         "numbers": [
@@ -5777,8 +5777,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 0.5 + 1.6 = 2.1.",
-          "DEC-8.07/s2": "Then you divided: 2.1 ÷ 0.3 = 7.",
-          "DEC-8.07/s4": "Sense-check: 7 x 0.3 gives back 2.1, so the division is right."
+          "DEC-8.07/s2": "0.5 + 1.6 = 2.1, then 2.1 ÷ 0.3 = 7.",
+          "DEC-8.07/s4": "Check: 7 x 0.3 = 2.1, the same as 0.5 + 1.6."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -5819,8 +5819,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 1.4 + 2.1 = 3.5.",
-          "DEC-8.07/s2": "Then you divided: 3.5 ÷ 0.7 = 5.",
-          "DEC-8.07/s4": "Sense-check: 5 x 0.7 gives back 3.5, so the division is right."
+          "DEC-8.07/s2": "1.4 + 2.1 = 3.5, then 3.5 ÷ 0.7 = 5.",
+          "DEC-8.07/s4": "Check: 5 x 0.7 = 3.5, the same as 1.4 + 2.1."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -5869,8 +5869,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied left to right: 4.1 x 3.2 = 13.12, then x 6 = 78.72.",
-          "DEC-8.07/s3": "There is nothing to add or subtract, so the product 78.72 is the answer.",
-          "DEC-8.07/s4": "Sense-check: 13.12 is about 13.12, and 6 of them is 78.72."
+          "DEC-8.07/s3": "Nothing to add or subtract: 4.1 x 3.2 x 6 = 78.72 is the answer.",
+          "DEC-8.07/s4": "Check: 4.1 x 3.2 = 13.12, and 13.12 x 6 = 78.72."
         },
         "templateId": "DEC-8.07/s-times-string",
         "numbers": [
@@ -5919,8 +5919,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 1.6 + 2 = 3.6.",
-          "DEC-8.07/s2": "Then you divided: 3.6 ÷ 0.9 = 4.",
-          "DEC-8.07/s4": "Sense-check: 4 x 0.9 gives back 3.6, so the division is right."
+          "DEC-8.07/s2": "1.6 + 2 = 3.6, then 3.6 ÷ 0.9 = 4.",
+          "DEC-8.07/s4": "Check: 4 x 0.9 = 3.6, the same as 1.6 + 2."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -5961,8 +5961,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 11.4 ÷ 0.6 = 19, and multiplied: 0.7 x 2 = 1.4.",
-          "DEC-8.07/s3": "Then you subtracted: 19 - 1.4 = 17.6.",
-          "DEC-8.07/s4": "Sense-check: 17.6 is less than 19, because something was taken away."
+          "DEC-8.07/s3": "11.4 ÷ 0.6 = 19 and 0.7 x 2 = 1.4. 19 - 1.4 = 17.6.",
+          "DEC-8.07/s4": "Check: 17.6 + 0.7 x 2 gives back 11.4 ÷ 0.6."
         },
         "templateId": "DEC-8.07/s-div-product",
         "numbers": [
@@ -6012,8 +6012,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s1": "You did the bracket first: 1.4 + 3.6 = 5.",
-          "DEC-8.07/s2": "Then you divided: 5 ÷ 0.5 = 10.",
-          "DEC-8.07/s4": "Sense-check: 10 x 0.5 gives back 5, so the division is right."
+          "DEC-8.07/s2": "1.4 + 3.6 = 5, then 5 ÷ 0.5 = 10.",
+          "DEC-8.07/s4": "Check: 10 x 0.5 = 5, the same as 1.4 + 3.6."
         },
         "templateId": "DEC-8.07/s-bracket-div",
         "numbers": [
@@ -6062,8 +6062,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 24.8 ÷ 0.8 = 31, and multiplied: 0.5 x 3 = 1.5.",
-          "DEC-8.07/s3": "Then you subtracted: 31 - 1.5 = 29.5.",
-          "DEC-8.07/s4": "Sense-check: 29.5 is less than 31, because something was taken away."
+          "DEC-8.07/s3": "24.8 ÷ 0.8 = 31 and 0.5 x 3 = 1.5. 31 - 1.5 = 29.5.",
+          "DEC-8.07/s4": "Check: 29.5 + 0.5 x 3 gives back 24.8 ÷ 0.8."
         },
         "templateId": "DEC-8.07/s-div-product",
         "numbers": [
@@ -6103,7 +6103,7 @@
     "exam": [
       {
         "id": "DEC-8.07/f1-01.1",
-        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.\n(a) (a) Work out the cost of the rice.",
+        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.\n(a) Work out the cost of the rice.",
         "context": "rice",
         "answer": "61.5",
         "accepted": [
@@ -6115,7 +6115,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 4.1 x 15 = 61.5.",
-          "DEC-8.07/s4": "Sense-check: 15 is about 15, and 61.5 fits that size."
+          "DEC-8.07/s4": "Check: 61.5 ÷ 15 gives back 4.1."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -6151,7 +6151,7 @@
       },
       {
         "id": "DEC-8.07/f1-01.2",
-        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.\n(a) Answer: 61.5\n(b) (b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 61.5\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
         "context": "rice",
         "answer": "38.5",
         "accepted": [
@@ -6163,7 +6163,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 61.5 = 38.5.",
-          "DEC-8.07/s4": "Sense-check: 38.5 + 61.5 gives back 100, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 38.5 + 61.5 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -6201,7 +6201,7 @@
       },
       {
         "id": "DEC-8.07/f1-01.3",
-        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.\n(a) Answer: 61.5\n(b) Answer: 38.5\n(c) (c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 4.1 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 61.5\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 38.5\n(c) Write her change correct to 1 significant figure.",
         "context": "rice",
         "answer": "40",
         "accepted": [
@@ -6255,7 +6255,7 @@
       },
       {
         "id": "DEC-8.07/f2-01.1",
-        "prompt": "Imagine a tap drips 0.095 litres of water every minute.\n(a) (a) How much water drips away in one hour? Give your answer in litres.",
+        "prompt": "Imagine a tap drips 0.095 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
         "context": "tap",
         "answer": "5.7",
         "accepted": [
@@ -6267,7 +6267,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.095 x 60 = 5.7.",
-          "DEC-8.07/s4": "Sense-check: 60 is about 60, and 5.7 fits that size."
+          "DEC-8.07/s4": "Check: 5.7 ÷ 60 gives back 0.095."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -6302,7 +6302,7 @@
       },
       {
         "id": "DEC-8.07/f2-01.2",
-        "prompt": "Imagine a tap drips 0.095 litres of water every minute.\n(a) Answer: 5.7\n(b) (b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.095 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 5.7\n(b) Hence work out how much water drips away in one day.",
         "context": "tap",
         "answer": "136.8",
         "accepted": [
@@ -6314,7 +6314,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 5.7 x 24 = 136.8.",
-          "DEC-8.07/s4": "Sense-check: 24 is about 24, and 136.8 fits that size."
+          "DEC-8.07/s4": "Check: 136.8 ÷ 24 gives back 5.7."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -6350,7 +6350,7 @@
       },
       {
         "id": "DEC-8.07/f3-01.1",
-        "prompt": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.\n(a) (a) Work out the cost of the rice.",
+        "prompt": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.\n(a) Work out the cost of the rice.",
         "context": "rice",
         "answer": "78.3",
         "accepted": [
@@ -6362,7 +6362,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 4.5 x 17.4 = 78.3.",
-          "DEC-8.07/s4": "Sense-check: 17.4 is about 17, and 78.3 fits that size."
+          "DEC-8.07/s4": "Check: 17.4 is about 17, and 4.5 x 17 = 76.5, close to 78.3."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -6398,7 +6398,7 @@
       },
       {
         "id": "DEC-8.07/f3-01.2",
-        "prompt": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.\n(a) Answer: 78.3\n(b) (b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 78.3\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
         "context": "rice",
         "answer": "21.7",
         "accepted": [
@@ -6410,7 +6410,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 78.3 = 21.7.",
-          "DEC-8.07/s4": "Sense-check: 21.7 + 78.3 gives back 100, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 21.7 + 78.3 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -6448,7 +6448,7 @@
       },
       {
         "id": "DEC-8.07/f3-01.3",
-        "prompt": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.\n(a) Answer: 78.3\n(b) Answer: 21.7\n(c) (c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 17.4 per kilogram. Amani buys 4.5 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 78.3\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 21.7\n(c) Write her change correct to 1 significant figure.",
         "context": "rice",
         "answer": "20",
         "accepted": [
@@ -6502,7 +6502,7 @@
       },
       {
         "id": "DEC-8.07/f4-01.1",
-        "prompt": "(a) (a) Work out 8.22 x 4.7 - 8.2.",
+        "prompt": "(a) Work out 8.22 x 4.7 - 8.2.",
         "context": null,
         "answer": "30.434",
         "accepted": [
@@ -6514,8 +6514,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 8.22 x 4.7 = 38.634.",
-          "DEC-8.07/s3": "Then you subtracted: 38.634 - 8.2 = 30.434.",
-          "DEC-8.07/s4": "Sense-check: 30.434 is less than 38.634, as a subtraction should be."
+          "DEC-8.07/s3": "8.22 x 4.7 = 38.634, then 38.634 - 8.2 = 30.434.",
+          "DEC-8.07/s4": "Check: 30.434 + 8.2 gives back 8.22 x 4.7."
         },
         "templateId": "DEC-8.07/x-round",
         "numbers": [
@@ -6544,7 +6544,7 @@
       },
       {
         "id": "DEC-8.07/f4-01.2",
-        "prompt": "(a) Answer: 30.434\n(b) (b) Write your answer to part (a) correct to 3 significant figures.",
+        "prompt": "(a) Work out 8.22 x 4.7 - 8.2.\nAnswer: 30.434\n(b) Write your answer to part (a) correct to 3 significant figures.",
         "context": null,
         "answer": "30.4",
         "accepted": [
@@ -6595,7 +6595,7 @@
       },
       {
         "id": "DEC-8.07/f5-01.1",
-        "prompt": "Imagine tomatoes cost KSh 16 each and onions KSh 7 each. Otieno buys 3 tomatoes and 6 onions.\n(a) (a) Work out the total cost.",
+        "prompt": "Imagine tomatoes cost KSh 16 each and onions KSh 7 each. Otieno buys 3 tomatoes and 6 onions.\n(a) Work out the total cost.",
         "context": "market-exam",
         "answer": "90",
         "accepted": [
@@ -6607,8 +6607,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 16 x 3 = 48 and 7 x 6 = 42.",
-          "DEC-8.07/s3": "Then you added them: 48 + 42 = 90.",
-          "DEC-8.07/s4": "Sense-check: 90 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "16 x 3 = 48, 7 x 6 = 42, and 48 + 42 = 90.",
+          "DEC-8.07/s4": "Check: 90 is bigger than 16 x 3 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -6646,7 +6646,7 @@
       },
       {
         "id": "DEC-8.07/f5-01.2",
-        "prompt": "Imagine tomatoes cost KSh 16 each and onions KSh 7 each. Otieno buys 3 tomatoes and 6 onions.\n(a) Answer: 90\n(b) (b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 16 each and onions KSh 7 each. Otieno buys 3 tomatoes and 6 onions.\n(a) Work out the total cost.\nAnswer: 90\n(b) He pays with a KSh 500 note. How much change does he get?",
         "context": "market-exam",
         "answer": "410",
         "accepted": [
@@ -6658,7 +6658,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 90 = 410.",
-          "DEC-8.07/s4": "Sense-check: 410 + 90 gives back 500, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 410 + 90 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -6698,7 +6698,7 @@
       },
       {
         "id": "DEC-8.07/f6-01.1",
-        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.\n(a) (a) Work out the cost of the rice.",
+        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.\n(a) Work out the cost of the rice.",
         "context": "rice",
         "answer": "55.5",
         "accepted": [
@@ -6710,7 +6710,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 3.7 x 15 = 55.5.",
-          "DEC-8.07/s4": "Sense-check: 15 is about 15, and 55.5 fits that size."
+          "DEC-8.07/s4": "Check: 55.5 ÷ 15 gives back 3.7."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -6746,7 +6746,7 @@
       },
       {
         "id": "DEC-8.07/f6-01.2",
-        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.\n(a) Answer: 55.5\n(b) (b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 55.5\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
         "context": "rice",
         "answer": "44.5",
         "accepted": [
@@ -6758,7 +6758,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 55.5 = 44.5.",
-          "DEC-8.07/s4": "Sense-check: 44.5 + 55.5 gives back 100, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 44.5 + 55.5 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -6796,7 +6796,7 @@
       },
       {
         "id": "DEC-8.07/f6-01.3",
-        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.\n(a) Answer: 55.5\n(b) Answer: 44.5\n(c) (c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 15 per kilogram. Amani buys 3.7 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 55.5\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 44.5\n(c) Write her change correct to 1 significant figure.",
         "context": "rice",
         "answer": "40",
         "accepted": [
@@ -6850,7 +6850,7 @@
       },
       {
         "id": "DEC-8.07/f7-01.1",
-        "prompt": "Imagine a tap drips 0.085 litres of water every minute.\n(a) (a) How much water drips away in one hour? Give your answer in litres.",
+        "prompt": "Imagine a tap drips 0.085 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
         "context": "tap",
         "answer": "5.1",
         "accepted": [
@@ -6862,7 +6862,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.085 x 60 = 5.1.",
-          "DEC-8.07/s4": "Sense-check: 60 is about 60, and 5.1 fits that size."
+          "DEC-8.07/s4": "Check: 5.1 ÷ 60 gives back 0.085."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -6897,7 +6897,7 @@
       },
       {
         "id": "DEC-8.07/f7-01.2",
-        "prompt": "Imagine a tap drips 0.085 litres of water every minute.\n(a) Answer: 5.1\n(b) (b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.085 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 5.1\n(b) Hence work out how much water drips away in one day.",
         "context": "tap",
         "answer": "122.4",
         "accepted": [
@@ -6909,7 +6909,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 5.1 x 24 = 122.4.",
-          "DEC-8.07/s4": "Sense-check: 24 is about 24, and 122.4 fits that size."
+          "DEC-8.07/s4": "Check: 122.4 ÷ 24 gives back 5.1."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -6945,7 +6945,7 @@
       },
       {
         "id": "DEC-8.07/f8-01.1",
-        "prompt": "(a) (a) Work out 3.92 x 3.3 - 3.",
+        "prompt": "(a) Work out 3.92 x 3.3 - 3.",
         "context": null,
         "answer": "9.936",
         "accepted": [
@@ -6957,8 +6957,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 3.92 x 3.3 = 12.936.",
-          "DEC-8.07/s3": "Then you subtracted: 12.936 - 3 = 9.936.",
-          "DEC-8.07/s4": "Sense-check: 9.936 is less than 12.936, as a subtraction should be."
+          "DEC-8.07/s3": "3.92 x 3.3 = 12.936, then 12.936 - 3 = 9.936.",
+          "DEC-8.07/s4": "Check: 9.936 + 3 gives back 3.92 x 3.3."
         },
         "templateId": "DEC-8.07/x-round",
         "numbers": [
@@ -6987,7 +6987,7 @@
       },
       {
         "id": "DEC-8.07/f8-01.2",
-        "prompt": "(a) Answer: 9.936\n(b) (b) Write your answer to part (a) correct to 3 significant figures.",
+        "prompt": "(a) Work out 3.92 x 3.3 - 3.\nAnswer: 9.936\n(b) Write your answer to part (a) correct to 3 significant figures.",
         "context": null,
         "answer": "9.94",
         "accepted": [
@@ -7038,7 +7038,7 @@
       },
       {
         "id": "DEC-8.07/f9-01.1",
-        "prompt": "(a) (a) Work out 1.06 x 2.8 - 0.6.",
+        "prompt": "(a) Work out 1.06 x 2.8 - 0.6.",
         "context": null,
         "answer": "2.368",
         "accepted": [
@@ -7050,8 +7050,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 1.06 x 2.8 = 2.968.",
-          "DEC-8.07/s3": "Then you subtracted: 2.968 - 0.6 = 2.368.",
-          "DEC-8.07/s4": "Sense-check: 2.368 is less than 2.968, as a subtraction should be."
+          "DEC-8.07/s3": "1.06 x 2.8 = 2.968, then 2.968 - 0.6 = 2.368.",
+          "DEC-8.07/s4": "Check: 2.368 + 0.6 gives back 1.06 x 2.8."
         },
         "templateId": "DEC-8.07/x-round",
         "numbers": [
@@ -7080,7 +7080,7 @@
       },
       {
         "id": "DEC-8.07/f9-01.2",
-        "prompt": "(a) Answer: 2.368\n(b) (b) Write your answer to part (a) correct to 3 significant figures.",
+        "prompt": "(a) Work out 1.06 x 2.8 - 0.6.\nAnswer: 2.368\n(b) Write your answer to part (a) correct to 3 significant figures.",
         "context": null,
         "answer": "2.37",
         "accepted": [
@@ -7131,7 +7131,7 @@
       },
       {
         "id": "DEC-8.07/f10-01.1",
-        "prompt": "Imagine tomatoes cost KSh 12 each and onions KSh 10 each. Otieno buys 4 tomatoes and 6 onions.\n(a) (a) Work out the total cost.",
+        "prompt": "Imagine tomatoes cost KSh 12 each and onions KSh 10 each. Otieno buys 4 tomatoes and 6 onions.\n(a) Work out the total cost.",
         "context": "market-exam",
         "answer": "108",
         "accepted": [
@@ -7143,8 +7143,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 12 x 4 = 48 and 10 x 6 = 60.",
-          "DEC-8.07/s3": "Then you added them: 48 + 60 = 108.",
-          "DEC-8.07/s4": "Sense-check: 108 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "12 x 4 = 48, 10 x 6 = 60, and 48 + 60 = 108.",
+          "DEC-8.07/s4": "Check: 108 is bigger than 12 x 4 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -7182,7 +7182,7 @@
       },
       {
         "id": "DEC-8.07/f10-01.2",
-        "prompt": "Imagine tomatoes cost KSh 12 each and onions KSh 10 each. Otieno buys 4 tomatoes and 6 onions.\n(a) Answer: 108\n(b) (b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 12 each and onions KSh 10 each. Otieno buys 4 tomatoes and 6 onions.\n(a) Work out the total cost.\nAnswer: 108\n(b) He pays with a KSh 500 note. How much change does he get?",
         "context": "market-exam",
         "answer": "392",
         "accepted": [
@@ -7194,7 +7194,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 108 = 392.",
-          "DEC-8.07/s4": "Sense-check: 392 + 108 gives back 500, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 392 + 108 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -7234,7 +7234,7 @@
       },
       {
         "id": "DEC-8.07/f11-01.1",
-        "prompt": "Imagine a tap drips 0.045 litres of water every minute.\n(a) (a) How much water drips away in one hour? Give your answer in litres.",
+        "prompt": "Imagine a tap drips 0.045 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
         "context": "tap",
         "answer": "2.7",
         "accepted": [
@@ -7246,7 +7246,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.045 x 60 = 2.7.",
-          "DEC-8.07/s4": "Sense-check: 60 is about 60, and 2.7 fits that size."
+          "DEC-8.07/s4": "Check: 2.7 ÷ 60 gives back 0.045."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -7281,7 +7281,7 @@
       },
       {
         "id": "DEC-8.07/f11-01.2",
-        "prompt": "Imagine a tap drips 0.045 litres of water every minute.\n(a) Answer: 2.7\n(b) (b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.045 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 2.7\n(b) Hence work out how much water drips away in one day.",
         "context": "tap",
         "answer": "64.8",
         "accepted": [
@@ -7293,7 +7293,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 2.7 x 24 = 64.8.",
-          "DEC-8.07/s4": "Sense-check: 24 is about 24, and 64.8 fits that size."
+          "DEC-8.07/s4": "Check: 64.8 ÷ 24 gives back 2.7."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -7329,7 +7329,7 @@
       },
       {
         "id": "DEC-8.07/f12-01.1",
-        "prompt": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.\n(a) (a) Work out the cost of the rice.",
+        "prompt": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.\n(a) Work out the cost of the rice.",
         "context": "rice",
         "answer": "53.34",
         "accepted": [
@@ -7341,7 +7341,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 4.2 x 12.7 = 53.34.",
-          "DEC-8.07/s4": "Sense-check: 12.7 is about 13, and 53.34 fits that size."
+          "DEC-8.07/s4": "Check: 12.7 is about 13, and 4.2 x 13 = 54.6, close to 53.34."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -7377,7 +7377,7 @@
       },
       {
         "id": "DEC-8.07/f12-01.2",
-        "prompt": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.\n(a) Answer: 53.34\n(b) (b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 53.34\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
         "context": "rice",
         "answer": "46.66",
         "accepted": [
@@ -7389,7 +7389,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 53.34 = 46.66.",
-          "DEC-8.07/s4": "Sense-check: 46.66 + 53.34 gives back 100, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 46.66 + 53.34 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -7427,7 +7427,7 @@
       },
       {
         "id": "DEC-8.07/f12-01.3",
-        "prompt": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.\n(a) Answer: 53.34\n(b) Answer: 46.66\n(c) (c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 12.7 per kilogram. Amani buys 4.2 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 53.34\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 46.66\n(c) Write her change correct to 1 significant figure.",
         "context": "rice",
         "answer": "50",
         "accepted": [
@@ -7481,7 +7481,7 @@
       },
       {
         "id": "DEC-8.07/f13-01.1",
-        "prompt": "Imagine a tap drips 0.056 litres of water every minute.\n(a) (a) How much water drips away in one hour? Give your answer in litres.",
+        "prompt": "Imagine a tap drips 0.056 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
         "context": "tap",
         "answer": "3.36",
         "accepted": [
@@ -7493,7 +7493,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.056 x 60 = 3.36.",
-          "DEC-8.07/s4": "Sense-check: 60 is about 60, and 3.36 fits that size."
+          "DEC-8.07/s4": "Check: 3.36 ÷ 60 gives back 0.056."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -7528,7 +7528,7 @@
       },
       {
         "id": "DEC-8.07/f13-01.2",
-        "prompt": "Imagine a tap drips 0.056 litres of water every minute.\n(a) Answer: 3.36\n(b) (b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.056 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 3.36\n(b) Hence work out how much water drips away in one day.",
         "context": "tap",
         "answer": "80.64",
         "accepted": [
@@ -7540,7 +7540,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 3.36 x 24 = 80.64.",
-          "DEC-8.07/s4": "Sense-check: 24 is about 24, and 80.64 fits that size."
+          "DEC-8.07/s4": "Check: 80.64 ÷ 24 gives back 3.36."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -7576,7 +7576,7 @@
       },
       {
         "id": "DEC-8.07/f14-01.1",
-        "prompt": "(a) (a) Work out 5.63 x 3.5 - 2.3.",
+        "prompt": "(a) Work out 5.63 x 3.5 - 2.3.",
         "context": null,
         "answer": "17.405",
         "accepted": [
@@ -7588,8 +7588,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 5.63 x 3.5 = 19.705.",
-          "DEC-8.07/s3": "Then you subtracted: 19.705 - 2.3 = 17.405.",
-          "DEC-8.07/s4": "Sense-check: 17.405 is less than 19.705, as a subtraction should be."
+          "DEC-8.07/s3": "5.63 x 3.5 = 19.705, then 19.705 - 2.3 = 17.405.",
+          "DEC-8.07/s4": "Check: 17.405 + 2.3 gives back 5.63 x 3.5."
         },
         "templateId": "DEC-8.07/x-round",
         "numbers": [
@@ -7618,7 +7618,7 @@
       },
       {
         "id": "DEC-8.07/f14-01.2",
-        "prompt": "(a) Answer: 17.405\n(b) (b) Write your answer to part (a) correct to 3 significant figures.",
+        "prompt": "(a) Work out 5.63 x 3.5 - 2.3.\nAnswer: 17.405\n(b) Write your answer to part (a) correct to 3 significant figures.",
         "context": null,
         "answer": "17.4",
         "accepted": [
@@ -7669,7 +7669,7 @@
       },
       {
         "id": "DEC-8.07/f15-01.1",
-        "prompt": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.\n(a) (a) Work out the cost of the rice.",
+        "prompt": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.\n(a) Work out the cost of the rice.",
         "context": "rice",
         "answer": "50.69",
         "accepted": [
@@ -7681,7 +7681,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 3.7 x 13.7 = 50.69.",
-          "DEC-8.07/s4": "Sense-check: 13.7 is about 14, and 50.69 fits that size."
+          "DEC-8.07/s4": "Check: 13.7 is about 14, and 3.7 x 14 = 51.8, close to 50.69."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -7717,7 +7717,7 @@
       },
       {
         "id": "DEC-8.07/f15-01.2",
-        "prompt": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.\n(a) Answer: 50.69\n(b) (b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 50.69\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
         "context": "rice",
         "answer": "49.31",
         "accepted": [
@@ -7729,7 +7729,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 50.69 = 49.31.",
-          "DEC-8.07/s4": "Sense-check: 49.31 + 50.69 gives back 100, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 49.31 + 50.69 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -7767,7 +7767,7 @@
       },
       {
         "id": "DEC-8.07/f15-01.3",
-        "prompt": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.\n(a) Answer: 50.69\n(b) Answer: 49.31\n(c) (c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 3.7 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 50.69\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 49.31\n(c) Write her change correct to 1 significant figure.",
         "context": "rice",
         "answer": "50",
         "accepted": [
@@ -7821,7 +7821,7 @@
       },
       {
         "id": "DEC-8.07/f16-01.1",
-        "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 8 each. Otieno buys 2 tomatoes and 3 onions.\n(a) (a) Work out the total cost.",
+        "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 8 each. Otieno buys 2 tomatoes and 3 onions.\n(a) Work out the total cost.",
         "context": "market-exam",
         "answer": "70",
         "accepted": [
@@ -7833,8 +7833,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 23 x 2 = 46 and 8 x 3 = 24.",
-          "DEC-8.07/s3": "Then you added them: 46 + 24 = 70.",
-          "DEC-8.07/s4": "Sense-check: 70 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "23 x 2 = 46, 8 x 3 = 24, and 46 + 24 = 70.",
+          "DEC-8.07/s4": "Check: 70 is bigger than 23 x 2 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -7872,7 +7872,7 @@
       },
       {
         "id": "DEC-8.07/f16-01.2",
-        "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 8 each. Otieno buys 2 tomatoes and 3 onions.\n(a) Answer: 70\n(b) (b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 8 each. Otieno buys 2 tomatoes and 3 onions.\n(a) Work out the total cost.\nAnswer: 70\n(b) He pays with a KSh 500 note. How much change does he get?",
         "context": "market-exam",
         "answer": "430",
         "accepted": [
@@ -7884,7 +7884,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 70 = 430.",
-          "DEC-8.07/s4": "Sense-check: 430 + 70 gives back 500, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 430 + 70 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -7924,7 +7924,7 @@
       },
       {
         "id": "DEC-8.07/f17-01.1",
-        "prompt": "Imagine a tap drips 0.087 litres of water every minute.\n(a) (a) How much water drips away in one hour? Give your answer in litres.",
+        "prompt": "Imagine a tap drips 0.087 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
         "context": "tap",
         "answer": "5.22",
         "accepted": [
@@ -7936,7 +7936,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.087 x 60 = 5.22.",
-          "DEC-8.07/s4": "Sense-check: 60 is about 60, and 5.22 fits that size."
+          "DEC-8.07/s4": "Check: 5.22 ÷ 60 gives back 0.087."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -7971,7 +7971,7 @@
       },
       {
         "id": "DEC-8.07/f17-01.2",
-        "prompt": "Imagine a tap drips 0.087 litres of water every minute.\n(a) Answer: 5.22\n(b) (b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.087 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 5.22\n(b) Hence work out how much water drips away in one day.",
         "context": "tap",
         "answer": "125.28",
         "accepted": [
@@ -7983,7 +7983,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 5.22 x 24 = 125.28.",
-          "DEC-8.07/s4": "Sense-check: 24 is about 24, and 125.28 fits that size."
+          "DEC-8.07/s4": "Check: 125.28 ÷ 24 gives back 5.22."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -8019,7 +8019,7 @@
       },
       {
         "id": "DEC-8.07/f18-01.1",
-        "prompt": "Imagine tomatoes cost KSh 18 each and onions KSh 15 each. Otieno buys 2 tomatoes and 5 onions.\n(a) (a) Work out the total cost.",
+        "prompt": "Imagine tomatoes cost KSh 18 each and onions KSh 15 each. Otieno buys 2 tomatoes and 5 onions.\n(a) Work out the total cost.",
         "context": "market-exam",
         "answer": "111",
         "accepted": [
@@ -8031,8 +8031,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 18 x 2 = 36 and 15 x 5 = 75.",
-          "DEC-8.07/s3": "Then you added them: 36 + 75 = 111.",
-          "DEC-8.07/s4": "Sense-check: 111 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "18 x 2 = 36, 15 x 5 = 75, and 36 + 75 = 111.",
+          "DEC-8.07/s4": "Check: 111 is bigger than 18 x 2 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -8070,7 +8070,7 @@
       },
       {
         "id": "DEC-8.07/f18-01.2",
-        "prompt": "Imagine tomatoes cost KSh 18 each and onions KSh 15 each. Otieno buys 2 tomatoes and 5 onions.\n(a) Answer: 111\n(b) (b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 18 each and onions KSh 15 each. Otieno buys 2 tomatoes and 5 onions.\n(a) Work out the total cost.\nAnswer: 111\n(b) He pays with a KSh 500 note. How much change does he get?",
         "context": "market-exam",
         "answer": "389",
         "accepted": [
@@ -8082,7 +8082,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 111 = 389.",
-          "DEC-8.07/s4": "Sense-check: 389 + 111 gives back 500, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 389 + 111 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -8122,7 +8122,7 @@
       },
       {
         "id": "DEC-8.07/f19-01.1",
-        "prompt": "Imagine a tap drips 0.046 litres of water every minute.\n(a) (a) How much water drips away in one hour? Give your answer in litres.",
+        "prompt": "Imagine a tap drips 0.046 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
         "context": "tap",
         "answer": "2.76",
         "accepted": [
@@ -8134,7 +8134,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.046 x 60 = 2.76.",
-          "DEC-8.07/s4": "Sense-check: 60 is about 60, and 2.76 fits that size."
+          "DEC-8.07/s4": "Check: 2.76 ÷ 60 gives back 0.046."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -8169,7 +8169,7 @@
       },
       {
         "id": "DEC-8.07/f19-01.2",
-        "prompt": "Imagine a tap drips 0.046 litres of water every minute.\n(a) Answer: 2.76\n(b) (b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.046 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 2.76\n(b) Hence work out how much water drips away in one day.",
         "context": "tap",
         "answer": "66.24",
         "accepted": [
@@ -8181,7 +8181,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 2.76 x 24 = 66.24.",
-          "DEC-8.07/s4": "Sense-check: 24 is about 24, and 66.24 fits that size."
+          "DEC-8.07/s4": "Check: 66.24 ÷ 24 gives back 2.76."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -8217,7 +8217,7 @@
       },
       {
         "id": "DEC-8.07/f20-01.1",
-        "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 6 each. Otieno buys 4 tomatoes and 2 onions.\n(a) (a) Work out the total cost.",
+        "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 6 each. Otieno buys 4 tomatoes and 2 onions.\n(a) Work out the total cost.",
         "context": "market-exam",
         "answer": "104",
         "accepted": [
@@ -8229,8 +8229,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 23 x 4 = 92 and 6 x 2 = 12.",
-          "DEC-8.07/s3": "Then you added them: 92 + 12 = 104.",
-          "DEC-8.07/s4": "Sense-check: 104 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "23 x 4 = 92, 6 x 2 = 12, and 92 + 12 = 104.",
+          "DEC-8.07/s4": "Check: 104 is bigger than 23 x 4 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -8268,7 +8268,7 @@
       },
       {
         "id": "DEC-8.07/f20-01.2",
-        "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 6 each. Otieno buys 4 tomatoes and 2 onions.\n(a) Answer: 104\n(b) (b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 23 each and onions KSh 6 each. Otieno buys 4 tomatoes and 2 onions.\n(a) Work out the total cost.\nAnswer: 104\n(b) He pays with a KSh 500 note. How much change does he get?",
         "context": "market-exam",
         "answer": "396",
         "accepted": [
@@ -8280,7 +8280,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 104 = 396.",
-          "DEC-8.07/s4": "Sense-check: 396 + 104 gives back 500, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 396 + 104 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -8320,7 +8320,7 @@
       },
       {
         "id": "DEC-8.07/f21-01.1",
-        "prompt": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.\n(a) (a) Work out the cost of the rice.",
+        "prompt": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.\n(a) Work out the cost of the rice.",
         "context": "rice",
         "answer": "56",
         "accepted": [
@@ -8332,7 +8332,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 4 x 14 = 56.",
-          "DEC-8.07/s4": "Sense-check: 14 is about 14, and 56 fits that size."
+          "DEC-8.07/s4": "Check: 56 ÷ 14 gives back 4."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -8368,7 +8368,7 @@
       },
       {
         "id": "DEC-8.07/f21-01.2",
-        "prompt": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.\n(a) Answer: 56\n(b) (b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 56\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
         "context": "rice",
         "answer": "44",
         "accepted": [
@@ -8380,7 +8380,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 56 = 44.",
-          "DEC-8.07/s4": "Sense-check: 44 + 56 gives back 100, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 44 + 56 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -8418,7 +8418,7 @@
       },
       {
         "id": "DEC-8.07/f21-01.3",
-        "prompt": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.\n(a) Answer: 56\n(b) Answer: 44\n(c) (c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 14 per kilogram. Amani buys 4 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 56\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 44\n(c) Write her change correct to 1 significant figure.",
         "context": "rice",
         "answer": "40",
         "accepted": [
@@ -8472,7 +8472,7 @@
       },
       {
         "id": "DEC-8.07/f22-01.1",
-        "prompt": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.\n(a) (a) Work out the cost of the rice.",
+        "prompt": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.\n(a) Work out the cost of the rice.",
         "context": "rice",
         "answer": "57.6",
         "accepted": [
@@ -8484,7 +8484,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 3.2 x 18 = 57.6.",
-          "DEC-8.07/s4": "Sense-check: 18 is about 18, and 57.6 fits that size."
+          "DEC-8.07/s4": "Check: 57.6 ÷ 18 gives back 3.2."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -8520,7 +8520,7 @@
       },
       {
         "id": "DEC-8.07/f22-01.2",
-        "prompt": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.\n(a) Answer: 57.6\n(b) (b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 57.6\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
         "context": "rice",
         "answer": "42.4",
         "accepted": [
@@ -8532,7 +8532,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 57.6 = 42.4.",
-          "DEC-8.07/s4": "Sense-check: 42.4 + 57.6 gives back 100, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 42.4 + 57.6 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -8570,7 +8570,7 @@
       },
       {
         "id": "DEC-8.07/f22-01.3",
-        "prompt": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.\n(a) Answer: 57.6\n(b) Answer: 42.4\n(c) (c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 18 per kilogram. Amani buys 3.2 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 57.6\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 42.4\n(c) Write her change correct to 1 significant figure.",
         "context": "rice",
         "answer": "40",
         "accepted": [
@@ -8624,7 +8624,7 @@
       },
       {
         "id": "DEC-8.07/f23-01.1",
-        "prompt": "Imagine tomatoes cost KSh 19 each and onions KSh 10 each. Otieno buys 5 tomatoes and 5 onions.\n(a) (a) Work out the total cost.",
+        "prompt": "Imagine tomatoes cost KSh 19 each and onions KSh 10 each. Otieno buys 5 tomatoes and 5 onions.\n(a) Work out the total cost.",
         "context": "market-exam",
         "answer": "145",
         "accepted": [
@@ -8636,8 +8636,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 19 x 5 = 95 and 10 x 5 = 50.",
-          "DEC-8.07/s3": "Then you added them: 95 + 50 = 145.",
-          "DEC-8.07/s4": "Sense-check: 145 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "19 x 5 = 95, 10 x 5 = 50, and 95 + 50 = 145.",
+          "DEC-8.07/s4": "Check: 145 is bigger than 19 x 5 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -8675,7 +8675,7 @@
       },
       {
         "id": "DEC-8.07/f23-01.2",
-        "prompt": "Imagine tomatoes cost KSh 19 each and onions KSh 10 each. Otieno buys 5 tomatoes and 5 onions.\n(a) Answer: 145\n(b) (b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 19 each and onions KSh 10 each. Otieno buys 5 tomatoes and 5 onions.\n(a) Work out the total cost.\nAnswer: 145\n(b) He pays with a KSh 500 note. How much change does he get?",
         "context": "market-exam",
         "answer": "355",
         "accepted": [
@@ -8687,7 +8687,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 145 = 355.",
-          "DEC-8.07/s4": "Sense-check: 355 + 145 gives back 500, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 355 + 145 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -8727,7 +8727,7 @@
       },
       {
         "id": "DEC-8.07/f25-01.1",
-        "prompt": "Imagine a tap drips 0.049 litres of water every minute.\n(a) (a) How much water drips away in one hour? Give your answer in litres.",
+        "prompt": "Imagine a tap drips 0.049 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.",
         "context": "tap",
         "answer": "2.94",
         "accepted": [
@@ -8739,7 +8739,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.049 x 60 = 2.94.",
-          "DEC-8.07/s4": "Sense-check: 60 is about 60, and 2.94 fits that size."
+          "DEC-8.07/s4": "Check: 2.94 ÷ 60 gives back 0.049."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -8774,7 +8774,7 @@
       },
       {
         "id": "DEC-8.07/f25-01.2",
-        "prompt": "Imagine a tap drips 0.049 litres of water every minute.\n(a) Answer: 2.94\n(b) (b) Hence work out how much water drips away in one day.",
+        "prompt": "Imagine a tap drips 0.049 litres of water every minute.\n(a) How much water drips away in one hour? Give your answer in litres.\nAnswer: 2.94\n(b) Hence work out how much water drips away in one day.",
         "context": "tap",
         "answer": "70.56",
         "accepted": [
@@ -8786,7 +8786,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 2.94 x 24 = 70.56.",
-          "DEC-8.07/s4": "Sense-check: 24 is about 24, and 70.56 fits that size."
+          "DEC-8.07/s4": "Check: 70.56 ÷ 24 gives back 2.94."
         },
         "templateId": "DEC-8.07/x-tap",
         "numbers": [
@@ -8822,7 +8822,7 @@
       },
       {
         "id": "DEC-8.07/f26-01.1",
-        "prompt": "Imagine tomatoes cost KSh 25 each and onions KSh 15 each. Otieno buys 5 tomatoes and 6 onions.\n(a) (a) Work out the total cost.",
+        "prompt": "Imagine tomatoes cost KSh 25 each and onions KSh 15 each. Otieno buys 5 tomatoes and 6 onions.\n(a) Work out the total cost.",
         "context": "market-exam",
         "answer": "215",
         "accepted": [
@@ -8834,8 +8834,8 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did both products: 25 x 5 = 125 and 15 x 6 = 90.",
-          "DEC-8.07/s3": "Then you added them: 125 + 90 = 215.",
-          "DEC-8.07/s4": "Sense-check: 215 is bigger than either product, as an addition should be."
+          "DEC-8.07/s3": "25 x 5 = 125, 15 x 6 = 90, and 125 + 90 = 215.",
+          "DEC-8.07/s4": "Check: 215 is bigger than 25 x 5 alone, as adding should make it."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -8873,7 +8873,7 @@
       },
       {
         "id": "DEC-8.07/f26-01.2",
-        "prompt": "Imagine tomatoes cost KSh 25 each and onions KSh 15 each. Otieno buys 5 tomatoes and 6 onions.\n(a) Answer: 215\n(b) (b) He pays with a KSh 500 note. How much change does he get?",
+        "prompt": "Imagine tomatoes cost KSh 25 each and onions KSh 15 each. Otieno buys 5 tomatoes and 6 onions.\n(a) Work out the total cost.\nAnswer: 215\n(b) He pays with a KSh 500 note. How much change does he get?",
         "context": "market-exam",
         "answer": "285",
         "accepted": [
@@ -8885,7 +8885,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 215 = 285.",
-          "DEC-8.07/s4": "Sense-check: 285 + 215 gives back 500, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 285 + 215 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
         "numbers": [
@@ -8925,7 +8925,7 @@
       },
       {
         "id": "DEC-8.07/f27-01.1",
-        "prompt": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.\n(a) (a) Work out the cost of the rice.",
+        "prompt": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.\n(a) Work out the cost of the rice.",
         "context": "rice",
         "answer": "22.95",
         "accepted": [
@@ -8937,7 +8937,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied: 1.7 x 13.5 = 22.95.",
-          "DEC-8.07/s4": "Sense-check: 13.5 is about 14, and 22.95 fits that size."
+          "DEC-8.07/s4": "Check: 13.5 is about 14, and 1.7 x 14 = 23.8, close to 22.95."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -8973,7 +8973,7 @@
       },
       {
         "id": "DEC-8.07/f27-01.2",
-        "prompt": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.\n(a) Answer: 22.95\n(b) (b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+        "prompt": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 22.95\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
         "context": "rice",
         "answer": "77.05",
         "accepted": [
@@ -8985,7 +8985,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 22.95 = 77.05.",
-          "DEC-8.07/s4": "Sense-check: 77.05 + 22.95 gives back 100, so the subtraction is right."
+          "DEC-8.07/s4": "Check: 77.05 + 22.95 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
         "numbers": [
@@ -9023,7 +9023,7 @@
       },
       {
         "id": "DEC-8.07/f27-01.3",
-        "prompt": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.\n(a) Answer: 22.95\n(b) Answer: 77.05\n(c) (c) Write her change correct to 1 significant figure.",
+        "prompt": "Imagine rice costs KSh 13.5 per kilogram. Amani buys 1.7 kg of rice.\n(a) Work out the cost of the rice.\nAnswer: 22.95\n(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.\nAnswer: 77.05\n(c) Write her change correct to 1 significant figure.",
         "context": "rice",
         "answer": "80",
         "accepted": [

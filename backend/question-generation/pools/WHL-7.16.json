@@ -594,7 +594,7 @@
           "prompt": "After how many laps by Daniel do they next meet at the start line?",
           "why": {
             "WHL-7.16/s3": "The LCM of 24 and 40 is 120.",
-            "WHL-7.16/s4": "120 ÷ 24 = 5, and the other one fits 3 times. ✓"
+            "WHL-7.16/s4": "The LCM of 24 and 40 is 120, and 120 ÷ 24 = 5. ✓"
           },
           "answer": {
             "value": {
@@ -678,8 +678,8 @@
           "label": null,
           "prompt": "How many bananas are in each pack? Work out the packs first, then share the bananas between them.",
           "why": {
-            "WHL-7.16/s3": "The groups are as big as the GCD allows: 60 groups.",
-            "WHL-7.16/s4": "120 ÷ 60 = 2, so each group gets 2 (and 180 ÷ 60 = 3 of the other). ✓"
+            "WHL-7.16/s3": "The biggest number that divides 120 and 180 is 60, so make 60 groups.",
+            "WHL-7.16/s4": "The biggest number that divides both is 60. 120 ÷ 60 = 2 in each group. ✓"
           },
           "answer": {
             "value": {
@@ -847,7 +847,7 @@
           "prompt": "Write 84 as a product of prime factors, in index form.",
           "marks": 1,
           "why": {
-            "WHL-7.16/s3": "Try the primes in turn: 2 × 3 × 7 all divide it.",
+            "WHL-7.16/s3": "Try the primes in turn: 84 divides by 2, 3, 7.",
             "WHL-7.16/s4": "2^2 × 3 × 7 = 84, so 2^2 × 3 × 7 is the factorisation. ✓"
           },
           "answer": {
@@ -920,7 +920,7 @@
           "prompt": "Write 126 as a product of prime factors, in index form.",
           "marks": 1,
           "why": {
-            "WHL-7.16/s3": "Try the primes in turn: 2 × 3 × 7 all divide it.",
+            "WHL-7.16/s3": "Try the primes in turn: 126 divides by 2, 3, 7.",
             "WHL-7.16/s4": "2 × 3^2 × 7 = 126, so 2 × 3^2 × 7 is the factorisation. ✓"
           },
           "answer": {
@@ -1060,8 +1060,8 @@
           "prompt": "How many bananas are in each pack?",
           "marks": 2,
           "why": {
-            "WHL-7.16/s3": "The groups are as big as the GCD allows: 42 groups.",
-            "WHL-7.16/s4": "84 ÷ 42 = 2, so each group gets 2 (and 126 ÷ 42 = 3 of the other). ✓"
+            "WHL-7.16/s3": "The biggest number that divides 84 and 126 is 42, so make 42 groups.",
+            "WHL-7.16/s4": "The biggest number that divides both is 42. 84 ÷ 42 = 2 in each group. ✓"
           },
           "answer": {
             "value": {
@@ -1214,7 +1214,7 @@
           "marks": 1,
           "why": {
             "WHL-7.16/s3": "The LCM of 8 and 12 is 24.",
-            "WHL-7.16/s4": "24 ÷ 8 = 3, and the other one fits 2 times. ✓"
+            "WHL-7.16/s4": "The LCM of 8 and 12 is 24, and 24 ÷ 8 = 3. ✓"
           },
           "answer": {
             "value": {
@@ -1367,7 +1367,7 @@
           "prompt": "How many pieces does she get altogether?",
           "marks": 1,
           "why": {
-            "WHL-7.16/s3": "The longest piece both lengths allow is the GCD, 36.",
+            "WHL-7.16/s3": "The longest piece that fits both lengths exactly is 36, their GCD.",
             "WHL-7.16/s4": "108 ÷ 36 = 3 pieces and 180 ÷ 36 = 5 pieces, so 8 pieces altogether. ✓"
           },
           "answer": {

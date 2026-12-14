@@ -102,16 +102,22 @@
       "stepId": "RATIO-8.08/s3",
       "answer": "300 km",
       "accepted": [
-        "300km",
+        "300",
+        "300.0",
+        "+300",
+        "300.00",
         "300 km"
       ]
     },
     {
-      "prompt": "\"Imagine 9 oranges cost KSh 135. How many oranges can Grace buy with KSh 300?\"",
+      "prompt": "Imagine 9 oranges cost KSh 135. How many oranges can Grace buy with KSh 300?",
       "stepId": "RATIO-8.08/s2",
       "answer": "20 oranges",
       "accepted": [
-        "20aegnors",
+        "20",
+        "20.0",
+        "+20",
+        "20.00",
         "20 oranges"
       ]
     }
@@ -6325,7 +6331,7 @@
       },
       {
         "id": "RATIO-8.08/f1-01.2",
-        "prompt": "A pump delivers 300 litres of water in 5 minutes. It delivers water at a steady rate.\n(a) Answer: 60\n(b) How many litres does it deliver in 6 minutes? Type the number only.",
+        "prompt": "A pump delivers 300 litres of water in 5 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 60\n(b) How many litres does it deliver in 6 minutes? Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "360",
         "accepted": [
@@ -6377,7 +6383,7 @@
       },
       {
         "id": "RATIO-8.08/f1-01.3",
-        "prompt": "A pump delivers 300 litres of water in 5 minutes. It delivers water at a steady rate.\n(a) Answer: 60\n(b) Answer: 360\n(c) How long does it take to deliver 1,200 litres? Give your answer in minutes. Type the number only.",
+        "prompt": "A pump delivers 300 litres of water in 5 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 60\n(b) How many litres does it deliver in 6 minutes?\nAnswer: 360\n(c) How long does it take to deliver 1,200 litres? Give your answer in minutes. Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "20",
         "accepted": [
@@ -6472,7 +6478,7 @@
       },
       {
         "id": "RATIO-8.08/f2-01.2",
-        "prompt": "A pump delivers 80 litres of water in 4 minutes. It delivers water at a steady rate.\n(a) Answer: 20\n(b) How many litres does it deliver in 10 minutes? Type the number only.",
+        "prompt": "A pump delivers 80 litres of water in 4 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 20\n(b) How many litres does it deliver in 10 minutes? Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "200",
         "accepted": [
@@ -6524,7 +6530,7 @@
       },
       {
         "id": "RATIO-8.08/f2-01.3",
-        "prompt": "A pump delivers 80 litres of water in 4 minutes. It delivers water at a steady rate.\n(a) Answer: 20\n(b) Answer: 200\n(c) How long does it take to deliver 160 litres? Give your answer in minutes. Type the number only.",
+        "prompt": "A pump delivers 80 litres of water in 4 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 20\n(b) How many litres does it deliver in 10 minutes?\nAnswer: 200\n(c) How long does it take to deliver 160 litres? Give your answer in minutes. Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "8",
         "accepted": [
@@ -6618,7 +6624,7 @@
       },
       {
         "id": "RATIO-8.08/f3-01.2",
-        "prompt": "A farmer harvests 120 bags of maize from 5 acres. Every acre gives the same number of bags.\n(a) Answer: 24\n(b) How many bags will 8 acres give? Type the number only.",
+        "prompt": "A farmer harvests 120 bags of maize from 5 acres. Every acre gives the same number of bags.\n(a) How many bags does one acre give?\nAnswer: 24\n(b) How many bags will 8 acres give? Type the number only.",
         "context": "farmer-harvesting-maize",
         "answer": "192",
         "accepted": [
@@ -6670,7 +6676,7 @@
       },
       {
         "id": "RATIO-8.08/f3-01.3",
-        "prompt": "A farmer harvests 120 bags of maize from 5 acres. Every acre gives the same number of bags.\n(a) Answer: 24\n(b) Answer: 192\n(c) How many acres are needed to get 240 bags? Type the number only.",
+        "prompt": "A farmer harvests 120 bags of maize from 5 acres. Every acre gives the same number of bags.\n(a) How many bags does one acre give?\nAnswer: 24\n(b) How many bags will 8 acres give?\nAnswer: 192\n(c) How many acres are needed to get 240 bags? Type the number only.",
         "context": "farmer-harvesting-maize",
         "answer": "10",
         "accepted": [
@@ -6764,7 +6770,7 @@
       },
       {
         "id": "RATIO-8.08/f4-01.2",
-        "prompt": "Imagine 5 kg of sugar cost KSh 375 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 75\n(b) Find the cost of 15 kg. Type the number only.",
+        "prompt": "Imagine 5 kg of sugar cost KSh 375 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 75\n(b) Find the cost of 15 kg. Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "1125",
         "accepted": [
@@ -6816,7 +6822,7 @@
       },
       {
         "id": "RATIO-8.08/f4-01.3",
-        "prompt": "Imagine 5 kg of sugar cost KSh 375 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 75\n(b) Answer: 1125\n(c) How many kilograms can a customer buy with KSh 750? Type the number only.",
+        "prompt": "Imagine 5 kg of sugar cost KSh 375 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 75\n(b) Find the cost of 15 kg.\nAnswer: 1125\n(c) How many kilograms can a customer buy with KSh 750? Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "10",
         "accepted": [
@@ -6910,7 +6916,7 @@
       },
       {
         "id": "RATIO-8.08/f5-01.2",
-        "prompt": "Imagine 7 kg of sugar cost KSh 455 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 65\n(b) Find the cost of 13 kg. Type the number only.",
+        "prompt": "Imagine 7 kg of sugar cost KSh 455 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 65\n(b) Find the cost of 13 kg. Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "845",
         "accepted": [
@@ -6962,7 +6968,7 @@
       },
       {
         "id": "RATIO-8.08/f5-01.3",
-        "prompt": "Imagine 7 kg of sugar cost KSh 455 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 65\n(b) Answer: 845\n(c) How many kilograms can a customer buy with KSh 1,365? Type the number only.",
+        "prompt": "Imagine 7 kg of sugar cost KSh 455 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 65\n(b) Find the cost of 13 kg.\nAnswer: 845\n(c) How many kilograms can a customer buy with KSh 1,365? Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "21",
         "accepted": [
@@ -7057,7 +7063,7 @@
       },
       {
         "id": "RATIO-8.08/f6-01.2",
-        "prompt": "Imagine 6 kg of sugar cost KSh 450 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 75\n(b) Find the cost of 20 kg. Type the number only.",
+        "prompt": "Imagine 6 kg of sugar cost KSh 450 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 75\n(b) Find the cost of 20 kg. Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "1500",
         "accepted": [
@@ -7109,7 +7115,7 @@
       },
       {
         "id": "RATIO-8.08/f6-01.3",
-        "prompt": "Imagine 6 kg of sugar cost KSh 450 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 75\n(b) Answer: 1500\n(c) How many kilograms can a customer buy with KSh 1,800? Type the number only.",
+        "prompt": "Imagine 6 kg of sugar cost KSh 450 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 75\n(b) Find the cost of 20 kg.\nAnswer: 1500\n(c) How many kilograms can a customer buy with KSh 1,800? Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "24",
         "accepted": [
@@ -7204,7 +7210,7 @@
       },
       {
         "id": "RATIO-8.08/f7-01.2",
-        "prompt": "A pump delivers 440 litres of water in 8 minutes. It delivers water at a steady rate.\n(a) Answer: 55\n(b) How many litres does it deliver in 11 minutes? Type the number only.",
+        "prompt": "A pump delivers 440 litres of water in 8 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 55\n(b) How many litres does it deliver in 11 minutes? Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "605",
         "accepted": [
@@ -7256,7 +7262,7 @@
       },
       {
         "id": "RATIO-8.08/f7-01.3",
-        "prompt": "A pump delivers 440 litres of water in 8 minutes. It delivers water at a steady rate.\n(a) Answer: 55\n(b) Answer: 605\n(c) How long does it take to deliver 1,320 litres? Give your answer in minutes. Type the number only.",
+        "prompt": "A pump delivers 440 litres of water in 8 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 55\n(b) How many litres does it deliver in 11 minutes?\nAnswer: 605\n(c) How long does it take to deliver 1,320 litres? Give your answer in minutes. Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "24",
         "accepted": [
@@ -7351,7 +7357,7 @@
       },
       {
         "id": "RATIO-8.08/f8-01.2",
-        "prompt": "Imagine 7 kg of sugar cost KSh 735 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 105\n(b) Find the cost of 21 kg. Type the number only.",
+        "prompt": "Imagine 7 kg of sugar cost KSh 735 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 105\n(b) Find the cost of 21 kg. Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "2205",
         "accepted": [
@@ -7403,7 +7409,7 @@
       },
       {
         "id": "RATIO-8.08/f8-01.3",
-        "prompt": "Imagine 7 kg of sugar cost KSh 735 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 105\n(b) Answer: 2205\n(c) How many kilograms can a customer buy with KSh 2,205? Type the number only.",
+        "prompt": "Imagine 7 kg of sugar cost KSh 735 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 105\n(b) Find the cost of 21 kg.\nAnswer: 2205\n(c) How many kilograms can a customer buy with KSh 2,205? Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "21",
         "accepted": [
@@ -7498,7 +7504,7 @@
       },
       {
         "id": "RATIO-8.08/f9-01.2",
-        "prompt": "A farmer harvests 176 bags of maize from 8 acres. Every acre gives the same number of bags.\n(a) Answer: 22\n(b) How many bags will 11 acres give? Type the number only.",
+        "prompt": "A farmer harvests 176 bags of maize from 8 acres. Every acre gives the same number of bags.\n(a) How many bags does one acre give?\nAnswer: 22\n(b) How many bags will 11 acres give? Type the number only.",
         "context": "farmer-harvesting-maize",
         "answer": "242",
         "accepted": [
@@ -7550,7 +7556,7 @@
       },
       {
         "id": "RATIO-8.08/f9-01.3",
-        "prompt": "A farmer harvests 176 bags of maize from 8 acres. Every acre gives the same number of bags.\n(a) Answer: 22\n(b) Answer: 242\n(c) How many acres are needed to get 352 bags? Type the number only.",
+        "prompt": "A farmer harvests 176 bags of maize from 8 acres. Every acre gives the same number of bags.\n(a) How many bags does one acre give?\nAnswer: 22\n(b) How many bags will 11 acres give?\nAnswer: 242\n(c) How many acres are needed to get 352 bags? Type the number only.",
         "context": "farmer-harvesting-maize",
         "answer": "16",
         "accepted": [
@@ -7644,7 +7650,7 @@
       },
       {
         "id": "RATIO-8.08/f10-01.2",
-        "prompt": "A pump delivers 480 litres of water in 8 minutes. It delivers water at a steady rate.\n(a) Answer: 60\n(b) How many litres does it deliver in 24 minutes? Type the number only.",
+        "prompt": "A pump delivers 480 litres of water in 8 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 60\n(b) How many litres does it deliver in 24 minutes? Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "1440",
         "accepted": [
@@ -7696,7 +7702,7 @@
       },
       {
         "id": "RATIO-8.08/f10-01.3",
-        "prompt": "A pump delivers 480 litres of water in 8 minutes. It delivers water at a steady rate.\n(a) Answer: 60\n(b) Answer: 1440\n(c) How long does it take to deliver 960 litres? Give your answer in minutes. Type the number only.",
+        "prompt": "A pump delivers 480 litres of water in 8 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 60\n(b) How many litres does it deliver in 24 minutes?\nAnswer: 1440\n(c) How long does it take to deliver 960 litres? Give your answer in minutes. Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "16",
         "accepted": [
@@ -7790,7 +7796,7 @@
       },
       {
         "id": "RATIO-8.08/f11-01.2",
-        "prompt": "A farmer harvests 168 bags of maize from 7 acres. Every acre gives the same number of bags.\n(a) Answer: 24\n(b) How many bags will 14 acres give? Type the number only.",
+        "prompt": "A farmer harvests 168 bags of maize from 7 acres. Every acre gives the same number of bags.\n(a) How many bags does one acre give?\nAnswer: 24\n(b) How many bags will 14 acres give? Type the number only.",
         "context": "farmer-harvesting-maize",
         "answer": "336",
         "accepted": [
@@ -7842,7 +7848,7 @@
       },
       {
         "id": "RATIO-8.08/f11-01.3",
-        "prompt": "A farmer harvests 168 bags of maize from 7 acres. Every acre gives the same number of bags.\n(a) Answer: 24\n(b) Answer: 336\n(c) How many acres are needed to get 336 bags? Type the number only.",
+        "prompt": "A farmer harvests 168 bags of maize from 7 acres. Every acre gives the same number of bags.\n(a) How many bags does one acre give?\nAnswer: 24\n(b) How many bags will 14 acres give?\nAnswer: 336\n(c) How many acres are needed to get 336 bags? Type the number only.",
         "context": "farmer-harvesting-maize",
         "answer": "14",
         "accepted": [
@@ -7936,7 +7942,7 @@
       },
       {
         "id": "RATIO-8.08/f12-01.2",
-        "prompt": "A farmer harvests 72 bags of maize from 4 acres. Every acre gives the same number of bags.\n(a) Answer: 18\n(b) How many bags will 12 acres give? Type the number only.",
+        "prompt": "A farmer harvests 72 bags of maize from 4 acres. Every acre gives the same number of bags.\n(a) How many bags does one acre give?\nAnswer: 18\n(b) How many bags will 12 acres give? Type the number only.",
         "context": "farmer-harvesting-maize",
         "answer": "216",
         "accepted": [
@@ -7988,7 +7994,7 @@
       },
       {
         "id": "RATIO-8.08/f12-01.3",
-        "prompt": "A farmer harvests 72 bags of maize from 4 acres. Every acre gives the same number of bags.\n(a) Answer: 18\n(b) Answer: 216\n(c) How many acres are needed to get 288 bags? Type the number only.",
+        "prompt": "A farmer harvests 72 bags of maize from 4 acres. Every acre gives the same number of bags.\n(a) How many bags does one acre give?\nAnswer: 18\n(b) How many bags will 12 acres give?\nAnswer: 216\n(c) How many acres are needed to get 288 bags? Type the number only.",
         "context": "farmer-harvesting-maize",
         "answer": "16",
         "accepted": [
@@ -8082,7 +8088,7 @@
       },
       {
         "id": "RATIO-8.08/f13-01.2",
-        "prompt": "Imagine 6 kg of sugar cost KSh 300 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 50\n(b) Find the cost of 12 kg. Type the number only.",
+        "prompt": "Imagine 6 kg of sugar cost KSh 300 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 50\n(b) Find the cost of 12 kg. Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "600",
         "accepted": [
@@ -8134,7 +8140,7 @@
       },
       {
         "id": "RATIO-8.08/f13-01.3",
-        "prompt": "Imagine 6 kg of sugar cost KSh 300 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 50\n(b) Answer: 600\n(c) How many kilograms can a customer buy with KSh 600? Type the number only.",
+        "prompt": "Imagine 6 kg of sugar cost KSh 300 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 50\n(b) Find the cost of 12 kg.\nAnswer: 600\n(c) How many kilograms can a customer buy with KSh 600? Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "12",
         "accepted": [
@@ -8228,7 +8234,7 @@
       },
       {
         "id": "RATIO-8.08/f14-01.2",
-        "prompt": "Imagine 6 kg of sugar cost KSh 420 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 70\n(b) Find the cost of 24 kg. Type the number only.",
+        "prompt": "Imagine 6 kg of sugar cost KSh 420 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 70\n(b) Find the cost of 24 kg. Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "1680",
         "accepted": [
@@ -8280,7 +8286,7 @@
       },
       {
         "id": "RATIO-8.08/f14-01.3",
-        "prompt": "Imagine 6 kg of sugar cost KSh 420 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 70\n(b) Answer: 1680\n(c) How many kilograms can a customer buy with KSh 1,260? Type the number only.",
+        "prompt": "Imagine 6 kg of sugar cost KSh 420 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 70\n(b) Find the cost of 24 kg.\nAnswer: 1680\n(c) How many kilograms can a customer buy with KSh 1,260? Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "18",
         "accepted": [
@@ -8375,7 +8381,7 @@
       },
       {
         "id": "RATIO-8.08/f15-01.2",
-        "prompt": "A pump delivers 360 litres of water in 6 minutes. It delivers water at a steady rate.\n(a) Answer: 60\n(b) How many litres does it deliver in 9 minutes? Type the number only.",
+        "prompt": "A pump delivers 360 litres of water in 6 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 60\n(b) How many litres does it deliver in 9 minutes? Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "540",
         "accepted": [
@@ -8427,7 +8433,7 @@
       },
       {
         "id": "RATIO-8.08/f15-01.3",
-        "prompt": "A pump delivers 360 litres of water in 6 minutes. It delivers water at a steady rate.\n(a) Answer: 60\n(b) Answer: 540\n(c) How long does it take to deliver 1,440 litres? Give your answer in minutes. Type the number only.",
+        "prompt": "A pump delivers 360 litres of water in 6 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 60\n(b) How many litres does it deliver in 9 minutes?\nAnswer: 540\n(c) How long does it take to deliver 1,440 litres? Give your answer in minutes. Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "24",
         "accepted": [
@@ -8522,7 +8528,7 @@
       },
       {
         "id": "RATIO-8.08/f16-01.2",
-        "prompt": "Imagine 6 kg of sugar cost KSh 630 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 105\n(b) Find the cost of 21 kg. Type the number only.",
+        "prompt": "Imagine 6 kg of sugar cost KSh 630 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 105\n(b) Find the cost of 21 kg. Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "2205",
         "accepted": [
@@ -8574,7 +8580,7 @@
       },
       {
         "id": "RATIO-8.08/f16-01.3",
-        "prompt": "Imagine 6 kg of sugar cost KSh 630 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 105\n(b) Answer: 2205\n(c) How many kilograms can a customer buy with KSh 1,890? Type the number only.",
+        "prompt": "Imagine 6 kg of sugar cost KSh 630 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 105\n(b) Find the cost of 21 kg.\nAnswer: 2205\n(c) How many kilograms can a customer buy with KSh 1,890? Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "18",
         "accepted": [
@@ -8628,7 +8634,7 @@
       },
       {
         "id": "RATIO-8.08/f17-01.2",
-        "prompt": "A farmer harvests 176 bags of maize from 8 acres. Every acre gives the same number of bags.\n(a) Answer: 22\n(b) How many bags will 16 acres give? Type the number only.",
+        "prompt": "A farmer harvests 176 bags of maize from 8 acres. Every acre gives the same number of bags.\n(a) How many bags does one acre give?\nAnswer: 22\n(b) How many bags will 16 acres give? Type the number only.",
         "context": "farmer-harvesting-maize",
         "answer": "352",
         "accepted": [
@@ -8680,7 +8686,7 @@
       },
       {
         "id": "RATIO-8.08/f17-01.3",
-        "prompt": "A farmer harvests 176 bags of maize from 8 acres. Every acre gives the same number of bags.\n(a) Answer: 22\n(b) Answer: 352\n(c) How many acres are needed to get 704 bags? Type the number only.",
+        "prompt": "A farmer harvests 176 bags of maize from 8 acres. Every acre gives the same number of bags.\n(a) How many bags does one acre give?\nAnswer: 22\n(b) How many bags will 16 acres give?\nAnswer: 352\n(c) How many acres are needed to get 704 bags? Type the number only.",
         "context": "farmer-harvesting-maize",
         "answer": "32",
         "accepted": [
@@ -8774,7 +8780,7 @@
       },
       {
         "id": "RATIO-8.08/f18-01.2",
-        "prompt": "A pump delivers 75 litres of water in 3 minutes. It delivers water at a steady rate.\n(a) Answer: 25\n(b) How many litres does it deliver in 5 minutes? Type the number only.",
+        "prompt": "A pump delivers 75 litres of water in 3 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 25\n(b) How many litres does it deliver in 5 minutes? Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "125",
         "accepted": [
@@ -8826,7 +8832,7 @@
       },
       {
         "id": "RATIO-8.08/f18-01.3",
-        "prompt": "A pump delivers 75 litres of water in 3 minutes. It delivers water at a steady rate.\n(a) Answer: 25\n(b) Answer: 125\n(c) How long does it take to deliver 300 litres? Give your answer in minutes. Type the number only.",
+        "prompt": "A pump delivers 75 litres of water in 3 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 25\n(b) How many litres does it deliver in 5 minutes?\nAnswer: 125\n(c) How long does it take to deliver 300 litres? Give your answer in minutes. Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "12",
         "accepted": [
@@ -8920,7 +8926,7 @@
       },
       {
         "id": "RATIO-8.08/f19-01.2",
-        "prompt": "Imagine 3 kg of sugar cost KSh 315 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 105\n(b) Find the cost of 9 kg. Type the number only.",
+        "prompt": "Imagine 3 kg of sugar cost KSh 315 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 105\n(b) Find the cost of 9 kg. Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "945",
         "accepted": [
@@ -8972,7 +8978,7 @@
       },
       {
         "id": "RATIO-8.08/f19-01.3",
-        "prompt": "Imagine 3 kg of sugar cost KSh 315 at a shop. Every kilogram is sold at the same price.\n(a) Answer: 105\n(b) Answer: 945\n(c) How many kilograms can a customer buy with KSh 630? Type the number only.",
+        "prompt": "Imagine 3 kg of sugar cost KSh 315 at a shop. Every kilogram is sold at the same price.\n(a) Find the cost of one kilogram.\nAnswer: 105\n(b) Find the cost of 9 kg.\nAnswer: 945\n(c) How many kilograms can a customer buy with KSh 630? Type the number only.",
         "context": "sugar-in-a-shop",
         "answer": "6",
         "accepted": [
@@ -9066,7 +9072,7 @@
       },
       {
         "id": "RATIO-8.08/f20-01.2",
-        "prompt": "A pump delivers 240 litres of water in 4 minutes. It delivers water at a steady rate.\n(a) Answer: 60\n(b) How many litres does it deliver in 8 minutes? Type the number only.",
+        "prompt": "A pump delivers 240 litres of water in 4 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 60\n(b) How many litres does it deliver in 8 minutes? Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "480",
         "accepted": [
@@ -9118,7 +9124,7 @@
       },
       {
         "id": "RATIO-8.08/f20-01.3",
-        "prompt": "A pump delivers 240 litres of water in 4 minutes. It delivers water at a steady rate.\n(a) Answer: 60\n(b) Answer: 480\n(c) How long does it take to deliver 960 litres? Give your answer in minutes. Type the number only.",
+        "prompt": "A pump delivers 240 litres of water in 4 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 60\n(b) How many litres does it deliver in 8 minutes?\nAnswer: 480\n(c) How long does it take to deliver 960 litres? Give your answer in minutes. Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "16",
         "accepted": [
@@ -9171,7 +9177,7 @@
       },
       {
         "id": "RATIO-8.08/f21-01.2",
-        "prompt": "A pump delivers 360 litres of water in 6 minutes. It delivers water at a steady rate.\n(a) Answer: 60\n(b) How many litres does it deliver in 20 minutes? Type the number only.",
+        "prompt": "A pump delivers 360 litres of water in 6 minutes. It delivers water at a steady rate.\n(a) How many litres does it deliver in one minute?\nAnswer: 60\n(b) How many litres does it deliver in 20 minutes? Type the number only.",
         "context": "water-pump-filling-a-tank",
         "answer": "1200",
         "accepted": [

@@ -4660,7 +4660,7 @@
       },
       {
         "id": "POW-9.05/f1-01.2",
-        "prompt": "Imagine a drop of milk holds 2^9 bacteria. A drop of medicine is added, and every minute the number of bacteria is divided by 2^3.\n(a) Answer: 64\n(b) Write the number of bacteria left after one minute as a power of 2.",
+        "prompt": "Imagine a drop of milk holds 2^9 bacteria. A drop of medicine is added, and every minute the number of bacteria is divided by 2^3.\n(a) Work out the number of bacteria left after one minute.\nAnswer: 64\n(b) Write the number of bacteria left after one minute as a power of 2.",
         "context": "milk-bacteria",
         "answer": "2^6",
         "accepted": [
@@ -4749,7 +4749,7 @@
       },
       {
         "id": "POW-9.05/f2-01.2",
-        "prompt": "(a) Answer: a^7\n(b) Simplify 10a^8 ÷ 5a^3.",
+        "prompt": "(a) Simplify a^8 ÷ a.\nAnswer: a^7\n(b) Simplify 10a^8 ÷ 5a^3.",
         "context": null,
         "answer": "2a^5",
         "accepted": [
@@ -4799,7 +4799,7 @@
       },
       {
         "id": "POW-9.05/f2-01.3",
-        "prompt": "(a) Answer: a^7\n(b) Answer: 2a^5\n(c) Given that a^8 ÷ a^n = a^5, find the value of n.",
+        "prompt": "(a) Simplify a^8 ÷ a.\nAnswer: a^7\n(b) Simplify 10a^8 ÷ 5a^3.\nAnswer: 2a^5\n(c) Given that a^8 ÷ a^n = a^5, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -4891,7 +4891,7 @@
       },
       {
         "id": "POW-9.05/f3-01.2",
-        "prompt": "(a) Answer: 2a^5\n(b) Find the value of your answer to (a) when a = 2.",
+        "prompt": "(a) Simplify 8a^6 ÷ 4a.\nAnswer: 2a^5\n(b) Find the value of your answer to (a) when a = 2.",
         "context": null,
         "answer": "64",
         "accepted": [
@@ -4933,7 +4933,7 @@
       },
       {
         "id": "POW-9.05/f3-01.3",
-        "prompt": "(a) Answer: 2a^5\n(b) Answer: 64\n(c) Work out 2^5.",
+        "prompt": "(a) Simplify 8a^6 ÷ 4a.\nAnswer: 2a^5\n(b) Find the value of your answer to (a) when a = 2.\nAnswer: 64\n(c) Work out 2^5.",
         "context": null,
         "answer": "32",
         "accepted": [
@@ -5027,7 +5027,7 @@
       },
       {
         "id": "POW-9.05/f4-01.2",
-        "prompt": "(a) Answer: 2^4\n(b) Work out the value of your answer to (a).",
+        "prompt": "(a) Write 2^8 ÷ 2^4 as a single power of 2.\n(a) Answer: 2^4\n(b) Work out the value of your answer to (a).",
         "context": null,
         "answer": "16",
         "accepted": [
@@ -5122,7 +5122,7 @@
       },
       {
         "id": "POW-9.05/f5-01.2",
-        "prompt": "(a) Answer: a^11\n(b) Simplify 15a^12 ÷ 5a^4.",
+        "prompt": "(a) Simplify a^12 ÷ a.\nAnswer: a^11\n(b) Simplify 15a^12 ÷ 5a^4.",
         "context": null,
         "answer": "3a^8",
         "accepted": [
@@ -5172,7 +5172,7 @@
       },
       {
         "id": "POW-9.05/f5-01.3",
-        "prompt": "(a) Answer: a^11\n(b) Answer: 3a^8\n(c) Given that a^12 ÷ a^n = a^8, find the value of n.",
+        "prompt": "(a) Simplify a^12 ÷ a.\nAnswer: a^11\n(b) Simplify 15a^12 ÷ 5a^4.\nAnswer: 3a^8\n(c) Given that a^12 ÷ a^n = a^8, find the value of n.",
         "context": null,
         "answer": "4",
         "accepted": [
@@ -5262,7 +5262,7 @@
       },
       {
         "id": "POW-9.05/f6-01.2",
-        "prompt": "(a) Answer: a^8\n(b) Simplify 20a^9 ÷ 5a^3.",
+        "prompt": "(a) Simplify a^9 ÷ a.\nAnswer: a^8\n(b) Simplify 20a^9 ÷ 5a^3.",
         "context": null,
         "answer": "4a^6",
         "accepted": [
@@ -5312,7 +5312,7 @@
       },
       {
         "id": "POW-9.05/f6-01.3",
-        "prompt": "(a) Answer: a^8\n(b) Answer: 4a^6\n(c) Given that a^9 ÷ a^n = a^6, find the value of n.",
+        "prompt": "(a) Simplify a^9 ÷ a.\nAnswer: a^8\n(b) Simplify 20a^9 ÷ 5a^3.\nAnswer: 4a^6\n(c) Given that a^9 ÷ a^n = a^6, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -5398,7 +5398,7 @@
       },
       {
         "id": "POW-9.05/f7-01.2",
-        "prompt": "(a) Answer: 2^6\n(b) Work out the value of your answer to (a).",
+        "prompt": "(a) Write 2^9 ÷ 2^3 as a single power of 2.\n(a) Answer: 2^6\n(b) Work out the value of your answer to (a).",
         "context": null,
         "answer": "64",
         "accepted": [
@@ -5498,7 +5498,7 @@
       },
       {
         "id": "POW-9.05/f8-01.2",
-        "prompt": "Imagine a drop of milk holds 2^8 bacteria. A drop of medicine is added, and every minute the number of bacteria is divided by 2^2.\n(a) Answer: 64\n(b) Write the number of bacteria left after one minute as a power of 2.",
+        "prompt": "Imagine a drop of milk holds 2^8 bacteria. A drop of medicine is added, and every minute the number of bacteria is divided by 2^2.\n(a) Work out the number of bacteria left after one minute.\nAnswer: 64\n(b) Write the number of bacteria left after one minute as a power of 2.",
         "context": "milk-bacteria",
         "answer": "2^6",
         "accepted": [
@@ -5583,7 +5583,7 @@
       },
       {
         "id": "POW-9.05/f9-01.2",
-        "prompt": "(a) Answer: 2^3\n(b) Work out the value of your answer to (a).",
+        "prompt": "(a) Write 2^6 ÷ 2^3 as a single power of 2.\n(a) Answer: 2^3\n(b) Work out the value of your answer to (a).",
         "context": null,
         "answer": "8",
         "accepted": [
@@ -5681,7 +5681,7 @@
       },
       {
         "id": "POW-9.05/f10-01.2",
-        "prompt": "(a) Answer: 3a^2\n(b) Find the value of your answer to (a) when a = 2.",
+        "prompt": "(a) Simplify 6a^5 ÷ 2a^3.\nAnswer: 3a^2\n(b) Find the value of your answer to (a) when a = 2.",
         "context": null,
         "answer": "12",
         "accepted": [
@@ -5723,7 +5723,7 @@
       },
       {
         "id": "POW-9.05/f10-01.3",
-        "prompt": "(a) Answer: 3a^2\n(b) Answer: 12\n(c) Work out 2^2.",
+        "prompt": "(a) Simplify 6a^5 ÷ 2a^3.\nAnswer: 3a^2\n(b) Find the value of your answer to (a) when a = 2.\nAnswer: 12\n(c) Work out 2^2.",
         "context": null,
         "answer": "4",
         "accepted": [
@@ -5824,7 +5824,7 @@
       },
       {
         "id": "POW-9.05/f12-01.2",
-        "prompt": "(a) Answer: 3m^3\n(b) Find the value of your answer to (a) when m = 2.",
+        "prompt": "(a) Simplify 6m^5 ÷ 2m^2.\nAnswer: 3m^3\n(b) Find the value of your answer to (a) when m = 2.",
         "context": null,
         "answer": "24",
         "accepted": [
@@ -5866,7 +5866,7 @@
       },
       {
         "id": "POW-9.05/f12-01.3",
-        "prompt": "(a) Answer: 3m^3\n(b) Answer: 24\n(c) Work out 2^3.",
+        "prompt": "(a) Simplify 6m^5 ÷ 2m^2.\nAnswer: 3m^3\n(b) Find the value of your answer to (a) when m = 2.\nAnswer: 24\n(c) Work out 2^3.",
         "context": null,
         "answer": "8",
         "accepted": [
@@ -5918,7 +5918,7 @@
       },
       {
         "id": "POW-9.05/f13-01.2",
-        "prompt": "(a) Answer: y^7\n(b) Simplify 8y^8 ÷ 4y^4.",
+        "prompt": "(a) Simplify y^8 ÷ y.\nAnswer: y^7\n(b) Simplify 8y^8 ÷ 4y^4.",
         "context": null,
         "answer": "2y^4",
         "accepted": [
@@ -5968,7 +5968,7 @@
       },
       {
         "id": "POW-9.05/f13-01.3",
-        "prompt": "(a) Answer: y^7\n(b) Answer: 2y^4\n(c) Given that y^8 ÷ y^n = y^4, find the value of n.",
+        "prompt": "(a) Simplify y^8 ÷ y.\nAnswer: y^7\n(b) Simplify 8y^8 ÷ 4y^4.\nAnswer: 2y^4\n(c) Given that y^8 ÷ y^n = y^4, find the value of n.",
         "context": null,
         "answer": "4",
         "accepted": [
@@ -6012,7 +6012,7 @@
       },
       {
         "id": "POW-9.05/f15-01.2",
-        "prompt": "(a) Answer: a^8\n(b) Simplify 8a^9 ÷ 4a^3.",
+        "prompt": "(a) Simplify a^9 ÷ a.\nAnswer: a^8\n(b) Simplify 8a^9 ÷ 4a^3.",
         "context": null,
         "answer": "2a^6",
         "accepted": [
@@ -6062,7 +6062,7 @@
       },
       {
         "id": "POW-9.05/f15-01.3",
-        "prompt": "(a) Answer: a^8\n(b) Answer: 2a^6\n(c) Given that a^9 ÷ a^n = a^6, find the value of n.",
+        "prompt": "(a) Simplify a^9 ÷ a.\nAnswer: a^8\n(b) Simplify 8a^9 ÷ 4a^3.\nAnswer: 2a^6\n(c) Given that a^9 ÷ a^n = a^6, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -6157,7 +6157,7 @@
       },
       {
         "id": "POW-9.05/f16-01.2",
-        "prompt": "Imagine a drop of milk holds 2^12 bacteria. A drop of medicine is added, and every minute the number of bacteria is divided by 2^3.\n(a) Answer: 512\n(b) Write the number of bacteria left after one minute as a power of 2.",
+        "prompt": "Imagine a drop of milk holds 2^12 bacteria. A drop of medicine is added, and every minute the number of bacteria is divided by 2^3.\n(a) Work out the number of bacteria left after one minute.\nAnswer: 512\n(b) Write the number of bacteria left after one minute as a power of 2.",
         "context": "milk-bacteria",
         "answer": "2^9",
         "accepted": [
@@ -6242,7 +6242,7 @@
       },
       {
         "id": "POW-9.05/f17-01.2",
-        "prompt": "(a) Answer: 3^4\n(b) Work out the value of your answer to (a).",
+        "prompt": "(a) Write 3^6 ÷ 3^2 as a single power of 3.\n(a) Answer: 3^4\n(b) Work out the value of your answer to (a).",
         "context": null,
         "answer": "81",
         "accepted": [
@@ -6291,7 +6291,7 @@
       },
       {
         "id": "POW-9.05/f19-01.2",
-        "prompt": "(a) Answer: y^8\n(b) Simplify 6y^9 ÷ 3y^4.",
+        "prompt": "(a) Simplify y^9 ÷ y.\nAnswer: y^8\n(b) Simplify 6y^9 ÷ 3y^4.",
         "context": null,
         "answer": "2y^5",
         "accepted": [
@@ -6341,7 +6341,7 @@
       },
       {
         "id": "POW-9.05/f19-01.3",
-        "prompt": "(a) Answer: y^8\n(b) Answer: 2y^5\n(c) Given that y^9 ÷ y^n = y^5, find the value of n.",
+        "prompt": "(a) Simplify y^9 ÷ y.\nAnswer: y^8\n(b) Simplify 6y^9 ÷ 3y^4.\nAnswer: 2y^5\n(c) Given that y^9 ÷ y^n = y^5, find the value of n.",
         "context": null,
         "answer": "4",
         "accepted": [
@@ -6385,7 +6385,7 @@
       },
       {
         "id": "POW-9.05/f20-01.2",
-        "prompt": "(a) Answer: y^11\n(b) Simplify 6y^12 ÷ 3y^3.",
+        "prompt": "(a) Simplify y^12 ÷ y.\nAnswer: y^11\n(b) Simplify 6y^12 ÷ 3y^3.",
         "context": null,
         "answer": "2y^9",
         "accepted": [
@@ -6435,7 +6435,7 @@
       },
       {
         "id": "POW-9.05/f20-01.3",
-        "prompt": "(a) Answer: y^11\n(b) Answer: 2y^9\n(c) Given that y^12 ÷ y^n = y^9, find the value of n.",
+        "prompt": "(a) Simplify y^12 ÷ y.\nAnswer: y^11\n(b) Simplify 6y^12 ÷ 3y^3.\nAnswer: 2y^9\n(c) Given that y^12 ÷ y^n = y^9, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -6528,7 +6528,7 @@
       },
       {
         "id": "POW-9.05/f23-01.2",
-        "prompt": "(a) Answer: 3y^3\n(b) Find the value of your answer to (a) when y = 3.",
+        "prompt": "(a) Simplify 9y^5 ÷ 3y^2.\nAnswer: 3y^3\n(b) Find the value of your answer to (a) when y = 3.",
         "context": null,
         "answer": "81",
         "accepted": [
@@ -6570,7 +6570,7 @@
       },
       {
         "id": "POW-9.05/f23-01.3",
-        "prompt": "(a) Answer: 3y^3\n(b) Answer: 81\n(c) Work out 3^3.",
+        "prompt": "(a) Simplify 9y^5 ÷ 3y^2.\nAnswer: 3y^3\n(b) Find the value of your answer to (a) when y = 3.\nAnswer: 81\n(c) Work out 3^3.",
         "context": null,
         "answer": "27",
         "accepted": [
@@ -6759,7 +6759,7 @@
       },
       {
         "id": "POW-9.05/f28-01.2",
-        "prompt": "(a) Answer: a^10\n(b) Simplify 15a^11 ÷ 5a^2.",
+        "prompt": "(a) Simplify a^11 ÷ a.\nAnswer: a^10\n(b) Simplify 15a^11 ÷ 5a^2.",
         "context": null,
         "answer": "3a^9",
         "accepted": [
@@ -6809,7 +6809,7 @@
       },
       {
         "id": "POW-9.05/f28-01.3",
-        "prompt": "(a) Answer: a^10\n(b) Answer: 3a^9\n(c) Given that a^11 ÷ a^n = a^9, find the value of n.",
+        "prompt": "(a) Simplify a^11 ÷ a.\nAnswer: a^10\n(b) Simplify 15a^11 ÷ 5a^2.\nAnswer: 3a^9\n(c) Given that a^11 ÷ a^n = a^9, find the value of n.",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -6899,7 +6899,7 @@
       },
       {
         "id": "POW-9.05/f29-01.2",
-        "prompt": "(a) Answer: x^9\n(b) Simplify 6x^10 ÷ 3x^3.",
+        "prompt": "(a) Simplify x^10 ÷ x.\nAnswer: x^9\n(b) Simplify 6x^10 ÷ 3x^3.",
         "context": null,
         "answer": "2x^7",
         "accepted": [
@@ -6949,7 +6949,7 @@
       },
       {
         "id": "POW-9.05/f29-01.3",
-        "prompt": "(a) Answer: x^9\n(b) Answer: 2x^7\n(c) Given that x^10 ÷ x^n = x^7, find the value of n.",
+        "prompt": "(a) Simplify x^10 ÷ x.\nAnswer: x^9\n(b) Simplify 6x^10 ÷ 3x^3.\nAnswer: 2x^7\n(c) Given that x^10 ÷ x^n = x^7, find the value of n.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -6993,7 +6993,7 @@
       },
       {
         "id": "POW-9.05/f30-01.2",
-        "prompt": "(a) Answer: x^10\n(b) Simplify 4x^11 ÷ 2x^4.",
+        "prompt": "(a) Simplify x^11 ÷ x.\nAnswer: x^10\n(b) Simplify 4x^11 ÷ 2x^4.",
         "context": null,
         "answer": "2x^7",
         "accepted": [
@@ -7043,7 +7043,7 @@
       },
       {
         "id": "POW-9.05/f30-01.3",
-        "prompt": "(a) Answer: x^10\n(b) Answer: 2x^7\n(c) Given that x^11 ÷ x^n = x^7, find the value of n.",
+        "prompt": "(a) Simplify x^11 ÷ x.\nAnswer: x^10\n(b) Simplify 4x^11 ÷ 2x^4.\nAnswer: 2x^7\n(c) Given that x^11 ÷ x^n = x^7, find the value of n.",
         "context": null,
         "answer": "4",
         "accepted": [
@@ -7187,7 +7187,7 @@
       },
       {
         "id": "POW-9.05/f33-01.2",
-        "prompt": "Imagine a drop of milk holds 2^10 bacteria. A drop of medicine is added, and every minute the number of bacteria is divided by 2^2.\n(a) Answer: 256\n(b) Write the number of bacteria left after one minute as a power of 2.",
+        "prompt": "Imagine a drop of milk holds 2^10 bacteria. A drop of medicine is added, and every minute the number of bacteria is divided by 2^2.\n(a) Work out the number of bacteria left after one minute.\nAnswer: 256\n(b) Write the number of bacteria left after one minute as a power of 2.",
         "context": "milk-bacteria",
         "answer": "2^8",
         "accepted": [
@@ -7279,7 +7279,7 @@
       },
       {
         "id": "POW-9.05/f34-01.2",
-        "prompt": "(a) Answer: 4a^4\n(b) Find the value of your answer to (a) when a = 2.",
+        "prompt": "(a) Simplify 12a^6 ÷ 3a^2.\nAnswer: 4a^4\n(b) Find the value of your answer to (a) when a = 2.",
         "context": null,
         "answer": "64",
         "accepted": [
@@ -7321,7 +7321,7 @@
       },
       {
         "id": "POW-9.05/f34-01.3",
-        "prompt": "(a) Answer: 4a^4\n(b) Answer: 64\n(c) Work out 2^4.",
+        "prompt": "(a) Simplify 12a^6 ÷ 3a^2.\nAnswer: 4a^4\n(b) Find the value of your answer to (a) when a = 2.\nAnswer: 64\n(c) Work out 2^4.",
         "context": null,
         "answer": "16",
         "accepted": [

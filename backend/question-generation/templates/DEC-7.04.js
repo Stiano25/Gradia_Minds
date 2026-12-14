@@ -51,7 +51,7 @@ function divWhy(k, p, f) {
   const dv = dividendOf(k, p, f);
   return {
     [S(1)]: `You put the point in the answer straight above the point in ${dec(dv.n, dv.p)}.`,
-    [S(2)]: `You divided ${dv.n} by ${f} digit by digit, bringing down each digit.`,
+    [S(2)]: `You divided ${dec(dv.n, dv.p)} by ${f} one digit at a time, bringing down each digit.`,
     [S(3)]: `You divided until the answer had ${placesWord(p)}.`,
     [S(4)]: `You checked ${numText(k, p)} × ${f} = ${dec(dv.n, dv.p)}.`,
   };

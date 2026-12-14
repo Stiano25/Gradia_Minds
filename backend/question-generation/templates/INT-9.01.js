@@ -55,27 +55,22 @@ function pick(list, ans) {
 const carry = (list, fn) => list.map(([k, v]) => [k, v === null ? null : fn(v)]);
 // Number-filled why lines for the four steps, from the question's own numbers.
 // Each term is read as what it adds to the total (taking away a negative adds), then the
-// plus sizes and the minus sizes are joined.
+// numbers below zero and the numbers above zero are put together. Every line shows its working.
 const pileWhy = (e) => {
   const t = [e.n0, ...e.ops.map(([op, n]) => (op === '+' ? n : -n))];
   const plus = t.filter((x) => x > 0), minus = t.filter((x) => x < 0).map(abs);
-  const out = {};
-  const cleared = e.ops.filter(([op, n]) => op === '-' && n < 0).map(([, n]) => `- (${n}) into + ${abs(n)}`);
-  if (cleared.length) out[`${N}/s1`] = `You turned ${cleared.join(' and ')}.`;
-  const sums = [];
-  if (plus.length > 1) sums.push(`${plus.join(' + ')} = ${plus.reduce((s, x) => s + x, 0)}`);
-  if (minus.length > 1) sums.push(`${minus.join(' + ')} = ${minus.reduce((s, x) => s + x, 0)}`);
-  if (sums.length) out[`${N}/s2`] = `You added the sizes with the same sign: ${sums.join(' and ')}.`;
-  const P = plus.reduce((s, x) => s + x, 0), Mi = minus.reduce((s, x) => s + x, 0);
-  if (P && Mi) {
-    const [big, small] = P > Mi ? [P, Mi] : [Mi, P];
-    const sign = P > Mi ? 'positive' : 'negative';
-    out[`${N}/s3`] = `You took the sizes away: ${big} - ${small} = ${big - small}.`;
-    out[`${N}/s4`] = `The bigger size was ${big} and it was ${sign}, so the answer is ${sign}.`;
-  } else {
-    out[`${N}/s3`] = `You took nothing away: no size was subtracted from another, so the sizes only stack.`;
-    out[`${N}/s4`] = `All the sizes were ${P ? 'positive' : 'negative'}, so the answer is ${P ? 'positive' : 'negative'}.`;
+  const total = (xs) => xs.reduce((s, x) => s + x, 0);
+  const working = (xs) => (xs.length > 1 ? `${xs.join(' + ')} = ${total(xs)}` : `${xs[0]}`);
+  const P = total(plus), Mi = total(minus);
+  let line;
+  if (P && Mi) line = `Below zero: ${working(minus)}. Above zero: ${working(plus)}. ${Math.max(P, Mi)} - ${Math.min(P, Mi)} = ${Math.abs(P - Mi)}, so ${P - Mi}.`;
+  else {
+    const side = Mi ? minus : plus;
+    line = `${side.length === 2 ? 'Both' : 'All'} are ${Mi ? 'below' : 'above'} zero: ${working(side)}, so ${P - Mi}.`;
   }
+  const out = { [`${N}/s2`]: line, [`${N}/s3`]: line, [`${N}/s4`]: line };
+  const cleared = e.ops.filter(([op, n]) => op === '-' && n < 0).map(([, n]) => `- (${n}) is + ${abs(n)}`);
+  if (cleared.length) out[`${N}/s1`] = `Taking away a negative adds: ${cleared.join(' and ')}.`;
   return out;
 };
 // the whole part: answer (both routes), text and distractors for one sum

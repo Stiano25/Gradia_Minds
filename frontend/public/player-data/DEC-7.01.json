@@ -169,7 +169,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.01 to get 0.08.",
+          "DEC-7.01/s3": "The 8 is in the hundredths column, so it is worth 8 × 0.01 = 0.08.",
           "DEC-7.01/s4": "You checked 0.08 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -218,7 +218,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.1 to get 0.6.",
+          "DEC-7.01/s3": "The 6 is in the tenths column, so it is worth 6 × 0.1 = 0.6.",
           "DEC-7.01/s4": "You checked 0.6 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -267,7 +267,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 3.",
-          "DEC-7.01/s3": "You multiplied 3 by 0.01 to get 0.03.",
+          "DEC-7.01/s3": "The 3 is in the hundredths column, so it is worth 3 × 0.01 = 0.03.",
           "DEC-7.01/s4": "You checked 0.03 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -316,7 +316,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.01 to get 0.05.",
+          "DEC-7.01/s3": "The 5 is in the hundredths column, so it is worth 5 × 0.01 = 0.05.",
           "DEC-7.01/s4": "You checked 0.05 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-stand-for",
@@ -365,7 +365,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.1 to get 0.8.",
+          "DEC-7.01/s3": "The 8 is in the tenths column, so it is worth 8 × 0.1 = 0.8.",
           "DEC-7.01/s4": "You checked 0.8 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -414,7 +414,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.1 to get 0.4.",
+          "DEC-7.01/s3": "The 4 is in the tenths column, so it is worth 4 × 0.1 = 0.4.",
           "DEC-7.01/s4": "You checked 0.4 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-stand-for",
@@ -463,7 +463,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.1 to get 0.2.",
+          "DEC-7.01/s3": "The 2 is in the tenths column, so it is worth 2 × 0.1 = 0.2.",
           "DEC-7.01/s4": "You checked 0.2 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-stand-for",
@@ -512,7 +512,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.01 to get 0.08.",
+          "DEC-7.01/s3": "The 8 is in the hundredths column, so it is worth 8 × 0.01 = 0.08.",
           "DEC-7.01/s4": "You checked 0.08 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -561,7 +561,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.01 to get 0.06.",
+          "DEC-7.01/s3": "The 6 is in the hundredths column, so it is worth 6 × 0.01 = 0.06.",
           "DEC-7.01/s4": "You checked 0.06 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -610,7 +610,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.1 to get 0.5.",
+          "DEC-7.01/s3": "The 5 is in the tenths column, so it is worth 5 × 0.1 = 0.5.",
           "DEC-7.01/s4": "You checked 0.5 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-stand-for",
@@ -659,7 +659,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.01 to get 0.07.",
+          "DEC-7.01/s3": "The 7 is in the hundredths column, so it is worth 7 × 0.01 = 0.07.",
           "DEC-7.01/s4": "You checked 0.07 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -708,7 +708,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.01 to get 0.05.",
+          "DEC-7.01/s3": "The 5 is in the hundredths column, so it is worth 5 × 0.01 = 0.05.",
           "DEC-7.01/s4": "You checked 0.05 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-stand-for",
@@ -757,7 +757,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.01 to get 0.09.",
+          "DEC-7.01/s3": "The 9 is in the hundredths column, so it is worth 9 × 0.01 = 0.09.",
           "DEC-7.01/s4": "You checked 0.09 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -806,7 +806,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.1 to get 0.4.",
+          "DEC-7.01/s3": "The 4 is in the tenths column, so it is worth 4 × 0.1 = 0.4.",
           "DEC-7.01/s4": "You checked 0.4 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -855,7 +855,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.01 to get 0.04.",
+          "DEC-7.01/s3": "The 4 is in the hundredths column, so it is worth 4 × 0.01 = 0.04.",
           "DEC-7.01/s4": "You checked 0.04 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -904,7 +904,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 3.",
-          "DEC-7.01/s3": "You multiplied 3 by 0.01 to get 0.03.",
+          "DEC-7.01/s3": "The 3 is in the hundredths column, so it is worth 3 × 0.01 = 0.03.",
           "DEC-7.01/s4": "You checked 0.03 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -953,7 +953,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.1 to get 0.4.",
+          "DEC-7.01/s3": "The 4 is in the tenths column, so it is worth 4 × 0.1 = 0.4.",
           "DEC-7.01/s4": "You checked 0.4 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -1002,7 +1002,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.1 to get 0.5.",
+          "DEC-7.01/s3": "The 5 is in the tenths column, so it is worth 5 × 0.1 = 0.5.",
           "DEC-7.01/s4": "You checked 0.5 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-stand-for",
@@ -1051,7 +1051,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.01 to get 0.08.",
+          "DEC-7.01/s3": "The 8 is in the hundredths column, so it is worth 8 × 0.01 = 0.08.",
           "DEC-7.01/s4": "You checked 0.08 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -1100,7 +1100,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 3.",
-          "DEC-7.01/s3": "You multiplied 3 by 0.01 to get 0.03.",
+          "DEC-7.01/s3": "The 3 is in the hundredths column, so it is worth 3 × 0.01 = 0.03.",
           "DEC-7.01/s4": "You checked 0.03 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-stand-for",
@@ -1149,7 +1149,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.1 to get 0.6.",
+          "DEC-7.01/s3": "The 6 is in the tenths column, so it is worth 6 × 0.1 = 0.6.",
           "DEC-7.01/s4": "You checked 0.6 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -1198,7 +1198,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.01 to get 0.04.",
+          "DEC-7.01/s3": "The 4 is in the hundredths column, so it is worth 4 × 0.01 = 0.04.",
           "DEC-7.01/s4": "You checked 0.04 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -1247,7 +1247,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.01 to get 0.01.",
+          "DEC-7.01/s3": "The 1 is in the hundredths column, so it is worth 1 × 0.01 = 0.01.",
           "DEC-7.01/s4": "You checked 0.01 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -1296,7 +1296,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.01 to get 0.02.",
+          "DEC-7.01/s3": "The 2 is in the hundredths column, so it is worth 2 × 0.01 = 0.02.",
           "DEC-7.01/s4": "You checked 0.02 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -1345,7 +1345,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.01 to get 0.06.",
+          "DEC-7.01/s3": "The 6 is in the hundredths column, so it is worth 6 × 0.01 = 0.06.",
           "DEC-7.01/s4": "You checked 0.06 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-stand-for",
@@ -1394,7 +1394,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.01 to get 0.08.",
+          "DEC-7.01/s3": "The 8 is in the hundredths column, so it is worth 8 × 0.01 = 0.08.",
           "DEC-7.01/s4": "You checked 0.08 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -1443,7 +1443,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.01 to get 0.02.",
+          "DEC-7.01/s3": "The 2 is in the hundredths column, so it is worth 2 × 0.01 = 0.02.",
           "DEC-7.01/s4": "You checked 0.02 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-stand-for",
@@ -1492,7 +1492,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.01 to get 0.06.",
+          "DEC-7.01/s3": "The 6 is in the hundredths column, so it is worth 6 × 0.01 = 0.06.",
           "DEC-7.01/s4": "You checked 0.06 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -1541,7 +1541,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.01 to get 0.08.",
+          "DEC-7.01/s3": "The 8 is in the hundredths column, so it is worth 8 × 0.01 = 0.08.",
           "DEC-7.01/s4": "You checked 0.08 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -1590,7 +1590,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.01 to get 0.04.",
+          "DEC-7.01/s3": "The 4 is in the hundredths column, so it is worth 4 × 0.01 = 0.04.",
           "DEC-7.01/s4": "You checked 0.04 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -1639,7 +1639,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.1 to get 0.1.",
+          "DEC-7.01/s3": "The 1 is in the tenths column, so it is worth 1 × 0.1 = 0.1.",
           "DEC-7.01/s4": "You checked 0.1 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -1688,7 +1688,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.01 to get 0.05.",
+          "DEC-7.01/s3": "The 5 is in the hundredths column, so it is worth 5 × 0.01 = 0.05.",
           "DEC-7.01/s4": "You checked 0.05 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -1737,7 +1737,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.1 to get 0.8.",
+          "DEC-7.01/s3": "The 8 is in the tenths column, so it is worth 8 × 0.1 = 0.8.",
           "DEC-7.01/s4": "You checked 0.8 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -1786,7 +1786,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.01 to get 0.04.",
+          "DEC-7.01/s3": "The 4 is in the hundredths column, so it is worth 4 × 0.01 = 0.04.",
           "DEC-7.01/s4": "You checked 0.04 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -1835,7 +1835,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 3.",
-          "DEC-7.01/s3": "You multiplied 3 by 0.1 to get 0.3.",
+          "DEC-7.01/s3": "The 3 is in the tenths column, so it is worth 3 × 0.1 = 0.3.",
           "DEC-7.01/s4": "You checked 0.3 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-stand-for",
@@ -1884,7 +1884,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.01 to get 0.01.",
+          "DEC-7.01/s3": "The 1 is in the hundredths column, so it is worth 1 × 0.01 = 0.01.",
           "DEC-7.01/s4": "You checked 0.01 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -1933,7 +1933,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.01 to get 0.05.",
+          "DEC-7.01/s3": "The 5 is in the hundredths column, so it is worth 5 × 0.01 = 0.05.",
           "DEC-7.01/s4": "You checked 0.05 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -1982,7 +1982,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 3.",
-          "DEC-7.01/s3": "You multiplied 3 by 0.1 to get 0.3.",
+          "DEC-7.01/s3": "The 3 is in the tenths column, so it is worth 3 × 0.1 = 0.3.",
           "DEC-7.01/s4": "You checked 0.3 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -2031,7 +2031,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.01 to get 0.02.",
+          "DEC-7.01/s3": "The 2 is in the hundredths column, so it is worth 2 × 0.01 = 0.02.",
           "DEC-7.01/s4": "You checked 0.02 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -2080,7 +2080,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.01 to get 0.01.",
+          "DEC-7.01/s3": "The 1 is in the hundredths column, so it is worth 1 × 0.01 = 0.01.",
           "DEC-7.01/s4": "You checked 0.01 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-stand-for",
@@ -2129,7 +2129,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.1 to get 0.5.",
+          "DEC-7.01/s3": "The 5 is in the tenths column, so it is worth 5 × 0.1 = 0.5.",
           "DEC-7.01/s4": "You checked 0.5 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -2178,7 +2178,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.01 to get 0.07.",
+          "DEC-7.01/s3": "The 7 is in the hundredths column, so it is worth 7 × 0.01 = 0.07.",
           "DEC-7.01/s4": "You checked 0.07 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -2227,7 +2227,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.1 to get 0.4.",
+          "DEC-7.01/s3": "The 4 is in the tenths column, so it is worth 4 × 0.1 = 0.4.",
           "DEC-7.01/s4": "You checked 0.4 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -2276,7 +2276,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.01 to get 0.06.",
+          "DEC-7.01/s3": "The 6 is in the hundredths column, so it is worth 6 × 0.01 = 0.06.",
           "DEC-7.01/s4": "You checked 0.06 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -2325,7 +2325,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.1 to get 0.1.",
+          "DEC-7.01/s3": "The 1 is in the tenths column, so it is worth 1 × 0.1 = 0.1.",
           "DEC-7.01/s4": "You checked 0.1 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -2374,7 +2374,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.01 to get 0.08.",
+          "DEC-7.01/s3": "The 8 is in the hundredths column, so it is worth 8 × 0.01 = 0.08.",
           "DEC-7.01/s4": "You checked 0.08 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -2423,7 +2423,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.1 to get 0.6.",
+          "DEC-7.01/s3": "The 6 is in the tenths column, so it is worth 6 × 0.1 = 0.6.",
           "DEC-7.01/s4": "You checked 0.6 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -2472,7 +2472,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.01 to get 0.01.",
+          "DEC-7.01/s3": "The 1 is in the hundredths column, so it is worth 1 × 0.01 = 0.01.",
           "DEC-7.01/s4": "You checked 0.01 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -2521,7 +2521,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.1 to get 0.1.",
+          "DEC-7.01/s3": "The 1 is in the tenths column, so it is worth 1 × 0.1 = 0.1.",
           "DEC-7.01/s4": "You checked 0.1 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -2570,7 +2570,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.01 to get 0.09.",
+          "DEC-7.01/s3": "The 9 is in the hundredths column, so it is worth 9 × 0.01 = 0.09.",
           "DEC-7.01/s4": "You checked 0.09 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-zero-holds",
@@ -2619,7 +2619,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.01 to get 0.06.",
+          "DEC-7.01/s3": "The 6 is in the hundredths column, so it is worth 6 × 0.01 = 0.06.",
           "DEC-7.01/s4": "You checked 0.06 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -2668,7 +2668,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 3.",
-          "DEC-7.01/s3": "You multiplied 3 by 0.01 to get 0.03.",
+          "DEC-7.01/s3": "The 3 is in the hundredths column, so it is worth 3 × 0.01 = 0.03.",
           "DEC-7.01/s4": "You checked 0.03 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -2717,7 +2717,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.01 to get 0.01.",
+          "DEC-7.01/s3": "The 1 is in the hundredths column, so it is worth 1 × 0.01 = 0.01.",
           "DEC-7.01/s4": "You checked 0.01 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -2766,7 +2766,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.01 to get 0.09.",
+          "DEC-7.01/s3": "The 9 is in the hundredths column, so it is worth 9 × 0.01 = 0.09.",
           "DEC-7.01/s4": "You checked 0.09 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -2815,7 +2815,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.1 to get 0.2.",
+          "DEC-7.01/s3": "The 2 is in the tenths column, so it is worth 2 × 0.1 = 0.2.",
           "DEC-7.01/s4": "You checked 0.2 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -2864,7 +2864,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.01 to get 0.08.",
+          "DEC-7.01/s3": "The 8 is in the hundredths column, so it is worth 8 × 0.01 = 0.08.",
           "DEC-7.01/s4": "You checked 0.08 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-stand-for",
@@ -2913,7 +2913,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.01 to get 0.09.",
+          "DEC-7.01/s3": "The 9 is in the hundredths column, so it is worth 9 × 0.01 = 0.09.",
           "DEC-7.01/s4": "You checked 0.09 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -2962,7 +2962,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.1 to get 0.7.",
+          "DEC-7.01/s3": "The 7 is in the tenths column, so it is worth 7 × 0.1 = 0.7.",
           "DEC-7.01/s4": "You checked 0.7 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-stand-for",
@@ -3011,7 +3011,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.01 to get 0.05.",
+          "DEC-7.01/s3": "The 5 is in the hundredths column, so it is worth 5 × 0.01 = 0.05.",
           "DEC-7.01/s4": "You checked 0.05 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-easy-total-value",
@@ -3060,7 +3060,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.1 to get 0.4.",
+          "DEC-7.01/s3": "The 4 is in the tenths column, so it is worth 4 × 0.1 = 0.4.",
           "DEC-7.01/s4": "You checked 0.4 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-easy-scale",
@@ -3111,7 +3111,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.01 to get 0.09.",
+          "DEC-7.01/s3": "The 9 is in the hundredths column, so it is worth 9 × 0.01 = 0.09.",
           "DEC-7.01/s4": "You checked 0.09 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-probe",
@@ -3160,7 +3160,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.001 to get 0.008.",
+          "DEC-7.01/s3": "The 8 is in the thousandths column, so it is worth 8 × 0.001 = 0.008.",
           "DEC-7.01/s4": "You checked 0.008 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-thousandths",
@@ -3209,7 +3209,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.001 to get 0.002.",
+          "DEC-7.01/s3": "The 2 is in the thousandths column, so it is worth 2 × 0.001 = 0.002.",
           "DEC-7.01/s4": "You checked 0.002 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-probe",
@@ -3258,7 +3258,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.001 to get 0.009.",
+          "DEC-7.01/s3": "The 9 is in the thousandths column, so it is worth 9 × 0.001 = 0.009.",
           "DEC-7.01/s4": "You checked 0.009 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-thousandths",
@@ -3307,7 +3307,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.01 to get 0.08.",
+          "DEC-7.01/s3": "The 8 is in the hundredths column, so it is worth 8 × 0.01 = 0.08.",
           "DEC-7.01/s4": "You checked 0.08 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-probe",
@@ -3356,7 +3356,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.001 to get 0.008.",
+          "DEC-7.01/s3": "The 8 is in the thousandths column, so it is worth 8 × 0.001 = 0.008.",
           "DEC-7.01/s4": "You checked 0.008 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-probe",
@@ -3405,7 +3405,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.0001 to get 0.0004.",
+          "DEC-7.01/s3": "The 4 is in the ten-thousandths column, so it is worth 4 × 0.0001 = 0.0004.",
           "DEC-7.01/s4": "You checked 0.0004 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -3454,7 +3454,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.01 to get 0.09.",
+          "DEC-7.01/s3": "The 9 is in the hundredths column, so it is worth 9 × 0.01 = 0.09.",
           "DEC-7.01/s4": "You checked 0.09 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-four-places",
@@ -3503,7 +3503,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.01 to get 0.05.",
+          "DEC-7.01/s3": "The 5 is in the hundredths column, so it is worth 5 × 0.01 = 0.05.",
           "DEC-7.01/s4": "You checked 0.05 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-race",
@@ -3552,7 +3552,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.0001 to get 0.0007.",
+          "DEC-7.01/s3": "The 7 is in the ten-thousandths column, so it is worth 7 × 0.0001 = 0.0007.",
           "DEC-7.01/s4": "You checked 0.0007 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -3601,7 +3601,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.001 to get 0.006.",
+          "DEC-7.01/s3": "The 6 is in the thousandths column, so it is worth 6 × 0.001 = 0.006.",
           "DEC-7.01/s4": "You checked 0.006 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -3650,7 +3650,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.1 to get 0.7.",
+          "DEC-7.01/s3": "The 7 is in the tenths column, so it is worth 7 × 0.1 = 0.7.",
           "DEC-7.01/s4": "You checked 0.7 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-std-race",
@@ -3699,7 +3699,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.1 to get 0.6.",
+          "DEC-7.01/s3": "The 6 is in the tenths column, so it is worth 6 × 0.1 = 0.6.",
           "DEC-7.01/s4": "You checked 0.6 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-std-race",
@@ -3748,7 +3748,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 3.",
-          "DEC-7.01/s3": "You multiplied 3 by 0.001 to get 0.003.",
+          "DEC-7.01/s3": "The 3 is in the thousandths column, so it is worth 3 × 0.001 = 0.003.",
           "DEC-7.01/s4": "You checked 0.003 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-probe",
@@ -3797,7 +3797,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.0001 to get 0.0001.",
+          "DEC-7.01/s3": "The 1 is in the ten-thousandths column, so it is worth 1 × 0.0001 = 0.0001.",
           "DEC-7.01/s4": "You checked 0.0001 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-four-places",
@@ -3846,7 +3846,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.001 to get 0.008.",
+          "DEC-7.01/s3": "The 8 is in the thousandths column, so it is worth 8 × 0.001 = 0.008.",
           "DEC-7.01/s4": "You checked 0.008 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-thousandths",
@@ -3895,7 +3895,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.1 to get 0.4.",
+          "DEC-7.01/s3": "The 4 is in the tenths column, so it is worth 4 × 0.1 = 0.4.",
           "DEC-7.01/s4": "You checked 0.4 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-std-race",
@@ -3944,7 +3944,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.01 to get 0.02.",
+          "DEC-7.01/s3": "The 2 is in the hundredths column, so it is worth 2 × 0.01 = 0.02.",
           "DEC-7.01/s4": "You checked 0.02 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-probe",
@@ -3993,7 +3993,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.01 to get 0.06.",
+          "DEC-7.01/s3": "The 6 is in the hundredths column, so it is worth 6 × 0.01 = 0.06.",
           "DEC-7.01/s4": "You checked 0.06 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-race",
@@ -4042,7 +4042,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.1 to get 0.8.",
+          "DEC-7.01/s3": "The 8 is in the tenths column, so it is worth 8 × 0.1 = 0.8.",
           "DEC-7.01/s4": "You checked 0.8 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-std-race",
@@ -4091,7 +4091,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.001 to get 0.004.",
+          "DEC-7.01/s3": "The 4 is in the thousandths column, so it is worth 4 × 0.001 = 0.004.",
           "DEC-7.01/s4": "You checked 0.004 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-thousandths",
@@ -4140,7 +4140,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.001 to get 0.004.",
+          "DEC-7.01/s3": "The 4 is in the thousandths column, so it is worth 4 × 0.001 = 0.004.",
           "DEC-7.01/s4": "You checked 0.004 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-probe",
@@ -4189,7 +4189,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.0001 to get 0.0007.",
+          "DEC-7.01/s3": "The 7 is in the ten-thousandths column, so it is worth 7 × 0.0001 = 0.0007.",
           "DEC-7.01/s4": "You checked 0.0007 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-four-places",
@@ -4238,7 +4238,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.01 to get 0.01.",
+          "DEC-7.01/s3": "The 1 is in the hundredths column, so it is worth 1 × 0.01 = 0.01.",
           "DEC-7.01/s4": "You checked 0.01 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-four-places",
@@ -4287,7 +4287,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.01 to get 0.05.",
+          "DEC-7.01/s3": "The 5 is in the hundredths column, so it is worth 5 × 0.01 = 0.05.",
           "DEC-7.01/s4": "You checked 0.05 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-race",
@@ -4336,7 +4336,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.0001 to get 0.0007.",
+          "DEC-7.01/s3": "The 7 is in the ten-thousandths column, so it is worth 7 × 0.0001 = 0.0007.",
           "DEC-7.01/s4": "You checked 0.0007 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-four-places",
@@ -4385,7 +4385,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.001 to get 0.006.",
+          "DEC-7.01/s3": "The 6 is in the thousandths column, so it is worth 6 × 0.001 = 0.006.",
           "DEC-7.01/s4": "You checked 0.006 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -4434,7 +4434,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.001 to get 0.002.",
+          "DEC-7.01/s3": "The 2 is in the thousandths column, so it is worth 2 × 0.001 = 0.002.",
           "DEC-7.01/s4": "You checked 0.002 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-thousandths",
@@ -4483,7 +4483,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.0001 to get 0.0004.",
+          "DEC-7.01/s3": "The 4 is in the ten-thousandths column, so it is worth 4 × 0.0001 = 0.0004.",
           "DEC-7.01/s4": "You checked 0.0004 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -4532,7 +4532,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.01 to get 0.04.",
+          "DEC-7.01/s3": "The 4 is in the hundredths column, so it is worth 4 × 0.01 = 0.04.",
           "DEC-7.01/s4": "You checked 0.04 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-four-places",
@@ -4581,7 +4581,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.001 to get 0.008.",
+          "DEC-7.01/s3": "The 8 is in the thousandths column, so it is worth 8 × 0.001 = 0.008.",
           "DEC-7.01/s4": "You checked 0.008 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-thousandths",
@@ -4630,7 +4630,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.01 to get 0.09.",
+          "DEC-7.01/s3": "The 9 is in the hundredths column, so it is worth 9 × 0.01 = 0.09.",
           "DEC-7.01/s4": "You checked 0.09 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-race",
@@ -4679,7 +4679,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.0001 to get 0.0002.",
+          "DEC-7.01/s3": "The 2 is in the ten-thousandths column, so it is worth 2 × 0.0001 = 0.0002.",
           "DEC-7.01/s4": "You checked 0.0002 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-four-places",
@@ -4728,7 +4728,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.001 to get 0.009.",
+          "DEC-7.01/s3": "The 9 is in the thousandths column, so it is worth 9 × 0.001 = 0.009.",
           "DEC-7.01/s4": "You checked 0.009 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-four-places",
@@ -4777,7 +4777,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.001 to get 0.007.",
+          "DEC-7.01/s3": "The 7 is in the thousandths column, so it is worth 7 × 0.001 = 0.007.",
           "DEC-7.01/s4": "You checked 0.007 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-thousandths",
@@ -4826,7 +4826,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.0001 to get 0.0009.",
+          "DEC-7.01/s3": "The 9 is in the ten-thousandths column, so it is worth 9 × 0.0001 = 0.0009.",
           "DEC-7.01/s4": "You checked 0.0009 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-four-places",
@@ -4875,7 +4875,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.001 to get 0.004.",
+          "DEC-7.01/s3": "The 4 is in the thousandths column, so it is worth 4 × 0.001 = 0.004.",
           "DEC-7.01/s4": "You checked 0.004 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-probe",
@@ -4924,7 +4924,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.0001 to get 0.0004.",
+          "DEC-7.01/s3": "The 4 is in the ten-thousandths column, so it is worth 4 × 0.0001 = 0.0004.",
           "DEC-7.01/s4": "You checked 0.0004 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -4973,7 +4973,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.01 to get 0.09.",
+          "DEC-7.01/s3": "The 9 is in the hundredths column, so it is worth 9 × 0.01 = 0.09.",
           "DEC-7.01/s4": "You checked 0.09 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-race",
@@ -5022,7 +5022,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.001 to get 0.005.",
+          "DEC-7.01/s3": "The 5 is in the thousandths column, so it is worth 5 × 0.001 = 0.005.",
           "DEC-7.01/s4": "You checked 0.005 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -5071,7 +5071,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.001 to get 0.004.",
+          "DEC-7.01/s3": "The 4 is in the thousandths column, so it is worth 4 × 0.001 = 0.004.",
           "DEC-7.01/s4": "You checked 0.004 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-probe",
@@ -5120,7 +5120,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.01 to get 0.04.",
+          "DEC-7.01/s3": "The 4 is in the hundredths column, so it is worth 4 × 0.01 = 0.04.",
           "DEC-7.01/s4": "You checked 0.04 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-probe",
@@ -5169,7 +5169,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.01 to get 0.04.",
+          "DEC-7.01/s3": "The 4 is in the hundredths column, so it is worth 4 × 0.01 = 0.04.",
           "DEC-7.01/s4": "You checked 0.04 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-probe",
@@ -5218,7 +5218,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.001 to get 0.005.",
+          "DEC-7.01/s3": "The 5 is in the thousandths column, so it is worth 5 × 0.001 = 0.005.",
           "DEC-7.01/s4": "You checked 0.005 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -5267,7 +5267,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.0001 to get 0.0001.",
+          "DEC-7.01/s3": "The 1 is in the ten-thousandths column, so it is worth 1 × 0.0001 = 0.0001.",
           "DEC-7.01/s4": "You checked 0.0001 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -5316,7 +5316,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.001 to get 0.006.",
+          "DEC-7.01/s3": "The 6 is in the thousandths column, so it is worth 6 × 0.001 = 0.006.",
           "DEC-7.01/s4": "You checked 0.006 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -5365,7 +5365,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 3.",
-          "DEC-7.01/s3": "You multiplied 3 by 0.001 to get 0.003.",
+          "DEC-7.01/s3": "The 3 is in the thousandths column, so it is worth 3 × 0.001 = 0.003.",
           "DEC-7.01/s4": "You checked 0.003 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -5414,7 +5414,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.001 to get 0.007.",
+          "DEC-7.01/s3": "The 7 is in the thousandths column, so it is worth 7 × 0.001 = 0.007.",
           "DEC-7.01/s4": "You checked 0.007 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -5463,7 +5463,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.01 to get 0.04.",
+          "DEC-7.01/s3": "The 4 is in the hundredths column, so it is worth 4 × 0.01 = 0.04.",
           "DEC-7.01/s4": "You checked 0.04 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-probe",
@@ -5512,7 +5512,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.001 to get 0.002.",
+          "DEC-7.01/s3": "The 2 is in the thousandths column, so it is worth 2 × 0.001 = 0.002.",
           "DEC-7.01/s4": "You checked 0.002 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-probe",
@@ -5561,7 +5561,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.0001 to get 0.0007.",
+          "DEC-7.01/s3": "The 7 is in the ten-thousandths column, so it is worth 7 × 0.0001 = 0.0007.",
           "DEC-7.01/s4": "You checked 0.0007 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -5610,7 +5610,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.01 to get 0.02.",
+          "DEC-7.01/s3": "The 2 is in the hundredths column, so it is worth 2 × 0.01 = 0.02.",
           "DEC-7.01/s4": "You checked 0.02 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-race",
@@ -5659,7 +5659,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.1 to get 0.4.",
+          "DEC-7.01/s3": "The 4 is in the tenths column, so it is worth 4 × 0.1 = 0.4.",
           "DEC-7.01/s4": "You checked 0.4 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-std-race",
@@ -5708,7 +5708,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.0001 to get 0.0001.",
+          "DEC-7.01/s3": "The 1 is in the ten-thousandths column, so it is worth 1 × 0.0001 = 0.0001.",
           "DEC-7.01/s4": "You checked 0.0001 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -5757,7 +5757,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.01 to get 0.05.",
+          "DEC-7.01/s3": "The 5 is in the hundredths column, so it is worth 5 × 0.01 = 0.05.",
           "DEC-7.01/s4": "You checked 0.05 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-four-places",
@@ -5806,7 +5806,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.0001 to get 0.0008.",
+          "DEC-7.01/s3": "The 8 is in the ten-thousandths column, so it is worth 8 × 0.0001 = 0.0008.",
           "DEC-7.01/s4": "You checked 0.0008 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -5855,7 +5855,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.0001 to get 0.0004.",
+          "DEC-7.01/s3": "The 4 is in the ten-thousandths column, so it is worth 4 × 0.0001 = 0.0004.",
           "DEC-7.01/s4": "You checked 0.0004 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-std-four-places",
@@ -5904,7 +5904,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.001 to get 0.006.",
+          "DEC-7.01/s3": "The 6 is in the thousandths column, so it is worth 6 × 0.001 = 0.006.",
           "DEC-7.01/s4": "You checked 0.006 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-zero-holds",
@@ -5953,7 +5953,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.001 to get 0.002.",
+          "DEC-7.01/s3": "The 2 is in the thousandths column, so it is worth 2 × 0.001 = 0.002.",
           "DEC-7.01/s4": "You checked 0.002 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-std-thousandths",
@@ -6002,7 +6002,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.01 to get 0.06.",
+          "DEC-7.01/s3": "The 6 is in the hundredths column, so it is worth 6 × 0.01 = 0.06.",
           "DEC-7.01/s4": "You checked 0.06 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-std-four-places",
@@ -6053,7 +6053,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.0001 to get 0.0009.",
+          "DEC-7.01/s3": "The 9 is in the ten-thousandths column, so it is worth 9 × 0.0001 = 0.0009.",
           "DEC-7.01/s4": "You checked 0.0009 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-two-digits",
@@ -6090,7 +6090,7 @@
       },
       {
         "id": "DEC-7.01/f1-01.2",
-        "prompt": "Look at the number 8.5329.\n(a) Answer: 0.0009\n(b) Write the total value of the digit 3.",
+        "prompt": "Look at the number 8.5329.\n(a) Write the total value of the digit 9.\nAnswer: 0.0009\n(b) Write the total value of the digit 3.",
         "context": null,
         "answer": "0.03",
         "accepted": [
@@ -6102,7 +6102,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 3.",
-          "DEC-7.01/s3": "You multiplied 3 by 0.01 to get 0.03.",
+          "DEC-7.01/s3": "The 3 is in the hundredths column, so it is worth 3 × 0.01 = 0.03.",
           "DEC-7.01/s4": "You checked 0.03 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-two-digits",
@@ -6140,7 +6140,7 @@
       },
       {
         "id": "DEC-7.01/f1-01.3",
-        "prompt": "Look at the number 8.5329.\n(a) Answer: 0.0009\n(b) Answer: 0.03\n(c) Hence, find the difference between your two total values.",
+        "prompt": "Look at the number 8.5329.\n(a) Write the total value of the digit 9.\nAnswer: 0.0009\n(b) Write the total value of the digit 3.\nAnswer: 0.03\n(c) Hence, find the difference between your two total values.",
         "context": null,
         "answer": "0.0291",
         "accepted": [
@@ -6196,7 +6196,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.001 to get 0.008.",
+          "DEC-7.01/s3": "The 8 is in the thousandths column, so it is worth 8 × 0.001 = 0.008.",
           "DEC-7.01/s4": "You checked 0.008 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-mass",
@@ -6233,7 +6233,7 @@
       },
       {
         "id": "DEC-7.01/f2-01.2",
-        "prompt": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.\n(a) Answer: 0.008\n(b) Write the total value of the digit 3, in kg.",
+        "prompt": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.\n(a) Write the total value of the digit 8, in kg.\nAnswer: 0.008\n(b) Write the total value of the digit 3, in kg.",
         "context": "chapati",
         "answer": "0.03",
         "accepted": [
@@ -6245,7 +6245,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 3.",
-          "DEC-7.01/s3": "You multiplied 3 by 0.01 to get 0.03.",
+          "DEC-7.01/s3": "The 3 is in the hundredths column, so it is worth 3 × 0.01 = 0.03.",
           "DEC-7.01/s4": "You checked 0.03 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-mass",
@@ -6283,7 +6283,7 @@
       },
       {
         "id": "DEC-7.01/f2-01.3",
-        "prompt": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.\n(a) Answer: 0.008\n(b) Answer: 0.03\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.\n(a) Write the total value of the digit 8, in kg.\nAnswer: 0.008\n(b) Write the total value of the digit 3, in kg.\nAnswer: 0.03\n(c) Hence, find how much bigger your first total value is than your second.",
         "context": "chapati",
         "answer": "0.022",
         "accepted": [
@@ -6339,7 +6339,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.001 to get 0.002.",
+          "DEC-7.01/s3": "The 2 is in the thousandths column, so it is worth 2 × 0.001 = 0.002.",
           "DEC-7.01/s4": "You checked 0.002 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-two-digits",
@@ -6376,7 +6376,7 @@
       },
       {
         "id": "DEC-7.01/f3-01.2",
-        "prompt": "Look at the number 6.9125.\n(a) Answer: 0.002\n(b) Write the total value of the digit 5.",
+        "prompt": "Look at the number 6.9125.\n(a) Write the total value of the digit 2.\nAnswer: 0.002\n(b) Write the total value of the digit 5.",
         "context": null,
         "answer": "0.0005",
         "accepted": [
@@ -6388,7 +6388,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.0001 to get 0.0005.",
+          "DEC-7.01/s3": "The 5 is in the ten-thousandths column, so it is worth 5 × 0.0001 = 0.0005.",
           "DEC-7.01/s4": "You checked 0.0005 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-two-digits",
@@ -6426,7 +6426,7 @@
       },
       {
         "id": "DEC-7.01/f3-01.3",
-        "prompt": "Look at the number 6.9125.\n(a) Answer: 0.002\n(b) Answer: 0.0005\n(c) Hence, find the difference between your two total values.",
+        "prompt": "Look at the number 6.9125.\n(a) Write the total value of the digit 2.\nAnswer: 0.002\n(b) Write the total value of the digit 5.\nAnswer: 0.0005\n(c) Hence, find the difference between your two total values.",
         "context": null,
         "answer": "0.0015",
         "accepted": [
@@ -6482,7 +6482,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.0001 to get 0.0005.",
+          "DEC-7.01/s3": "The 5 is in the ten-thousandths column, so it is worth 5 × 0.0001 = 0.0005.",
           "DEC-7.01/s4": "You checked 0.0005 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-hundred-times",
@@ -6519,7 +6519,7 @@
       },
       {
         "id": "DEC-7.01/f4-01.2",
-        "prompt": "The number is 4.0915.\n(a) Answer: 0.0005\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The number is 4.0915.\n(a) Write the total value of the digit 5.\nAnswer: 0.0005\n(b) Hence, work out 100 × your answer to (a).",
         "context": null,
         "answer": "0.05",
         "accepted": [
@@ -6575,7 +6575,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.01 to get 0.02.",
+          "DEC-7.01/s3": "The 2 is in the hundredths column, so it is worth 2 × 0.01 = 0.02.",
           "DEC-7.01/s4": "You checked 0.02 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-times-ten",
@@ -6612,7 +6612,7 @@
       },
       {
         "id": "DEC-7.01/f5-01.2",
-        "prompt": "The number is 8.0273.\n(a) Answer: 0.02\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 8.0273.\n(a) Write the total value of the digit 2.\nAnswer: 0.02\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "0.2",
         "accepted": [
@@ -6668,7 +6668,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.0001 to get 0.0007.",
+          "DEC-7.01/s3": "The 7 is in the ten-thousandths column, so it is worth 7 × 0.0001 = 0.0007.",
           "DEC-7.01/s4": "You checked 0.0007 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-hundred-times",
@@ -6705,7 +6705,7 @@
       },
       {
         "id": "DEC-7.01/f6-01.2",
-        "prompt": "The number is 8.9047.\n(a) Answer: 0.0007\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The number is 8.9047.\n(a) Write the total value of the digit 7.\nAnswer: 0.0007\n(b) Hence, work out 100 × your answer to (a).",
         "context": null,
         "answer": "0.07",
         "accepted": [
@@ -6761,7 +6761,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.001 to get 0.001.",
+          "DEC-7.01/s3": "The 1 is in the thousandths column, so it is worth 1 × 0.001 = 0.001.",
           "DEC-7.01/s4": "You checked 0.001 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-mass",
@@ -6798,7 +6798,7 @@
       },
       {
         "id": "DEC-7.01/f7-01.2",
-        "prompt": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.\n(a) Answer: 0.001\n(b) Write the total value of the digit 4, in kg.",
+        "prompt": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.\nAnswer: 0.001\n(b) Write the total value of the digit 4, in kg.",
         "context": "chapati",
         "answer": "0.04",
         "accepted": [
@@ -6810,7 +6810,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.01 to get 0.04.",
+          "DEC-7.01/s3": "The 4 is in the hundredths column, so it is worth 4 × 0.01 = 0.04.",
           "DEC-7.01/s4": "You checked 0.04 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-mass",
@@ -6848,7 +6848,7 @@
       },
       {
         "id": "DEC-7.01/f7-01.3",
-        "prompt": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.\n(a) Answer: 0.001\n(b) Answer: 0.04\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.\nAnswer: 0.001\n(b) Write the total value of the digit 4, in kg.\nAnswer: 0.04\n(c) Hence, find how much bigger your first total value is than your second.",
         "context": "chapati",
         "answer": "0.039",
         "accepted": [
@@ -6904,7 +6904,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.0001 to get 0.0006.",
+          "DEC-7.01/s3": "The 6 is in the ten-thousandths column, so it is worth 6 × 0.0001 = 0.0006.",
           "DEC-7.01/s4": "You checked 0.0006 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-two-digits",
@@ -6941,7 +6941,7 @@
       },
       {
         "id": "DEC-7.01/f8-01.2",
-        "prompt": "Look at the number 9.7936.\n(a) Answer: 0.0006\n(b) Write the total value of the digit 3.",
+        "prompt": "Look at the number 9.7936.\n(a) Write the total value of the digit 6.\nAnswer: 0.0006\n(b) Write the total value of the digit 3.",
         "context": null,
         "answer": "0.003",
         "accepted": [
@@ -6953,7 +6953,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 3.",
-          "DEC-7.01/s3": "You multiplied 3 by 0.001 to get 0.003.",
+          "DEC-7.01/s3": "The 3 is in the thousandths column, so it is worth 3 × 0.001 = 0.003.",
           "DEC-7.01/s4": "You checked 0.003 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-two-digits",
@@ -6991,7 +6991,7 @@
       },
       {
         "id": "DEC-7.01/f8-01.3",
-        "prompt": "Look at the number 9.7936.\n(a) Answer: 0.0006\n(b) Answer: 0.003\n(c) Hence, find the difference between your two total values.",
+        "prompt": "Look at the number 9.7936.\n(a) Write the total value of the digit 6.\nAnswer: 0.0006\n(b) Write the total value of the digit 3.\nAnswer: 0.003\n(c) Hence, find the difference between your two total values.",
         "context": null,
         "answer": "0.0024",
         "accepted": [
@@ -7047,7 +7047,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.001 to get 0.001.",
+          "DEC-7.01/s3": "The 1 is in the thousandths column, so it is worth 1 × 0.001 = 0.001.",
           "DEC-7.01/s4": "You checked 0.001 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-mass",
@@ -7084,7 +7084,7 @@
       },
       {
         "id": "DEC-7.01/f9-01.2",
-        "prompt": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.\n(a) Answer: 0.001\n(b) Write the total value of the digit 6, in kg.",
+        "prompt": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.\nAnswer: 0.001\n(b) Write the total value of the digit 6, in kg.",
         "context": "chapati",
         "answer": "0.06",
         "accepted": [
@@ -7096,7 +7096,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.01 to get 0.06.",
+          "DEC-7.01/s3": "The 6 is in the hundredths column, so it is worth 6 × 0.01 = 0.06.",
           "DEC-7.01/s4": "You checked 0.06 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-mass",
@@ -7134,7 +7134,7 @@
       },
       {
         "id": "DEC-7.01/f9-01.3",
-        "prompt": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.\n(a) Answer: 0.001\n(b) Answer: 0.06\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.\nAnswer: 0.001\n(b) Write the total value of the digit 6, in kg.\nAnswer: 0.06\n(c) Hence, find how much bigger your first total value is than your second.",
         "context": "chapati",
         "answer": "0.059",
         "accepted": [
@@ -7190,7 +7190,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.01 to get 0.08.",
+          "DEC-7.01/s3": "The 8 is in the hundredths column, so it is worth 8 × 0.01 = 0.08.",
           "DEC-7.01/s4": "You checked 0.08 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-times-ten",
@@ -7227,7 +7227,7 @@
       },
       {
         "id": "DEC-7.01/f10-01.2",
-        "prompt": "The number is 1.6890.\n(a) Answer: 0.08\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 1.6890.\n(a) Write the total value of the digit 8.\nAnswer: 0.08\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "0.8",
         "accepted": [
@@ -7283,7 +7283,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.001 to get 0.007.",
+          "DEC-7.01/s3": "The 7 is in the thousandths column, so it is worth 7 × 0.001 = 0.007.",
           "DEC-7.01/s4": "You checked 0.007 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-hundred-times",
@@ -7320,7 +7320,7 @@
       },
       {
         "id": "DEC-7.01/f11-01.2",
-        "prompt": "The number is 9.1070.\n(a) Answer: 0.007\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The number is 9.1070.\n(a) Write the total value of the digit 7.\nAnswer: 0.007\n(b) Hence, work out 100 × your answer to (a).",
         "context": null,
         "answer": "0.7",
         "accepted": [
@@ -7376,7 +7376,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.001 to get 0.006.",
+          "DEC-7.01/s3": "The 6 is in the thousandths column, so it is worth 6 × 0.001 = 0.006.",
           "DEC-7.01/s4": "You checked 0.006 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-mass",
@@ -7413,7 +7413,7 @@
       },
       {
         "id": "DEC-7.01/f12-01.2",
-        "prompt": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.\n(a) Answer: 0.006\n(b) Write the total value of the digit 4, in kg.",
+        "prompt": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.\n(a) Write the total value of the digit 6, in kg.\nAnswer: 0.006\n(b) Write the total value of the digit 4, in kg.",
         "context": "chapati",
         "answer": "0.04",
         "accepted": [
@@ -7425,7 +7425,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.01 to get 0.04.",
+          "DEC-7.01/s3": "The 4 is in the hundredths column, so it is worth 4 × 0.01 = 0.04.",
           "DEC-7.01/s4": "You checked 0.04 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-mass",
@@ -7463,7 +7463,7 @@
       },
       {
         "id": "DEC-7.01/f12-01.3",
-        "prompt": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.\n(a) Answer: 0.006\n(b) Answer: 0.04\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.\n(a) Write the total value of the digit 6, in kg.\nAnswer: 0.006\n(b) Write the total value of the digit 4, in kg.\nAnswer: 0.04\n(c) Hence, find how much bigger your first total value is than your second.",
         "context": "chapati",
         "answer": "0.034",
         "accepted": [
@@ -7519,7 +7519,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 4.",
-          "DEC-7.01/s3": "You multiplied 4 by 0.0001 to get 0.0004.",
+          "DEC-7.01/s3": "The 4 is in the ten-thousandths column, so it is worth 4 × 0.0001 = 0.0004.",
           "DEC-7.01/s4": "You checked 0.0004 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-hundred-times",
@@ -7556,7 +7556,7 @@
       },
       {
         "id": "DEC-7.01/f13-01.2",
-        "prompt": "The number is 2.0804.\n(a) Answer: 0.0004\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The number is 2.0804.\n(a) Write the total value of the digit 4.\nAnswer: 0.0004\n(b) Hence, work out 100 × your answer to (a).",
         "context": null,
         "answer": "0.04",
         "accepted": [
@@ -7612,7 +7612,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.001 to get 0.006.",
+          "DEC-7.01/s3": "The 6 is in the thousandths column, so it is worth 6 × 0.001 = 0.006.",
           "DEC-7.01/s4": "You checked 0.006 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-times-ten",
@@ -7649,7 +7649,7 @@
       },
       {
         "id": "DEC-7.01/f14-01.2",
-        "prompt": "The number is 1.0468.\n(a) Answer: 0.006\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 1.0468.\n(a) Write the total value of the digit 6.\nAnswer: 0.006\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "0.06",
         "accepted": [
@@ -7705,7 +7705,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 3.",
-          "DEC-7.01/s3": "You multiplied 3 by 0.1 to get 0.3.",
+          "DEC-7.01/s3": "The 3 is in the tenths column, so it is worth 3 × 0.1 = 0.3.",
           "DEC-7.01/s4": "You checked 0.3 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-exam-two-digits",
@@ -7742,7 +7742,7 @@
       },
       {
         "id": "DEC-7.01/f15-01.2",
-        "prompt": "Look at the number 6.3670.\n(a) Answer: 0.3\n(b) Write the total value of the digit 7.",
+        "prompt": "Look at the number 6.3670.\n(a) Write the total value of the digit 3.\nAnswer: 0.3\n(b) Write the total value of the digit 7.",
         "context": null,
         "answer": "0.007",
         "accepted": [
@@ -7754,7 +7754,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.001 to get 0.007.",
+          "DEC-7.01/s3": "The 7 is in the thousandths column, so it is worth 7 × 0.001 = 0.007.",
           "DEC-7.01/s4": "You checked 0.007 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-two-digits",
@@ -7792,7 +7792,7 @@
       },
       {
         "id": "DEC-7.01/f15-01.3",
-        "prompt": "Look at the number 6.3670.\n(a) Answer: 0.3\n(b) Answer: 0.007\n(c) Hence, find the difference between your two total values.",
+        "prompt": "Look at the number 6.3670.\n(a) Write the total value of the digit 3.\nAnswer: 0.3\n(b) Write the total value of the digit 7.\nAnswer: 0.007\n(c) Hence, find the difference between your two total values.",
         "context": null,
         "answer": "0.293",
         "accepted": [
@@ -7848,7 +7848,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the ten-thousandths column.",
           "DEC-7.01/s2": "You counted 4 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.0001 to get 0.0007.",
+          "DEC-7.01/s3": "The 7 is in the ten-thousandths column, so it is worth 7 × 0.0001 = 0.0007.",
           "DEC-7.01/s4": "You checked 0.0007 is right for the ten-thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-hundred-times",
@@ -7885,7 +7885,7 @@
       },
       {
         "id": "DEC-7.01/f16-01.2",
-        "prompt": "The number is 2.6907.\n(a) Answer: 0.0007\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The number is 2.6907.\n(a) Write the total value of the digit 7.\nAnswer: 0.0007\n(b) Hence, work out 100 × your answer to (a).",
         "context": null,
         "answer": "0.07",
         "accepted": [
@@ -7941,7 +7941,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.01 to get 0.06.",
+          "DEC-7.01/s3": "The 6 is in the hundredths column, so it is worth 6 × 0.01 = 0.06.",
           "DEC-7.01/s4": "You checked 0.06 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-times-ten",
@@ -7978,7 +7978,7 @@
       },
       {
         "id": "DEC-7.01/f17-01.2",
-        "prompt": "The number is 5.0604.\n(a) Answer: 0.06\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 5.0604.\n(a) Write the total value of the digit 6.\nAnswer: 0.06\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "0.6",
         "accepted": [
@@ -8034,7 +8034,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 1.",
-          "DEC-7.01/s3": "You multiplied 1 by 0.01 to get 0.01.",
+          "DEC-7.01/s3": "The 1 is in the hundredths column, so it is worth 1 × 0.01 = 0.01.",
           "DEC-7.01/s4": "You checked 0.01 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-mass",
@@ -8071,7 +8071,7 @@
       },
       {
         "id": "DEC-7.01/f18-01.2",
-        "prompt": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.\n(a) Answer: 0.01\n(b) Write the total value of the digit 9, in kg.",
+        "prompt": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.\nAnswer: 0.01\n(b) Write the total value of the digit 9, in kg.",
         "context": "chapati",
         "answer": "0.009",
         "accepted": [
@@ -8083,7 +8083,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.001 to get 0.009.",
+          "DEC-7.01/s3": "The 9 is in the thousandths column, so it is worth 9 × 0.001 = 0.009.",
           "DEC-7.01/s4": "You checked 0.009 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-mass",
@@ -8121,7 +8121,7 @@
       },
       {
         "id": "DEC-7.01/f18-01.3",
-        "prompt": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.\n(a) Answer: 0.01\n(b) Answer: 0.009\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.\n(a) Write the total value of the digit 1, in kg.\nAnswer: 0.01\n(b) Write the total value of the digit 9, in kg.\nAnswer: 0.009\n(c) Hence, find how much bigger your first total value is than your second.",
         "context": "chapati",
         "answer": "0.001",
         "accepted": [
@@ -8177,7 +8177,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 2.",
-          "DEC-7.01/s3": "You multiplied 2 by 0.1 to get 0.2.",
+          "DEC-7.01/s3": "The 2 is in the tenths column, so it is worth 2 × 0.1 = 0.2.",
           "DEC-7.01/s4": "You checked 0.2 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-exam-two-digits",
@@ -8214,7 +8214,7 @@
       },
       {
         "id": "DEC-7.01/f19-01.2",
-        "prompt": "Look at the number 1.2685.\n(a) Answer: 0.2\n(b) Write the total value of the digit 6.",
+        "prompt": "Look at the number 1.2685.\n(a) Write the total value of the digit 2.\nAnswer: 0.2\n(b) Write the total value of the digit 6.",
         "context": null,
         "answer": "0.06",
         "accepted": [
@@ -8226,7 +8226,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.01 to get 0.06.",
+          "DEC-7.01/s3": "The 6 is in the hundredths column, so it is worth 6 × 0.01 = 0.06.",
           "DEC-7.01/s4": "You checked 0.06 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-two-digits",
@@ -8264,7 +8264,7 @@
       },
       {
         "id": "DEC-7.01/f19-01.3",
-        "prompt": "Look at the number 1.2685.\n(a) Answer: 0.2\n(b) Answer: 0.06\n(c) Hence, find the difference between your two total values.",
+        "prompt": "Look at the number 1.2685.\n(a) Write the total value of the digit 2.\nAnswer: 0.2\n(b) Write the total value of the digit 6.\nAnswer: 0.06\n(c) Hence, find the difference between your two total values.",
         "context": null,
         "answer": "0.14",
         "accepted": [
@@ -8320,7 +8320,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 8.",
-          "DEC-7.01/s3": "You multiplied 8 by 0.01 to get 0.08.",
+          "DEC-7.01/s3": "The 8 is in the hundredths column, so it is worth 8 × 0.01 = 0.08.",
           "DEC-7.01/s4": "You checked 0.08 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-times-ten",
@@ -8357,7 +8357,7 @@
       },
       {
         "id": "DEC-7.01/f20-01.2",
-        "prompt": "The number is 9.2870.\n(a) Answer: 0.08\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 9.2870.\n(a) Write the total value of the digit 8.\nAnswer: 0.08\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "0.8",
         "accepted": [
@@ -8413,7 +8413,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 9.",
-          "DEC-7.01/s3": "You multiplied 9 by 0.001 to get 0.009.",
+          "DEC-7.01/s3": "The 9 is in the thousandths column, so it is worth 9 × 0.001 = 0.009.",
           "DEC-7.01/s4": "You checked 0.009 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-times-ten",
@@ -8450,7 +8450,7 @@
       },
       {
         "id": "DEC-7.01/f21-01.2",
-        "prompt": "The number is 3.6092.\n(a) Answer: 0.009\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 3.6092.\n(a) Write the total value of the digit 9.\nAnswer: 0.009\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "0.09",
         "accepted": [
@@ -8506,7 +8506,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.01 to get 0.07.",
+          "DEC-7.01/s3": "The 7 is in the hundredths column, so it is worth 7 × 0.01 = 0.07.",
           "DEC-7.01/s4": "You checked 0.07 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-times-ten",
@@ -8543,7 +8543,7 @@
       },
       {
         "id": "DEC-7.01/f22-01.2",
-        "prompt": "The number is 9.4740.\n(a) Answer: 0.07\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 9.4740.\n(a) Write the total value of the digit 7.\nAnswer: 0.07\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "0.7",
         "accepted": [
@@ -8599,7 +8599,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 7.",
-          "DEC-7.01/s3": "You multiplied 7 by 0.001 to get 0.007.",
+          "DEC-7.01/s3": "The 7 is in the thousandths column, so it is worth 7 × 0.001 = 0.007.",
           "DEC-7.01/s4": "You checked 0.007 is right for the thousandths column."
         },
         "templateId": "DEC-7.01/t-exam-times-ten",
@@ -8636,7 +8636,7 @@
       },
       {
         "id": "DEC-7.01/f23-01.2",
-        "prompt": "The number is 6.0976.\n(a) Answer: 0.007\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The number is 6.0976.\n(a) Write the total value of the digit 7.\nAnswer: 0.007\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "0.07",
         "accepted": [
@@ -8692,7 +8692,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
-          "DEC-7.01/s3": "You multiplied 6 by 0.01 to get 0.06.",
+          "DEC-7.01/s3": "The 6 is in the hundredths column, so it is worth 6 × 0.01 = 0.06.",
           "DEC-7.01/s4": "You checked 0.06 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-two-digits",
@@ -8729,7 +8729,7 @@
       },
       {
         "id": "DEC-7.01/f24-01.2",
-        "prompt": "Look at the number 8.3685.\n(a) Answer: 0.06\n(b) Write the total value of the digit 3.",
+        "prompt": "Look at the number 8.3685.\n(a) Write the total value of the digit 6.\nAnswer: 0.06\n(b) Write the total value of the digit 3.",
         "context": null,
         "answer": "0.3",
         "accepted": [
@@ -8741,7 +8741,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 3.",
-          "DEC-7.01/s3": "You multiplied 3 by 0.1 to get 0.3.",
+          "DEC-7.01/s3": "The 3 is in the tenths column, so it is worth 3 × 0.1 = 0.3.",
           "DEC-7.01/s4": "You checked 0.3 is right for the tenths column."
         },
         "templateId": "DEC-7.01/t-exam-two-digits",
@@ -8779,7 +8779,7 @@
       },
       {
         "id": "DEC-7.01/f24-01.3",
-        "prompt": "Look at the number 8.3685.\n(a) Answer: 0.06\n(b) Answer: 0.3\n(c) Hence, find the difference between your two total values.",
+        "prompt": "Look at the number 8.3685.\n(a) Write the total value of the digit 6.\nAnswer: 0.06\n(b) Write the total value of the digit 3.\nAnswer: 0.3\n(c) Hence, find the difference between your two total values.",
         "context": null,
         "answer": "0.24",
         "accepted": [
@@ -8835,7 +8835,7 @@
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 5.",
-          "DEC-7.01/s3": "You multiplied 5 by 0.01 to get 0.05.",
+          "DEC-7.01/s3": "The 5 is in the hundredths column, so it is worth 5 × 0.01 = 0.05.",
           "DEC-7.01/s4": "You checked 0.05 is right for the hundredths column."
         },
         "templateId": "DEC-7.01/t-exam-times-ten",

@@ -80,8 +80,8 @@
           "prompt": "Work out 2.5 + 3.6 x 5.",
           "why": {
             "DEC-8.07/s2": "You did the product first: 3.6 x 5 = 18.",
-            "DEC-8.07/s3": "Then you added: 2.5 + 18 = 20.5.",
-            "DEC-8.07/s4": "Sense-check: the answer is more than 2.5, as it should be."
+            "DEC-8.07/s3": "3.6 x 5 = 18, then 2.5 + 18 = 20.5.",
+            "DEC-8.07/s4": "Check: the answer is more than 2.5, as it should be."
           },
           "answer": {
             "value": {
@@ -162,8 +162,8 @@
           "prompt": "Work out 12.8 - 1.3 x 3.",
           "why": {
             "DEC-8.07/s2": "You did the product first: 1.3 x 3 = 3.9.",
-            "DEC-8.07/s3": "Then you subtracted: 12.8 - 3.9 = 8.9.",
-            "DEC-8.07/s4": "Sense-check: the answer is less than 12.8, as it should be."
+            "DEC-8.07/s3": "1.3 x 3 = 3.9, then 12.8 - 3.9 = 8.9.",
+            "DEC-8.07/s4": "Check: the answer is less than 12.8, as it should be."
           },
           "answer": {
             "value": {
@@ -244,8 +244,8 @@
           "prompt": "Work out 7.1 x (9.9 - 1.2).",
           "why": {
             "DEC-8.07/s1": "You did the bracket first: 9.9 - 1.2 = 8.7.",
-            "DEC-8.07/s2": "Then you multiplied: 7.1 x 8.7 = 61.77.",
-            "DEC-8.07/s4": "Sense-check: the bracket gave 8.7, and 7.1 of those is 61.77."
+            "DEC-8.07/s2": "9.9 - 1.2 = 8.7, then 7.1 x 8.7 = 61.77.",
+            "DEC-8.07/s4": "Check: 9.9 - 1.2 = 8.7, and 7.1 lots of 8.7 is 61.77."
           },
           "answer": {
             "value": {
@@ -326,8 +326,8 @@
           "prompt": "She pays with a KSh 100 note. How much change does she get?",
           "why": {
             "DEC-8.07/s2": "You did the product first: 18 x 2 = 36.",
-            "DEC-8.07/s3": "Then you subtracted: 100 - 36 = 64.",
-            "DEC-8.07/s4": "Sense-check: the answer is less than 100, as it should be."
+            "DEC-8.07/s3": "18 x 2 = 36, then 100 - 36 = 64.",
+            "DEC-8.07/s4": "Check: the answer is less than 100, as it should be."
           },
           "answer": {
             "value": {
@@ -396,8 +396,8 @@
           "prompt": "Work out 10.5 ÷ 0.5 - 0.8 x 2.",
           "why": {
             "DEC-8.07/s2": "You divided: 10.5 ÷ 0.5 = 21, and multiplied: 0.8 x 2 = 1.6.",
-            "DEC-8.07/s3": "Then you subtracted: 21 - 1.6 = 19.4.",
-            "DEC-8.07/s4": "Sense-check: 19.4 is less than 21, because something was taken away."
+            "DEC-8.07/s3": "10.5 ÷ 0.5 = 21 and 0.8 x 2 = 1.6. 21 - 1.6 = 19.4.",
+            "DEC-8.07/s4": "Check: 19.4 + 0.8 x 2 gives back 10.5 ÷ 0.5."
           },
           "answer": {
             "value": {
@@ -478,8 +478,8 @@
           "prompt": "Work out (1.3 + 5.5) ÷ 0.4.",
           "why": {
             "DEC-8.07/s1": "You did the bracket first: 1.3 + 5.5 = 6.8.",
-            "DEC-8.07/s2": "Then you divided: 6.8 ÷ 0.4 = 17.",
-            "DEC-8.07/s4": "Sense-check: 17 x 0.4 gives back 6.8, so the division is right."
+            "DEC-8.07/s2": "1.3 + 5.5 = 6.8, then 6.8 ÷ 0.4 = 17.",
+            "DEC-8.07/s4": "Check: 17 x 0.4 = 6.8, the same as 1.3 + 5.5."
           },
           "answer": {
             "value": {
@@ -560,8 +560,8 @@
           "prompt": "Work out 3.2 x 4.2 x 6.",
           "why": {
             "DEC-8.07/s2": "You multiplied left to right: 3.2 x 4.2 = 13.44, then x 6 = 80.64.",
-            "DEC-8.07/s3": "There is nothing to add or subtract, so the product 80.64 is the answer.",
-            "DEC-8.07/s4": "Sense-check: 13.44 is about 13.44, and 6 of them is 80.64."
+            "DEC-8.07/s3": "Nothing to add or subtract: 3.2 x 4.2 x 6 = 80.64 is the answer.",
+            "DEC-8.07/s4": "Check: 3.2 x 4.2 = 13.44, and 13.44 x 6 = 80.64."
           },
           "answer": {
             "value": {
@@ -643,8 +643,8 @@
           "prompt": "Work out how much she spends altogether.",
           "why": {
             "DEC-8.07/s2": "You did both products: 27 x 2 = 54 and 6 x 5 = 30.",
-            "DEC-8.07/s3": "Then you added them: 54 + 30 = 84.",
-            "DEC-8.07/s4": "Sense-check: 84 is bigger than either product, as an addition should be."
+            "DEC-8.07/s3": "27 x 2 = 54, 6 x 5 = 30, and 54 + 30 = 84.",
+            "DEC-8.07/s4": "Check: 84 is bigger than 27 x 2 alone, as adding should make it."
           },
           "answer": {
             "value": {
@@ -725,8 +725,8 @@
           "prompt": "Work out 9.67 x 4.3 - 20.5. Give your answer correct to 3 significant figures.",
           "why": {
             "DEC-8.07/s2": "You multiplied first: 9.67 x 4.3 = 41.581.",
-            "DEC-8.07/s3": "Then you subtracted, which gave 21.081 before any rounding.",
-            "DEC-8.07/s4": "Only at the end did you round 21.081 to 3 significant figures: 21.1."
+            "DEC-8.07/s3": "9.67 x 4.3 = 41.581, then 41.581 - 20.5 = 21.081.",
+            "DEC-8.07/s4": "9.67 x 4.3 - 20.5 = 21.081. Round only at the end: 21.1."
           },
           "round": {
             "nearest": 0.1
@@ -812,7 +812,7 @@
           "marks": 1,
           "why": {
             "DEC-8.07/s2": "You multiplied: 1.9 x 13.7 = 26.03.",
-            "DEC-8.07/s4": "Sense-check: 13.7 is about 14, and 26.03 fits that size."
+            "DEC-8.07/s4": "Check: 13.7 is about 14, and 1.9 x 14 = 26.6, close to 26.03."
           },
           "answer": {
             "value": {
@@ -877,7 +877,7 @@
           "marks": 2,
           "why": {
             "DEC-8.07/s3": "You subtracted: 100 - 26.03 = 73.97.",
-            "DEC-8.07/s4": "Sense-check: 73.97 + 26.03 gives back 100, so the subtraction is right."
+            "DEC-8.07/s4": "Check: 73.97 + 26.03 = 100, so the subtraction is right."
           },
           "answer": {
             "value": {
@@ -1026,7 +1026,7 @@
           "marks": 2,
           "why": {
             "DEC-8.07/s2": "You multiplied: 0.052 x 60 = 3.12.",
-            "DEC-8.07/s4": "Sense-check: 60 is about 60, and 3.12 fits that size."
+            "DEC-8.07/s4": "Check: 3.12 ÷ 60 gives back 0.052."
           },
           "answer": {
             "value": {
@@ -1091,7 +1091,7 @@
           "marks": 2,
           "why": {
             "DEC-8.07/s2": "You multiplied: 3.12 x 24 = 74.88.",
-            "DEC-8.07/s4": "Sense-check: 24 is about 24, and 74.88 fits that size."
+            "DEC-8.07/s4": "Check: 74.88 ÷ 24 gives back 3.12."
           },
           "answer": {
             "value": {
@@ -1175,8 +1175,8 @@
           "marks": 2,
           "why": {
             "DEC-8.07/s2": "You did both products: 19 x 3 = 57 and 11 x 4 = 44.",
-            "DEC-8.07/s3": "Then you added them: 57 + 44 = 101.",
-            "DEC-8.07/s4": "Sense-check: 101 is bigger than either product, as an addition should be."
+            "DEC-8.07/s3": "19 x 3 = 57, 11 x 4 = 44, and 57 + 44 = 101.",
+            "DEC-8.07/s4": "Check: 101 is bigger than 19 x 3 alone, as adding should make it."
           },
           "answer": {
             "value": {
@@ -1241,7 +1241,7 @@
           "marks": 1,
           "why": {
             "DEC-8.07/s3": "You subtracted: 500 - 101 = 399.",
-            "DEC-8.07/s4": "Sense-check: 399 + 101 gives back 500, so the subtraction is right."
+            "DEC-8.07/s4": "Check: 399 + 101 = 500, so the subtraction is right."
           },
           "answer": {
             "value": {
@@ -1324,8 +1324,8 @@
           "marks": 2,
           "why": {
             "DEC-8.07/s2": "You multiplied first: 8.42 x 7.3 = 61.466.",
-            "DEC-8.07/s3": "Then you subtracted: 61.466 - 4.7 = 56.766.",
-            "DEC-8.07/s4": "Sense-check: 56.766 is less than 61.466, as a subtraction should be."
+            "DEC-8.07/s3": "8.42 x 7.3 = 61.466, then 61.466 - 4.7 = 56.766.",
+            "DEC-8.07/s4": "Check: 56.766 + 4.7 gives back 8.42 x 7.3."
           },
           "answer": {
             "value": {

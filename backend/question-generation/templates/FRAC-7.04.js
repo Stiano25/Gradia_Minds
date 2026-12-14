@@ -19,13 +19,13 @@ function mulPart(k, f, prompt, extra = {}, lead) {
     [S(2)]: `You multiplied only the top: ${k} × ${top(f)} = ${kn}, and the bottom stayed ${f.d}.`,
     [S(3)]:
       g > 1
-        ? `You cancelled ${g}: ${kn}/${f.d} = ${kn / g}/${f.d / g}.`
-        : `The top ${kn} and the bottom ${f.d} share no factor, so ${kn}/${f.d} is already simplest.`,
+        ? `${k} × ${show(f)} = ${kn}/${f.d}. Cancel ${g} to get ${kn / g}${f.d / g === 1 ? '' : `/${f.d / g}`}.`
+        : `${k} × ${show(f)} = ${kn}/${f.d}. Nothing cancels, so it is already simplest.`,
     [S(4)]:
       ans.d === 1
         ? `The pieces came to a whole number: ${mixedTxt(ans)}.`
         : kn > f.d
-          ? `The top passed the bottom, so ${kn}/${f.d} became the mixed number ${mixedTxt(ans)}.`
+          ? `${k} × ${show(f)} = ${kn}/${f.d}, which is the mixed number ${mixedTxt(ans)}.`
           : `${mixedTxt(ans)} is less than one whole, so it stays as it is.`,
   };
   const cands = [

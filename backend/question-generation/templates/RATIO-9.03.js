@@ -109,7 +109,7 @@ function togetherKit(times, lab) {
     why: whys(N, {
       s1: `You turned each time into the share of the ${lab.job} done in one ${lab.unit}: ${times.map((t) => `1/${t}`).join(' and ')}.`,
       s2: `You added those shares: ${txt} of the ${lab.job} in one ${lab.unit}.`,
-      s3: `You flipped the share: 1 ÷ ${fTxt(rate)} = ${T} ${lab.units}.`,
+      s3: `Together: ${times.map((t) => `1/${t}`).join(' + ')} = ${fTxt(rate)}. Then 1 ÷ ${fTxt(rate)} = ${T} ${lab.units}.`,
       s4: `You checked ${T} ${lab.units} is quicker than ${Math.min(...times)} ${lab.units}, the quickest one alone.`,
     }),
   };
@@ -158,9 +158,9 @@ function tapDrainKit(fillT, drainT, fillWho, lab) {
     check: rat(rate[1], rate[0]),
     distractors: take(answer, [...all.slice(k), ...all.slice(0, k)]),
     why: whys(N, {
-      s1: `Rates: ${fillWho} fills 1/${fillT} per ${lab.unit}, the drain takes 1/${drainT}.`,
+      s1: `Each ${lab.unit}, 1/${fillT} goes in from ${fillWho} and the drain lets 1/${drainT} out.`,
       s2: `You subtracted over the common denominator ${L}: ${line} of the ${lab.job} in one ${lab.unit}.`,
-      s3: `You flipped the net rate: 1 ÷ ${fTxt(rate)} = ${T} ${lab.units}.`,
+      s3: `1/${fillT} − 1/${drainT} = ${fTxt(rate)} stays in each ${lab.unit}, so 1 ÷ ${fTxt(rate)} = ${T} ${lab.units}.`,
       s4: `You checked ${T} ${lab.units} is slower than ${fillT} ${lab.units}, as it must be with the drain open.`,
     }),
   };
@@ -186,8 +186,8 @@ function aloneKit(a, T, lab) {
     distractors: take(answer, [...all.slice(k), ...all.slice(0, k)]),
     why: whys(N, {
       s1: `You turned the together time into a rate: the two of them do 1/${T} of the ${lab.job} in one ${lab.unit}.`,
-      s2: `First rate away over ${L}: ${line} of the ${lab.job} per ${lab.unit}, the second one's rate.`,
-      s3: `You flipped the second one's rate: 1 ÷ ${fTxt(rate)} = ${b} ${lab.units}.`,
+      s2: `Take the first one's share from both together: 1/${T} − 1/${a} = ${fTxt(rate)}.`,
+      s3: `1/${T} − 1/${a} = ${fTxt(rate)}, and 1 ÷ ${fTxt(rate)} = ${b} ${lab.units}.`,
       s4: `You checked ${b} ${lab.units} alone is slower than ${T} ${lab.units} together.`,
     }),
   };
@@ -214,8 +214,8 @@ function leftKit(times, k, lab) {
     why: whys(N, {
       s1: `You turned each time into a share of the ${lab.job} done in one ${lab.unit}: ${times.map((t) => `1/${t}`).join(' and ')}.`,
       s2: `Together they do ${txt} of the ${lab.job} in one ${lab.unit}.`,
-      s3: `In ${k} ${lab.units} they get through ${k} × ${fTxt(rate)} = ${fTxt(used)}, so ${fTxt(left)} is still to do.`,
-      s4: `You checked the two shares make the whole ${lab.job}: ${fTxt(used)} + ${fTxt(left)} = 1.`,
+      s3: `${k} × (${times.map((t) => `1/${t}`).join(' + ')}) = ${fTxt(used)}, so 1 − ${fTxt(used)} = ${fTxt(left)} is still to do.`,
+      s4: `${k} × (${times.map((t) => `1/${t}`).join(' + ')}) = ${fTxt(used)}, and ${fTxt(used)} + ${fTxt(left)} = 1.`,
     }),
   };
 }
@@ -605,7 +605,7 @@ export default {
               why: whys(N, {
                 s1: `You turned each time into a share of the ${lab.job} done in one ${lab.unit}: ${ts.map((t) => `1/${t}`).join(', ')}.`,
                 s2: `Together they do ${addLine(ts, rateOf(ts)).txt} of the ${lab.job} in one ${lab.unit}, so the whole ${lab.job} needs ${T} ${lab.units}.`,
-                s3: `Half the ${lab.job} needs half the time: ${T} ÷ 2 = ${half} ${half === 1 ? lab.unit : lab.units}.`,
+                s3: `All of it takes 1 ÷ (${ts.map((t) => `1/${t}`).join(' + ')}) = ${T}, so half takes ${T} ÷ 2 = ${half}.`,
                 s4: `You checked ${half} ${half === 1 ? lab.unit : lab.units} is less than ${T} ${lab.units}, the time for the whole ${lab.job}.`,
               }),
             },

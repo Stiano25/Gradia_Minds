@@ -6817,7 +6817,7 @@
       },
       {
         "id": "WHL-7.05/f1-01.2",
-        "prompt": "A hall has rows of seats. Row 1 has 17 seats, row 2 has 22 seats and row 3 has 27 seats. The pattern carries on.\n(a) Answer: 32\n(b) Hence find how many seats are in row 12.",
+        "prompt": "A hall has rows of seats. Row 1 has 17 seats, row 2 has 22 seats and row 3 has 27 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 32\n(b) Hence find how many seats are in row 12.",
         "context": "seats",
         "answer": "72",
         "accepted": [
@@ -6867,7 +6867,7 @@
       },
       {
         "id": "WHL-7.05/f1-01.3",
-        "prompt": "A hall has rows of seats. Row 1 has 17 seats, row 2 has 22 seats and row 3 has 27 seats. The pattern carries on.\n(a) Answer: 32\n(b) Answer: 72\n(c) The back row has 102 seats. Which row is the back row?",
+        "prompt": "A hall has rows of seats. Row 1 has 17 seats, row 2 has 22 seats and row 3 has 27 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 32\n(b) Hence find how many seats are in row 12.\nAnswer: 72\n(c) The back row has 102 seats. Which row is the back row?",
         "context": "seats",
         "answer": "18",
         "accepted": [
@@ -7008,7 +7008,7 @@
       },
       {
         "id": "WHL-7.05/f2-01.2",
-        "prompt": "A rover's battery reads 90%, 83%, 76%, 69% at the end of each hour, and the pattern carries on.\n(a) Answer: 62 and 55\n(b) Hence find the reading at the end of hour 10. (Leave out the % sign when you type.)",
+        "prompt": "A rover's battery reads 90%, 83%, 76%, 69% at the end of each hour, and the pattern carries on.\n(a) Write the next two readings.\nAnswer: 62 and 55\n(b) Hence find the reading at the end of hour 10. (Leave out the % sign when you type.)",
         "context": "battery",
         "answer": "27",
         "accepted": [
@@ -7147,7 +7147,7 @@
       },
       {
         "id": "WHL-7.05/f3-01.2",
-        "prompt": "A rover's battery reads 99%, 92%, 85%, 78% at the end of each hour, and the pattern carries on.\n(a) Answer: 71 and 64\n(b) Hence find the reading at the end of hour 9. (Leave out the % sign when you type.)",
+        "prompt": "A rover's battery reads 99%, 92%, 85%, 78% at the end of each hour, and the pattern carries on.\n(a) Write the next two readings.\nAnswer: 71 and 64\n(b) Hence find the reading at the end of hour 9. (Leave out the % sign when you type.)",
         "context": "battery",
         "answer": "43",
         "accepted": [
@@ -7243,7 +7243,7 @@
       },
       {
         "id": "WHL-7.05/f4-01.2",
-        "prompt": "The houses on one side of a street are numbered 3, 5, 7, 9, ...\n(a) Answer: 13\n(b) Hence find the number of the 18th house.",
+        "prompt": "The houses on one side of a street are numbered 3, 5, 7, 9, ...\n(a) What is the number of the 6th house?\nAnswer: 13\n(b) Hence find the number of the 18th house.",
         "context": "house-numbers",
         "answer": "37",
         "accepted": [
@@ -7340,7 +7340,7 @@
       },
       {
         "id": "WHL-7.05/f5-01.2",
-        "prompt": "A hall has rows of seats. Row 1 has 10 seats, row 2 has 13 seats and row 3 has 16 seats. The pattern carries on.\n(a) Answer: 19\n(b) Hence find how many seats are in row 12.",
+        "prompt": "A hall has rows of seats. Row 1 has 10 seats, row 2 has 13 seats and row 3 has 16 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 19\n(b) Hence find how many seats are in row 12.",
         "context": "seats",
         "answer": "43",
         "accepted": [
@@ -7390,7 +7390,7 @@
       },
       {
         "id": "WHL-7.05/f5-01.3",
-        "prompt": "A hall has rows of seats. Row 1 has 10 seats, row 2 has 13 seats and row 3 has 16 seats. The pattern carries on.\n(a) Answer: 19\n(b) Answer: 43\n(c) The back row has 61 seats. Which row is the back row?",
+        "prompt": "A hall has rows of seats. Row 1 has 10 seats, row 2 has 13 seats and row 3 has 16 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 19\n(b) Hence find how many seats are in row 12.\nAnswer: 43\n(c) The back row has 61 seats. Which row is the back row?",
         "context": "seats",
         "answer": "18",
         "accepted": [
@@ -7488,7 +7488,7 @@
       },
       {
         "id": "WHL-7.05/f6-01.2",
-        "prompt": "The houses on one side of a street are numbered 5, 7, 9, 11, ...\n(a) Answer: 15\n(b) Hence find the number of the 24th house.",
+        "prompt": "The houses on one side of a street are numbered 5, 7, 9, 11, ...\n(a) What is the number of the 6th house?\nAnswer: 15\n(b) Hence find the number of the 24th house.",
         "context": "house-numbers",
         "answer": "51",
         "accepted": [
@@ -7583,7 +7583,7 @@
       },
       {
         "id": "WHL-7.05/f7-01.2",
-        "prompt": "The houses on one side of a street are numbered 1, 5, 9, 13, ...\n(a) Answer: 21\n(b) Hence find the number of the 22nd house.",
+        "prompt": "The houses on one side of a street are numbered 1, 5, 9, 13, ...\n(a) What is the number of the 6th house?\nAnswer: 21\n(b) Hence find the number of the 22nd house.",
         "context": "house-numbers",
         "answer": "85",
         "accepted": [
@@ -7680,7 +7680,7 @@
       },
       {
         "id": "WHL-7.05/f8-01.2",
-        "prompt": "A hall has rows of seats. Row 1 has 15 seats, row 2 has 18 seats and row 3 has 21 seats. The pattern carries on.\n(a) Answer: 24\n(b) Hence find how many seats are in row 12.",
+        "prompt": "A hall has rows of seats. Row 1 has 15 seats, row 2 has 18 seats and row 3 has 21 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 24\n(b) Hence find how many seats are in row 12.",
         "context": "seats",
         "answer": "48",
         "accepted": [
@@ -7730,7 +7730,7 @@
       },
       {
         "id": "WHL-7.05/f8-01.3",
-        "prompt": "A hall has rows of seats. Row 1 has 15 seats, row 2 has 18 seats and row 3 has 21 seats. The pattern carries on.\n(a) Answer: 24\n(b) Answer: 48\n(c) The back row has 84 seats. Which row is the back row?",
+        "prompt": "A hall has rows of seats. Row 1 has 15 seats, row 2 has 18 seats and row 3 has 21 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 24\n(b) Hence find how many seats are in row 12.\nAnswer: 48\n(c) The back row has 84 seats. Which row is the back row?",
         "context": "seats",
         "answer": "24",
         "accepted": [
@@ -7871,7 +7871,7 @@
       },
       {
         "id": "WHL-7.05/f9-01.2",
-        "prompt": "The first four terms of a sequence are 3, 7, 11, 15.\n(a) Answer: 19 and 23\n(b) Hence find the 10th term.",
+        "prompt": "The first four terms of a sequence are 3, 7, 11, 15.\n(a) Write the next two terms.\nAnswer: 19 and 23\n(b) Hence find the 10th term.",
         "context": null,
         "answer": "39",
         "accepted": [
@@ -7920,7 +7920,7 @@
       },
       {
         "id": "WHL-7.05/f9-01.3",
-        "prompt": "The first four terms of a sequence are 3, 7, 11, 15.\n(a) Answer: 19 and 23\n(b) Answer: 39\n(c) Hence find which term of the sequence is 79.",
+        "prompt": "The first four terms of a sequence are 3, 7, 11, 15.\n(a) Write the next two terms.\nAnswer: 19 and 23\n(b) Hence find the 10th term.\nAnswer: 39\n(c) Hence find which term of the sequence is 79.",
         "context": null,
         "answer": "20",
         "accepted": [
@@ -8019,7 +8019,7 @@
       },
       {
         "id": "WHL-7.05/f10-01.2",
-        "prompt": "A hall has rows of seats. Row 1 has 15 seats, row 2 has 17 seats and row 3 has 19 seats. The pattern carries on.\n(a) Answer: 21\n(b) Hence find how many seats are in row 12.",
+        "prompt": "A hall has rows of seats. Row 1 has 15 seats, row 2 has 17 seats and row 3 has 19 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 21\n(b) Hence find how many seats are in row 12.",
         "context": "seats",
         "answer": "37",
         "accepted": [
@@ -8069,7 +8069,7 @@
       },
       {
         "id": "WHL-7.05/f10-01.3",
-        "prompt": "A hall has rows of seats. Row 1 has 15 seats, row 2 has 17 seats and row 3 has 19 seats. The pattern carries on.\n(a) Answer: 21\n(b) Answer: 37\n(c) The back row has 57 seats. Which row is the back row?",
+        "prompt": "A hall has rows of seats. Row 1 has 15 seats, row 2 has 17 seats and row 3 has 19 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 21\n(b) Hence find how many seats are in row 12.\nAnswer: 37\n(c) The back row has 57 seats. Which row is the back row?",
         "context": "seats",
         "answer": "22",
         "accepted": [
@@ -8169,7 +8169,7 @@
       },
       {
         "id": "WHL-7.05/f11-01.2",
-        "prompt": "A hall has rows of seats. Row 1 has 18 seats, row 2 has 20 seats and row 3 has 22 seats. The pattern carries on.\n(a) Answer: 24\n(b) Hence find how many seats are in row 12.",
+        "prompt": "A hall has rows of seats. Row 1 has 18 seats, row 2 has 20 seats and row 3 has 22 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 24\n(b) Hence find how many seats are in row 12.",
         "context": "seats",
         "answer": "40",
         "accepted": [
@@ -8219,7 +8219,7 @@
       },
       {
         "id": "WHL-7.05/f11-01.3",
-        "prompt": "A hall has rows of seats. Row 1 has 18 seats, row 2 has 20 seats and row 3 has 22 seats. The pattern carries on.\n(a) Answer: 24\n(b) Answer: 40\n(c) The back row has 50 seats. Which row is the back row?",
+        "prompt": "A hall has rows of seats. Row 1 has 18 seats, row 2 has 20 seats and row 3 has 22 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 24\n(b) Hence find how many seats are in row 12.\nAnswer: 40\n(c) The back row has 50 seats. Which row is the back row?",
         "context": "seats",
         "answer": "17",
         "accepted": [
@@ -8317,7 +8317,7 @@
       },
       {
         "id": "WHL-7.05/f12-01.2",
-        "prompt": "The houses on one side of a street are numbered 7, 9, 11, 13, ...\n(a) Answer: 17\n(b) Hence find the number of the 26th house.",
+        "prompt": "The houses on one side of a street are numbered 7, 9, 11, 13, ...\n(a) What is the number of the 6th house?\nAnswer: 17\n(b) Hence find the number of the 26th house.",
         "context": "house-numbers",
         "answer": "57",
         "accepted": [
@@ -8455,7 +8455,7 @@
       },
       {
         "id": "WHL-7.05/f13-01.2",
-        "prompt": "A rover's battery reads 95%, 88%, 81%, 74% at the end of each hour, and the pattern carries on.\n(a) Answer: 67 and 60\n(b) Hence find the reading at the end of hour 8. (Leave out the % sign when you type.)",
+        "prompt": "A rover's battery reads 95%, 88%, 81%, 74% at the end of each hour, and the pattern carries on.\n(a) Write the next two readings.\nAnswer: 67 and 60\n(b) Hence find the reading at the end of hour 8. (Leave out the % sign when you type.)",
         "context": "battery",
         "answer": "46",
         "accepted": [
@@ -8594,7 +8594,7 @@
       },
       {
         "id": "WHL-7.05/f14-01.2",
-        "prompt": "The first four terms of a sequence are 11, 17, 23, 29.\n(a) Answer: 35 and 41\n(b) Hence find the 10th term.",
+        "prompt": "The first four terms of a sequence are 11, 17, 23, 29.\n(a) Write the next two terms.\nAnswer: 35 and 41\n(b) Hence find the 10th term.",
         "context": null,
         "answer": "65",
         "accepted": [
@@ -8643,7 +8643,7 @@
       },
       {
         "id": "WHL-7.05/f14-01.3",
-        "prompt": "The first four terms of a sequence are 11, 17, 23, 29.\n(a) Answer: 35 and 41\n(b) Answer: 65\n(c) Hence find which term of the sequence is 95.",
+        "prompt": "The first four terms of a sequence are 11, 17, 23, 29.\n(a) Write the next two terms.\nAnswer: 35 and 41\n(b) Hence find the 10th term.\nAnswer: 65\n(c) Hence find which term of the sequence is 95.",
         "context": null,
         "answer": "15",
         "accepted": [
@@ -8783,7 +8783,7 @@
       },
       {
         "id": "WHL-7.05/f15-01.2",
-        "prompt": "A rover's battery reads 93%, 86%, 79%, 72% at the end of each hour, and the pattern carries on.\n(a) Answer: 65 and 58\n(b) Hence find the reading at the end of hour 10. (Leave out the % sign when you type.)",
+        "prompt": "A rover's battery reads 93%, 86%, 79%, 72% at the end of each hour, and the pattern carries on.\n(a) Write the next two readings.\nAnswer: 65 and 58\n(b) Hence find the reading at the end of hour 10. (Leave out the % sign when you type.)",
         "context": "battery",
         "answer": "30",
         "accepted": [
@@ -8922,7 +8922,7 @@
       },
       {
         "id": "WHL-7.05/f16-01.2",
-        "prompt": "The first four terms of a sequence are 12, 19, 26, 33.\n(a) Answer: 40 and 47\n(b) Hence find the 10th term.",
+        "prompt": "The first four terms of a sequence are 12, 19, 26, 33.\n(a) Write the next two terms.\nAnswer: 40 and 47\n(b) Hence find the 10th term.",
         "context": null,
         "answer": "75",
         "accepted": [
@@ -8971,7 +8971,7 @@
       },
       {
         "id": "WHL-7.05/f16-01.3",
-        "prompt": "The first four terms of a sequence are 12, 19, 26, 33.\n(a) Answer: 40 and 47\n(b) Answer: 75\n(c) Hence find which term of the sequence is 96.",
+        "prompt": "The first four terms of a sequence are 12, 19, 26, 33.\n(a) Write the next two terms.\nAnswer: 40 and 47\n(b) Hence find the 10th term.\nAnswer: 75\n(c) Hence find which term of the sequence is 96.",
         "context": null,
         "answer": "13",
         "accepted": [
@@ -9111,7 +9111,7 @@
       },
       {
         "id": "WHL-7.05/f17-01.2",
-        "prompt": "The first four terms of a sequence are 10, 14, 18, 22.\n(a) Answer: 26 and 30\n(b) Hence find the 10th term.",
+        "prompt": "The first four terms of a sequence are 10, 14, 18, 22.\n(a) Write the next two terms.\nAnswer: 26 and 30\n(b) Hence find the 10th term.",
         "context": null,
         "answer": "46",
         "accepted": [
@@ -9160,7 +9160,7 @@
       },
       {
         "id": "WHL-7.05/f17-01.3",
-        "prompt": "The first four terms of a sequence are 10, 14, 18, 22.\n(a) Answer: 26 and 30\n(b) Answer: 46\n(c) Hence find which term of the sequence is 74.",
+        "prompt": "The first four terms of a sequence are 10, 14, 18, 22.\n(a) Write the next two terms.\nAnswer: 26 and 30\n(b) Hence find the 10th term.\nAnswer: 46\n(c) Hence find which term of the sequence is 74.",
         "context": null,
         "answer": "17",
         "accepted": [
@@ -9257,7 +9257,7 @@
       },
       {
         "id": "WHL-7.05/f18-01.2",
-        "prompt": "The houses on one side of a street are numbered 5, 9, 13, 17, ...\n(a) Answer: 25\n(b) Hence find the number of the 25th house.",
+        "prompt": "The houses on one side of a street are numbered 5, 9, 13, 17, ...\n(a) What is the number of the 6th house?\nAnswer: 25\n(b) Hence find the number of the 25th house.",
         "context": "house-numbers",
         "answer": "101",
         "accepted": [
@@ -9305,7 +9305,7 @@
       },
       {
         "id": "WHL-7.05/f19-01.2",
-        "prompt": "The houses on one side of a street are numbered 5, 7, 9, 11, ...\n(a) Answer: 15\n(b) Hence find the number of the 18th house.",
+        "prompt": "The houses on one side of a street are numbered 5, 7, 9, 11, ...\n(a) What is the number of the 6th house?\nAnswer: 15\n(b) Hence find the number of the 18th house.",
         "context": "house-numbers",
         "answer": "39",
         "accepted": [
@@ -9443,7 +9443,7 @@
       },
       {
         "id": "WHL-7.05/f20-01.2",
-        "prompt": "A rover's battery reads 100%, 92%, 84%, 76% at the end of each hour, and the pattern carries on.\n(a) Answer: 68 and 60\n(b) Hence find the reading at the end of hour 9. (Leave out the % sign when you type.)",
+        "prompt": "A rover's battery reads 100%, 92%, 84%, 76% at the end of each hour, and the pattern carries on.\n(a) Write the next two readings.\nAnswer: 68 and 60\n(b) Hence find the reading at the end of hour 9. (Leave out the % sign when you type.)",
         "context": "battery",
         "answer": "36",
         "accepted": [
@@ -9541,7 +9541,7 @@
       },
       {
         "id": "WHL-7.05/f21-01.2",
-        "prompt": "A hall has rows of seats. Row 1 has 15 seats, row 2 has 20 seats and row 3 has 25 seats. The pattern carries on.\n(a) Answer: 30\n(b) Hence find how many seats are in row 12.",
+        "prompt": "A hall has rows of seats. Row 1 has 15 seats, row 2 has 20 seats and row 3 has 25 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 30\n(b) Hence find how many seats are in row 12.",
         "context": "seats",
         "answer": "70",
         "accepted": [
@@ -9591,7 +9591,7 @@
       },
       {
         "id": "WHL-7.05/f21-01.3",
-        "prompt": "A hall has rows of seats. Row 1 has 15 seats, row 2 has 20 seats and row 3 has 25 seats. The pattern carries on.\n(a) Answer: 30\n(b) Answer: 70\n(c) The back row has 115 seats. Which row is the back row?",
+        "prompt": "A hall has rows of seats. Row 1 has 15 seats, row 2 has 20 seats and row 3 has 25 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 30\n(b) Hence find how many seats are in row 12.\nAnswer: 70\n(c) The back row has 115 seats. Which row is the back row?",
         "context": "seats",
         "answer": "21",
         "accepted": [
@@ -9691,7 +9691,7 @@
       },
       {
         "id": "WHL-7.05/f22-01.2",
-        "prompt": "A hall has rows of seats. Row 1 has 11 seats, row 2 has 13 seats and row 3 has 15 seats. The pattern carries on.\n(a) Answer: 17\n(b) Hence find how many seats are in row 12.",
+        "prompt": "A hall has rows of seats. Row 1 has 11 seats, row 2 has 13 seats and row 3 has 15 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 17\n(b) Hence find how many seats are in row 12.",
         "context": "seats",
         "answer": "33",
         "accepted": [
@@ -9741,7 +9741,7 @@
       },
       {
         "id": "WHL-7.05/f22-01.3",
-        "prompt": "A hall has rows of seats. Row 1 has 11 seats, row 2 has 13 seats and row 3 has 15 seats. The pattern carries on.\n(a) Answer: 17\n(b) Answer: 33\n(c) The back row has 45 seats. Which row is the back row?",
+        "prompt": "A hall has rows of seats. Row 1 has 11 seats, row 2 has 13 seats and row 3 has 15 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 17\n(b) Hence find how many seats are in row 12.\nAnswer: 33\n(c) The back row has 45 seats. Which row is the back row?",
         "context": "seats",
         "answer": "18",
         "accepted": [
@@ -9882,7 +9882,7 @@
       },
       {
         "id": "WHL-7.05/f23-01.2",
-        "prompt": "The first four terms of a sequence are 6, 10, 14, 18.\n(a) Answer: 22 and 26\n(b) Hence find the 10th term.",
+        "prompt": "The first four terms of a sequence are 6, 10, 14, 18.\n(a) Write the next two terms.\nAnswer: 22 and 26\n(b) Hence find the 10th term.",
         "context": null,
         "answer": "42",
         "accepted": [
@@ -9931,7 +9931,7 @@
       },
       {
         "id": "WHL-7.05/f23-01.3",
-        "prompt": "The first four terms of a sequence are 6, 10, 14, 18.\n(a) Answer: 22 and 26\n(b) Answer: 42\n(c) Hence find which term of the sequence is 66.",
+        "prompt": "The first four terms of a sequence are 6, 10, 14, 18.\n(a) Write the next two terms.\nAnswer: 22 and 26\n(b) Hence find the 10th term.\nAnswer: 42\n(c) Hence find which term of the sequence is 66.",
         "context": null,
         "answer": "16",
         "accepted": [
@@ -10030,7 +10030,7 @@
       },
       {
         "id": "WHL-7.05/f24-01.2",
-        "prompt": "A hall has rows of seats. Row 1 has 17 seats, row 2 has 20 seats and row 3 has 23 seats. The pattern carries on.\n(a) Answer: 26\n(b) Hence find how many seats are in row 12.",
+        "prompt": "A hall has rows of seats. Row 1 has 17 seats, row 2 has 20 seats and row 3 has 23 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 26\n(b) Hence find how many seats are in row 12.",
         "context": "seats",
         "answer": "50",
         "accepted": [
@@ -10080,7 +10080,7 @@
       },
       {
         "id": "WHL-7.05/f24-01.3",
-        "prompt": "A hall has rows of seats. Row 1 has 17 seats, row 2 has 20 seats and row 3 has 23 seats. The pattern carries on.\n(a) Answer: 26\n(b) Answer: 50\n(c) The back row has 62 seats. Which row is the back row?",
+        "prompt": "A hall has rows of seats. Row 1 has 17 seats, row 2 has 20 seats and row 3 has 23 seats. The pattern carries on.\n(a) How many seats are in row 4?\nAnswer: 26\n(b) Hence find how many seats are in row 12.\nAnswer: 50\n(c) The back row has 62 seats. Which row is the back row?",
         "context": "seats",
         "answer": "16",
         "accepted": [

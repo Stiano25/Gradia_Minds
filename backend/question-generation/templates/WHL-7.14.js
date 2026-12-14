@@ -20,6 +20,9 @@ const factorTxt = (xs) => listWords(xs.map((x) => `${fmt(x)} = ${indexTxt(factor
 const product = (xs) => xs.reduce((a, b) => a * b, 1);
 const pickList = (xs) => listWords(xs.map((x) => fmt(x)));
 
+// A why line must be 120 characters or fewer: use the short form when the full working is longer.
+const fit = (full, short) => (full.length <= 120 ? full : short);
+
 // ---- the GCD as a whole number ----
 function gcdPart(xs, extra = {}) {
   const g = gcdByPrimes(xs), shared = sharedPrimes(xs);
@@ -30,8 +33,8 @@ function gcdPart(xs, extra = {}) {
     answer: rat(g), check: rat(gcdByList(xs)),
     why: {
       [S(1)]: `${factorTxt(xs)}.`,
-      [S(2)]: `The primes that appear in every number are ${timesTxt(shared)}.`,
-      [S(3)]: `The lowest power of each of them gives ${indexTxt(lowPowers(xs))}.`,
+      [S(2)]: fit(`${factorTxt(xs)}. Every number has ${listWords(shared.map(String))}.`, `The primes in every one of the numbers are ${shared.join(', ')}.`),
+      [S(3)]: fit(`${factorTxt(xs)}. Lowest shared powers: ${indexTxt(lowPowers(xs))}.`, `Take the lowest power of each shared prime: ${indexTxt(lowPowers(xs))}.`),
       [S(4)]: `${indexTxt(lowPowers(xs))} = ${fmt(g)}, so the GCD is ${fmt(g)}. ✓`,
     },
     distractors: take(rat(g), [
@@ -54,8 +57,8 @@ function gcdPrimesPart(xs, extra = {}) {
     prompt: extra.prompt || `Write the GCD of ${pickList(xs)} as a product of prime factors, in index form.`,
     answer: primes(low), check: primes(factoriseSieve(gcdByList(xs))),
     why: {
-      [S(2)]: `Only ${timesTxt(shared)} appear in both lists, so the other primes are no use.`,
-      [S(3)]: `The lowest power of each of them is ${indexTxt(low)}.`,
+      [S(2)]: fit(`${factorTxt(xs)}. Keep only the shared primes: ${shared.join(', ')}.`, `Keep only the primes every number has: ${shared.join(', ')}.`),
+      [S(3)]: fit(`${factorTxt(xs)}. Lowest shared powers: ${indexTxt(low)}.`, `Take the lowest power of each shared prime: ${indexTxt(low)}.`),
     },
     distractors: take(primes(low), [
       pp(1, highPowers(xs)),        // took the highest powers, which is the LCM
@@ -76,7 +79,7 @@ function lowestPart(xs, p, extra = {}) {
     answer: rat(A), check: rat(Math.min(...xs.map((x) => factoriseSieve(x)[p] || 0))),
     why: {
       [S(1)]: `${factorTxt(xs)}.`,
-      [S(3)]: `The powers of ${p} are ${timesTxt(xs.map((x) => factorise(x)[p] || 0))}; the lowest is ${A}.`,
+      [S(3)]: fit(`${factorTxt(xs)}. The lowest power of ${p} is ${A}.`, `Count the ${p}s in each number. The smallest count is ${A}.`),
     },
     distractors: take(rat(A), [dB(1, high), dB(3, 1), dB(4, A - 1), dB(5, A + 1)]),
   };
@@ -90,7 +93,7 @@ function eachPart(xs, extra = {}) {
     prompt: extra.prompt || 'Write how many of the first number go into each group.',
     answer: rat(A), check: rat(xs[0] / gcdByList(xs)),
     why: {
-      [S(3)]: `The GCD is ${fmt(g)}, so each group takes ${fmt(A)} of the ${fmt(xs[0])}.`,
+      [S(3)]: `The biggest number that divides them all is ${fmt(g)}. ${fmt(xs[0])} ÷ ${fmt(g)} = ${fmt(A)}.`,
       [S(4)]: `${fmt(g)} × ${fmt(A)} = ${fmt(xs[0])}, so nothing is left over. ✓`,
     },
     distractors: take(rat(A), [dB(1, g), dB(4, xs[0]), dB(2, product(xs))]),
@@ -105,8 +108,8 @@ function tileCountPart(xs, extra = {}) {
     prompt: extra.prompt || 'Write how many tiles cover the floor.',
     answer: rat(A), check: rat((xs[0] / gcdByList(xs)) * (xs[1] / gcdByList(xs))),
     why: {
-      [S(3)]: `The side of the biggest tile is ${fmt(g)} cm, so the floor is ${along} tiles by ${up} tiles.`,
-      [S(4)]: `${along} × ${up} = ${A}, so ${A} tiles are needed. ✓`,
+      [S(3)]: `Biggest tile side: ${fmt(g)} cm. ${fmt(xs[0])} ÷ ${fmt(g)} = ${along} and ${fmt(xs[1])} ÷ ${fmt(g)} = ${up} tiles.`,
+      [S(4)]: `Biggest tile side ${fmt(g)} cm: (${fmt(xs[0])} ÷ ${fmt(g)}) × (${fmt(xs[1])} ÷ ${fmt(g)}) = ${A} tiles. ✓`,
     },
     distractors: take(rat(A), [dB(1, g), dB(2, product(xs)), dB(4, along + up)]),
   };

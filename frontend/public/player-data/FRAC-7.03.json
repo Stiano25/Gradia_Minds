@@ -159,8 +159,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 10 is 10.",
           "FRAC-7.03/s2": "3/10 already had 10 on the bottom, so you rewrote only 2/5 as 4/10.",
-          "FRAC-7.03/s3": "You subtracted the tops: 4 - 3 = 1, keeping 10 on the bottom.",
-          "FRAC-7.03/s4": "1/10 is already in its simplest form."
+          "FRAC-7.03/s3": "2/5 = 4/10. Then 4/10 - 3/10 = 1/10.",
+          "FRAC-7.03/s4": "4/10 - 3/10 = 1/10, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -210,8 +210,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 3 is 6.",
           "FRAC-7.03/s2": "5/6 already had 6 on the bottom, so you rewrote only 1/3 as 2/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 2 = 3, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 3/6 to 1/2."
+          "FRAC-7.03/s3": "1/3 = 2/6. Then 5/6 - 2/6 = 3/6.",
+          "FRAC-7.03/s4": "5/6 - 2/6 = 3/6, which simplifies to 1/2."
         },
         "templateId": "FRAC-7.03/t-easy-take-away",
         "numbers": [
@@ -259,8 +259,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 6, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 5/6 and 1/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 1 = 4, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 4/6 to 2/3."
+          "FRAC-7.03/s3": "Then 5/6 - 1/6 = 4/6.",
+          "FRAC-7.03/s4": "5/6 - 1/6 = 4/6, which simplifies to 2/3."
         },
         "templateId": "FRAC-7.03/t-easy-cloth-word",
         "numbers": [
@@ -302,8 +302,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 5, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 4/5 and 3/5.",
-          "FRAC-7.03/s3": "You subtracted the tops: 4 - 3 = 1, keeping 5 on the bottom.",
-          "FRAC-7.03/s4": "1/5 is already in its simplest form."
+          "FRAC-7.03/s3": "Then 4/5 - 3/5 = 1/5.",
+          "FRAC-7.03/s4": "4/5 - 3/5 = 1/5, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -343,8 +343,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 15 and 5 is 15.",
           "FRAC-7.03/s2": "11/15 already had 15 on the bottom, so you rewrote only 3/5 as 9/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 11 - 9 = 2, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "2/15 is already in its simplest form."
+          "FRAC-7.03/s3": "3/5 = 9/15. Then 11/15 - 9/15 = 2/15.",
+          "FRAC-7.03/s4": "11/15 - 9/15 = 2/15, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -394,8 +394,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 10, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 3/10 and 1/10.",
-          "FRAC-7.03/s3": "You subtracted the tops: 3 - 1 = 2, keeping 10 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/10 to 1/5."
+          "FRAC-7.03/s3": "Then 3/10 - 1/10 = 2/10.",
+          "FRAC-7.03/s4": "3/10 - 1/10 = 2/10, which simplifies to 1/5."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -435,8 +435,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 9 and 3 is 9.",
           "FRAC-7.03/s2": "7/9 already had 9 on the bottom, so you rewrote only 2/3 as 6/9.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 6 = 1, keeping 9 on the bottom.",
-          "FRAC-7.03/s4": "1/9 is already in its simplest form."
+          "FRAC-7.03/s3": "2/3 = 6/9. Then 7/9 - 6/9 = 1/9.",
+          "FRAC-7.03/s4": "7/9 - 6/9 = 1/9, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -486,8 +486,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 8 and 4 is 8.",
           "FRAC-7.03/s2": "3/8 already had 8 on the bottom, so you rewrote only 1/4 as 2/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 3 - 2 = 1, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "1/8 is already in its simplest form."
+          "FRAC-7.03/s3": "1/4 = 2/8. Then 3/8 - 2/8 = 1/8.",
+          "FRAC-7.03/s4": "3/8 - 2/8 = 1/8, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-take-away",
         "numbers": [
@@ -537,8 +537,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 10, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 7/10 and 3/10.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 3 = 4, keeping 10 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 4/10 to 2/5."
+          "FRAC-7.03/s3": "Then 7/10 - 3/10 = 4/10.",
+          "FRAC-7.03/s4": "7/10 - 3/10 = 4/10, which simplifies to 2/5."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -580,8 +580,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 2 is 4.",
           "FRAC-7.03/s2": "3/4 already had 4 on the bottom, so you rewrote only 1/2 as 2/4.",
-          "FRAC-7.03/s3": "You subtracted the tops: 3 - 2 = 1, keeping 4 on the bottom.",
-          "FRAC-7.03/s4": "1/4 is already in its simplest form."
+          "FRAC-7.03/s3": "1/2 = 2/4. Then 3/4 - 2/4 = 1/4.",
+          "FRAC-7.03/s4": "3/4 - 2/4 = 1/4, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-take-away",
         "numbers": [
@@ -629,8 +629,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 9 and 3 is 9.",
           "FRAC-7.03/s2": "4/9 already had 9 on the bottom, so you rewrote only 1/3 as 3/9.",
-          "FRAC-7.03/s3": "You subtracted the tops: 4 - 3 = 1, keeping 9 on the bottom.",
-          "FRAC-7.03/s4": "1/9 is already in its simplest form."
+          "FRAC-7.03/s3": "1/3 = 3/9. Then 4/9 - 3/9 = 1/9.",
+          "FRAC-7.03/s4": "4/9 - 3/9 = 1/9, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-take-away",
         "numbers": [
@@ -678,8 +678,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 6, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 5/6 and 1/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 1 = 4, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 4/6 to 2/3."
+          "FRAC-7.03/s3": "Then 5/6 - 1/6 = 4/6.",
+          "FRAC-7.03/s4": "5/6 - 1/6 = 4/6, which simplifies to 2/3."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -719,8 +719,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 9 is 9.",
           "FRAC-7.03/s2": "2/9 already had 9 on the bottom, so you rewrote only 1/3 as 3/9.",
-          "FRAC-7.03/s3": "You subtracted the tops: 3 - 2 = 1, keeping 9 on the bottom.",
-          "FRAC-7.03/s4": "1/9 is already in its simplest form."
+          "FRAC-7.03/s3": "1/3 = 3/9. Then 3/9 - 2/9 = 1/9.",
+          "FRAC-7.03/s4": "3/9 - 2/9 = 1/9, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-take-away",
         "numbers": [
@@ -770,8 +770,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 8, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 7/8 and 3/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 3 = 4, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 4/8 to 1/2."
+          "FRAC-7.03/s3": "Then 7/8 - 3/8 = 4/8.",
+          "FRAC-7.03/s4": "7/8 - 3/8 = 4/8, which simplifies to 1/2."
         },
         "templateId": "FRAC-7.03/t-easy-cloth-word",
         "numbers": [
@@ -811,8 +811,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 12 is 12.",
           "FRAC-7.03/s2": "7/12 already had 12 on the bottom, so you rewrote only 2/3 as 8/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 8 - 7 = 1, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "1/12 is already in its simplest form."
+          "FRAC-7.03/s3": "2/3 = 8/12. Then 8/12 - 7/12 = 1/12.",
+          "FRAC-7.03/s4": "8/12 - 7/12 = 1/12, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -862,8 +862,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 5, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 2/5 and 1/5.",
-          "FRAC-7.03/s3": "You subtracted the tops: 2 - 1 = 1, keeping 5 on the bottom.",
-          "FRAC-7.03/s4": "1/5 is already in its simplest form."
+          "FRAC-7.03/s3": "Then 2/5 - 1/5 = 1/5.",
+          "FRAC-7.03/s4": "2/5 - 1/5 = 1/5, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -905,8 +905,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 8 and 4 is 8.",
           "FRAC-7.03/s2": "7/8 already had 8 on the bottom, so you rewrote only 1/4 as 2/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 2 = 5, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "5/8 is already in its simplest form."
+          "FRAC-7.03/s3": "1/4 = 2/8. Then 7/8 - 2/8 = 5/8.",
+          "FRAC-7.03/s4": "7/8 - 2/8 = 5/8, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-take-away",
         "numbers": [
@@ -956,8 +956,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 8, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 7/8 and 1/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 1 = 6, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 6/8 to 3/4."
+          "FRAC-7.03/s3": "Then 7/8 - 1/8 = 6/8.",
+          "FRAC-7.03/s4": "7/8 - 1/8 = 6/8, which simplifies to 3/4."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -999,8 +999,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 8, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 5/8 and 1/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 1 = 4, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 4/8 to 1/2."
+          "FRAC-7.03/s3": "Then 5/8 - 1/8 = 4/8.",
+          "FRAC-7.03/s4": "5/8 - 1/8 = 4/8, which simplifies to 1/2."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -1040,8 +1040,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 3 is 6.",
           "FRAC-7.03/s2": "5/6 already had 6 on the bottom, so you rewrote only 2/3 as 4/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 4 = 1, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "1/6 is already in its simplest form."
+          "FRAC-7.03/s3": "2/3 = 4/6. Then 5/6 - 4/6 = 1/6.",
+          "FRAC-7.03/s4": "5/6 - 4/6 = 1/6, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -1091,8 +1091,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 12 is 12.",
           "FRAC-7.03/s2": "5/12 already had 12 on the bottom, so you rewrote only 2/3 as 8/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 8 - 5 = 3, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 3/12 to 1/4."
+          "FRAC-7.03/s3": "2/3 = 8/12. Then 8/12 - 5/12 = 3/12.",
+          "FRAC-7.03/s4": "8/12 - 5/12 = 3/12, which simplifies to 1/4."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -1142,8 +1142,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 5, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 4/5 and 2/5.",
-          "FRAC-7.03/s3": "You subtracted the tops: 4 - 2 = 2, keeping 5 on the bottom.",
-          "FRAC-7.03/s4": "2/5 is already in its simplest form."
+          "FRAC-7.03/s3": "Then 4/5 - 2/5 = 2/5.",
+          "FRAC-7.03/s4": "4/5 - 2/5 = 2/5, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -1185,8 +1185,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 8, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 7/8 and 3/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 3 = 4, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 4/8 to 1/2."
+          "FRAC-7.03/s3": "Then 7/8 - 3/8 = 4/8.",
+          "FRAC-7.03/s4": "7/8 - 3/8 = 4/8, which simplifies to 1/2."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -1228,8 +1228,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 8, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 7/8 and 5/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 5 = 2, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/8 to 1/4."
+          "FRAC-7.03/s3": "Then 7/8 - 5/8 = 2/8.",
+          "FRAC-7.03/s4": "7/8 - 5/8 = 2/8, which simplifies to 1/4."
         },
         "templateId": "FRAC-7.03/t-easy-cloth-word",
         "numbers": [
@@ -1269,8 +1269,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 2 is 6.",
           "FRAC-7.03/s2": "5/6 already had 6 on the bottom, so you rewrote only 1/2 as 3/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 3 = 2, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/6 to 1/3."
+          "FRAC-7.03/s3": "1/2 = 3/6. Then 5/6 - 3/6 = 2/6.",
+          "FRAC-7.03/s4": "5/6 - 3/6 = 2/6, which simplifies to 1/3."
         },
         "templateId": "FRAC-7.03/t-easy-take-away",
         "numbers": [
@@ -1320,8 +1320,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 2 and 8 is 8.",
           "FRAC-7.03/s2": "3/8 already had 8 on the bottom, so you rewrote only 1/2 as 4/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 4 - 3 = 1, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "1/8 is already in its simplest form."
+          "FRAC-7.03/s3": "1/2 = 4/8. Then 4/8 - 3/8 = 1/8.",
+          "FRAC-7.03/s4": "4/8 - 3/8 = 1/8, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -1371,8 +1371,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 15 is 15.",
           "FRAC-7.03/s2": "2/15 already had 15 on the bottom, so you rewrote only 1/3 as 5/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 2 = 3, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 3/15 to 1/5."
+          "FRAC-7.03/s3": "1/3 = 5/15. Then 5/15 - 2/15 = 3/15.",
+          "FRAC-7.03/s4": "5/15 - 2/15 = 3/15, which simplifies to 1/5."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -1420,8 +1420,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 7, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 5/7 and 4/7.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 4 = 1, keeping 7 on the bottom.",
-          "FRAC-7.03/s4": "1/7 is already in its simplest form."
+          "FRAC-7.03/s3": "Then 5/7 - 4/7 = 1/7.",
+          "FRAC-7.03/s4": "5/7 - 4/7 = 1/7, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -1461,8 +1461,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 12 and 4 is 12.",
           "FRAC-7.03/s2": "11/12 already had 12 on the bottom, so you rewrote only 3/4 as 9/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 11 - 9 = 2, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/12 to 1/6."
+          "FRAC-7.03/s3": "3/4 = 9/12. Then 11/12 - 9/12 = 2/12.",
+          "FRAC-7.03/s4": "11/12 - 9/12 = 2/12, which simplifies to 1/6."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -1510,8 +1510,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 7, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 2/7 and 1/7.",
-          "FRAC-7.03/s3": "You subtracted the tops: 2 - 1 = 1, keeping 7 on the bottom.",
-          "FRAC-7.03/s4": "1/7 is already in its simplest form."
+          "FRAC-7.03/s3": "Then 2/7 - 1/7 = 1/7.",
+          "FRAC-7.03/s4": "2/7 - 1/7 = 1/7, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -1553,8 +1553,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 12 and 3 is 12.",
           "FRAC-7.03/s2": "11/12 already had 12 on the bottom, so you rewrote only 2/3 as 8/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 11 - 8 = 3, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 3/12 to 1/4."
+          "FRAC-7.03/s3": "2/3 = 8/12. Then 11/12 - 8/12 = 3/12.",
+          "FRAC-7.03/s4": "11/12 - 8/12 = 3/12, which simplifies to 1/4."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -1604,8 +1604,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 4, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 3/4 and 1/4.",
-          "FRAC-7.03/s3": "You subtracted the tops: 3 - 1 = 2, keeping 4 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/4 to 1/2."
+          "FRAC-7.03/s3": "Then 3/4 - 1/4 = 2/4.",
+          "FRAC-7.03/s4": "3/4 - 1/4 = 2/4, which simplifies to 1/2."
         },
         "templateId": "FRAC-7.03/t-easy-cloth-word",
         "numbers": [
@@ -1647,8 +1647,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 10, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 9/10 and 3/10.",
-          "FRAC-7.03/s3": "You subtracted the tops: 9 - 3 = 6, keeping 10 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 6/10 to 3/5."
+          "FRAC-7.03/s3": "Then 9/10 - 3/10 = 6/10.",
+          "FRAC-7.03/s4": "9/10 - 3/10 = 6/10, which simplifies to 3/5."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -1690,8 +1690,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 8, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 5/8 and 3/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 3 = 2, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/8 to 1/4."
+          "FRAC-7.03/s3": "Then 5/8 - 3/8 = 2/8.",
+          "FRAC-7.03/s4": "5/8 - 3/8 = 2/8, which simplifies to 1/4."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -1733,8 +1733,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 8, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 3/8 and 1/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 3 - 1 = 2, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/8 to 1/4."
+          "FRAC-7.03/s3": "Then 3/8 - 1/8 = 2/8.",
+          "FRAC-7.03/s4": "3/8 - 1/8 = 2/8, which simplifies to 1/4."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -1774,8 +1774,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 15 is 15.",
           "FRAC-7.03/s2": "4/15 already had 15 on the bottom, so you rewrote only 2/5 as 6/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 6 - 4 = 2, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "2/15 is already in its simplest form."
+          "FRAC-7.03/s3": "2/5 = 6/15. Then 6/15 - 4/15 = 2/15.",
+          "FRAC-7.03/s4": "6/15 - 4/15 = 2/15, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -1825,8 +1825,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 5, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 3/5 and 1/5.",
-          "FRAC-7.03/s3": "You subtracted the tops: 3 - 1 = 2, keeping 5 on the bottom.",
-          "FRAC-7.03/s4": "2/5 is already in its simplest form."
+          "FRAC-7.03/s3": "Then 3/5 - 1/5 = 2/5.",
+          "FRAC-7.03/s4": "3/5 - 1/5 = 2/5, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -1868,8 +1868,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 8, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 5/8 and 3/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 3 = 2, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/8 to 1/4."
+          "FRAC-7.03/s3": "Then 5/8 - 3/8 = 2/8.",
+          "FRAC-7.03/s4": "5/8 - 3/8 = 2/8, which simplifies to 1/4."
         },
         "templateId": "FRAC-7.03/t-easy-cloth-word",
         "numbers": [
@@ -1909,8 +1909,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 12 and 4 is 12.",
           "FRAC-7.03/s2": "11/12 already had 12 on the bottom, so you rewrote only 1/4 as 3/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 11 - 3 = 8, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 8/12 to 2/3."
+          "FRAC-7.03/s3": "1/4 = 3/12. Then 11/12 - 3/12 = 8/12.",
+          "FRAC-7.03/s4": "11/12 - 3/12 = 8/12, which simplifies to 2/3."
         },
         "templateId": "FRAC-7.03/t-easy-take-away",
         "numbers": [
@@ -1958,8 +1958,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 15 and 5 is 15.",
           "FRAC-7.03/s2": "11/15 already had 15 on the bottom, so you rewrote only 2/5 as 6/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 11 - 6 = 5, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 5/15 to 1/3."
+          "FRAC-7.03/s3": "2/5 = 6/15. Then 11/15 - 6/15 = 5/15.",
+          "FRAC-7.03/s4": "11/15 - 6/15 = 5/15, which simplifies to 1/3."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -2009,8 +2009,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 5, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 4/5 and 2/5.",
-          "FRAC-7.03/s3": "You subtracted the tops: 4 - 2 = 2, keeping 5 on the bottom.",
-          "FRAC-7.03/s4": "2/5 is already in its simplest form."
+          "FRAC-7.03/s3": "Then 4/5 - 2/5 = 2/5.",
+          "FRAC-7.03/s4": "4/5 - 2/5 = 2/5, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-cloth-word",
         "numbers": [
@@ -2052,8 +2052,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 8, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 5/8 and 1/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 1 = 4, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 4/8 to 1/2."
+          "FRAC-7.03/s3": "Then 5/8 - 1/8 = 4/8.",
+          "FRAC-7.03/s4": "5/8 - 1/8 = 4/8, which simplifies to 1/2."
         },
         "templateId": "FRAC-7.03/t-easy-cloth-word",
         "numbers": [
@@ -2095,8 +2095,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 8 and 4 is 8.",
           "FRAC-7.03/s2": "7/8 already had 8 on the bottom, so you rewrote only 3/4 as 6/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 6 = 1, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "1/8 is already in its simplest form."
+          "FRAC-7.03/s3": "3/4 = 6/8. Then 7/8 - 6/8 = 1/8.",
+          "FRAC-7.03/s4": "7/8 - 6/8 = 1/8, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -2146,8 +2146,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 10, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 7/10 and 1/10.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 1 = 6, keeping 10 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 6/10 to 3/5."
+          "FRAC-7.03/s3": "Then 7/10 - 1/10 = 6/10.",
+          "FRAC-7.03/s4": "7/10 - 1/10 = 6/10, which simplifies to 3/5."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -2187,8 +2187,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 9 and 3 is 9.",
           "FRAC-7.03/s2": "7/9 already had 9 on the bottom, so you rewrote only 1/3 as 3/9.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 3 = 4, keeping 9 on the bottom.",
-          "FRAC-7.03/s4": "4/9 is already in its simplest form."
+          "FRAC-7.03/s3": "1/3 = 3/9. Then 7/9 - 3/9 = 4/9.",
+          "FRAC-7.03/s4": "7/9 - 3/9 = 4/9, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-take-away",
         "numbers": [
@@ -2236,8 +2236,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 12 is 12.",
           "FRAC-7.03/s2": "7/12 already had 12 on the bottom, so you rewrote only 3/4 as 9/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 9 - 7 = 2, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/12 to 1/6."
+          "FRAC-7.03/s3": "3/4 = 9/12. Then 9/12 - 7/12 = 2/12.",
+          "FRAC-7.03/s4": "9/12 - 7/12 = 2/12, which simplifies to 1/6."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -2287,8 +2287,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 8, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 7/8 and 1/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 1 = 6, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 6/8 to 3/4."
+          "FRAC-7.03/s3": "Then 7/8 - 1/8 = 6/8.",
+          "FRAC-7.03/s4": "7/8 - 1/8 = 6/8, which simplifies to 3/4."
         },
         "templateId": "FRAC-7.03/t-easy-cloth-word",
         "numbers": [
@@ -2328,8 +2328,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 9 and 3 is 9.",
           "FRAC-7.03/s2": "8/9 already had 9 on the bottom, so you rewrote only 1/3 as 3/9.",
-          "FRAC-7.03/s3": "You subtracted the tops: 8 - 3 = 5, keeping 9 on the bottom.",
-          "FRAC-7.03/s4": "5/9 is already in its simplest form."
+          "FRAC-7.03/s3": "1/3 = 3/9. Then 8/9 - 3/9 = 5/9.",
+          "FRAC-7.03/s4": "8/9 - 3/9 = 5/9, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-take-away",
         "numbers": [
@@ -2379,8 +2379,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 8 is 8.",
           "FRAC-7.03/s2": "5/8 already had 8 on the bottom, so you rewrote only 3/4 as 6/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 6 - 5 = 1, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "1/8 is already in its simplest form."
+          "FRAC-7.03/s3": "3/4 = 6/8. Then 6/8 - 5/8 = 1/8.",
+          "FRAC-7.03/s4": "6/8 - 5/8 = 1/8, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -2428,8 +2428,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 12 is 12.",
           "FRAC-7.03/s2": "5/12 already had 12 on the bottom, so you rewrote only 3/4 as 9/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 9 - 5 = 4, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 4/12 to 1/3."
+          "FRAC-7.03/s3": "3/4 = 9/12. Then 9/12 - 5/12 = 4/12.",
+          "FRAC-7.03/s4": "9/12 - 5/12 = 4/12, which simplifies to 1/3."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -2479,8 +2479,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 10, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 9/10 and 7/10.",
-          "FRAC-7.03/s3": "You subtracted the tops: 9 - 7 = 2, keeping 10 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/10 to 1/5."
+          "FRAC-7.03/s3": "Then 9/10 - 7/10 = 2/10.",
+          "FRAC-7.03/s4": "9/10 - 7/10 = 2/10, which simplifies to 1/5."
         },
         "templateId": "FRAC-7.03/t-easy-same-bottom",
         "numbers": [
@@ -2522,8 +2522,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 2 and 10 is 10.",
           "FRAC-7.03/s2": "3/10 already had 10 on the bottom, so you rewrote only 1/2 as 5/10.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 3 = 2, keeping 10 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/10 to 1/5."
+          "FRAC-7.03/s3": "1/2 = 5/10. Then 5/10 - 3/10 = 2/10.",
+          "FRAC-7.03/s4": "5/10 - 3/10 = 2/10, which simplifies to 1/5."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -2573,8 +2573,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 15 and 3 is 15.",
           "FRAC-7.03/s2": "13/15 already had 15 on the bottom, so you rewrote only 2/3 as 10/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 13 - 10 = 3, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 3/15 to 1/5."
+          "FRAC-7.03/s3": "2/3 = 10/15. Then 13/15 - 10/15 = 3/15.",
+          "FRAC-7.03/s4": "13/15 - 10/15 = 3/15, which simplifies to 1/5."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -2622,8 +2622,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 15 is 15.",
           "FRAC-7.03/s2": "4/15 already had 15 on the bottom, so you rewrote only 3/5 as 9/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 9 - 4 = 5, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 5/15 to 1/3."
+          "FRAC-7.03/s3": "3/5 = 9/15. Then 9/15 - 4/15 = 5/15.",
+          "FRAC-7.03/s4": "9/15 - 4/15 = 5/15, which simplifies to 1/3."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -2671,8 +2671,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 9 and 3 is 9.",
           "FRAC-7.03/s2": "5/9 already had 9 on the bottom, so you rewrote only 1/3 as 3/9.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 3 = 2, keeping 9 on the bottom.",
-          "FRAC-7.03/s4": "2/9 is already in its simplest form."
+          "FRAC-7.03/s3": "1/3 = 3/9. Then 5/9 - 3/9 = 2/9.",
+          "FRAC-7.03/s4": "5/9 - 3/9 = 2/9, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-take-away",
         "numbers": [
@@ -2720,8 +2720,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 15 is 15.",
           "FRAC-7.03/s2": "11/15 already had 15 on the bottom, so you rewrote only 4/5 as 12/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 12 - 11 = 1, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "1/15 is already in its simplest form."
+          "FRAC-7.03/s3": "4/5 = 12/15. Then 12/15 - 11/15 = 1/15.",
+          "FRAC-7.03/s4": "12/15 - 11/15 = 1/15, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -2769,8 +2769,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 12 and 4 is 12.",
           "FRAC-7.03/s2": "7/12 already had 12 on the bottom, so you rewrote only 1/4 as 3/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 3 = 4, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 4/12 to 1/3."
+          "FRAC-7.03/s3": "1/4 = 3/12. Then 7/12 - 3/12 = 4/12.",
+          "FRAC-7.03/s4": "7/12 - 3/12 = 4/12, which simplifies to 1/3."
         },
         "templateId": "FRAC-7.03/t-easy-take-away",
         "numbers": [
@@ -2820,8 +2820,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 8, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 3/8 and 1/8.",
-          "FRAC-7.03/s3": "You subtracted the tops: 3 - 1 = 2, keeping 8 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/8 to 1/4."
+          "FRAC-7.03/s3": "Then 3/8 - 1/8 = 2/8.",
+          "FRAC-7.03/s4": "3/8 - 1/8 = 2/8, which simplifies to 1/4."
         },
         "templateId": "FRAC-7.03/t-easy-cloth-word",
         "numbers": [
@@ -2863,8 +2863,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 5, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 4/5 and 3/5.",
-          "FRAC-7.03/s3": "You subtracted the tops: 4 - 3 = 1, keeping 5 on the bottom.",
-          "FRAC-7.03/s4": "1/5 is already in its simplest form."
+          "FRAC-7.03/s3": "Then 4/5 - 3/5 = 1/5.",
+          "FRAC-7.03/s4": "4/5 - 3/5 = 1/5, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-easy-cloth-word",
         "numbers": [
@@ -2906,8 +2906,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 10 and 5 is 10.",
           "FRAC-7.03/s2": "9/10 already had 10 on the bottom, so you rewrote only 2/5 as 4/10.",
-          "FRAC-7.03/s3": "You subtracted the tops: 9 - 4 = 5, keeping 10 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 5/10 to 1/2."
+          "FRAC-7.03/s3": "2/5 = 4/10. Then 9/10 - 4/10 = 5/10.",
+          "FRAC-7.03/s4": "9/10 - 4/10 = 5/10, which simplifies to 1/2."
         },
         "templateId": "FRAC-7.03/t-easy-one-multiple",
         "numbers": [
@@ -2960,8 +2960,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 2 is 4.",
           "FRAC-7.03/s2": "5 1/4 already had 4 on the bottom, so you rewrote only 1 1/2 as 6/4.",
-          "FRAC-7.03/s3": "You subtracted the tops: 21 - 6 = 15, keeping 4 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 15/4 to 3 3/4."
+          "FRAC-7.03/s3": "5 1/4 = 21/4. 1 1/2 = 6/4. Then 21/4 - 6/4 = 15/4.",
+          "FRAC-7.03/s4": "21/4 - 6/4 = 15/4, which simplifies to 3 3/4."
         },
         "templateId": "FRAC-7.03/t-std-mixed-borrow",
         "numbers": [
@@ -3013,8 +3013,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 10 and 4 is 20.",
           "FRAC-7.03/s2": "You rewrote 7/10 as 14/20 and 1/4 as 5/20.",
-          "FRAC-7.03/s3": "You subtracted the tops: 14 - 5 = 9, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "9/20 is already in its simplest form."
+          "FRAC-7.03/s3": "7/10 = 14/20. 1/4 = 5/20. Then 14/20 - 5/20 = 9/20.",
+          "FRAC-7.03/s4": "14/20 - 5/20 = 9/20, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -3062,8 +3062,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 4 is 12.",
           "FRAC-7.03/s2": "You rewrote 5/6 as 10/12 and 3/4 as 9/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 10 - 9 = 1, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "1/12 is already in its simplest form."
+          "FRAC-7.03/s3": "5/6 = 10/12. 3/4 = 9/12. Then 10/12 - 9/12 = 1/12.",
+          "FRAC-7.03/s4": "10/12 - 9/12 = 1/12, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -3111,8 +3111,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 4 is 12.",
           "FRAC-7.03/s2": "You rewrote 5/6 as 10/12 and 1/4 as 3/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 10 - 3 = 7, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "7/12 is already in its simplest form."
+          "FRAC-7.03/s3": "5/6 = 10/12. 1/4 = 3/12. Then 10/12 - 3/12 = 7/12.",
+          "FRAC-7.03/s4": "10/12 - 3/12 = 7/12, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-pizza-word",
         "numbers": [
@@ -3163,8 +3163,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 2 is 4.",
           "FRAC-7.03/s2": "5 1/4 already had 4 on the bottom, so you rewrote only 2 1/2 as 10/4.",
-          "FRAC-7.03/s3": "You subtracted the tops: 21 - 10 = 11, keeping 4 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 11/4 to 2 3/4."
+          "FRAC-7.03/s3": "5 1/4 = 21/4. 2 1/2 = 10/4. Then 21/4 - 10/4 = 11/4.",
+          "FRAC-7.03/s4": "21/4 - 10/4 = 11/4, which simplifies to 2 3/4."
         },
         "templateId": "FRAC-7.03/t-std-mixed-borrow",
         "numbers": [
@@ -3215,8 +3215,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 5 is 15.",
           "FRAC-7.03/s2": "You rewrote 4 2/3 as 70/15 and 1 4/5 as 27/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 70 - 27 = 43, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 43/15 to 2 13/15."
+          "FRAC-7.03/s3": "4 2/3 = 70/15. 1 4/5 = 27/15. Then 70/15 - 27/15 = 43/15.",
+          "FRAC-7.03/s4": "70/15 - 27/15 = 43/15, which simplifies to 2 13/15."
         },
         "templateId": "FRAC-7.03/t-std-mixed-borrow",
         "numbers": [
@@ -3266,8 +3266,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 9 is 36.",
           "FRAC-7.03/s2": "You rewrote 3/4 as 27/36 and 1/9 as 4/36.",
-          "FRAC-7.03/s3": "You subtracted the tops: 27 - 4 = 23, keeping 36 on the bottom.",
-          "FRAC-7.03/s4": "23/36 is already in its simplest form."
+          "FRAC-7.03/s3": "3/4 = 27/36. 1/9 = 4/36. Then 27/36 - 4/36 = 23/36.",
+          "FRAC-7.03/s4": "27/36 - 4/36 = 23/36, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -3315,8 +3315,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 8 and 3 is 24.",
           "FRAC-7.03/s2": "You rewrote 5/8 as 15/24 and 1/3 as 8/24.",
-          "FRAC-7.03/s3": "You subtracted the tops: 15 - 8 = 7, keeping 24 on the bottom.",
-          "FRAC-7.03/s4": "7/24 is already in its simplest form."
+          "FRAC-7.03/s3": "5/8 = 15/24. 1/3 = 8/24. Then 15/24 - 8/24 = 7/24.",
+          "FRAC-7.03/s4": "15/24 - 8/24 = 7/24, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-pizza-word",
         "numbers": [
@@ -3366,8 +3366,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 4 is 20.",
           "FRAC-7.03/s2": "You rewrote 2/5 as 8/20 and 1/4 as 5/20.",
-          "FRAC-7.03/s3": "You subtracted the tops: 8 - 5 = 3, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "3/20 is already in its simplest form."
+          "FRAC-7.03/s3": "2/5 = 8/20. 1/4 = 5/20. Then 8/20 - 5/20 = 3/20.",
+          "FRAC-7.03/s4": "8/20 - 5/20 = 3/20, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-coprime",
         "numbers": [
@@ -3415,8 +3415,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 7 and 8 is 56.",
           "FRAC-7.03/s2": "You rewrote 6/7 as 48/56 and 1/8 as 7/56.",
-          "FRAC-7.03/s3": "You subtracted the tops: 48 - 7 = 41, keeping 56 on the bottom.",
-          "FRAC-7.03/s4": "41/56 is already in its simplest form."
+          "FRAC-7.03/s3": "6/7 = 48/56. 1/8 = 7/56. Then 48/56 - 7/56 = 41/56.",
+          "FRAC-7.03/s4": "48/56 - 7/56 = 41/56, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-coprime",
         "numbers": [
@@ -3464,8 +3464,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 7 is 21.",
           "FRAC-7.03/s2": "You rewrote 1/3 as 7/21 and 2/7 as 6/21.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 6 = 1, keeping 21 on the bottom.",
-          "FRAC-7.03/s4": "1/21 is already in its simplest form."
+          "FRAC-7.03/s3": "1/3 = 7/21. 2/7 = 6/21. Then 7/21 - 6/21 = 1/21.",
+          "FRAC-7.03/s4": "7/21 - 6/21 = 1/21, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-coprime",
         "numbers": [
@@ -3515,8 +3515,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 4 is 20.",
           "FRAC-7.03/s2": "You rewrote 4/5 as 16/20 and 3/4 as 15/20.",
-          "FRAC-7.03/s3": "You subtracted the tops: 16 - 15 = 1, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "1/20 is already in its simplest form."
+          "FRAC-7.03/s3": "4/5 = 16/20. 3/4 = 15/20. Then 16/20 - 15/20 = 1/20.",
+          "FRAC-7.03/s4": "16/20 - 15/20 = 1/20, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-coprime",
         "numbers": [
@@ -3567,8 +3567,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 4 is 20.",
           "FRAC-7.03/s2": "You rewrote 5 1/5 as 104/20 and 1 3/4 as 35/20.",
-          "FRAC-7.03/s3": "You subtracted the tops: 104 - 35 = 69, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 69/20 to 3 9/20."
+          "FRAC-7.03/s3": "5 1/5 = 104/20. 1 3/4 = 35/20. Then 104/20 - 35/20 = 69/20.",
+          "FRAC-7.03/s4": "104/20 - 35/20 = 69/20, which simplifies to 3 9/20."
         },
         "templateId": "FRAC-7.03/t-std-mixed-borrow",
         "numbers": [
@@ -3620,8 +3620,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 5 is 20.",
           "FRAC-7.03/s2": "You rewrote 3/4 as 15/20 and 1/5 as 4/20.",
-          "FRAC-7.03/s3": "You subtracted the tops: 15 - 4 = 11, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "11/20 is already in its simplest form."
+          "FRAC-7.03/s3": "3/4 = 15/20. 1/5 = 4/20. Then 15/20 - 4/20 = 11/20.",
+          "FRAC-7.03/s4": "15/20 - 4/20 = 11/20, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-coprime",
         "numbers": [
@@ -3669,8 +3669,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 10 and 6 is 30.",
           "FRAC-7.03/s2": "You rewrote 3/10 as 9/30 and 1/6 as 5/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 9 - 5 = 4, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 4/30 to 2/15."
+          "FRAC-7.03/s3": "3/10 = 9/30. 1/6 = 5/30. Then 9/30 - 5/30 = 4/30.",
+          "FRAC-7.03/s4": "9/30 - 5/30 = 4/30, which simplifies to 2/15."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -3718,8 +3718,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 5 is 30.",
           "FRAC-7.03/s2": "You rewrote 5/6 as 25/30 and 4/5 as 24/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 25 - 24 = 1, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "1/30 is already in its simplest form."
+          "FRAC-7.03/s3": "5/6 = 25/30. 4/5 = 24/30. Then 25/30 - 24/30 = 1/30.",
+          "FRAC-7.03/s4": "25/30 - 24/30 = 1/30, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-coprime",
         "numbers": [
@@ -3767,8 +3767,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 12 is 12.",
           "FRAC-7.03/s2": "5/12 already had 12 on the bottom, so you rewrote only 3/4 as 9/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 9 - 5 = 4, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 4/12 to 1/3."
+          "FRAC-7.03/s3": "3/4 = 9/12. Then 9/12 - 5/12 = 4/12.",
+          "FRAC-7.03/s4": "9/12 - 5/12 = 4/12, which simplifies to 1/3."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -3817,8 +3817,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 2 is 6.",
           "FRAC-7.03/s2": "You rewrote 5 1/3 as 32/6 and 3 1/2 as 21/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 32 - 21 = 11, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 11/6 to 1 5/6."
+          "FRAC-7.03/s3": "5 1/3 = 32/6. 3 1/2 = 21/6. Then 32/6 - 21/6 = 11/6.",
+          "FRAC-7.03/s4": "32/6 - 21/6 = 11/6, which simplifies to 1 5/6."
         },
         "templateId": "FRAC-7.03/t-std-mixed-borrow",
         "numbers": [
@@ -3868,8 +3868,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 8 and 3 is 24.",
           "FRAC-7.03/s2": "You rewrote 7/8 as 21/24 and 2/3 as 16/24.",
-          "FRAC-7.03/s3": "You subtracted the tops: 21 - 16 = 5, keeping 24 on the bottom.",
-          "FRAC-7.03/s4": "5/24 is already in its simplest form."
+          "FRAC-7.03/s3": "7/8 = 21/24. 2/3 = 16/24. Then 21/24 - 16/24 = 5/24.",
+          "FRAC-7.03/s4": "21/24 - 16/24 = 5/24, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-pizza-word",
         "numbers": [
@@ -3917,8 +3917,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 8 is 24.",
           "FRAC-7.03/s2": "You rewrote 5/6 as 20/24 and 3/8 as 9/24.",
-          "FRAC-7.03/s3": "You subtracted the tops: 20 - 9 = 11, keeping 24 on the bottom.",
-          "FRAC-7.03/s4": "11/24 is already in its simplest form."
+          "FRAC-7.03/s3": "5/6 = 20/24. 3/8 = 9/24. Then 20/24 - 9/24 = 11/24.",
+          "FRAC-7.03/s4": "20/24 - 9/24 = 11/24, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -3966,8 +3966,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 7 and 8 is 56.",
           "FRAC-7.03/s2": "You rewrote 4/7 as 32/56 and 3/8 as 21/56.",
-          "FRAC-7.03/s3": "You subtracted the tops: 32 - 21 = 11, keeping 56 on the bottom.",
-          "FRAC-7.03/s4": "11/56 is already in its simplest form."
+          "FRAC-7.03/s3": "4/7 = 32/56. 3/8 = 21/56. Then 32/56 - 21/56 = 11/56.",
+          "FRAC-7.03/s4": "32/56 - 21/56 = 11/56, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-coprime",
         "numbers": [
@@ -4015,8 +4015,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 8 is 24.",
           "FRAC-7.03/s2": "You rewrote 5/6 as 20/24 and 1/8 as 3/24.",
-          "FRAC-7.03/s3": "You subtracted the tops: 20 - 3 = 17, keeping 24 on the bottom.",
-          "FRAC-7.03/s4": "17/24 is already in its simplest form."
+          "FRAC-7.03/s3": "5/6 = 20/24. 1/8 = 3/24. Then 20/24 - 3/24 = 17/24.",
+          "FRAC-7.03/s4": "20/24 - 3/24 = 17/24, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-pizza-word",
         "numbers": [
@@ -4064,8 +4064,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 12 and 9 is 36.",
           "FRAC-7.03/s2": "You rewrote 5/12 as 15/36 and 2/9 as 8/36.",
-          "FRAC-7.03/s3": "You subtracted the tops: 15 - 8 = 7, keeping 36 on the bottom.",
-          "FRAC-7.03/s4": "7/36 is already in its simplest form."
+          "FRAC-7.03/s3": "5/12 = 15/36. 2/9 = 8/36. Then 15/36 - 8/36 = 7/36.",
+          "FRAC-7.03/s4": "15/36 - 8/36 = 7/36, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -4116,8 +4116,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 2 and 5 is 10.",
           "FRAC-7.03/s2": "You rewrote 5 1/2 as 55/10 and 2 3/5 as 26/10.",
-          "FRAC-7.03/s3": "You subtracted the tops: 55 - 26 = 29, keeping 10 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 29/10 to 2 9/10."
+          "FRAC-7.03/s3": "5 1/2 = 55/10. 2 3/5 = 26/10. Then 55/10 - 26/10 = 29/10.",
+          "FRAC-7.03/s4": "55/10 - 26/10 = 29/10, which simplifies to 2 9/10."
         },
         "templateId": "FRAC-7.03/t-std-mixed-borrow",
         "numbers": [
@@ -4170,8 +4170,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 6 is 6.",
           "FRAC-7.03/s2": "5/6 already had 6 on the bottom, so you rewrote only 2 1/3 as 14/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 14 - 5 = 9, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 9/6 to 1 1/2."
+          "FRAC-7.03/s3": "2 1/3 = 14/6. Then 14/6 - 5/6 = 9/6.",
+          "FRAC-7.03/s4": "14/6 - 5/6 = 9/6, which simplifies to 1 1/2."
         },
         "templateId": "FRAC-7.03/t-std-mixed-minus-fraction",
         "numbers": [
@@ -4223,8 +4223,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 2 and 5 is 10.",
           "FRAC-7.03/s2": "You rewrote 3 1/2 as 35/10 and 1 4/5 as 18/10.",
-          "FRAC-7.03/s3": "You subtracted the tops: 35 - 18 = 17, keeping 10 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 17/10 to 1 7/10."
+          "FRAC-7.03/s3": "3 1/2 = 35/10. 1 4/5 = 18/10. Then 35/10 - 18/10 = 17/10.",
+          "FRAC-7.03/s4": "35/10 - 18/10 = 17/10, which simplifies to 1 7/10."
         },
         "templateId": "FRAC-7.03/t-std-mixed-borrow",
         "numbers": [
@@ -4277,8 +4277,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 2 is 10.",
           "FRAC-7.03/s2": "You rewrote 3 2/5 as 34/10 and 1/2 as 5/10.",
-          "FRAC-7.03/s3": "You subtracted the tops: 34 - 5 = 29, keeping 10 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 29/10 to 2 9/10."
+          "FRAC-7.03/s3": "3 2/5 = 34/10. 1/2 = 5/10. Then 34/10 - 5/10 = 29/10.",
+          "FRAC-7.03/s4": "34/10 - 5/10 = 29/10, which simplifies to 2 9/10."
         },
         "templateId": "FRAC-7.03/t-std-mixed-minus-fraction",
         "numbers": [
@@ -4329,8 +4329,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 6 is 6.",
           "FRAC-7.03/s2": "1/6 already had 6 on the bottom, so you rewrote only 2/3 as 4/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 4 - 1 = 3, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 3/6 to 1/2."
+          "FRAC-7.03/s3": "2/3 = 4/6. Then 4/6 - 1/6 = 3/6.",
+          "FRAC-7.03/s4": "4/6 - 1/6 = 3/6, which simplifies to 1/2."
         },
         "templateId": "FRAC-7.03/t-std-pizza-word",
         "numbers": [
@@ -4380,8 +4380,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 12 and 6 is 12.",
           "FRAC-7.03/s2": "11/12 already had 12 on the bottom, so you rewrote only 1/6 as 2/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 11 - 2 = 9, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 9/12 to 3/4."
+          "FRAC-7.03/s3": "1/6 = 2/12. Then 11/12 - 2/12 = 9/12.",
+          "FRAC-7.03/s4": "11/12 - 2/12 = 9/12, which simplifies to 3/4."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -4430,8 +4430,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 6 is 6.",
           "FRAC-7.03/s2": "5/6 already had 6 on the bottom, so you rewrote only 3 2/3 as 22/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 22 - 5 = 17, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 17/6 to 2 5/6."
+          "FRAC-7.03/s3": "3 2/3 = 22/6. Then 22/6 - 5/6 = 17/6.",
+          "FRAC-7.03/s4": "22/6 - 5/6 = 17/6, which simplifies to 2 5/6."
         },
         "templateId": "FRAC-7.03/t-std-mixed-minus-fraction",
         "numbers": [
@@ -4481,8 +4481,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 3 is 15.",
           "FRAC-7.03/s2": "You rewrote 2 3/5 as 39/15 and 2/3 as 10/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 39 - 10 = 29, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 29/15 to 1 14/15."
+          "FRAC-7.03/s3": "2 3/5 = 39/15. 2/3 = 10/15. Then 39/15 - 10/15 = 29/15.",
+          "FRAC-7.03/s4": "39/15 - 10/15 = 29/15, which simplifies to 1 14/15."
         },
         "templateId": "FRAC-7.03/t-std-mixed-minus-fraction",
         "numbers": [
@@ -4531,8 +4531,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 9 and 4 is 36.",
           "FRAC-7.03/s2": "You rewrote 8/9 as 32/36 and 3/4 as 27/36.",
-          "FRAC-7.03/s3": "You subtracted the tops: 32 - 27 = 5, keeping 36 on the bottom.",
-          "FRAC-7.03/s4": "5/36 is already in its simplest form."
+          "FRAC-7.03/s3": "8/9 = 32/36. 3/4 = 27/36. Then 32/36 - 27/36 = 5/36.",
+          "FRAC-7.03/s4": "32/36 - 27/36 = 5/36, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -4580,8 +4580,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 10 and 6 is 30.",
           "FRAC-7.03/s2": "You rewrote 9/10 as 27/30 and 5/6 as 25/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 27 - 25 = 2, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/30 to 1/15."
+          "FRAC-7.03/s3": "9/10 = 27/30. 5/6 = 25/30. Then 27/30 - 25/30 = 2/30.",
+          "FRAC-7.03/s4": "27/30 - 25/30 = 2/30, which simplifies to 1/15."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -4630,8 +4630,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 3 is 6.",
           "FRAC-7.03/s2": "4 1/6 already had 6 on the bottom, so you rewrote only 1/3 as 2/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 25 - 2 = 23, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 23/6 to 3 5/6."
+          "FRAC-7.03/s3": "4 1/6 = 25/6. 1/3 = 2/6. Then 25/6 - 2/6 = 23/6.",
+          "FRAC-7.03/s4": "25/6 - 2/6 = 23/6, which simplifies to 3 5/6."
         },
         "templateId": "FRAC-7.03/t-std-mixed-minus-fraction",
         "numbers": [
@@ -4680,8 +4680,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 9 and 12 is 36.",
           "FRAC-7.03/s2": "You rewrote 7/9 as 28/36 and 1/12 as 3/36.",
-          "FRAC-7.03/s3": "You subtracted the tops: 28 - 3 = 25, keeping 36 on the bottom.",
-          "FRAC-7.03/s4": "25/36 is already in its simplest form."
+          "FRAC-7.03/s3": "7/9 = 28/36. 1/12 = 3/36. Then 28/36 - 3/36 = 25/36.",
+          "FRAC-7.03/s4": "28/36 - 3/36 = 25/36, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -4729,8 +4729,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 3 is 12.",
           "FRAC-7.03/s2": "You rewrote 3/4 as 9/12 and 1/3 as 4/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 9 - 4 = 5, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "5/12 is already in its simplest form."
+          "FRAC-7.03/s3": "3/4 = 9/12. 1/3 = 4/12. Then 9/12 - 4/12 = 5/12.",
+          "FRAC-7.03/s4": "9/12 - 4/12 = 5/12, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-pizza-word",
         "numbers": [
@@ -4779,8 +4779,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 5 is 15.",
           "FRAC-7.03/s2": "You rewrote 5 2/3 as 85/15 and 1 4/5 as 27/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 85 - 27 = 58, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 58/15 to 3 13/15."
+          "FRAC-7.03/s3": "5 2/3 = 85/15. 1 4/5 = 27/15. Then 85/15 - 27/15 = 58/15.",
+          "FRAC-7.03/s4": "85/15 - 27/15 = 58/15, which simplifies to 3 13/15."
         },
         "templateId": "FRAC-7.03/t-std-mixed-borrow",
         "numbers": [
@@ -4830,8 +4830,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 8 and 6 is 24.",
           "FRAC-7.03/s2": "You rewrote 5/8 as 15/24 and 1/6 as 4/24.",
-          "FRAC-7.03/s3": "You subtracted the tops: 15 - 4 = 11, keeping 24 on the bottom.",
-          "FRAC-7.03/s4": "11/24 is already in its simplest form."
+          "FRAC-7.03/s3": "5/8 = 15/24. 1/6 = 4/24. Then 15/24 - 4/24 = 11/24.",
+          "FRAC-7.03/s4": "15/24 - 4/24 = 11/24, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -4879,8 +4879,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 12 is 12.",
           "FRAC-7.03/s2": "1/12 already had 12 on the bottom, so you rewrote only 3/4 as 9/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 9 - 1 = 8, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 8/12 to 2/3."
+          "FRAC-7.03/s3": "3/4 = 9/12. Then 9/12 - 1/12 = 8/12.",
+          "FRAC-7.03/s4": "9/12 - 1/12 = 8/12, which simplifies to 2/3."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -4931,8 +4931,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 2 and 4 is 4.",
           "FRAC-7.03/s2": "1 3/4 already had 4 on the bottom, so you rewrote only 3 1/2 as 14/4.",
-          "FRAC-7.03/s3": "You subtracted the tops: 14 - 7 = 7, keeping 4 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 7/4 to 1 3/4."
+          "FRAC-7.03/s3": "3 1/2 = 14/4. 1 3/4 = 7/4. Then 14/4 - 7/4 = 7/4.",
+          "FRAC-7.03/s4": "14/4 - 7/4 = 7/4, which simplifies to 1 3/4."
         },
         "templateId": "FRAC-7.03/t-std-mixed-borrow",
         "numbers": [
@@ -4982,8 +4982,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 8 and 6 is 24.",
           "FRAC-7.03/s2": "You rewrote 7/8 as 21/24 and 1/6 as 4/24.",
-          "FRAC-7.03/s3": "You subtracted the tops: 21 - 4 = 17, keeping 24 on the bottom.",
-          "FRAC-7.03/s4": "17/24 is already in its simplest form."
+          "FRAC-7.03/s3": "7/8 = 21/24. 1/6 = 4/24. Then 21/24 - 4/24 = 17/24.",
+          "FRAC-7.03/s4": "21/24 - 4/24 = 17/24, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-pizza-word",
         "numbers": [
@@ -5031,8 +5031,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 5 is 30.",
           "FRAC-7.03/s2": "You rewrote 5/6 as 25/30 and 1/5 as 6/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 25 - 6 = 19, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "19/30 is already in its simplest form."
+          "FRAC-7.03/s3": "5/6 = 25/30. 1/5 = 6/30. Then 25/30 - 6/30 = 19/30.",
+          "FRAC-7.03/s4": "25/30 - 6/30 = 19/30, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-pizza-word",
         "numbers": [
@@ -5080,8 +5080,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 7 is 35.",
           "FRAC-7.03/s2": "You rewrote 4/5 as 28/35 and 3/7 as 15/35.",
-          "FRAC-7.03/s3": "You subtracted the tops: 28 - 15 = 13, keeping 35 on the bottom.",
-          "FRAC-7.03/s4": "13/35 is already in its simplest form."
+          "FRAC-7.03/s3": "4/5 = 28/35. 3/7 = 15/35. Then 28/35 - 15/35 = 13/35.",
+          "FRAC-7.03/s4": "28/35 - 15/35 = 13/35, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-coprime",
         "numbers": [
@@ -5129,8 +5129,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 3 is 15.",
           "FRAC-7.03/s2": "You rewrote 4/5 as 12/15 and 2/3 as 10/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 12 - 10 = 2, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "2/15 is already in its simplest form."
+          "FRAC-7.03/s3": "4/5 = 12/15. 2/3 = 10/15. Then 12/15 - 10/15 = 2/15.",
+          "FRAC-7.03/s4": "12/15 - 10/15 = 2/15, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-pizza-word",
         "numbers": [
@@ -5178,8 +5178,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 10 and 6 is 30.",
           "FRAC-7.03/s2": "You rewrote 7/10 as 21/30 and 1/6 as 5/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 21 - 5 = 16, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 16/30 to 8/15."
+          "FRAC-7.03/s3": "7/10 = 21/30. 1/6 = 5/30. Then 21/30 - 5/30 = 16/30.",
+          "FRAC-7.03/s4": "21/30 - 5/30 = 16/30, which simplifies to 8/15."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -5227,8 +5227,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 8 and 6 is 24.",
           "FRAC-7.03/s2": "You rewrote 3/8 as 9/24 and 1/6 as 4/24.",
-          "FRAC-7.03/s3": "You subtracted the tops: 9 - 4 = 5, keeping 24 on the bottom.",
-          "FRAC-7.03/s4": "5/24 is already in its simplest form."
+          "FRAC-7.03/s3": "3/8 = 9/24. 1/6 = 4/24. Then 9/24 - 4/24 = 5/24.",
+          "FRAC-7.03/s4": "9/24 - 4/24 = 5/24, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-pizza-word",
         "numbers": [
@@ -5276,8 +5276,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 8 and 7 is 56.",
           "FRAC-7.03/s2": "You rewrote 7/8 as 49/56 and 6/7 as 48/56.",
-          "FRAC-7.03/s3": "You subtracted the tops: 49 - 48 = 1, keeping 56 on the bottom.",
-          "FRAC-7.03/s4": "1/56 is already in its simplest form."
+          "FRAC-7.03/s3": "7/8 = 49/56. 6/7 = 48/56. Then 49/56 - 48/56 = 1/56.",
+          "FRAC-7.03/s4": "49/56 - 48/56 = 1/56, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-coprime",
         "numbers": [
@@ -5325,8 +5325,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 8 and 6 is 24.",
           "FRAC-7.03/s2": "You rewrote 7/8 as 21/24 and 5/6 as 20/24.",
-          "FRAC-7.03/s3": "You subtracted the tops: 21 - 20 = 1, keeping 24 on the bottom.",
-          "FRAC-7.03/s4": "1/24 is already in its simplest form."
+          "FRAC-7.03/s3": "7/8 = 21/24. 5/6 = 20/24. Then 21/24 - 20/24 = 1/24.",
+          "FRAC-7.03/s4": "21/24 - 20/24 = 1/24, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-pizza-word",
         "numbers": [
@@ -5375,8 +5375,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 2 is 6.",
           "FRAC-7.03/s2": "4 1/6 already had 6 on the bottom, so you rewrote only 1/2 as 3/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 25 - 3 = 22, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 22/6 to 3 2/3."
+          "FRAC-7.03/s3": "4 1/6 = 25/6. 1/2 = 3/6. Then 25/6 - 3/6 = 22/6.",
+          "FRAC-7.03/s4": "25/6 - 3/6 = 22/6, which simplifies to 3 2/3."
         },
         "templateId": "FRAC-7.03/t-std-mixed-minus-fraction",
         "numbers": [
@@ -5425,8 +5425,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 7 and 4 is 28.",
           "FRAC-7.03/s2": "You rewrote 5/7 as 20/28 and 1/4 as 7/28.",
-          "FRAC-7.03/s3": "You subtracted the tops: 20 - 7 = 13, keeping 28 on the bottom.",
-          "FRAC-7.03/s4": "13/28 is already in its simplest form."
+          "FRAC-7.03/s3": "5/7 = 20/28. 1/4 = 7/28. Then 20/28 - 7/28 = 13/28.",
+          "FRAC-7.03/s4": "20/28 - 7/28 = 13/28, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-coprime",
         "numbers": [
@@ -5476,8 +5476,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 3 is 6.",
           "FRAC-7.03/s2": "5/6 already had 6 on the bottom, so you rewrote only 1/3 as 2/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 2 = 3, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 3/6 to 1/2."
+          "FRAC-7.03/s3": "1/3 = 2/6. Then 5/6 - 2/6 = 3/6.",
+          "FRAC-7.03/s4": "5/6 - 2/6 = 3/6, which simplifies to 1/2."
         },
         "templateId": "FRAC-7.03/t-std-pizza-word",
         "numbers": [
@@ -5525,8 +5525,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 6 is 12.",
           "FRAC-7.03/s2": "You rewrote 3/4 as 9/12 and 1/6 as 2/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 9 - 2 = 7, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "7/12 is already in its simplest form."
+          "FRAC-7.03/s3": "3/4 = 9/12. 1/6 = 2/12. Then 9/12 - 2/12 = 7/12.",
+          "FRAC-7.03/s4": "9/12 - 2/12 = 7/12, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -5574,8 +5574,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 9 is 18.",
           "FRAC-7.03/s2": "You rewrote 5/6 as 15/18 and 4/9 as 8/18.",
-          "FRAC-7.03/s3": "You subtracted the tops: 15 - 8 = 7, keeping 18 on the bottom.",
-          "FRAC-7.03/s4": "7/18 is already in its simplest form."
+          "FRAC-7.03/s3": "5/6 = 15/18. 4/9 = 8/18. Then 15/18 - 8/18 = 7/18.",
+          "FRAC-7.03/s4": "15/18 - 8/18 = 7/18, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -5624,8 +5624,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 2 is 6.",
           "FRAC-7.03/s2": "You rewrote 4 1/3 as 26/6 and 2 1/2 as 15/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 26 - 15 = 11, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 11/6 to 1 5/6."
+          "FRAC-7.03/s3": "4 1/3 = 26/6. 2 1/2 = 15/6. Then 26/6 - 15/6 = 11/6.",
+          "FRAC-7.03/s4": "26/6 - 15/6 = 11/6, which simplifies to 1 5/6."
         },
         "templateId": "FRAC-7.03/t-std-mixed-borrow",
         "numbers": [
@@ -5675,8 +5675,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 7 and 4 is 28.",
           "FRAC-7.03/s2": "You rewrote 3/7 as 12/28 and 1/4 as 7/28.",
-          "FRAC-7.03/s3": "You subtracted the tops: 12 - 7 = 5, keeping 28 on the bottom.",
-          "FRAC-7.03/s4": "5/28 is already in its simplest form."
+          "FRAC-7.03/s3": "3/7 = 12/28. 1/4 = 7/28. Then 12/28 - 7/28 = 5/28.",
+          "FRAC-7.03/s4": "12/28 - 7/28 = 5/28, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-coprime",
         "numbers": [
@@ -5724,8 +5724,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 5 is 15.",
           "FRAC-7.03/s2": "You rewrote 2/3 as 10/15 and 3/5 as 9/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 10 - 9 = 1, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "1/15 is already in its simplest form."
+          "FRAC-7.03/s3": "2/3 = 10/15. 3/5 = 9/15. Then 10/15 - 9/15 = 1/15.",
+          "FRAC-7.03/s4": "10/15 - 9/15 = 1/15, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-coprime",
         "numbers": [
@@ -5774,8 +5774,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 3 is 12.",
           "FRAC-7.03/s2": "You rewrote 3 1/4 as 39/12 and 1 1/3 as 16/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 39 - 16 = 23, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 23/12 to 1 11/12."
+          "FRAC-7.03/s3": "3 1/4 = 39/12. 1 1/3 = 16/12. Then 39/12 - 16/12 = 23/12.",
+          "FRAC-7.03/s4": "39/12 - 16/12 = 23/12, which simplifies to 1 11/12."
         },
         "templateId": "FRAC-7.03/t-std-mixed-borrow",
         "numbers": [
@@ -5825,8 +5825,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 5 is 30.",
           "FRAC-7.03/s2": "You rewrote 5/6 as 25/30 and 1/5 as 6/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 25 - 6 = 19, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "19/30 is already in its simplest form."
+          "FRAC-7.03/s3": "5/6 = 25/30. 1/5 = 6/30. Then 25/30 - 6/30 = 19/30.",
+          "FRAC-7.03/s4": "25/30 - 6/30 = 19/30, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-std-coprime",
         "numbers": [
@@ -5875,8 +5875,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 4 is 12.",
           "FRAC-7.03/s2": "You rewrote 4 1/6 as 50/12 and 1/4 as 3/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 50 - 3 = 47, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 47/12 to 3 11/12."
+          "FRAC-7.03/s3": "4 1/6 = 50/12. 1/4 = 3/12. Then 50/12 - 3/12 = 47/12.",
+          "FRAC-7.03/s4": "50/12 - 3/12 = 47/12, which simplifies to 3 11/12."
         },
         "templateId": "FRAC-7.03/t-std-mixed-minus-fraction",
         "numbers": [
@@ -5925,8 +5925,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 10 is 30.",
           "FRAC-7.03/s2": "You rewrote 5/6 as 25/30 and 7/10 as 21/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 25 - 21 = 4, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 4/30 to 2/15."
+          "FRAC-7.03/s3": "5/6 = 25/30. 7/10 = 21/30. Then 25/30 - 21/30 = 4/30.",
+          "FRAC-7.03/s4": "25/30 - 21/30 = 4/30, which simplifies to 2/15."
         },
         "templateId": "FRAC-7.03/t-std-lcm-needed",
         "numbers": [
@@ -5977,8 +5977,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 4 is 12.",
           "FRAC-7.03/s2": "You rewrote 4 1/3 as 52/12 and 2 3/4 as 33/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 52 - 33 = 19, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 19/12 to 1 7/12."
+          "FRAC-7.03/s3": "4 1/3 = 52/12. 2 3/4 = 33/12. Then 52/12 - 33/12 = 19/12.",
+          "FRAC-7.03/s4": "52/12 - 33/12 = 19/12, which simplifies to 1 7/12."
         },
         "templateId": "FRAC-7.03/t-exam-mixed-borrow",
         "numbers": [
@@ -6030,8 +6030,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 2 and 4 is 4.",
           "FRAC-7.03/s2": "2 3/4 already had 4 on the bottom, so you rewrote only 3 1/2 as 14/4.",
-          "FRAC-7.03/s3": "You subtracted the tops: 14 - 11 = 3, keeping 4 on the bottom.",
-          "FRAC-7.03/s4": "3/4 is already in its simplest form."
+          "FRAC-7.03/s3": "3 1/2 = 14/4. 2 3/4 = 11/4. Then 14/4 - 11/4 = 3/4.",
+          "FRAC-7.03/s4": "14/4 - 11/4 = 3/4, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-mixed-borrow",
         "numbers": [
@@ -6081,8 +6081,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 7 and 4 is 28.",
           "FRAC-7.03/s2": "You rewrote 4/7 as 16/28 and 1/4 as 7/28.",
-          "FRAC-7.03/s3": "You subtracted the tops: 16 - 7 = 9, keeping 28 on the bottom.",
-          "FRAC-7.03/s4": "9/28 is already in its simplest form."
+          "FRAC-7.03/s3": "4/7 = 16/28. 1/4 = 7/28. Then 16/28 - 7/28 = 9/28.",
+          "FRAC-7.03/s4": "16/28 - 7/28 = 9/28, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -6120,7 +6120,7 @@
       },
       {
         "id": "FRAC-7.03/f3-01.2",
-        "prompt": "(a) Answer: 9/28\n(b) Add your answer to (a) to 1/4. Type the total.",
+        "prompt": "(a) Work out 4/7 minus 1/4. Give your answer in its simplest form.\nAnswer: 9/28\n(b) Add your answer to (a) to 1/4. Type the total.",
         "context": null,
         "answer": "4/7",
         "accepted": [
@@ -6130,8 +6130,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 28 and 4 is 28.",
           "FRAC-7.03/s2": "You rewrote both over 28ths: 9/28 and 7/28.",
-          "FRAC-7.03/s3": "You added the tops: 9 + 7 = 16, keeping 28 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 16/28 to 4/7 — back to the amount you started with."
+          "FRAC-7.03/s3": "1/4 = 7/28. Then 9/28 + 7/28 = 16/28.",
+          "FRAC-7.03/s4": "9/28 + 7/28 = 16/28, which is 4/7: the amount you started with."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -6172,8 +6172,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 3 is 12.",
           "FRAC-7.03/s2": "You rewrote 3 1/4 as 39/12 and 1 2/3 as 20/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 39 - 20 = 19, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 19/12 to 1 7/12."
+          "FRAC-7.03/s3": "3 1/4 = 39/12. 1 2/3 = 20/12. Then 39/12 - 20/12 = 19/12.",
+          "FRAC-7.03/s4": "39/12 - 20/12 = 19/12, which simplifies to 1 7/12."
         },
         "templateId": "FRAC-7.03/t-exam-mixed-borrow",
         "numbers": [
@@ -6223,8 +6223,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 6 is 30.",
           "FRAC-7.03/s2": "You rewrote 3/5 as 18/30 and 1/6 as 5/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 18 - 5 = 13, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "13/30 is already in its simplest form."
+          "FRAC-7.03/s3": "3/5 = 18/30. 1/6 = 5/30. Then 18/30 - 5/30 = 13/30.",
+          "FRAC-7.03/s4": "18/30 - 5/30 = 13/30, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -6262,7 +6262,7 @@
       },
       {
         "id": "FRAC-7.03/f5-01.2",
-        "prompt": "Imagine a rover's battery is 3/5 full and a climb uses 1/6 of the battery.\n(a) Answer: 13/30\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 3/5 full and a climb uses 1/6 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 13/30\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
         "context": "rover-drive-3/5-1/6",
         "answer": "1/10",
         "accepted": [
@@ -6274,8 +6274,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 30 and 3 is 30.",
           "FRAC-7.03/s2": "13/30 already had 30 on the bottom, so you rewrote only 1/3 as 10/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 13 - 10 = 3, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 3/30 to 1/10."
+          "FRAC-7.03/s3": "1/3 = 10/30. Then 13/30 - 10/30 = 3/30.",
+          "FRAC-7.03/s4": "13/30 - 10/30 = 3/30, which simplifies to 1/10."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -6327,8 +6327,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 6 is 30.",
           "FRAC-7.03/s2": "You rewrote 4/5 as 24/30 and 1/6 as 5/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 24 - 5 = 19, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "19/30 is already in its simplest form."
+          "FRAC-7.03/s3": "4/5 = 24/30. 1/6 = 5/30. Then 24/30 - 5/30 = 19/30.",
+          "FRAC-7.03/s4": "24/30 - 5/30 = 19/30, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -6366,7 +6366,7 @@
       },
       {
         "id": "FRAC-7.03/f7-01.2",
-        "prompt": "Imagine a rover's battery is 4/5 full and a climb uses 1/6 of the battery.\n(a) Answer: 19/30\n(b) The rover then uses another 1/4 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 4/5 full and a climb uses 1/6 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 19/30\n(b) The rover then uses another 1/4 of the battery. How much is left now?",
         "context": "rover-drive-4/5-1/6",
         "answer": "23/60",
         "accepted": [
@@ -6376,8 +6376,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 30 and 4 is 60.",
           "FRAC-7.03/s2": "You rewrote 19/30 as 38/60 and 1/4 as 15/60.",
-          "FRAC-7.03/s3": "You subtracted the tops: 38 - 15 = 23, keeping 60 on the bottom.",
-          "FRAC-7.03/s4": "23/60 is already in its simplest form."
+          "FRAC-7.03/s3": "19/30 = 38/60. 1/4 = 15/60. Then 38/60 - 15/60 = 23/60.",
+          "FRAC-7.03/s4": "38/60 - 15/60 = 23/60, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -6431,8 +6431,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 5 is 20.",
           "FRAC-7.03/s2": "You rewrote 3/4 as 15/20 and 1/5 as 4/20.",
-          "FRAC-7.03/s3": "You subtracted the tops: 15 - 4 = 11, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "11/20 is already in its simplest form."
+          "FRAC-7.03/s3": "3/4 = 15/20. 1/5 = 4/20. Then 15/20 - 4/20 = 11/20.",
+          "FRAC-7.03/s4": "15/20 - 4/20 = 11/20, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -6470,7 +6470,7 @@
       },
       {
         "id": "FRAC-7.03/f8-01.2",
-        "prompt": "Imagine a rover's battery is 3/4 full and a climb uses 1/5 of the battery.\n(a) Answer: 11/20\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 3/4 full and a climb uses 1/5 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 11/20\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
         "context": "rover-drive-3/4-1/5",
         "answer": "13/60",
         "accepted": [
@@ -6480,8 +6480,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 20 and 3 is 60.",
           "FRAC-7.03/s2": "You rewrote 11/20 as 33/60 and 1/3 as 20/60.",
-          "FRAC-7.03/s3": "You subtracted the tops: 33 - 20 = 13, keeping 60 on the bottom.",
-          "FRAC-7.03/s4": "13/60 is already in its simplest form."
+          "FRAC-7.03/s3": "11/20 = 33/60. 1/3 = 20/60. Then 33/60 - 20/60 = 13/60.",
+          "FRAC-7.03/s4": "33/60 - 20/60 = 13/60, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -6533,8 +6533,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 5 is 15.",
           "FRAC-7.03/s2": "You rewrote 2/3 as 10/15 and 1/5 as 3/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 10 - 3 = 7, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "7/15 is already in its simplest form."
+          "FRAC-7.03/s3": "2/3 = 10/15. 1/5 = 3/15. Then 10/15 - 3/15 = 7/15.",
+          "FRAC-7.03/s4": "10/15 - 3/15 = 7/15, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -6572,7 +6572,7 @@
       },
       {
         "id": "FRAC-7.03/f9-01.2",
-        "prompt": "Imagine a rover's battery is 2/3 full and a climb uses 1/5 of the battery.\n(a) Answer: 7/15\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 2/3 full and a climb uses 1/5 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 7/15\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
         "context": "rover-drive-2/3-1/5",
         "answer": "2/15",
         "accepted": [
@@ -6582,8 +6582,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 15 and 3 is 15.",
           "FRAC-7.03/s2": "7/15 already had 15 on the bottom, so you rewrote only 1/3 as 5/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 5 = 2, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "2/15 is already in its simplest form."
+          "FRAC-7.03/s3": "1/3 = 5/15. Then 7/15 - 5/15 = 2/15.",
+          "FRAC-7.03/s4": "7/15 - 5/15 = 2/15, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -6636,8 +6636,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 2 is 6.",
           "FRAC-7.03/s2": "You rewrote 5 1/3 as 32/6 and 1 1/2 as 9/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 32 - 9 = 23, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 23/6 to 3 5/6."
+          "FRAC-7.03/s3": "5 1/3 = 32/6. 1 1/2 = 9/6. Then 32/6 - 9/6 = 23/6.",
+          "FRAC-7.03/s4": "32/6 - 9/6 = 23/6, which simplifies to 3 5/6."
         },
         "templateId": "FRAC-7.03/t-exam-mixed-borrow",
         "numbers": [
@@ -6677,7 +6677,7 @@
       },
       {
         "id": "FRAC-7.03/f11-01.2",
-        "prompt": "Imagine a rover's battery is 4/5 full and a climb uses 1/3 of the battery.\n(a) Answer: 7/15\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 4/5 full and a climb uses 1/3 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 7/15\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
         "context": "rover-drive-4/5-1/3",
         "answer": "2/15",
         "accepted": [
@@ -6687,8 +6687,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 15 and 3 is 15.",
           "FRAC-7.03/s2": "7/15 already had 15 on the bottom, so you rewrote only 1/3 as 5/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 5 = 2, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "2/15 is already in its simplest form."
+          "FRAC-7.03/s3": "1/3 = 5/15. Then 7/15 - 5/15 = 2/15.",
+          "FRAC-7.03/s4": "7/15 - 5/15 = 2/15, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -6743,8 +6743,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 2 is 4.",
           "FRAC-7.03/s2": "3 1/4 already had 4 on the bottom, so you rewrote only 1 1/2 as 6/4.",
-          "FRAC-7.03/s3": "You subtracted the tops: 13 - 6 = 7, keeping 4 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 7/4 to 1 3/4."
+          "FRAC-7.03/s3": "3 1/4 = 13/4. 1 1/2 = 6/4. Then 13/4 - 6/4 = 7/4.",
+          "FRAC-7.03/s4": "13/4 - 6/4 = 7/4, which simplifies to 1 3/4."
         },
         "templateId": "FRAC-7.03/t-exam-mixed-borrow",
         "numbers": [
@@ -6795,8 +6795,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 2 is 6.",
           "FRAC-7.03/s2": "You rewrote 5 1/3 as 32/6 and 2 1/2 as 15/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 32 - 15 = 17, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 17/6 to 2 5/6."
+          "FRAC-7.03/s3": "5 1/3 = 32/6. 2 1/2 = 15/6. Then 32/6 - 15/6 = 17/6.",
+          "FRAC-7.03/s4": "32/6 - 15/6 = 17/6, which simplifies to 2 5/6."
         },
         "templateId": "FRAC-7.03/t-exam-mixed-borrow",
         "numbers": [
@@ -6848,8 +6848,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 4 is 20.",
           "FRAC-7.03/s2": "You rewrote 4/5 as 16/20 and 1/4 as 5/20.",
-          "FRAC-7.03/s3": "You subtracted the tops: 16 - 5 = 11, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "11/20 is already in its simplest form."
+          "FRAC-7.03/s3": "4/5 = 16/20. 1/4 = 5/20. Then 16/20 - 5/20 = 11/20.",
+          "FRAC-7.03/s4": "16/20 - 5/20 = 11/20, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -6887,7 +6887,7 @@
       },
       {
         "id": "FRAC-7.03/f14-01.2",
-        "prompt": "Imagine a rover's battery is 4/5 full and a climb uses 1/4 of the battery.\n(a) Answer: 11/20\n(b) The rover then uses another 1/4 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 4/5 full and a climb uses 1/4 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 11/20\n(b) The rover then uses another 1/4 of the battery. How much is left now?",
         "context": "rover-drive-4/5-1/4",
         "answer": "3/10",
         "accepted": [
@@ -6899,8 +6899,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 20 and 4 is 20.",
           "FRAC-7.03/s2": "11/20 already had 20 on the bottom, so you rewrote only 1/4 as 5/20.",
-          "FRAC-7.03/s3": "You subtracted the tops: 11 - 5 = 6, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 6/20 to 3/10."
+          "FRAC-7.03/s3": "1/4 = 5/20. Then 11/20 - 5/20 = 6/20.",
+          "FRAC-7.03/s4": "11/20 - 5/20 = 6/20, which simplifies to 3/10."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -6954,8 +6954,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 5 is 20.",
           "FRAC-7.03/s2": "You rewrote 3/4 as 15/20 and 1/5 as 4/20.",
-          "FRAC-7.03/s3": "You subtracted the tops: 15 - 4 = 11, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "11/20 is already in its simplest form."
+          "FRAC-7.03/s3": "3/4 = 15/20. 1/5 = 4/20. Then 15/20 - 4/20 = 11/20.",
+          "FRAC-7.03/s4": "15/20 - 4/20 = 11/20, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -6993,7 +6993,7 @@
       },
       {
         "id": "FRAC-7.03/f15-01.2",
-        "prompt": "(a) Answer: 11/20\n(b) Add your answer to (a) to 1/5. Type the total.",
+        "prompt": "(a) Work out 3/4 minus 1/5. Give your answer in its simplest form.\nAnswer: 11/20\n(b) Add your answer to (a) to 1/5. Type the total.",
         "context": null,
         "answer": "3/4",
         "accepted": [
@@ -7005,8 +7005,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 20 and 5 is 20.",
           "FRAC-7.03/s2": "You rewrote both over 20ths: 11/20 and 4/20.",
-          "FRAC-7.03/s3": "You added the tops: 11 + 4 = 15, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 15/20 to 3/4 — back to the amount you started with."
+          "FRAC-7.03/s3": "1/5 = 4/20. Then 11/20 + 4/20 = 15/20.",
+          "FRAC-7.03/s4": "11/20 + 4/20 = 15/20, which is 3/4: the amount you started with."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -7048,8 +7048,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 2 is 4.",
           "FRAC-7.03/s2": "4 1/4 already had 4 on the bottom, so you rewrote only 3 1/2 as 14/4.",
-          "FRAC-7.03/s3": "You subtracted the tops: 17 - 14 = 3, keeping 4 on the bottom.",
-          "FRAC-7.03/s4": "3/4 is already in its simplest form."
+          "FRAC-7.03/s3": "4 1/4 = 17/4. 3 1/2 = 14/4. Then 17/4 - 14/4 = 3/4.",
+          "FRAC-7.03/s4": "17/4 - 14/4 = 3/4, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-mixed-borrow",
         "numbers": [
@@ -7100,8 +7100,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 3 is 12.",
           "FRAC-7.03/s2": "You rewrote 4 1/4 as 51/12 and 1 1/3 as 16/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 51 - 16 = 35, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 35/12 to 2 11/12."
+          "FRAC-7.03/s3": "4 1/4 = 51/12. 1 1/3 = 16/12. Then 51/12 - 16/12 = 35/12.",
+          "FRAC-7.03/s4": "51/12 - 16/12 = 35/12, which simplifies to 2 11/12."
         },
         "templateId": "FRAC-7.03/t-exam-mixed-borrow",
         "numbers": [
@@ -7152,8 +7152,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 2 is 6.",
           "FRAC-7.03/s2": "You rewrote 3 1/3 as 20/6 and 1 1/2 as 9/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 20 - 9 = 11, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 11/6 to 1 5/6."
+          "FRAC-7.03/s3": "3 1/3 = 20/6. 1 1/2 = 9/6. Then 20/6 - 9/6 = 11/6.",
+          "FRAC-7.03/s4": "20/6 - 9/6 = 11/6, which simplifies to 1 5/6."
         },
         "templateId": "FRAC-7.03/t-exam-mixed-borrow",
         "numbers": [
@@ -7204,8 +7204,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 2 and 3 is 6.",
           "FRAC-7.03/s2": "You rewrote 5 1/2 as 33/6 and 3 2/3 as 22/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 33 - 22 = 11, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 11/6 to 1 5/6."
+          "FRAC-7.03/s3": "5 1/2 = 33/6. 3 2/3 = 22/6. Then 33/6 - 22/6 = 11/6.",
+          "FRAC-7.03/s4": "33/6 - 22/6 = 11/6, which simplifies to 1 5/6."
         },
         "templateId": "FRAC-7.03/t-exam-mixed-borrow",
         "numbers": [
@@ -7245,7 +7245,7 @@
       },
       {
         "id": "FRAC-7.03/f22-01.2",
-        "prompt": "(a) Answer: 7/20\n(b) Add your answer to (a) to 1/4. Type the total.",
+        "prompt": "(a) Work out 3/5 minus 1/4. Give your answer in its simplest form.\nAnswer: 7/20\n(b) Add your answer to (a) to 1/4. Type the total.",
         "context": null,
         "answer": "3/5",
         "accepted": [
@@ -7257,8 +7257,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 20 and 4 is 20.",
           "FRAC-7.03/s2": "You rewrote both over 20ths: 7/20 and 5/20.",
-          "FRAC-7.03/s3": "You added the tops: 7 + 5 = 12, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 12/20 to 3/5 — back to the amount you started with."
+          "FRAC-7.03/s3": "1/4 = 5/20. Then 7/20 + 5/20 = 12/20.",
+          "FRAC-7.03/s4": "7/20 + 5/20 = 12/20, which is 3/5: the amount you started with."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -7300,8 +7300,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 5 is 20.",
           "FRAC-7.03/s2": "You rewrote 3/4 as 15/20 and 2/5 as 8/20.",
-          "FRAC-7.03/s3": "You subtracted the tops: 15 - 8 = 7, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "7/20 is already in its simplest form."
+          "FRAC-7.03/s3": "3/4 = 15/20. 2/5 = 8/20. Then 15/20 - 8/20 = 7/20.",
+          "FRAC-7.03/s4": "15/20 - 8/20 = 7/20, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -7339,7 +7339,7 @@
       },
       {
         "id": "FRAC-7.03/f24-01.2",
-        "prompt": "(a) Answer: 7/20\n(b) Add your answer to (a) to 2/5. Type the total.",
+        "prompt": "(a) Work out 3/4 minus 2/5. Give your answer in its simplest form.\nAnswer: 7/20\n(b) Add your answer to (a) to 2/5. Type the total.",
         "context": null,
         "answer": "3/4",
         "accepted": [
@@ -7351,8 +7351,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 20 and 5 is 20.",
           "FRAC-7.03/s2": "You rewrote both over 20ths: 7/20 and 8/20.",
-          "FRAC-7.03/s3": "You added the tops: 7 + 8 = 15, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 15/20 to 3/4 — back to the amount you started with."
+          "FRAC-7.03/s3": "2/5 = 8/20. Then 7/20 + 8/20 = 15/20.",
+          "FRAC-7.03/s4": "7/20 + 8/20 = 15/20, which is 3/4: the amount you started with."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -7392,8 +7392,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 3 is 12.",
           "FRAC-7.03/s2": "You rewrote 3/4 as 9/12 and 1/3 as 4/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 9 - 4 = 5, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "5/12 is already in its simplest form."
+          "FRAC-7.03/s3": "3/4 = 9/12. 1/3 = 4/12. Then 9/12 - 4/12 = 5/12.",
+          "FRAC-7.03/s4": "9/12 - 4/12 = 5/12, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -7431,7 +7431,7 @@
       },
       {
         "id": "FRAC-7.03/f25-01.2",
-        "prompt": "Imagine a rover's battery is 3/4 full and a climb uses 1/3 of the battery.\n(a) Answer: 5/12\n(b) The rover then uses another 1/4 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 3/4 full and a climb uses 1/3 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 5/12\n(b) The rover then uses another 1/4 of the battery. How much is left now?",
         "context": "rover-drive-3/4-1/3",
         "answer": "1/6",
         "accepted": [
@@ -7441,8 +7441,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 12 and 4 is 12.",
           "FRAC-7.03/s2": "5/12 already had 12 on the bottom, so you rewrote only 1/4 as 3/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 3 = 2, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/12 to 1/6."
+          "FRAC-7.03/s3": "1/4 = 3/12. Then 5/12 - 3/12 = 2/12.",
+          "FRAC-7.03/s4": "5/12 - 3/12 = 2/12, which simplifies to 1/6."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -7484,7 +7484,7 @@
       },
       {
         "id": "FRAC-7.03/f26-01.2",
-        "prompt": "Imagine a rover's battery is 2/3 full and a climb uses 1/5 of the battery.\n(a) Answer: 7/15\n(b) The rover then uses another 1/6 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 2/3 full and a climb uses 1/5 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 7/15\n(b) The rover then uses another 1/6 of the battery. How much is left now?",
         "context": "rover-drive-2/3-1/5",
         "answer": "3/10",
         "accepted": [
@@ -7496,8 +7496,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 15 and 6 is 30.",
           "FRAC-7.03/s2": "You rewrote 7/15 as 14/30 and 1/6 as 5/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 14 - 5 = 9, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 9/30 to 3/10."
+          "FRAC-7.03/s3": "7/15 = 14/30. 1/6 = 5/30. Then 14/30 - 5/30 = 9/30.",
+          "FRAC-7.03/s4": "14/30 - 5/30 = 9/30, which simplifies to 3/10."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -7549,8 +7549,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 7 and 8 is 56.",
           "FRAC-7.03/s2": "You rewrote 2/7 as 16/56 and 1/8 as 7/56.",
-          "FRAC-7.03/s3": "You subtracted the tops: 16 - 7 = 9, keeping 56 on the bottom.",
-          "FRAC-7.03/s4": "9/56 is already in its simplest form."
+          "FRAC-7.03/s3": "2/7 = 16/56. 1/8 = 7/56. Then 16/56 - 7/56 = 9/56.",
+          "FRAC-7.03/s4": "16/56 - 7/56 = 9/56, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -7588,7 +7588,7 @@
       },
       {
         "id": "FRAC-7.03/f27-01.2",
-        "prompt": "(a) Answer: 9/56\n(b) Add your answer to (a) to 1/8. Type the total.",
+        "prompt": "(a) Work out 2/7 minus 1/8. Give your answer in its simplest form.\nAnswer: 9/56\n(b) Add your answer to (a) to 1/8. Type the total.",
         "context": null,
         "answer": "2/7",
         "accepted": [
@@ -7598,8 +7598,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 56 and 8 is 56.",
           "FRAC-7.03/s2": "You rewrote both over 56ths: 9/56 and 7/56.",
-          "FRAC-7.03/s3": "You added the tops: 9 + 7 = 16, keeping 56 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 16/56 to 2/7 — back to the amount you started with."
+          "FRAC-7.03/s3": "1/8 = 7/56. Then 9/56 + 7/56 = 16/56.",
+          "FRAC-7.03/s4": "9/56 + 7/56 = 16/56, which is 2/7: the amount you started with."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -7639,8 +7639,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 8 is 24.",
           "FRAC-7.03/s2": "You rewrote 1/3 as 8/24 and 1/8 as 3/24.",
-          "FRAC-7.03/s3": "You subtracted the tops: 8 - 3 = 5, keeping 24 on the bottom.",
-          "FRAC-7.03/s4": "5/24 is already in its simplest form."
+          "FRAC-7.03/s3": "1/3 = 8/24. 1/8 = 3/24. Then 8/24 - 3/24 = 5/24.",
+          "FRAC-7.03/s4": "8/24 - 3/24 = 5/24, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -7670,7 +7670,7 @@
       },
       {
         "id": "FRAC-7.03/f28-01.2",
-        "prompt": "(a) Answer: 5/24\n(b) Add your answer to (a) to 1/8. Type the total.",
+        "prompt": "(a) Work out 1/3 minus 1/8. Give your answer in its simplest form.\nAnswer: 5/24\n(b) Add your answer to (a) to 1/8. Type the total.",
         "context": null,
         "answer": "1/3",
         "accepted": [
@@ -7680,8 +7680,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 24 and 8 is 24.",
           "FRAC-7.03/s2": "You rewrote both over 24ths: 5/24 and 3/24.",
-          "FRAC-7.03/s3": "You added the tops: 5 + 3 = 8, keeping 24 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 8/24 to 1/3 — back to the amount you started with."
+          "FRAC-7.03/s3": "1/8 = 3/24. Then 5/24 + 3/24 = 8/24.",
+          "FRAC-7.03/s4": "5/24 + 3/24 = 8/24, which is 1/3: the amount you started with."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -7711,7 +7711,7 @@
       },
       {
         "id": "FRAC-7.03/f29-01.2",
-        "prompt": "Imagine a rover's battery is 3/5 full and a climb uses 1/6 of the battery.\n(a) Answer: 13/30\n(b) The rover then uses another 1/6 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 3/5 full and a climb uses 1/6 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 13/30\n(b) The rover then uses another 1/6 of the battery. How much is left now?",
         "context": "rover-drive-3/5-1/6",
         "answer": "4/15",
         "accepted": [
@@ -7721,8 +7721,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 30 and 6 is 30.",
           "FRAC-7.03/s2": "13/30 already had 30 on the bottom, so you rewrote only 1/6 as 5/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 13 - 5 = 8, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 8/30 to 4/15."
+          "FRAC-7.03/s3": "1/6 = 5/30. Then 13/30 - 5/30 = 8/30.",
+          "FRAC-7.03/s4": "13/30 - 5/30 = 8/30, which simplifies to 4/15."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -7774,8 +7774,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 5 is 15.",
           "FRAC-7.03/s2": "You rewrote 2/3 as 10/15 and 3/5 as 9/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 10 - 9 = 1, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "1/15 is already in its simplest form."
+          "FRAC-7.03/s3": "2/3 = 10/15. 3/5 = 9/15. Then 10/15 - 9/15 = 1/15.",
+          "FRAC-7.03/s4": "10/15 - 9/15 = 1/15, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -7813,7 +7813,7 @@
       },
       {
         "id": "FRAC-7.03/f30-01.2",
-        "prompt": "(a) Answer: 1/15\n(b) Add your answer to (a) to 3/5. Type the total.",
+        "prompt": "(a) Work out 2/3 minus 3/5. Give your answer in its simplest form.\nAnswer: 1/15\n(b) Add your answer to (a) to 3/5. Type the total.",
         "context": null,
         "answer": "2/3",
         "accepted": [
@@ -7823,8 +7823,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 15 and 5 is 15.",
           "FRAC-7.03/s2": "You rewrote both over 15ths: 1/15 and 9/15.",
-          "FRAC-7.03/s3": "You added the tops: 1 + 9 = 10, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 10/15 to 2/3 — back to the amount you started with."
+          "FRAC-7.03/s3": "3/5 = 9/15. Then 1/15 + 9/15 = 10/15.",
+          "FRAC-7.03/s4": "1/15 + 9/15 = 10/15, which is 2/3: the amount you started with."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -7864,8 +7864,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 4 is 12.",
           "FRAC-7.03/s2": "You rewrote 2/3 as 8/12 and 1/4 as 3/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 8 - 3 = 5, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "5/12 is already in its simplest form."
+          "FRAC-7.03/s3": "2/3 = 8/12. 1/4 = 3/12. Then 8/12 - 3/12 = 5/12.",
+          "FRAC-7.03/s4": "8/12 - 3/12 = 5/12, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -7903,7 +7903,7 @@
       },
       {
         "id": "FRAC-7.03/f31-01.2",
-        "prompt": "Imagine a rover's battery is 2/3 full and a climb uses 1/4 of the battery.\n(a) Answer: 5/12\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 2/3 full and a climb uses 1/4 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 5/12\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
         "context": "rover-drive-2/3-1/4",
         "answer": "1/12",
         "accepted": [
@@ -7913,8 +7913,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 12 and 3 is 12.",
           "FRAC-7.03/s2": "5/12 already had 12 on the bottom, so you rewrote only 1/3 as 4/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 4 = 1, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "1/12 is already in its simplest form."
+          "FRAC-7.03/s3": "1/3 = 4/12. Then 5/12 - 4/12 = 1/12.",
+          "FRAC-7.03/s4": "5/12 - 4/12 = 1/12, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -7968,8 +7968,8 @@
         "whys": {
           "FRAC-7.03/s1": "Both bottoms are already 5, so the pieces are the same size.",
           "FRAC-7.03/s2": "The bottoms already match, so both tops stay as they are: 3/5 and 1/5.",
-          "FRAC-7.03/s3": "You subtracted the tops: 3 - 1 = 2, keeping 5 on the bottom.",
-          "FRAC-7.03/s4": "2/5 is already in its simplest form."
+          "FRAC-7.03/s3": "Then 3/5 - 1/5 = 2/5.",
+          "FRAC-7.03/s4": "3/5 - 1/5 = 2/5, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -7999,7 +7999,7 @@
       },
       {
         "id": "FRAC-7.03/f32-01.2",
-        "prompt": "Imagine a rover's battery is 3/5 full and a climb uses 1/5 of the battery.\n(a) Answer: 2/5\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 3/5 full and a climb uses 1/5 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 2/5\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
         "context": "rover-drive-3/5-1/5",
         "answer": "1/15",
         "accepted": [
@@ -8009,8 +8009,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 3 is 15.",
           "FRAC-7.03/s2": "You rewrote 2/5 as 6/15 and 1/3 as 5/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 6 - 5 = 1, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "1/15 is already in its simplest form."
+          "FRAC-7.03/s3": "2/5 = 6/15. 1/3 = 5/15. Then 6/15 - 5/15 = 1/15.",
+          "FRAC-7.03/s4": "6/15 - 5/15 = 1/15, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -8062,8 +8062,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 7 is 35.",
           "FRAC-7.03/s2": "You rewrote 4/5 as 28/35 and 3/7 as 15/35.",
-          "FRAC-7.03/s3": "You subtracted the tops: 28 - 15 = 13, keeping 35 on the bottom.",
-          "FRAC-7.03/s4": "13/35 is already in its simplest form."
+          "FRAC-7.03/s3": "4/5 = 28/35. 3/7 = 15/35. Then 28/35 - 15/35 = 13/35.",
+          "FRAC-7.03/s4": "28/35 - 15/35 = 13/35, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -8101,7 +8101,7 @@
       },
       {
         "id": "FRAC-7.03/f33-01.2",
-        "prompt": "(a) Answer: 13/35\n(b) Add your answer to (a) to 3/7. Type the total.",
+        "prompt": "(a) Work out 4/5 minus 3/7. Give your answer in its simplest form.\nAnswer: 13/35\n(b) Add your answer to (a) to 3/7. Type the total.",
         "context": null,
         "answer": "4/5",
         "accepted": [
@@ -8113,8 +8113,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 35 and 7 is 35.",
           "FRAC-7.03/s2": "You rewrote both over 35ths: 13/35 and 15/35.",
-          "FRAC-7.03/s3": "You added the tops: 13 + 15 = 28, keeping 35 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 28/35 to 4/5 — back to the amount you started with."
+          "FRAC-7.03/s3": "3/7 = 15/35. Then 13/35 + 15/35 = 28/35.",
+          "FRAC-7.03/s4": "13/35 + 15/35 = 28/35, which is 4/5: the amount you started with."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -8144,7 +8144,7 @@
       },
       {
         "id": "FRAC-7.03/f34-01.2",
-        "prompt": "Imagine a rover's battery is 3/5 full and a climb uses 1/4 of the battery.\n(a) Answer: 7/20\n(b) The rover then uses another 1/4 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 3/5 full and a climb uses 1/4 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 7/20\n(b) The rover then uses another 1/4 of the battery. How much is left now?",
         "context": "rover-drive-3/5-1/4",
         "answer": "1/10",
         "accepted": [
@@ -8156,8 +8156,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 20 and 4 is 20.",
           "FRAC-7.03/s2": "7/20 already had 20 on the bottom, so you rewrote only 1/4 as 5/20.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 5 = 2, keeping 20 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/20 to 1/10."
+          "FRAC-7.03/s3": "1/4 = 5/20. Then 7/20 - 5/20 = 2/20.",
+          "FRAC-7.03/s4": "7/20 - 5/20 = 2/20, which simplifies to 1/10."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -8209,8 +8209,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 8 and 3 is 24.",
           "FRAC-7.03/s2": "You rewrote 7/8 as 21/24 and 1/3 as 8/24.",
-          "FRAC-7.03/s3": "You subtracted the tops: 21 - 8 = 13, keeping 24 on the bottom.",
-          "FRAC-7.03/s4": "13/24 is already in its simplest form."
+          "FRAC-7.03/s3": "7/8 = 21/24. 1/3 = 8/24. Then 21/24 - 8/24 = 13/24.",
+          "FRAC-7.03/s4": "21/24 - 8/24 = 13/24, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -8248,7 +8248,7 @@
       },
       {
         "id": "FRAC-7.03/f35-01.2",
-        "prompt": "(a) Answer: 13/24\n(b) Add your answer to (a) to 1/3. Type the total.",
+        "prompt": "(a) Work out 7/8 minus 1/3. Give your answer in its simplest form.\nAnswer: 13/24\n(b) Add your answer to (a) to 1/3. Type the total.",
         "context": null,
         "answer": "7/8",
         "accepted": [
@@ -8260,8 +8260,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 24 and 3 is 24.",
           "FRAC-7.03/s2": "You rewrote both over 24ths: 13/24 and 8/24.",
-          "FRAC-7.03/s3": "You added the tops: 13 + 8 = 21, keeping 24 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 21/24 to 7/8 — back to the amount you started with."
+          "FRAC-7.03/s3": "1/3 = 8/24. Then 13/24 + 8/24 = 21/24.",
+          "FRAC-7.03/s4": "13/24 + 8/24 = 21/24, which is 7/8: the amount you started with."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -8301,8 +8301,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 5 and 3 is 15.",
           "FRAC-7.03/s2": "You rewrote 2/5 as 6/15 and 1/3 as 5/15.",
-          "FRAC-7.03/s3": "You subtracted the tops: 6 - 5 = 1, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "1/15 is already in its simplest form."
+          "FRAC-7.03/s3": "2/5 = 6/15. 1/3 = 5/15. Then 6/15 - 5/15 = 1/15.",
+          "FRAC-7.03/s4": "6/15 - 5/15 = 1/15, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -8340,7 +8340,7 @@
       },
       {
         "id": "FRAC-7.03/f36-01.2",
-        "prompt": "(a) Answer: 1/15\n(b) Add your answer to (a) to 1/3. Type the total.",
+        "prompt": "(a) Work out 2/5 minus 1/3. Give your answer in its simplest form.\nAnswer: 1/15\n(b) Add your answer to (a) to 1/3. Type the total.",
         "context": null,
         "answer": "2/5",
         "accepted": [
@@ -8352,8 +8352,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 15 and 3 is 15.",
           "FRAC-7.03/s2": "You rewrote both over 15ths: 1/15 and 5/15.",
-          "FRAC-7.03/s3": "You added the tops: 1 + 5 = 6, keeping 15 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 6/15 to 2/5 — back to the amount you started with."
+          "FRAC-7.03/s3": "1/3 = 5/15. Then 1/15 + 5/15 = 6/15.",
+          "FRAC-7.03/s4": "1/15 + 5/15 = 6/15, which is 2/5: the amount you started with."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -8394,8 +8394,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 4 and 3 is 12.",
           "FRAC-7.03/s2": "You rewrote 4 1/4 as 51/12 and 2 2/3 as 32/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 51 - 32 = 19, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 19/12 to 1 7/12."
+          "FRAC-7.03/s3": "4 1/4 = 51/12. 2 2/3 = 32/12. Then 51/12 - 32/12 = 19/12.",
+          "FRAC-7.03/s4": "51/12 - 32/12 = 19/12, which simplifies to 1 7/12."
         },
         "templateId": "FRAC-7.03/t-exam-mixed-borrow",
         "numbers": [
@@ -8435,7 +8435,7 @@
       },
       {
         "id": "FRAC-7.03/f38-01.2",
-        "prompt": "Imagine a rover's battery is 3/4 full and a climb uses 1/3 of the battery.\n(a) Answer: 5/12\n(b) The rover then uses another 1/6 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 3/4 full and a climb uses 1/3 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 5/12\n(b) The rover then uses another 1/6 of the battery. How much is left now?",
         "context": "rover-drive-3/4-1/3",
         "answer": "1/4",
         "accepted": [
@@ -8447,8 +8447,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 12 and 6 is 12.",
           "FRAC-7.03/s2": "5/12 already had 12 on the bottom, so you rewrote only 1/6 as 2/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 2 = 3, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 3/12 to 1/4."
+          "FRAC-7.03/s3": "1/6 = 2/12. Then 5/12 - 2/12 = 3/12.",
+          "FRAC-7.03/s4": "5/12 - 2/12 = 3/12, which simplifies to 1/4."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -8490,7 +8490,7 @@
       },
       {
         "id": "FRAC-7.03/f40-01.2",
-        "prompt": "Imagine a rover's battery is 4/5 full and a climb uses 1/6 of the battery.\n(a) Answer: 19/30\n(b) The rover then uses another 1/6 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 4/5 full and a climb uses 1/6 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 19/30\n(b) The rover then uses another 1/6 of the battery. How much is left now?",
         "context": "rover-drive-4/5-1/6",
         "answer": "7/15",
         "accepted": [
@@ -8500,8 +8500,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 30 and 6 is 30.",
           "FRAC-7.03/s2": "19/30 already had 30 on the bottom, so you rewrote only 1/6 as 5/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 19 - 5 = 14, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 14/30 to 7/15."
+          "FRAC-7.03/s3": "1/6 = 5/30. Then 19/30 - 5/30 = 14/30.",
+          "FRAC-7.03/s4": "19/30 - 5/30 = 14/30, which simplifies to 7/15."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -8553,8 +8553,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 3 and 2 is 6.",
           "FRAC-7.03/s2": "You rewrote 5 1/3 as 32/6 and 4 1/2 as 27/6.",
-          "FRAC-7.03/s3": "You subtracted the tops: 32 - 27 = 5, keeping 6 on the bottom.",
-          "FRAC-7.03/s4": "5/6 is already in its simplest form."
+          "FRAC-7.03/s3": "5 1/3 = 32/6. 4 1/2 = 27/6. Then 32/6 - 27/6 = 5/6.",
+          "FRAC-7.03/s4": "32/6 - 27/6 = 5/6, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-mixed-borrow",
         "numbers": [
@@ -8594,7 +8594,7 @@
       },
       {
         "id": "FRAC-7.03/f44-01.2",
-        "prompt": "Imagine a rover's battery is 2/3 full and a climb uses 1/4 of the battery.\n(a) Answer: 5/12\n(b) The rover then uses another 1/4 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 2/3 full and a climb uses 1/4 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 5/12\n(b) The rover then uses another 1/4 of the battery. How much is left now?",
         "context": "rover-drive-2/3-1/4",
         "answer": "1/6",
         "accepted": [
@@ -8604,8 +8604,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 12 and 4 is 12.",
           "FRAC-7.03/s2": "5/12 already had 12 on the bottom, so you rewrote only 1/4 as 3/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 5 - 3 = 2, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 2/12 to 1/6."
+          "FRAC-7.03/s3": "1/4 = 3/12. Then 5/12 - 3/12 = 2/12.",
+          "FRAC-7.03/s4": "5/12 - 3/12 = 2/12, which simplifies to 1/6."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -8657,8 +8657,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 5 is 30.",
           "FRAC-7.03/s2": "You rewrote 5/6 as 25/30 and 2/5 as 12/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 25 - 12 = 13, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "13/30 is already in its simplest form."
+          "FRAC-7.03/s3": "5/6 = 25/30. 2/5 = 12/30. Then 25/30 - 12/30 = 13/30.",
+          "FRAC-7.03/s4": "25/30 - 12/30 = 13/30, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -8696,7 +8696,7 @@
       },
       {
         "id": "FRAC-7.03/f45-01.2",
-        "prompt": "Imagine a rover's battery is 5/6 full and a climb uses 2/5 of the battery.\n(a) Answer: 13/30\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 5/6 full and a climb uses 2/5 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 13/30\n(b) The rover then uses another 1/3 of the battery. How much is left now?",
         "context": "rover-drive-5/6-2/5",
         "answer": "1/10",
         "accepted": [
@@ -8708,8 +8708,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 30 and 3 is 30.",
           "FRAC-7.03/s2": "13/30 already had 30 on the bottom, so you rewrote only 1/3 as 10/30.",
-          "FRAC-7.03/s3": "You subtracted the tops: 13 - 10 = 3, keeping 30 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 3/30 to 1/10."
+          "FRAC-7.03/s3": "1/3 = 10/30. Then 13/30 - 10/30 = 3/30.",
+          "FRAC-7.03/s4": "13/30 - 10/30 = 3/30, which simplifies to 1/10."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -8761,8 +8761,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 6 and 7 is 42.",
           "FRAC-7.03/s2": "You rewrote 5/6 as 35/42 and 3/7 as 18/42.",
-          "FRAC-7.03/s3": "You subtracted the tops: 35 - 18 = 17, keeping 42 on the bottom.",
-          "FRAC-7.03/s4": "17/42 is already in its simplest form."
+          "FRAC-7.03/s3": "5/6 = 35/42. 3/7 = 18/42. Then 35/42 - 18/42 = 17/42.",
+          "FRAC-7.03/s4": "35/42 - 18/42 = 17/42, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -8800,7 +8800,7 @@
       },
       {
         "id": "FRAC-7.03/f50-01.2",
-        "prompt": "(a) Answer: 17/42\n(b) Add your answer to (a) to 3/7. Type the total.",
+        "prompt": "(a) Work out 5/6 minus 3/7. Give your answer in its simplest form.\nAnswer: 17/42\n(b) Add your answer to (a) to 3/7. Type the total.",
         "context": null,
         "answer": "5/6",
         "accepted": [
@@ -8810,8 +8810,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 42 and 7 is 42.",
           "FRAC-7.03/s2": "You rewrote both over 42ths: 17/42 and 18/42.",
-          "FRAC-7.03/s3": "You added the tops: 17 + 18 = 35, keeping 42 on the bottom.",
-          "FRAC-7.03/s4": "You simplified 35/42 to 5/6 — back to the amount you started with."
+          "FRAC-7.03/s3": "3/7 = 18/42. Then 17/42 + 18/42 = 35/42.",
+          "FRAC-7.03/s4": "17/42 + 18/42 = 35/42, which is 5/6: the amount you started with."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [
@@ -8841,7 +8841,7 @@
       },
       {
         "id": "FRAC-7.03/f51-01.2",
-        "prompt": "Imagine a rover's battery is 5/6 full and a climb uses 1/4 of the battery.\n(a) Answer: 7/12\n(b) The rover then uses another 1/6 of the battery. How much is left now?",
+        "prompt": "Imagine a rover's battery is 5/6 full and a climb uses 1/4 of the battery.\n(a) How much of the battery is left after the climb? Give the answer as a fraction.\nAnswer: 7/12\n(b) The rover then uses another 1/6 of the battery. How much is left now?",
         "context": "rover-drive-5/6-1/4",
         "answer": "5/12",
         "accepted": [
@@ -8851,8 +8851,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 12 and 6 is 12.",
           "FRAC-7.03/s2": "7/12 already had 12 on the bottom, so you rewrote only 1/6 as 2/12.",
-          "FRAC-7.03/s3": "You subtracted the tops: 7 - 2 = 5, keeping 12 on the bottom.",
-          "FRAC-7.03/s4": "5/12 is already in its simplest form."
+          "FRAC-7.03/s3": "1/6 = 2/12. Then 7/12 - 2/12 = 5/12.",
+          "FRAC-7.03/s4": "7/12 - 2/12 = 5/12, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-rover-word",
         "numbers": [
@@ -8904,8 +8904,8 @@
         "whys": {
           "FRAC-7.03/s1": "The common denominator of 7 and 8 is 56.",
           "FRAC-7.03/s2": "You rewrote 1/7 as 8/56 and 1/8 as 7/56.",
-          "FRAC-7.03/s3": "You subtracted the tops: 8 - 7 = 1, keeping 56 on the bottom.",
-          "FRAC-7.03/s4": "1/56 is already in its simplest form."
+          "FRAC-7.03/s3": "1/7 = 8/56. 1/8 = 7/56. Then 8/56 - 7/56 = 1/56.",
+          "FRAC-7.03/s4": "8/56 - 7/56 = 1/56, already in its simplest form."
         },
         "templateId": "FRAC-7.03/t-exam-check-back",
         "numbers": [

@@ -7379,7 +7379,7 @@
       },
       {
         "id": "POW-9.03/f1-01.2",
-        "prompt": "Look at p × p × p × q × q.\n(a) Answer: p^3q^2\n(b) Use your answer to (a) to find its value when p = 2 and q = 5.",
+        "prompt": "Look at p × p × p × q × q.\n(a) Write it using indices.\nAnswer: p^3q^2\n(b) Use your answer to (a) to find its value when p = 2 and q = 5.",
         "context": null,
         "answer": "200",
         "accepted": [
@@ -7492,7 +7492,7 @@
       },
       {
         "id": "POW-9.03/f2-01.2",
-        "prompt": "Imagine one bacterium doubles every minute. After 4 minutes there are 2 × 2 × 2 × 2 bacteria.\n(a) Answer: 2^4\n(b) Work out its value.",
+        "prompt": "Imagine one bacterium doubles every minute. After 4 minutes there are 2 × 2 × 2 × 2 bacteria.\n(a) Write 2 × 2 × 2 × 2 as a power of 2.\n(a) Answer: 2^4\n(b) Work out its value.",
         "context": "bacteria",
         "answer": "16",
         "accepted": [
@@ -7537,7 +7537,7 @@
       },
       {
         "id": "POW-9.03/f2-01.3",
-        "prompt": "Imagine one bacterium doubles every minute. After 4 minutes there are 2 × 2 × 2 × 2 bacteria.\n(a) Answer: 2^4\n(b) Answer: 16\n(c) The number is multiplied by 2 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "Imagine one bacterium doubles every minute. After 4 minutes there are 2 × 2 × 2 × 2 bacteria.\n(a) Write 2 × 2 × 2 × 2 as a power of 2.\n(a) Answer: 2^4\n(b) Work out its value.\nAnswer: 16\n(c) The number is multiplied by 2 one more time. Use your answer to (b) to find the new number.",
         "context": "bacteria",
         "answer": "32",
         "accepted": [
@@ -7592,7 +7592,7 @@
       },
       {
         "id": "POW-9.03/f4-01.2",
-        "prompt": "Look at a × a × b × b × b × b.\n(a) Answer: a^2b^4\n(b) Use your answer to (a) to find its value when a = 3 and b = 2.",
+        "prompt": "Look at a × a × b × b × b × b.\n(a) Write it using indices.\nAnswer: a^2b^4\n(b) Use your answer to (a) to find its value when a = 3 and b = 2.",
         "context": null,
         "answer": "144",
         "accepted": [
@@ -7642,7 +7642,7 @@
       },
       {
         "id": "POW-9.03/f5-01.2",
-        "prompt": "Look at m × m × m × n × n.\n(a) Answer: m^3n^2\n(b) Use your answer to (a) to find its value when m = 2 and n = 3.",
+        "prompt": "Look at m × m × m × n × n.\n(a) Write it using indices.\nAnswer: m^3n^2\n(b) Use your answer to (a) to find its value when m = 2 and n = 3.",
         "context": null,
         "answer": "72",
         "accepted": [
@@ -7748,7 +7748,7 @@
       },
       {
         "id": "POW-9.03/f7-01.2",
-        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 3 is 3 × 3 × 3.\n(a) Answer: 3^3\n(b) Work out its value.",
+        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 3 is 3 × 3 × 3.\n(a) Write 3 × 3 × 3 as a power of 3.\n(a) Answer: 3^3\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "27",
         "accepted": [
@@ -7795,7 +7795,7 @@
       },
       {
         "id": "POW-9.03/f7-01.3",
-        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 3 is 3 × 3 × 3.\n(a) Answer: 3^3\n(b) Answer: 27\n(c) The number is multiplied by 3 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 3 is 3 × 3 × 3.\n(a) Write 3 × 3 × 3 as a power of 3.\n(a) Answer: 3^3\n(b) Work out its value.\nAnswer: 27\n(c) The number is multiplied by 3 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "81",
         "accepted": [
@@ -7904,7 +7904,7 @@
       },
       {
         "id": "POW-9.03/f8-01.2",
-        "prompt": "Look at 2 × 2 × 2 × 2 × 3 × 3.\n(a) Answer: 2^4 × 3^2\n(b) Use your answer to (a) to work out the value.",
+        "prompt": "Look at 2 × 2 × 2 × 2 × 3 × 3.\n(a) Write it as powers.\nAnswer: 2^4 × 3^2\n(b) Use your answer to (a) to work out the value.",
         "context": null,
         "answer": "144",
         "accepted": [
@@ -7960,7 +7960,7 @@
       },
       {
         "id": "POW-9.03/f9-01.2",
-        "prompt": "Look at p × p × p × q × q × q × q.\n(a) Answer: p^3q^4\n(b) Use your answer to (a) to find its value when p = 3 and q = 2.",
+        "prompt": "Look at p × p × p × q × q × q × q.\n(a) Write it using indices.\nAnswer: p^3q^4\n(b) Use your answer to (a) to find its value when p = 3 and q = 2.",
         "context": null,
         "answer": "432",
         "accepted": [
@@ -8010,7 +8010,7 @@
       },
       {
         "id": "POW-9.03/f10-01.2",
-        "prompt": "Look at m × m × n × n.\n(a) Answer: m^2n^2\n(b) Use your answer to (a) to find its value when m = 2 and n = 5.",
+        "prompt": "Look at m × m × n × n.\n(a) Write it using indices.\nAnswer: m^2n^2\n(b) Use your answer to (a) to find its value when m = 2 and n = 5.",
         "context": null,
         "answer": "100",
         "accepted": [
@@ -8118,7 +8118,7 @@
       },
       {
         "id": "POW-9.03/f11-01.2",
-        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 4 is 5 × 5 × 5 × 5.\n(a) Answer: 5^4\n(b) Work out its value.",
+        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 4 is 5 × 5 × 5 × 5.\n(a) Write 5 × 5 × 5 × 5 as a power of 5.\n(a) Answer: 5^4\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "625",
         "accepted": [
@@ -8182,7 +8182,7 @@
       },
       {
         "id": "POW-9.03/f11-01.3",
-        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 4 is 5 × 5 × 5 × 5.\n(a) Answer: 5^4\n(b) Answer: 625\n(c) The number is multiplied by 5 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 4 is 5 × 5 × 5 × 5.\n(a) Write 5 × 5 × 5 × 5 as a power of 5.\n(a) Answer: 5^4\n(b) Work out its value.\nAnswer: 625\n(c) The number is multiplied by 5 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "3125",
         "accepted": [
@@ -8306,7 +8306,7 @@
       },
       {
         "id": "POW-9.03/f12-01.2",
-        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 4 is 3 × 3 × 3 × 3.\n(a) Answer: 3^4\n(b) Work out its value.",
+        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 4 is 3 × 3 × 3 × 3.\n(a) Write 3 × 3 × 3 × 3 as a power of 3.\n(a) Answer: 3^4\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "81",
         "accepted": [
@@ -8370,7 +8370,7 @@
       },
       {
         "id": "POW-9.03/f12-01.3",
-        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 4 is 3 × 3 × 3 × 3.\n(a) Answer: 3^4\n(b) Answer: 81\n(c) The number is multiplied by 3 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 4 is 3 × 3 × 3 × 3.\n(a) Write 3 × 3 × 3 × 3 as a power of 3.\n(a) Answer: 3^4\n(b) Work out its value.\nAnswer: 81\n(c) The number is multiplied by 3 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "243",
         "accepted": [
@@ -8470,7 +8470,7 @@
       },
       {
         "id": "POW-9.03/f13-01.2",
-        "prompt": "Look at 2 × 2 × 5 × 5.\n(a) Answer: 2^2 × 5^2\n(b) Use your answer to (a) to work out the value.",
+        "prompt": "Look at 2 × 2 × 5 × 5.\n(a) Write it as powers.\nAnswer: 2^2 × 5^2\n(b) Use your answer to (a) to work out the value.",
         "context": null,
         "answer": "100",
         "accepted": [
@@ -8516,7 +8516,7 @@
       },
       {
         "id": "POW-9.03/f18-01.2",
-        "prompt": "Look at m × m × m × n × n.\n(a) Answer: m^3n^2\n(b) Use your answer to (a) to find its value when m = 3 and n = 5.",
+        "prompt": "Look at m × m × m × n × n.\n(a) Write it using indices.\nAnswer: m^3n^2\n(b) Use your answer to (a) to find its value when m = 3 and n = 5.",
         "context": null,
         "answer": "675",
         "accepted": [
@@ -8619,7 +8619,7 @@
       },
       {
         "id": "POW-9.03/f19-01.2",
-        "prompt": "Look at 2 × 2 × 2 × 2 × 3 × 3 × 3.\n(a) Answer: 2^4 × 3^3\n(b) Use your answer to (a) to work out the value.",
+        "prompt": "Look at 2 × 2 × 2 × 2 × 3 × 3 × 3.\n(a) Write it as powers.\nAnswer: 2^4 × 3^3\n(b) Use your answer to (a) to work out the value.",
         "context": null,
         "answer": "432",
         "accepted": [
@@ -8676,7 +8676,7 @@
       },
       {
         "id": "POW-9.03/f20-01.2",
-        "prompt": "Look at p × p × q × q.\n(a) Answer: p^2q^2\n(b) Use your answer to (a) to find its value when p = 2 and q = 3.",
+        "prompt": "Look at p × p × q × q.\n(a) Write it using indices.\nAnswer: p^2q^2\n(b) Use your answer to (a) to find its value when p = 2 and q = 3.",
         "context": null,
         "answer": "36",
         "accepted": [
@@ -8771,7 +8771,7 @@
       },
       {
         "id": "POW-9.03/f23-01.2",
-        "prompt": "Look at 2 × 2 × 2 × 2 × 5 × 5 × 5.\n(a) Answer: 2^4 × 5^3\n(b) Use your answer to (a) to work out the value.",
+        "prompt": "Look at 2 × 2 × 2 × 2 × 5 × 5 × 5.\n(a) Write it as powers.\nAnswer: 2^4 × 5^3\n(b) Use your answer to (a) to work out the value.",
         "context": null,
         "answer": "2000",
         "accepted": [
@@ -8892,7 +8892,7 @@
       },
       {
         "id": "POW-9.03/f24-01.2",
-        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 3 is 4 × 4 × 4.\n(a) Answer: 4^3\n(b) Work out its value.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 3 is 4 × 4 × 4.\n(a) Write 4 × 4 × 4 as a power of 4.\n(a) Answer: 4^3\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "64",
         "accepted": [
@@ -8955,7 +8955,7 @@
       },
       {
         "id": "POW-9.03/f24-01.3",
-        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 3 is 4 × 4 × 4.\n(a) Answer: 4^3\n(b) Answer: 64\n(c) The number is multiplied by 4 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 3 is 4 × 4 × 4.\n(a) Write 4 × 4 × 4 as a power of 4.\n(a) Answer: 4^3\n(b) Work out its value.\nAnswer: 64\n(c) The number is multiplied by 4 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "256",
         "accepted": [
@@ -9081,7 +9081,7 @@
       },
       {
         "id": "POW-9.03/f25-01.2",
-        "prompt": "Imagine one bacterium doubles every minute. After 7 minutes there are 2 × 2 × 2 × 2 × 2 × 2 × 2 bacteria.\n(a) Answer: 2^7\n(b) Work out its value.",
+        "prompt": "Imagine one bacterium doubles every minute. After 7 minutes there are 2 × 2 × 2 × 2 × 2 × 2 × 2 bacteria.\n(a) Write 2 × 2 × 2 × 2 × 2 × 2 × 2 as a power of 2.\n(a) Answer: 2^7\n(b) Work out its value.",
         "context": "bacteria",
         "answer": "128",
         "accepted": [
@@ -9145,7 +9145,7 @@
       },
       {
         "id": "POW-9.03/f25-01.3",
-        "prompt": "Imagine one bacterium doubles every minute. After 7 minutes there are 2 × 2 × 2 × 2 × 2 × 2 × 2 bacteria.\n(a) Answer: 2^7\n(b) Answer: 128\n(c) The number is multiplied by 2 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "Imagine one bacterium doubles every minute. After 7 minutes there are 2 × 2 × 2 × 2 × 2 × 2 × 2 bacteria.\n(a) Write 2 × 2 × 2 × 2 × 2 × 2 × 2 as a power of 2.\n(a) Answer: 2^7\n(b) Work out its value.\nAnswer: 128\n(c) The number is multiplied by 2 one more time. Use your answer to (b) to find the new number.",
         "context": "bacteria",
         "answer": "256",
         "accepted": [
@@ -9270,7 +9270,7 @@
       },
       {
         "id": "POW-9.03/f26-01.2",
-        "prompt": "Imagine one bacterium doubles every minute. After 6 minutes there are 2 × 2 × 2 × 2 × 2 × 2 bacteria.\n(a) Answer: 2^6\n(b) Work out its value.",
+        "prompt": "Imagine one bacterium doubles every minute. After 6 minutes there are 2 × 2 × 2 × 2 × 2 × 2 bacteria.\n(a) Write 2 × 2 × 2 × 2 × 2 × 2 as a power of 2.\n(a) Answer: 2^6\n(b) Work out its value.",
         "context": "bacteria",
         "answer": "64",
         "accepted": [
@@ -9333,7 +9333,7 @@
       },
       {
         "id": "POW-9.03/f26-01.3",
-        "prompt": "Imagine one bacterium doubles every minute. After 6 minutes there are 2 × 2 × 2 × 2 × 2 × 2 bacteria.\n(a) Answer: 2^6\n(b) Answer: 64\n(c) The number is multiplied by 2 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "Imagine one bacterium doubles every minute. After 6 minutes there are 2 × 2 × 2 × 2 × 2 × 2 bacteria.\n(a) Write 2 × 2 × 2 × 2 × 2 × 2 as a power of 2.\n(a) Answer: 2^6\n(b) Work out its value.\nAnswer: 64\n(c) The number is multiplied by 2 one more time. Use your answer to (b) to find the new number.",
         "context": "bacteria",
         "answer": "128",
         "accepted": [
@@ -9434,7 +9434,7 @@
       },
       {
         "id": "POW-9.03/f28-01.2",
-        "prompt": "Look at 2 × 2 × 2 × 5 × 5 × 5.\n(a) Answer: 2^3 × 5^3\n(b) Use your answer to (a) to work out the value.",
+        "prompt": "Look at 2 × 2 × 2 × 5 × 5 × 5.\n(a) Write it as powers.\nAnswer: 2^3 × 5^3\n(b) Use your answer to (a) to work out the value.",
         "context": null,
         "answer": "1000",
         "accepted": [
@@ -9540,7 +9540,7 @@
       },
       {
         "id": "POW-9.03/f32-01.2",
-        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 4 is 4 × 4 × 4 × 4.\n(a) Answer: 4^4\n(b) Work out its value.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 4 is 4 × 4 × 4 × 4.\n(a) Write 4 × 4 × 4 × 4 as a power of 4.\n(a) Answer: 4^4\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "256",
         "accepted": [
@@ -9596,7 +9596,7 @@
       },
       {
         "id": "POW-9.03/f32-01.3",
-        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 4 is 4 × 4 × 4 × 4.\n(a) Answer: 4^4\n(b) Answer: 256\n(c) The number is multiplied by 4 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 4 is 4 × 4 × 4 × 4.\n(a) Write 4 × 4 × 4 × 4 as a power of 4.\n(a) Answer: 4^4\n(b) Work out its value.\nAnswer: 256\n(c) The number is multiplied by 4 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "1024",
         "accepted": [
@@ -9718,7 +9718,7 @@
       },
       {
         "id": "POW-9.03/f33-01.2",
-        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 3 is 5 × 5 × 5.\n(a) Answer: 5^3\n(b) Work out its value.",
+        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 3 is 5 × 5 × 5.\n(a) Write 5 × 5 × 5 as a power of 5.\n(a) Answer: 5^3\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "125",
         "accepted": [
@@ -9781,7 +9781,7 @@
       },
       {
         "id": "POW-9.03/f33-01.3",
-        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 3 is 5 × 5 × 5.\n(a) Answer: 5^3\n(b) Answer: 125\n(c) The number is multiplied by 5 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 3 is 5 × 5 × 5.\n(a) Write 5 × 5 × 5 as a power of 5.\n(a) Answer: 5^3\n(b) Work out its value.\nAnswer: 125\n(c) The number is multiplied by 5 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "625",
         "accepted": [
@@ -9890,7 +9890,7 @@
       },
       {
         "id": "POW-9.03/f34-01.2",
-        "prompt": "Look at 3 × 3 × 3 × 3 × 5 × 5.\n(a) Answer: 3^4 × 5^2\n(b) Use your answer to (a) to work out the value.",
+        "prompt": "Look at 3 × 3 × 3 × 3 × 5 × 5.\n(a) Write it as powers.\nAnswer: 3^4 × 5^2\n(b) Use your answer to (a) to work out the value.",
         "context": null,
         "answer": "2025",
         "accepted": [
@@ -10008,7 +10008,7 @@
       },
       {
         "id": "POW-9.03/f37-01.2",
-        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 2 is 4 × 4.\n(a) Answer: 4^2\n(b) Work out its value.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 2 is 4 × 4.\n(a) Write 4 × 4 as a power of 4.\n(a) Answer: 4^2\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "16",
         "accepted": [
@@ -10062,7 +10062,7 @@
       },
       {
         "id": "POW-9.03/f37-01.3",
-        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 2 is 4 × 4.\n(a) Answer: 4^2\n(b) Answer: 16\n(c) The number is multiplied by 4 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 2 is 4 × 4.\n(a) Write 4 × 4 as a power of 4.\n(a) Answer: 4^2\n(b) Work out its value.\nAnswer: 16\n(c) The number is multiplied by 4 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "64",
         "accepted": [
@@ -10169,7 +10169,7 @@
       },
       {
         "id": "POW-9.03/f40-01.2",
-        "prompt": "Look at 3 × 3 × 3 × 5 × 5.\n(a) Answer: 3^3 × 5^2\n(b) Use your answer to (a) to work out the value.",
+        "prompt": "Look at 3 × 3 × 3 × 5 × 5.\n(a) Write it as powers.\nAnswer: 3^3 × 5^2\n(b) Use your answer to (a) to work out the value.",
         "context": null,
         "answer": "675",
         "accepted": [
@@ -10289,7 +10289,7 @@
       },
       {
         "id": "POW-9.03/f43-01.2",
-        "prompt": "Imagine one bacterium doubles every minute. After 5 minutes there are 2 × 2 × 2 × 2 × 2 bacteria.\n(a) Answer: 2^5\n(b) Work out its value.",
+        "prompt": "Imagine one bacterium doubles every minute. After 5 minutes there are 2 × 2 × 2 × 2 × 2 bacteria.\n(a) Write 2 × 2 × 2 × 2 × 2 as a power of 2.\n(a) Answer: 2^5\n(b) Work out its value.",
         "context": "bacteria",
         "answer": "32",
         "accepted": [
@@ -10343,7 +10343,7 @@
       },
       {
         "id": "POW-9.03/f43-01.3",
-        "prompt": "Imagine one bacterium doubles every minute. After 5 minutes there are 2 × 2 × 2 × 2 × 2 bacteria.\n(a) Answer: 2^5\n(b) Answer: 32\n(c) The number is multiplied by 2 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "Imagine one bacterium doubles every minute. After 5 minutes there are 2 × 2 × 2 × 2 × 2 bacteria.\n(a) Write 2 × 2 × 2 × 2 × 2 as a power of 2.\n(a) Answer: 2^5\n(b) Work out its value.\nAnswer: 32\n(c) The number is multiplied by 2 one more time. Use your answer to (b) to find the new number.",
         "context": "bacteria",
         "answer": "64",
         "accepted": [
@@ -10450,7 +10450,7 @@
       },
       {
         "id": "POW-9.03/f44-01.2",
-        "prompt": "Look at 2 × 2 × 3 × 3 × 3.\n(a) Answer: 2^2 × 3^3\n(b) Use your answer to (a) to work out the value.",
+        "prompt": "Look at 2 × 2 × 3 × 3 × 3.\n(a) Write it as powers.\nAnswer: 2^2 × 3^3\n(b) Use your answer to (a) to work out the value.",
         "context": null,
         "answer": "108",
         "accepted": [
@@ -10505,7 +10505,7 @@
       },
       {
         "id": "POW-9.03/f51-01.2",
-        "prompt": "Look at x × x × x × y × y × y.\n(a) Answer: x^3y^3\n(b) Use your answer to (a) to find its value when x = 2 and y = 3.",
+        "prompt": "Look at x × x × x × y × y × y.\n(a) Write it using indices.\nAnswer: x^3y^3\n(b) Use your answer to (a) to find its value when x = 2 and y = 3.",
         "context": null,
         "answer": "216",
         "accepted": [
@@ -10598,7 +10598,7 @@
       },
       {
         "id": "POW-9.03/f54-01.2",
-        "prompt": "Look at 3 × 3 × 5 × 5 × 5.\n(a) Answer: 3^2 × 5^3\n(b) Use your answer to (a) to work out the value.",
+        "prompt": "Look at 3 × 3 × 5 × 5 × 5.\n(a) Write it as powers.\nAnswer: 3^2 × 5^3\n(b) Use your answer to (a) to work out the value.",
         "context": null,
         "answer": "1125",
         "accepted": [

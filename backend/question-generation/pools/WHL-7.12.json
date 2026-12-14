@@ -71,8 +71,8 @@
           "label": null,
           "prompt": "Write the sum of the digits in the plus places of 7,423 (plus, minus, plus ... from the left).",
           "why": {
-            "WHL-7.12/s1": "You marked the digits plus in turns from the left.",
-            "WHL-7.12/s2": "You added the digits in the plus places: 9."
+            "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus. You need the plus ones.",
+            "WHL-7.12/s2": "From the left the digits go plus, minus, plus, minus. The plus ones add to 9."
           },
           "answer": {
             "value": {
@@ -138,8 +138,8 @@
           "label": null,
           "prompt": "Write the sum of the digits in the minus places of 8,088 (plus, minus, plus ... from the left).",
           "why": {
-            "WHL-7.12/s1": "You marked the digits minus in turns from the left.",
-            "WHL-7.12/s2": "You added the digits in the minus places: 8."
+            "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus. You need the minus ones.",
+            "WHL-7.12/s2": "From the left the digits go plus, minus, plus, minus. The minus ones add to 8."
           },
           "answer": {
             "value": {
@@ -205,8 +205,8 @@
           "label": null,
           "prompt": "Write the alternating sum of 816 (plus, minus, plus ... from the left).",
           "why": {
-            "WHL-7.12/s1": "You gave the digits their turns from the left: plus 14, minus 1.",
-            "WHL-7.12/s3": "You subtracted the two totals: 14 − 1 = 13.",
+            "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus. Plus total 14, minus total 1.",
+            "WHL-7.12/s3": "The plus digits add to 14 and the minus digits to 1: 14 − 1 = 13.",
             "WHL-7.12/s4": "13 is not 0 or a multiple of 11."
           },
           "answer": {
@@ -292,10 +292,10 @@
           "label": null,
           "prompt": "The number 174■ is divisible by 11. Write the digit ■ can be.",
           "why": {
-            "WHL-7.12/s1": "You gave the digits their plus and minus turns from the left.",
-            "WHL-7.12/s2": "You added the digits you can see: plus 5, minus 7.",
-            "WHL-7.12/s3": "You subtracted the totals: 5 − 16 = -11.",
-            "WHL-7.12/s4": "The difference -11 is a multiple of 11, so 1,749 divides by 11."
+            "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
+            "WHL-7.12/s2": "The digits you can see: the plus ones add to 5, the minus ones to 7.",
+            "WHL-7.12/s3": "The plus digits add to 5 and the minus digits to 16: 5 − 16 = -11.",
+            "WHL-7.12/s4": "Plus digits take away minus digits: 5 − 16 = -11, and 11 divides that exactly."
           },
           "answer": {
             "value": {
@@ -375,8 +375,8 @@
           "label": null,
           "prompt": "Write the alternating sum of 71,053 (plus, minus, plus ... from the left).",
           "why": {
-            "WHL-7.12/s1": "You gave the digits their turns from the left: plus 10, minus 6.",
-            "WHL-7.12/s3": "You subtracted the two totals: 10 − 6 = 4.",
+            "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus. Plus total 10, minus total 6.",
+            "WHL-7.12/s3": "The plus digits add to 10 and the minus digits to 6: 10 − 6 = 4.",
             "WHL-7.12/s4": "4 is not 0 or a multiple of 11."
           },
           "answer": {
@@ -463,10 +463,10 @@
           "label": null,
           "prompt": "The number ■4954 is divisible by 11. Write the digit ■ can be.",
           "why": {
-            "WHL-7.12/s1": "You gave the digits their plus and minus turns from the left.",
-            "WHL-7.12/s2": "You added the digits you can see: plus 13, minus 9.",
-            "WHL-7.12/s3": "You subtracted the totals: 20 − 9 = 11.",
-            "WHL-7.12/s4": "The difference 11 is a multiple of 11, so 74,954 divides by 11."
+            "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
+            "WHL-7.12/s2": "The digits you can see: the plus ones add to 13, the minus ones to 9.",
+            "WHL-7.12/s3": "The plus digits add to 20 and the minus digits to 9: 20 − 9 = 11.",
+            "WHL-7.12/s4": "Plus digits take away minus digits: 20 − 9 = 11, and 11 divides that exactly."
           },
           "answer": {
             "value": {
@@ -553,7 +553,7 @@
           "prompt": "Which of these numbers is divisible by 11: 6160, 6169, 6250, 6162?",
           "why": {
             "WHL-7.12/s2": "The plus digits of 6,160 give 12, the minus digits give 1.",
-            "WHL-7.12/s3": "You subtracted the totals: 12 − 1 = 11.",
+            "WHL-7.12/s3": "The plus digits add to 12 and the minus digits to 1: 12 − 1 = 11.",
             "WHL-7.12/s4": "11 is a multiple of 11, so 6,160 divides by 11 (6,160 ÷ 11 = 560)."
           },
           "answer": {
@@ -635,8 +635,8 @@
           "label": null,
           "prompt": "Once every matatu is full, how many people are left waiting? Write the remainder when the number of people is divided by 11.",
           "why": {
-            "WHL-7.12/s3": "You subtracted the two totals: 13 − 11 = 2.",
-            "WHL-7.12/s4": "The turns go against the number: 2 + 9 = 11, a multiple of 11, so the remainder is 9."
+            "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 11: 13 − 11 = 2.",
+            "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 11 = 2. Then 2 + 9 = 11, a multiple of 11, so the remainder is 9."
           },
           "answer": {
             "value": {
@@ -718,7 +718,7 @@
           "prompt": "Which label shows a number of books divisible by 11: 470, 467, 462?",
           "why": {
             "WHL-7.12/s2": "The plus digits of 462 give 6, the minus digits give 6.",
-            "WHL-7.12/s3": "You subtracted the totals: 6 − 6 = 0.",
+            "WHL-7.12/s3": "The plus digits add to 6 and the minus digits to 6: 6 − 6 = 0.",
             "WHL-7.12/s4": "0 is a multiple of 11, so 462 divides by 11 (462 ÷ 11 = 42)."
           },
           "answer": {
@@ -787,8 +787,8 @@
           "prompt": "Write the alternating sum of 94,992 (plus, minus, plus ... from the left).",
           "marks": 1,
           "why": {
-            "WHL-7.12/s1": "You gave the digits their turns from the left: plus 20, minus 13.",
-            "WHL-7.12/s3": "You subtracted the two totals: 20 − 13 = 7.",
+            "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus. Plus total 20, minus total 13.",
+            "WHL-7.12/s3": "The plus digits add to 20 and the minus digits to 13: 20 − 13 = 7.",
             "WHL-7.12/s4": "7 is not 0 or a multiple of 11."
           },
           "answer": {
@@ -855,8 +855,8 @@
           "prompt": "Write the remainder when 94,992 is divided by 11.",
           "marks": 2,
           "why": {
-            "WHL-7.12/s3": "You subtracted the two totals: 20 − 13 = 7.",
-            "WHL-7.12/s4": "The turns go along the number: 7 − 7 = 0, a multiple of 11, so the remainder is 7."
+            "WHL-7.12/s3": "The plus digits add to 20 and the minus digits to 13: 20 − 13 = 7.",
+            "WHL-7.12/s4": "Plus digits take away minus digits: 20 − 13 = 7. Then 7 − 7 = 0, a multiple of 11, so the remainder is 7."
           },
           "answer": {
             "value": {
@@ -938,8 +938,8 @@
           "prompt": "Write the sum of the digits in the plus places of 3,097 (plus, minus, plus ... from the left).",
           "marks": 1,
           "why": {
-            "WHL-7.12/s1": "You marked the digits plus in turns from the left.",
-            "WHL-7.12/s2": "You added the digits in the plus places: 12."
+            "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus. You need the plus ones.",
+            "WHL-7.12/s2": "From the left the digits go plus, minus, plus, minus. The plus ones add to 12."
           },
           "answer": {
             "value": {
@@ -991,8 +991,8 @@
           "prompt": "Write the sum of the digits in the minus places of 3,097 (plus, minus, plus ... from the left).",
           "marks": 1,
           "why": {
-            "WHL-7.12/s1": "You marked the digits minus in turns from the left.",
-            "WHL-7.12/s2": "You added the digits in the minus places: 7."
+            "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus. You need the minus ones.",
+            "WHL-7.12/s2": "From the left the digits go plus, minus, plus, minus. The minus ones add to 7."
           },
           "answer": {
             "value": {
@@ -1044,8 +1044,8 @@
           "prompt": "Write the alternating sum of 3,097 (plus, minus, plus ... from the left).",
           "marks": 1,
           "why": {
-            "WHL-7.12/s1": "You gave the digits their turns from the left: plus 12, minus 7.",
-            "WHL-7.12/s3": "You subtracted the two totals: 12 − 7 = 5.",
+            "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus. Plus total 12, minus total 7.",
+            "WHL-7.12/s3": "The plus digits add to 12 and the minus digits to 7: 12 − 7 = 5.",
             "WHL-7.12/s4": "5 is not 0 or a multiple of 11."
           },
           "answer": {
@@ -1148,10 +1148,10 @@
           "prompt": "The number 7■34 is divisible by 11. Write the digit ■ can be.",
           "marks": 2,
           "why": {
-            "WHL-7.12/s1": "You gave the digits their plus and minus turns from the left.",
-            "WHL-7.12/s2": "You added the digits you can see: plus 10, minus 4.",
-            "WHL-7.12/s3": "You subtracted the totals: 10 − 10 = 0.",
-            "WHL-7.12/s4": "The difference 0 is a multiple of 11, so 7,634 divides by 11."
+            "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
+            "WHL-7.12/s2": "The digits you can see: the plus ones add to 10, the minus ones to 4.",
+            "WHL-7.12/s3": "The plus digits add to 10 and the minus digits to 10: 10 − 10 = 0.",
+            "WHL-7.12/s4": "Plus digits take away minus digits: 10 − 10 = 0, and 11 divides that exactly."
           },
           "answer": {
             "value": {
@@ -1218,7 +1218,7 @@
           "marks": 2,
           "why": {
             "WHL-7.12/s2": "The plus digits of 1,914 give 2, the minus digits give 13.",
-            "WHL-7.12/s3": "You subtracted the totals: 2 − 13 = -11.",
+            "WHL-7.12/s3": "The plus digits add to 2 and the minus digits to 13: 2 − 13 = -11.",
             "WHL-7.12/s4": "-11 is a multiple of 11, so 1,914 divides by 11 (1,914 ÷ 11 = 174)."
           },
           "answer": {
@@ -1288,8 +1288,8 @@
           "prompt": "Write the alternating sum of the number of kilograms, 20,629 (plus, minus, plus ... from the left).",
           "marks": 1,
           "why": {
-            "WHL-7.12/s1": "You gave the digits their turns from the left: plus 17, minus 2.",
-            "WHL-7.12/s3": "You subtracted the two totals: 17 − 2 = 15.",
+            "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus. Plus total 17, minus total 2.",
+            "WHL-7.12/s3": "The plus digits add to 17 and the minus digits to 2: 17 − 2 = 15.",
             "WHL-7.12/s4": "15 is not 0 or a multiple of 11."
           },
           "answer": {
@@ -1356,8 +1356,8 @@
           "prompt": "After every full sack is filled, how many kilograms are left? Write the remainder when the number of kilograms is divided by 11.",
           "marks": 2,
           "why": {
-            "WHL-7.12/s3": "You subtracted the two totals: 17 − 2 = 15.",
-            "WHL-7.12/s4": "The turns go along the number: 15 − 4 = 11, a multiple of 11, so the remainder is 4."
+            "WHL-7.12/s3": "The plus digits add to 17 and the minus digits to 2: 17 − 2 = 15.",
+            "WHL-7.12/s4": "Plus digits take away minus digits: 17 − 2 = 15. Then 15 − 4 = 11, a multiple of 11, so the remainder is 4."
           },
           "answer": {
             "value": {

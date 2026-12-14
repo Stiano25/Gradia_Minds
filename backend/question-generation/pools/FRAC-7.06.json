@@ -79,8 +79,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 1 1/3 to 4/3 and 4 to 4/1.",
             "FRAC-7.06/s2": "You multiplied the tops (4 × 4 = 16) and the bottoms (3 × 1 = 3).",
-            "FRAC-7.06/s3": "16 and 3 share no common factor, so 16/3 is already simplest.",
-            "FRAC-7.06/s4": "You wrote 16/3 as the mixed number 5 1/3 and checked it is bigger than 4."
+            "FRAC-7.06/s3": "1 1/3 × 4 = 16/3. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "1 1/3 × 4 = 16/3 = 5 1/3, which is bigger than 4."
           },
           "answer": {
             "value": {
@@ -154,8 +154,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 1 1/2 to 3/2 and 1 1/4 to 5/4.",
             "FRAC-7.06/s2": "You multiplied the tops (3 × 5 = 15) and the bottoms (2 × 4 = 8).",
-            "FRAC-7.06/s3": "15 and 8 share no common factor, so 15/8 is already simplest.",
-            "FRAC-7.06/s4": "You wrote 15/8 as the mixed number 1 7/8 and checked it is bigger than 1 1/4."
+            "FRAC-7.06/s3": "1 1/2 × 1 1/4 = 15/8. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "1 1/2 × 1 1/4 = 15/8 = 1 7/8, which is bigger than 1 1/4."
           },
           "answer": {
             "value": {
@@ -244,8 +244,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 1 1/4 to 5/4 and 1/2 to 1/2.",
             "FRAC-7.06/s2": "You multiplied the tops (5 × 1 = 5) and the bottoms (4 × 2 = 8).",
-            "FRAC-7.06/s3": "5 and 8 share no common factor, so 5/8 is already simplest.",
-            "FRAC-7.06/s4": "Your answer 5/8 is less than 1 whole, so it stays a fraction, and it is smaller than both numbers you started with."
+            "FRAC-7.06/s3": "1 1/4 × 1/2 = 5/8. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "1 1/4 × 1/2 = 5/8. It is less than 1, so it stays a fraction."
           },
           "answer": {
             "value": {
@@ -333,8 +333,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 3 to 3/1.",
             "FRAC-7.06/s2": "You multiplied the tops (5 × 3 = 15) and the bottoms (2 × 1 = 2).",
-            "FRAC-7.06/s3": "15 and 2 share no common factor, so 15/2 is already simplest.",
-            "FRAC-7.06/s4": "You wrote 15/2 as the mixed number 7 1/2 and checked it is bigger than 3."
+            "FRAC-7.06/s3": "2 1/2 × 3 = 15/2. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "2 1/2 × 3 = 15/2 = 7 1/2, which is bigger than 3."
           },
           "answer": {
             "value": {
@@ -410,8 +410,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 1 2/3 to 5/3 and 1 1/3 to 4/3.",
             "FRAC-7.06/s2": "You multiplied the tops (5 × 4 = 20) and the bottoms (3 × 3 = 9).",
-            "FRAC-7.06/s3": "20 and 9 share no common factor, so 20/9 is already simplest.",
-            "FRAC-7.06/s4": "You wrote 20/9 as the mixed number 2 2/9 and checked it is bigger than 1 1/3."
+            "FRAC-7.06/s3": "1 2/3 × 1 1/3 = 20/9. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "1 2/3 × 1 1/3 = 20/9 = 2 2/9, which is bigger than 1 1/3."
           },
           "answer": {
             "value": {
@@ -498,8 +498,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 2 1/4 to 9/4 and 1 1/3 to 4/3.",
             "FRAC-7.06/s2": "You multiplied the tops (9 × 4 = 36) and the bottoms (4 × 3 = 12).",
-            "FRAC-7.06/s3": "You cancelled 12: 36/12 = 3/1.",
-            "FRAC-7.06/s4": "The answer came to the whole number 3, which is bigger than 1 1/3 — multiplying by more than 1 must grow."
+            "FRAC-7.06/s3": "2 1/4 × 1 1/3 = 36/12. Cancel 12 to get 3/1.",
+            "FRAC-7.06/s4": "2 1/4 × 1 1/3 = 3, a whole number bigger than 1 1/3."
           },
           "answer": {
             "value": {
@@ -588,8 +588,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 6 to 6/1 and 3 1/4 to 13/4.",
             "FRAC-7.06/s2": "You multiplied the tops (6 × 13 = 78) and the bottoms (1 × 4 = 4).",
-            "FRAC-7.06/s3": "You cancelled 2: 78/4 = 39/2.",
-            "FRAC-7.06/s4": "You wrote 39/2 as the mixed number 19 1/2 and checked it is bigger than 3 1/4."
+            "FRAC-7.06/s3": "6 × 3 1/4 = 78/4. Cancel 2 to get 39/2.",
+            "FRAC-7.06/s4": "6 × 3 1/4 = 39/2 = 19 1/2, which is bigger than 3 1/4."
           },
           "answer": {
             "value": {
@@ -678,8 +678,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 2 1/3 to 7/3 and 3/5 to 3/5.",
             "FRAC-7.06/s2": "You multiplied the tops (7 × 3 = 21) and the bottoms (3 × 5 = 15).",
-            "FRAC-7.06/s3": "You cancelled 3: 21/15 = 7/5.",
-            "FRAC-7.06/s4": "You wrote 7/5 as the mixed number 1 2/5 and checked it is bigger than 3/5."
+            "FRAC-7.06/s3": "2 1/3 × 3/5 = 21/15. Cancel 3 to get 7/5.",
+            "FRAC-7.06/s4": "2 1/3 × 3/5 = 7/5 = 1 2/5, which is bigger than 3/5."
           },
           "answer": {
             "value": {
@@ -768,8 +768,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 1 3/4 to 7/4 and 2 1/3 to 7/3.",
             "FRAC-7.06/s2": "You multiplied the tops (7 × 7 = 49) and the bottoms (4 × 3 = 12).",
-            "FRAC-7.06/s3": "49 and 12 share no common factor, so 49/12 is already simplest.",
-            "FRAC-7.06/s4": "You wrote 49/12 as the mixed number 4 1/12 and checked it is bigger than 2 1/3."
+            "FRAC-7.06/s3": "1 3/4 × 2 1/3 = 49/12. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "1 3/4 × 2 1/3 = 49/12 = 4 1/12, which is bigger than 2 1/3."
           },
           "answer": {
             "value": {
@@ -862,8 +862,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 1 3/4 to 7/4.",
             "FRAC-7.06/s2": "You multiplied the tops (5 × 7 = 35) and the bottoms (2 × 4 = 8).",
-            "FRAC-7.06/s3": "35 and 8 share no common factor, so 35/8 is already simplest.",
-            "FRAC-7.06/s4": "You wrote 35/8 as the mixed number 4 3/8 and checked it is bigger than 1 3/4."
+            "FRAC-7.06/s3": "2 1/2 × 1 3/4 = 35/8. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "2 1/2 × 1 3/4 = 35/8 = 4 3/8, which is bigger than 1 3/4."
           },
           "answer": {
             "value": {
@@ -929,8 +929,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 4 3/8 to 35/8 and 1 1/2 to 3/2.",
             "FRAC-7.06/s2": "You multiplied the tops (35 × 3 = 105) and the bottoms (8 × 2 = 16).",
-            "FRAC-7.06/s3": "105 and 16 share no common factor, so 105/16 is already simplest.",
-            "FRAC-7.06/s4": "You wrote 105/16 as the mixed number 6 9/16 and checked it is bigger than 1 1/2."
+            "FRAC-7.06/s3": "4 3/8 × 1 1/2 = 105/16. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "4 3/8 × 1 1/2 = 105/16 = 6 9/16, which is bigger than 1 1/2."
           },
           "answer": {
             "value": {
@@ -1026,8 +1026,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 3 1/3 to 10/3 and 4 to 4/1.",
             "FRAC-7.06/s2": "You multiplied the tops (10 × 4 = 40) and the bottoms (3 × 1 = 3).",
-            "FRAC-7.06/s3": "40 and 3 share no common factor, so 40/3 is already simplest.",
-            "FRAC-7.06/s4": "You wrote 40/3 as the mixed number 13 1/3 and checked it is bigger than 4."
+            "FRAC-7.06/s3": "3 1/3 × 4 = 40/3. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "3 1/3 × 4 = 40/3 = 13 1/3, which is bigger than 4."
           },
           "answer": {
             "value": {
@@ -1078,8 +1078,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 13 1/3 to 40/3 and 2 1/3 to 7/3.",
             "FRAC-7.06/s2": "You multiplied the tops (40 × 7 = 280) and the bottoms (3 × 3 = 9).",
-            "FRAC-7.06/s3": "280 and 9 share no common factor, so 280/9 is already simplest.",
-            "FRAC-7.06/s4": "You wrote 280/9 as the mixed number 31 1/9 and checked it is bigger than 2 1/3."
+            "FRAC-7.06/s3": "13 1/3 × 2 1/3 = 280/9. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "13 1/3 × 2 1/3 = 280/9 = 31 1/9, which is bigger than 2 1/3."
           },
           "answer": {
             "value": {
@@ -1173,8 +1173,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 2 1/4 to 9/4 and 2 1/2 to 5/2.",
             "FRAC-7.06/s2": "You multiplied the tops (9 × 5 = 45) and the bottoms (4 × 2 = 8).",
-            "FRAC-7.06/s3": "45 and 8 share no common factor, so 45/8 is already simplest.",
-            "FRAC-7.06/s4": "You wrote 45/8 as the mixed number 5 5/8 and checked it is bigger than 2 1/2."
+            "FRAC-7.06/s3": "2 1/4 × 2 1/2 = 45/8. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "2 1/4 × 2 1/2 = 45/8 = 5 5/8, which is bigger than 2 1/2."
           },
           "answer": {
             "value": {
@@ -1240,8 +1240,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 5 5/8 to 45/8 and 1/4 to 1/4.",
             "FRAC-7.06/s2": "You multiplied the tops (45 × 1 = 45) and the bottoms (8 × 4 = 32).",
-            "FRAC-7.06/s3": "45 and 32 share no common factor, so 45/32 is already simplest.",
-            "FRAC-7.06/s4": "You wrote 45/32 as the mixed number 1 13/32 and checked it is bigger than 1/4."
+            "FRAC-7.06/s3": "5 5/8 × 1/4 = 45/32. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "5 5/8 × 1/4 = 45/32 = 1 13/32, which is bigger than 1/4."
           },
           "answer": {
             "value": {
@@ -1337,8 +1337,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 1 2/3 to 5/3 and 2/3 to 2/3.",
             "FRAC-7.06/s2": "You multiplied the tops (5 × 2 = 10) and the bottoms (3 × 3 = 9).",
-            "FRAC-7.06/s3": "10 and 9 share no common factor, so 10/9 is already simplest.",
-            "FRAC-7.06/s4": "You wrote 10/9 as the mixed number 1 1/9 and checked it is bigger than 2/3."
+            "FRAC-7.06/s3": "1 2/3 × 2/3 = 10/9. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "1 2/3 × 2/3 = 10/9 = 1 1/9, which is bigger than 2/3."
           },
           "answer": {
             "value": {
@@ -1402,8 +1402,8 @@
           "why": {
             "FRAC-7.06/s1": "You changed 1 1/9 to 10/9 and 2/3 to 2/3.",
             "FRAC-7.06/s2": "You multiplied the tops (10 × 2 = 20) and the bottoms (9 × 3 = 27).",
-            "FRAC-7.06/s3": "20 and 27 share no common factor, so 20/27 is already simplest.",
-            "FRAC-7.06/s4": "Your answer 20/27 is less than 1 whole, so it stays a fraction, and it is smaller than both numbers you started with."
+            "FRAC-7.06/s3": "1 1/9 × 2/3 = 20/27. Nothing cancels, so it is already simplest.",
+            "FRAC-7.06/s4": "1 1/9 × 2/3 = 20/27. It is less than 1, so it stays a fraction."
           },
           "answer": {
             "value": {

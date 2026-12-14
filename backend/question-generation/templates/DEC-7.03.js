@@ -32,7 +32,7 @@ const pickDigits = (rng, lo, hi) => {
 const D = (rng, lo, hi, p) => ({ n: pickDigits(rng, lo, hi), p });
 // Number-filled why lines for steps s1 (whole numbers) and s2 (decimal places), from the question's own numbers.
 const decWhy = (a, b) => ({
-  [`${N}/s1`]: `You multiplied ${a.n} x ${b.n} as whole numbers.`,
+  [`${N}/s1`]: `Without the points: ${a.n} x ${b.n} = ${a.n * b.n}.`,
   [`${N}/s2`]: `You counted the decimal places: ${a.p} + ${b.p} = ${a.p + b.p}.`,
 });
 

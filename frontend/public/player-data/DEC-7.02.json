@@ -171,9 +171,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 718 × 2 = 1436.",
+          "DEC-7.02/s1": "Without the point: 718 × 2 = 1436.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.18.",
-          "DEC-7.02/s3": "You put the point back in 1436 to give 2 decimal places: 14.36.",
+          "DEC-7.02/s3": "718 × 2 = 1436. Then give it 2 decimal places: 14.36.",
           "DEC-7.02/s4": "You rounded 7.18 to 7, and 7 × 2 is near 14.36."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -221,9 +221,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 55 × 3 = 165.",
+          "DEC-7.02/s1": "Without the point: 55 × 3 = 165.",
           "DEC-7.02/s2": "You counted 1 decimal place in 5.5.",
-          "DEC-7.02/s3": "You put the point back in 165 to give 1 decimal place: 16.5.",
+          "DEC-7.02/s3": "55 × 3 = 165. Then give it 1 decimal place: 16.5.",
           "DEC-7.02/s4": "You rounded 5.5 to 6, and 6 × 3 is near 16.5."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
@@ -271,9 +271,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 52 × 3 = 156.",
+          "DEC-7.02/s1": "Without the point: 52 × 3 = 156.",
           "DEC-7.02/s2": "You counted 1 decimal place in 5.2.",
-          "DEC-7.02/s3": "You put the point back in 156 to give 1 decimal place: 15.6.",
+          "DEC-7.02/s3": "52 × 3 = 156. Then give it 1 decimal place: 15.6.",
           "DEC-7.02/s4": "You rounded 5.2 to 5, and 5 × 3 is near 15.6."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
@@ -321,9 +321,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 17 × 4 = 68.",
+          "DEC-7.02/s1": "Without the point: 17 × 4 = 68.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.7.",
-          "DEC-7.02/s3": "You put the point back in 68 to give 1 decimal place: 6.8.",
+          "DEC-7.02/s3": "17 × 4 = 68. Then give it 1 decimal place: 6.8.",
           "DEC-7.02/s4": "You rounded 1.7 to 2, and 2 × 4 is near 6.8."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -371,9 +371,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 28 × 9 = 252.",
+          "DEC-7.02/s1": "Without the point: 28 × 9 = 252.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.8.",
-          "DEC-7.02/s3": "You put the point back in 252 to give 1 decimal place: 25.2.",
+          "DEC-7.02/s3": "28 × 9 = 252. Then give it 1 decimal place: 25.2.",
           "DEC-7.02/s4": "You rounded 2.8 to 3, and 3 × 9 is near 25.2."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -421,9 +421,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 498 × 6 = 2988.",
+          "DEC-7.02/s1": "Without the point: 498 × 6 = 2988.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.98.",
-          "DEC-7.02/s3": "You put the point back in 2988 to give 2 decimal places: 29.88.",
+          "DEC-7.02/s3": "498 × 6 = 2988. Then give it 2 decimal places: 29.88.",
           "DEC-7.02/s4": "You rounded 4.98 to 5, and 5 × 6 is near 29.88."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -471,9 +471,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 27 × 2 = 54.",
+          "DEC-7.02/s1": "Without the point: 27 × 2 = 54.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.7.",
-          "DEC-7.02/s3": "You put the point back in 54 to give 1 decimal place: 5.4.",
+          "DEC-7.02/s3": "27 × 2 = 54. Then give it 1 decimal place: 5.4.",
           "DEC-7.02/s4": "You rounded 2.7 to 3, and 3 × 2 is near 5.4."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -521,9 +521,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 91 × 6 = 546.",
+          "DEC-7.02/s1": "Without the point: 91 × 6 = 546.",
           "DEC-7.02/s2": "You counted 1 decimal place in 9.1.",
-          "DEC-7.02/s3": "You put the point back in 546 to give 1 decimal place: 54.6.",
+          "DEC-7.02/s3": "91 × 6 = 546. Then give it 1 decimal place: 54.6.",
           "DEC-7.02/s4": "You rounded 9.1 to 9, and 9 × 6 is near 54.6."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -571,9 +571,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 53 × 4 = 212.",
+          "DEC-7.02/s1": "Without the point: 53 × 4 = 212.",
           "DEC-7.02/s2": "You counted 1 decimal place in 5.3.",
-          "DEC-7.02/s3": "You put the point back in 212 to give 1 decimal place: 21.2.",
+          "DEC-7.02/s3": "53 × 4 = 212. Then give it 1 decimal place: 21.2.",
           "DEC-7.02/s4": "You rounded 5.3 to 5, and 5 × 4 is near 21.2."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -621,9 +621,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 787 × 8 = 6296.",
+          "DEC-7.02/s1": "Without the point: 787 × 8 = 6296.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.87.",
-          "DEC-7.02/s3": "You put the point back in 6296 to give 2 decimal places: 62.96.",
+          "DEC-7.02/s3": "787 × 8 = 6296. Then give it 2 decimal places: 62.96.",
           "DEC-7.02/s4": "You rounded 7.87 to 8, and 8 × 8 is near 62.96."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -671,9 +671,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 22 × 6 = 132.",
+          "DEC-7.02/s1": "Without the point: 22 × 6 = 132.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.2.",
-          "DEC-7.02/s3": "You put the point back in 132 to give 1 decimal place: 13.2.",
+          "DEC-7.02/s3": "22 × 6 = 132. Then give it 1 decimal place: 13.2.",
           "DEC-7.02/s4": "You rounded 2.2 to 2, and 2 × 6 is near 13.2."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -721,9 +721,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 24 × 5 = 120.",
+          "DEC-7.02/s1": "Without the point: 24 × 5 = 120.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.4.",
-          "DEC-7.02/s3": "You put the point back in 120 to give 1 decimal place: 12.",
+          "DEC-7.02/s3": "24 × 5 = 120. Then give it 1 decimal place: 12.",
           "DEC-7.02/s4": "You rounded 2.4 to 2, and 2 × 5 is near 12."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -771,9 +771,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 48 × 9 = 432.",
+          "DEC-7.02/s1": "Without the point: 48 × 9 = 432.",
           "DEC-7.02/s2": "You counted 1 decimal place in 4.8.",
-          "DEC-7.02/s3": "You put the point back in 432 to give 1 decimal place: 43.2.",
+          "DEC-7.02/s3": "48 × 9 = 432. Then give it 1 decimal place: 43.2.",
           "DEC-7.02/s4": "You rounded 4.8 to 5, and 5 × 9 is near 43.2."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -821,9 +821,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 72 × 8 = 576.",
+          "DEC-7.02/s1": "Without the point: 72 × 8 = 576.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.2.",
-          "DEC-7.02/s3": "You put the point back in 576 to give 1 decimal place: 57.6.",
+          "DEC-7.02/s3": "72 × 8 = 576. Then give it 1 decimal place: 57.6.",
           "DEC-7.02/s4": "You rounded 7.2 to 7, and 7 × 8 is near 57.6."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -871,9 +871,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 853 × 3 = 2559.",
+          "DEC-7.02/s1": "Without the point: 853 × 3 = 2559.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.53.",
-          "DEC-7.02/s3": "You put the point back in 2559 to give 2 decimal places: 25.59.",
+          "DEC-7.02/s3": "853 × 3 = 2559. Then give it 2 decimal places: 25.59.",
           "DEC-7.02/s4": "You rounded 8.53 to 9, and 9 × 3 is near 25.59."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -921,9 +921,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 17 × 5 = 85.",
+          "DEC-7.02/s1": "Without the point: 17 × 5 = 85.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.7.",
-          "DEC-7.02/s3": "You put the point back in 85 to give 1 decimal place: 8.5.",
+          "DEC-7.02/s3": "17 × 5 = 85. Then give it 1 decimal place: 8.5.",
           "DEC-7.02/s4": "You rounded 1.7 to 2, and 2 × 5 is near 8.5."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
@@ -971,9 +971,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 85 × 7 = 595.",
+          "DEC-7.02/s1": "Without the point: 85 × 7 = 595.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.5.",
-          "DEC-7.02/s3": "You put the point back in 595 to give 1 decimal place: 59.5.",
+          "DEC-7.02/s3": "85 × 7 = 595. Then give it 1 decimal place: 59.5.",
           "DEC-7.02/s4": "You rounded 8.5 to 9, and 9 × 7 is near 59.5."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -1021,9 +1021,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 555 × 7 = 3885.",
+          "DEC-7.02/s1": "Without the point: 555 × 7 = 3885.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.55.",
-          "DEC-7.02/s3": "You put the point back in 3885 to give 2 decimal places: 38.85.",
+          "DEC-7.02/s3": "555 × 7 = 3885. Then give it 2 decimal places: 38.85.",
           "DEC-7.02/s4": "You rounded 5.55 to 6, and 6 × 7 is near 38.85."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -1071,9 +1071,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 865 × 4 = 3460.",
+          "DEC-7.02/s1": "Without the point: 865 × 4 = 3460.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.65.",
-          "DEC-7.02/s3": "You put the point back in 3460 to give 2 decimal places: 34.6.",
+          "DEC-7.02/s3": "865 × 4 = 3460. Then give it 2 decimal places: 34.6.",
           "DEC-7.02/s4": "You rounded 8.65 to 9, and 9 × 4 is near 34.6."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
@@ -1121,9 +1121,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 14 × 4 = 56.",
+          "DEC-7.02/s1": "Without the point: 14 × 4 = 56.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.4.",
-          "DEC-7.02/s3": "You put the point back in 56 to give 1 decimal place: 5.6.",
+          "DEC-7.02/s3": "14 × 4 = 56. Then give it 1 decimal place: 5.6.",
           "DEC-7.02/s4": "You rounded 1.4 to 1, and 1 × 4 is near 5.6."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -1171,9 +1171,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 79 × 3 = 237.",
+          "DEC-7.02/s1": "Without the point: 79 × 3 = 237.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.9.",
-          "DEC-7.02/s3": "You put the point back in 237 to give 1 decimal place: 23.7.",
+          "DEC-7.02/s3": "79 × 3 = 237. Then give it 1 decimal place: 23.7.",
           "DEC-7.02/s4": "You rounded 7.9 to 8, and 8 × 3 is near 23.7."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
@@ -1221,9 +1221,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 88 × 3 = 264.",
+          "DEC-7.02/s1": "Without the point: 88 × 3 = 264.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.8.",
-          "DEC-7.02/s3": "You put the point back in 264 to give 1 decimal place: 26.4.",
+          "DEC-7.02/s3": "88 × 3 = 264. Then give it 1 decimal place: 26.4.",
           "DEC-7.02/s4": "You rounded 8.8 to 9, and 9 × 3 is near 26.4."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -1271,9 +1271,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 25 × 6 = 150.",
+          "DEC-7.02/s1": "Without the point: 25 × 6 = 150.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.5.",
-          "DEC-7.02/s3": "You put the point back in 150 to give 1 decimal place: 15.",
+          "DEC-7.02/s3": "25 × 6 = 150. Then give it 1 decimal place: 15.",
           "DEC-7.02/s4": "You rounded 2.5 to 3, and 3 × 6 is near 15."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -1321,9 +1321,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 77 × 6 = 462.",
+          "DEC-7.02/s1": "Without the point: 77 × 6 = 462.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.7.",
-          "DEC-7.02/s3": "You put the point back in 462 to give 1 decimal place: 46.2.",
+          "DEC-7.02/s3": "77 × 6 = 462. Then give it 1 decimal place: 46.2.",
           "DEC-7.02/s4": "You rounded 7.7 to 8, and 8 × 6 is near 46.2."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -1371,9 +1371,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 31 × 9 = 279.",
+          "DEC-7.02/s1": "Without the point: 31 × 9 = 279.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.1.",
-          "DEC-7.02/s3": "You put the point back in 279 to give 1 decimal place: 27.9.",
+          "DEC-7.02/s3": "31 × 9 = 279. Then give it 1 decimal place: 27.9.",
           "DEC-7.02/s4": "You rounded 3.1 to 3, and 3 × 9 is near 27.9."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -1421,9 +1421,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 97 × 4 = 388.",
+          "DEC-7.02/s1": "Without the point: 97 × 4 = 388.",
           "DEC-7.02/s2": "You counted 1 decimal place in 9.7.",
-          "DEC-7.02/s3": "You put the point back in 388 to give 1 decimal place: 38.8.",
+          "DEC-7.02/s3": "97 × 4 = 388. Then give it 1 decimal place: 38.8.",
           "DEC-7.02/s4": "You rounded 9.7 to 10, and 10 × 4 is near 38.8."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
@@ -1471,9 +1471,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 14 × 2 = 28.",
+          "DEC-7.02/s1": "Without the point: 14 × 2 = 28.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.4.",
-          "DEC-7.02/s3": "You put the point back in 28 to give 1 decimal place: 2.8.",
+          "DEC-7.02/s3": "14 × 2 = 28. Then give it 1 decimal place: 2.8.",
           "DEC-7.02/s4": "You rounded 1.4 to 1, and 1 × 2 is near 2.8."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -1521,9 +1521,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 73 × 7 = 511.",
+          "DEC-7.02/s1": "Without the point: 73 × 7 = 511.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.3.",
-          "DEC-7.02/s3": "You put the point back in 511 to give 1 decimal place: 51.1.",
+          "DEC-7.02/s3": "73 × 7 = 511. Then give it 1 decimal place: 51.1.",
           "DEC-7.02/s4": "You rounded 7.3 to 7, and 7 × 7 is near 51.1."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -1571,9 +1571,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 18 × 6 = 108.",
+          "DEC-7.02/s1": "Without the point: 18 × 6 = 108.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.8.",
-          "DEC-7.02/s3": "You put the point back in 108 to give 1 decimal place: 10.8.",
+          "DEC-7.02/s3": "18 × 6 = 108. Then give it 1 decimal place: 10.8.",
           "DEC-7.02/s4": "You rounded 1.8 to 2, and 2 × 6 is near 10.8."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -1621,9 +1621,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 29 × 4 = 116.",
+          "DEC-7.02/s1": "Without the point: 29 × 4 = 116.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.9.",
-          "DEC-7.02/s3": "You put the point back in 116 to give 1 decimal place: 11.6.",
+          "DEC-7.02/s3": "29 × 4 = 116. Then give it 1 decimal place: 11.6.",
           "DEC-7.02/s4": "You rounded 2.9 to 3, and 3 × 4 is near 11.6."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -1671,9 +1671,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 67 × 6 = 402.",
+          "DEC-7.02/s1": "Without the point: 67 × 6 = 402.",
           "DEC-7.02/s2": "You counted 1 decimal place in 6.7.",
-          "DEC-7.02/s3": "You put the point back in 402 to give 1 decimal place: 40.2.",
+          "DEC-7.02/s3": "67 × 6 = 402. Then give it 1 decimal place: 40.2.",
           "DEC-7.02/s4": "You rounded 6.7 to 7, and 7 × 6 is near 40.2."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -1721,9 +1721,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 785 × 7 = 5495.",
+          "DEC-7.02/s1": "Without the point: 785 × 7 = 5495.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.85.",
-          "DEC-7.02/s3": "You put the point back in 5495 to give 2 decimal places: 54.95.",
+          "DEC-7.02/s3": "785 × 7 = 5495. Then give it 2 decimal places: 54.95.",
           "DEC-7.02/s4": "You rounded 7.85 to 8, and 8 × 7 is near 54.95."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -1771,9 +1771,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 517 × 6 = 3102.",
+          "DEC-7.02/s1": "Without the point: 517 × 6 = 3102.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.17.",
-          "DEC-7.02/s3": "You put the point back in 3102 to give 2 decimal places: 31.02.",
+          "DEC-7.02/s3": "517 × 6 = 3102. Then give it 2 decimal places: 31.02.",
           "DEC-7.02/s4": "You rounded 5.17 to 5, and 5 × 6 is near 31.02."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -1821,9 +1821,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 14 × 5 = 70.",
+          "DEC-7.02/s1": "Without the point: 14 × 5 = 70.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.4.",
-          "DEC-7.02/s3": "You put the point back in 70 to give 1 decimal place: 7.",
+          "DEC-7.02/s3": "14 × 5 = 70. Then give it 1 decimal place: 7.",
           "DEC-7.02/s4": "You rounded 1.4 to 1, and 1 × 5 is near 7."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -1871,9 +1871,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 897 × 5 = 4485.",
+          "DEC-7.02/s1": "Without the point: 897 × 5 = 4485.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.97.",
-          "DEC-7.02/s3": "You put the point back in 4485 to give 2 decimal places: 44.85.",
+          "DEC-7.02/s3": "897 × 5 = 4485. Then give it 2 decimal places: 44.85.",
           "DEC-7.02/s4": "You rounded 8.97 to 9, and 9 × 5 is near 44.85."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
@@ -1921,9 +1921,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 774 × 4 = 3096.",
+          "DEC-7.02/s1": "Without the point: 774 × 4 = 3096.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.74.",
-          "DEC-7.02/s3": "You put the point back in 3096 to give 2 decimal places: 30.96.",
+          "DEC-7.02/s3": "774 × 4 = 3096. Then give it 2 decimal places: 30.96.",
           "DEC-7.02/s4": "You rounded 7.74 to 8, and 8 × 4 is near 30.96."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -1971,9 +1971,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 951 × 5 = 4755.",
+          "DEC-7.02/s1": "Without the point: 951 × 5 = 4755.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.51.",
-          "DEC-7.02/s3": "You put the point back in 4755 to give 2 decimal places: 47.55.",
+          "DEC-7.02/s3": "951 × 5 = 4755. Then give it 2 decimal places: 47.55.",
           "DEC-7.02/s4": "You rounded 9.51 to 10, and 10 × 5 is near 47.55."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
@@ -2021,9 +2021,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 14 × 5 = 70.",
+          "DEC-7.02/s1": "Without the point: 14 × 5 = 70.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.4.",
-          "DEC-7.02/s3": "You put the point back in 70 to give 1 decimal place: 7.",
+          "DEC-7.02/s3": "14 × 5 = 70. Then give it 1 decimal place: 7.",
           "DEC-7.02/s4": "You rounded 1.4 to 1, and 1 × 5 is near 7."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -2071,9 +2071,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 83 × 4 = 332.",
+          "DEC-7.02/s1": "Without the point: 83 × 4 = 332.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.3.",
-          "DEC-7.02/s3": "You put the point back in 332 to give 1 decimal place: 33.2.",
+          "DEC-7.02/s3": "83 × 4 = 332. Then give it 1 decimal place: 33.2.",
           "DEC-7.02/s4": "You rounded 8.3 to 8, and 8 × 4 is near 33.2."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -2121,9 +2121,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 36 × 6 = 216.",
+          "DEC-7.02/s1": "Without the point: 36 × 6 = 216.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.6.",
-          "DEC-7.02/s3": "You put the point back in 216 to give 1 decimal place: 21.6.",
+          "DEC-7.02/s3": "36 × 6 = 216. Then give it 1 decimal place: 21.6.",
           "DEC-7.02/s4": "You rounded 3.6 to 4, and 4 × 6 is near 21.6."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -2171,9 +2171,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 78 × 8 = 624.",
+          "DEC-7.02/s1": "Without the point: 78 × 8 = 624.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.8.",
-          "DEC-7.02/s3": "You put the point back in 624 to give 1 decimal place: 62.4.",
+          "DEC-7.02/s3": "78 × 8 = 624. Then give it 1 decimal place: 62.4.",
           "DEC-7.02/s4": "You rounded 7.8 to 8, and 8 × 8 is near 62.4."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -2221,9 +2221,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 26 × 5 = 130.",
+          "DEC-7.02/s1": "Without the point: 26 × 5 = 130.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.6.",
-          "DEC-7.02/s3": "You put the point back in 130 to give 1 decimal place: 13.",
+          "DEC-7.02/s3": "26 × 5 = 130. Then give it 1 decimal place: 13.",
           "DEC-7.02/s4": "You rounded 2.6 to 3, and 3 × 5 is near 13."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -2271,9 +2271,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 999 × 2 = 1998.",
+          "DEC-7.02/s1": "Without the point: 999 × 2 = 1998.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.99.",
-          "DEC-7.02/s3": "You put the point back in 1998 to give 2 decimal places: 19.98.",
+          "DEC-7.02/s3": "999 × 2 = 1998. Then give it 2 decimal places: 19.98.",
           "DEC-7.02/s4": "You rounded 9.99 to 10, and 10 × 2 is near 19.98."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -2321,9 +2321,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 798 × 7 = 5586.",
+          "DEC-7.02/s1": "Without the point: 798 × 7 = 5586.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.98.",
-          "DEC-7.02/s3": "You put the point back in 5586 to give 2 decimal places: 55.86.",
+          "DEC-7.02/s3": "798 × 7 = 5586. Then give it 2 decimal places: 55.86.",
           "DEC-7.02/s4": "You rounded 7.98 to 8, and 8 × 7 is near 55.86."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -2371,9 +2371,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 49 × 2 = 98.",
+          "DEC-7.02/s1": "Without the point: 49 × 2 = 98.",
           "DEC-7.02/s2": "You counted 1 decimal place in 4.9.",
-          "DEC-7.02/s3": "You put the point back in 98 to give 1 decimal place: 9.8.",
+          "DEC-7.02/s3": "49 × 2 = 98. Then give it 1 decimal place: 9.8.",
           "DEC-7.02/s4": "You rounded 4.9 to 5, and 5 × 2 is near 9.8."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
@@ -2421,9 +2421,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 471 × 7 = 3297.",
+          "DEC-7.02/s1": "Without the point: 471 × 7 = 3297.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.71.",
-          "DEC-7.02/s3": "You put the point back in 3297 to give 2 decimal places: 32.97.",
+          "DEC-7.02/s3": "471 × 7 = 3297. Then give it 2 decimal places: 32.97.",
           "DEC-7.02/s4": "You rounded 4.71 to 5, and 5 × 7 is near 32.97."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -2471,9 +2471,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 589 × 7 = 4123.",
+          "DEC-7.02/s1": "Without the point: 589 × 7 = 4123.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.89.",
-          "DEC-7.02/s3": "You put the point back in 4123 to give 2 decimal places: 41.23.",
+          "DEC-7.02/s3": "589 × 7 = 4123. Then give it 2 decimal places: 41.23.",
           "DEC-7.02/s4": "You rounded 5.89 to 6, and 6 × 7 is near 41.23."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -2521,9 +2521,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 34 × 5 = 170.",
+          "DEC-7.02/s1": "Without the point: 34 × 5 = 170.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.4.",
-          "DEC-7.02/s3": "You put the point back in 170 to give 1 decimal place: 17.",
+          "DEC-7.02/s3": "34 × 5 = 170. Then give it 1 decimal place: 17.",
           "DEC-7.02/s4": "You rounded 3.4 to 3, and 3 × 5 is near 17."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -2571,9 +2571,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 56 × 5 = 280.",
+          "DEC-7.02/s1": "Without the point: 56 × 5 = 280.",
           "DEC-7.02/s2": "You counted 1 decimal place in 5.6.",
-          "DEC-7.02/s3": "You put the point back in 280 to give 1 decimal place: 28.",
+          "DEC-7.02/s3": "56 × 5 = 280. Then give it 1 decimal place: 28.",
           "DEC-7.02/s4": "You rounded 5.6 to 6, and 6 × 5 is near 28."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -2621,9 +2621,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 96 × 3 = 288.",
+          "DEC-7.02/s1": "Without the point: 96 × 3 = 288.",
           "DEC-7.02/s2": "You counted 1 decimal place in 9.6.",
-          "DEC-7.02/s3": "You put the point back in 288 to give 1 decimal place: 28.8.",
+          "DEC-7.02/s3": "96 × 3 = 288. Then give it 1 decimal place: 28.8.",
           "DEC-7.02/s4": "You rounded 9.6 to 10, and 10 × 3 is near 28.8."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -2671,9 +2671,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 15 × 4 = 60.",
+          "DEC-7.02/s1": "Without the point: 15 × 4 = 60.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.5.",
-          "DEC-7.02/s3": "You put the point back in 60 to give 1 decimal place: 6.",
+          "DEC-7.02/s3": "15 × 4 = 60. Then give it 1 decimal place: 6.",
           "DEC-7.02/s4": "You rounded 1.5 to 2, and 2 × 4 is near 6."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -2721,9 +2721,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 546 × 7 = 3822.",
+          "DEC-7.02/s1": "Without the point: 546 × 7 = 3822.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.46.",
-          "DEC-7.02/s3": "You put the point back in 3822 to give 2 decimal places: 38.22.",
+          "DEC-7.02/s3": "546 × 7 = 3822. Then give it 2 decimal places: 38.22.",
           "DEC-7.02/s4": "You rounded 5.46 to 5, and 5 × 7 is near 38.22."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -2771,9 +2771,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 59 × 4 = 236.",
+          "DEC-7.02/s1": "Without the point: 59 × 4 = 236.",
           "DEC-7.02/s2": "You counted 1 decimal place in 5.9.",
-          "DEC-7.02/s3": "You put the point back in 236 to give 1 decimal place: 23.6.",
+          "DEC-7.02/s3": "59 × 4 = 236. Then give it 1 decimal place: 23.6.",
           "DEC-7.02/s4": "You rounded 5.9 to 6, and 6 × 4 is near 23.6."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -2821,9 +2821,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 38 × 5 = 190.",
+          "DEC-7.02/s1": "Without the point: 38 × 5 = 190.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.8.",
-          "DEC-7.02/s3": "You put the point back in 190 to give 1 decimal place: 19.",
+          "DEC-7.02/s3": "38 × 5 = 190. Then give it 1 decimal place: 19.",
           "DEC-7.02/s4": "You rounded 3.8 to 4, and 4 × 5 is near 19."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -2871,9 +2871,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 24 × 6 = 144.",
+          "DEC-7.02/s1": "Without the point: 24 × 6 = 144.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.4.",
-          "DEC-7.02/s3": "You put the point back in 144 to give 1 decimal place: 14.4.",
+          "DEC-7.02/s3": "24 × 6 = 144. Then give it 1 decimal place: 14.4.",
           "DEC-7.02/s4": "You rounded 2.4 to 2, and 2 × 6 is near 14.4."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -2921,9 +2921,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 12 × 9 = 108.",
+          "DEC-7.02/s1": "Without the point: 12 × 9 = 108.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.2.",
-          "DEC-7.02/s3": "You put the point back in 108 to give 1 decimal place: 10.8.",
+          "DEC-7.02/s3": "12 × 9 = 108. Then give it 1 decimal place: 10.8.",
           "DEC-7.02/s4": "You rounded 1.2 to 1, and 1 × 9 is near 10.8."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -2971,9 +2971,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 423 × 5 = 2115.",
+          "DEC-7.02/s1": "Without the point: 423 × 5 = 2115.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.23.",
-          "DEC-7.02/s3": "You put the point back in 2115 to give 2 decimal places: 21.15.",
+          "DEC-7.02/s3": "423 × 5 = 2115. Then give it 2 decimal places: 21.15.",
           "DEC-7.02/s4": "You rounded 4.23 to 4, and 4 × 5 is near 21.15."
         },
         "templateId": "DEC-7.02/t-easy-litres",
@@ -3021,9 +3021,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 27 × 5 = 135.",
+          "DEC-7.02/s1": "Without the point: 27 × 5 = 135.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.7.",
-          "DEC-7.02/s3": "You put the point back in 135 to give 1 decimal place: 13.5.",
+          "DEC-7.02/s3": "27 × 5 = 135. Then give it 1 decimal place: 13.5.",
           "DEC-7.02/s4": "You rounded 2.7 to 3, and 3 × 5 is near 13.5."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
@@ -3071,9 +3071,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 74 × 5 = 370.",
+          "DEC-7.02/s1": "Without the point: 74 × 5 = 370.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.4.",
-          "DEC-7.02/s3": "You put the point back in 370 to give 1 decimal place: 37.",
+          "DEC-7.02/s3": "74 × 5 = 370. Then give it 1 decimal place: 37.",
           "DEC-7.02/s4": "You rounded 7.4 to 7, and 7 × 5 is near 37."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
@@ -3121,9 +3121,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 64 × 4 = 256.",
+          "DEC-7.02/s1": "Without the point: 64 × 4 = 256.",
           "DEC-7.02/s2": "You counted 1 decimal place in 6.4.",
-          "DEC-7.02/s3": "You put the point back in 256 to give 1 decimal place: 25.6.",
+          "DEC-7.02/s3": "64 × 4 = 256. Then give it 1 decimal place: 25.6.",
           "DEC-7.02/s4": "You rounded 6.4 to 6, and 6 × 4 is near 25.6."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
@@ -3173,9 +3173,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 538 × 4 = 2152.",
+          "DEC-7.02/s1": "Without the point: 538 × 4 = 2152.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.38.",
-          "DEC-7.02/s3": "You put the point back in 2152 to give 2 decimal places: 21.52.",
+          "DEC-7.02/s3": "538 × 4 = 2152. Then give it 2 decimal places: 21.52.",
           "DEC-7.02/s4": "You rounded 5.38 to 5, and 5 × 4 is near 21.52."
         },
         "templateId": "DEC-7.02/t-std-drone",
@@ -3223,9 +3223,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 568 × 9 = 5112.",
+          "DEC-7.02/s1": "Without the point: 568 × 9 = 5112.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.68.",
-          "DEC-7.02/s3": "You put the point back in 5112 to give 2 decimal places: 51.12.",
+          "DEC-7.02/s3": "568 × 9 = 5112. Then give it 2 decimal places: 51.12.",
           "DEC-7.02/s4": "You rounded 5.68 to 6, and 6 × 9 is near 51.12."
         },
         "templateId": "DEC-7.02/t-std-two-places",
@@ -3273,9 +3273,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 466 × 5 = 2330.",
+          "DEC-7.02/s1": "Without the point: 466 × 5 = 2330.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.66.",
-          "DEC-7.02/s3": "You put the point back in 2330 to give 2 decimal places: 23.3.",
+          "DEC-7.02/s3": "466 × 5 = 2330. Then give it 2 decimal places: 23.3.",
           "DEC-7.02/s4": "You rounded 4.66 to 5, and 5 × 5 is near 23.3."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -3323,9 +3323,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 988 × 3 = 2964.",
+          "DEC-7.02/s1": "Without the point: 988 × 3 = 2964.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.88.",
-          "DEC-7.02/s3": "You put the point back in 2964 to give 2 decimal places: 29.64.",
+          "DEC-7.02/s3": "988 × 3 = 2964. Then give it 2 decimal places: 29.64.",
           "DEC-7.02/s4": "You rounded 9.88 to 10, and 10 × 3 is near 29.64."
         },
         "templateId": "DEC-7.02/t-std-car",
@@ -3375,9 +3375,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 89 × 5 = 445.",
+          "DEC-7.02/s1": "Without the point: 89 × 5 = 445.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.9.",
-          "DEC-7.02/s3": "You put the point back in 445 to give 1 decimal place: 44.5.",
+          "DEC-7.02/s3": "89 × 5 = 445. Then give it 1 decimal place: 44.5.",
           "DEC-7.02/s4": "You rounded 8.9 to 9, and 9 × 5 is near 44.5."
         },
         "templateId": "DEC-7.02/t-std-car",
@@ -3427,9 +3427,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 36 × 5 = 180.",
+          "DEC-7.02/s1": "Without the point: 36 × 5 = 180.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.6.",
-          "DEC-7.02/s3": "You put the point back in 180 to give 1 decimal place: 18.",
+          "DEC-7.02/s3": "36 × 5 = 180. Then give it 1 decimal place: 18.",
           "DEC-7.02/s4": "You rounded 3.6 to 4, and 4 × 5 is near 18."
         },
         "templateId": "DEC-7.02/t-std-car",
@@ -3479,9 +3479,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 766 × 4 = 3064.",
+          "DEC-7.02/s1": "Without the point: 766 × 4 = 3064.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.66.",
-          "DEC-7.02/s3": "You put the point back in 3064 to give 2 decimal places: 30.64.",
+          "DEC-7.02/s3": "766 × 4 = 3064. Then give it 2 decimal places: 30.64.",
           "DEC-7.02/s4": "You rounded 7.66 to 8, and 8 × 4 is near 30.64."
         },
         "templateId": "DEC-7.02/t-std-maize",
@@ -3529,9 +3529,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 395 × 5 = 1975.",
+          "DEC-7.02/s1": "Without the point: 395 × 5 = 1975.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.95.",
-          "DEC-7.02/s3": "You put the point back in 1975 to give 2 decimal places: 19.75.",
+          "DEC-7.02/s3": "395 × 5 = 1975. Then give it 2 decimal places: 19.75.",
           "DEC-7.02/s4": "You rounded 3.95 to 4, and 4 × 5 is near 19.75."
         },
         "templateId": "DEC-7.02/t-std-drone",
@@ -3579,9 +3579,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 743 × 8 = 5944.",
+          "DEC-7.02/s1": "Without the point: 743 × 8 = 5944.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.43.",
-          "DEC-7.02/s3": "You put the point back in 5944 to give 2 decimal places: 59.44.",
+          "DEC-7.02/s3": "743 × 8 = 5944. Then give it 2 decimal places: 59.44.",
           "DEC-7.02/s4": "You rounded 7.43 to 7, and 7 × 8 is near 59.44."
         },
         "templateId": "DEC-7.02/t-std-two-places",
@@ -3629,9 +3629,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 744 × 6 = 4464.",
+          "DEC-7.02/s1": "Without the point: 744 × 6 = 4464.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.44.",
-          "DEC-7.02/s3": "You put the point back in 4464 to give 2 decimal places: 44.64.",
+          "DEC-7.02/s3": "744 × 6 = 4464. Then give it 2 decimal places: 44.64.",
           "DEC-7.02/s4": "You rounded 7.44 to 7, and 7 × 6 is near 44.64."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -3679,9 +3679,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 9893 × 7 = 69251.",
+          "DEC-7.02/s1": "Without the point: 9893 × 7 = 69251.",
           "DEC-7.02/s2": "You counted 3 decimal places in 9.893.",
-          "DEC-7.02/s3": "You put the point back in 69251 to give 3 decimal places: 69.251.",
+          "DEC-7.02/s3": "9893 × 7 = 69251. Then give it 3 decimal places: 69.251.",
           "DEC-7.02/s4": "You rounded 9.893 to 10, and 10 × 7 is near 69.251."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -3729,9 +3729,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 957 × 7 = 6699.",
+          "DEC-7.02/s1": "Without the point: 957 × 7 = 6699.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.57.",
-          "DEC-7.02/s3": "You put the point back in 6699 to give 2 decimal places: 66.99.",
+          "DEC-7.02/s3": "957 × 7 = 6699. Then give it 2 decimal places: 66.99.",
           "DEC-7.02/s4": "You rounded 9.57 to 10, and 10 × 7 is near 66.99."
         },
         "templateId": "DEC-7.02/t-std-maize",
@@ -3779,9 +3779,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 284 × 8 = 2272.",
+          "DEC-7.02/s1": "Without the point: 284 × 8 = 2272.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.84.",
-          "DEC-7.02/s3": "You put the point back in 2272 to give 2 decimal places: 22.72.",
+          "DEC-7.02/s3": "284 × 8 = 2272. Then give it 2 decimal places: 22.72.",
           "DEC-7.02/s4": "You rounded 2.84 to 3, and 3 × 8 is near 22.72."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -3829,9 +3829,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 11 × 5 = 55.",
+          "DEC-7.02/s1": "Without the point: 11 × 5 = 55.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.1.",
-          "DEC-7.02/s3": "You put the point back in 55 to give 1 decimal place: 5.5.",
+          "DEC-7.02/s3": "11 × 5 = 55. Then give it 1 decimal place: 5.5.",
           "DEC-7.02/s4": "You rounded 1.1 to 1, and 1 × 5 is near 5.5."
         },
         "templateId": "DEC-7.02/t-std-car",
@@ -3881,9 +3881,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 3182 × 9 = 28638.",
+          "DEC-7.02/s1": "Without the point: 3182 × 9 = 28638.",
           "DEC-7.02/s2": "You counted 3 decimal places in 3.182.",
-          "DEC-7.02/s3": "You put the point back in 28638 to give 3 decimal places: 28.638.",
+          "DEC-7.02/s3": "3182 × 9 = 28638. Then give it 3 decimal places: 28.638.",
           "DEC-7.02/s4": "You rounded 3.182 to 3, and 3 × 9 is near 28.638."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -3931,9 +3931,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 626 × 5 = 3130.",
+          "DEC-7.02/s1": "Without the point: 626 × 5 = 3130.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.26.",
-          "DEC-7.02/s3": "You put the point back in 3130 to give 2 decimal places: 31.3.",
+          "DEC-7.02/s3": "626 × 5 = 3130. Then give it 2 decimal places: 31.3.",
           "DEC-7.02/s4": "You rounded 6.26 to 6, and 6 × 5 is near 31.3."
         },
         "templateId": "DEC-7.02/t-std-maize",
@@ -3981,9 +3981,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 918 × 4 = 3672.",
+          "DEC-7.02/s1": "Without the point: 918 × 4 = 3672.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.18.",
-          "DEC-7.02/s3": "You put the point back in 3672 to give 2 decimal places: 36.72.",
+          "DEC-7.02/s3": "918 × 4 = 3672. Then give it 2 decimal places: 36.72.",
           "DEC-7.02/s4": "You rounded 9.18 to 9, and 9 × 4 is near 36.72."
         },
         "templateId": "DEC-7.02/t-std-maize",
@@ -4031,9 +4031,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 122 × 3 = 366.",
+          "DEC-7.02/s1": "Without the point: 122 × 3 = 366.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.22.",
-          "DEC-7.02/s3": "You put the point back in 366 to give 2 decimal places: 3.66.",
+          "DEC-7.02/s3": "122 × 3 = 366. Then give it 2 decimal places: 3.66.",
           "DEC-7.02/s4": "You rounded 1.22 to 1, and 1 × 3 is near 3.66."
         },
         "templateId": "DEC-7.02/t-std-drone",
@@ -4081,9 +4081,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 369 × 3 = 1107.",
+          "DEC-7.02/s1": "Without the point: 369 × 3 = 1107.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.69.",
-          "DEC-7.02/s3": "You put the point back in 1107 to give 2 decimal places: 11.07.",
+          "DEC-7.02/s3": "369 × 3 = 1107. Then give it 2 decimal places: 11.07.",
           "DEC-7.02/s4": "You rounded 3.69 to 4, and 4 × 3 is near 11.07."
         },
         "templateId": "DEC-7.02/t-std-two-places",
@@ -4131,9 +4131,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 464 × 3 = 1392.",
+          "DEC-7.02/s1": "Without the point: 464 × 3 = 1392.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.64.",
-          "DEC-7.02/s3": "You put the point back in 1392 to give 2 decimal places: 13.92.",
+          "DEC-7.02/s3": "464 × 3 = 1392. Then give it 2 decimal places: 13.92.",
           "DEC-7.02/s4": "You rounded 4.64 to 5, and 5 × 3 is near 13.92."
         },
         "templateId": "DEC-7.02/t-std-maize",
@@ -4181,9 +4181,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 9861 × 9 = 88749.",
+          "DEC-7.02/s1": "Without the point: 9861 × 9 = 88749.",
           "DEC-7.02/s2": "You counted 3 decimal places in 9.861.",
-          "DEC-7.02/s3": "You put the point back in 88749 to give 3 decimal places: 88.749.",
+          "DEC-7.02/s3": "9861 × 9 = 88749. Then give it 3 decimal places: 88.749.",
           "DEC-7.02/s4": "You rounded 9.861 to 10, and 10 × 9 is near 88.749."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -4231,9 +4231,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 291 × 4 = 1164.",
+          "DEC-7.02/s1": "Without the point: 291 × 4 = 1164.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.91.",
-          "DEC-7.02/s3": "You put the point back in 1164 to give 2 decimal places: 11.64.",
+          "DEC-7.02/s3": "291 × 4 = 1164. Then give it 2 decimal places: 11.64.",
           "DEC-7.02/s4": "You rounded 2.91 to 3, and 3 × 4 is near 11.64."
         },
         "templateId": "DEC-7.02/t-std-drone",
@@ -4281,9 +4281,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 286 × 8 = 2288.",
+          "DEC-7.02/s1": "Without the point: 286 × 8 = 2288.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.86.",
-          "DEC-7.02/s3": "You put the point back in 2288 to give 2 decimal places: 22.88.",
+          "DEC-7.02/s3": "286 × 8 = 2288. Then give it 2 decimal places: 22.88.",
           "DEC-7.02/s4": "You rounded 2.86 to 3, and 3 × 8 is near 22.88."
         },
         "templateId": "DEC-7.02/t-std-two-places",
@@ -4331,9 +4331,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 237 × 4 = 948.",
+          "DEC-7.02/s1": "Without the point: 237 × 4 = 948.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.37.",
-          "DEC-7.02/s3": "You put the point back in 948 to give 2 decimal places: 9.48.",
+          "DEC-7.02/s3": "237 × 4 = 948. Then give it 2 decimal places: 9.48.",
           "DEC-7.02/s4": "You rounded 2.37 to 2, and 2 × 4 is near 9.48."
         },
         "templateId": "DEC-7.02/t-std-maize",
@@ -4381,9 +4381,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 767 × 4 = 3068.",
+          "DEC-7.02/s1": "Without the point: 767 × 4 = 3068.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.67.",
-          "DEC-7.02/s3": "You put the point back in 3068 to give 2 decimal places: 30.68.",
+          "DEC-7.02/s3": "767 × 4 = 3068. Then give it 2 decimal places: 30.68.",
           "DEC-7.02/s4": "You rounded 7.67 to 8, and 8 × 4 is near 30.68."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -4431,9 +4431,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 9565 × 4 = 38260.",
+          "DEC-7.02/s1": "Without the point: 9565 × 4 = 38260.",
           "DEC-7.02/s2": "You counted 3 decimal places in 9.565.",
-          "DEC-7.02/s3": "You put the point back in 38260 to give 3 decimal places: 38.26.",
+          "DEC-7.02/s3": "9565 × 4 = 38260. Then give it 3 decimal places: 38.26.",
           "DEC-7.02/s4": "You rounded 9.565 to 10, and 10 × 4 is near 38.26."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -4481,9 +4481,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 614 × 6 = 3684.",
+          "DEC-7.02/s1": "Without the point: 614 × 6 = 3684.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.14.",
-          "DEC-7.02/s3": "You put the point back in 3684 to give 2 decimal places: 36.84.",
+          "DEC-7.02/s3": "614 × 6 = 3684. Then give it 2 decimal places: 36.84.",
           "DEC-7.02/s4": "You rounded 6.14 to 6, and 6 × 6 is near 36.84."
         },
         "templateId": "DEC-7.02/t-std-maize",
@@ -4531,9 +4531,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 484 × 6 = 2904.",
+          "DEC-7.02/s1": "Without the point: 484 × 6 = 2904.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.84.",
-          "DEC-7.02/s3": "You put the point back in 2904 to give 2 decimal places: 29.04.",
+          "DEC-7.02/s3": "484 × 6 = 2904. Then give it 2 decimal places: 29.04.",
           "DEC-7.02/s4": "You rounded 4.84 to 5, and 5 × 6 is near 29.04."
         },
         "templateId": "DEC-7.02/t-std-car",
@@ -4583,9 +4583,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 676 × 3 = 2028.",
+          "DEC-7.02/s1": "Without the point: 676 × 3 = 2028.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.76.",
-          "DEC-7.02/s3": "You put the point back in 2028 to give 2 decimal places: 20.28.",
+          "DEC-7.02/s3": "676 × 3 = 2028. Then give it 2 decimal places: 20.28.",
           "DEC-7.02/s4": "You rounded 6.76 to 7, and 7 × 3 is near 20.28."
         },
         "templateId": "DEC-7.02/t-std-maize",
@@ -4633,9 +4633,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 26 × 7 = 182.",
+          "DEC-7.02/s1": "Without the point: 26 × 7 = 182.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.6.",
-          "DEC-7.02/s3": "You put the point back in 182 to give 1 decimal place: 18.2.",
+          "DEC-7.02/s3": "26 × 7 = 182. Then give it 1 decimal place: 18.2.",
           "DEC-7.02/s4": "You rounded 2.6 to 3, and 3 × 7 is near 18.2."
         },
         "templateId": "DEC-7.02/t-std-car",
@@ -4685,9 +4685,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 41 × 7 = 287.",
+          "DEC-7.02/s1": "Without the point: 41 × 7 = 287.",
           "DEC-7.02/s2": "You counted 1 decimal place in 4.1.",
-          "DEC-7.02/s3": "You put the point back in 287 to give 1 decimal place: 28.7.",
+          "DEC-7.02/s3": "41 × 7 = 287. Then give it 1 decimal place: 28.7.",
           "DEC-7.02/s4": "You rounded 4.1 to 4, and 4 × 7 is near 28.7."
         },
         "templateId": "DEC-7.02/t-std-car",
@@ -4737,9 +4737,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 812 × 3 = 2436.",
+          "DEC-7.02/s1": "Without the point: 812 × 3 = 2436.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.12.",
-          "DEC-7.02/s3": "You put the point back in 2436 to give 2 decimal places: 24.36.",
+          "DEC-7.02/s3": "812 × 3 = 2436. Then give it 2 decimal places: 24.36.",
           "DEC-7.02/s4": "You rounded 8.12 to 8, and 8 × 3 is near 24.36."
         },
         "templateId": "DEC-7.02/t-std-two-places",
@@ -4787,9 +4787,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 931 × 4 = 3724.",
+          "DEC-7.02/s1": "Without the point: 931 × 4 = 3724.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.31.",
-          "DEC-7.02/s3": "You put the point back in 3724 to give 2 decimal places: 37.24.",
+          "DEC-7.02/s3": "931 × 4 = 3724. Then give it 2 decimal places: 37.24.",
           "DEC-7.02/s4": "You rounded 9.31 to 9, and 9 × 4 is near 37.24."
         },
         "templateId": "DEC-7.02/t-std-two-places",
@@ -4837,9 +4837,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 71 × 3 = 213.",
+          "DEC-7.02/s1": "Without the point: 71 × 3 = 213.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.1.",
-          "DEC-7.02/s3": "You put the point back in 213 to give 1 decimal place: 21.3.",
+          "DEC-7.02/s3": "71 × 3 = 213. Then give it 1 decimal place: 21.3.",
           "DEC-7.02/s4": "You rounded 7.1 to 7, and 7 × 3 is near 21.3."
         },
         "templateId": "DEC-7.02/t-std-car",
@@ -4889,9 +4889,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 418 × 3 = 1254.",
+          "DEC-7.02/s1": "Without the point: 418 × 3 = 1254.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.18.",
-          "DEC-7.02/s3": "You put the point back in 1254 to give 2 decimal places: 12.54.",
+          "DEC-7.02/s3": "418 × 3 = 1254. Then give it 2 decimal places: 12.54.",
           "DEC-7.02/s4": "You rounded 4.18 to 4, and 4 × 3 is near 12.54."
         },
         "templateId": "DEC-7.02/t-std-drone",
@@ -4939,9 +4939,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 826 × 5 = 4130.",
+          "DEC-7.02/s1": "Without the point: 826 × 5 = 4130.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.26.",
-          "DEC-7.02/s3": "You put the point back in 4130 to give 2 decimal places: 41.3.",
+          "DEC-7.02/s3": "826 × 5 = 4130. Then give it 2 decimal places: 41.3.",
           "DEC-7.02/s4": "You rounded 8.26 to 8, and 8 × 5 is near 41.3."
         },
         "templateId": "DEC-7.02/t-std-drone",
@@ -4989,9 +4989,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 236 × 7 = 1652.",
+          "DEC-7.02/s1": "Without the point: 236 × 7 = 1652.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.36.",
-          "DEC-7.02/s3": "You put the point back in 1652 to give 2 decimal places: 16.52.",
+          "DEC-7.02/s3": "236 × 7 = 1652. Then give it 2 decimal places: 16.52.",
           "DEC-7.02/s4": "You rounded 2.36 to 2, and 2 × 7 is near 16.52."
         },
         "templateId": "DEC-7.02/t-std-two-places",
@@ -5039,9 +5039,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 524 × 7 = 3668.",
+          "DEC-7.02/s1": "Without the point: 524 × 7 = 3668.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.24.",
-          "DEC-7.02/s3": "You put the point back in 3668 to give 2 decimal places: 36.68.",
+          "DEC-7.02/s3": "524 × 7 = 3668. Then give it 2 decimal places: 36.68.",
           "DEC-7.02/s4": "You rounded 5.24 to 5, and 5 × 7 is near 36.68."
         },
         "templateId": "DEC-7.02/t-std-maize",
@@ -5089,9 +5089,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 122 × 4 = 488.",
+          "DEC-7.02/s1": "Without the point: 122 × 4 = 488.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.22.",
-          "DEC-7.02/s3": "You put the point back in 488 to give 2 decimal places: 4.88.",
+          "DEC-7.02/s3": "122 × 4 = 488. Then give it 2 decimal places: 4.88.",
           "DEC-7.02/s4": "You rounded 1.22 to 1, and 1 × 4 is near 4.88."
         },
         "templateId": "DEC-7.02/t-std-maize",
@@ -5139,9 +5139,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 2227 × 5 = 11135.",
+          "DEC-7.02/s1": "Without the point: 2227 × 5 = 11135.",
           "DEC-7.02/s2": "You counted 3 decimal places in 2.227.",
-          "DEC-7.02/s3": "You put the point back in 11135 to give 3 decimal places: 11.135.",
+          "DEC-7.02/s3": "2227 × 5 = 11135. Then give it 3 decimal places: 11.135.",
           "DEC-7.02/s4": "You rounded 2.227 to 2, and 2 × 5 is near 11.135."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -5189,9 +5189,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 433 × 3 = 1299.",
+          "DEC-7.02/s1": "Without the point: 433 × 3 = 1299.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.33.",
-          "DEC-7.02/s3": "You put the point back in 1299 to give 2 decimal places: 12.99.",
+          "DEC-7.02/s3": "433 × 3 = 1299. Then give it 2 decimal places: 12.99.",
           "DEC-7.02/s4": "You rounded 4.33 to 4, and 4 × 3 is near 12.99."
         },
         "templateId": "DEC-7.02/t-std-two-places",
@@ -5239,9 +5239,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 198 × 4 = 792.",
+          "DEC-7.02/s1": "Without the point: 198 × 4 = 792.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.98.",
-          "DEC-7.02/s3": "You put the point back in 792 to give 2 decimal places: 7.92.",
+          "DEC-7.02/s3": "198 × 4 = 792. Then give it 2 decimal places: 7.92.",
           "DEC-7.02/s4": "You rounded 1.98 to 2, and 2 × 4 is near 7.92."
         },
         "templateId": "DEC-7.02/t-std-car",
@@ -5291,9 +5291,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 152 × 6 = 912.",
+          "DEC-7.02/s1": "Without the point: 152 × 6 = 912.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.52.",
-          "DEC-7.02/s3": "You put the point back in 912 to give 2 decimal places: 9.12.",
+          "DEC-7.02/s3": "152 × 6 = 912. Then give it 2 decimal places: 9.12.",
           "DEC-7.02/s4": "You rounded 1.52 to 2, and 2 × 6 is near 9.12."
         },
         "templateId": "DEC-7.02/t-std-drone",
@@ -5341,9 +5341,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 86 × 7 = 602.",
+          "DEC-7.02/s1": "Without the point: 86 × 7 = 602.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.6.",
-          "DEC-7.02/s3": "You put the point back in 602 to give 1 decimal place: 60.2.",
+          "DEC-7.02/s3": "86 × 7 = 602. Then give it 1 decimal place: 60.2.",
           "DEC-7.02/s4": "You rounded 8.6 to 9, and 9 × 7 is near 60.2."
         },
         "templateId": "DEC-7.02/t-std-car",
@@ -5393,9 +5393,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 125 × 5 = 625.",
+          "DEC-7.02/s1": "Without the point: 125 × 5 = 625.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.25.",
-          "DEC-7.02/s3": "You put the point back in 625 to give 2 decimal places: 6.25.",
+          "DEC-7.02/s3": "125 × 5 = 625. Then give it 2 decimal places: 6.25.",
           "DEC-7.02/s4": "You rounded 1.25 to 1, and 1 × 5 is near 6.25."
         },
         "templateId": "DEC-7.02/t-std-drone",
@@ -5443,9 +5443,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 363 × 7 = 2541.",
+          "DEC-7.02/s1": "Without the point: 363 × 7 = 2541.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.63.",
-          "DEC-7.02/s3": "You put the point back in 2541 to give 2 decimal places: 25.41.",
+          "DEC-7.02/s3": "363 × 7 = 2541. Then give it 2 decimal places: 25.41.",
           "DEC-7.02/s4": "You rounded 3.63 to 4, and 4 × 7 is near 25.41."
         },
         "templateId": "DEC-7.02/t-std-two-places",
@@ -5493,9 +5493,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 219 × 6 = 1314.",
+          "DEC-7.02/s1": "Without the point: 219 × 6 = 1314.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.19.",
-          "DEC-7.02/s3": "You put the point back in 1314 to give 2 decimal places: 13.14.",
+          "DEC-7.02/s3": "219 × 6 = 1314. Then give it 2 decimal places: 13.14.",
           "DEC-7.02/s4": "You rounded 2.19 to 2, and 2 × 6 is near 13.14."
         },
         "templateId": "DEC-7.02/t-std-drone",
@@ -5543,9 +5543,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 898 × 6 = 5388.",
+          "DEC-7.02/s1": "Without the point: 898 × 6 = 5388.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.98.",
-          "DEC-7.02/s3": "You put the point back in 5388 to give 2 decimal places: 53.88.",
+          "DEC-7.02/s3": "898 × 6 = 5388. Then give it 2 decimal places: 53.88.",
           "DEC-7.02/s4": "You rounded 8.98 to 9, and 9 × 6 is near 53.88."
         },
         "templateId": "DEC-7.02/t-std-two-places",
@@ -5593,9 +5593,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 997 × 9 = 8973.",
+          "DEC-7.02/s1": "Without the point: 997 × 9 = 8973.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.97.",
-          "DEC-7.02/s3": "You put the point back in 8973 to give 2 decimal places: 89.73.",
+          "DEC-7.02/s3": "997 × 9 = 8973. Then give it 2 decimal places: 89.73.",
           "DEC-7.02/s4": "You rounded 9.97 to 10, and 10 × 9 is near 89.73."
         },
         "templateId": "DEC-7.02/t-std-two-places",
@@ -5643,9 +5643,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 8345 × 6 = 50070.",
+          "DEC-7.02/s1": "Without the point: 8345 × 6 = 50070.",
           "DEC-7.02/s2": "You counted 3 decimal places in 8.345.",
-          "DEC-7.02/s3": "You put the point back in 50070 to give 3 decimal places: 50.07.",
+          "DEC-7.02/s3": "8345 × 6 = 50070. Then give it 3 decimal places: 50.07.",
           "DEC-7.02/s4": "You rounded 8.345 to 8, and 8 × 6 is near 50.07."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -5693,9 +5693,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 775 × 5 = 3875.",
+          "DEC-7.02/s1": "Without the point: 775 × 5 = 3875.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.75.",
-          "DEC-7.02/s3": "You put the point back in 3875 to give 2 decimal places: 38.75.",
+          "DEC-7.02/s3": "775 × 5 = 3875. Then give it 2 decimal places: 38.75.",
           "DEC-7.02/s4": "You rounded 7.75 to 8, and 8 × 5 is near 38.75."
         },
         "templateId": "DEC-7.02/t-std-maize",
@@ -5743,9 +5743,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 386 × 3 = 1158.",
+          "DEC-7.02/s1": "Without the point: 386 × 3 = 1158.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.86.",
-          "DEC-7.02/s3": "You put the point back in 1158 to give 2 decimal places: 11.58.",
+          "DEC-7.02/s3": "386 × 3 = 1158. Then give it 2 decimal places: 11.58.",
           "DEC-7.02/s4": "You rounded 3.86 to 4, and 4 × 3 is near 11.58."
         },
         "templateId": "DEC-7.02/t-std-drone",
@@ -5793,9 +5793,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 3576 × 8 = 28608.",
+          "DEC-7.02/s1": "Without the point: 3576 × 8 = 28608.",
           "DEC-7.02/s2": "You counted 3 decimal places in 3.576.",
-          "DEC-7.02/s3": "You put the point back in 28608 to give 3 decimal places: 28.608.",
+          "DEC-7.02/s3": "3576 × 8 = 28608. Then give it 3 decimal places: 28.608.",
           "DEC-7.02/s4": "You rounded 3.576 to 4, and 4 × 8 is near 28.608."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -5843,9 +5843,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 1147 × 4 = 4588.",
+          "DEC-7.02/s1": "Without the point: 1147 × 4 = 4588.",
           "DEC-7.02/s2": "You counted 3 decimal places in 1.147.",
-          "DEC-7.02/s3": "You put the point back in 4588 to give 3 decimal places: 4.588.",
+          "DEC-7.02/s3": "1147 × 4 = 4588. Then give it 3 decimal places: 4.588.",
           "DEC-7.02/s4": "You rounded 1.147 to 1, and 1 × 4 is near 4.588."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -5893,9 +5893,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 454 × 3 = 1362.",
+          "DEC-7.02/s1": "Without the point: 454 × 3 = 1362.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.54.",
-          "DEC-7.02/s3": "You put the point back in 1362 to give 2 decimal places: 13.62.",
+          "DEC-7.02/s3": "454 × 3 = 1362. Then give it 2 decimal places: 13.62.",
           "DEC-7.02/s4": "You rounded 4.54 to 5, and 5 × 3 is near 13.62."
         },
         "templateId": "DEC-7.02/t-std-drone",
@@ -5943,9 +5943,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 529 × 3 = 1587.",
+          "DEC-7.02/s1": "Without the point: 529 × 3 = 1587.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.29.",
-          "DEC-7.02/s3": "You put the point back in 1587 to give 2 decimal places: 15.87.",
+          "DEC-7.02/s3": "529 × 3 = 1587. Then give it 2 decimal places: 15.87.",
           "DEC-7.02/s4": "You rounded 5.29 to 5, and 5 × 3 is near 15.87."
         },
         "templateId": "DEC-7.02/t-std-drone",
@@ -5993,9 +5993,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 94 × 7 = 658.",
+          "DEC-7.02/s1": "Without the point: 94 × 7 = 658.",
           "DEC-7.02/s2": "You counted 1 decimal place in 9.4.",
-          "DEC-7.02/s3": "You put the point back in 658 to give 1 decimal place: 65.8.",
+          "DEC-7.02/s3": "94 × 7 = 658. Then give it 1 decimal place: 65.8.",
           "DEC-7.02/s4": "You rounded 9.4 to 9, and 9 × 7 is near 65.8."
         },
         "templateId": "DEC-7.02/t-std-car",
@@ -6045,9 +6045,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 684 × 8 = 5472.",
+          "DEC-7.02/s1": "Without the point: 684 × 8 = 5472.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.84.",
-          "DEC-7.02/s3": "You put the point back in 5472 to give 2 decimal places: 54.72.",
+          "DEC-7.02/s3": "684 × 8 = 5472. Then give it 2 decimal places: 54.72.",
           "DEC-7.02/s4": "You rounded 6.84 to 7, and 7 × 8 is near 54.72."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -6095,9 +6095,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 798 × 7 = 5586.",
+          "DEC-7.02/s1": "Without the point: 798 × 7 = 5586.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.98.",
-          "DEC-7.02/s3": "You put the point back in 5586 to give 2 decimal places: 55.86.",
+          "DEC-7.02/s3": "798 × 7 = 5586. Then give it 2 decimal places: 55.86.",
           "DEC-7.02/s4": "You rounded 7.98 to 8, and 8 × 7 is near 55.86."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
@@ -6145,9 +6145,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 545 × 3 = 1635.",
+          "DEC-7.02/s1": "Without the point: 545 × 3 = 1635.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.45.",
-          "DEC-7.02/s3": "You put the point back in 1635 to give 2 decimal places: 16.35.",
+          "DEC-7.02/s3": "545 × 3 = 1635. Then give it 2 decimal places: 16.35.",
           "DEC-7.02/s4": "You rounded 5.45 to 5, and 5 × 3 is near 16.35."
         },
         "templateId": "DEC-7.02/t-std-drone",
@@ -6197,9 +6197,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 67 × 4 = 268.",
+          "DEC-7.02/s1": "Without the point: 67 × 4 = 268.",
           "DEC-7.02/s2": "You counted 1 decimal place in 6.7.",
-          "DEC-7.02/s3": "You put the point back in 268 to give 1 decimal place: 26.8.",
+          "DEC-7.02/s3": "67 × 4 = 268. Then give it 1 decimal place: 26.8.",
           "DEC-7.02/s4": "You rounded 6.7 to 7, and 7 × 4 is near 26.8."
         },
         "templateId": "DEC-7.02/t-exam-cows",
@@ -6236,7 +6236,7 @@
       },
       {
         "id": "DEC-7.02/f1-01.2",
-        "prompt": "Imagine one cow gives 6.7 litres of milk in a day. A farmer has 4 cows.\n(a) Answer: 26.8\n(b) Hence, find the litres from 10 times as many cows.",
+        "prompt": "Imagine one cow gives 6.7 litres of milk in a day. A farmer has 4 cows.\n(a) Work out the litres of milk from the herd in one day.\nAnswer: 26.8\n(b) Hence, find the litres from 10 times as many cows.",
         "context": "cow",
         "answer": "268",
         "accepted": [
@@ -6293,9 +6293,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 547 × 6 = 3282.",
+          "DEC-7.02/s1": "Without the point: 547 × 6 = 3282.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.47.",
-          "DEC-7.02/s3": "You put the point back in 3282 to give 2 decimal places: 32.82.",
+          "DEC-7.02/s3": "547 × 6 = 3282. Then give it 2 decimal places: 32.82.",
           "DEC-7.02/s4": "You rounded 5.47 to 5, and 5 × 6 is near 32.82."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
@@ -6332,7 +6332,7 @@
       },
       {
         "id": "DEC-7.02/f2-01.2",
-        "prompt": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.\n(a) Answer: 32.82\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 32.82\n(b) Hence, find the total length of 10 times as many ribbons.",
         "context": "ribbon",
         "answer": "328.2",
         "accepted": [
@@ -6378,7 +6378,7 @@
       },
       {
         "id": "DEC-7.02/f2-01.3",
-        "prompt": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.\n(a) Answer: 32.82\n(b) Answer: 328.2\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 32.82\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 328.2\n(c) Hence, find the total length of twice as many ribbons.",
         "context": "ribbon",
         "answer": "65.64",
         "accepted": [
@@ -6435,9 +6435,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 829 × 5 = 4145.",
+          "DEC-7.02/s1": "Without the point: 829 × 5 = 4145.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.29.",
-          "DEC-7.02/s3": "You put the point back in 4145 to give 2 decimal places: 41.45.",
+          "DEC-7.02/s3": "829 × 5 = 4145. Then give it 2 decimal places: 41.45.",
           "DEC-7.02/s4": "You rounded 8.29 to 8, and 8 × 5 is near 41.45."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
@@ -6474,7 +6474,7 @@
       },
       {
         "id": "DEC-7.02/f3-01.2",
-        "prompt": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.\n(a) Answer: 41.45\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 41.45\n(b) Hence, find the total length of 10 times as many ribbons.",
         "context": "ribbon",
         "answer": "414.5",
         "accepted": [
@@ -6520,7 +6520,7 @@
       },
       {
         "id": "DEC-7.02/f3-01.3",
-        "prompt": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.\n(a) Answer: 41.45\n(b) Answer: 414.5\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 41.45\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 414.5\n(c) Hence, find the total length of twice as many ribbons.",
         "context": "ribbon",
         "answer": "82.9",
         "accepted": [
@@ -6577,9 +6577,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 578 × 5 = 2890.",
+          "DEC-7.02/s1": "Without the point: 578 × 5 = 2890.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.78.",
-          "DEC-7.02/s3": "You put the point back in 2890 to give 2 decimal places: 28.9.",
+          "DEC-7.02/s3": "578 × 5 = 2890. Then give it 2 decimal places: 28.9.",
           "DEC-7.02/s4": "You rounded 5.78 to 6, and 6 × 5 is near 28.9."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
@@ -6616,7 +6616,7 @@
       },
       {
         "id": "DEC-7.02/f4-01.2",
-        "prompt": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.\n(a) Answer: 28.9\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 28.9\n(b) Hence, find the total length of 10 times as many ribbons.",
         "context": "ribbon",
         "answer": "289",
         "accepted": [
@@ -6662,7 +6662,7 @@
       },
       {
         "id": "DEC-7.02/f4-01.3",
-        "prompt": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.\n(a) Answer: 28.9\n(b) Answer: 289\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 28.9\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 289\n(c) Hence, find the total length of twice as many ribbons.",
         "context": "ribbon",
         "answer": "57.8",
         "accepted": [
@@ -6719,9 +6719,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 396 × 6 = 2376.",
+          "DEC-7.02/s1": "Without the point: 396 × 6 = 2376.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.96.",
-          "DEC-7.02/s3": "You put the point back in 2376 to give 2 decimal places: 23.76.",
+          "DEC-7.02/s3": "396 × 6 = 2376. Then give it 2 decimal places: 23.76.",
           "DEC-7.02/s4": "You rounded 3.96 to 4, and 4 × 6 is near 23.76."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
@@ -6758,7 +6758,7 @@
       },
       {
         "id": "DEC-7.02/f5-01.2",
-        "prompt": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.\n(a) Answer: 23.76\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 23.76\n(b) Hence, find the total length of 10 times as many ribbons.",
         "context": "ribbon",
         "answer": "237.6",
         "accepted": [
@@ -6804,7 +6804,7 @@
       },
       {
         "id": "DEC-7.02/f5-01.3",
-        "prompt": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.\n(a) Answer: 23.76\n(b) Answer: 237.6\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 23.76\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 237.6\n(c) Hence, find the total length of twice as many ribbons.",
         "context": "ribbon",
         "answer": "47.52",
         "accepted": [
@@ -6861,9 +6861,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 92 × 4 = 368.",
+          "DEC-7.02/s1": "Without the point: 92 × 4 = 368.",
           "DEC-7.02/s2": "You counted 1 decimal place in 9.2.",
-          "DEC-7.02/s3": "You put the point back in 368 to give 1 decimal place: 36.8.",
+          "DEC-7.02/s3": "92 × 4 = 368. Then give it 1 decimal place: 36.8.",
           "DEC-7.02/s4": "You rounded 9.2 to 9, and 9 × 4 is near 36.8."
         },
         "templateId": "DEC-7.02/t-exam-hundred-times",
@@ -6901,7 +6901,7 @@
       },
       {
         "id": "DEC-7.02/f6-01.2",
-        "prompt": "The decimal is 9.2.\n(a) Answer: 36.8\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The decimal is 9.2.\n(a) Find the product of 4 and 9.2.\nAnswer: 36.8\n(b) Hence, work out 100 × your answer to (a).",
         "context": null,
         "answer": "3680",
         "accepted": [
@@ -6957,9 +6957,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 276 × 4 = 1104.",
+          "DEC-7.02/s1": "Without the point: 276 × 4 = 1104.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.76.",
-          "DEC-7.02/s3": "You put the point back in 1104 to give 2 decimal places: 11.04.",
+          "DEC-7.02/s3": "276 × 4 = 1104. Then give it 2 decimal places: 11.04.",
           "DEC-7.02/s4": "You rounded 2.76 to 3, and 3 × 4 is near 11.04."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
@@ -6996,7 +6996,7 @@
       },
       {
         "id": "DEC-7.02/f7-01.2",
-        "prompt": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.\n(a) Answer: 11.04\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 11.04\n(b) Hence, find the total length of 10 times as many ribbons.",
         "context": "ribbon",
         "answer": "110.4",
         "accepted": [
@@ -7042,7 +7042,7 @@
       },
       {
         "id": "DEC-7.02/f7-01.3",
-        "prompt": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.\n(a) Answer: 11.04\n(b) Answer: 110.4\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 11.04\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 110.4\n(c) Hence, find the total length of twice as many ribbons.",
         "context": "ribbon",
         "answer": "22.08",
         "accepted": [
@@ -7099,9 +7099,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 831 × 7 = 5817.",
+          "DEC-7.02/s1": "Without the point: 831 × 7 = 5817.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.31.",
-          "DEC-7.02/s3": "You put the point back in 5817 to give 2 decimal places: 58.17.",
+          "DEC-7.02/s3": "831 × 7 = 5817. Then give it 2 decimal places: 58.17.",
           "DEC-7.02/s4": "You rounded 8.31 to 8, and 8 × 7 is near 58.17."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
@@ -7138,7 +7138,7 @@
       },
       {
         "id": "DEC-7.02/f8-01.2",
-        "prompt": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.\n(a) Answer: 58.17\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 58.17\n(b) Hence, find the total length of 10 times as many ribbons.",
         "context": "ribbon",
         "answer": "581.7",
         "accepted": [
@@ -7184,7 +7184,7 @@
       },
       {
         "id": "DEC-7.02/f8-01.3",
-        "prompt": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.\n(a) Answer: 58.17\n(b) Answer: 581.7\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 58.17\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 581.7\n(c) Hence, find the total length of twice as many ribbons.",
         "context": "ribbon",
         "answer": "116.34",
         "accepted": [
@@ -7241,9 +7241,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 351 × 4 = 1404.",
+          "DEC-7.02/s1": "Without the point: 351 × 4 = 1404.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.51.",
-          "DEC-7.02/s3": "You put the point back in 1404 to give 2 decimal places: 14.04.",
+          "DEC-7.02/s3": "351 × 4 = 1404. Then give it 2 decimal places: 14.04.",
           "DEC-7.02/s4": "You rounded 3.51 to 4, and 4 × 4 is near 14.04."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
@@ -7280,7 +7280,7 @@
       },
       {
         "id": "DEC-7.02/f9-01.2",
-        "prompt": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.\n(a) Answer: 14.04\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 14.04\n(b) Hence, find the total length of 10 times as many ribbons.",
         "context": "ribbon",
         "answer": "140.4",
         "accepted": [
@@ -7326,7 +7326,7 @@
       },
       {
         "id": "DEC-7.02/f9-01.3",
-        "prompt": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.\n(a) Answer: 14.04\n(b) Answer: 140.4\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 14.04\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 140.4\n(c) Hence, find the total length of twice as many ribbons.",
         "context": "ribbon",
         "answer": "28.08",
         "accepted": [
@@ -7383,9 +7383,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 885 × 2 = 1770.",
+          "DEC-7.02/s1": "Without the point: 885 × 2 = 1770.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.85.",
-          "DEC-7.02/s3": "You put the point back in 1770 to give 2 decimal places: 17.7.",
+          "DEC-7.02/s3": "885 × 2 = 1770. Then give it 2 decimal places: 17.7.",
           "DEC-7.02/s4": "You rounded 8.85 to 9, and 9 × 2 is near 17.7."
         },
         "templateId": "DEC-7.02/t-exam-hundred-times",
@@ -7423,7 +7423,7 @@
       },
       {
         "id": "DEC-7.02/f10-01.2",
-        "prompt": "The decimal is 8.85.\n(a) Answer: 17.7\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The decimal is 8.85.\n(a) Find the product of 2 and 8.85.\nAnswer: 17.7\n(b) Hence, work out 100 × your answer to (a).",
         "context": null,
         "answer": "1770",
         "accepted": [
@@ -7479,9 +7479,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 544 × 7 = 3808.",
+          "DEC-7.02/s1": "Without the point: 544 × 7 = 3808.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.44.",
-          "DEC-7.02/s3": "You put the point back in 3808 to give 2 decimal places: 38.08.",
+          "DEC-7.02/s3": "544 × 7 = 3808. Then give it 2 decimal places: 38.08.",
           "DEC-7.02/s4": "You rounded 5.44 to 5, and 5 × 7 is near 38.08."
         },
         "templateId": "DEC-7.02/t-exam-ten-times",
@@ -7519,7 +7519,7 @@
       },
       {
         "id": "DEC-7.02/f11-01.2",
-        "prompt": "The decimal is 5.44.\n(a) Answer: 38.08\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The decimal is 5.44.\n(a) Work out 5.44 × 7.\nAnswer: 38.08\n(b) Hence, work out 10 × your answer to (a).",
         "context": null,
         "answer": "380.8",
         "accepted": [
@@ -7575,9 +7575,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 33 × 6 = 198.",
+          "DEC-7.02/s1": "Without the point: 33 × 6 = 198.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.3.",
-          "DEC-7.02/s3": "You put the point back in 198 to give 1 decimal place: 19.8.",
+          "DEC-7.02/s3": "33 × 6 = 198. Then give it 1 decimal place: 19.8.",
           "DEC-7.02/s4": "You rounded 3.3 to 3, and 3 × 6 is near 19.8."
         },
         "templateId": "DEC-7.02/t-exam-cows",
@@ -7614,7 +7614,7 @@
       },
       {
         "id": "DEC-7.02/f12-01.2",
-        "prompt": "Imagine one cow gives 3.3 litres of milk in a day. A farmer has 6 cows.\n(a) Answer: 19.8\n(b) Hence, find the litres from 10 times as many cows.",
+        "prompt": "Imagine one cow gives 3.3 litres of milk in a day. A farmer has 6 cows.\n(a) Work out the litres of milk from the herd in one day.\nAnswer: 19.8\n(b) Hence, find the litres from 10 times as many cows.",
         "context": "cow",
         "answer": "198",
         "accepted": [
@@ -7671,9 +7671,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 618 × 4 = 2472.",
+          "DEC-7.02/s1": "Without the point: 618 × 4 = 2472.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.18.",
-          "DEC-7.02/s3": "You put the point back in 2472 to give 2 decimal places: 24.72.",
+          "DEC-7.02/s3": "618 × 4 = 2472. Then give it 2 decimal places: 24.72.",
           "DEC-7.02/s4": "You rounded 6.18 to 6, and 6 × 4 is near 24.72."
         },
         "templateId": "DEC-7.02/t-exam-hundred-times",
@@ -7711,7 +7711,7 @@
       },
       {
         "id": "DEC-7.02/f13-01.2",
-        "prompt": "The decimal is 6.18.\n(a) Answer: 24.72\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The decimal is 6.18.\n(a) Find the product of 4 and 6.18.\nAnswer: 24.72\n(b) Hence, work out 100 × your answer to (a).",
         "context": null,
         "answer": "2472",
         "accepted": [
@@ -7767,9 +7767,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 418 × 3 = 1254.",
+          "DEC-7.02/s1": "Without the point: 418 × 3 = 1254.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.18.",
-          "DEC-7.02/s3": "You put the point back in 1254 to give 2 decimal places: 12.54.",
+          "DEC-7.02/s3": "418 × 3 = 1254. Then give it 2 decimal places: 12.54.",
           "DEC-7.02/s4": "You rounded 4.18 to 4, and 4 × 3 is near 12.54."
         },
         "templateId": "DEC-7.02/t-exam-cows",
@@ -7806,7 +7806,7 @@
       },
       {
         "id": "DEC-7.02/f14-01.2",
-        "prompt": "Imagine one cow gives 4.18 litres of milk in a day. A farmer has 3 cows.\n(a) Answer: 12.54\n(b) Hence, find the litres from 10 times as many cows.",
+        "prompt": "Imagine one cow gives 4.18 litres of milk in a day. A farmer has 3 cows.\n(a) Work out the litres of milk from the herd in one day.\nAnswer: 12.54\n(b) Hence, find the litres from 10 times as many cows.",
         "context": "cow",
         "answer": "125.4",
         "accepted": [
@@ -7863,9 +7863,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 245 × 4 = 980.",
+          "DEC-7.02/s1": "Without the point: 245 × 4 = 980.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.45.",
-          "DEC-7.02/s3": "You put the point back in 980 to give 2 decimal places: 9.8.",
+          "DEC-7.02/s3": "245 × 4 = 980. Then give it 2 decimal places: 9.8.",
           "DEC-7.02/s4": "You rounded 2.45 to 2, and 2 × 4 is near 9.8."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
@@ -7902,7 +7902,7 @@
       },
       {
         "id": "DEC-7.02/f15-01.2",
-        "prompt": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.\n(a) Answer: 9.8\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 9.8\n(b) Hence, find the total length of 10 times as many ribbons.",
         "context": "ribbon",
         "answer": "98",
         "accepted": [
@@ -7948,7 +7948,7 @@
       },
       {
         "id": "DEC-7.02/f15-01.3",
-        "prompt": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.\n(a) Answer: 9.8\n(b) Answer: 98\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 9.8\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 98\n(c) Hence, find the total length of twice as many ribbons.",
         "context": "ribbon",
         "answer": "19.6",
         "accepted": [
@@ -8005,9 +8005,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 66 × 3 = 198.",
+          "DEC-7.02/s1": "Without the point: 66 × 3 = 198.",
           "DEC-7.02/s2": "You counted 1 decimal place in 6.6.",
-          "DEC-7.02/s3": "You put the point back in 198 to give 1 decimal place: 19.8.",
+          "DEC-7.02/s3": "66 × 3 = 198. Then give it 1 decimal place: 19.8.",
           "DEC-7.02/s4": "You rounded 6.6 to 7, and 7 × 3 is near 19.8."
         },
         "templateId": "DEC-7.02/t-exam-hundred-times",
@@ -8045,7 +8045,7 @@
       },
       {
         "id": "DEC-7.02/f16-01.2",
-        "prompt": "The decimal is 6.6.\n(a) Answer: 19.8\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The decimal is 6.6.\n(a) Find the product of 3 and 6.6.\nAnswer: 19.8\n(b) Hence, work out 100 × your answer to (a).",
         "context": null,
         "answer": "1980",
         "accepted": [
@@ -8101,9 +8101,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 566 × 7 = 3962.",
+          "DEC-7.02/s1": "Without the point: 566 × 7 = 3962.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.66.",
-          "DEC-7.02/s3": "You put the point back in 3962 to give 2 decimal places: 39.62.",
+          "DEC-7.02/s3": "566 × 7 = 3962. Then give it 2 decimal places: 39.62.",
           "DEC-7.02/s4": "You rounded 5.66 to 6, and 6 × 7 is near 39.62."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
@@ -8140,7 +8140,7 @@
       },
       {
         "id": "DEC-7.02/f17-01.2",
-        "prompt": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.\n(a) Answer: 39.62\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 39.62\n(b) Hence, find the total length of 10 times as many ribbons.",
         "context": "ribbon",
         "answer": "396.2",
         "accepted": [
@@ -8186,7 +8186,7 @@
       },
       {
         "id": "DEC-7.02/f17-01.3",
-        "prompt": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.\n(a) Answer: 39.62\n(b) Answer: 396.2\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 39.62\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 396.2\n(c) Hence, find the total length of twice as many ribbons.",
         "context": "ribbon",
         "answer": "79.24",
         "accepted": [
@@ -8243,9 +8243,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 18 × 5 = 90.",
+          "DEC-7.02/s1": "Without the point: 18 × 5 = 90.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.8.",
-          "DEC-7.02/s3": "You put the point back in 90 to give 1 decimal place: 9.",
+          "DEC-7.02/s3": "18 × 5 = 90. Then give it 1 decimal place: 9.",
           "DEC-7.02/s4": "You rounded 1.8 to 2, and 2 × 5 is near 9."
         },
         "templateId": "DEC-7.02/t-exam-cows",
@@ -8282,7 +8282,7 @@
       },
       {
         "id": "DEC-7.02/f18-01.2",
-        "prompt": "Imagine one cow gives 1.8 litres of milk in a day. A farmer has 5 cows.\n(a) Answer: 9\n(b) Hence, find the litres from 10 times as many cows.",
+        "prompt": "Imagine one cow gives 1.8 litres of milk in a day. A farmer has 5 cows.\n(a) Work out the litres of milk from the herd in one day.\nAnswer: 9\n(b) Hence, find the litres from 10 times as many cows.",
         "context": "cow",
         "answer": "90",
         "accepted": [
@@ -8339,9 +8339,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 82 × 3 = 246.",
+          "DEC-7.02/s1": "Without the point: 82 × 3 = 246.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.2.",
-          "DEC-7.02/s3": "You put the point back in 246 to give 1 decimal place: 24.6.",
+          "DEC-7.02/s3": "82 × 3 = 246. Then give it 1 decimal place: 24.6.",
           "DEC-7.02/s4": "You rounded 8.2 to 8, and 8 × 3 is near 24.6."
         },
         "templateId": "DEC-7.02/t-exam-hundred-times",
@@ -8379,7 +8379,7 @@
       },
       {
         "id": "DEC-7.02/f19-01.2",
-        "prompt": "The decimal is 8.2.\n(a) Answer: 24.6\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The decimal is 8.2.\n(a) Find the product of 3 and 8.2.\nAnswer: 24.6\n(b) Hence, work out 100 × your answer to (a).",
         "context": null,
         "answer": "2460",
         "accepted": [
@@ -8435,9 +8435,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 649 × 4 = 2596.",
+          "DEC-7.02/s1": "Without the point: 649 × 4 = 2596.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.49.",
-          "DEC-7.02/s3": "You put the point back in 2596 to give 2 decimal places: 25.96.",
+          "DEC-7.02/s3": "649 × 4 = 2596. Then give it 2 decimal places: 25.96.",
           "DEC-7.02/s4": "You rounded 6.49 to 6, and 6 × 4 is near 25.96."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
@@ -8474,7 +8474,7 @@
       },
       {
         "id": "DEC-7.02/f20-01.2",
-        "prompt": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.\n(a) Answer: 25.96\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 25.96\n(b) Hence, find the total length of 10 times as many ribbons.",
         "context": "ribbon",
         "answer": "259.6",
         "accepted": [
@@ -8520,7 +8520,7 @@
       },
       {
         "id": "DEC-7.02/f20-01.3",
-        "prompt": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.\n(a) Answer: 25.96\n(b) Answer: 259.6\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 25.96\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 259.6\n(c) Hence, find the total length of twice as many ribbons.",
         "context": "ribbon",
         "answer": "51.92",
         "accepted": [
@@ -8577,9 +8577,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 617 × 7 = 4319.",
+          "DEC-7.02/s1": "Without the point: 617 × 7 = 4319.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.17.",
-          "DEC-7.02/s3": "You put the point back in 4319 to give 2 decimal places: 43.19.",
+          "DEC-7.02/s3": "617 × 7 = 4319. Then give it 2 decimal places: 43.19.",
           "DEC-7.02/s4": "You rounded 6.17 to 6, and 6 × 7 is near 43.19."
         },
         "templateId": "DEC-7.02/t-exam-hundred-times",
@@ -8617,7 +8617,7 @@
       },
       {
         "id": "DEC-7.02/f21-01.2",
-        "prompt": "The decimal is 6.17.\n(a) Answer: 43.19\n(b) Hence, work out 100 × your answer to (a).",
+        "prompt": "The decimal is 6.17.\n(a) Find the product of 7 and 6.17.\nAnswer: 43.19\n(b) Hence, work out 100 × your answer to (a).",
         "context": null,
         "answer": "4319",
         "accepted": [
@@ -8673,9 +8673,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 448 × 4 = 1792.",
+          "DEC-7.02/s1": "Without the point: 448 × 4 = 1792.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.48.",
-          "DEC-7.02/s3": "You put the point back in 1792 to give 2 decimal places: 17.92.",
+          "DEC-7.02/s3": "448 × 4 = 1792. Then give it 2 decimal places: 17.92.",
           "DEC-7.02/s4": "You rounded 4.48 to 4, and 4 × 4 is near 17.92."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
@@ -8712,7 +8712,7 @@
       },
       {
         "id": "DEC-7.02/f22-01.2",
-        "prompt": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.\n(a) Answer: 17.92\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 17.92\n(b) Hence, find the total length of 10 times as many ribbons.",
         "context": "ribbon",
         "answer": "179.2",
         "accepted": [
@@ -8758,7 +8758,7 @@
       },
       {
         "id": "DEC-7.02/f22-01.3",
-        "prompt": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.\n(a) Answer: 17.92\n(b) Answer: 179.2\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 17.92\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 179.2\n(c) Hence, find the total length of twice as many ribbons.",
         "context": "ribbon",
         "answer": "35.84",
         "accepted": [
@@ -8815,9 +8815,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 947 × 6 = 5682.",
+          "DEC-7.02/s1": "Without the point: 947 × 6 = 5682.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.47.",
-          "DEC-7.02/s3": "You put the point back in 5682 to give 2 decimal places: 56.82.",
+          "DEC-7.02/s3": "947 × 6 = 5682. Then give it 2 decimal places: 56.82.",
           "DEC-7.02/s4": "You rounded 9.47 to 9, and 9 × 6 is near 56.82."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
@@ -8854,7 +8854,7 @@
       },
       {
         "id": "DEC-7.02/f23-01.2",
-        "prompt": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.\n(a) Answer: 56.82\n(b) Hence, find the total length of 10 times as many ribbons.",
+        "prompt": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 56.82\n(b) Hence, find the total length of 10 times as many ribbons.",
         "context": "ribbon",
         "answer": "568.2",
         "accepted": [
@@ -8900,7 +8900,7 @@
       },
       {
         "id": "DEC-7.02/f23-01.3",
-        "prompt": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.\n(a) Answer: 56.82\n(b) Answer: 568.2\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.\n(a) Work out the total length of the ribbons, in metres.\nAnswer: 56.82\n(b) Hence, find the total length of 10 times as many ribbons.\nAnswer: 568.2\n(c) Hence, find the total length of twice as many ribbons.",
         "context": "ribbon",
         "answer": "113.64",
         "accepted": [
@@ -8957,9 +8957,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.02/s1": "You ignored the point and multiplied 325 × 5 = 1625.",
+          "DEC-7.02/s1": "Without the point: 325 × 5 = 1625.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.25.",
-          "DEC-7.02/s3": "You put the point back in 1625 to give 2 decimal places: 16.25.",
+          "DEC-7.02/s3": "325 × 5 = 1625. Then give it 2 decimal places: 16.25.",
           "DEC-7.02/s4": "You rounded 3.25 to 3, and 3 × 5 is near 16.25."
         },
         "templateId": "DEC-7.02/t-exam-cows",
@@ -8996,7 +8996,7 @@
       },
       {
         "id": "DEC-7.02/f24-01.2",
-        "prompt": "Imagine one cow gives 3.25 litres of milk in a day. A farmer has 5 cows.\n(a) Answer: 16.25\n(b) Hence, find the litres from 10 times as many cows.",
+        "prompt": "Imagine one cow gives 3.25 litres of milk in a day. A farmer has 5 cows.\n(a) Work out the litres of milk from the herd in one day.\nAnswer: 16.25\n(b) Hence, find the litres from 10 times as many cows.",
         "context": "cow",
         "answer": "162.5",
         "accepted": [

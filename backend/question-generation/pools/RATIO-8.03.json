@@ -75,7 +75,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Which ratio is bigger, 3 : 5 or 6 : 5? Type the two numbers of the bigger ratio, one in each box.",
+          "prompt": "Which ratio is bigger, 3 : 5 or 6 : 5? Type the two numbers of the bigger ratio, with a comma between them.",
           "why": {
             "RATIO-8.03/s1": "You wrote 3 : 5 as 3/5 and 6 : 5 as 6/5.",
             "RATIO-8.03/s2": "You put both ratios over 5, which gave 3, 6.",
@@ -216,7 +216,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Which mix has more white for its blue? Type the two numbers of that mix's white : blue ratio, one in each box.",
+          "prompt": "Which mix has more white for its blue? Type the two numbers of that mix's white : blue ratio, with a comma between them.",
           "why": {
             "RATIO-8.03/s1": "You wrote 7 : 2 as 7/2 and 2 : 5 as 2/5.",
             "RATIO-8.03/s2": "You put both ratios over 10, which gave 35, 4.",
@@ -357,7 +357,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Which team wins more often? Type the two numbers of that team's wins : matches ratio, one in each box.",
+          "prompt": "Which team wins more often? Type the two numbers of that team's wins : matches ratio, with a comma between them.",
           "why": {
             "RATIO-8.03/s1": "You wrote 1 : 8 as 1/8 and 5 : 8 as 5/8.",
             "RATIO-8.03/s2": "You put both ratios over 8, which gave 1, 5.",
@@ -494,7 +494,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Which ratio is smaller, 7 : 6 or 2 : 1? Type the two numbers of the smaller ratio, one in each box.",
+          "prompt": "Which ratio is smaller, 7 : 6 or 2 : 1? Type the two numbers of the smaller ratio, with a comma between them.",
           "why": {
             "RATIO-8.03/s1": "You wrote 7 : 6 as 7/6 and 2 : 1 as 2/1.",
             "RATIO-8.03/s2": "You put both ratios over 6, which gave 7, 12.",
@@ -635,7 +635,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Write the ratios 9 : 8, 8 : 3, 5 : 6 in order, smallest first. Type the six numbers in order, one in each box.",
+          "prompt": "Write the ratios 9 : 8, 8 : 3, 5 : 6 in order, smallest first. Type the six numbers in order, with a comma between them.",
           "why": {
             "RATIO-8.03/s1": "You wrote all three ratios the same way round, first part over second part.",
             "RATIO-8.03/s2": "You put all three over 24, which gave 20, 27, 64.",
@@ -881,7 +881,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Arrange the ratios 6 : 1, 2 : 1, 5 : 6 in order, starting with the biggest. Type the six numbers in order, one in each box.",
+          "prompt": "Arrange the ratios 6 : 1, 2 : 1, 5 : 6 in order, starting with the biggest. Type the six numbers in order, with a comma between them.",
           "why": {
             "RATIO-8.03/s1": "You wrote all three ratios the same way round, first part over second part.",
             "RATIO-8.03/s2": "You put all three over 6, which gave 36, 12, 5.",
@@ -1127,7 +1127,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Whose drink has more squash for its water? Type the two numbers of that squash : water ratio, one in each box.",
+          "prompt": "Whose drink has more squash for its water? Type the two numbers of that squash : water ratio, with a comma between them.",
           "why": {
             "RATIO-8.03/s1": "You wrote 12 : 11 as 12/11 and 2 : 1 as 2/1.",
             "RATIO-8.03/s2": "You put both ratios over 11, which gave 12, 22.",
@@ -1264,7 +1264,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Which ratio is smaller, 1 : 12 or 2 : 5? Type the two numbers of the smaller ratio, one in each box.",
+          "prompt": "Which ratio is smaller, 1 : 12 or 2 : 5? Type the two numbers of the smaller ratio, with a comma between them.",
           "why": {
             "RATIO-8.03/s1": "You wrote 1 : 12 as 1/12 and 2 : 5 as 2/5.",
             "RATIO-8.03/s2": "You put both ratios over 60, which gave 5, 24.",
@@ -1401,7 +1401,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Both ratios start with 4. Which is greater, 4 : 9 or 4 : 5? Type the two numbers of the bigger ratio, one in each box.",
+          "prompt": "Both ratios start with 4. Which is greater, 4 : 9 or 4 : 5? Type the two numbers of the bigger ratio, with a comma between them.",
           "why": {
             "RATIO-8.03/s1": "You wrote 4 : 9 as 4/9 and 4 : 5 as 4/5.",
             "RATIO-8.03/s2": "You put both ratios over 45, which gave 20, 36.",
@@ -1542,7 +1542,7 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Whose mix has more paint for its thinner? Type the two numbers of that paint : thinner ratio, one in each box.",
+          "prompt": "Whose mix has more paint for its thinner? Type the two numbers of that paint : thinner ratio, with a comma between them.",
           "marks": 2,
           "why": {
             "RATIO-8.03/s1": "You wrote 7 : 8 as 7/8 and 4 : 3 as 4/3.",
@@ -1656,7 +1656,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Write the two ratios in order, smallest first. Type the four numbers in order, one in each box.",
+          "prompt": "Write the two ratios in order, smallest first. Type the four numbers in order, with a comma between them.",
           "marks": 2,
           "why": {
             "RATIO-8.03/s1": "You wrote both ratios the same way round, first part over second part.",
@@ -1819,7 +1819,7 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, one in each box.",
+          "prompt": "Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, with a comma between them.",
           "marks": 1,
           "why": {
             "RATIO-8.03/s1": "You wrote 8 : 7 as 8/7 and 7 : 2 as 7/2.",
@@ -1933,7 +1933,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Write the two ratios in order, biggest first. Type the four numbers in order, one in each box.",
+          "prompt": "Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
           "marks": 2,
           "why": {
             "RATIO-8.03/s1": "You wrote both ratios the same way round, first part over second part.",
@@ -2096,7 +2096,7 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Write the three ratios in order, smallest first. Type the six numbers in order, one in each box.",
+          "prompt": "Write the three ratios in order, smallest first. Type the six numbers in order, with a comma between them.",
           "marks": 2,
           "why": {
             "RATIO-8.03/s1": "You wrote all three ratios the same way round, first part over second part.",
@@ -2315,7 +2315,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Which jug is the strongest? Type the two numbers of its squash : water ratio, one in each box.",
+          "prompt": "Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.",
           "marks": 1,
           "why": {
             "RATIO-8.03/s1": "You wrote 7 : 2 as 7/2 and 2 : 5 as 2/5 and 7 : 10 as 7/10.",
@@ -2454,7 +2454,7 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Which test stand has more oxygen for its fuel? Type the two numbers of that oxygen : fuel ratio, one in each box.",
+          "prompt": "Which test stand has more oxygen for its fuel? Type the two numbers of that oxygen : fuel ratio, with a comma between them.",
           "marks": 2,
           "why": {
             "RATIO-8.03/s1": "You wrote 6 : 1 as 6/1 and 2 : 11 as 2/11.",
@@ -2568,7 +2568,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Write the two ratios in order, biggest first. Type the four numbers in order, one in each box.",
+          "prompt": "Write the two ratios in order, biggest first. Type the four numbers in order, with a comma between them.",
           "marks": 2,
           "why": {
             "RATIO-8.03/s1": "You wrote both ratios the same way round, first part over second part.",

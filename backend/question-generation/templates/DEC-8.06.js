@@ -78,7 +78,7 @@ function whySf(mant, E, num) {
 function whyBack(mant, e, ansText) {
   const places = Math.abs(e);
   return {
-    [S(1)]: `You kept the first number ${mant} and moved its point instead.`,
+    [S(1)]: `You started with ${mant} and moved its point.`,
     [S(2)]: e === 0 ? 'The point did not move: the power is 0.' : `You moved the point ${places} place${places === 1 ? '' : 's'} to the ${e > 0 ? 'right' : 'left'}.`,
     [S(3)]: e < 0 ? 'A negative power moves the point left, so the answer is below 1.' : 'A positive power moves the point right, so the answer is bigger.',
     [S(4)]: `You wrote the digits without the power: ${ansText}.`,
@@ -132,7 +132,7 @@ function backPart(mant, e, prompt, order, extra = {}) {
     prompt,
     answer,
     check,
-    ...(/^\(/.test(prompt) ? {} : { why: whyBack(mant, e, String(Number(mant) * pow10(e))) }),
+    ...(/^\(/.test(prompt) ? {} : { why: whyBack(mant, e, Number((Number(mant) * pow10(e)).toPrecision(12)).toFixed(12).replace(/\.?0+$/, '')) }),
     distractors: take(answer, order.map((id) => wrong[id])),
   };
 }

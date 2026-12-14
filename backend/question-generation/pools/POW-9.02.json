@@ -140,8 +140,8 @@
           "prompt": "Find the cube root of 512.",
           "why": {
             "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
-            "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
-            "POW-9.02/s3": "You kept 2^3 = 8."
+            "POW-9.02/s2": "512 = 2^9. Divide each index by 3 to get 2^3.",
+            "POW-9.02/s3": "8 × 8 × 8 = 512, so the cube root is 8."
           },
           "answer": {
             "value": {
@@ -220,8 +220,8 @@
           "label": null,
           "prompt": "Given that 1000 = 2^3 × 5^3, find ∛1000.",
           "why": {
-            "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
-            "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+            "POW-9.02/s2": "1000 = 2^3 × 5^3. Divide each index by 3 to get 2 × 5.",
+            "POW-9.02/s3": "1000 = 2^3 × 5^3. The cube root is 2 × 5 = 10."
           },
           "answer": {
             "value": {
@@ -287,8 +287,8 @@
           "prompt": "Evaluate ∛3375.",
           "why": {
             "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
-            "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
-            "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+            "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
+            "POW-9.02/s3": "3375 = 3^3 × 5^3. The cube root is 3 × 5 = 15."
           },
           "answer": {
             "value": {
@@ -367,8 +367,8 @@
           "prompt": "A cube-shaped store has a volume of 1000 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
           "why": {
             "POW-9.02/s1": "You wrote 1000 in index form: 2^3 × 5^3.",
-            "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
-            "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+            "POW-9.02/s2": "1000 = 2^3 × 5^3. Divide each index by 3 to get 2 × 5.",
+            "POW-9.02/s3": "1000 = 2^3 × 5^3. The cube root is 2 × 5 = 10."
           },
           "answer": {
             "value": {
@@ -434,8 +434,8 @@
           "prompt": "Find the cube root of 5832.",
           "why": {
             "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
-            "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
-            "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+            "POW-9.02/s2": "5832 = 2^3 × 3^6. Divide each index by 3 to get 2 × 3^2.",
+            "POW-9.02/s3": "5832 = 2^3 × 3^6. The cube root is 2 × 9 = 18."
           },
           "answer": {
             "value": {
@@ -529,8 +529,8 @@
           "label": null,
           "prompt": "Evaluate ∛(7^3 × 3^6).",
           "why": {
-            "POW-9.02/s2": "You divided the indices by 3: 3^6 became 3^2 and 7^3 became 7.",
-            "POW-9.02/s3": "You multiplied the primes left: 9 × 7 = 63."
+            "POW-9.02/s2": "250047 = 3^6 × 7^3. Divide each index by 3 to get 3^2 × 7.",
+            "POW-9.02/s3": "250047 = 3^6 × 7^3. The cube root is 9 × 7 = 63."
           },
           "answer": {
             "value": {
@@ -622,8 +622,8 @@
           "label": null,
           "prompt": "Work out ∛(3^6).",
           "why": {
-            "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
-            "POW-9.02/s3": "You kept 3^2 = 9."
+            "POW-9.02/s2": "729 = 3^6. Divide each index by 3 to get 3^2.",
+            "POW-9.02/s3": "9 × 9 × 9 = 729, so the cube root is 9."
           },
           "answer": {
             "value": {
@@ -702,8 +702,8 @@
           "prompt": "Imagine a cube-shaped habitat on Mars has a volume of 9261 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
           "why": {
             "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
-            "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 7^3 became 7.",
-            "POW-9.02/s3": "You multiplied the primes left: 3 × 7 = 21."
+            "POW-9.02/s2": "9261 = 3^3 × 7^3. Divide each index by 3 to get 3 × 7.",
+            "POW-9.02/s3": "9261 = 3^3 × 7^3. The cube root is 3 × 7 = 21."
           },
           "answer": {
             "value": {
@@ -782,8 +782,8 @@
           "prompt": "A cube-shaped water tank can hold 4096 m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)",
           "why": {
             "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
-            "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
-            "POW-9.02/s3": "You kept 2^4 = 16."
+            "POW-9.02/s2": "4096 = 2^12. Divide each index by 3 to get 2^4.",
+            "POW-9.02/s3": "16 × 16 × 16 = 4096, so the cube root is 16."
           },
           "answer": {
             "value": {
@@ -920,8 +920,8 @@
           "marks": 1,
           "why": {
             "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
-            "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
-            "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+            "POW-9.02/s2": "5832 = 2^3 × 3^6. Divide each index by 3 to get 2 × 3^2.",
+            "POW-9.02/s3": "5832 = 2^3 × 3^6. The cube root is 2 × 9 = 18."
           },
           "answer": {
             "value": {
@@ -998,8 +998,8 @@
           "prompt": "Find the length of one edge of the tank in cm.",
           "marks": 2,
           "why": {
-            "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 18 × 10 = 180.",
-            "POW-9.02/s3": "You also took the cube root of 1000: 18 × 10 = 180."
+            "POW-9.02/s2": "∛5832 = 18 and ∛1000 = 10, so multiply them: 18 × 10 = 180.",
+            "POW-9.02/s3": "∛5832 = 18 and ∛1000 = 10, so the answer is 18 × 10 = 180."
           },
           "answer": {
             "value": {
@@ -1067,8 +1067,8 @@
           "marks": 2,
           "why": {
             "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
-            "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
-            "POW-9.02/s3": "You kept 2^4 = 16."
+            "POW-9.02/s2": "4096 = 2^12. Divide each index by 3 to get 2^4.",
+            "POW-9.02/s3": "16 × 16 × 16 = 4096, so the cube root is 16."
           },
           "answer": {
             "value": {
@@ -1132,8 +1132,8 @@
           "prompt": "Use your answer to (a) to find the cube root of 4096 × 1000.",
           "marks": 1,
           "why": {
-            "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 16 × 10 = 160.",
-            "POW-9.02/s3": "You also took the cube root of 1000: 16 × 10 = 160."
+            "POW-9.02/s2": "∛4096 = 16 and ∛1000 = 10, so multiply them: 16 × 10 = 160.",
+            "POW-9.02/s3": "∛4096 = 16 and ∛1000 = 10, so the answer is 16 × 10 = 160."
           },
           "answer": {
             "value": {
@@ -1201,8 +1201,8 @@
           "marks": 2,
           "why": {
             "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
-            "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
-            "POW-9.02/s3": "You kept 3^2 = 9."
+            "POW-9.02/s2": "729 = 3^6. Divide each index by 3 to get 3^2.",
+            "POW-9.02/s3": "9 × 9 × 9 = 729, so the cube root is 9."
           },
           "answer": {
             "value": {
@@ -1348,8 +1348,8 @@
           "marks": 2,
           "why": {
             "POW-9.02/s1": "You wrote 91125 in index form: 3^6 × 5^3.",
-            "POW-9.02/s2": "You divided the indices by 3: 3^6 became 3^2 and 5^3 became 5.",
-            "POW-9.02/s3": "You multiplied the primes left: 9 × 5 = 45."
+            "POW-9.02/s2": "91125 = 3^6 × 5^3. Divide each index by 3 to get 3^2 × 5.",
+            "POW-9.02/s3": "91125 = 3^6 × 5^3. The cube root is 9 × 5 = 45."
           },
           "answer": {
             "value": {
@@ -1426,8 +1426,8 @@
           "prompt": "Use your answer to (a) to find ∛(8N).",
           "marks": 2,
           "why": {
-            "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 8: 45 × 2 = 90.",
-            "POW-9.02/s3": "You also took the cube root of 8: 45 × 2 = 90."
+            "POW-9.02/s2": "∛91125 = 45 and ∛8 = 2, so multiply them: 45 × 2 = 90.",
+            "POW-9.02/s3": "∛91125 = 45 and ∛8 = 2, so the answer is 45 × 2 = 90."
           },
           "answer": {
             "value": {

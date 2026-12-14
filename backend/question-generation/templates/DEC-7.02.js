@@ -46,9 +46,9 @@ function productWhy(n, p, f) {
   const prod = n * f;
   const nr = nearOf(n, p);
   return {
-    [S(1)]: `You ignored the point and multiplied ${n} × ${f} = ${prod}.`,
+    [S(1)]: `Without the point: ${n} × ${f} = ${prod}.`,
     [S(2)]: `You counted ${placesWord(p)} in ${dec(n, p)}.`,
-    [S(3)]: `You put the point back in ${prod} to give ${placesWord(p)}: ${numText(prod, p)}.`,
+    [S(3)]: `${n} × ${f} = ${prod}. Then give it ${placesWord(p)}: ${numText(prod, p)}.`,
     [S(4)]: `You rounded ${dec(n, p)} to ${nr}, and ${nr} × ${f} is near ${numText(prod, p)}.`,
   };
 }

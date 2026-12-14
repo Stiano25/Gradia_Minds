@@ -2391,7 +2391,7 @@
       },
       {
         "id": "POW-7.05/f3-01.2",
-        "prompt": "A square mat has an area of 0.09 m^2.\n(a) Answer: 0.3\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
+        "prompt": "A square mat has an area of 0.09 m^2.\n(a) Find the length of one side in m.\nAnswer: 0.3\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
         "context": "square-mat",
         "answer": "1.2",
         "accepted": [
@@ -2587,7 +2587,7 @@
       },
       {
         "id": "POW-7.05/f6-01.2",
-        "prompt": "A square mat has an area of 0.16 m^2.\n(a) Answer: 0.4\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
+        "prompt": "A square mat has an area of 0.16 m^2.\n(a) Find the length of one side in m.\nAnswer: 0.4\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
         "context": "square-mat",
         "answer": "1.6",
         "accepted": [
@@ -2736,7 +2736,7 @@
       },
       {
         "id": "POW-7.05/f8-01.2",
-        "prompt": "A square mat has an area of 0.64 m^2.\n(a) Answer: 0.8\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
+        "prompt": "A square mat has an area of 0.64 m^2.\n(a) Find the length of one side in m.\nAnswer: 0.8\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
         "context": "square-mat",
         "answer": "3.2",
         "accepted": [
@@ -3126,7 +3126,7 @@
       },
       {
         "id": "POW-7.05/f17-01.2",
-        "prompt": "A square mat has an area of 1.44 m^2.\n(a) Answer: 1.2\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
+        "prompt": "A square mat has an area of 1.44 m^2.\n(a) Find the length of one side in m.\nAnswer: 1.2\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
         "context": "square-mat",
         "answer": "4.8",
         "accepted": [
@@ -3325,7 +3325,7 @@
       },
       {
         "id": "POW-7.05/f24-01.2",
-        "prompt": "A square mat has an area of 0.36 m^2.\n(a) Answer: 0.6\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
+        "prompt": "A square mat has an area of 0.36 m^2.\n(a) Find the length of one side in m.\nAnswer: 0.6\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
         "context": "square-mat",
         "answer": "2.4",
         "accepted": [
@@ -3523,7 +3523,7 @@
       },
       {
         "id": "POW-7.05/f28-01.2",
-        "prompt": "A square mat has an area of 1.21 m^2.\n(a) Answer: 1.1\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
+        "prompt": "A square mat has an area of 1.21 m^2.\n(a) Find the length of one side in m.\nAnswer: 1.1\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
         "context": "square-mat",
         "answer": "4.4",
         "accepted": [
@@ -3623,7 +3623,7 @@
       },
       {
         "id": "POW-7.05/f30-01.2",
-        "prompt": "A square mat has an area of 0.81 m^2.\n(a) Answer: 0.9\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
+        "prompt": "A square mat has an area of 0.81 m^2.\n(a) Find the length of one side in m.\nAnswer: 0.9\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
         "context": "square-mat",
         "answer": "3.6",
         "accepted": [
@@ -4110,7 +4110,7 @@
       },
       {
         "id": "POW-7.05/f61-01.2",
-        "prompt": "A square mat has an area of 0.49 m^2.\n(a) Answer: 0.7\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
+        "prompt": "A square mat has an area of 0.49 m^2.\n(a) Find the length of one side in m.\nAnswer: 0.7\n(b) Use your answer to (a) to find the distance round the mat in m. (Leave out the units when you type.)",
         "context": "square-mat",
         "answer": "2.8",
         "accepted": [
@@ -4742,7 +4742,7 @@
       },
       {
         "id": "POW-7.05/f1-01.2",
-        "prompt": "A square carpet has an area of 2.56 m^2. Edging costs KSh 200 for each metre.\n(a) Answer: 1.6\n(b) Find the distance once round the carpet in m. (Leave out the units when you type.)",
+        "prompt": "A square carpet has an area of 2.56 m^2. Edging costs KSh 200 for each metre.\n(a) Find the length of one side of the carpet in m.\nAnswer: 1.6\n(b) Find the distance once round the carpet in m. (Leave out the units when you type.)",
         "context": "carpet-cost",
         "answer": "6.4",
         "accepted": [
@@ -4794,7 +4794,7 @@
       },
       {
         "id": "POW-7.05/f1-01.3",
-        "prompt": "A square carpet has an area of 2.56 m^2. Edging costs KSh 200 for each metre.\n(a) Answer: 1.6\n(b) Answer: 6.4\n(c) Find the cost of edging right round the carpet, in KSh.",
+        "prompt": "A square carpet has an area of 2.56 m^2. Edging costs KSh 200 for each metre.\n(a) Find the length of one side of the carpet in m.\nAnswer: 1.6\n(b) Find the distance once round the carpet in m.\nAnswer: 6.4\n(c) Find the cost of edging right round the carpet, in KSh.",
         "context": "carpet-cost",
         "answer": "1280",
         "accepted": [
@@ -4890,7 +4890,7 @@
       },
       {
         "id": "POW-7.05/f2-01.2",
-        "prompt": "Two square mats: the first has an area of 0.49 m^2 and the second has an area of 1.44 m^2.\n(a) Answer: 0.7\n(b) Find the length of one side of the second mat in m. (Leave out the units when you type.)",
+        "prompt": "Two square mats: the first has an area of 0.49 m^2 and the second has an area of 1.44 m^2.\n(a) Find the length of one side of the first mat in m.\nAnswer: 0.7\n(b) Find the length of one side of the second mat in m. (Leave out the units when you type.)",
         "context": "two-mats",
         "answer": "1.2",
         "accepted": [
@@ -4935,7 +4935,7 @@
       },
       {
         "id": "POW-7.05/f2-01.3",
-        "prompt": "Two square mats: the first has an area of 0.49 m^2 and the second has an area of 1.44 m^2.\n(a) Answer: 0.7\n(b) Answer: 1.2\n(c) How much longer is a side of the second mat than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "prompt": "Two square mats: the first has an area of 0.49 m^2 and the second has an area of 1.44 m^2.\n(a) Find the length of one side of the first mat in m.\nAnswer: 0.7\n(b) Find the length of one side of the second mat in m.\nAnswer: 1.2\n(c) How much longer is a side of the second mat than a side of the first? Give your answer in m. (Leave out the units when you type.)",
         "context": "two-mats",
         "answer": "0.5",
         "accepted": [
@@ -5031,7 +5031,7 @@
       },
       {
         "id": "POW-7.05/f3-01.2",
-        "prompt": "A square carpet has an area of 2.56 m^2. Edging costs KSh 150 for each metre.\n(a) Answer: 1.6\n(b) Find the distance once round the carpet in m. (Leave out the units when you type.)",
+        "prompt": "A square carpet has an area of 2.56 m^2. Edging costs KSh 150 for each metre.\n(a) Find the length of one side of the carpet in m.\nAnswer: 1.6\n(b) Find the distance once round the carpet in m. (Leave out the units when you type.)",
         "context": "carpet-cost",
         "answer": "6.4",
         "accepted": [
@@ -5083,7 +5083,7 @@
       },
       {
         "id": "POW-7.05/f3-01.3",
-        "prompt": "A square carpet has an area of 2.56 m^2. Edging costs KSh 150 for each metre.\n(a) Answer: 1.6\n(b) Answer: 6.4\n(c) Find the cost of edging right round the carpet, in KSh.",
+        "prompt": "A square carpet has an area of 2.56 m^2. Edging costs KSh 150 for each metre.\n(a) Find the length of one side of the carpet in m.\nAnswer: 1.6\n(b) Find the distance once round the carpet in m.\nAnswer: 6.4\n(c) Find the cost of edging right round the carpet, in KSh.",
         "context": "carpet-cost",
         "answer": "960",
         "accepted": [
@@ -5187,7 +5187,7 @@
       },
       {
         "id": "POW-7.05/f4-01.2",
-        "prompt": "A square vegetable bed has an area of 9/49 m^2. It is covered, with no gaps, by square tiles of area 1/49 m^2.\n(a) Answer: 3/7\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable bed has an area of 9/49 m^2. It is covered, with no gaps, by square tiles of area 1/49 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 3/7\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
         "context": "frac-bed",
         "answer": "1/7",
         "accepted": [
@@ -5232,7 +5232,7 @@
       },
       {
         "id": "POW-7.05/f4-01.3",
-        "prompt": "A square vegetable bed has an area of 9/49 m^2. It is covered, with no gaps, by square tiles of area 1/49 m^2.\n(a) Answer: 3/7\n(b) Answer: 1/7\n(c) How many tiles fit along one side of the bed?",
+        "prompt": "A square vegetable bed has an area of 9/49 m^2. It is covered, with no gaps, by square tiles of area 1/49 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 3/7\n(b) Find the length of one side of a tile in m.\nAnswer: 1/7\n(c) How many tiles fit along one side of the bed?",
         "context": "frac-bed",
         "answer": "3",
         "accepted": [
@@ -5282,7 +5282,7 @@
       },
       {
         "id": "POW-7.05/f4-01.4",
-        "prompt": "A square vegetable bed has an area of 9/49 m^2. It is covered, with no gaps, by square tiles of area 1/49 m^2.\n(a) Answer: 3/7\n(b) Answer: 1/7\n(c) Answer: 3\n(d) How many tiles cover the bed?",
+        "prompt": "A square vegetable bed has an area of 9/49 m^2. It is covered, with no gaps, by square tiles of area 1/49 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 3/7\n(b) Find the length of one side of a tile in m.\nAnswer: 1/7\n(c) How many tiles fit along one side of the bed?\nAnswer: 3\n(d) How many tiles cover the bed?",
         "context": "frac-bed",
         "answer": "9",
         "accepted": [
@@ -5376,7 +5376,7 @@
       },
       {
         "id": "POW-7.05/f6-01.2",
-        "prompt": "Two square mats: the first has an area of 0.36 m^2 and the second has an area of 1.21 m^2.\n(a) Answer: 0.6\n(b) Find the length of one side of the second mat in m. (Leave out the units when you type.)",
+        "prompt": "Two square mats: the first has an area of 0.36 m^2 and the second has an area of 1.21 m^2.\n(a) Find the length of one side of the first mat in m.\nAnswer: 0.6\n(b) Find the length of one side of the second mat in m. (Leave out the units when you type.)",
         "context": "two-mats",
         "answer": "1.1",
         "accepted": [
@@ -5421,7 +5421,7 @@
       },
       {
         "id": "POW-7.05/f6-01.3",
-        "prompt": "Two square mats: the first has an area of 0.36 m^2 and the second has an area of 1.21 m^2.\n(a) Answer: 0.6\n(b) Answer: 1.1\n(c) How much longer is a side of the second mat than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "prompt": "Two square mats: the first has an area of 0.36 m^2 and the second has an area of 1.21 m^2.\n(a) Find the length of one side of the first mat in m.\nAnswer: 0.6\n(b) Find the length of one side of the second mat in m.\nAnswer: 1.1\n(c) How much longer is a side of the second mat than a side of the first? Give your answer in m. (Leave out the units when you type.)",
         "context": "two-mats",
         "answer": "0.5",
         "accepted": [
@@ -5509,7 +5509,7 @@
       },
       {
         "id": "POW-7.05/f7-01.2",
-        "prompt": "Two square mats: the first has an area of 0.64 m^2 and the second has an area of 1.44 m^2.\n(a) Answer: 0.8\n(b) Find the length of one side of the second mat in m. (Leave out the units when you type.)",
+        "prompt": "Two square mats: the first has an area of 0.64 m^2 and the second has an area of 1.44 m^2.\n(a) Find the length of one side of the first mat in m.\nAnswer: 0.8\n(b) Find the length of one side of the second mat in m. (Leave out the units when you type.)",
         "context": "two-mats",
         "answer": "1.2",
         "accepted": [
@@ -5554,7 +5554,7 @@
       },
       {
         "id": "POW-7.05/f7-01.3",
-        "prompt": "Two square mats: the first has an area of 0.64 m^2 and the second has an area of 1.44 m^2.\n(a) Answer: 0.8\n(b) Answer: 1.2\n(c) How much longer is a side of the second mat than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "prompt": "Two square mats: the first has an area of 0.64 m^2 and the second has an area of 1.44 m^2.\n(a) Find the length of one side of the first mat in m.\nAnswer: 0.8\n(b) Find the length of one side of the second mat in m.\nAnswer: 1.2\n(c) How much longer is a side of the second mat than a side of the first? Give your answer in m. (Leave out the units when you type.)",
         "context": "two-mats",
         "answer": "0.4",
         "accepted": [
@@ -5650,7 +5650,7 @@
       },
       {
         "id": "POW-7.05/f8-01.2",
-        "prompt": "A square vegetable bed has an area of 64/81 m^2. It is covered, with no gaps, by square tiles of area 1/81 m^2.\n(a) Answer: 8/9\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable bed has an area of 64/81 m^2. It is covered, with no gaps, by square tiles of area 1/81 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 8/9\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
         "context": "frac-bed",
         "answer": "1/9",
         "accepted": [
@@ -5695,7 +5695,7 @@
       },
       {
         "id": "POW-7.05/f8-01.3",
-        "prompt": "A square vegetable bed has an area of 64/81 m^2. It is covered, with no gaps, by square tiles of area 1/81 m^2.\n(a) Answer: 8/9\n(b) Answer: 1/9\n(c) How many tiles fit along one side of the bed?",
+        "prompt": "A square vegetable bed has an area of 64/81 m^2. It is covered, with no gaps, by square tiles of area 1/81 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 8/9\n(b) Find the length of one side of a tile in m.\nAnswer: 1/9\n(c) How many tiles fit along one side of the bed?",
         "context": "frac-bed",
         "answer": "8",
         "accepted": [
@@ -5745,7 +5745,7 @@
       },
       {
         "id": "POW-7.05/f8-01.4",
-        "prompt": "A square vegetable bed has an area of 64/81 m^2. It is covered, with no gaps, by square tiles of area 1/81 m^2.\n(a) Answer: 8/9\n(b) Answer: 1/9\n(c) Answer: 8\n(d) How many tiles cover the bed?",
+        "prompt": "A square vegetable bed has an area of 64/81 m^2. It is covered, with no gaps, by square tiles of area 1/81 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 8/9\n(b) Find the length of one side of a tile in m.\nAnswer: 1/9\n(c) How many tiles fit along one side of the bed?\nAnswer: 8\n(d) How many tiles cover the bed?",
         "context": "frac-bed",
         "answer": "64",
         "accepted": [
@@ -5848,7 +5848,7 @@
       },
       {
         "id": "POW-7.05/f9-01.2",
-        "prompt": "A square vegetable bed has an area of 1.44 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Answer: 1.2\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable bed has an area of 1.44 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 1.2\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
         "context": "tiles-bed",
         "answer": "0.2",
         "accepted": [
@@ -5900,7 +5900,7 @@
       },
       {
         "id": "POW-7.05/f9-01.3",
-        "prompt": "A square vegetable bed has an area of 1.44 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Answer: 1.2\n(b) Answer: 0.2\n(c) How many tiles fit along one side of the bed?",
+        "prompt": "A square vegetable bed has an area of 1.44 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 1.2\n(b) Find the length of one side of a tile in m.\nAnswer: 0.2\n(c) How many tiles fit along one side of the bed?",
         "context": "tiles-bed",
         "answer": "6",
         "accepted": [
@@ -5946,7 +5946,7 @@
       },
       {
         "id": "POW-7.05/f9-01.4",
-        "prompt": "A square vegetable bed has an area of 1.44 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Answer: 1.2\n(b) Answer: 0.2\n(c) Answer: 6\n(d) How many tiles cover the bed?",
+        "prompt": "A square vegetable bed has an area of 1.44 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 1.2\n(b) Find the length of one side of a tile in m.\nAnswer: 0.2\n(c) How many tiles fit along one side of the bed?\nAnswer: 6\n(d) How many tiles cover the bed?",
         "context": "tiles-bed",
         "answer": "36",
         "accepted": [
@@ -6036,7 +6036,7 @@
       },
       {
         "id": "POW-7.05/f11-01.2",
-        "prompt": "Two square mats: the first has an area of 0.36 m^2 and the second has an area of 1.69 m^2.\n(a) Answer: 0.6\n(b) Find the length of one side of the second mat in m. (Leave out the units when you type.)",
+        "prompt": "Two square mats: the first has an area of 0.36 m^2 and the second has an area of 1.69 m^2.\n(a) Find the length of one side of the first mat in m.\nAnswer: 0.6\n(b) Find the length of one side of the second mat in m. (Leave out the units when you type.)",
         "context": "two-mats",
         "answer": "1.3",
         "accepted": [
@@ -6081,7 +6081,7 @@
       },
       {
         "id": "POW-7.05/f11-01.3",
-        "prompt": "Two square mats: the first has an area of 0.36 m^2 and the second has an area of 1.69 m^2.\n(a) Answer: 0.6\n(b) Answer: 1.3\n(c) How much longer is a side of the second mat than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "prompt": "Two square mats: the first has an area of 0.36 m^2 and the second has an area of 1.69 m^2.\n(a) Find the length of one side of the first mat in m.\nAnswer: 0.6\n(b) Find the length of one side of the second mat in m.\nAnswer: 1.3\n(c) How much longer is a side of the second mat than a side of the first? Give your answer in m. (Leave out the units when you type.)",
         "context": "two-mats",
         "answer": "0.7",
         "accepted": [
@@ -6169,7 +6169,7 @@
       },
       {
         "id": "POW-7.05/f12-01.2",
-        "prompt": "Two square mats: the first has an area of 0.64 m^2 and the second has an area of 1.69 m^2.\n(a) Answer: 0.8\n(b) Find the length of one side of the second mat in m. (Leave out the units when you type.)",
+        "prompt": "Two square mats: the first has an area of 0.64 m^2 and the second has an area of 1.69 m^2.\n(a) Find the length of one side of the first mat in m.\nAnswer: 0.8\n(b) Find the length of one side of the second mat in m. (Leave out the units when you type.)",
         "context": "two-mats",
         "answer": "1.3",
         "accepted": [
@@ -6214,7 +6214,7 @@
       },
       {
         "id": "POW-7.05/f12-01.3",
-        "prompt": "Two square mats: the first has an area of 0.64 m^2 and the second has an area of 1.69 m^2.\n(a) Answer: 0.8\n(b) Answer: 1.3\n(c) How much longer is a side of the second mat than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "prompt": "Two square mats: the first has an area of 0.64 m^2 and the second has an area of 1.69 m^2.\n(a) Find the length of one side of the first mat in m.\nAnswer: 0.8\n(b) Find the length of one side of the second mat in m.\nAnswer: 1.3\n(c) How much longer is a side of the second mat than a side of the first? Give your answer in m. (Leave out the units when you type.)",
         "context": "two-mats",
         "answer": "0.5",
         "accepted": [
@@ -6310,7 +6310,7 @@
       },
       {
         "id": "POW-7.05/f13-01.2",
-        "prompt": "A square carpet has an area of 2.25 m^2. Edging costs KSh 300 for each metre.\n(a) Answer: 1.5\n(b) Find the distance once round the carpet in m. (Leave out the units when you type.)",
+        "prompt": "A square carpet has an area of 2.25 m^2. Edging costs KSh 300 for each metre.\n(a) Find the length of one side of the carpet in m.\nAnswer: 1.5\n(b) Find the distance once round the carpet in m. (Leave out the units when you type.)",
         "context": "carpet-cost",
         "answer": "6",
         "accepted": [
@@ -6362,7 +6362,7 @@
       },
       {
         "id": "POW-7.05/f13-01.3",
-        "prompt": "A square carpet has an area of 2.25 m^2. Edging costs KSh 300 for each metre.\n(a) Answer: 1.5\n(b) Answer: 6\n(c) Find the cost of edging right round the carpet, in KSh.",
+        "prompt": "A square carpet has an area of 2.25 m^2. Edging costs KSh 300 for each metre.\n(a) Find the length of one side of the carpet in m.\nAnswer: 1.5\n(b) Find the distance once round the carpet in m.\nAnswer: 6\n(c) Find the cost of edging right round the carpet, in KSh.",
         "context": "carpet-cost",
         "answer": "1800",
         "accepted": [
@@ -6467,7 +6467,7 @@
       },
       {
         "id": "POW-7.05/f14-01.2",
-        "prompt": "A square vegetable bed has an area of 4.00 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Answer: 2\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable bed has an area of 4.00 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 2\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
         "context": "tiles-bed",
         "answer": "0.2",
         "accepted": [
@@ -6519,7 +6519,7 @@
       },
       {
         "id": "POW-7.05/f14-01.3",
-        "prompt": "A square vegetable bed has an area of 4.00 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Answer: 2\n(b) Answer: 0.2\n(c) How many tiles fit along one side of the bed?",
+        "prompt": "A square vegetable bed has an area of 4.00 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 2\n(b) Find the length of one side of a tile in m.\nAnswer: 0.2\n(c) How many tiles fit along one side of the bed?",
         "context": "tiles-bed",
         "answer": "10",
         "accepted": [
@@ -6565,7 +6565,7 @@
       },
       {
         "id": "POW-7.05/f14-01.4",
-        "prompt": "A square vegetable bed has an area of 4.00 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Answer: 2\n(b) Answer: 0.2\n(c) Answer: 10\n(d) How many tiles cover the bed?",
+        "prompt": "A square vegetable bed has an area of 4.00 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 2\n(b) Find the length of one side of a tile in m.\nAnswer: 0.2\n(c) How many tiles fit along one side of the bed?\nAnswer: 10\n(d) How many tiles cover the bed?",
         "context": "tiles-bed",
         "answer": "100",
         "accepted": [
@@ -6663,7 +6663,7 @@
       },
       {
         "id": "POW-7.05/f15-01.2",
-        "prompt": "A square carpet has an area of 2.89 m^2. Edging costs KSh 300 for each metre.\n(a) Answer: 1.7\n(b) Find the distance once round the carpet in m. (Leave out the units when you type.)",
+        "prompt": "A square carpet has an area of 2.89 m^2. Edging costs KSh 300 for each metre.\n(a) Find the length of one side of the carpet in m.\nAnswer: 1.7\n(b) Find the distance once round the carpet in m. (Leave out the units when you type.)",
         "context": "carpet-cost",
         "answer": "6.8",
         "accepted": [
@@ -6715,7 +6715,7 @@
       },
       {
         "id": "POW-7.05/f15-01.3",
-        "prompt": "A square carpet has an area of 2.89 m^2. Edging costs KSh 300 for each metre.\n(a) Answer: 1.7\n(b) Answer: 6.8\n(c) Find the cost of edging right round the carpet, in KSh.",
+        "prompt": "A square carpet has an area of 2.89 m^2. Edging costs KSh 300 for each metre.\n(a) Find the length of one side of the carpet in m.\nAnswer: 1.7\n(b) Find the distance once round the carpet in m.\nAnswer: 6.8\n(c) Find the cost of edging right round the carpet, in KSh.",
         "context": "carpet-cost",
         "answer": "2040",
         "accepted": [
@@ -6820,7 +6820,7 @@
       },
       {
         "id": "POW-7.05/f16-01.2",
-        "prompt": "A square vegetable bed has an area of 2.56 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Answer: 1.6\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable bed has an area of 2.56 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 1.6\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
         "context": "tiles-bed",
         "answer": "0.2",
         "accepted": [
@@ -6872,7 +6872,7 @@
       },
       {
         "id": "POW-7.05/f16-01.3",
-        "prompt": "A square vegetable bed has an area of 2.56 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Answer: 1.6\n(b) Answer: 0.2\n(c) How many tiles fit along one side of the bed?",
+        "prompt": "A square vegetable bed has an area of 2.56 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 1.6\n(b) Find the length of one side of a tile in m.\nAnswer: 0.2\n(c) How many tiles fit along one side of the bed?",
         "context": "tiles-bed",
         "answer": "8",
         "accepted": [
@@ -6918,7 +6918,7 @@
       },
       {
         "id": "POW-7.05/f16-01.4",
-        "prompt": "A square vegetable bed has an area of 2.56 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Answer: 1.6\n(b) Answer: 0.2\n(c) Answer: 8\n(d) How many tiles cover the bed?",
+        "prompt": "A square vegetable bed has an area of 2.56 m^2. It is covered, with no gaps, by square tiles of area 0.04 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 1.6\n(b) Find the length of one side of a tile in m.\nAnswer: 0.2\n(c) How many tiles fit along one side of the bed?\nAnswer: 8\n(d) How many tiles cover the bed?",
         "context": "tiles-bed",
         "answer": "64",
         "accepted": [
@@ -7016,7 +7016,7 @@
       },
       {
         "id": "POW-7.05/f17-01.2",
-        "prompt": "A square carpet has an area of 1.69 m^2. Edging costs KSh 300 for each metre.\n(a) Answer: 1.3\n(b) Find the distance once round the carpet in m. (Leave out the units when you type.)",
+        "prompt": "A square carpet has an area of 1.69 m^2. Edging costs KSh 300 for each metre.\n(a) Find the length of one side of the carpet in m.\nAnswer: 1.3\n(b) Find the distance once round the carpet in m. (Leave out the units when you type.)",
         "context": "carpet-cost",
         "answer": "5.2",
         "accepted": [
@@ -7068,7 +7068,7 @@
       },
       {
         "id": "POW-7.05/f17-01.3",
-        "prompt": "A square carpet has an area of 1.69 m^2. Edging costs KSh 300 for each metre.\n(a) Answer: 1.3\n(b) Answer: 5.2\n(c) Find the cost of edging right round the carpet, in KSh.",
+        "prompt": "A square carpet has an area of 1.69 m^2. Edging costs KSh 300 for each metre.\n(a) Find the length of one side of the carpet in m.\nAnswer: 1.3\n(b) Find the distance once round the carpet in m.\nAnswer: 5.2\n(c) Find the cost of edging right round the carpet, in KSh.",
         "context": "carpet-cost",
         "answer": "1560",
         "accepted": [
@@ -7172,7 +7172,7 @@
       },
       {
         "id": "POW-7.05/f18-01.2",
-        "prompt": "A square vegetable bed has an area of 16/49 m^2. It is covered, with no gaps, by square tiles of area 1/49 m^2.\n(a) Answer: 4/7\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable bed has an area of 16/49 m^2. It is covered, with no gaps, by square tiles of area 1/49 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 4/7\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
         "context": "frac-bed",
         "answer": "1/7",
         "accepted": [
@@ -7217,7 +7217,7 @@
       },
       {
         "id": "POW-7.05/f18-01.3",
-        "prompt": "A square vegetable bed has an area of 16/49 m^2. It is covered, with no gaps, by square tiles of area 1/49 m^2.\n(a) Answer: 4/7\n(b) Answer: 1/7\n(c) How many tiles fit along one side of the bed?",
+        "prompt": "A square vegetable bed has an area of 16/49 m^2. It is covered, with no gaps, by square tiles of area 1/49 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 4/7\n(b) Find the length of one side of a tile in m.\nAnswer: 1/7\n(c) How many tiles fit along one side of the bed?",
         "context": "frac-bed",
         "answer": "4",
         "accepted": [
@@ -7267,7 +7267,7 @@
       },
       {
         "id": "POW-7.05/f18-01.4",
-        "prompt": "A square vegetable bed has an area of 16/49 m^2. It is covered, with no gaps, by square tiles of area 1/49 m^2.\n(a) Answer: 4/7\n(b) Answer: 1/7\n(c) Answer: 4\n(d) How many tiles cover the bed?",
+        "prompt": "A square vegetable bed has an area of 16/49 m^2. It is covered, with no gaps, by square tiles of area 1/49 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 4/7\n(b) Find the length of one side of a tile in m.\nAnswer: 1/7\n(c) How many tiles fit along one side of the bed?\nAnswer: 4\n(d) How many tiles cover the bed?",
         "context": "frac-bed",
         "answer": "16",
         "accepted": [
@@ -7361,7 +7361,7 @@
       },
       {
         "id": "POW-7.05/f19-01.2",
-        "prompt": "Two square mats: the first has an area of 0.49 m^2 and the second has an area of 1.21 m^2.\n(a) Answer: 0.7\n(b) Find the length of one side of the second mat in m. (Leave out the units when you type.)",
+        "prompt": "Two square mats: the first has an area of 0.49 m^2 and the second has an area of 1.21 m^2.\n(a) Find the length of one side of the first mat in m.\nAnswer: 0.7\n(b) Find the length of one side of the second mat in m. (Leave out the units when you type.)",
         "context": "two-mats",
         "answer": "1.1",
         "accepted": [
@@ -7406,7 +7406,7 @@
       },
       {
         "id": "POW-7.05/f19-01.3",
-        "prompt": "Two square mats: the first has an area of 0.49 m^2 and the second has an area of 1.21 m^2.\n(a) Answer: 0.7\n(b) Answer: 1.1\n(c) How much longer is a side of the second mat than a side of the first? Give your answer in m. (Leave out the units when you type.)",
+        "prompt": "Two square mats: the first has an area of 0.49 m^2 and the second has an area of 1.21 m^2.\n(a) Find the length of one side of the first mat in m.\nAnswer: 0.7\n(b) Find the length of one side of the second mat in m.\nAnswer: 1.1\n(c) How much longer is a side of the second mat than a side of the first? Give your answer in m. (Leave out the units when you type.)",
         "context": "two-mats",
         "answer": "0.4",
         "accepted": [
@@ -7502,7 +7502,7 @@
       },
       {
         "id": "POW-7.05/f20-01.2",
-        "prompt": "A square vegetable bed has an area of 25/36 m^2. It is covered, with no gaps, by square tiles of area 1/36 m^2.\n(a) Answer: 5/6\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
+        "prompt": "A square vegetable bed has an area of 25/36 m^2. It is covered, with no gaps, by square tiles of area 1/36 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 5/6\n(b) Find the length of one side of a tile in m. (Leave out the units when you type.)",
         "context": "frac-bed",
         "answer": "1/6",
         "accepted": [
@@ -7547,7 +7547,7 @@
       },
       {
         "id": "POW-7.05/f20-01.3",
-        "prompt": "A square vegetable bed has an area of 25/36 m^2. It is covered, with no gaps, by square tiles of area 1/36 m^2.\n(a) Answer: 5/6\n(b) Answer: 1/6\n(c) How many tiles fit along one side of the bed?",
+        "prompt": "A square vegetable bed has an area of 25/36 m^2. It is covered, with no gaps, by square tiles of area 1/36 m^2.\n(a) Find the length of one side of the bed in m.\nAnswer: 5/6\n(b) Find the length of one side of a tile in m.\nAnswer: 1/6\n(c) How many tiles fit along one side of the bed?",
         "context": "frac-bed",
         "answer": "5",
         "accepted": [

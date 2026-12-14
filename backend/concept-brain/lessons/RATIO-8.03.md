@@ -24,7 +24,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.3 · Hard prere
 3. 25 is more than 24, so **Mix B** has more white for its blue.
 
 ## You do (check) — typed
-**Write 3 : 4, 5 : 6 and 4 : 7 in order, smallest first. Type the six numbers in order, one in each box.** Answer: **4, 7, 3, 4, 5, 6** (LCM of 4, 6, 7 is 84: 3/4 = 63/84, 5/6 = 70/84, 4/7 = 48/84). Accept the six numbers in that order.
+**Write 3 : 4, 5 : 6 and 4 : 7 in order, smallest first. Type the six numbers in order, with a comma between them.** Answer: **4, 7, 3, 4, 5, 6** (LCM of 4, 6, 7 is 84: 3/4 = 63/84, 5/6 = 70/84, 4/7 = 48/84). Accept the six numbers in that order.
 - Right with no help → skip to You do rounds.
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 

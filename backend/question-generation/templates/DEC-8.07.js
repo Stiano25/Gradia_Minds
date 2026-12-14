@@ -108,8 +108,8 @@ function addProdPart(a, s, b, c, prompt, order, extra = {}) {
   };
   const why = {
     [S(2)]: `You did the product first: ${show(b)} x ${show(c)} = ${show(prod)}.`,
-    [S(3)]: `Then you ${s > 0 ? 'added' : 'subtracted'}: ${show(a)} ${s > 0 ? '+' : '-'} ${show(prod)} = ${show(ansK)}.`,
-    [S(4)]: `Sense-check: the answer is ${s > 0 ? 'more' : 'less'} than ${show(a)}, as it should be.`,
+    [S(3)]: `${show(b)} x ${show(c)} = ${show(prod)}, then ${show(a)} ${s > 0 ? '+' : '-'} ${show(prod)} = ${show(ansK)}.`,
+    [S(4)]: `Check: the answer is ${s > 0 ? 'more' : 'less'} than ${show(a)}, as it should be.`,
   };
   return part(ansK, chk, wrong, prompt, order, why, extra);
 }
@@ -127,8 +127,8 @@ function bracketPart(a, b, c, prompt, order, extra = {}) {
   };
   const why = {
     [S(1)]: `You did the bracket first: ${show(b)} - ${show(c)} = ${show(inner)}.`,
-    [S(2)]: `Then you multiplied: ${show(a)} x ${show(inner)} = ${show(ansK)}.`,
-    [S(4)]: `Sense-check: the bracket gave ${show(inner)}, and ${show(a)} of those is ${show(ansK)}.`,
+    [S(2)]: `${show(b)} - ${show(c)} = ${show(inner)}, then ${show(a)} x ${show(inner)} = ${show(ansK)}.`,
+    [S(4)]: `Check: ${show(b)} - ${show(c)} = ${show(inner)}, and ${show(a)} lots of ${show(inner)} is ${show(ansK)}.`,
   };
   return part(ansK, chk, wrong, prompt, order, why, extra);
 }
@@ -147,8 +147,8 @@ function bracketDivPart(a, b, c, prompt, order, extra = {}) {
   };
   const why = {
     [S(1)]: `You did the bracket first: ${show(a)} + ${show(b)} = ${show(sum)}.`,
-    [S(2)]: `Then you divided: ${show(sum)} ÷ ${show(c)} = ${show(ansK)}.`,
-    [S(4)]: `Sense-check: ${show(ansK)} x ${show(c)} gives back ${show(sum)}, so the division is right.`,
+    [S(2)]: `${show(a)} + ${show(b)} = ${show(sum)}, then ${show(sum)} ÷ ${show(c)} = ${show(ansK)}.`,
+    [S(4)]: `Check: ${show(ansK)} x ${show(c)} = ${show(sum)}, the same as ${show(a)} + ${show(b)}.`,
   };
   return part(ansK, chk, wrong, prompt, order, why, extra);
 }
@@ -165,8 +165,8 @@ function timesPart(a, b, c, prompt, order, extra = {}) {
   };
   const why = {
     [S(2)]: `You multiplied left to right: ${show(a)} x ${show(b)} = ${show(ab)}, then x ${show(c)} = ${show(ansK)}.`,
-    [S(3)]: `There is nothing to add or subtract, so the product ${show(ansK)} is the answer.`,
-    [S(4)]: `Sense-check: ${show(ab)} is about ${show(ab)}, and ${show(c)} of them is ${show(ansK)}.`,
+    [S(3)]: `Nothing to add or subtract: ${show(a)} x ${show(b)} x ${show(c)} = ${show(ansK)} is the answer.`,
+    [S(4)]: `Check: ${show(a)} x ${show(b)} = ${show(ab)}, and ${show(ab)} x ${show(c)} = ${show(ansK)}.`,
   };
   return part(ansK, chk, wrong, prompt, order, why, extra);
 }
@@ -186,8 +186,8 @@ function divPart(a, b, c, d, prompt, order, extra = {}) {
   };
   const why = {
     [S(2)]: `You divided: ${show(a)} ÷ ${show(b)} = ${show(q)}, and multiplied: ${show(c)} x ${show(d)} = ${show(prod)}.`,
-    [S(3)]: `Then you subtracted: ${show(q)} - ${show(prod)} = ${show(ansK)}.`,
-    [S(4)]: `Sense-check: ${show(ansK)} is less than ${show(q)}, because something was taken away.`,
+    [S(3)]: `${show(a)} ÷ ${show(b)} = ${show(q)} and ${show(c)} x ${show(d)} = ${show(prod)}. ${show(q)} - ${show(prod)} = ${show(ansK)}.`,
+    [S(4)]: `Check: ${show(ansK)} + ${show(c)} x ${show(d)} gives back ${show(a)} ÷ ${show(b)}.`,
   };
   return part(ansK, chk, wrong, prompt, order, why, extra);
 }
@@ -206,8 +206,8 @@ function sumProdPart(a, b, c, d, prompt, order, extra = {}) {
   };
   const why = {
     [S(2)]: `You did both products: ${show(a)} x ${show(b)} = ${show(p1)} and ${show(c)} x ${show(d)} = ${show(p2)}.`,
-    [S(3)]: `Then you added them: ${show(p1)} + ${show(p2)} = ${show(ansK)}.`,
-    [S(4)]: `Sense-check: ${show(ansK)} is bigger than either product, as an addition should be.`,
+    [S(3)]: `${show(a)} x ${show(b)} = ${show(p1)}, ${show(c)} x ${show(d)} = ${show(p2)}, and ${show(p1)} + ${show(p2)} = ${show(ansK)}.`,
+    [S(4)]: `Check: ${show(ansK)} is bigger than ${show(a)} x ${show(b)} alone, as adding should make it.`,
   };
   return part(ansK, chk, wrong, prompt, order, why, extra);
 }
@@ -232,8 +232,8 @@ function roundPart(a, b, c, sf, prompt, order, extra = {}) {
   };
   const why = {
     [S(2)]: `You multiplied first: ${show(a)} x ${show(b)} = ${show(prod)}.`,
-    [S(3)]: `Then you subtracted, which gave ${show(exactK)} before any rounding.`,
-    [S(4)]: `Only at the end did you round ${show(exactK)} to ${sf} significant figures: ${show(r)}.`,
+    [S(3)]: `${show(a)} x ${show(b)} = ${show(prod)}, then ${show(prod)} - ${show(c)} = ${show(exactK)}.`,
+    [S(4)]: `${show(a)} x ${show(b)} - ${show(c)} = ${show(exactK)}. Round only at the end: ${show(r)}.`,
   };
   return part(r, ratOf(r), wrong, prompt, order, why, {
     round: { nearest: step / K },
@@ -257,8 +257,8 @@ function prodSubPart(a, b, c, prompt, order, extra = {}) {
   };
   const why = {
     [S(2)]: `You multiplied first: ${show(a)} x ${show(b)} = ${show(prod)}.`,
-    [S(3)]: `Then you subtracted: ${show(prod)} - ${show(c)} = ${show(ansK)}.`,
-    [S(4)]: `Sense-check: ${show(ansK)} is less than ${show(prod)}, as a subtraction should be.`,
+    [S(3)]: `${show(a)} x ${show(b)} = ${show(prod)}, then ${show(prod)} - ${show(c)} = ${show(ansK)}.`,
+    [S(4)]: `Check: ${show(ansK)} + ${show(c)} gives back ${show(a)} x ${show(b)}.`,
   };
   return part(ansK, chk, wrong, prompt, order, why, extra);
 }
@@ -298,7 +298,9 @@ function mulPairPart(a, b, prompt, order, extra = {}) {
   };
   const why = {
     [S(2)]: `You multiplied: ${show(a)} x ${show(b)} = ${show(ansK)}.`,
-    [S(4)]: `Sense-check: ${show(b)} is about ${Math.round(b / K)}, and ${show(ansK)} fits that size.`,
+    [S(4)]: b % K === 0
+      ? `Check: ${show(ansK)} ÷ ${show(b)} gives back ${show(a)}.`
+      : `Check: ${show(b)} is about ${Math.round(b / K)}, and ${show(a)} x ${Math.round(b / K)} = ${show(a * Math.round(b / K))}, close to ${show(ansK)}.`,
   };
   return part(ansK, chk, wrong, prompt, order, why, extra);
 }
@@ -315,7 +317,7 @@ function subPart(x, y, prompt, order, extra = {}) {
   };
   const why = {
     [S(3)]: `You subtracted: ${show(x)} - ${show(y)} = ${show(ansK)}.`,
-    [S(4)]: `Sense-check: ${show(ansK)} + ${show(y)} gives back ${show(x)}, so the subtraction is right.`,
+    [S(4)]: `Check: ${show(ansK)} + ${show(y)} = ${show(x)}, so the subtraction is right.`,
   };
   return { ...part(ansK, chk, wrong, prompt, order, why, extra), answer: ratOf(ansK), check: chk };
 }

@@ -37,7 +37,7 @@ function whichSample(rng) {
 }
 const whichList = (order) => `${order.slice(0, 3).join(', ')} or ${order[3]}`;
 // 91, 119 and 121 look prime to a learner who stops testing at 5.
-const trialWhy = (A) => ({ [S(2)]: `No prime up to 7 divides ${fmt(A)}, so it is prime.` });
+const trialWhy = (A) => ({ [S(2)]: `Only 1 and ${fmt(A)} divide ${fmt(A)}, so it is prime.` });
 
 function whichPart(s, extra = {}) {
   const { p, c3, c5, c1 } = s;

@@ -255,8 +255,8 @@
           "label": null,
           "prompt": "How many primes are in the prime factorisation of 48? Count repeats too.",
           "why": {
-            "WHL-7.13/s2": "The primes you divided by were 2 × 2 × 2 × 2 × 3.",
-            "WHL-7.13/s4": "There are 5 of them, which is why the powers in 2^4 × 3 add to 5."
+            "WHL-7.13/s2": "48 = 2 × 2 × 2 × 2 × 3. These are the primes you divide by.",
+            "WHL-7.13/s4": "48 = 2 × 2 × 2 × 2 × 3. That is 5 primes, counting repeats."
           },
           "answer": {
             "value": {
@@ -334,7 +334,7 @@
           "label": null,
           "prompt": "A learner wrote 2^2 × 7. Multiply the factors back. What number do they get?",
           "why": {
-            "WHL-7.13/s2": "The list behind 2^2 × 7 is 2 × 2 × 7.",
+            "WHL-7.13/s2": "2^2 × 7 means 2 × 2 × 7.",
             "WHL-7.13/s4": "2 × 2 × 7 = 28, so 2^2 × 7 is the factorisation of 28. ✓"
           },
           "answer": {
@@ -598,8 +598,8 @@
           "label": null,
           "prompt": "How many primes are in the prime factorisation of 588? Count repeats too.",
           "why": {
-            "WHL-7.13/s2": "The primes you divided by were 2 × 2 × 3 × 7 × 7.",
-            "WHL-7.13/s4": "There are 5 of them, which is why the powers in 2^2 × 3 × 7^2 add to 5."
+            "WHL-7.13/s2": "588 = 2 × 2 × 3 × 7 × 7. These are the primes you divide by.",
+            "WHL-7.13/s4": "588 = 2 × 2 × 3 × 7 × 7. That is 5 primes, counting repeats."
           },
           "answer": {
             "value": {
@@ -677,8 +677,8 @@
           "label": null,
           "prompt": "Write the biggest prime factor of 882.",
           "why": {
-            "WHL-7.13/s3": "The primes that divide 882 are 2 × 3 × 7.",
-            "WHL-7.13/s4": "The biggest of them is 7, and 2 × 3^2 × 7^2 is the whole product."
+            "WHL-7.13/s3": "882 = 2 × 3^2 × 7^2, so its primes are 2, 3, 7.",
+            "WHL-7.13/s4": "882 = 2 × 3^2 × 7^2, and the biggest prime there is 7."
           },
           "answer": {
             "value": {
@@ -926,8 +926,8 @@
           "prompt": "Hence write how many primes appear in the factorisation of 540. Count repeats too.",
           "marks": 2,
           "why": {
-            "WHL-7.13/s2": "The primes you divided by were 2 × 2 × 3 × 3 × 3 × 5.",
-            "WHL-7.13/s4": "There are 6 of them, which is why the powers in 2^2 × 3^3 × 5 add to 6."
+            "WHL-7.13/s2": "540 = 2 × 2 × 3 × 3 × 3 × 5. These are the primes you divide by.",
+            "WHL-7.13/s4": "540 = 2 × 2 × 3 × 3 × 3 × 5. That is 6 primes, counting repeats."
           },
           "answer": {
             "value": {
@@ -1084,8 +1084,8 @@
           "prompt": "Hence write the biggest prime factor of the number.",
           "marks": 2,
           "why": {
-            "WHL-7.13/s3": "The primes that divide 2,205 are 3 × 5 × 7.",
-            "WHL-7.13/s4": "The biggest of them is 7, and 3^2 × 5 × 7^2 is the whole product."
+            "WHL-7.13/s3": "2,205 = 3^2 × 5 × 7^2, so its primes are 3, 5, 7.",
+            "WHL-7.13/s4": "2,205 = 3^2 × 5 × 7^2, and the biggest prime there is 7."
           },
           "answer": {
             "value": {
@@ -1244,7 +1244,7 @@
           "prompt": "Multiply your answer to part (a) back out. What number does it make?",
           "marks": 2,
           "why": {
-            "WHL-7.13/s2": "The list behind 2^2 × 3 × 5 × 13 is 2 × 2 × 3 × 5 × 13.",
+            "WHL-7.13/s2": "2^2 × 3 × 5 × 13 means 2 × 2 × 3 × 5 × 13.",
             "WHL-7.13/s4": "2 × 2 × 3 × 5 × 13 = 780, so 2^2 × 3 × 5 × 13 is the factorisation of 780. ✓"
           },
           "answer": {
@@ -1403,8 +1403,8 @@
           "prompt": "Hence write the biggest prime factor of the code.",
           "marks": 2,
           "why": {
-            "WHL-7.13/s3": "The primes that divide 1,512 are 2 × 3 × 7.",
-            "WHL-7.13/s4": "The biggest of them is 7, and 2^3 × 3^3 × 7 is the whole product."
+            "WHL-7.13/s3": "1,512 = 2^3 × 3^3 × 7, so its primes are 2, 3, 7.",
+            "WHL-7.13/s4": "1,512 = 2^3 × 3^3 × 7, and the biggest prime there is 7."
           },
           "answer": {
             "value": {

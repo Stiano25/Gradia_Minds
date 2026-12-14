@@ -141,7 +141,7 @@ function exprPart(nd, prompt, extra = {}) {
     [S(5)]:
       ans.d === 1
         ? `Your answer came out as the whole number ${pair(ans)}, in simplest form with the units put back.`
-        : `You wrote ${pair(ans)} in simplest form as ${mixedTxt(ans)}, with the units put back.`,
+        : `In simplest form the answer is ${mixedTxt(ans)}, with the units put back.`,
   };
   const cands = [
     { value: evFlat(nd), mistake: M(1) },
