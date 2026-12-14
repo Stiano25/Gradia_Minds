@@ -218,6 +218,8 @@ button.tl-seg { cursor: pointer; }
 /* Close: the learner's own answer, with a yellow pen circle drawn round the slip and a small ink caret under it. */
 .tl-ansbox.sc-close .tl-answer:not(:focus) { color: transparent; }
 .tl-ansbox.sc-close:has(.tl-answer:focus) .tl-slipv { display: none; }
+/* The marked answer shown over an emptied box: stays visible even while the box has focus. */
+.tl-ansbox.sc .tl-answer ~ .tl-slipv.kept { display: flex; }
 .tl-slipv { position: absolute; left: 71px; right: 12px; top: 0; bottom: 0; display: flex; align-items: center; font: 600 1.9rem/1 var(--body); color: var(--ink); white-space: pre; pointer-events: none; }
 .tl-slp { position: relative; display: inline-block; }
 .tl-slp.gap { width: 46px; height: 1em; }

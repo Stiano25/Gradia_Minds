@@ -48,6 +48,12 @@ const joinAnd = (parts: string[]): string =>
 
 const lowerFirst = (s: string): string => s.replace(/^./, (c) => c.toLowerCase())
 
+/** A step label as a full sentence: one closing mark, keeping a question mark (never "??", "?." or ".."). */
+export function sentence(s: string): string {
+  const t = s.trim().replace(/[.:;,\s]+$/, '')
+  return /[?!]$/.test(t) ? t.replace(/([?!])[?!.]+$/, '$1') : `${t}.`
+}
+
 function didPhrase(did: string): string {
   const d = lowerFirst(tidy(did))
   if (/^two negatives stay negative/.test(d)) return 'you kept two negatives negative'
@@ -155,7 +161,7 @@ function nudgeFor(short: string | undefined, step: LeadWorkedStep): string {
     if (sums.length === 1) return `What do ${joinAnd(sums[0].split(' + '))} make together?`
     if (sums.length > 1) return 'Add the indices, one letter at a time.'
   }
-  return `Did you ${lowerFirst(tidy(step.title))}?`
+  return `${sentence(step.title)} Check that step.`
 }
 
 function sumsOf(step: LeadWorkedStep): string[] {
@@ -164,13 +170,13 @@ function sumsOf(step: LeadWorkedStep): string[] {
 
 /** Unmatched miss: what the step is, with this question's own numbers. */
 function stepLine(short: string | undefined, step: LeadWorkedStep): { saw: string; nudge: string } {
-  if (step.nudge) return { saw: `${tidy(step.title)}.`, nudge: step.nudge }
+  if (step.nudge) return { saw: sentence(step.title), nudge: step.nudge }
   if (short === 's2') {
     const sums = sumsOf(step)
     if (sums.length === 1) return { saw: `Add the indices ${joinAnd(sums[0].split(' + '))}.`, nudge: 'What do they make together?' }
   }
   if (short === 's1') return { saw: '', nudge: nudgeFor(short, step) }
-  return { saw: `${tidy(step.title)}.`, nudge: 'Does your answer follow it?' }
+  return { saw: sentence(step.title), nudge: 'Do that step again with the numbers in this question.' }
 }
 
 /** Build the first-miss lead. Never throws; never includes the final answer. */
@@ -183,22 +189,27 @@ export function firstMissLead(i: LeadInput): Lead {
   let stepNo: number | null = null
   let nudge = ''
   let line = ''
-  const wi = i.worked && short ? i.worked.findIndex((w) => w.stepId === short) : -1
+  let wi = i.worked && short ? i.worked.findIndex((w) => w.stepId === short) : -1
+  // No known step: start at the first worked step, which carries this question's own numbers.
+  if (i.worked && !i.stepId) wi = i.worked.findIndex((w) => !!w.stepId)
   if (i.worked && wi >= 0) {
+    const at = i.worked[wi].stepId
     stepNo = wi + 1
-    if (i.matched) nudge = nudgeFor(short, i.worked[wi])
-    else ({ saw: line, nudge } = stepLine(short, i.worked[wi]))
+    if (i.matched) nudge = nudgeFor(at, i.worked[wi])
+    else ({ saw: line, nudge } = stepLine(at, i.worked[wi]))
   } else {
     const li = i.stepId ? i.steps.findIndex((x) => x.id === i.stepId) : -1
     if (li >= 0) {
       stepNo = li + 1
-      if (i.matched) nudge = `Did you ${lowerFirst(tidy(i.steps[li].label))}?`
+      if (i.matched) nudge = `${sentence(i.steps[li].label)} Check that step.`
       else {
-        line = `${tidy(i.steps[li].label)}.`
-        nudge = 'Does your answer follow it?'
+        line = sentence(i.steps[li].label)
+        nudge = 'Do that step again with the numbers in this question.'
       }
     } else {
-      nudge = 'Read the question again, slowly.'
+      nudge = i.steps.length
+        ? `Start with step 1: ${sentence(i.steps[0].label)} Then check each step in turn.`
+        : 'Try it again, one step at a time.'
     }
   }
 

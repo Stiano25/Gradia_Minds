@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import type { ReactNode } from 'react'
 import { ArrowRight, Check, X } from 'lucide-react'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
+import type { SlipLine } from '@/pages/learner/player/marking'
 import type { Feedback } from '@/pages/learner/player/useLessonPlayer'
 import { Hand } from './handwritten'
 import { MathText } from './MathText'
@@ -95,29 +96,46 @@ export function SheetNext({ label, onClick }: { label: string; onClick: () => vo
   )
 }
 
-/** The small number line on the close sheet: a sign slip (-8, 0, 8) or a rounding slip (3.4, 3.45, 3.5). */
-function NumberLine({ kind }: { kind: 'sign' | 'rounding' }) {
-  return kind === 'sign' ? (
-    <svg className="tl-nlx" viewBox="0 0 200 100" aria-hidden="true">
-      <path className="ln" d="M8 62h184" />
-      <path className="ln" d="M30 54v16M100 54v16M170 54v16" />
-      <text x="30" y="90" textAnchor="middle">&#8722;8</text>
-      <text x="100" y="90" textAnchor="middle">0</text>
-      <text x="170" y="90" textAnchor="middle">8</text>
-      <circle cx="30" cy="62" r="9" fill="none" stroke="#14111F" strokeWidth="2.5" strokeDasharray="4 4" />
-      <circle cx="170" cy="62" r="9" fill="#14111F" />
-      <path className="ln" strokeDasharray="4 5" d="M165 46C140 14 70 14 40 44M46 36l-6 8 9 3" />
-    </svg>
-  ) : (
+/** Shrinks long labels so neighbours on the line never touch. */
+const labelSize = (...labels: string[]) => Math.min(14, 58 / (Math.max(...labels.map((l) => l.length)) * 0.62))
+
+/** The small number line on the close sheet, drawn from the learner's own numbers: a sign slip or a rounding slip. */
+function NumberLine({ line }: { line: SlipLine }) {
+  if (line.kind === 'sign') {
+    const low = `\u2212${line.size}`
+    const style = { fontSize: labelSize(low, line.size) }
+    const dot = line.typedNegative ? 30 : 170
+    return (
+      <svg className="tl-nlx" viewBox="0 0 200 100" aria-hidden="true">
+        <path className="ln" d="M8 62h184" />
+        <path className="ln" d="M30 54v16M100 54v16M170 54v16" />
+        <text x="30" y="90" textAnchor="middle" style={style}>{low}</text>
+        <text x="100" y="90" textAnchor="middle" style={style}>0</text>
+        <text x="170" y="90" textAnchor="middle" style={style}>{line.size}</text>
+        <circle cx={200 - dot} cy="62" r="9" fill="none" stroke="#14111F" strokeWidth="2.5" strokeDasharray="4 4" />
+        <circle cx={dot} cy="62" r="9" fill="#14111F" />
+        <path
+          className="ln"
+          strokeDasharray="4 5"
+          transform={line.typedNegative ? 'matrix(-1 0 0 1 200 0)' : undefined}
+          d="M165 46C140 14 70 14 40 44M46 36l-6 8 9 3"
+        />
+      </svg>
+    )
+  }
+  const style = { fontSize: labelSize(line.low, line.half, line.high) }
+  const x = 40 + line.at * 120
+  const half = (line.exact.length * 0.62 * 14) / 2
+  return (
     <svg className="tl-nlx" viewBox="0 0 200 100" aria-hidden="true">
       <path className="ln" d="M8 62h184" />
       <path className="ln" d="M40 50v24M160 50v24" />
       <path className="ln" strokeDasharray="3 4" d="M100 54v16" />
-      <text x="40" y="92" textAnchor="middle">3.4</text>
-      <text x="100" y="92" textAnchor="middle">3.45</text>
-      <text x="160" y="92" textAnchor="middle">3.5</text>
-      <circle cx="116" cy="62" r="9" fill="#14111F" />
-      <text x="116" y="38" textAnchor="middle">3.46</text>
+      <text x="40" y="92" textAnchor="middle" style={style}>{line.low}</text>
+      <text x="100" y="92" textAnchor="middle" style={style}>{line.half}</text>
+      <text x="160" y="92" textAnchor="middle" style={style}>{line.high}</text>
+      <circle cx={x} cy="62" r="9" fill="#14111F" />
+      <text x={Math.min(200 - half, Math.max(half, x))} y="38" textAnchor="middle">{line.exact}</text>
     </svg>
   )
 }
@@ -127,20 +145,20 @@ function NumberLine({ kind }: { kind: 'sign' | 'rounding' }) {
  * a small number line when a picture helps, and an ink Fix it button. Laptop: words left, picture right. Phone: stacked and centred.
  * No disc and no tick: the circle on the learner's own answer is the mark.
  */
-export function CloseSheet({ hint, picture, onFix }: { hint: string; picture?: 'sign' | 'rounding'; onFix: () => void }) {
+export function CloseSheet({ hint, line, onFix }: { hint: string; line?: SlipLine; onFix: () => void }) {
   return (
     <>
       <div className="tl-sheet-spacer" aria-hidden="true" />
-      <div className={`tl-sheet tl-sheet-close ${picture ? 'with-pic' : ''}`} role="status" aria-live="polite">
+      <div className={`tl-sheet tl-sheet-close ${line ? 'with-pic' : ''}`} role="status" aria-live="polite">
         <div className="tl-close-t">
           <h2 className="tl-close-head">So close!</h2>
           <p className="tl-close-hint">
             <MathText text={hint} />
           </p>
         </div>
-        {picture && (
+        {line && (
           <div className="tl-close-v">
-            <NumberLine kind={picture} />
+            <NumberLine line={line} />
           </div>
         )}
         <button type="button" className="tl-yes-next ink" onClick={onFix}>

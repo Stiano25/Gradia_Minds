@@ -1,5 +1,6 @@
 import { Delete } from 'lucide-react'
 import type { KeyName } from '@/pages/learner/player/types'
+import { answerKeys, keypadLetters } from '@/pages/learner/player/keypadLetters'
 import './player.css'
 
 interface Props {
@@ -8,33 +9,15 @@ interface Props {
   onChange: (v: string) => void
   disabled?: boolean
   prompt?: string
+  /** The answer first, then accepted forms and listed wrong answers: only letters found in these get a key. */
+  needs?: string[]
 }
 
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']
 
-/** Single letters standing alone in the prompt (not part of a word), max 4. x between digits is a times sign. */
-export function promptLetters(prompt?: string): string[] {
-  if (!prompt) return []
-  prompt = prompt
-    .split('\n')
-    .filter((l) => !/answer:/i.test(l))
-    .join('\n')
-    .replace(/\((?:[a-h]|[ivx]{1,4})\)/gi, ' ')
-  const found: string[] = []
-  const re = /(?<![A-Za-z])([a-z])(?![A-Za-z])/g
-  let m: RegExpExecArray | null
-  while ((m = re.exec(prompt)) !== null) {
-    const ch = m[1]
-    if (ch === 'x' && /\d\s*$/.test(prompt.slice(0, m.index)) && /^\s*\d/.test(prompt.slice(m.index + 1))) continue
-    if (ch === 'a' && /^\s+[a-z]{2,}/i.test(prompt.slice(m.index + 1)) && !/[\^²³]|\d/.test(prompt.slice(m.index + 1, m.index + 3))) continue
-    if (!found.includes(ch)) found.push(ch)
-    if (found.length >= 4) break
-  }
-  return found
-}
-
-export function Keypad({ keys, value, onChange, disabled, prompt }: Props) {
-  const letters = promptLetters(prompt)
+export function Keypad({ keys, value, onChange, disabled, prompt, needs }: Props) {
+  const letters = keypadLetters(prompt, needs)
+  const { words, comma, space, times } = answerKeys(needs, keys)
   const add = (t: string) => onChange(value + t)
   const back = () => onChange(value.endsWith('×10^') ? value.slice(0, -4) : value.slice(0, -1))
   const open = (value.match(/\(/g) ?? []).length > (value.match(/\)/g) ?? []).length
@@ -49,6 +32,19 @@ export function Keypad({ keys, value, onChange, disabled, prompt }: Props) {
     { id: 'recurring', label: open ? ')' : '(', action: () => add(open ? ')' : '('), aria: 'bracket' },
   ]
   const btn = 'tl-pad-btn'
+
+  // A word answer: tapping a word fills the box; there is nothing else to type.
+  if (words) {
+    return (
+      <div className="tl-pad" role="group" aria-label="Choose a word" style={{ gridTemplateColumns: `repeat(${words.length}, minmax(0, 1fr))` }}>
+        {words.map((w) => (
+          <button key={w} type="button" disabled={disabled} aria-pressed={value === w} className={`${btn} let`} onClick={() => onChange(w)}>
+            {w}
+          </button>
+        ))}
+      </div>
+    )
+  }
 
   return (
     <div>
@@ -73,6 +69,21 @@ export function Keypad({ keys, value, onChange, disabled, prompt }: Props) {
             {e.id === 'caret' && <small>power</small>}
           </button>
         ))}
+      {times && (
+        <button type="button" disabled={disabled} aria-label="times" className={`${btn} op`} onClick={() => add('×')}>
+          ×
+        </button>
+      )}
+      {comma && (
+        <button type="button" disabled={disabled} aria-label="comma" className={`${btn} op`} onClick={() => add(',')}>
+          ,
+        </button>
+      )}
+      {space && (
+        <button type="button" disabled={disabled} aria-label="space" className={`${btn} op`} onClick={() => add(' ')}>
+          space
+        </button>
+      )}
       {letters.map((l) => (
         <button
           key={`letter-${l}`}

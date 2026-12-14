@@ -3,7 +3,7 @@ import { useAuthStore } from '@/store/useAuthStore'
 import { RESUME_VERSION, clearResume, resumeKey } from './resumeStore'
 import { usesOnlyKnownTokens } from './hint'
 import { markAnswer, sameValue } from './marking'
-import type { CloseSlip } from './marking'
+import type { CloseSlip, SlipLine } from './marking'
 import { verifiedWorkedSteps } from './workedSteps'
 import { firstMissLead, leadText } from './firstMissLead'
 import type { Lead } from './firstMissLead'
@@ -32,6 +32,8 @@ export interface Feedback {
   hint?: string
   /** Close: which small number line to draw, if a picture helps. */
   picture?: 'sign' | 'rounding'
+  /** Close: the numbers that line shows. */
+  line?: SlipLine
   did?: string
   wrote?: string
   /** First miss in a typed question: the handwritten teacher's note (kind 'wrong' only). */
@@ -73,6 +75,8 @@ export interface RoundState {
   lastTemplate: string | null
   lastMissStep: string | null
   stepDownShown: boolean
+  /** The step-back was due on the last question, so the round's end screen offers it too. */
+  stepBackAtEnd?: boolean
   qs: PQ[]
   worstMiss: number
   /** One mark per counted question, in the order asked: right first try, or not. */
@@ -913,7 +917,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
 
   /** "So close!" feedback for a slip the marker spotted. */
   function closeFeedback(c: CloseSlip, input: string): Feedback {
-    return { kind: 'close', text: c.hint, hint: c.hint, picture: c.picture, wrote: input, slip: c.range }
+    return { kind: 'close', text: c.hint, hint: c.hint, picture: c.picture, line: c.line, wrote: input, slip: c.range }
   }
 
   /** Second miss on a decimal-point slip: say only the decimal-place idea, no walkthrough. One extra try per question. */
@@ -1227,6 +1231,9 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
 
   const setInput = (v: string) => setS((p) => ({ ...p, input: v, feedback: p.feedback?.kind === 'nudge' || p.feedback?.kind === 'wrong' ? null : p.feedback }))
 
+  /** "Have another go" / "Fix it": an empty box and no verdict. A locked answer stays as it is. */
+  const retry = () => setS((p) => (p.locked ? p : { ...p, input: '', feedback: null }))
+
   function submit() {
     if (s.locked) return
     if (s.phase === 'youDo') {
@@ -1427,6 +1434,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const r = s.round
       if (s.fix) set({ fix: null })
       if (r.missStreak >= 3 || (r.misses >= 3 && !r.stepDownShown)) {
+        // On the last question there is one stop screen, not two: the round's end screen carries the step-back choices.
+        if (r.idx + 1 >= ROUND_SIZE) return setS((p) => finish(p, { ...r, missStreak: 0, stepDownShown: true, stepBackAtEnd: true }))
         return set({
           phase: 'stepDown',
           round: { ...r, missStreak: 0, stepDownShown: true },
@@ -1507,6 +1516,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     jumpIDo,
     showAllIDo,
     setInput,
+    retry,
     recordIDoAnswer,
     submit,
     next,

@@ -151,6 +151,8 @@ export const PinPad: React.FC<PinPadProps> = ({
       : null
 
   const focusInput = () => inputRef.current?.focus()
+  // Phones and tablets have no keyboard to point at: tapping the boxes opens the on-screen one.
+  const touch = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches
   const cur = Math.min(pin.length, 3)
 
   return (
@@ -252,7 +254,7 @@ export const PinPad: React.FC<PinPadProps> = ({
             ) : (
               <div className="inline-flex items-center gap-2.5 text-base md:text-lg opacity-90">
                 <Keyboard className="w-[1.3em] h-[1.3em]" />
-                Use your keyboard
+                {touch ? 'Tap the boxes to type' : 'Use your keyboard'}
               </div>
             )}
           </div>
