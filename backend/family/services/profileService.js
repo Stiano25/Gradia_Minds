@@ -419,6 +419,9 @@ export const updateChildProfile = async (parentId, childId, updates) => {
       if (existing && existing.id !== childId) throw duplicateGradiaIdError();
       allowedUpdates.gradia_id = newId;
     }
+  } else if (!child.gradiaId) {
+    // Children added before IDs were required (or with "Skip for now") get one made from the name.
+    allowedUpdates.gradia_id = await generateGradiaId(child.name);
   }
 
   const updated = await User.updateById(childId, allowedUpdates);

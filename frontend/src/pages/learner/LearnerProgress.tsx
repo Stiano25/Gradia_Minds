@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Printer, RotateCw, ChartNoAxesColumn, Target } from 'lucide-react'
+import { Check, Printer, RotateCw, ChartNoAxesColumn, Star, Target } from 'lucide-react'
 import { api, type LearnerLessonCatalog } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useRewardsStore } from '@/store/useRewardsStore'
@@ -11,38 +11,71 @@ import { StatePanel } from '@/components/learner/progress/StatePanel'
 import { SummaryStrip } from '@/components/learner/progress/SummaryStrip'
 import { FamilyCard } from '@/components/learner/progress/FamilyCard'
 import { ScoresChart, type ScorePoint } from '@/components/learner/progress/ScoresChart'
+import { ChildPicker, NoChildrenPanel, useParentChildren } from '@/components/learner/progress/useParentChild'
 import { groupFamilies, itemHref, type CatalogItem } from '@/components/learner/progress/progressData'
 import type { LearnerProgressReport } from '@/types/api'
 
 export const LearnerProgress = () => {
   const { user } = useAuthStore()
   const isParent = user?.role === 'parent'
-  const nodeGrade = isGrade7to9(user?.grade)
+  const parentKids = useParentChildren(isParent)
+  const child = parentKids.child
+  const shownName = isParent ? child?.name : user?.name
+  const shownGrade = isParent ? child?.grade : user?.grade
+  const nodeGrade = isGrade7to9(shownGrade)
   const { totalStars, weekLessons, weeklyGoal, loaded: rewardsLoaded, load: loadRewards } = useRewardsStore()
   useEffect(() => {
-    if (!rewardsLoaded) void loadRewards()
-  }, [rewardsLoaded, loadRewards])
+    if (!isParent && !rewardsLoaded) void loadRewards()
+  }, [isParent, rewardsLoaded, loadRewards])
 
   const [report, setReport] = useState<LearnerProgressReport | null>(null)
   const [catalog, setCatalog] = useState<LearnerLessonCatalog | null>(null)
   const [loading, setLoading] = useState(true)
+  const [parentSummary, setParentSummary] = useState<{ completed: number; started: number; average: number | null } | null>(null)
   const [failed, setFailed] = useState(false)
 
+  const childId = child?.id ?? null
+
   const load = useCallback(async () => {
+    if (isParent && !childId) return
     setLoading(true)
     setFailed(false)
-    const [r, c] = await Promise.allSettled([api.learner.getProgressReport(), api.learner.getLessonCatalog()])
+    const [r, c] = await Promise.allSettled([
+      isParent
+        ? api.parent.getChildProgress(childId as string).then((p): LearnerProgressReport => {
+            setParentSummary({ completed: p.summary.lessonsCompleted, started: p.summary.lessonsStarted, average: p.summary.averageScore })
+            return {
+              summary: {
+                lessonsTracked: p.summary.lessonsStarted,
+                completed: p.summary.lessonsCompleted,
+                inProgress: Math.max(0, p.summary.lessonsStarted - p.summary.lessonsCompleted),
+                averageScore: p.summary.averageScore,
+              },
+              skillsNeedingPractice: p.weaknesses,
+              recentLessons: p.recentScores.map((s) => ({
+                lessonId: s.lessonId,
+                title: s.title,
+                progress: s.score,
+                completed: true,
+                scorePercentage: s.score,
+              })),
+            }
+          })
+        : api.learner.getProgressReport(),
+      isParent ? api.parent.getChildLessonCatalog(childId as string) : api.learner.getLessonCatalog(),
+    ])
     if (r.status === 'fulfilled') setReport(r.value)
     else console.error('Failed to load progress report:', r.reason)
     if (c.status === 'fulfilled') setCatalog(c.value)
     else console.error('Failed to load lesson catalog:', c.reason)
     setFailed(r.status === 'rejected' && c.status === 'rejected')
     setLoading(false)
-  }, [])
+  }, [isParent, childId])
 
   useEffect(() => {
+    if (isParent && parentKids.loading) return
     void load()
-  }, [load])
+  }, [load, isParent, parentKids.loading])
 
   const items = (catalog?.lessons ?? []) as CatalogItem[]
   const families = groupFamilies(items)
@@ -61,15 +94,41 @@ export const LearnerProgress = () => {
     </button>
   )
 
-  const grade = user?.grade ? (/^\d+$/.test(String(user.grade)) ? `Grade ${user.grade}` : String(user.grade)) : ''
+  const grade = shownGrade ? (/^\d+$/.test(String(shownGrade)) ? `Grade ${shownGrade}` : String(shownGrade)) : ''
+
+  if (isParent && (parentKids.loading || parentKids.failed || !child)) {
+    return (
+      <PageFrame>
+        {parentKids.loading ? (
+          <Skeleton variant="card" className="h-[104px]" aria-busy="true" />
+        ) : parentKids.failed ? (
+          <StatePanel
+            tone="warn"
+            icon={ChartNoAxesColumn}
+            title="We could not load your children"
+            text="Check your connection and try again."
+            action={
+              <button type="button" className="ls-ghost" onClick={() => void parentKids.reload()}>
+                <RotateCw strokeWidth={2} aria-hidden />
+                Try again
+              </button>
+            }
+          />
+        ) : (
+          <NoChildrenPanel />
+        )}
+      </PageFrame>
+    )
+  }
 
   return (
     <PageFrame>
       {isParent && <BandActions>{printButton}</BandActions>}
+      {isParent && <ChildPicker children={parentKids.children} selectedId={childId} onSelect={parentKids.select} />}
 
       <div className="ls-top">
         <div className="ls-who">
-          <h2>{user?.name ? `${user.name}'s progress` : 'Progress'}</h2>
+          <h2>{shownName ? `${shownName}'s progress` : 'Progress'}</h2>
           {grade && <span className="ls-grade">{grade}</span>}
         </div>
         {!isParent && printButton}
@@ -104,7 +163,39 @@ export const LearnerProgress = () => {
         />
       ) : (
         <>
-          <SummaryStrip stars={totalStars} mastered={mastered} weekDone={weekLessons} weekGoal={weeklyGoal} />
+          {isParent && parentSummary ? (
+            <div className="ls-stats">
+              <div className="ls-stat g">
+                <span className="ls-stat-ic">
+                  <Check strokeWidth={3} aria-hidden />
+                </span>
+                <div>
+                  <div className="ls-stat-n">{mastered}</div>
+                  <div className="ls-stat-l">Lessons mastered</div>
+                </div>
+              </div>
+              <div className="ls-stat k">
+                <span className="ls-stat-ic">
+                  <Target strokeWidth={2.25} aria-hidden />
+                </span>
+                <div>
+                  <div className="ls-stat-n">{parentSummary.started}</div>
+                  <div className="ls-stat-l">Lessons started</div>
+                </div>
+              </div>
+              <div className="ls-stat y">
+                <span className="ls-stat-ic">
+                  <Star fill="currentColor" strokeWidth={1.5} aria-hidden />
+                </span>
+                <div>
+                  <div className="ls-stat-n">{parentSummary.average == null ? '-' : `${Math.round(parentSummary.average)}%`}</div>
+                  <div className="ls-stat-l">Average score</div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <SummaryStrip stars={totalStars} mastered={mastered} weekDone={weekLessons} weekGoal={weeklyGoal} />
+          )}
 
           <div className="ls-h">
             <h2>Topics</h2>

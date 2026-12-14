@@ -1,4 +1,5 @@
 import {
+  getChildLessonCatalog,
   getChildProgress,
   linkChild,
   listLinkedChildren
@@ -35,6 +36,15 @@ export const getParentChildProgress = async (req, res) => {
   } catch (error) {
     console.error('Error loading parent child progress:', error);
     res.status(error.status || 500).json({ error: error.message || 'Failed to load child progress' });
+  }
+};
+
+export const getParentChildLessonCatalog = async (req, res) => {
+  try {
+    res.json(await getChildLessonCatalog(parentId(req), req.params.id));
+  } catch (error) {
+    console.error('Error loading parent child lesson catalog:', error);
+    res.status(error.status || 500).json({ error: error.message || 'Failed to load lessons' });
   }
 };
 

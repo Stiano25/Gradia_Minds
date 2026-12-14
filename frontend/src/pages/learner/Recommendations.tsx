@@ -5,6 +5,7 @@ import { api, type LearnerLessonCatalog } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { isGrade7to9, usesQuestNavigation } from '@/lib/complexityBands'
 import { Skeleton } from '@/components/ui/Skeleton'
+import { ChildPicker, NoChildrenPanel, useParentChildren } from '@/components/learner/progress/useParentChild'
 import { PageFrame } from '@/components/learner/progress/PageFrame'
 import { StatePanel } from '@/components/learner/progress/StatePanel'
 import { itemHref, type CatalogItem } from '@/components/learner/progress/progressData'
@@ -20,9 +21,11 @@ interface Rec {
 
 export const LearnerRecommendations = () => {
   const user = useAuthStore((s) => s.user)
-  const questNav = usesQuestNavigation(user?.grade)
   const isParent = user?.role === 'parent'
-  const nodeGrade = isGrade7to9(user?.grade)
+  const questNav = !isParent && usesQuestNavigation(user?.grade)
+  const parentKids = useParentChildren(isParent)
+  const childId = parentKids.child?.id ?? null
+  const nodeGrade = isGrade7to9(isParent ? parentKids.child?.grade : user?.grade)
 
   const [catalog, setCatalog] = useState<LearnerLessonCatalog | null>(null)
   const [report, setReport] = useState<LearnerProgressReport | null>(null)
@@ -30,20 +33,27 @@ export const LearnerRecommendations = () => {
   const [failed, setFailed] = useState(false)
 
   const load = useCallback(async () => {
+    if (isParent && !childId) return
     setLoading(true)
     setFailed(false)
-    const [c, r] = await Promise.allSettled([api.learner.getLessonCatalog(), api.learner.getProgressReport()])
+    const [c, r] = await Promise.allSettled([
+      isParent ? api.parent.getChildLessonCatalog(childId as string) : api.learner.getLessonCatalog(),
+      isParent
+        ? api.parent.getChildProgress(childId as string).then((p): LearnerProgressReport => ({ skillsNeedingPractice: p.weaknesses }))
+        : api.learner.getProgressReport(),
+    ])
     if (c.status === 'fulfilled') setCatalog(c.value)
     else console.error('Failed to load lesson catalog:', c.reason)
     if (r.status === 'fulfilled') setReport(r.value)
     else console.error('Failed to load progress report:', r.reason)
     setFailed(c.status === 'rejected' && r.status === 'rejected')
     setLoading(false)
-  }, [])
+  }, [isParent, childId])
 
   useEffect(() => {
+    if (isParent && parentKids.loading) return
     if (!questNav) void load()
-  }, [questNav, load])
+  }, [questNav, load, isParent, parentKids.loading])
 
   if (questNav) {
     return <Navigate to="/learner" replace />
@@ -64,11 +74,37 @@ export const LearnerRecommendations = () => {
 
   const shown = recs.slice(0, 3)
 
+  if (isParent && (parentKids.loading || parentKids.failed || !parentKids.child)) {
+    return (
+      <PageFrame>
+        {parentKids.loading ? (
+          <Skeleton variant="card" className="h-[88px]" aria-busy="true" />
+        ) : parentKids.failed ? (
+          <StatePanel
+            tone="warn"
+            icon={Lightbulb}
+            title="We could not load your children"
+            text="Check your connection and try again."
+            action={
+              <button type="button" className="ls-ghost" onClick={() => void parentKids.reload()}>
+                <RotateCw strokeWidth={2} aria-hidden />
+                Try again
+              </button>
+            }
+          />
+        ) : (
+          <NoChildrenPanel />
+        )}
+      </PageFrame>
+    )
+  }
+
   return (
     <PageFrame>
+      {isParent && <ChildPicker children={parentKids.children} selectedId={childId} onSelect={parentKids.select} />}
       <div className="ls-top">
         <div className="ls-who">
-          <h2>What to do next</h2>
+          <h2>{isParent && parentKids.child ? `What ${parentKids.child.name} could do next` : 'What to do next'}</h2>
         </div>
       </div>
 

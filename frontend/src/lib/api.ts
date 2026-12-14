@@ -626,6 +626,8 @@ class ApiClient {
     getChildren: () => this.request<{ children: ParentChild[] }>('/parent/children'),
     getChildProgress: (childId: string) =>
       this.request<ParentChildProgress>(`/parent/child/${childId}/progress`),
+    getChildLessonCatalog: (childId: string) =>
+      this.request<LearnerLessonCatalog>(`/parent/child/${encodeURIComponent(childId)}/lesson-catalog`),
     getChildWeeklyReport: (childId: string) =>
       this.request<ParentWeeklyReport>(`/parent/child/${encodeURIComponent(childId)}/weekly-report`),
     respondToWeeklyAction: (childId: string, response: 'we_did_it' | 'not_yet') =>
