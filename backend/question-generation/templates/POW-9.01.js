@@ -50,6 +50,7 @@ export default {
     [M(6)]: { id: M(6), did: 'multiplied the edge by the number of boxes before cubing', step: `${N}/s1`, reveals: [N], feedback: 'The edge of each box stays the same. Cube the edge once, then multiply by the number of boxes.' },
     [M(7)]: { id: M(7), did: 'cubed the number in front as well, (2x)³', step: `${N}/s1`, reveals: [N], feedback: 'Only x is cubed. Work out x³ first, then multiply by the number in front.' },
     [M(8)]: { id: M(8), did: 'cubed the difference of the edges', step: `${N}/s1`, reveals: [N], feedback: 'Find each volume first. Then subtract the volumes, not the edges.' },
+    [M(10)]: { id: M(10), did: 'got the right digits but put the decimal point in the wrong place', step: `${N}/s3`, reveals: [N], feedback: 'The digits are right. Count the decimal places: each factor of 0.1 steps contributes one, and a cube has three factors, so the answer needs three decimal places.' },
     [M(9)]: { id: M(9), did: 'added the volumes instead of subtracting', step: `${N}/s3`, reveals: ['ROOT-add-and-subtract-whole-numbers'], feedback: '"How many more" means subtract the smaller volume from the bigger.' },
   },
   templates: [
@@ -142,7 +143,7 @@ export default {
           parts: [{
             prompt: `Calculate ${k / 10}^3.`,
             answer, check: rat(layers(k), 1000), why: cubeWhy(k / 10, (k * k) / 100, k ** 3 / 1000),
-            distractors: wrongs(answer, [[rat(k * 3, 10), M(1)], [sq, M(2)], [rat(k ** 4, 10000), M(3)], [rat(k + 30, 10), M(4)]]),
+            distractors: wrongs(answer, [[rat(k * 3, 10), M(1)], [sq, M(2)], [rat(k ** 4, 10000), M(3)], [rat(k + 30, 10), M(4)], [rat(k ** 3, 100), M(10)]]),
           }],
         };
       },

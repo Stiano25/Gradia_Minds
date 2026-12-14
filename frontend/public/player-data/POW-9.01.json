@@ -626,6 +626,13 @@
       "feedback": "Find each volume first. Then subtract the volumes, not the edges."
     },
     {
+      "id": "POW-9.01/m10",
+      "did": "got the right digits but put the decimal point in the wrong place",
+      "stepId": "POW-9.01/s3",
+      "prereqNodeId": null,
+      "feedback": "The digits are right. Count the decimal places: each factor of 0.1 steps contributes one, and a cube has three factors, so the answer needs three decimal places."
+    },
+    {
       "id": "POW-9.01/m9",
       "did": "added the volumes instead of subtracting",
       "stepId": "POW-9.01/s3",
@@ -2629,6 +2636,14 @@
             "reveals": [
               "POW-9.03"
             ]
+          },
+          {
+            "value": "5.12",
+            "mistakeId": "POW-9.01/m10",
+            "failingStep": "POW-9.01/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
           }
         ]
       },
@@ -2743,6 +2758,14 @@
             "failingStep": "POW-9.01/s1",
             "reveals": [
               "POW-9.03"
+            ]
+          },
+          {
+            "value": "7.29",
+            "mistakeId": "POW-9.01/m10",
+            "failingStep": "POW-9.01/s3",
+            "reveals": [
+              "POW-9.01"
             ]
           }
         ]
@@ -3734,6 +3757,14 @@
             "reveals": [
               "POW-9.03"
             ]
+          },
+          {
+            "value": "2.16",
+            "mistakeId": "POW-9.01/m10",
+            "failingStep": "POW-9.01/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
           }
         ]
       },
@@ -3952,6 +3983,14 @@
             "reveals": [
               "POW-9.03"
             ]
+          },
+          {
+            "value": "0.08",
+            "mistakeId": "POW-9.01/m10",
+            "failingStep": "POW-9.01/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
           }
         ]
       },
@@ -4007,6 +4046,14 @@
             "failingStep": "POW-9.01/s1",
             "reveals": [
               "POW-9.03"
+            ]
+          },
+          {
+            "value": "1.25",
+            "mistakeId": "POW-9.01/m10",
+            "failingStep": "POW-9.01/s3",
+            "reveals": [
+              "POW-9.01"
             ]
           }
         ]
@@ -4064,6 +4111,14 @@
             "reveals": [
               "POW-9.03"
             ]
+          },
+          {
+            "value": "0.27",
+            "mistakeId": "POW-9.01/m10",
+            "failingStep": "POW-9.01/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
           }
         ]
       },
@@ -4120,6 +4175,14 @@
             "reveals": [
               "POW-9.03"
             ]
+          },
+          {
+            "value": "0.64",
+            "mistakeId": "POW-9.01/m10",
+            "failingStep": "POW-9.01/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
           }
         ]
       },
@@ -4175,6 +4238,14 @@
             "failingStep": "POW-9.01/s1",
             "reveals": [
               "POW-9.03"
+            ]
+          },
+          {
+            "value": "3.43",
+            "mistakeId": "POW-9.01/m10",
+            "failingStep": "POW-9.01/s3",
+            "reveals": [
+              "POW-9.01"
             ]
           }
         ]
@@ -4233,6 +4304,14 @@
             "reveals": [
               "POW-9.03"
             ]
+          },
+          {
+            "value": "17.28",
+            "mistakeId": "POW-9.01/m10",
+            "failingStep": "POW-9.01/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
           }
         ]
       },
@@ -4281,6 +4360,14 @@
             "failingStep": "POW-9.01/s3",
             "reveals": [
               "POW-9.03"
+            ]
+          },
+          {
+            "value": "33.75",
+            "mistakeId": "POW-9.01/m10",
+            "failingStep": "POW-9.01/s3",
+            "reveals": [
+              "POW-9.01"
             ]
           }
         ]

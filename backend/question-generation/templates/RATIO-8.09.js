@@ -56,6 +56,7 @@ function daysKit(n1, d1, n2, lab) {
   const ans = total / n2;
   const answer = rat(total, n2);
   const all = [
+    { value: total % n2 === 0 ? null : rat(total * 10, n2), mistake: M(5) }, // right digits, decimal point one place out
     { value: Number.isInteger((d1 * n2) / n1) ? rat(d1 * n2, n1) : null, mistake: M(1) }, // direct proportion: more crew, more time
     { value: rat(total), mistake: M(2) }, // stopped at the fixed total
     {
@@ -209,6 +210,13 @@ export default {
       step: S(3),
       reveals: [N],
       feedback: 'The new number is the one in the question. Divide the fixed total by that one.',
+    },
+    [M(5)]: {
+      id: M(5),
+      did: 'got the right digits but put the decimal point in the wrong place',
+      step: S(3),
+      reveals: [N],
+      feedback: 'The digits are right. Check the size: more workers means fewer hours, so the answer should be smaller than the time you started with. Then place the point.',
     },
   },
   templates: [
