@@ -1,9 +1,18 @@
-# Parent screen fixes, 2026-12-14
+# Parent screen fixes and old-player readers, 2026-12-14
 
 | File | What changed | Why |
 |---|---|---|
-| frontend/src/pages/learner/LearnerProgress.tsx | Print report button uses the on-band button style | It showed as a blank white pill on the green band |
-| frontend/src/pages/learner/LearnerProgress.tsx | "Lessons started" is counted from the lesson catalog | The parent report only counts `lesson_progress` (old player), so it showed 0 while the learner was on Step 3 |
+| frontend/src/pages/learner/LearnerProgress.tsx | Print report button uses the on-band button style | It showed as a blank white pill |
 | frontend/src/pages/parent/ParentSettings.tsx | Child cards fit their width, long names wrap | Name was cut to "Tes..." |
+| backend/parent/services/parentDashboardService.js | Child progress for Grade 7-9 is built from `learner_node_answers` | It read `lesson_progress`, `skill_mastery`, `skill_attempts` (old player) |
+| backend/admin/services/learnerReportService.js | Same switch for Grade 7-9 learners in admin Learner Reports | Same reason |
+| backend/learner/services/nodeReportRows.js (new), masteryLogic.js (`firstTryScores`) | Turns new answers into the report row shapes; score = first tries right | Shared by both reports |
+| backend/test/nodeReportRows.test.js (new) | Tests | |
 
-Still open: parent "Average score" and the backend `lessonsStarted` in `parentDashboardService.js` still read `lesson_progress` only. Not changed (backend data logic).
+Read changes only: no schema or data changes.
+
+Other grades still read the old tables (no new-player content for them).
+
+Already on new data for Grade 7-9: learner home next task, lesson list, learner progress report, certificates, parent weekly report.
+
+Not switched: admin Dashboard and Analytics count lessons and quizzes from the old content tables (content counts, not learner records). Parent "time spent" is 0 for new lessons (not shown on Child performance); it is not calculated for new lessons yet.

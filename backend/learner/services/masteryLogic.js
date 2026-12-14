@@ -353,6 +353,25 @@ function buildSummary(nodeId, state, probeCounts, config) {
 }
 
 /**
+ * First-try right and total per node, over lesson and review answers (never probes
+ * or the i_do taps). Same "first try of a showing" rule as mastery. For reports.
+ */
+export function firstTryScores(rows) {
+  const showings = new Map();
+  const scores = new Map();
+  for (const stored of sortRows(rows || [])) {
+    const row = stored.result === 'close' ? { ...stored, result: 'wrong' } : stored;
+    if (row.slot === 'probe' || row.phase === 'i_do') continue;
+    if (classifyEvidence(showings, row) !== 'first-try') continue;
+    const score = scores.get(row.node_id) || { correct: 0, total: 0 };
+    score.total += 1;
+    if (row.result === 'correct') score.correct += 1;
+    scores.set(row.node_id, score);
+  }
+  return scores;
+}
+
+/**
  * Compute a per-node mastery summary from raw learner_node_answers rows.
  * Returns { [nodeId]: summary }. Pure: no database, no clock; `now` is passed in.
  */

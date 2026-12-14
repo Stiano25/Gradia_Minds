@@ -80,8 +80,6 @@ export const LearnerProgress = () => {
   const items = (catalog?.lessons ?? []) as CatalogItem[]
   const families = groupFamilies(items)
   const mastered = catalog ? items.filter((it) => it.mastered).length : (report?.summary?.completed ?? 0)
-  // Lesson starts live in the lesson catalog; the report's own count only sees the old lesson player.
-  const started = catalog ? items.filter((it) => it.mastered || it.inProgress).length : (parentSummary?.started ?? 0)
   const practice = report?.skillsNeedingPractice ?? []
   const scores: ScorePoint[] = (report?.recentLessons ?? [])
     .filter((l) => typeof l.scorePercentage === 'number')
@@ -181,7 +179,7 @@ export const LearnerProgress = () => {
                   <Target strokeWidth={2.25} aria-hidden />
                 </span>
                 <div>
-                  <div className="ls-stat-n">{started}</div>
+                  <div className="ls-stat-n">{parentSummary.started}</div>
                   <div className="ls-stat-l">Lessons started</div>
                 </div>
               </div>

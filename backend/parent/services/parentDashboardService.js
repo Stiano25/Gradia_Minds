@@ -6,6 +6,8 @@ import { skillDisplayName } from '../../admin/services/learnerReportMath.js';
 import { listLessonCatalog } from '../../learner/services/lessonCatalogService.js';
 import { listNodeCatalog } from '../../learner/services/nodeCatalogService.js';
 import { isGrade7to9 } from '../../utils/complexityBands.js';
+import { loadLearnerAnswers } from '../../learner/services/masteryService.js';
+import { buildNodeReportRows } from '../../learner/services/nodeReportRows.js';
 
 const LINKS = 'parent_child_links';
 
@@ -93,6 +95,52 @@ const percent = (correct, total) => (total > 0 ? Math.round((correct / total) * 
 
 const statusFor = (status) => status || 'unknown';
 
+/** Grade 7-9: the same response as below, built from the new lesson player's answers. */
+const nodeChildProgress = async (child, steps) => {
+  const { progressRows, masteryRows, titleById } = buildNodeReportRows(await loadLearnerAnswers(child.id));
+  const scored = progressRows.filter((row) => row.session_review);
+  const average = (rows) => (rows.length
+    ? Math.round(rows.reduce((sum, row) => sum + row.session_review.score.percentage, 0) / rows.length)
+    : null);
+
+  const groups = new Map();
+  for (const row of progressRows) {
+    if (!groups.has(row.familyId)) groups.set(row.familyId, { name: row.familyName, rows: [] });
+    groups.get(row.familyId).rows.push(row);
+  }
+  const mastery = masteryRows.map((row) => ({ ...row, bktPKnow: null }));
+  const strong = mastery.filter((row) => row.status === 'mastered' || row.status === 'developing');
+
+  return {
+    child: publicChild(child),
+    summary: {
+      stepsFinished: steps.finished,
+      stepsTotal: steps.total,
+      lessonsCompleted: progressRows.filter((row) => row.completed).length,
+      lessonsStarted: progressRows.length,
+      averageScore: average(scored),
+      timeSpentMinutes: 0,
+      masteryRate: percent(strong.length, mastery.length)
+    },
+    strands: [...groups.values()].map((group) => ({
+      subject: 'Mathematics',
+      strand: group.name,
+      subStrand: group.name,
+      completedLessons: group.rows.filter((row) => row.completed).length,
+      lessons: group.rows.length,
+      averageScore: average(group.rows.filter((row) => row.session_review))
+    })),
+    recentScores: scored.slice(0, 10).map((row) => ({
+      lessonId: row.lesson_id,
+      title: titleById.get(row.lesson_id),
+      score: row.session_review.score.percentage,
+      completedAt: row.updated_at
+    })),
+    strengths: strong.slice(0, 8),
+    weaknesses: mastery.filter((row) => row.status === 'struggling').slice(0, 8)
+  };
+};
+
 export const getChildProgress = async (parentId, childId) => {
   const { data: link, error: linkError } = await getDbClient()
     .from(LINKS)
@@ -121,6 +169,10 @@ export const getChildProgress = async (parentId, childId) => {
     console.error('Error loading step progress:', error);
   }
   const steps = summarizeSteps(stepStates, child.grade);
+
+  if (isGrade7to9(child.grade)) {
+    return nodeChildProgress(child, steps);
+  }
 
   const db = getDbClient();
   const [progressRes, masteryRes, attemptsRes] = await Promise.all([

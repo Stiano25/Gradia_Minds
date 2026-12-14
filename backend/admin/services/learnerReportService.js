@@ -7,6 +7,9 @@ import {
   buildReportPayload,
   buildClassInsights
 } from './learnerReportMath.js';
+import { isGrade7to9 } from '../../utils/complexityBands.js';
+import { loadLearnerAnswers } from '../../learner/services/masteryService.js';
+import { buildNodeReportRows } from '../../learner/services/nodeReportRows.js';
 
 export {
   MAX_REPORT_LEARNERS,
@@ -111,6 +114,14 @@ export const generateLearnerReports = async (userIds = []) => {
   const titleById = await Lesson.findTitlesByIds(
     progressRows.map((row) => row.lesson_id).filter(Boolean)
   );
+  // Grade 7-9 lesson records come from the new player's answers, not the old tables.
+  const nodeRows = new Map(await Promise.all(
+    learners.filter((user) => isGrade7to9(user.grade))
+      .map(async (user) => [user.id, buildNodeReportRows(await loadLearnerAnswers(user.id))])
+  ));
+  for (const rows of nodeRows.values()) {
+    for (const [id, title] of rows.titleById) titleById.set(id, title);
+  }
 
   const masteryByUser = groupByUserId(masteryRows, 'userId');
   const progressByUser = groupByUserId(progressRows, 'user_id');
@@ -120,9 +131,9 @@ export const generateLearnerReports = async (userIds = []) => {
   const reports = learners.map((learner) =>
     buildReportPayload({
       learner: publicLearner(learner),
-      masteryRows: masteryByUser.get(learner.id) || [],
-      progressRows: progressByUser.get(learner.id) || [],
-      attempts: attemptsByUser.get(learner.id) || [],
+      masteryRows: nodeRows.get(learner.id)?.masteryRows || masteryByUser.get(learner.id) || [],
+      progressRows: nodeRows.get(learner.id)?.progressRows || progressByUser.get(learner.id) || [],
+      attempts: nodeRows.get(learner.id)?.attempts || attemptsByUser.get(learner.id) || [],
       stepStates: stepStatesByLearner.get(learner.id) || {},
       titleById,
       generatedAt
