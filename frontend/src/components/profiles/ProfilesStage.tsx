@@ -10,7 +10,7 @@ interface ProfilesStageProps {
 /** Shared green full-screen background (gradient, glows, grain) for the profiles page and its PIN step. */
 export const ProfilesStage: React.FC<ProfilesStageProps> = ({ children, className = '', texture }) => (
   <div
-    className={`relative isolate text-white ${className}`}
+    className={`${/\b(fixed|absolute|sticky)\b/.test(className) ? '' : 'relative '}isolate text-white ${className}`}
     style={{ background: 'radial-gradient(120% 90% at 50% 0%, #05BE55 0%, #038A43 75%)' }}
   >
     <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
