@@ -272,12 +272,12 @@ button.lh-av { cursor: pointer; }
   .lh[data-home="1"][data-folded="1"] { --band-h: 250px; }
   .lh-gl { width: 560px; height: 400px; }
   .lh-b7 { font-size: 420px; right: 30px; top: -40px; }
-  .lh-av { left: 40px; top: 34px; width: 76px; height: 76px; }
-  .lh-who { left: 136px; top: 44px; max-width: 28vw; }
+  .lh-av { left: max(40px, calc(50% - 720px)); top: 34px; width: 76px; height: 76px; }
+  .lh-who { left: max(136px, calc(50% - 624px)); top: 44px; max-width: 28vw; }
   .lh-who b { font-size: 26px; }
   .lh-who span { font-size: 14px; }
-  .lh-title { left: 40px; top: 126px; font-size: 30px; }
-  .lh-right { right: 40px; top: 44px; }
+  .lh-title { left: max(40px, calc(50% - 720px)); top: 126px; font-size: 30px; }
+  .lh-right { right: max(40px, calc(50% - 720px)); top: 44px; }
   .lh-onav { display: flex; }
   .lh-vr { display: block; }
   .lh-ib { display: grid; }
@@ -287,16 +287,16 @@ button.lh-av { cursor: pointer; }
   .lh-fb2 { display: none; }
   .lh-main { padding-bottom: 80px; }
   .lh-page-sub { border-radius: 28px 28px 0 0; margin-top: -22px; padding-top: 22px; }
-  .lh-page-home { margin-top: -60px; padding: 0 40px; }
+  .lh-page-home { margin-top: -60px; padding: 0 40px; max-width: 1520px; margin-inline: auto; }
 
-  .lh-greet { left: 40px; right: 40px; top: 132px; }
+  .lh-greet { left: max(40px, calc(50% - 720px)); right: max(40px, calc(50% - 720px)); top: 132px; }
   .lh-bub { border-radius: 30px; padding: 24px 34px; }
   .lh-bub::before { left: 30px; top: -12px; width: 30px; height: 30px; border-radius: 6px; }
   .lh-bub .lh-l1 { font-size: 48px; line-height: 1.08; }
   .lh-bub .lh-l2 { font-size: 34px; line-height: 1.1; }
   .lh-dots i, .lh-tdots i { width: 11px; height: 11px; }
 
-  .lh-cards { flex-direction: row; gap: 35px; align-items: stretch; max-width: 1200px; }
+  .lh-cards { flex-direction: row; gap: 35px; align-items: stretch; max-width: none; }
   .lh-lesson { flex: 1; min-width: 0; }
   .lh-prac { width: 335px; flex: none; animation-name: lh-slin; }
   .lh-prac-card { display: block; height: 100%; }

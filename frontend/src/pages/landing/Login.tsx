@@ -16,8 +16,8 @@ export const Login = () => {
       cluster={[0, 3, 2]}
       back={{ label: 'Back to home', to: '/' }}
       side={{
-        head: 'Log in to',
-        green: 'Gradia Minds',
+        head: 'Back to your',
+        green: 'learning',
         text: 'Learners use the Gradia ID and PIN their parent set. Parents use their email and password.',
         note: 'welcome back',
       }}

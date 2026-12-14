@@ -63,7 +63,7 @@ export const Signup = () => {
   return (
     <AuthFrame
       title="Create your account"
-      lead="You set up Gradia for your family."
+      lead="You can add your learners straight after."
       icon={13}
       cluster={[13, 3, 5]}
       back={{ label: 'Log in', to: '/login' }}

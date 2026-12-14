@@ -160,3 +160,37 @@
 }
 .lg-warn { background: #FFF5D1; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.4; margin-top: 14px; display: flex; gap: 10px; }
 .lg-warn b { display: block; font: 600 15px 'Encode Sans', 'Lexend', sans-serif; }
+
+/* Who's learning: centred on phones and tablets, a full laptop screen from 900px */
+.lg-pick .lg-h1, .lg-pick .lg-sub { text-align: center; }
+.lg-pick .lg-hand { text-align: center; }
+.lg-pick .lg-pk { justify-content: center; }
+@media (min-width: 600px) {
+  .lg-root.lg-pick {
+    background: radial-gradient(900px 420px at 50% -80px, #D2F0DF 0%, rgba(210,240,223,0) 70%), #fff;
+    padding: 0; align-items: stretch;
+  }
+  .lg-pick .lg-ph {
+    max-width: none; width: 100%; min-height: 100dvh; background: transparent; border-radius: 0; box-shadow: none; overflow: visible;
+    padding: 20px clamp(32px, 5vw, 72px) 28px; align-items: center;
+  }
+  .lg-pick .lg-bar { width: 100%; }
+  .lg-pick .lg-brand img, .lg-pick .lg-brand svg { height: 34px; }
+  .lg-pick .lg-chip { font-size: 15px; min-height: 48px; background: #14111F; color: #fff; padding: 0 22px; }
+  .lg-pick .lg-chip:hover { background: #2a2540; }
+  .lg-pick .lg-h1 { margin-top: clamp(40px, 9vh, 96px) !important; font-size: clamp(40px, 3.6vw, 56px); line-height: 1.05; letter-spacing: -.045em; }
+  .lg-pick .lg-sub { font-size: 18px; margin-top: 10px; }
+  .lg-pick .lg-pk { display: flex; flex-wrap: wrap; gap: 24px; margin-top: clamp(32px, 6vh, 64px); max-width: 1100px; }
+  .lg-pick .lg-pc {
+    width: 208px; padding: 28px 12px 22px; gap: 14px; border-radius: 28px; font-size: 22px; background: #fff;
+    transition: transform .25s cubic-bezier(.3,1.5,.45,1), border-color .2s, box-shadow .2s;
+  }
+  .lg-pick .lg-pc .lg-avsq { width: 112px !important; height: 112px !important; }
+  .lg-pick .lg-pc .lg-avsq > * { width: 112px !important; height: 112px !important; }
+  .lg-pick .lg-pc:hover { transform: translateY(-4px); border-color: var(--lg-g); box-shadow: 0 6px 0 var(--lg-dg), 0 14px 24px #0000001a; }
+  .lg-pick .lg-pc:focus-visible { outline: 3px solid var(--lg-ink); outline-offset: 3px; }
+  .lg-pick .lg-pc.add:hover { box-shadow: none; transform: none; border-color: var(--lg-g); background: var(--lg-mint); }
+  .lg-pick .lg-pc.add .lg-av { width: 112px !important; height: 112px !important; }
+  .lg-pick .lg-sp { flex: 1; min-height: 40px; }
+  .lg-pick .lg-hand { font-size: 24px; }
+}

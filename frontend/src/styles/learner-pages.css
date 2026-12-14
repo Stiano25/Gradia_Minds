@@ -218,7 +218,7 @@
   .lp-bgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 }
 @media (min-width: 900px) {
-  .lp { padding-top: 8px; }
+  .lp { padding-top: 8px; max-width: 1440px; }
   .lp-famh h2 { font-size: 28px; }
   .lp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
   .lp-les { min-height: 84px; }
