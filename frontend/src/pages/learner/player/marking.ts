@@ -2,7 +2,7 @@ export type MarkStatus = 'correct' | 'nudge' | 'wrong' | 'empty'
 
 /** A wrong answer that is one small slip away from right: the sign, or the rounding. Still counts as wrong. */
 export interface CloseSlip {
-  slip: 'sign' | 'rounding' | 'places'
+  slip: 'sign' | 'rounding' | 'places' | 'point'
   hint: string
   picture?: 'sign' | 'rounding'
   /** Where to circle in what was typed (character range; start equal to end = a missing character). Left out: circle the whole answer. */
@@ -118,6 +118,17 @@ export function closeSlip(input: string, target: MarkTarget): CloseSlip | null {
       hint: 'Your number is right. Check the sign.',
       picture: 'sign',
       range: lost ? { start: 0, end: 0 } : { start: 0, end: 1 },
+    }
+  }
+
+  // Same digits, decimal point in the wrong place (1728 for 1.728, 0.144 for 0.0144).
+  // Only when a decimal point is involved: 400 for 40 is more likely a sum slip than a point slip.
+  if (ans !== 0 && typed !== 0 && Math.sign(typed) === Math.sign(ans) && !near(typed, ans)) {
+    const hasPoint = /\./.test(key(input, target.form)) || /\./.test(key(target.answer, target.form))
+    const ratio = Math.abs(typed / ans)
+    const e = Math.round(Math.log10(ratio))
+    if (hasPoint && e !== 0 && Math.abs(e) <= 6 && Math.abs(ratio / 10 ** e - 1) < 1e-9) {
+      return { slip: 'point', hint: 'Your digits are right. Check where the decimal point goes.' }
     }
   }
 

@@ -85,6 +85,15 @@
       "feedback": "Find each volume first. Then subtract the volumes, not the edges."
     },
     {
+      "id": "POW-9.01/m10",
+      "did": "got the right digits but put the decimal point in the wrong place",
+      "step": "POW-9.01/s3",
+      "reveals": [
+        "POW-9.01"
+      ],
+      "feedback": "The digits are right. Count the decimal places: each factor of 0.1 steps contributes one, and a cube has three factors, so the answer needs three decimal places."
+    },
+    {
       "id": "POW-9.01/m9",
       "did": "added the volumes instead of subtracting",
       "step": "POW-9.01/s3",
@@ -634,6 +643,19 @@
                 "POW-9.03"
               ],
               "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 4
+              },
+              "display": "1.25",
+              "mistakeId": "POW-9.01/m10",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.01/s3"
             }
           ]
         }

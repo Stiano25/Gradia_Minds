@@ -7,7 +7,7 @@
 // module alone when it carries no `pending` flag.
 import { rat } from './answers.js';
 
-export const pow10 = (p) => 10 ** p;
+export const pow10 = (p) => (p >= 0 ? 10 ** p : Number(`1e${p}`)); // 10 ** -4 is 0.00009999999999999999 on some engines
 export const span = (lo, hi) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
 // A letter power as the learner types it: x^3, and a letter on its own for index 1.
 export const pw = (v, e) => (e === 1 ? v : `${v}^${e}`);

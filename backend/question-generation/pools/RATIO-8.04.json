@@ -48,6 +48,15 @@
         "ROOT-whole-numbers-subtract"
       ],
       "feedback": "Per unit means sharing equally, not taking away. At that rate the units would come to far more than the whole amount."
+    },
+    {
+      "id": "RATIO-8.04/m5",
+      "did": "got the right digits but put the decimal point in the wrong place",
+      "step": "RATIO-8.04/s2",
+      "reveals": [
+        "RATIO-8.04"
+      ],
+      "feedback": "The digits are right. Check the size: the rate for one unit is about the amount divided by the number of units, so estimate first, then place the point."
     }
   ],
   "questions": [
@@ -497,6 +506,19 @@
             {
               "value": {
                 "t": "rat",
+                "n": 95,
+                "d": 1
+              },
+              "display": "95",
+              "mistakeId": "RATIO-8.04/m5",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
                 "n": 2,
                 "d": 19
               },
@@ -740,6 +762,19 @@
             {
               "value": {
                 "t": "rat",
+                "n": 2905,
+                "d": 2
+              },
+              "display": "1452.5",
+              "mistakeId": "RATIO-8.04/m5",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
                 "n": 4,
                 "d": 581
               },
@@ -980,6 +1015,19 @@
             "8.50"
           ],
           "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 85,
+                "d": 1
+              },
+              "display": "85",
+              "mistakeId": "RATIO-8.04/m5",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
             {
               "value": {
                 "t": "rat",
@@ -1356,6 +1404,19 @@
             "8.50"
           ],
           "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 85,
+                "d": 1
+              },
+              "display": "85",
+              "mistakeId": "RATIO-8.04/m5",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.04/s2"
+            },
             {
               "value": {
                 "t": "rat",

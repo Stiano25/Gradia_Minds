@@ -48,6 +48,15 @@
         "RATIO-8.09"
       ],
       "feedback": "The new number is the one in the question. Divide the fixed total by that one."
+    },
+    {
+      "id": "RATIO-8.09/m5",
+      "did": "got the right digits but put the decimal point in the wrong place",
+      "step": "RATIO-8.09/s3",
+      "reveals": [
+        "RATIO-8.09"
+      ],
+      "feedback": "The digits are right. Check the size: more workers means fewer hours, so the answer should be smaller than the time you started with. Then place the point."
     }
   ],
   "questions": [
@@ -266,19 +275,6 @@
             {
               "value": {
                 "t": "rat",
-                "n": 18,
-                "d": 1
-              },
-              "display": "18",
-              "mistakeId": "RATIO-8.09/m3",
-              "reveals": [
-                "RATIO-8.09"
-              ],
-              "failingStep": "RATIO-8.09/s2"
-            },
-            {
-              "value": {
-                "t": "rat",
                 "n": 8,
                 "d": 1
               },
@@ -301,6 +297,19 @@
                 "RATIO-8.08"
               ],
               "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 80,
+                "d": 1
+              },
+              "display": "80",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
             }
           ]
         }
@@ -436,19 +445,6 @@
             {
               "value": {
                 "t": "rat",
-                "n": 10,
-                "d": 1
-              },
-              "display": "10",
-              "mistakeId": "RATIO-8.09/m4",
-              "reveals": [
-                "RATIO-8.09"
-              ],
-              "failingStep": "RATIO-8.09/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
                 "n": 45,
                 "d": 1
               },
@@ -471,6 +467,19 @@
                 "RATIO-8.09"
               ],
               "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 35,
+                "d": 1
+              },
+              "display": "35",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
             }
           ]
         }
@@ -522,19 +531,6 @@
             {
               "value": {
                 "t": "rat",
-                "n": 18,
-                "d": 1
-              },
-              "display": "18",
-              "mistakeId": "RATIO-8.09/m1",
-              "reveals": [
-                "RATIO-8.08"
-              ],
-              "failingStep": "RATIO-8.09/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
                 "n": 288,
                 "d": 1
               },
@@ -557,6 +553,19 @@
                 "RATIO-8.09"
               ],
               "failingStep": "RATIO-8.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
             }
           ]
         }
@@ -609,6 +618,19 @@
             {
               "value": {
                 "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
                 "n": 8,
                 "d": 1
               },
@@ -631,19 +653,6 @@
                 "RATIO-8.09"
               ],
               "failingStep": "RATIO-8.09/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 44,
-                "d": 1
-              },
-              "display": "44",
-              "mistakeId": "RATIO-8.09/m3",
-              "reveals": [
-                "RATIO-8.09"
-              ],
-              "failingStep": "RATIO-8.09/s2"
             }
           ]
         }
@@ -779,6 +788,19 @@
             {
               "value": {
                 "t": "rat",
+                "n": 29,
+                "d": 1
+              },
+              "display": "29",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
                 "n": 7,
                 "d": 1
               },
@@ -801,19 +823,6 @@
                 "RATIO-8.08"
               ],
               "failingStep": "RATIO-8.09/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 105,
-                "d": 1
-              },
-              "display": "105",
-              "mistakeId": "RATIO-8.09/m2",
-              "reveals": [
-                "RATIO-8.09"
-              ],
-              "failingStep": "RATIO-8.09/s3"
             }
           ]
         }
@@ -869,19 +878,6 @@
             {
               "value": {
                 "t": "rat",
-                "n": 62,
-                "d": 1
-              },
-              "display": "62",
-              "mistakeId": "RATIO-8.09/m3",
-              "reveals": [
-                "RATIO-8.09"
-              ],
-              "failingStep": "RATIO-8.09/s2"
-            },
-            {
-              "value": {
-                "t": "rat",
                 "n": 16,
                 "d": 1
               },
@@ -904,6 +900,19 @@
                 "RATIO-8.08"
               ],
               "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 480,
+                "d": 1
+              },
+              "display": "480",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
             }
           ]
         },
@@ -1211,6 +1220,32 @@
             {
               "value": {
                 "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 375,
+                "d": 2
+              },
+              "display": "187.5",
+              "mistakeId": "RATIO-8.09/m5",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
                 "n": 12,
                 "d": 1
               },
@@ -1220,32 +1255,6 @@
                 "RATIO-8.08"
               ],
               "failingStep": "RATIO-8.09/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 75,
-                "d": 1
-              },
-              "display": "75",
-              "mistakeId": "RATIO-8.09/m2",
-              "reveals": [
-                "RATIO-8.09"
-              ],
-              "failingStep": "RATIO-8.09/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 14,
-                "d": 1
-              },
-              "display": "14",
-              "mistakeId": "RATIO-8.09/m3",
-              "reveals": [
-                "RATIO-8.09"
-              ],
-              "failingStep": "RATIO-8.09/s2"
             }
           ]
         }
@@ -1299,6 +1308,19 @@
             {
               "value": {
                 "t": "rat",
+                "n": 336,
+                "d": 1
+              },
+              "display": "336",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
                 "n": 74,
                 "d": 1
               },
@@ -1321,19 +1343,6 @@
                 "RATIO-8.09"
               ],
               "failingStep": "RATIO-8.09/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 49,
-                "d": 1
-              },
-              "display": "49",
-              "mistakeId": "RATIO-8.09/m1",
-              "reveals": [
-                "RATIO-8.08"
-              ],
-              "failingStep": "RATIO-8.09/s1"
             }
           ]
         },
@@ -1431,6 +1440,19 @@
             {
               "value": {
                 "t": "rat",
+                "n": 1680,
+                "d": 11
+              },
+              "display": "1680/11",
+              "mistakeId": "RATIO-8.09/m5",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
                 "n": 336,
                 "d": 1
               },
@@ -1453,19 +1475,6 @@
                 "RATIO-8.09"
               ],
               "failingStep": "RATIO-8.09/s2"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 24,
-                "d": 1
-              },
-              "display": "24",
-              "mistakeId": "RATIO-8.09/m4",
-              "reveals": [
-                "RATIO-8.09"
-              ],
-              "failingStep": "RATIO-8.09/s3"
             }
           ]
         }
@@ -1517,6 +1526,19 @@
             {
               "value": {
                 "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
                 "n": 32,
                 "d": 1
               },
@@ -1535,19 +1557,6 @@
               },
               "display": "320",
               "mistakeId": "RATIO-8.09/m2",
-              "reveals": [
-                "RATIO-8.09"
-              ],
-              "failingStep": "RATIO-8.09/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 40,
-                "d": 1
-              },
-              "display": "40",
-              "mistakeId": "RATIO-8.09/m4",
               "reveals": [
                 "RATIO-8.09"
               ],

@@ -8,6 +8,7 @@ import { loadModules } from './build.js';
 import { generateModule, lessonPath, TEMPLATES_DIR } from '../concept-brain/lessons/build-modules.js';
 import { splitLesson, stepRows } from '../concept-brain/lessons/lib/parse.js';
 import { rebuild, sameQuestion, BANDS } from './lib/engine.js';
+import { markAnswer } from '../../frontend/src/pages/learner/player/marking.ts';
 import { equal, mark, parseTyped, format, acceptedForms, padDp } from './lib/answers.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -26,6 +27,39 @@ function ancestors(id, edges) {
     for (const e of edges) if (e.to === cur && !seen.has(e.from)) { seen.add(e.from); stack.push(e.from); }
   }
   return seen;
+}
+
+
+// Move the decimal point of a plain number string by k places ("1.728", 3 -> "1728"; "0.144", -1 -> "0.0144").
+function shiftPoint(str, k) {
+  const m = /^(-?)(\d+)(?:\.(\d+))?$/.exec(str);
+  if (!m) return null;
+  const [, sign, whole, frac = ''] = m;
+  const digits = whole + frac;
+  const at = whole.length + k;
+  let out;
+  if (at <= 0) out = '0.' + '0'.repeat(-at) + digits;
+  else if (at >= digits.length) out = digits + '0'.repeat(at - digits.length);
+  else out = digits.slice(0, at) + '.' + digits.slice(at);
+  out = out.replace(/^0+(?=\d)/, '').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+  return out === '0' || out === '' ? null : sign + out;
+}
+
+// Predictable-slip safeguard: for a typed decimal answer, the same digits with the point one, two or
+// three places out must be caught by the player's shared marker ("Check where the decimal point goes"),
+// and so must the opposite sign. Runs the real marker, so a change there that breaks this fails the validator.
+export function slipCoverage(display, form) {
+  const missed = [];
+  if (!/^-?\d+\.\d+$/.test(display)) return missed; // plain decimals only (not recurring 0.(3))
+  const target = { answer: display, accepted: [], form: form || undefined };
+  const tries = [];
+  for (const k of [-3, -2, -1, 1, 2, 3]) { const v = shiftPoint(display, k); if (v && v !== display) tries.push(['point', v]); }
+  if (!display.startsWith('-')) tries.push(['sign', '-' + display]);
+  for (const [kind, typed] of tries) {
+    const r = markAnswer(typed, target);
+    if (r.status !== 'wrong' || !r.close || r.close.slip !== kind) missed.push(`${typed} (${kind})`);
+  }
+  return missed;
 }
 
 export function validatePool(pool, mod, brain, goldText) {
@@ -62,6 +96,7 @@ export function validatePool(pool, mod, brain, goldText) {
     if (goldText && !goldText.includes(s)) err('step-not-in-gold', `${s} not found in the gold lesson`);
   }
 
+  let decimalParts = 0;
   const seenId = new Set(), seenPrompt = new Set(), contexts = new Set(), usedMistakes = new Set(), wordings = new Set();
   for (const q of pool.questions) {
     const at = q.id;
@@ -102,6 +137,11 @@ export function validatePool(pool, mod, brain, goldText) {
       }
       const m0 = mark(p.answer.value, p.answer.value.t === 'list' ? p.answer.value.items.map((x) => format(x, { style: mod.displayStyle })) : p.answer.display, p.distractors, { form: p.form });
       if (m0.verdict !== 'correct') err('mark-correct', `${at} the answer "${p.answer.display}" does not mark correct (${m0.verdict})`);
+      if (typeof p.answer.display === 'string') {
+        const missed = slipCoverage(p.answer.display, p.form);
+        if (missed.length) err('slip-uncovered', `${at} answer ${p.answer.display}: the marker does not catch ${missed.join(', ')}`);
+        if (/\./.test(p.answer.display)) decimalParts += 1;
+      }
       if (p.distractors.length < 2) err('distractors', `${at} has fewer than 2 distractors`);
       const shown = new Set();
       for (const d of p.distractors) {
@@ -125,6 +165,10 @@ export function validatePool(pool, mod, brain, goldText) {
       marks += p.marks || 0;
     }
     if (q.band === 'exam' && q.marksTotal !== marks) err('marks-total', `${at} marksTotal ${q.marksTotal} != ${marks}`);
+  }
+  // A node with decimal answers should say, in its own mistake list, what a decimal-point slip looks like.
+  if (decimalParts > 0 && !pool.mistakes.some((m) => /decimal|point|place/i.test(m.did || ''))) {
+    warn('no-point-mistake', `${decimalParts} parts have decimal answers but no mistake in the map names a decimal-point or place-value slip`);
   }
   if (wordings.size < 3) err('wording-variety', `only ${wordings.size} instruction wordings in the pool, need at least 3`);
   for (const m of pool.mistakes) if (!usedMistakes.has(m.id)) warn('mistake-unused', `${m.id} is not used by any question`);

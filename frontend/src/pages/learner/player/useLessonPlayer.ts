@@ -916,6 +916,20 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     return { kind: 'close', text: c.hint, hint: c.hint, picture: c.picture, wrote: input, slip: c.range }
   }
 
+  /** Second miss on a decimal-point slip: say only the decimal-place idea, no walkthrough. One extra try per question. */
+  const pointRetryRef = useRef<{ key: string; n: number }>({ key: '', n: 0 })
+  function pointRetry(c: CloseSlip | undefined, key: string, answer: string, input: string): Feedback | null {
+    if (c?.slip !== 'point') return null
+    if (pointRetryRef.current.key !== key) pointRetryRef.current = { key, n: 0 }
+    if (pointRetryRef.current.n >= 1) return null
+    pointRetryRef.current.n += 1
+    const places = (answer.split('.')[1] ?? '').replace(/\D/g, '').length
+    const hint = places > 0
+      ? `Still the same digits. The answer has ${places} decimal place${places === 1 ? '' : 's'}. Count them in from the right.`
+      : 'Still the same digits. The answer is a whole number, so it has no decimal point.'
+    return { kind: 'close', text: hint, hint, wrote: input }
+  }
+
   function missFeedback(
     q: { prompt: string; answer: string | null; accepted?: string[]; templateId?: string | null },
     input: string,
@@ -1277,6 +1291,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const fb = res.close ? closeFeedback(res.close, s.input) : missFeedback(item, s.input, null, item.stepId)
       const wePlaced = res.close || fb.lead?.kind === 'sameValue' ? null : placeWrong(s.input, { prompt: item.prompt, answer: item.answer, accepted: item.accepted, form: node.youDoCheck.form }, node)
       recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: res.close ? 'close' : fb.lead?.kind === 'sameValue' ? 'wrong_form' : 'wrong', slip: res.close?.slip ?? null, mistakeId: wePlaced?.mistakeId ?? null, failingStepId: wePlaced?.failingStepId ?? item.stepId, roundNumber: null, positionInRound: null })
+      const weGentle = misses >= 2 ? pointRetry(res.close, qid, item.answer, s.input) : null
+      if (weGentle) return set({ weMisses: 1, feedback: weGentle, activeStep: item.stepId, stepMisses, input: '' })
       if (misses >= 2) {
         return set({ weMisses: misses, locked: true, feedback: null, weFix: buildWeFix(item), stepMisses })
       }
@@ -1375,6 +1391,11 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           prereqId: miss?.prereq ?? node.prereqNodeId,
           input: '',
         })
+      }
+      const gentle = pointRetry(res.close, `${slot.nodeId}/${q.id}`, q.answer, s.input)
+      if (gentle) {
+        recordRound(slot.kind, slot.nodeId, q, band, s.input, wrongResult, wrongMistakeId, wrongStepId, wrongSlip)
+        return set({ feedback: gentle, input: '' })
       }
       recordRound(slot.kind, slot.nodeId, q, band, s.input, wrongResult, wrongMistakeId, wrongStepId, wrongSlip)
       return set({
