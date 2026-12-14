@@ -1,0 +1,458 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { AVATARS, Avatar, DEFAULT_AVATAR_ID } from '@/components/avatars'
+import { AuthFrame, AxError, AxField, AxTick, type SideStep } from './AuthFrame'
+
+type Step = 'pin' | 'name' | 'gid' | 'lpin' | 'grade' | 'confirm' | 'done'
+
+export interface NewLearner {
+  name: string
+  grade: number
+  birthMonth: number
+  birthYear: number
+  avatar: string
+  pin: string
+  consent: boolean
+  gradiaId?: string
+}
+
+interface Props {
+  /** onboard: after sign-up (PIN first, then the learner, then a short done screen). add: just the learner steps. */
+  mode: 'onboard' | 'add'
+  /** The parent has no PIN yet (first visit). Otherwise step 1 asks for the existing PIN. */
+  needsPin: boolean
+  /** The parent PIN was already checked (add mode), so no PIN step. */
+  unlocked: boolean
+  /** Same calls the old screens used: setupParentPin, enterProfile, createChild. Each throws on failure. */
+  onSetPin: (pin: string) => Promise<void>
+  onUnlock: (pin: string) => Promise<{ success: boolean; message?: string }>
+  onCreate: (data: NewLearner) => Promise<void>
+  /** Called with the new learner's profile name after the done screen, or on cancel. */
+  onFinish: () => void
+  onBack: () => void
+  backLabel: string
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const YEARS = [2010, 2011, 2012, 2013, 2014, 2015]
+
+export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, onCreate, onFinish, onBack, backLabel }: Props) {
+  const [step, setStep] = useState<Step>(unlocked ? 'name' : 'pin')
+  const [parentPin, setParentPin] = useState('')
+  const [pinSaved, setPinSaved] = useState(!needsPin)
+  const [name, setName] = useState('')
+  const [gid, setGid] = useState('')
+  const [lpin, setLpin] = useState('')
+  const [grade, setGrade] = useState(7)
+  const [month, setMonth] = useState(1)
+  const [year, setYear] = useState(2012)
+  const [avatar, setAvatar] = useState<string>(DEFAULT_AVATAR_ID)
+  const [consent, setConsent] = useState(true)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [relock, setRelock] = useState(false)
+
+  const first = name.trim()
+  const go = (s: Step) => {
+    setError('')
+    setStep(s)
+  }
+
+  const order: Step[] = [...(unlocked && !relock ? [] : (['pin'] as Step[])), 'name', 'gid', 'lpin', 'grade', 'confirm']
+  const at = order.indexOf(step)
+  const dots = order.length
+
+  const side: Parameters<typeof AuthFrame>[0]['side'] =
+    mode === 'onboard'
+      ? {
+          head: step === 'pin' ? 'Set your' : 'Add your first',
+          green: step === 'pin' ? 'PIN' : 'learner',
+          text:
+            step === 'pin'
+              ? 'Your PIN stops learners changing settings or payments. You use it to add learners.'
+              : 'You choose the learner’s Gradia ID and PIN. They type both to log in.',
+          steps: [
+            { label: 'Create your account', state: 'done' },
+            { label: needsPin ? 'Set your PIN' : 'Enter your PIN', state: step === 'pin' ? 'now' : 'done' },
+            { label: 'Add your first learner', state: step === 'pin' ? 'next' : 'now' },
+          ] as SideStep[],
+          pile: [3, 7, 1, 11, 9],
+        }
+      : {
+          head: 'Add a',
+          green: 'learner',
+          text: 'You choose the learner’s Gradia ID and PIN. They type both to log in.',
+          pile: [3, 7, 1, 11, 9],
+          note: 'one step at a time',
+        }
+
+  const prev: Partial<Record<Step, Step>> = { gid: 'name', lpin: 'gid', grade: 'lpin', confirm: 'grade' }
+  const back =
+    step === 'done'
+      ? undefined
+      : prev[step]
+        ? { label: 'Back', onClick: () => go(prev[step] as Step) }
+        : { label: backLabel, onClick: onBack }
+
+  const submitPin = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setError('')
+    if (!/^\d{4}$/.test(parentPin)) return setError('PIN must be exactly 4 digits')
+    setBusy(true)
+    try {
+      if (!pinSaved) {
+        await onSetPin(parentPin)
+        setPinSaved(true)
+      }
+      const res = await onUnlock(parentPin)
+      if (!res.success) {
+        setError(res.message || 'That PIN is not right. Try again.')
+        return
+      }
+      setRelock(false)
+      go('name')
+    } catch (err: any) {
+      setError(err?.message || 'Failed to configure parent PIN')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const submitName = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!first) return setError('Child name is required')
+    go('gid')
+  }
+
+  const submitLpin = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!/^\d{4}$/.test(lpin)) return setError('PIN must be exactly 4 digits')
+    go('grade')
+  }
+
+  const submitCreate = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setError('')
+    if (!first) return setError('Child name is required')
+    if (!/^\d{4}$/.test(lpin)) return setError('PIN must be exactly 4 digits')
+    if (!consent) return setError('Parental consent is required to create a profile')
+    setBusy(true)
+    try {
+      await onCreate({
+        name: first,
+        grade,
+        birthMonth: month,
+        birthYear: year,
+        avatar,
+        pin: lpin,
+        consent: true,
+        ...(gid.trim() ? { gradiaId: gid.trim().toLowerCase() } : {}),
+      })
+      if (mode === 'onboard') go('done')
+      else onFinish()
+    } catch (err: any) {
+      if (err?.status === 401 || err?.status === 403) {
+        // Parent unlock expired or was rejected: ask for the PIN again
+        setRelock(true)
+        setParentPin('')
+        setStep('pin')
+        setError('Please enter your PIN again to continue.')
+      } else {
+        setError(err?.message || 'Failed to create child profile')
+      }
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const dotRow = step !== 'done' && (
+    <div className="ax-dots" role="img" aria-label={`Step ${at + 1} of ${dots}`}>
+      {order.map((s, i) => (
+        <i key={s} className={i === at ? 'on' : ''} />
+      ))}
+    </div>
+  )
+
+  const frame = (p: { title: string; lead?: React.ReactNode; icon?: number; cluster?: [number, number, number]; children: React.ReactNode }) => (
+    <AuthFrame {...p} side={side} back={back} overlay={mode === 'add'}>
+      {p.children}
+      {dotRow}
+    </AuthFrame>
+  )
+
+  if (step === 'pin') {
+    return frame({
+      title: relock || !needsPin ? 'Enter your PIN' : 'Set your PIN',
+      lead:
+        relock || !needsPin
+          ? 'You need your PIN to add a learner.'
+          : 'Pick 4 digits. You use this PIN to add learners and change settings. Learners never need it.',
+      icon: 5,
+      cluster: [5, 8, 4],
+      children: (
+        <form onSubmit={submitPin} className="ax-form" noValidate>
+          <AxField
+            id="ob-pin"
+            label="Your 4-digit PIN"
+            size="big"
+            type="password"
+            inputMode="numeric"
+            maxLength={4}
+            value={parentPin}
+            onChange={(e) => {
+              setParentPin(e.target.value.replace(/\D/g, ''))
+              setError('')
+            }}
+            placeholder="••••"
+            autoComplete="off"
+            autoFocus
+          />
+          <AxError message={error} />
+          <div className="ax-btns">
+            <button type="submit" className="ax-btn" disabled={busy}>
+              {busy ? 'Saving...' : 'Next'}
+            </button>
+          </div>
+        </form>
+      ),
+    })
+  }
+
+  if (step === 'name') {
+    return frame({
+      title: mode === 'onboard' ? 'Who is your first learner?' : 'Who is the learner?',
+      lead: 'A first name or nickname is enough.',
+      icon: 7,
+      cluster: [7, 11, 1],
+      children: (
+        <form onSubmit={submitName} className="ax-form" noValidate>
+          <AxField
+            id="cl-name"
+            label="Learner's name"
+            size="txt"
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value)
+              setError('')
+            }}
+            placeholder="e.g. Brian, Faith, Leo"
+            autoComplete="off"
+            autoFocus
+          />
+          <AxError message={error} />
+          <div className="ax-btns">
+            <button type="submit" className="ax-btn">
+              Next
+            </button>
+          </div>
+        </form>
+      ),
+    })
+  }
+
+  if (step === 'gid') {
+    return frame({
+      title: 'Choose a Gradia ID',
+      lead: `You choose it. ${first || 'Your learner'} types it to log in on any phone. You can skip this.`,
+      icon: 11,
+      cluster: [11, 7, 0],
+      children: (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            go('lpin')
+          }}
+          className="ax-form"
+        >
+          <AxField
+            id="cl-gid"
+            label="Gradia ID (optional)"
+            size="txt"
+            value={gid}
+            onChange={(e) => setGid(e.target.value.replace(/\s/g, '').toLowerCase())}
+            placeholder="e.g. amani7"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            autoFocus
+          />
+          <p className="ax-note">lowercase, no spaces</p>
+          <div className="ax-btns">
+            <button type="submit" className="ax-btn">
+              {gid.trim() ? 'Next' : 'Skip for now'}
+            </button>
+          </div>
+        </form>
+      ),
+    })
+  }
+
+  if (step === 'lpin') {
+    return frame({
+      title: `Set ${first || 'the learner'}’s PIN`,
+      lead: `4 digits. You choose it, and ${first || 'your learner'} types it every time they log in.`,
+      icon: 1,
+      cluster: [1, 9, 4],
+      children: (
+        <form onSubmit={submitLpin} className="ax-form" noValidate>
+          <AxField
+            id="cl-pin"
+            label="Learner's 4-digit PIN"
+            size="big"
+            type="password"
+            inputMode="numeric"
+            maxLength={4}
+            value={lpin}
+            onChange={(e) => {
+              setLpin(e.target.value.replace(/\D/g, ''))
+              setError('')
+            }}
+            placeholder="••••"
+            autoComplete="off"
+            autoFocus
+          />
+          <AxError message={error} />
+          <div className="ax-btns">
+            <button type="submit" className="ax-btn">
+              Next
+            </button>
+          </div>
+        </form>
+      ),
+    })
+  }
+
+  if (step === 'grade') {
+    return frame({
+      title: 'Which grade?',
+      lead: 'Joining Grade 7, 8 or 9 in January 2027.',
+      icon: 3,
+      cluster: [3, 2, 9],
+      children: (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            go('confirm')
+          }}
+          className="ax-form"
+        >
+          <div className="ax-grades" role="group" aria-label="Grade">
+            {[7, 8, 9].map((g) => (
+              <button key={g} type="button" className="ax-grade" aria-pressed={grade === g} onClick={() => setGrade(g)}>
+                {g}
+                <small>Grade</small>
+              </button>
+            ))}
+          </div>
+          <div className="ax-two">
+            <div className="ax-f">
+              <label htmlFor="cl-month">Birth month</label>
+              <select id="cl-month" className="ax-in" value={month} onChange={(e) => setMonth(Number(e.target.value))}>
+                {MONTHS.map((m, i) => (
+                  <option key={m} value={i + 1}>
+                    {m}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="ax-f">
+              <label htmlFor="cl-year">Birth year</label>
+              <select id="cl-year" className="ax-in" value={year} onChange={(e) => setYear(Number(e.target.value))}>
+                {YEARS.map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <div className="ax-btns">
+            <button type="submit" className="ax-btn">
+              Next
+            </button>
+          </div>
+        </form>
+      ),
+    })
+  }
+
+  if (step === 'confirm') {
+    return frame({
+      title: 'Check and finish',
+      icon: 9,
+      cluster: [9, 3, 7],
+      children: (
+        <form onSubmit={submitCreate} className="ax-form" noValidate>
+          <dl className="ax-sum">
+            <dt>Name</dt>
+            <dd>{first}</dd>
+            <dt>Gradia ID</dt>
+            <dd>{gid.trim() || 'Not set'}</dd>
+            <dt>PIN</dt>
+            <dd>You set it</dd>
+            <dt>Grade</dt>
+            <dd>{grade}</dd>
+          </dl>
+          <div>
+            <span className="ax-label" id="cl-av">
+              Picture (optional)
+            </span>
+            <div className="ax-strip" role="group" aria-labelledby="cl-av">
+              {AVATARS.map((a) => (
+                <button key={a.id} type="button" aria-label={a.label} aria-pressed={avatar === a.id} onClick={() => setAvatar(a.id)}>
+                  <Avatar id={a.id} size={44} />
+                </button>
+              ))}
+            </div>
+          </div>
+          <AxTick checked={consent} onChange={setConsent}>
+            I agree that Gradia Minds records {first || 'my child'}’s learning progress, as set out in the{' '}
+            <Link to="/privacy" target="_blank" rel="noreferrer">
+              Privacy &amp; Child Data Notice
+            </Link>
+            .
+          </AxTick>
+          <AxError message={error} />
+          <div className="ax-btns">
+            <button type="submit" className="ax-btn" disabled={busy || !consent}>
+              {busy ? 'Adding...' : `Add ${first || 'learner'}`}
+            </button>
+          </div>
+        </form>
+      ),
+    })
+  }
+
+  // done (onboard only)
+  return (
+    <AuthFrame
+      title={`${first} is added`}
+      lead={
+        gid.trim()
+          ? `${first} logs in with the Gradia ID ${gid.trim().toLowerCase()} and the PIN you set.`
+          : `You'll see ${first} on the next screen. Tap their picture to start.`
+      }
+      icon={9}
+      cluster={[9, 3, 7]}
+      side={{
+        head: 'You are',
+        green: 'set',
+        text: 'You can add up to 6 learners from the profile screen.',
+        steps: [
+          { label: 'Create your account', state: 'done' },
+          { label: needsPin ? 'Set your PIN' : 'Enter your PIN', state: 'done' },
+          { label: 'Add your first learner', state: 'done' },
+        ],
+        pile: [3, 7, 1, 11, 9],
+      }}
+    >
+      <div className="ax-form">
+        <div className="ax-btns">
+          <button type="button" className="ax-btn" onClick={onFinish} autoFocus>
+            Go to Gradia
+          </button>
+        </div>
+      </div>
+    </AuthFrame>
+  )
+}

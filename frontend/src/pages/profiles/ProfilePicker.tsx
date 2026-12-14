@@ -1,15 +1,15 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Plus, Lock, AlertCircle, AlertTriangle, X } from 'lucide-react'
+import { AnimatePresence } from 'framer-motion'
+import { Plus, Lock, AlertCircle } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
 import type { FamilyProfile } from '@/types'
 import { PinPad } from '@/components/auth/PinPad'
-import { AvatarPicker } from '@/components/auth/AvatarPicker'
-import { Avatar, DEFAULT_AVATAR_ID } from '@/components/avatars'
+import { Avatar } from '@/components/avatars'
 import { LoginPinPad, type LoginPinResult } from '@/components/auth/LoginPinPad'
 import { LgBack, LgBrand } from '@/pages/landing/LoginParts'
+import { LearnerWizard, type NewLearner } from '@/pages/auth-ui/LearnerWizard'
 import '@/styles/login-flow.css'
 
 // Admin accounts have no children: their own card unlocks the admin area
@@ -32,17 +32,11 @@ export const ProfilePicker = () => {
   // Adding a child needs the parent PIN first: the server wants the parent profile token
   const [parentUnlockToken, setParentUnlockToken] = useState<string | null>(null)
 
-  // Add child form state
-  const [childName, setChildName] = useState('')
-  const [childGrade, setChildGrade] = useState<number>(7)
-  const [childBirthMonth, setChildBirthMonth] = useState<number>(1)
-  const [childBirthYear, setChildBirthYear] = useState<number>(2012)
-  const [childAvatar, setChildAvatar] = useState<string>(DEFAULT_AVATAR_ID)
-  const [childPin, setChildPin] = useState('')
-  const [childGradiaId, setChildGradiaId] = useState('')
-  const [childConsent, setChildConsent] = useState(true)
-  const [submittingChild, setSubmittingChild] = useState(false)
-  const [childError, setChildError] = useState<string | null>(null)
+  // Step-by-step onboarding (set PIN, then add the first learner) shown after sign-up
+  const [onboard, setOnboard] = useState(false)
+  const [needsPin, setNeedsPin] = useState(false)
+  const firstLoad = useRef(true)
+  const parentIdRef = useRef<string | null>(null)
 
   // Initial load
   useEffect(() => {
@@ -55,11 +49,25 @@ export const ProfilePicker = () => {
     setError(null)
     try {
       const data = await api.profiles.getProfiles()
+      const all = data.profiles || [data.parent, ...(data.children || [])]
       setParentProfile(data.parent)
-      setProfiles(data.profiles || [data.parent, ...(data.children || [])])
+      setProfiles(all)
+      parentIdRef.current = data.parent?.id ?? null
 
-      // If parent has no PIN yet (first visit after signup), prompt setup
-      if (data.parent && !data.parent.hasPin) {
+      // First visit after signup: walk the parent through PIN, then the first learner, one step at a time.
+      // Admins keep the old PIN modal.
+      const first = firstLoad.current
+      firstLoad.current = false
+      if (data.parent && !isAdminProfile(data.parent)) {
+        const hasLearners = all.some((p) => p.role !== 'parent' && !isAdminProfile(p))
+        if (!data.parent.hasPin) {
+          setNeedsPin(true)
+          setOnboard(true)
+        } else if (first && !hasLearners) {
+          setNeedsPin(false)
+          setOnboard(true)
+        }
+      } else if (data.parent && !data.parent.hasPin) {
         setShowSetupParentPinModal(true)
       }
     } catch (err: any) {
@@ -163,7 +171,6 @@ export const ProfilePicker = () => {
       if (res.success && token) {
         setParentUnlockToken(token)
         setShowParentPinForChild(false)
-        setChildError(null)
         setShowAddChildModal(true)
         return { success: true }
       }
@@ -183,49 +190,38 @@ export const ProfilePicker = () => {
     }
   }
 
-  const handleCreateChild = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setChildError(null)
+  // Wizard calls: same API calls as before (setupParentPin, enterProfile, createChild)
+  const wizardSetPin = async (pin: string) => {
+    await api.profiles.setupParentPin(pin)
+    const data = await api.profiles.getProfiles()
+    parentIdRef.current = data.parent?.id ?? parentIdRef.current
+    setParentProfile(data.parent)
+    setProfiles(data.profiles || [data.parent, ...(data.children || [])])
+  }
 
-    if (!parentUnlockToken) {
-      setShowAddChildModal(false)
-      setShowParentPinForChild(true)
-      return
-    }
-
-    if (!childName.trim()) return setChildError('Child name is required')
-    if (!/^\d{4}$/.test(childPin)) return setChildError('PIN must be exactly 4 digits')
-    if (!childConsent) return setChildError('Parental consent is required to create a profile')
-
-    setSubmittingChild(true)
-
+  const wizardUnlock = async (pin: string): Promise<{ success: boolean; message?: string }> => {
+    const id = parentIdRef.current || parentProfile?.id
+    if (!id) return { success: false, message: 'Could not find your profile. Please log in again.' }
     try {
-      await api.profiles.createChild({
-        name: childName.trim(),
-        grade: childGrade,
-        birthMonth: childBirthMonth,
-        birthYear: childBirthYear,
-        avatar: childAvatar,
-        pin: childPin,
-        consent: true,
-        ...(childGradiaId.trim() ? { gradiaId: childGradiaId.trim().toLowerCase() } : {}),
-      }, parentUnlockToken)
-
-      setShowAddChildModal(false)
-      setChildName('')
-      setChildPin('')
-      setChildGradiaId('')
-      await loadProfiles()
-    } catch (err: any) {
-      if (err.status === 401 || err.status === 403) {
-        // Parent unlock expired or was rejected: ask for the PIN again next time
-        setParentUnlockToken(null)
-        setChildError('Please close this and tap Add Child again to re-enter the parent PIN.')
-        return
+      const res = await api.profiles.enterProfile(id, pin)
+      const token = res.profileToken || res.token
+      if (res.success && token) {
+        setParentUnlockToken(token)
+        return { success: true }
       }
-      setChildError(err.message || 'Failed to create child profile')
-    } finally {
-      setSubmittingChild(false)
+      return { success: false, message: res.message }
+    } catch (err: any) {
+      return { success: false, message: err.message || 'Failed to check parent PIN' }
+    }
+  }
+
+  const wizardCreate = async (data: NewLearner) => {
+    if (!parentUnlockToken) throw Object.assign(new Error('PIN needed'), { status: 401 })
+    try {
+      await api.profiles.createChild(data, parentUnlockToken)
+    } catch (err: any) {
+      if (err.status === 401 || err.status === 403) setParentUnlockToken(null)
+      throw err
     }
   }
 
@@ -235,13 +231,6 @@ export const ProfilePicker = () => {
   const adminProfile = isAdminProfile(parentProfile) ? parentProfile : null
   // Learners type their PIN on the new pad; parent and admin keep the PIN modal
   const learnerPinProfile = selectedProfile && !isAdminProfile(selectedProfile) && selectedProfile.role !== 'parent' ? selectedProfile : null
-
-  const inputClass =
-    'w-full px-4 py-2.5 rounded-2xl border-2 border-[#E2E0EC] focus:border-[#05BE55] outline-none text-sm text-[#14111F] bg-white'
-  const labelClass = 'block text-xs font-semibold text-[#14111F] mb-1'
-  const overlayClass = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#14111F]/55'
-  const closeClass =
-    'w-14 h-14 rounded-full flex items-center justify-center text-[#14111F] hover:bg-[#F2F1F6] cursor-pointer transition-colors shrink-0'
 
   const renderTile = (profile: FamilyProfile) => {
     const isAdmin = isAdminProfile(profile)
@@ -258,6 +247,28 @@ export const ProfilePicker = () => {
           </span>
         )}
       </button>
+    )
+  }
+
+  if (onboard) {
+    return (
+      <LearnerWizard
+        mode="onboard"
+        needsPin={needsPin}
+        unlocked={false}
+        onSetPin={wizardSetPin}
+        onUnlock={wizardUnlock}
+        onCreate={wizardCreate}
+        onFinish={() => {
+          setOnboard(false)
+          loadProfiles()
+        }}
+        onBack={() => {
+          logout()
+          navigate('/login')
+        }}
+        backLabel="Sign out"
+      />
     )
   }
 
@@ -390,173 +401,23 @@ export const ProfilePicker = () => {
         )}
       </AnimatePresence>
 
-      {/* MODAL 3: Add Child Profile Modal */}
-      <AnimatePresence>
-        {showAddChildModal && (
-          <div className={`${overlayClass} overflow-y-auto`}>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white rounded-[28px] p-6 sm:p-8 shadow-2xl space-y-5 my-8 text-left text-[#14111F]"
-            >
-              <div className="flex items-start justify-between gap-3 border-b border-[#E2E0EC] pb-4">
-                <div>
-                  <h3 className="font-brand font-semibold text-[26px] leading-tight">Add Child Profile</h3>
-                  <p className="text-sm text-[#4A465C] mt-1">Joining Grade 7, 8, or 9 in January 2027</p>
-                </div>
-                <button
-                  onClick={() => setShowAddChildModal(false)}
-                  className={closeClass}
-                  aria-label="Close"
-                >
-                  <X className="w-[30px] h-[30px]" />
-                </button>
-              </div>
-
-              {childError && (
-                <div className="p-3 rounded-2xl bg-[#FDE8EA] text-[#A8232F] text-sm font-semibold flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 shrink-0" />
-                  <span>{childError}</span>
-                </div>
-              )}
-
-              <form onSubmit={handleCreateChild} className="space-y-4">
-                {/* Child Name */}
-                <div>
-                  <label className={labelClass}>Child Display Name</label>
-                  <input
-                    type="text"
-                    value={childName}
-                    onChange={(e) => setChildName(e.target.value)}
-                    placeholder="e.g. Brian, Faith, Leo"
-                    className={inputClass}
-                    required
-                  />
-                  <p className="text-xs text-[#4A465C] mt-1">First name or nickname only. No full names required.</p>
-                </div>
-
-                {/* Optional Gradia ID */}
-                <div>
-                  <label className={labelClass}>Gradia ID (optional)</label>
-                  <input
-                    type="text"
-                    value={childGradiaId}
-                    onChange={(e) => setChildGradiaId(e.target.value.replace(/\s/g, '').toLowerCase())}
-                    placeholder="e.g. amani7"
-                    autoCapitalize="none"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    className={inputClass}
-                  />
-                  <p className="text-xs text-[#4A465C] mt-1">The short name your child types to log in on any phone. Leave blank to skip.</p>
-                </div>
-
-                {/* Grade Selection (7, 8, 9) */}
-                <div>
-                  <label className={labelClass}>Grade (Joining Jan 2027)</label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[7, 8, 9].map((g) => (
-                      <button
-                        key={g}
-                        type="button"
-                        onClick={() => setChildGrade(g)}
-                        className={`py-2.5 rounded-2xl font-bold text-sm border-2 transition-all cursor-pointer ${
-                          childGrade === g
-                            ? 'bg-[#05BE55] text-white border-[#05BE55]'
-                            : 'bg-[#F2F1F6] text-[#14111F] border-[#E2E0EC] hover:border-[#05BE55]'
-                        }`}
-                      >
-                        Grade {g}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Birth Month and Year */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className={labelClass}>Birth Month</label>
-                    <select
-                      value={childBirthMonth}
-                      onChange={(e) => setChildBirthMonth(Number(e.target.value))}
-                      className={inputClass}
-                    >
-                      {[
-                        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-                        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-                      ].map((m, idx) => (
-                        <option key={idx} value={idx + 1}>{m}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className={labelClass}>Birth Year</label>
-                    <select
-                      value={childBirthYear}
-                      onChange={(e) => setChildBirthYear(Number(e.target.value))}
-                      className={inputClass}
-                    >
-                      {[2010, 2011, 2012, 2013, 2014, 2015].map((y) => (
-                        <option key={y} value={y}>{y}</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                {/* Avatar Picker */}
-                <AvatarPicker selectedAvatar={childAvatar} onSelect={setChildAvatar} />
-
-                {/* Child PIN */}
-                <div>
-                  <label className={labelClass}>Child 4-Digit PIN</label>
-                  <input
-                    type="password"
-                    maxLength={4}
-                    value={childPin}
-                    onChange={(e) => setChildPin(e.target.value.replace(/\D/g, ''))}
-                    placeholder="4 digits (e.g. 1234)"
-                    className={`${inputClass} tracking-widest text-center font-mono font-bold`}
-                    required
-                  />
-                  <p className="text-xs text-[#4A465C] mt-1">Your child will type this PIN whenever they log in to study.</p>
-                </div>
-
-                {/* KDPA Consent Tick */}
-                <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#E7F9EE] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={childConsent}
-                    onChange={(e) => setChildConsent(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 rounded accent-[#05BE55] cursor-pointer"
-                    required
-                  />
-                  <span className="text-xs text-[#14111F] leading-snug">
-                    I consent to EduVibe processing my child's math learning progress under the Kenya Data Protection Act 2019.
-                  </span>
-                </label>
-
-                <div className="flex items-center justify-end gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowAddChildModal(false)}
-                    className="px-4 py-2.5 rounded-2xl text-sm font-bold text-[#4A465C] hover:text-[#14111F] transition-colors cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={submittingChild || !childConsent}
-                    className="px-6 py-3 rounded-[20px] bg-[#05BE55] text-white font-bold text-sm shadow-[0_5px_0_#038A43] active:translate-y-[3px] active:shadow-[0_2px_0_#038A43] transition-all disabled:opacity-50 cursor-pointer"
-                  >
-                    {submittingChild ? 'Creating Profile...' : 'Save Child Profile'}
-                  </button>
-                </div>
-              </form>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      {/* MODAL 3: Add learner, one small step at a time */}
+      {showAddChildModal && (
+        <LearnerWizard
+          mode="add"
+          needsPin={false}
+          unlocked
+          onSetPin={wizardSetPin}
+          onUnlock={wizardUnlock}
+          onCreate={wizardCreate}
+          onFinish={() => {
+            setShowAddChildModal(false)
+            loadProfiles()
+          }}
+          onBack={() => setShowAddChildModal(false)}
+          backLabel="Cancel"
+        />
+      )}
       </main>
     </div>
   )

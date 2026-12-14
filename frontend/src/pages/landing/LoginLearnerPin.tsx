@@ -2,7 +2,8 @@ import { useCallback } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import { LoginPinPad, type LoginPinResult } from '@/components/auth/LoginPinPad'
-import { LgBack, LgPhone, useSignedInRedirect } from './LoginParts'
+import { useSignedInRedirect } from './LoginParts'
+import { AuthFrame } from '../auth-ui/AuthFrame'
 
 /** Screen 3: "Hi {name}", dots and the PIN pad. Signs in with Gradia ID + PIN. */
 export const LoginLearnerPin = () => {
@@ -31,16 +32,29 @@ export const LoginLearnerPin = () => {
   if (!gradiaId || !displayName) return <Navigate to="/login/learner" replace />
 
   return (
-    <LgPhone>
-      <LgBack label={`Not ${displayName}?`} onClick={() => navigate('/login/learner')} />
-      <div className="lg-who">
-        <div className="lg-av" style={{ width: 84, height: 84 }} aria-hidden="true">
-          {displayName.charAt(0).toUpperCase()}
+    <AuthFrame
+      title={`Hi ${displayName}`}
+      icon={7}
+      cluster={null}
+      back={{ label: `Not ${displayName}?`, onClick: () => navigate('/login/learner') }}
+      side={{
+        head: 'Hi',
+        green: displayName,
+        text: 'Type the 4-digit PIN your parent set for you. If you forgot it, ask them.',
+        pile: [3, 11, 7, 1, 9],
+        note: 'almost in',
+      }}
+      heading={
+        <div className="ax-who">
+          <div className="ax-av" aria-hidden="true">
+            {displayName.charAt(0).toUpperCase()}
+          </div>
+          <h1 className="ax-h">Hi {displayName}</h1>
+          <p className="ax-lead">Type your 4-digit PIN. Your parent set it.</p>
         </div>
-        <h1 className="lg-h1">Hi {displayName}</h1>
-        <p className="lg-sub">Type your 4-digit PIN</p>
-      </div>
+      }
+    >
       <LoginPinPad onSubmit={submit} onSuccess={done} showForgot />
-    </LgPhone>
+    </AuthFrame>
   )
 }
