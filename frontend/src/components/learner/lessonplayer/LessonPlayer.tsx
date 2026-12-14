@@ -20,6 +20,7 @@ import './tile.css'
 import './player.css'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
+import { composePrompt } from '@/pages/learner/player/parts'
 import type { Feedback, Fix } from '@/pages/learner/player/useLessonPlayer'
 import { isHelping, setHelping, startSession } from '@/pages/learner/player/readLog'
 import type { PlayerIndexEntry, PlayerNode, PlayerStep } from '@/pages/learner/player/types'
@@ -745,7 +746,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
 
       {p.phase === 'round' && p.round && curQ && qNode && (
         <section>
-          <QuestionPaper icon={CircleHelp} tagText={`Question ${p.round.idx + 1} of ${p.roundSize}`} prompt={curQ.prompt} />
+          <QuestionPaper icon={CircleHelp} tagText={`Question ${p.round.idx + 1} of ${p.roundSize}`} prompt={composePrompt(curQ, p.round.given)} />
           {fixing ? (
             <FixWalk fix={p.fix as Fix} />
           ) : (
@@ -758,7 +759,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               keys={curKeys}
               form={curQ.form}
               disabled={p.locked}
-              prompt={curQ.prompt}
+              prompt={composePrompt(curQ)}
               needs={answerForms(curQ)}
               wrote={p.feedback?.wrote}
               feedback={<FeedbackBox f={p.feedback} answer={p.input} onRetry={p.retry} cta={{ label: roundNextLabel, onClick: p.next, extra: p.practiceAvailable ? { label: 'Practise this step', onClick: p.startPractice } : undefined }} />}

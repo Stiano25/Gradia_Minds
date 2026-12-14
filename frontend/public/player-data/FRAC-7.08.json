@@ -6944,6 +6944,10 @@
       {
         "id": "FRAC-7.08/f1-01.1",
         "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 4 tools.\na How much of a charge does each tool get? Type the answer.",
+        "group": "FRAC-7.08/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 4 tools.",
         "context": "charge-3-5-4-8",
         "answer": "3/20",
         "accepted": [
@@ -7001,7 +7005,17 @@
       },
       {
         "id": "FRAC-7.08/f1-01.2",
-        "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 4 tools.\na How much of a charge does each tool get?\nAnswer: 3/20\nb If the charge were shared among 8 tools instead, how much would each get?",
+        "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 4 tools.\nb If the charge were shared among 8 tools instead, how much would each get?",
+        "group": "FRAC-7.08/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 4 tools.",
+        "earlier": [
+          {
+            "prompt": "a How much of a charge does each tool get?",
+            "answer": "3/20"
+          }
+        ],
         "context": "charge-3-5-4-8",
         "answer": "3/40",
         "accepted": [
@@ -7063,6 +7077,10 @@
       {
         "id": "FRAC-7.08/f2-01.1",
         "prompt": "Imagine Wanjiru has 3/4 of a litre of milk and shares it equally into 4 cups.\na How much milk is in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 3/4 of a litre of milk and shares it equally into 4 cups.",
         "context": "milk-3-4-4-9",
         "answer": "3/16",
         "accepted": [
@@ -7120,7 +7138,17 @@
       },
       {
         "id": "FRAC-7.08/f2-01.2",
-        "prompt": "Imagine Wanjiru has 3/4 of a litre of milk and shares it equally into 4 cups.\na How much milk is in each cup?\nAnswer: 3/16\nb If she used 9 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 3/4 of a litre of milk and shares it equally into 4 cups.\nb If she used 9 cups instead, how much would be in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 3/4 of a litre of milk and shares it equally into 4 cups.",
+        "earlier": [
+          {
+            "prompt": "a How much milk is in each cup?",
+            "answer": "3/16"
+          }
+        ],
         "context": "milk-3-4-4-9",
         "answer": "1/12",
         "accepted": [
@@ -7180,6 +7208,10 @@
       {
         "id": "FRAC-7.08/f3-01.1",
         "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.",
         "context": "ribbon-1-4-3-8",
         "answer": "1/12",
         "accepted": [
@@ -7235,7 +7267,17 @@
       },
       {
         "id": "FRAC-7.08/f3-01.2",
-        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 1/12\nb If the same ribbon were cut into 8 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\nb If the same ribbon were cut into 8 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "1/12"
+          }
+        ],
         "context": "ribbon-1-4-3-8",
         "answer": "1/32",
         "accepted": [
@@ -7297,6 +7339,10 @@
       {
         "id": "FRAC-7.08/f4-01.1",
         "prompt": "Imagine a jerrycan holds 1 1/4 litres of water. The water is poured equally into 4 bottles.\na How much water is in each bottle? Type the answer in litres.",
+        "group": "FRAC-7.08/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 1/4 litres of water. The water is poured equally into 4 bottles.",
         "context": "water-5-4-4-8",
         "answer": "5/16",
         "accepted": [
@@ -7355,7 +7401,17 @@
       },
       {
         "id": "FRAC-7.08/f4-01.2",
-        "prompt": "Imagine a jerrycan holds 1 1/4 litres of water. The water is poured equally into 4 bottles.\na How much water is in each bottle?\nAnswer: 5/16\nb The same water is poured equally into 8 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 1/4 litres of water. The water is poured equally into 4 bottles.\nb The same water is poured equally into 8 bottles instead. How much is in each bottle now?",
+        "group": "FRAC-7.08/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 1/4 litres of water. The water is poured equally into 4 bottles.",
+        "earlier": [
+          {
+            "prompt": "a How much water is in each bottle?",
+            "answer": "5/16"
+          }
+        ],
         "context": "water-5-4-4-8",
         "answer": "5/32",
         "accepted": [
@@ -7418,6 +7474,10 @@
       {
         "id": "FRAC-7.08/f5-01.1",
         "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 6 tools.\na How much of a charge does each tool get? Type the answer.",
+        "group": "FRAC-7.08/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 6 tools.",
         "context": "charge-3-5-6-9",
         "answer": "1/10",
         "accepted": [
@@ -7475,7 +7535,17 @@
       },
       {
         "id": "FRAC-7.08/f5-01.2",
-        "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 6 tools.\na How much of a charge does each tool get?\nAnswer: 1/10\nb If the charge were shared among 9 tools instead, how much would each get?",
+        "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 6 tools.\nb If the charge were shared among 9 tools instead, how much would each get?",
+        "group": "FRAC-7.08/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 6 tools.",
+        "earlier": [
+          {
+            "prompt": "a How much of a charge does each tool get?",
+            "answer": "1/10"
+          }
+        ],
         "context": "charge-3-5-6-9",
         "answer": "1/15",
         "accepted": [
@@ -7535,6 +7605,10 @@
       {
         "id": "FRAC-7.08/f6-01.1",
         "prompt": "Imagine a ribbon 3/4 of a metre long is cut into 7 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 3/4 of a metre long is cut into 7 equal pieces.",
         "context": "ribbon-3-4-7-8",
         "answer": "3/28",
         "accepted": [
@@ -7590,7 +7664,17 @@
       },
       {
         "id": "FRAC-7.08/f6-01.2",
-        "prompt": "Imagine a ribbon 3/4 of a metre long is cut into 7 equal pieces.\na How long is each piece?\nAnswer: 3/28\nb If the same ribbon were cut into 8 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 3/4 of a metre long is cut into 7 equal pieces.\nb If the same ribbon were cut into 8 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 3/4 of a metre long is cut into 7 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "3/28"
+          }
+        ],
         "context": "ribbon-3-4-7-8",
         "answer": "3/32",
         "accepted": [
@@ -7652,6 +7736,10 @@
       {
         "id": "FRAC-7.08/f7-01.1",
         "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 3 tools.\na How much of a charge does each tool get? Type the answer.",
+        "group": "FRAC-7.08/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 3 tools.",
         "context": "charge-1-6-3-10",
         "answer": "1/18",
         "accepted": [
@@ -7707,7 +7795,17 @@
       },
       {
         "id": "FRAC-7.08/f7-01.2",
-        "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 3 tools.\na How much of a charge does each tool get?\nAnswer: 1/18\nb If the charge were shared among 10 tools instead, how much would each get?",
+        "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 3 tools.\nb If the charge were shared among 10 tools instead, how much would each get?",
+        "group": "FRAC-7.08/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 3 tools.",
+        "earlier": [
+          {
+            "prompt": "a How much of a charge does each tool get?",
+            "answer": "1/18"
+          }
+        ],
         "context": "charge-1-6-3-10",
         "answer": "1/60",
         "accepted": [
@@ -7767,6 +7865,10 @@
       {
         "id": "FRAC-7.08/f8-01.1",
         "prompt": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.",
         "context": "ribbon-4-5-3-12",
         "answer": "4/15",
         "accepted": [
@@ -7822,7 +7924,17 @@
       },
       {
         "id": "FRAC-7.08/f8-01.2",
-        "prompt": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 4/15\nb If the same ribbon were cut into 12 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.\nb If the same ribbon were cut into 12 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "4/15"
+          }
+        ],
         "context": "ribbon-4-5-3-12",
         "answer": "1/15",
         "accepted": [
@@ -7882,6 +7994,10 @@
       {
         "id": "FRAC-7.08/f9-01.1",
         "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.\na How much of a charge does each tool get? Type the answer.",
+        "group": "FRAC-7.08/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.",
         "context": "charge-1-6-6-8",
         "answer": "1/36",
         "accepted": [
@@ -7929,7 +8045,17 @@
       },
       {
         "id": "FRAC-7.08/f9-01.2",
-        "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.\na How much of a charge does each tool get?\nAnswer: 1/36\nb If the charge were shared among 8 tools instead, how much would each get?",
+        "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.\nb If the charge were shared among 8 tools instead, how much would each get?",
+        "group": "FRAC-7.08/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.",
+        "earlier": [
+          {
+            "prompt": "a How much of a charge does each tool get?",
+            "answer": "1/36"
+          }
+        ],
         "context": "charge-1-6-6-8",
         "answer": "1/48",
         "accepted": [
@@ -7989,6 +8115,10 @@
       {
         "id": "FRAC-7.08/f10-01.1",
         "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle? Type the answer in litres.",
+        "group": "FRAC-7.08/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.",
         "context": "water-3-2-2-6",
         "answer": "3/4",
         "accepted": [
@@ -8047,7 +8177,17 @@
       },
       {
         "id": "FRAC-7.08/f10-01.2",
-        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle?\nAnswer: 3/4\nb The same water is poured equally into 6 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\nb The same water is poured equally into 6 bottles instead. How much is in each bottle now?",
+        "group": "FRAC-7.08/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.",
+        "earlier": [
+          {
+            "prompt": "a How much water is in each bottle?",
+            "answer": "3/4"
+          }
+        ],
         "context": "water-3-2-2-6",
         "answer": "1/4",
         "accepted": [
@@ -8110,6 +8250,10 @@
       {
         "id": "FRAC-7.08/f11-01.1",
         "prompt": "Imagine Wanjiru has 4/5 of a litre of milk and shares it equally into 5 cups.\na How much milk is in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 4/5 of a litre of milk and shares it equally into 5 cups.",
         "context": "milk-4-5-5-10",
         "answer": "4/25",
         "accepted": [
@@ -8167,7 +8311,17 @@
       },
       {
         "id": "FRAC-7.08/f11-01.2",
-        "prompt": "Imagine Wanjiru has 4/5 of a litre of milk and shares it equally into 5 cups.\na How much milk is in each cup?\nAnswer: 4/25\nb If she used 10 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 4/5 of a litre of milk and shares it equally into 5 cups.\nb If she used 10 cups instead, how much would be in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 4/5 of a litre of milk and shares it equally into 5 cups.",
+        "earlier": [
+          {
+            "prompt": "a How much milk is in each cup?",
+            "answer": "4/25"
+          }
+        ],
         "context": "milk-4-5-5-10",
         "answer": "2/25",
         "accepted": [
@@ -8228,7 +8382,17 @@
       },
       {
         "id": "FRAC-7.08/f12-01.2",
-        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 1/12\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "1/12"
+          }
+        ],
         "context": "ribbon-1-4-3-11",
         "answer": "1/44",
         "accepted": [
@@ -8288,6 +8452,10 @@
       {
         "id": "FRAC-7.08/f13-01.1",
         "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.\na How much milk is in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.",
         "context": "milk-1-2-5-9",
         "answer": "1/10",
         "accepted": [
@@ -8345,7 +8513,17 @@
       },
       {
         "id": "FRAC-7.08/f13-01.2",
-        "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.\na How much milk is in each cup?\nAnswer: 1/10\nb If she used 9 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.\nb If she used 9 cups instead, how much would be in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.",
+        "earlier": [
+          {
+            "prompt": "a How much milk is in each cup?",
+            "answer": "1/10"
+          }
+        ],
         "context": "milk-1-2-5-9",
         "answer": "1/18",
         "accepted": [
@@ -8405,6 +8583,10 @@
       {
         "id": "FRAC-7.08/f14-01.1",
         "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 5 tools.\na How much of a charge does each tool get? Type the answer.",
+        "group": "FRAC-7.08/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 5 tools.",
         "context": "charge-3-5-5-10",
         "answer": "3/25",
         "accepted": [
@@ -8462,7 +8644,17 @@
       },
       {
         "id": "FRAC-7.08/f14-01.2",
-        "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 5 tools.\na How much of a charge does each tool get?\nAnswer: 3/25\nb If the charge were shared among 10 tools instead, how much would each get?",
+        "prompt": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 5 tools.\nb If the charge were shared among 10 tools instead, how much would each get?",
+        "group": "FRAC-7.08/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover battery has 3/5 of a full charge left. It is shared equally among 5 tools.",
+        "earlier": [
+          {
+            "prompt": "a How much of a charge does each tool get?",
+            "answer": "3/25"
+          }
+        ],
         "context": "charge-3-5-5-10",
         "answer": "3/50",
         "accepted": [
@@ -8524,6 +8716,10 @@
       {
         "id": "FRAC-7.08/f15-01.1",
         "prompt": "Imagine a ribbon 2/3 of a metre long is cut into 6 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 2/3 of a metre long is cut into 6 equal pieces.",
         "context": "ribbon-2-3-6-12",
         "answer": "1/9",
         "accepted": [
@@ -8579,7 +8775,17 @@
       },
       {
         "id": "FRAC-7.08/f15-01.2",
-        "prompt": "Imagine a ribbon 2/3 of a metre long is cut into 6 equal pieces.\na How long is each piece?\nAnswer: 1/9\nb If the same ribbon were cut into 12 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 2/3 of a metre long is cut into 6 equal pieces.\nb If the same ribbon were cut into 12 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 2/3 of a metre long is cut into 6 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "1/9"
+          }
+        ],
         "context": "ribbon-2-3-6-12",
         "answer": "1/18",
         "accepted": [
@@ -8639,6 +8845,10 @@
       {
         "id": "FRAC-7.08/f16-01.1",
         "prompt": "Imagine a ribbon 1/5 of a metre long is cut into 6 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/5 of a metre long is cut into 6 equal pieces.",
         "context": "ribbon-1-5-6-12",
         "answer": "1/30",
         "accepted": [
@@ -8694,7 +8904,17 @@
       },
       {
         "id": "FRAC-7.08/f16-01.2",
-        "prompt": "Imagine a ribbon 1/5 of a metre long is cut into 6 equal pieces.\na How long is each piece?\nAnswer: 1/30\nb If the same ribbon were cut into 12 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/5 of a metre long is cut into 6 equal pieces.\nb If the same ribbon were cut into 12 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/5 of a metre long is cut into 6 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "1/30"
+          }
+        ],
         "context": "ribbon-1-5-6-12",
         "answer": "1/60",
         "accepted": [
@@ -8754,6 +8974,10 @@
       {
         "id": "FRAC-7.08/f17-01.1",
         "prompt": "Imagine Wanjiru has 1/4 of a litre of milk and shares it equally into 4 cups.\na How much milk is in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 1/4 of a litre of milk and shares it equally into 4 cups.",
         "context": "milk-1-4-4-10",
         "answer": "1/16",
         "accepted": [
@@ -8803,7 +9027,17 @@
       },
       {
         "id": "FRAC-7.08/f17-01.2",
-        "prompt": "Imagine Wanjiru has 1/4 of a litre of milk and shares it equally into 4 cups.\na How much milk is in each cup?\nAnswer: 1/16\nb If she used 10 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 1/4 of a litre of milk and shares it equally into 4 cups.\nb If she used 10 cups instead, how much would be in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 1/4 of a litre of milk and shares it equally into 4 cups.",
+        "earlier": [
+          {
+            "prompt": "a How much milk is in each cup?",
+            "answer": "1/16"
+          }
+        ],
         "context": "milk-1-4-4-10",
         "answer": "1/40",
         "accepted": [
@@ -8864,7 +9098,17 @@
       },
       {
         "id": "FRAC-7.08/f18-01.2",
-        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 1/12\nb If the same ribbon were cut into 9 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\nb If the same ribbon were cut into 9 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "1/12"
+          }
+        ],
         "context": "ribbon-1-4-3-9",
         "answer": "1/36",
         "accepted": [
@@ -8924,6 +9168,10 @@
       {
         "id": "FRAC-7.08/f19-01.1",
         "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.",
         "context": "ribbon-1-4-7-8",
         "answer": "1/28",
         "accepted": [
@@ -8979,7 +9227,17 @@
       },
       {
         "id": "FRAC-7.08/f19-01.2",
-        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.\na How long is each piece?\nAnswer: 1/28\nb If the same ribbon were cut into 8 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.\nb If the same ribbon were cut into 8 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "1/28"
+          }
+        ],
         "context": "ribbon-1-4-7-8",
         "answer": "1/32",
         "accepted": [
@@ -9040,7 +9298,17 @@
       },
       {
         "id": "FRAC-7.08/f20-01.2",
-        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.\na How long is each piece?\nAnswer: 1/28\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "1/28"
+          }
+        ],
         "context": "ribbon-1-4-7-11",
         "answer": "1/44",
         "accepted": [
@@ -9099,7 +9367,17 @@
       },
       {
         "id": "FRAC-7.08/f21-01.2",
-        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle?\nAnswer: 3/4\nb The same water is poured equally into 7 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\nb The same water is poured equally into 7 bottles instead. How much is in each bottle now?",
+        "group": "FRAC-7.08/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.",
+        "earlier": [
+          {
+            "prompt": "a How much water is in each bottle?",
+            "answer": "3/4"
+          }
+        ],
         "context": "water-3-2-2-7",
         "answer": "3/14",
         "accepted": [
@@ -9160,6 +9438,10 @@
       {
         "id": "FRAC-7.08/f22-01.1",
         "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle? Type the answer in litres.",
+        "group": "FRAC-7.08/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.",
         "context": "water-7-4-2-5",
         "answer": "7/8",
         "accepted": [
@@ -9210,7 +9492,17 @@
       },
       {
         "id": "FRAC-7.08/f22-01.2",
-        "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle?\nAnswer: 7/8\nb The same water is poured equally into 5 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.\nb The same water is poured equally into 5 bottles instead. How much is in each bottle now?",
+        "group": "FRAC-7.08/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.",
+        "earlier": [
+          {
+            "prompt": "a How much water is in each bottle?",
+            "answer": "7/8"
+          }
+        ],
         "context": "water-7-4-2-5",
         "answer": "7/20",
         "accepted": [
@@ -9272,7 +9564,17 @@
       },
       {
         "id": "FRAC-7.08/f23-01.2",
-        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle?\nAnswer: 3/4\nb The same water is poured equally into 8 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\nb The same water is poured equally into 8 bottles instead. How much is in each bottle now?",
+        "group": "FRAC-7.08/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.",
+        "earlier": [
+          {
+            "prompt": "a How much water is in each bottle?",
+            "answer": "3/4"
+          }
+        ],
         "context": "water-3-2-2-8",
         "answer": "3/16",
         "accepted": [
@@ -9334,7 +9636,17 @@
       },
       {
         "id": "FRAC-7.08/f24-01.2",
-        "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle?\nAnswer: 7/8\nb The same water is poured equally into 7 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.\nb The same water is poured equally into 7 bottles instead. How much is in each bottle now?",
+        "group": "FRAC-7.08/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.",
+        "earlier": [
+          {
+            "prompt": "a How much water is in each bottle?",
+            "answer": "7/8"
+          }
+        ],
         "context": "water-7-4-2-7",
         "answer": "1/4",
         "accepted": [
@@ -9397,6 +9709,10 @@
       {
         "id": "FRAC-7.08/f25-01.1",
         "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 3 bottles.\na How much water is in each bottle? Type the answer in litres.",
+        "group": "FRAC-7.08/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 3 bottles.",
         "context": "water-3-2-3-8",
         "answer": "1/2",
         "accepted": [
@@ -9455,7 +9771,17 @@
       },
       {
         "id": "FRAC-7.08/f25-01.2",
-        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 3 bottles.\na How much water is in each bottle?\nAnswer: 1/2\nb The same water is poured equally into 8 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 3 bottles.\nb The same water is poured equally into 8 bottles instead. How much is in each bottle now?",
+        "group": "FRAC-7.08/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 3 bottles.",
+        "earlier": [
+          {
+            "prompt": "a How much water is in each bottle?",
+            "answer": "1/2"
+          }
+        ],
         "context": "water-3-2-3-8",
         "answer": "3/16",
         "accepted": [
@@ -9518,6 +9844,10 @@
       {
         "id": "FRAC-7.08/f27-01.1",
         "prompt": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.",
         "context": "ribbon-1-3-3-10",
         "answer": "1/9",
         "accepted": [
@@ -9565,7 +9895,17 @@
       },
       {
         "id": "FRAC-7.08/f27-01.2",
-        "prompt": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 1/9\nb If the same ribbon were cut into 10 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.\nb If the same ribbon were cut into 10 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "1/9"
+          }
+        ],
         "context": "ribbon-1-3-3-10",
         "answer": "1/30",
         "accepted": [
@@ -9624,7 +9964,17 @@
       },
       {
         "id": "FRAC-7.08/f28-01.2",
-        "prompt": "Imagine a ribbon 3/5 of a metre long is cut into 4 equal pieces.\na How long is each piece?\nAnswer: 3/20\nb If the same ribbon were cut into 9 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 3/5 of a metre long is cut into 4 equal pieces.\nb If the same ribbon were cut into 9 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f28-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 3/5 of a metre long is cut into 4 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "3/20"
+          }
+        ],
         "context": "ribbon-3-5-4-9",
         "answer": "1/15",
         "accepted": [
@@ -9684,6 +10034,10 @@
       {
         "id": "FRAC-7.08/f29-01.1",
         "prompt": "Imagine a ribbon 2/5 of a metre long is cut into 4 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f29-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 2/5 of a metre long is cut into 4 equal pieces.",
         "context": "ribbon-2-5-4-11",
         "answer": "1/10",
         "accepted": [
@@ -9741,7 +10095,17 @@
       },
       {
         "id": "FRAC-7.08/f29-01.2",
-        "prompt": "Imagine a ribbon 2/5 of a metre long is cut into 4 equal pieces.\na How long is each piece?\nAnswer: 1/10\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 2/5 of a metre long is cut into 4 equal pieces.\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f29-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 2/5 of a metre long is cut into 4 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "1/10"
+          }
+        ],
         "context": "ribbon-2-5-4-11",
         "answer": "2/55",
         "accepted": [
@@ -9800,7 +10164,17 @@
       },
       {
         "id": "FRAC-7.08/f30-01.2",
-        "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.\na How much milk is in each cup?\nAnswer: 1/10\nb If she used 11 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.\nb If she used 11 cups instead, how much would be in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f30-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.",
+        "earlier": [
+          {
+            "prompt": "a How much milk is in each cup?",
+            "answer": "1/10"
+          }
+        ],
         "context": "milk-1-2-5-11",
         "answer": "1/22",
         "accepted": [
@@ -9859,7 +10233,17 @@
       },
       {
         "id": "FRAC-7.08/f31-01.2",
-        "prompt": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 4/15\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f31-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "4/15"
+          }
+        ],
         "context": "ribbon-4-5-3-11",
         "answer": "4/55",
         "accepted": [
@@ -9918,7 +10302,17 @@
       },
       {
         "id": "FRAC-7.08/f32-01.2",
-        "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.\na How much of a charge does each tool get?\nAnswer: 1/36\nb If the charge were shared among 7 tools instead, how much would each get?",
+        "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.\nb If the charge were shared among 7 tools instead, how much would each get?",
+        "group": "FRAC-7.08/f32-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.",
+        "earlier": [
+          {
+            "prompt": "a How much of a charge does each tool get?",
+            "answer": "1/36"
+          }
+        ],
         "context": "charge-1-6-6-7",
         "answer": "1/42",
         "accepted": [
@@ -9978,6 +10372,10 @@
       {
         "id": "FRAC-7.08/f33-01.1",
         "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 8 cups.\na How much milk is in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f33-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 8 cups.",
         "context": "milk-1-2-8-9",
         "answer": "1/16",
         "accepted": [
@@ -10035,7 +10433,17 @@
       },
       {
         "id": "FRAC-7.08/f33-01.2",
-        "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 8 cups.\na How much milk is in each cup?\nAnswer: 1/16\nb If she used 9 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 8 cups.\nb If she used 9 cups instead, how much would be in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f33-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 8 cups.",
+        "earlier": [
+          {
+            "prompt": "a How much milk is in each cup?",
+            "answer": "1/16"
+          }
+        ],
         "context": "milk-1-2-8-9",
         "answer": "1/18",
         "accepted": [
@@ -10095,6 +10503,10 @@
       {
         "id": "FRAC-7.08/f35-01.1",
         "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 3 bottles.\na How much water is in each bottle? Type the answer in litres.",
+        "group": "FRAC-7.08/f35-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 3 bottles.",
         "context": "water-7-4-3-6",
         "answer": "7/12",
         "accepted": [
@@ -10151,7 +10563,17 @@
       },
       {
         "id": "FRAC-7.08/f35-01.2",
-        "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 3 bottles.\na How much water is in each bottle?\nAnswer: 7/12\nb The same water is poured equally into 6 bottles instead. How much is in each bottle now?",
+        "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 3 bottles.\nb The same water is poured equally into 6 bottles instead. How much is in each bottle now?",
+        "group": "FRAC-7.08/f35-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 3 bottles.",
+        "earlier": [
+          {
+            "prompt": "a How much water is in each bottle?",
+            "answer": "7/12"
+          }
+        ],
         "context": "water-7-4-3-6",
         "answer": "7/24",
         "accepted": [
@@ -10212,6 +10634,10 @@
       {
         "id": "FRAC-7.08/f36-01.1",
         "prompt": "Imagine Wanjiru has 1/5 of a litre of milk and shares it equally into 5 cups.\na How much milk is in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f36-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 1/5 of a litre of milk and shares it equally into 5 cups.",
         "context": "milk-1-5-5-10",
         "answer": "1/25",
         "accepted": [
@@ -10261,7 +10687,17 @@
       },
       {
         "id": "FRAC-7.08/f36-01.2",
-        "prompt": "Imagine Wanjiru has 1/5 of a litre of milk and shares it equally into 5 cups.\na How much milk is in each cup?\nAnswer: 1/25\nb If she used 10 cups instead, how much would be in each cup? Type the answer in litres.",
+        "prompt": "Imagine Wanjiru has 1/5 of a litre of milk and shares it equally into 5 cups.\nb If she used 10 cups instead, how much would be in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f36-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 1/5 of a litre of milk and shares it equally into 5 cups.",
+        "earlier": [
+          {
+            "prompt": "a How much milk is in each cup?",
+            "answer": "1/25"
+          }
+        ],
         "context": "milk-1-5-5-10",
         "answer": "1/50",
         "accepted": [
@@ -10322,7 +10758,17 @@
       },
       {
         "id": "FRAC-7.08/f37-01.2",
-        "prompt": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.\na How long is each piece?\nAnswer: 1/9\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "prompt": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.\nb If the same ribbon were cut into 11 equal pieces, how long would each piece be?",
+        "group": "FRAC-7.08/f37-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.",
+        "earlier": [
+          {
+            "prompt": "a How long is each piece?",
+            "answer": "1/9"
+          }
+        ],
         "context": "ribbon-1-3-3-11",
         "answer": "1/33",
         "accepted": [
@@ -10382,6 +10828,10 @@
       {
         "id": "FRAC-7.08/f38-01.1",
         "prompt": "Imagine a jerrycan holds 1 1/4 litres of water. The water is poured equally into 3 bottles.\na How much water is in each bottle? Type the answer in litres.",
+        "group": "FRAC-7.08/f38-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 1/4 litres of water. The water is poured equally into 3 bottles.",
         "context": "water-5-4-3-8",
         "answer": "5/12",
         "accepted": [
@@ -10428,6 +10878,733 @@
           },
           {
             "value": "5/3",
+            "mistakeId": "FRAC-7.08/m4",
+            "failingStep": "FRAC-7.08/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "FRAC-7.08/f12-01.1",
+        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.",
+        "context": "ribbon-1-4-3-11",
+        "answer": "1/12",
+        "accepted": [
+          "1/12"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
+          "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
+          "FRAC-7.08/s3": "1/4 ÷ 3 = 1/4 × 1/3 = 1/12.",
+          "FRAC-7.08/s4": "1/4 ÷ 3 = 1/12. Nothing cancels, so it is already simplest."
+        },
+        "templateId": "FRAC-7.08/t-exam-ribbon",
+        "numbers": [
+          "1",
+          "4",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "12",
+            "mistakeId": "FRAC-7.08/m1",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "4/3",
+            "mistakeId": "FRAC-7.08/m2",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-7.08/m3",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.08"
+            ]
+          },
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.08/m4",
+            "failingStep": "FRAC-7.08/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.08/f18-01.1",
+        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/4 of a metre long is cut into 3 equal pieces.",
+        "context": "ribbon-1-4-3-9",
+        "answer": "1/12",
+        "accepted": [
+          "1/12"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
+          "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
+          "FRAC-7.08/s3": "1/4 ÷ 3 = 1/4 × 1/3 = 1/12.",
+          "FRAC-7.08/s4": "1/4 ÷ 3 = 1/12. Nothing cancels, so it is already simplest."
+        },
+        "templateId": "FRAC-7.08/t-exam-ribbon",
+        "numbers": [
+          "1",
+          "4",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "12",
+            "mistakeId": "FRAC-7.08/m1",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "4/3",
+            "mistakeId": "FRAC-7.08/m2",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-7.08/m3",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.08"
+            ]
+          },
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.08/m4",
+            "failingStep": "FRAC-7.08/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.08/f20-01.1",
+        "prompt": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/4 of a metre long is cut into 7 equal pieces.",
+        "context": "ribbon-1-4-7-11",
+        "answer": "1/28",
+        "accepted": [
+          "1/28"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.08/s1": "You wrote the whole number 7 as 7/1, so both numbers were fractions.",
+          "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 7/1 to 1/7, and ÷ became ×.",
+          "FRAC-7.08/s3": "1/4 ÷ 7 = 1/4 × 1/7 = 1/28.",
+          "FRAC-7.08/s4": "1/4 ÷ 7 = 1/28. Nothing cancels, so it is already simplest."
+        },
+        "templateId": "FRAC-7.08/t-exam-ribbon",
+        "numbers": [
+          "1",
+          "4",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "28",
+            "mistakeId": "FRAC-7.08/m1",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "4/7",
+            "mistakeId": "FRAC-7.08/m2",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "7/4",
+            "mistakeId": "FRAC-7.08/m3",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.08"
+            ]
+          },
+          {
+            "value": "1/7",
+            "mistakeId": "FRAC-7.08/m4",
+            "failingStep": "FRAC-7.08/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.08/f21-01.1",
+        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle? Type the answer in litres.",
+        "group": "FRAC-7.08/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.",
+        "context": "water-3-2-2-7",
+        "answer": "3/4",
+        "accepted": [
+          "3/4",
+          "0.75",
+          "0.750"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 2 as 2/1.",
+          "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/2 ÷ 2 = 3/2 × 1/2 = 3/4.",
+          "FRAC-7.08/s4": "1 1/2 ÷ 2 = 3/4. Nothing cancels, so it is already simplest."
+        },
+        "templateId": "FRAC-7.08/t-exam-jerrycan",
+        "numbers": [
+          "1",
+          "1",
+          "2",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "4/3",
+            "mistakeId": "FRAC-7.08/m1",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.08/m2",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "FRAC-7.08/m3",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.08"
+            ]
+          },
+          {
+            "value": "3/2",
+            "mistakeId": "FRAC-7.08/m4",
+            "failingStep": "FRAC-7.08/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.08/f23-01.1",
+        "prompt": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle? Type the answer in litres.",
+        "group": "FRAC-7.08/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 1/2 litres of water. The water is poured equally into 2 bottles.",
+        "context": "water-3-2-2-8",
+        "answer": "3/4",
+        "accepted": [
+          "3/4",
+          "0.75",
+          "0.750"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 2 as 2/1.",
+          "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/2 ÷ 2 = 3/2 × 1/2 = 3/4.",
+          "FRAC-7.08/s4": "1 1/2 ÷ 2 = 3/4. Nothing cancels, so it is already simplest."
+        },
+        "templateId": "FRAC-7.08/t-exam-jerrycan",
+        "numbers": [
+          "1",
+          "1",
+          "2",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "4/3",
+            "mistakeId": "FRAC-7.08/m1",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.08/m2",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "FRAC-7.08/m3",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.08"
+            ]
+          },
+          {
+            "value": "3/2",
+            "mistakeId": "FRAC-7.08/m4",
+            "failingStep": "FRAC-7.08/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.08/f24-01.1",
+        "prompt": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.\na How much water is in each bottle? Type the answer in litres.",
+        "group": "FRAC-7.08/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 3/4 litres of water. The water is poured equally into 2 bottles.",
+        "context": "water-7-4-2-7",
+        "answer": "7/8",
+        "accepted": [
+          "7/8",
+          "0.875",
+          "0.8750"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 2 as 2/1.",
+          "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 3/4 ÷ 2 = 7/4 × 1/2 = 7/8.",
+          "FRAC-7.08/s4": "1 3/4 ÷ 2 = 7/8. Nothing cancels, so it is already simplest."
+        },
+        "templateId": "FRAC-7.08/t-exam-jerrycan",
+        "numbers": [
+          "1",
+          "3",
+          "4",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "8/7",
+            "mistakeId": "FRAC-7.08/m1",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "2/7",
+            "mistakeId": "FRAC-7.08/m2",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "7/2",
+            "mistakeId": "FRAC-7.08/m3",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.08"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.08/f28-01.1",
+        "prompt": "Imagine a ribbon 3/5 of a metre long is cut into 4 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f28-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 3/5 of a metre long is cut into 4 equal pieces.",
+        "context": "ribbon-3-5-4-9",
+        "answer": "3/20",
+        "accepted": [
+          "3/20",
+          "0.15",
+          "0.150"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
+          "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
+          "FRAC-7.08/s3": "3/5 ÷ 4 = 3/5 × 1/4 = 3/20.",
+          "FRAC-7.08/s4": "3/5 ÷ 4 = 3/20. Nothing cancels, so it is already simplest."
+        },
+        "templateId": "FRAC-7.08/t-exam-ribbon",
+        "numbers": [
+          "3",
+          "5",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "20/3",
+            "mistakeId": "FRAC-7.08/m1",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "5/12",
+            "mistakeId": "FRAC-7.08/m2",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "12/5",
+            "mistakeId": "FRAC-7.08/m3",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.08"
+            ]
+          },
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-7.08/m4",
+            "failingStep": "FRAC-7.08/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.08/f30-01.1",
+        "prompt": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.\na How much milk is in each cup? Type the answer in litres.",
+        "group": "FRAC-7.08/f30-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Wanjiru has 1/2 of a litre of milk and shares it equally into 5 cups.",
+        "context": "milk-1-2-5-11",
+        "answer": "1/10",
+        "accepted": [
+          "1/10",
+          "0.1",
+          "0.10"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
+          "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
+          "FRAC-7.08/s3": "1/2 ÷ 5 = 1/2 × 1/5 = 1/10.",
+          "FRAC-7.08/s4": "1/2 ÷ 5 = 1/10. Nothing cancels, so it is already simplest."
+        },
+        "templateId": "FRAC-7.08/t-exam-milk",
+        "numbers": [
+          "1",
+          "2",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "10",
+            "mistakeId": "FRAC-7.08/m1",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "2/5",
+            "mistakeId": "FRAC-7.08/m2",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "5/2",
+            "mistakeId": "FRAC-7.08/m3",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.08"
+            ]
+          },
+          {
+            "value": "1/5",
+            "mistakeId": "FRAC-7.08/m4",
+            "failingStep": "FRAC-7.08/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.08/f31-01.1",
+        "prompt": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f31-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 4/5 of a metre long is cut into 3 equal pieces.",
+        "context": "ribbon-4-5-3-11",
+        "answer": "4/15",
+        "accepted": [
+          "4/15"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
+          "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
+          "FRAC-7.08/s3": "4/5 ÷ 3 = 4/5 × 1/3 = 4/15.",
+          "FRAC-7.08/s4": "4/5 ÷ 3 = 4/15. Nothing cancels, so it is already simplest."
+        },
+        "templateId": "FRAC-7.08/t-exam-ribbon",
+        "numbers": [
+          "4",
+          "5",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "15/4",
+            "mistakeId": "FRAC-7.08/m1",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "5/12",
+            "mistakeId": "FRAC-7.08/m2",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "12/5",
+            "mistakeId": "FRAC-7.08/m3",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.08"
+            ]
+          },
+          {
+            "value": "4/3",
+            "mistakeId": "FRAC-7.08/m4",
+            "failingStep": "FRAC-7.08/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.08/f32-01.1",
+        "prompt": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.\na How much of a charge does each tool get? Type the answer.",
+        "group": "FRAC-7.08/f32-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover battery has 1/6 of a full charge left. It is shared equally among 6 tools.",
+        "context": "charge-1-6-6-7",
+        "answer": "1/36",
+        "accepted": [
+          "1/36"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
+          "FRAC-7.08/s2": "You kept 1/6 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
+          "FRAC-7.08/s3": "1/6 ÷ 6 = 1/6 × 1/6 = 1/36.",
+          "FRAC-7.08/s4": "1/6 ÷ 6 = 1/36. Nothing cancels, so it is already simplest."
+        },
+        "templateId": "FRAC-7.08/t-exam-battery",
+        "numbers": [
+          "1",
+          "6",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "36",
+            "mistakeId": "FRAC-7.08/m1",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.08/m2",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/6",
+            "mistakeId": "FRAC-7.08/m4",
+            "failingStep": "FRAC-7.08/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.08/f37-01.1",
+        "prompt": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.\na How long is each piece? Type the answer in metres.",
+        "group": "FRAC-7.08/f37-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a ribbon 1/3 of a metre long is cut into 3 equal pieces.",
+        "context": "ribbon-1-3-3-11",
+        "answer": "1/9",
+        "accepted": [
+          "1/9"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
+          "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
+          "FRAC-7.08/s3": "1/3 ÷ 3 = 1/3 × 1/3 = 1/9.",
+          "FRAC-7.08/s4": "1/3 ÷ 3 = 1/9. Nothing cancels, so it is already simplest."
+        },
+        "templateId": "FRAC-7.08/t-exam-ribbon",
+        "numbers": [
+          "1",
+          "3",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "9",
+            "mistakeId": "FRAC-7.08/m1",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.08/m2",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.08/m4",
+            "failingStep": "FRAC-7.08/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.08/f38-01.2",
+        "prompt": "Imagine a jerrycan holds 1 1/4 litres of water. The water is poured equally into 3 bottles.\nb The same water is poured equally into 8 bottles instead. How much is in each bottle now?",
+        "group": "FRAC-7.08/f38-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1 1/4 litres of water. The water is poured equally into 3 bottles.",
+        "earlier": [
+          {
+            "prompt": "a How much water is in each bottle?",
+            "answer": "5/12"
+          }
+        ],
+        "context": "water-5-4-3-8",
+        "answer": "5/32",
+        "accepted": [
+          "5/32",
+          "0.15625",
+          "0.156250"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.08/s1": "You turned 1 1/4 into 5/4, then wrote 8 as 8/1.",
+          "FRAC-7.08/s2": "1 1/4 = 5/4. Keep it, flip 8/1 to 1/8, and change ÷ to ×.",
+          "FRAC-7.08/s3": "1 1/4 ÷ 8 = 5/4 × 1/8 = 5/32.",
+          "FRAC-7.08/s4": "1 1/4 ÷ 8 = 5/32. Nothing cancels, so it is already simplest."
+        },
+        "templateId": "FRAC-7.08/t-exam-jerrycan",
+        "numbers": [
+          "1",
+          "1",
+          "4",
+          "3",
+          "5",
+          "12",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "32/5",
+            "mistakeId": "FRAC-7.08/m1",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/10",
+            "mistakeId": "FRAC-7.08/m2",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "10",
+            "mistakeId": "FRAC-7.08/m3",
+            "failingStep": "FRAC-7.08/s2",
+            "reveals": [
+              "FRAC-7.08"
+            ]
+          },
+          {
+            "value": "5/8",
             "mistakeId": "FRAC-7.08/m4",
             "failingStep": "FRAC-7.08/s3",
             "reveals": [

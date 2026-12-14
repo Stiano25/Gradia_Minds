@@ -6298,6 +6298,10 @@
       {
         "id": "WHL-7.06/f1-01.1",
         "prompt": "A match sells 8549 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
+        "group": "WHL-7.06/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A match sells 8549 tickets.",
         "context": "match",
         "answer": "8548",
         "accepted": [
@@ -6344,7 +6348,17 @@
       },
       {
         "id": "WHL-7.06/f1-01.2",
-        "prompt": "A match sells 8549 tickets.\n(a) Write the largest even number smaller than the number of tickets.\nAnswer: 8548\n(b) Hence write the next even number after your answer.",
+        "prompt": "A match sells 8549 tickets.\n(b) Hence write the next even number after your answer.",
+        "group": "WHL-7.06/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A match sells 8549 tickets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the largest even number smaller than the number of tickets.",
+            "answer": "8548"
+          }
+        ],
         "context": "match",
         "answer": "8550",
         "accepted": [
@@ -6395,6 +6409,9 @@
       {
         "id": "WHL-7.06/f2-01.1",
         "prompt": "(a) Without adding, how many of these sums are even: 81 + 20, 98 + 50, 93 + 47?",
+        "group": "WHL-7.06/f2-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2",
         "accepted": [
@@ -6445,7 +6462,16 @@
       },
       {
         "id": "WHL-7.06/f2-01.2",
-        "prompt": "(a) Without adding, how many of these sums are even: 81 + 20, 98 + 50, 93 + 47?\nAnswer: 2\n(b) Without multiplying, how many of these products are odd: 69 × 89, 84 × 68, 26 × 79?",
+        "prompt": "(b) Without multiplying, how many of these products are odd: 69 × 89, 84 × 68, 26 × 79?",
+        "group": "WHL-7.06/f2-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Without adding, how many of these sums are even: 81 + 20, 98 + 50, 93 + 47?",
+            "answer": "2"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6498,6 +6524,10 @@
       {
         "id": "WHL-7.06/f3-01.1",
         "prompt": "A match sells 5743 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
+        "group": "WHL-7.06/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A match sells 5743 tickets.",
         "context": "match",
         "answer": "5742",
         "accepted": [
@@ -6544,7 +6574,17 @@
       },
       {
         "id": "WHL-7.06/f3-01.2",
-        "prompt": "A match sells 5743 tickets.\n(a) Write the largest even number smaller than the number of tickets.\nAnswer: 5742\n(b) Hence write the next even number after your answer.",
+        "prompt": "A match sells 5743 tickets.\n(b) Hence write the next even number after your answer.",
+        "group": "WHL-7.06/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A match sells 5743 tickets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the largest even number smaller than the number of tickets.",
+            "answer": "5742"
+          }
+        ],
         "context": "match",
         "answer": "5744",
         "accepted": [
@@ -6595,6 +6635,10 @@
       {
         "id": "WHL-7.06/f4-01.1",
         "prompt": "A match sells 9979 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
+        "group": "WHL-7.06/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A match sells 9979 tickets.",
         "context": "match",
         "answer": "9978",
         "accepted": [
@@ -6641,7 +6685,17 @@
       },
       {
         "id": "WHL-7.06/f4-01.2",
-        "prompt": "A match sells 9979 tickets.\n(a) Write the largest even number smaller than the number of tickets.\nAnswer: 9978\n(b) Hence write the next even number after your answer.",
+        "prompt": "A match sells 9979 tickets.\n(b) Hence write the next even number after your answer.",
+        "group": "WHL-7.06/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A match sells 9979 tickets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the largest even number smaller than the number of tickets.",
+            "answer": "9978"
+          }
+        ],
         "context": "match",
         "answer": "9980",
         "accepted": [
@@ -6692,6 +6746,9 @@
       {
         "id": "WHL-7.06/f5-01.1",
         "prompt": "(a) Write the next even number after 79.",
+        "group": "WHL-7.06/f5-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "80",
         "accepted": [
@@ -6740,7 +6797,16 @@
       },
       {
         "id": "WHL-7.06/f5-01.2",
-        "prompt": "(a) Write the next even number after 79.\nAnswer: 80\n(b) Write the next even number after 95.",
+        "prompt": "(b) Write the next even number after 95.",
+        "group": "WHL-7.06/f5-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 79.",
+            "answer": "80"
+          }
+        ],
         "context": null,
         "answer": "96",
         "accepted": [
@@ -6791,7 +6857,20 @@
       },
       {
         "id": "WHL-7.06/f5-01.3",
-        "prompt": "(a) Write the next even number after 79.\nAnswer: 80\n(b) Write the next even number after 95.\nAnswer: 96\n(c) Hence find the sum of your two answers.",
+        "prompt": "(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.06/f5-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 79.",
+            "answer": "80"
+          },
+          {
+            "prompt": "(b) Write the next even number after 95.",
+            "answer": "96"
+          }
+        ],
         "context": null,
         "answer": "176",
         "accepted": [
@@ -6843,6 +6922,9 @@
       {
         "id": "WHL-7.06/f6-01.1",
         "prompt": "(a) Write the next even number after 17.",
+        "group": "WHL-7.06/f6-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "18",
         "accepted": [
@@ -6892,7 +6974,16 @@
       },
       {
         "id": "WHL-7.06/f6-01.2",
-        "prompt": "(a) Write the next even number after 17.\nAnswer: 18\n(b) Write the next even number after 55.",
+        "prompt": "(b) Write the next even number after 55.",
+        "group": "WHL-7.06/f6-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 17.",
+            "answer": "18"
+          }
+        ],
         "context": null,
         "answer": "56",
         "accepted": [
@@ -6943,7 +7034,20 @@
       },
       {
         "id": "WHL-7.06/f6-01.3",
-        "prompt": "(a) Write the next even number after 17.\nAnswer: 18\n(b) Write the next even number after 55.\nAnswer: 56\n(c) Hence find the sum of your two answers.",
+        "prompt": "(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.06/f6-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 17.",
+            "answer": "18"
+          },
+          {
+            "prompt": "(b) Write the next even number after 55.",
+            "answer": "56"
+          }
+        ],
         "context": null,
         "answer": "74",
         "accepted": [
@@ -6995,6 +7099,9 @@
       {
         "id": "WHL-7.06/f7-01.1",
         "prompt": "(a) Without adding, how many of these sums are even: 13 + 46, 13 + 34, 28 + 39?",
+        "group": "WHL-7.06/f7-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "0",
         "accepted": [
@@ -7036,7 +7143,16 @@
       },
       {
         "id": "WHL-7.06/f7-01.2",
-        "prompt": "(a) Without adding, how many of these sums are even: 13 + 46, 13 + 34, 28 + 39?\nAnswer: 0\n(b) Without multiplying, how many of these products are odd: 79 × 49, 64 × 84, 92 × 71?",
+        "prompt": "(b) Without multiplying, how many of these products are odd: 79 × 49, 64 × 84, 92 × 71?",
+        "group": "WHL-7.06/f7-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Without adding, how many of these sums are even: 13 + 46, 13 + 34, 28 + 39?",
+            "answer": "0"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7089,6 +7205,10 @@
       {
         "id": "WHL-7.06/f8-01.1",
         "prompt": "675 learners line up in twos and 6695 more are waiting.\n(a) Write the next even number after 675.",
+        "group": "WHL-7.06/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "675 learners line up in twos and 6695 more are waiting.",
         "context": "pairs",
         "answer": "676",
         "accepted": [
@@ -7140,7 +7260,17 @@
       },
       {
         "id": "WHL-7.06/f8-01.2",
-        "prompt": "675 learners line up in twos and 6695 more are waiting.\n(a) Write the next even number after 675.\nAnswer: 676\n(b) Write the largest even number smaller than 6695.",
+        "prompt": "675 learners line up in twos and 6695 more are waiting.\n(b) Write the largest even number smaller than 6695.",
+        "group": "WHL-7.06/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "675 learners line up in twos and 6695 more are waiting.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 675.",
+            "answer": "676"
+          }
+        ],
         "context": "pairs",
         "answer": "6694",
         "accepted": [
@@ -7191,6 +7321,10 @@
       {
         "id": "WHL-7.06/f9-01.1",
         "prompt": "283 learners line up in twos and 6129 more are waiting.\n(a) Write the next even number after 283.",
+        "group": "WHL-7.06/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "283 learners line up in twos and 6129 more are waiting.",
         "context": "pairs",
         "answer": "284",
         "accepted": [
@@ -7242,7 +7376,17 @@
       },
       {
         "id": "WHL-7.06/f9-01.2",
-        "prompt": "283 learners line up in twos and 6129 more are waiting.\n(a) Write the next even number after 283.\nAnswer: 284\n(b) Write the largest even number smaller than 6129.",
+        "prompt": "283 learners line up in twos and 6129 more are waiting.\n(b) Write the largest even number smaller than 6129.",
+        "group": "WHL-7.06/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "283 learners line up in twos and 6129 more are waiting.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 283.",
+            "answer": "284"
+          }
+        ],
         "context": "pairs",
         "answer": "6128",
         "accepted": [
@@ -7293,6 +7437,10 @@
       {
         "id": "WHL-7.06/f10-01.1",
         "prompt": "391 learners line up in twos and 1709 more are waiting.\n(a) Write the next even number after 391.",
+        "group": "WHL-7.06/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "391 learners line up in twos and 1709 more are waiting.",
         "context": "pairs",
         "answer": "392",
         "accepted": [
@@ -7344,7 +7492,17 @@
       },
       {
         "id": "WHL-7.06/f10-01.2",
-        "prompt": "391 learners line up in twos and 1709 more are waiting.\n(a) Write the next even number after 391.\nAnswer: 392\n(b) Write the largest even number smaller than 1709.",
+        "prompt": "391 learners line up in twos and 1709 more are waiting.\n(b) Write the largest even number smaller than 1709.",
+        "group": "WHL-7.06/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "391 learners line up in twos and 1709 more are waiting.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 391.",
+            "answer": "392"
+          }
+        ],
         "context": "pairs",
         "answer": "1708",
         "accepted": [
@@ -7395,6 +7553,10 @@
       {
         "id": "WHL-7.06/f11-01.1",
         "prompt": "729 learners line up in twos and 2385 more are waiting.\n(a) Write the next even number after 729.",
+        "group": "WHL-7.06/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "729 learners line up in twos and 2385 more are waiting.",
         "context": "pairs",
         "answer": "730",
         "accepted": [
@@ -7445,7 +7607,17 @@
       },
       {
         "id": "WHL-7.06/f11-01.2",
-        "prompt": "729 learners line up in twos and 2385 more are waiting.\n(a) Write the next even number after 729.\nAnswer: 730\n(b) Write the largest even number smaller than 2385.",
+        "prompt": "729 learners line up in twos and 2385 more are waiting.\n(b) Write the largest even number smaller than 2385.",
+        "group": "WHL-7.06/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "729 learners line up in twos and 2385 more are waiting.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 729.",
+            "answer": "730"
+          }
+        ],
         "context": "pairs",
         "answer": "2384",
         "accepted": [
@@ -7496,6 +7668,9 @@
       {
         "id": "WHL-7.06/f12-01.1",
         "prompt": "(a) Without adding, how many of these sums are even: 89 + 55, 98 + 77, 29 + 70?",
+        "group": "WHL-7.06/f12-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7546,7 +7721,16 @@
       },
       {
         "id": "WHL-7.06/f12-01.2",
-        "prompt": "(a) Without adding, how many of these sums are even: 89 + 55, 98 + 77, 29 + 70?\nAnswer: 1\n(b) Without multiplying, how many of these products are odd: 92 × 38, 46 × 98, 90 × 40?",
+        "prompt": "(b) Without multiplying, how many of these products are odd: 92 × 38, 46 × 98, 90 × 40?",
+        "group": "WHL-7.06/f12-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Without adding, how many of these sums are even: 89 + 55, 98 + 77, 29 + 70?",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "0",
         "accepted": [
@@ -7590,6 +7774,9 @@
       {
         "id": "WHL-7.06/f13-01.1",
         "prompt": "(a) Without adding, how many of these sums are even: 43 + 34, 32 + 99, 25 + 95?",
+        "group": "WHL-7.06/f13-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7640,7 +7827,16 @@
       },
       {
         "id": "WHL-7.06/f13-01.2",
-        "prompt": "(a) Without adding, how many of these sums are even: 43 + 34, 32 + 99, 25 + 95?\nAnswer: 1\n(b) Without multiplying, how many of these products are odd: 70 × 43, 49 × 20, 74 × 57?",
+        "prompt": "(b) Without multiplying, how many of these products are odd: 70 × 43, 49 × 20, 74 × 57?",
+        "group": "WHL-7.06/f13-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Without adding, how many of these sums are even: 43 + 34, 32 + 99, 25 + 95?",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "0",
         "accepted": [
@@ -7684,6 +7880,9 @@
       {
         "id": "WHL-7.06/f14-01.1",
         "prompt": "(a) Write the next even number after 39.",
+        "group": "WHL-7.06/f14-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "40",
         "accepted": [
@@ -7732,7 +7931,16 @@
       },
       {
         "id": "WHL-7.06/f14-01.2",
-        "prompt": "(a) Write the next even number after 39.\nAnswer: 40\n(b) Write the next even number after 37.",
+        "prompt": "(b) Write the next even number after 37.",
+        "group": "WHL-7.06/f14-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 39.",
+            "answer": "40"
+          }
+        ],
         "context": null,
         "answer": "38",
         "accepted": [
@@ -7783,7 +7991,20 @@
       },
       {
         "id": "WHL-7.06/f14-01.3",
-        "prompt": "(a) Write the next even number after 39.\nAnswer: 40\n(b) Write the next even number after 37.\nAnswer: 38\n(c) Hence find the sum of your two answers.",
+        "prompt": "(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.06/f14-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 39.",
+            "answer": "40"
+          },
+          {
+            "prompt": "(b) Write the next even number after 37.",
+            "answer": "38"
+          }
+        ],
         "context": null,
         "answer": "78",
         "accepted": [
@@ -7835,6 +8056,10 @@
       {
         "id": "WHL-7.06/f15-01.1",
         "prompt": "937 learners line up in twos and 5475 more are waiting.\n(a) Write the next even number after 937.",
+        "group": "WHL-7.06/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "937 learners line up in twos and 5475 more are waiting.",
         "context": "pairs",
         "answer": "938",
         "accepted": [
@@ -7886,7 +8111,17 @@
       },
       {
         "id": "WHL-7.06/f15-01.2",
-        "prompt": "937 learners line up in twos and 5475 more are waiting.\n(a) Write the next even number after 937.\nAnswer: 938\n(b) Write the largest even number smaller than 5475.",
+        "prompt": "937 learners line up in twos and 5475 more are waiting.\n(b) Write the largest even number smaller than 5475.",
+        "group": "WHL-7.06/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "937 learners line up in twos and 5475 more are waiting.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 937.",
+            "answer": "938"
+          }
+        ],
         "context": "pairs",
         "answer": "5474",
         "accepted": [
@@ -7937,6 +8172,9 @@
       {
         "id": "WHL-7.06/f16-01.1",
         "prompt": "(a) Without adding, how many of these sums are even: 28 + 23, 72 + 26, 35 + 41?",
+        "group": "WHL-7.06/f16-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2",
         "accepted": [
@@ -7987,7 +8225,16 @@
       },
       {
         "id": "WHL-7.06/f16-01.2",
-        "prompt": "(a) Without adding, how many of these sums are even: 28 + 23, 72 + 26, 35 + 41?\nAnswer: 2\n(b) Without multiplying, how many of these products are odd: 32 × 33, 81 × 53, 78 × 59?",
+        "prompt": "(b) Without multiplying, how many of these products are odd: 32 × 33, 81 × 53, 78 × 59?",
+        "group": "WHL-7.06/f16-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Without adding, how many of these sums are even: 28 + 23, 72 + 26, 35 + 41?",
+            "answer": "2"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8040,6 +8287,10 @@
       {
         "id": "WHL-7.06/f17-01.1",
         "prompt": "455 learners line up in twos and 3193 more are waiting.\n(a) Write the next even number after 455.",
+        "group": "WHL-7.06/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "455 learners line up in twos and 3193 more are waiting.",
         "context": "pairs",
         "answer": "456",
         "accepted": [
@@ -8091,7 +8342,17 @@
       },
       {
         "id": "WHL-7.06/f17-01.2",
-        "prompt": "455 learners line up in twos and 3193 more are waiting.\n(a) Write the next even number after 455.\nAnswer: 456\n(b) Write the largest even number smaller than 3193.",
+        "prompt": "455 learners line up in twos and 3193 more are waiting.\n(b) Write the largest even number smaller than 3193.",
+        "group": "WHL-7.06/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "455 learners line up in twos and 3193 more are waiting.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 455.",
+            "answer": "456"
+          }
+        ],
         "context": "pairs",
         "answer": "3192",
         "accepted": [
@@ -8142,6 +8403,9 @@
       {
         "id": "WHL-7.06/f18-01.1",
         "prompt": "(a) Write the next even number after 49.",
+        "group": "WHL-7.06/f18-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "50",
         "accepted": [
@@ -8190,7 +8454,16 @@
       },
       {
         "id": "WHL-7.06/f18-01.2",
-        "prompt": "(a) Write the next even number after 49.\nAnswer: 50\n(b) Write the next even number after 61.",
+        "prompt": "(b) Write the next even number after 61.",
+        "group": "WHL-7.06/f18-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 49.",
+            "answer": "50"
+          }
+        ],
         "context": null,
         "answer": "62",
         "accepted": [
@@ -8241,7 +8514,20 @@
       },
       {
         "id": "WHL-7.06/f18-01.3",
-        "prompt": "(a) Write the next even number after 49.\nAnswer: 50\n(b) Write the next even number after 61.\nAnswer: 62\n(c) Hence find the sum of your two answers.",
+        "prompt": "(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.06/f18-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 49.",
+            "answer": "50"
+          },
+          {
+            "prompt": "(b) Write the next even number after 61.",
+            "answer": "62"
+          }
+        ],
         "context": null,
         "answer": "112",
         "accepted": [
@@ -8293,6 +8579,10 @@
       {
         "id": "WHL-7.06/f19-01.1",
         "prompt": "A match sells 4789 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
+        "group": "WHL-7.06/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A match sells 4789 tickets.",
         "context": "match",
         "answer": "4788",
         "accepted": [
@@ -8339,7 +8629,17 @@
       },
       {
         "id": "WHL-7.06/f19-01.2",
-        "prompt": "A match sells 4789 tickets.\n(a) Write the largest even number smaller than the number of tickets.\nAnswer: 4788\n(b) Hence write the next even number after your answer.",
+        "prompt": "A match sells 4789 tickets.\n(b) Hence write the next even number after your answer.",
+        "group": "WHL-7.06/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A match sells 4789 tickets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the largest even number smaller than the number of tickets.",
+            "answer": "4788"
+          }
+        ],
         "context": "match",
         "answer": "4790",
         "accepted": [
@@ -8390,6 +8690,10 @@
       {
         "id": "WHL-7.06/f20-01.1",
         "prompt": "443 learners line up in twos and 3143 more are waiting.\n(a) Write the next even number after 443.",
+        "group": "WHL-7.06/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "443 learners line up in twos and 3143 more are waiting.",
         "context": "pairs",
         "answer": "444",
         "accepted": [
@@ -8441,7 +8745,17 @@
       },
       {
         "id": "WHL-7.06/f20-01.2",
-        "prompt": "443 learners line up in twos and 3143 more are waiting.\n(a) Write the next even number after 443.\nAnswer: 444\n(b) Write the largest even number smaller than 3143.",
+        "prompt": "443 learners line up in twos and 3143 more are waiting.\n(b) Write the largest even number smaller than 3143.",
+        "group": "WHL-7.06/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "443 learners line up in twos and 3143 more are waiting.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 443.",
+            "answer": "444"
+          }
+        ],
         "context": "pairs",
         "answer": "3142",
         "accepted": [
@@ -8492,6 +8806,9 @@
       {
         "id": "WHL-7.06/f21-01.1",
         "prompt": "(a) Without adding, how many of these sums are even: 33 + 65, 81 + 66, 26 + 42?",
+        "group": "WHL-7.06/f21-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2",
         "accepted": [
@@ -8542,7 +8859,16 @@
       },
       {
         "id": "WHL-7.06/f21-01.2",
-        "prompt": "(a) Without adding, how many of these sums are even: 33 + 65, 81 + 66, 26 + 42?\nAnswer: 2\n(b) Without multiplying, how many of these products are odd: 56 × 89, 19 × 58, 24 × 13?",
+        "prompt": "(b) Without multiplying, how many of these products are odd: 56 × 89, 19 × 58, 24 × 13?",
+        "group": "WHL-7.06/f21-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Without adding, how many of these sums are even: 33 + 65, 81 + 66, 26 + 42?",
+            "answer": "2"
+          }
+        ],
         "context": null,
         "answer": "0",
         "accepted": [
@@ -8586,6 +8912,10 @@
       {
         "id": "WHL-7.06/f22-01.1",
         "prompt": "435 learners line up in twos and 1099 more are waiting.\n(a) Write the next even number after 435.",
+        "group": "WHL-7.06/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "435 learners line up in twos and 1099 more are waiting.",
         "context": "pairs",
         "answer": "436",
         "accepted": [
@@ -8637,7 +8967,17 @@
       },
       {
         "id": "WHL-7.06/f22-01.2",
-        "prompt": "435 learners line up in twos and 1099 more are waiting.\n(a) Write the next even number after 435.\nAnswer: 436\n(b) Write the largest even number smaller than 1099.",
+        "prompt": "435 learners line up in twos and 1099 more are waiting.\n(b) Write the largest even number smaller than 1099.",
+        "group": "WHL-7.06/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "435 learners line up in twos and 1099 more are waiting.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 435.",
+            "answer": "436"
+          }
+        ],
         "context": "pairs",
         "answer": "1098",
         "accepted": [
@@ -8688,6 +9028,10 @@
       {
         "id": "WHL-7.06/f23-01.1",
         "prompt": "A match sells 8903 tickets.\n(a) Write the largest even number smaller than the number of tickets.",
+        "group": "WHL-7.06/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A match sells 8903 tickets.",
         "context": "match",
         "answer": "8902",
         "accepted": [
@@ -8734,7 +9078,17 @@
       },
       {
         "id": "WHL-7.06/f23-01.2",
-        "prompt": "A match sells 8903 tickets.\n(a) Write the largest even number smaller than the number of tickets.\nAnswer: 8902\n(b) Hence write the next even number after your answer.",
+        "prompt": "A match sells 8903 tickets.\n(b) Hence write the next even number after your answer.",
+        "group": "WHL-7.06/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A match sells 8903 tickets.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the largest even number smaller than the number of tickets.",
+            "answer": "8902"
+          }
+        ],
         "context": "match",
         "answer": "8904",
         "accepted": [
@@ -8785,6 +9139,9 @@
       {
         "id": "WHL-7.06/f24-01.1",
         "prompt": "(a) Without adding, how many of these sums are even: 77 + 53, 92 + 49, 78 + 87?",
+        "group": "WHL-7.06/f24-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8835,7 +9192,16 @@
       },
       {
         "id": "WHL-7.06/f24-01.2",
-        "prompt": "(a) Without adding, how many of these sums are even: 77 + 53, 92 + 49, 78 + 87?\nAnswer: 1\n(b) Without multiplying, how many of these products are odd: 68 × 16, 73 × 29, 61 × 39?",
+        "prompt": "(b) Without multiplying, how many of these products are odd: 68 × 16, 73 × 29, 61 × 39?",
+        "group": "WHL-7.06/f24-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Without adding, how many of these sums are even: 77 + 53, 92 + 49, 78 + 87?",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -8888,6 +9254,9 @@
       {
         "id": "WHL-7.06/f25-01.1",
         "prompt": "(a) Without adding, how many of these sums are even: 18 + 64, 67 + 22, 13 + 42?",
+        "group": "WHL-7.06/f25-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8938,7 +9307,16 @@
       },
       {
         "id": "WHL-7.06/f25-01.2",
-        "prompt": "(a) Without adding, how many of these sums are even: 18 + 64, 67 + 22, 13 + 42?\nAnswer: 1\n(b) Without multiplying, how many of these products are odd: 51 × 19, 48 × 37, 31 × 34?",
+        "prompt": "(b) Without multiplying, how many of these products are odd: 51 × 19, 48 × 37, 31 × 34?",
+        "group": "WHL-7.06/f25-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Without adding, how many of these sums are even: 18 + 64, 67 + 22, 13 + 42?",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8991,6 +9369,9 @@
       {
         "id": "WHL-7.06/f26-01.1",
         "prompt": "(a) Write the next even number after 73.",
+        "group": "WHL-7.06/f26-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "74",
         "accepted": [
@@ -9040,7 +9421,16 @@
       },
       {
         "id": "WHL-7.06/f26-01.2",
-        "prompt": "(a) Write the next even number after 73.\nAnswer: 74\n(b) Write the next even number after 19.",
+        "prompt": "(b) Write the next even number after 19.",
+        "group": "WHL-7.06/f26-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 73.",
+            "answer": "74"
+          }
+        ],
         "context": null,
         "answer": "20",
         "accepted": [
@@ -9090,7 +9480,20 @@
       },
       {
         "id": "WHL-7.06/f26-01.3",
-        "prompt": "(a) Write the next even number after 73.\nAnswer: 74\n(b) Write the next even number after 19.\nAnswer: 20\n(c) Hence find the sum of your two answers.",
+        "prompt": "(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.06/f26-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 73.",
+            "answer": "74"
+          },
+          {
+            "prompt": "(b) Write the next even number after 19.",
+            "answer": "20"
+          }
+        ],
         "context": null,
         "answer": "94",
         "accepted": [
@@ -9142,6 +9545,9 @@
       {
         "id": "WHL-7.06/f27-01.1",
         "prompt": "(a) Write the next even number after 47.",
+        "group": "WHL-7.06/f27-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "48",
         "accepted": [
@@ -9191,7 +9597,16 @@
       },
       {
         "id": "WHL-7.06/f27-01.2",
-        "prompt": "(a) Write the next even number after 47.\nAnswer: 48\n(b) Write the next even number after 13.",
+        "prompt": "(b) Write the next even number after 13.",
+        "group": "WHL-7.06/f27-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 47.",
+            "answer": "48"
+          }
+        ],
         "context": null,
         "answer": "14",
         "accepted": [
@@ -9242,7 +9657,20 @@
       },
       {
         "id": "WHL-7.06/f27-01.3",
-        "prompt": "(a) Write the next even number after 47.\nAnswer: 48\n(b) Write the next even number after 13.\nAnswer: 14\n(c) Hence find the sum of your two answers.",
+        "prompt": "(c) Hence find the sum of your two answers.",
+        "group": "WHL-7.06/f27-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write the next even number after 47.",
+            "answer": "48"
+          },
+          {
+            "prompt": "(b) Write the next even number after 13.",
+            "answer": "14"
+          }
+        ],
         "context": null,
         "answer": "62",
         "accepted": [
@@ -9292,6 +9720,11 @@
         ]
       }
     ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": []
   },
   "keys": []
 }

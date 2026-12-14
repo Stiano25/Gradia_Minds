@@ -191,6 +191,14 @@ export interface PQ {
   /** Why-lines written for this exact question, by step id (numbers already filled in). */
   whys?: Record<string, string> | null
   distractors: Distractor[]
+  /** Multi-part questions only: the question this is a part of, this part's number (from 1) and how many there are. */
+  group?: string
+  part?: number
+  parts?: number
+  /** Shared context above the parts, also the start of `prompt`. */
+  stem?: string
+  /** Later parts only: the earlier parts, shown once they are settled. */
+  earlier?: { prompt: string; answer: string }[]
 }
 
 export interface WeDoItem {
@@ -225,6 +233,8 @@ export interface PlayerNode {
   mistakes: PlayerMistake[]
   nudges: { match: string; text: string }[]
   bands: Record<Band, PQ[]>
+  /** Parts left out of a band that another part in that band needs. */
+  partners?: Partial<Record<Band, PQ[]>>
   keys: KeyName[]
 }
 

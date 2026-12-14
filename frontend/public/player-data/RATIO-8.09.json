@@ -6295,6 +6295,10 @@
       {
         "id": "RATIO-8.09/f1-01.1",
         "prompt": "Imagine 4 pumps empty a flooded tank in 10 hours. All the pumps work at the same rate.\n(a) How long will 10 pumps take to empty the same tank? Type the number only.",
+        "group": "RATIO-8.09/f1-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 4 pumps empty a flooded tank in 10 hours. All the pumps work at the same rate.",
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "4",
         "accepted": [
@@ -6345,7 +6349,17 @@
       },
       {
         "id": "RATIO-8.09/f1-01.2",
-        "prompt": "Imagine 4 pumps empty a flooded tank in 10 hours. All the pumps work at the same rate.\n(a) How long will 10 pumps take to empty the same tank?\nAnswer: 4\n(b) How many pumps are needed to empty the same tank in 5 hours? Type the number only.",
+        "prompt": "Imagine 4 pumps empty a flooded tank in 10 hours. All the pumps work at the same rate.\n(b) How many pumps are needed to empty the same tank in 5 hours? Type the number only.",
+        "group": "RATIO-8.09/f1-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 4 pumps empty a flooded tank in 10 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 10 pumps take to empty the same tank?",
+            "answer": "4"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "8",
         "accepted": [
@@ -6397,7 +6411,21 @@
       },
       {
         "id": "RATIO-8.09/f1-01.3",
-        "prompt": "Imagine 4 pumps empty a flooded tank in 10 hours. All the pumps work at the same rate.\n(a) How long will 10 pumps take to empty the same tank?\nAnswer: 4\n(b) How many pumps are needed to empty the same tank in 5 hours?\nAnswer: 8\n(c) If 1 of the 4 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "prompt": "Imagine 4 pumps empty a flooded tank in 10 hours. All the pumps work at the same rate.\n(c) If 1 of the 4 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "group": "RATIO-8.09/f1-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 4 pumps empty a flooded tank in 10 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 10 pumps take to empty the same tank?",
+            "answer": "4"
+          },
+          {
+            "prompt": "(b) How many pumps are needed to empty the same tank in 5 hours?",
+            "answer": "8"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "40/3",
         "accepted": [
@@ -6450,6 +6478,10 @@
       {
         "id": "RATIO-8.09/f2-01.1",
         "prompt": "A matatu takes 4 hours for a journey when it travels at a steady 60 km/h.\n(a) How long will the same journey take at a steady 120 km/h? Type the number only.",
+        "group": "RATIO-8.09/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A matatu takes 4 hours for a journey when it travels at a steady 60 km/h.",
         "context": "matatu-on-a-long-journey",
         "answer": "2",
         "accepted": [
@@ -6500,7 +6532,17 @@
       },
       {
         "id": "RATIO-8.09/f2-01.2",
-        "prompt": "A matatu takes 4 hours for a journey when it travels at a steady 60 km/h.\n(a) How long will the same journey take at a steady 120 km/h?\nAnswer: 2\n(b) What steady speed is needed to complete the same journey in 3 hours? Type the number only.",
+        "prompt": "A matatu takes 4 hours for a journey when it travels at a steady 60 km/h.\n(b) What steady speed is needed to complete the same journey in 3 hours? Type the number only.",
+        "group": "RATIO-8.09/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A matatu takes 4 hours for a journey when it travels at a steady 60 km/h.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will the same journey take at a steady 120 km/h?",
+            "answer": "2"
+          }
+        ],
         "context": "matatu-on-a-long-journey",
         "answer": "80",
         "accepted": [
@@ -6553,6 +6595,10 @@
       {
         "id": "RATIO-8.09/f3-01.1",
         "prompt": "Imagine 4 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(a) How long will 8 pumps take to empty the same tank? Type the number only.",
+        "group": "RATIO-8.09/f3-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 4 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.",
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "4",
         "accepted": [
@@ -6603,7 +6649,17 @@
       },
       {
         "id": "RATIO-8.09/f3-01.2",
-        "prompt": "Imagine 4 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(a) How long will 8 pumps take to empty the same tank?\nAnswer: 4\n(b) How many pumps are needed to empty the same tank in 4 hours? Type the number only.",
+        "prompt": "Imagine 4 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(b) How many pumps are needed to empty the same tank in 4 hours? Type the number only.",
+        "group": "RATIO-8.09/f3-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 4 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 8 pumps take to empty the same tank?",
+            "answer": "4"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "8",
         "accepted": [
@@ -6655,7 +6711,21 @@
       },
       {
         "id": "RATIO-8.09/f3-01.3",
-        "prompt": "Imagine 4 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(a) How long will 8 pumps take to empty the same tank?\nAnswer: 4\n(b) How many pumps are needed to empty the same tank in 4 hours?\nAnswer: 8\n(c) If 1 of the 4 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "prompt": "Imagine 4 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(c) If 1 of the 4 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "group": "RATIO-8.09/f3-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 4 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 8 pumps take to empty the same tank?",
+            "answer": "4"
+          },
+          {
+            "prompt": "(b) How many pumps are needed to empty the same tank in 4 hours?",
+            "answer": "8"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "32/3",
         "accepted": [
@@ -6708,6 +6778,10 @@
       {
         "id": "RATIO-8.09/f4-01.1",
         "prompt": "Imagine 12 builders can finish a house in 24 days. Every builder works at the same rate.\n(a) How long would 32 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f4-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 12 builders can finish a house in 24 days. Every builder works at the same rate.",
         "context": "builders-finishing-a-house",
         "answer": "9",
         "accepted": [
@@ -6758,7 +6832,17 @@
       },
       {
         "id": "RATIO-8.09/f4-01.2",
-        "prompt": "Imagine 12 builders can finish a house in 24 days. Every builder works at the same rate.\n(a) How long would 32 builders take to finish the same house?\nAnswer: 9\n(b) How long would 18 builders take to finish the same house? Type the number only.",
+        "prompt": "Imagine 12 builders can finish a house in 24 days. Every builder works at the same rate.\n(b) How long would 18 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f4-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 12 builders can finish a house in 24 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 32 builders take to finish the same house?",
+            "answer": "9"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "16",
         "accepted": [
@@ -6810,7 +6894,21 @@
       },
       {
         "id": "RATIO-8.09/f4-01.3",
-        "prompt": "Imagine 12 builders can finish a house in 24 days. Every builder works at the same rate.\n(a) How long would 32 builders take to finish the same house?\nAnswer: 9\n(b) How long would 18 builders take to finish the same house?\nAnswer: 16\n(c) The 12 builders work for 6 days, then the remaining work must be finished in 9 days. How many builders are needed for the remaining work? Type the number only.",
+        "prompt": "Imagine 12 builders can finish a house in 24 days. Every builder works at the same rate.\n(c) The 12 builders work for 6 days, then the remaining work must be finished in 9 days. How many builders are needed for the remaining work? Type the number only.",
+        "group": "RATIO-8.09/f4-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 12 builders can finish a house in 24 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 32 builders take to finish the same house?",
+            "answer": "9"
+          },
+          {
+            "prompt": "(b) How long would 18 builders take to finish the same house?",
+            "answer": "16"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "24",
         "accepted": [
@@ -6857,6 +6955,10 @@
       {
         "id": "RATIO-8.09/f5-01.1",
         "prompt": "A matatu takes 4 hours for a journey when it travels at a steady 40 km/h.\n(a) How long will the same journey take at a steady 80 km/h? Type the number only.",
+        "group": "RATIO-8.09/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A matatu takes 4 hours for a journey when it travels at a steady 40 km/h.",
         "context": "matatu-on-a-long-journey",
         "answer": "2",
         "accepted": [
@@ -6907,7 +7009,17 @@
       },
       {
         "id": "RATIO-8.09/f5-01.2",
-        "prompt": "A matatu takes 4 hours for a journey when it travels at a steady 40 km/h.\n(a) How long will the same journey take at a steady 80 km/h?\nAnswer: 2\n(b) What steady speed is needed to complete the same journey in 2 hours? Type the number only.",
+        "prompt": "A matatu takes 4 hours for a journey when it travels at a steady 40 km/h.\n(b) What steady speed is needed to complete the same journey in 2 hours? Type the number only.",
+        "group": "RATIO-8.09/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A matatu takes 4 hours for a journey when it travels at a steady 40 km/h.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will the same journey take at a steady 80 km/h?",
+            "answer": "2"
+          }
+        ],
         "context": "matatu-on-a-long-journey",
         "answer": "80",
         "accepted": [
@@ -6960,6 +7072,10 @@
       {
         "id": "RATIO-8.09/f6-01.1",
         "prompt": "Imagine 6 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.\n(a) How long will 24 pumps take to empty the same tank? Type the number only.",
+        "group": "RATIO-8.09/f6-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 6 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.",
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "4",
         "accepted": [
@@ -7010,7 +7126,17 @@
       },
       {
         "id": "RATIO-8.09/f6-01.2",
-        "prompt": "Imagine 6 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.\n(a) How long will 24 pumps take to empty the same tank?\nAnswer: 4\n(b) How many pumps are needed to empty the same tank in 8 hours? Type the number only.",
+        "prompt": "Imagine 6 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.\n(b) How many pumps are needed to empty the same tank in 8 hours? Type the number only.",
+        "group": "RATIO-8.09/f6-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 6 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 24 pumps take to empty the same tank?",
+            "answer": "4"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "12",
         "accepted": [
@@ -7062,7 +7188,21 @@
       },
       {
         "id": "RATIO-8.09/f6-01.3",
-        "prompt": "Imagine 6 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.\n(a) How long will 24 pumps take to empty the same tank?\nAnswer: 4\n(b) How many pumps are needed to empty the same tank in 8 hours?\nAnswer: 12\n(c) If 1 of the 6 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "prompt": "Imagine 6 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.\n(c) If 1 of the 6 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "group": "RATIO-8.09/f6-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 6 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 24 pumps take to empty the same tank?",
+            "answer": "4"
+          },
+          {
+            "prompt": "(b) How many pumps are needed to empty the same tank in 8 hours?",
+            "answer": "12"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "19.2",
         "accepted": [
@@ -7117,6 +7257,10 @@
       {
         "id": "RATIO-8.09/f7-01.1",
         "prompt": "Imagine 15 builders can finish a house in 21 days. Every builder works at the same rate.\n(a) How long would 35 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f7-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 15 builders can finish a house in 21 days. Every builder works at the same rate.",
         "context": "builders-finishing-a-house",
         "answer": "9",
         "accepted": [
@@ -7167,7 +7311,17 @@
       },
       {
         "id": "RATIO-8.09/f7-01.2",
-        "prompt": "Imagine 15 builders can finish a house in 21 days. Every builder works at the same rate.\n(a) How long would 35 builders take to finish the same house?\nAnswer: 9\n(b) How long would 45 builders take to finish the same house? Type the number only.",
+        "prompt": "Imagine 15 builders can finish a house in 21 days. Every builder works at the same rate.\n(b) How long would 45 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f7-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 15 builders can finish a house in 21 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 35 builders take to finish the same house?",
+            "answer": "9"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "7",
         "accepted": [
@@ -7219,7 +7373,21 @@
       },
       {
         "id": "RATIO-8.09/f7-01.3",
-        "prompt": "Imagine 15 builders can finish a house in 21 days. Every builder works at the same rate.\n(a) How long would 35 builders take to finish the same house?\nAnswer: 9\n(b) How long would 45 builders take to finish the same house?\nAnswer: 7\n(c) The 15 builders work for 6 days, then the remaining work must be finished in 9 days. How many builders are needed for the remaining work? Type the number only.",
+        "prompt": "Imagine 15 builders can finish a house in 21 days. Every builder works at the same rate.\n(c) The 15 builders work for 6 days, then the remaining work must be finished in 9 days. How many builders are needed for the remaining work? Type the number only.",
+        "group": "RATIO-8.09/f7-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 15 builders can finish a house in 21 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 35 builders take to finish the same house?",
+            "answer": "9"
+          },
+          {
+            "prompt": "(b) How long would 45 builders take to finish the same house?",
+            "answer": "7"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "25",
         "accepted": [
@@ -7266,6 +7434,10 @@
       {
         "id": "RATIO-8.09/f8-01.1",
         "prompt": "Imagine 5 pumps empty a flooded tank in 15 hours. All the pumps work at the same rate.\n(a) How long will 15 pumps take to empty the same tank? Type the number only.",
+        "group": "RATIO-8.09/f8-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 5 pumps empty a flooded tank in 15 hours. All the pumps work at the same rate.",
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "5",
         "accepted": [
@@ -7316,7 +7488,17 @@
       },
       {
         "id": "RATIO-8.09/f8-01.2",
-        "prompt": "Imagine 5 pumps empty a flooded tank in 15 hours. All the pumps work at the same rate.\n(a) How long will 15 pumps take to empty the same tank?\nAnswer: 5\n(b) How many pumps are needed to empty the same tank in 3 hours? Type the number only.",
+        "prompt": "Imagine 5 pumps empty a flooded tank in 15 hours. All the pumps work at the same rate.\n(b) How many pumps are needed to empty the same tank in 3 hours? Type the number only.",
+        "group": "RATIO-8.09/f8-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 5 pumps empty a flooded tank in 15 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 15 pumps take to empty the same tank?",
+            "answer": "5"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "25",
         "accepted": [
@@ -7368,7 +7550,21 @@
       },
       {
         "id": "RATIO-8.09/f8-01.3",
-        "prompt": "Imagine 5 pumps empty a flooded tank in 15 hours. All the pumps work at the same rate.\n(a) How long will 15 pumps take to empty the same tank?\nAnswer: 5\n(b) How many pumps are needed to empty the same tank in 3 hours?\nAnswer: 25\n(c) If 2 of the 5 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "prompt": "Imagine 5 pumps empty a flooded tank in 15 hours. All the pumps work at the same rate.\n(c) If 2 of the 5 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "group": "RATIO-8.09/f8-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 5 pumps empty a flooded tank in 15 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 15 pumps take to empty the same tank?",
+            "answer": "5"
+          },
+          {
+            "prompt": "(b) How many pumps are needed to empty the same tank in 3 hours?",
+            "answer": "25"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "25",
         "accepted": [
@@ -7423,6 +7619,10 @@
       {
         "id": "RATIO-8.09/f9-01.1",
         "prompt": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.\n(a) How long would 20 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f9-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.",
         "context": "builders-finishing-a-house",
         "answer": "18",
         "accepted": [
@@ -7473,7 +7673,17 @@
       },
       {
         "id": "RATIO-8.09/f9-01.2",
-        "prompt": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.\n(a) How long would 20 builders take to finish the same house?\nAnswer: 18\n(b) How long would 30 builders take to finish the same house? Type the number only.",
+        "prompt": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.\n(b) How long would 30 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f9-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 20 builders take to finish the same house?",
+            "answer": "18"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "12",
         "accepted": [
@@ -7525,7 +7735,21 @@
       },
       {
         "id": "RATIO-8.09/f9-01.3",
-        "prompt": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.\n(a) How long would 20 builders take to finish the same house?\nAnswer: 18\n(b) How long would 30 builders take to finish the same house?\nAnswer: 12\n(c) The 10 builders work for 5 days, then the remaining work must be finished in 10 days. How many builders are needed for the remaining work? Type the number only.",
+        "prompt": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.\n(c) The 10 builders work for 5 days, then the remaining work must be finished in 10 days. How many builders are needed for the remaining work? Type the number only.",
+        "group": "RATIO-8.09/f9-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 20 builders take to finish the same house?",
+            "answer": "18"
+          },
+          {
+            "prompt": "(b) How long would 30 builders take to finish the same house?",
+            "answer": "12"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "31",
         "accepted": [
@@ -7572,6 +7796,10 @@
       {
         "id": "RATIO-8.09/f10-01.1",
         "prompt": "Imagine 10 builders can finish a house in 30 days. Every builder works at the same rate.\n(a) How long would 12 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f10-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 10 builders can finish a house in 30 days. Every builder works at the same rate.",
         "context": "builders-finishing-a-house",
         "answer": "25",
         "accepted": [
@@ -7622,7 +7850,17 @@
       },
       {
         "id": "RATIO-8.09/f10-01.2",
-        "prompt": "Imagine 10 builders can finish a house in 30 days. Every builder works at the same rate.\n(a) How long would 12 builders take to finish the same house?\nAnswer: 25\n(b) How long would 25 builders take to finish the same house? Type the number only.",
+        "prompt": "Imagine 10 builders can finish a house in 30 days. Every builder works at the same rate.\n(b) How long would 25 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f10-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 10 builders can finish a house in 30 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 12 builders take to finish the same house?",
+            "answer": "25"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "12",
         "accepted": [
@@ -7674,7 +7912,21 @@
       },
       {
         "id": "RATIO-8.09/f10-01.3",
-        "prompt": "Imagine 10 builders can finish a house in 30 days. Every builder works at the same rate.\n(a) How long would 12 builders take to finish the same house?\nAnswer: 25\n(b) How long would 25 builders take to finish the same house?\nAnswer: 12\n(c) The 10 builders work for 6 days, then the remaining work must be finished in 8 days. How many builders are needed for the remaining work? Type the number only.",
+        "prompt": "Imagine 10 builders can finish a house in 30 days. Every builder works at the same rate.\n(c) The 10 builders work for 6 days, then the remaining work must be finished in 8 days. How many builders are needed for the remaining work? Type the number only.",
+        "group": "RATIO-8.09/f10-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 10 builders can finish a house in 30 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 12 builders take to finish the same house?",
+            "answer": "25"
+          },
+          {
+            "prompt": "(b) How long would 25 builders take to finish the same house?",
+            "answer": "12"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "30",
         "accepted": [
@@ -7721,6 +7973,10 @@
       {
         "id": "RATIO-8.09/f11-01.1",
         "prompt": "Imagine 16 builders can finish a house in 30 days. Every builder works at the same rate.\n(a) How long would 32 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f11-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 16 builders can finish a house in 30 days. Every builder works at the same rate.",
         "context": "builders-finishing-a-house",
         "answer": "15",
         "accepted": [
@@ -7771,7 +8027,17 @@
       },
       {
         "id": "RATIO-8.09/f11-01.2",
-        "prompt": "Imagine 16 builders can finish a house in 30 days. Every builder works at the same rate.\n(a) How long would 32 builders take to finish the same house?\nAnswer: 15\n(b) How long would 24 builders take to finish the same house? Type the number only.",
+        "prompt": "Imagine 16 builders can finish a house in 30 days. Every builder works at the same rate.\n(b) How long would 24 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f11-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 16 builders can finish a house in 30 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 32 builders take to finish the same house?",
+            "answer": "15"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "20",
         "accepted": [
@@ -7823,7 +8089,21 @@
       },
       {
         "id": "RATIO-8.09/f11-01.3",
-        "prompt": "Imagine 16 builders can finish a house in 30 days. Every builder works at the same rate.\n(a) How long would 32 builders take to finish the same house?\nAnswer: 15\n(b) How long would 24 builders take to finish the same house?\nAnswer: 20\n(c) The 16 builders work for 5 days, then the remaining work must be finished in 8 days. How many builders are needed for the remaining work? Type the number only.",
+        "prompt": "Imagine 16 builders can finish a house in 30 days. Every builder works at the same rate.\n(c) The 16 builders work for 5 days, then the remaining work must be finished in 8 days. How many builders are needed for the remaining work? Type the number only.",
+        "group": "RATIO-8.09/f11-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 16 builders can finish a house in 30 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 32 builders take to finish the same house?",
+            "answer": "15"
+          },
+          {
+            "prompt": "(b) How long would 24 builders take to finish the same house?",
+            "answer": "20"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "50",
         "accepted": [
@@ -7870,6 +8150,10 @@
       {
         "id": "RATIO-8.09/f12-01.1",
         "prompt": "Imagine 3 pumps empty a flooded tank in 6 hours. All the pumps work at the same rate.\n(a) How long will 6 pumps take to empty the same tank? Type the number only.",
+        "group": "RATIO-8.09/f12-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 3 pumps empty a flooded tank in 6 hours. All the pumps work at the same rate.",
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "3",
         "accepted": [
@@ -7920,7 +8204,17 @@
       },
       {
         "id": "RATIO-8.09/f12-01.2",
-        "prompt": "Imagine 3 pumps empty a flooded tank in 6 hours. All the pumps work at the same rate.\n(a) How long will 6 pumps take to empty the same tank?\nAnswer: 3\n(b) How many pumps are needed to empty the same tank in 2 hours? Type the number only.",
+        "prompt": "Imagine 3 pumps empty a flooded tank in 6 hours. All the pumps work at the same rate.\n(b) How many pumps are needed to empty the same tank in 2 hours? Type the number only.",
+        "group": "RATIO-8.09/f12-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 3 pumps empty a flooded tank in 6 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 6 pumps take to empty the same tank?",
+            "answer": "3"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "9",
         "accepted": [
@@ -7972,7 +8266,21 @@
       },
       {
         "id": "RATIO-8.09/f12-01.3",
-        "prompt": "Imagine 3 pumps empty a flooded tank in 6 hours. All the pumps work at the same rate.\n(a) How long will 6 pumps take to empty the same tank?\nAnswer: 3\n(b) How many pumps are needed to empty the same tank in 2 hours?\nAnswer: 9\n(c) If 2 of the 3 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "prompt": "Imagine 3 pumps empty a flooded tank in 6 hours. All the pumps work at the same rate.\n(c) If 2 of the 3 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "group": "RATIO-8.09/f12-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 3 pumps empty a flooded tank in 6 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 6 pumps take to empty the same tank?",
+            "answer": "3"
+          },
+          {
+            "prompt": "(b) How many pumps are needed to empty the same tank in 2 hours?",
+            "answer": "9"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "18",
         "accepted": [
@@ -8027,6 +8335,10 @@
       {
         "id": "RATIO-8.09/f13-01.1",
         "prompt": "A boarding school store has enough food for 24 learners for 12 days. Each learner eats the same amount every day.\n(a) How many days will the food last for 48 learners? Type the number only.",
+        "group": "RATIO-8.09/f13-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A boarding school store has enough food for 24 learners for 12 days. Each learner eats the same amount every day.",
         "context": "boarding-school-store",
         "answer": "6",
         "accepted": [
@@ -8077,7 +8389,17 @@
       },
       {
         "id": "RATIO-8.09/f13-01.2",
-        "prompt": "A boarding school store has enough food for 24 learners for 12 days. Each learner eats the same amount every day.\n(a) How many days will the food last for 48 learners?\nAnswer: 6\n(b) How many learners can the same food feed for 9 days? Type the number only.",
+        "prompt": "A boarding school store has enough food for 24 learners for 12 days. Each learner eats the same amount every day.\n(b) How many learners can the same food feed for 9 days? Type the number only.",
+        "group": "RATIO-8.09/f13-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A boarding school store has enough food for 24 learners for 12 days. Each learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days will the food last for 48 learners?",
+            "answer": "6"
+          }
+        ],
         "context": "boarding-school-store",
         "answer": "32",
         "accepted": [
@@ -8129,7 +8451,21 @@
       },
       {
         "id": "RATIO-8.09/f13-01.3",
-        "prompt": "A boarding school store has enough food for 24 learners for 12 days. Each learner eats the same amount every day.\n(a) How many days will the food last for 48 learners?\nAnswer: 6\n(b) How many learners can the same food feed for 9 days?\nAnswer: 32\n(c) Some learners go home, so only 16 learners remain. How many days will the same food now last? Type the number only.",
+        "prompt": "A boarding school store has enough food for 24 learners for 12 days. Each learner eats the same amount every day.\n(c) Some learners go home, so only 16 learners remain. How many days will the same food now last? Type the number only.",
+        "group": "RATIO-8.09/f13-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A boarding school store has enough food for 24 learners for 12 days. Each learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days will the food last for 48 learners?",
+            "answer": "6"
+          },
+          {
+            "prompt": "(b) How many learners can the same food feed for 9 days?",
+            "answer": "32"
+          }
+        ],
         "context": "boarding-school-store",
         "answer": "18",
         "accepted": [
@@ -8183,6 +8519,10 @@
       {
         "id": "RATIO-8.09/f14-01.1",
         "prompt": "Imagine 8 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(a) How long will 16 pumps take to empty the same tank? Type the number only.",
+        "group": "RATIO-8.09/f14-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 8 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.",
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "4",
         "accepted": [
@@ -8233,7 +8573,17 @@
       },
       {
         "id": "RATIO-8.09/f14-01.2",
-        "prompt": "Imagine 8 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(a) How long will 16 pumps take to empty the same tank?\nAnswer: 4\n(b) How many pumps are needed to empty the same tank in 4 hours? Type the number only.",
+        "prompt": "Imagine 8 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(b) How many pumps are needed to empty the same tank in 4 hours? Type the number only.",
+        "group": "RATIO-8.09/f14-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 8 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 16 pumps take to empty the same tank?",
+            "answer": "4"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "16",
         "accepted": [
@@ -8285,7 +8635,21 @@
       },
       {
         "id": "RATIO-8.09/f14-01.3",
-        "prompt": "Imagine 8 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(a) How long will 16 pumps take to empty the same tank?\nAnswer: 4\n(b) How many pumps are needed to empty the same tank in 4 hours?\nAnswer: 16\n(c) If 1 of the 8 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "prompt": "Imagine 8 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(c) If 1 of the 8 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "group": "RATIO-8.09/f14-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 8 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 16 pumps take to empty the same tank?",
+            "answer": "4"
+          },
+          {
+            "prompt": "(b) How many pumps are needed to empty the same tank in 4 hours?",
+            "answer": "16"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "64/7",
         "accepted": [
@@ -8338,6 +8702,10 @@
       {
         "id": "RATIO-8.09/f15-01.1",
         "prompt": "A boarding school store has enough food for 36 learners for 10 days. Each learner eats the same amount every day.\n(a) How many days will the food last for 90 learners? Type the number only.",
+        "group": "RATIO-8.09/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A boarding school store has enough food for 36 learners for 10 days. Each learner eats the same amount every day.",
         "context": "boarding-school-store",
         "answer": "4",
         "accepted": [
@@ -8388,7 +8756,17 @@
       },
       {
         "id": "RATIO-8.09/f15-01.2",
-        "prompt": "A boarding school store has enough food for 36 learners for 10 days. Each learner eats the same amount every day.\n(a) How many days will the food last for 90 learners?\nAnswer: 4\n(b) How many learners can the same food feed for 5 days? Type the number only.",
+        "prompt": "A boarding school store has enough food for 36 learners for 10 days. Each learner eats the same amount every day.\n(b) How many learners can the same food feed for 5 days? Type the number only.",
+        "group": "RATIO-8.09/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A boarding school store has enough food for 36 learners for 10 days. Each learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days will the food last for 90 learners?",
+            "answer": "4"
+          }
+        ],
         "context": "boarding-school-store",
         "answer": "72",
         "accepted": [
@@ -8440,7 +8818,21 @@
       },
       {
         "id": "RATIO-8.09/f15-01.3",
-        "prompt": "A boarding school store has enough food for 36 learners for 10 days. Each learner eats the same amount every day.\n(a) How many days will the food last for 90 learners?\nAnswer: 4\n(b) How many learners can the same food feed for 5 days?\nAnswer: 72\n(c) Some learners go home, so only 30 learners remain. How many days will the same food now last? Type the number only.",
+        "prompt": "A boarding school store has enough food for 36 learners for 10 days. Each learner eats the same amount every day.\n(c) Some learners go home, so only 30 learners remain. How many days will the same food now last? Type the number only.",
+        "group": "RATIO-8.09/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A boarding school store has enough food for 36 learners for 10 days. Each learner eats the same amount every day.",
+        "earlier": [
+          {
+            "prompt": "(a) How many days will the food last for 90 learners?",
+            "answer": "4"
+          },
+          {
+            "prompt": "(b) How many learners can the same food feed for 5 days?",
+            "answer": "72"
+          }
+        ],
         "context": "boarding-school-store",
         "answer": "12",
         "accepted": [
@@ -8494,6 +8886,10 @@
       {
         "id": "RATIO-8.09/f16-01.1",
         "prompt": "A matatu takes 8 hours for a journey when it travels at a steady 70 km/h.\n(a) How long will the same journey take at a steady 140 km/h? Type the number only.",
+        "group": "RATIO-8.09/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A matatu takes 8 hours for a journey when it travels at a steady 70 km/h.",
         "context": "matatu-on-a-long-journey",
         "answer": "4",
         "accepted": [
@@ -8544,7 +8940,17 @@
       },
       {
         "id": "RATIO-8.09/f16-01.2",
-        "prompt": "A matatu takes 8 hours for a journey when it travels at a steady 70 km/h.\n(a) How long will the same journey take at a steady 140 km/h?\nAnswer: 4\n(b) What steady speed is needed to complete the same journey in 4 hours? Type the number only.",
+        "prompt": "A matatu takes 8 hours for a journey when it travels at a steady 70 km/h.\n(b) What steady speed is needed to complete the same journey in 4 hours? Type the number only.",
+        "group": "RATIO-8.09/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A matatu takes 8 hours for a journey when it travels at a steady 70 km/h.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will the same journey take at a steady 140 km/h?",
+            "answer": "4"
+          }
+        ],
         "context": "matatu-on-a-long-journey",
         "answer": "140",
         "accepted": [
@@ -8597,6 +9003,10 @@
       {
         "id": "RATIO-8.09/f17-01.1",
         "prompt": "A matatu takes 4 hours for a journey when it travels at a steady 90 km/h.\n(a) How long will the same journey take at a steady 180 km/h? Type the number only.",
+        "group": "RATIO-8.09/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A matatu takes 4 hours for a journey when it travels at a steady 90 km/h.",
         "context": "matatu-on-a-long-journey",
         "answer": "2",
         "accepted": [
@@ -8647,7 +9057,17 @@
       },
       {
         "id": "RATIO-8.09/f17-01.2",
-        "prompt": "A matatu takes 4 hours for a journey when it travels at a steady 90 km/h.\n(a) How long will the same journey take at a steady 180 km/h?\nAnswer: 2\n(b) What steady speed is needed to complete the same journey in 3 hours? Type the number only.",
+        "prompt": "A matatu takes 4 hours for a journey when it travels at a steady 90 km/h.\n(b) What steady speed is needed to complete the same journey in 3 hours? Type the number only.",
+        "group": "RATIO-8.09/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A matatu takes 4 hours for a journey when it travels at a steady 90 km/h.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will the same journey take at a steady 180 km/h?",
+            "answer": "2"
+          }
+        ],
         "context": "matatu-on-a-long-journey",
         "answer": "120",
         "accepted": [
@@ -8700,6 +9120,10 @@
       {
         "id": "RATIO-8.09/f18-01.1",
         "prompt": "Imagine 16 builders can finish a house in 36 days. Every builder works at the same rate.\n(a) How long would 32 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f18-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 16 builders can finish a house in 36 days. Every builder works at the same rate.",
         "context": "builders-finishing-a-house",
         "answer": "18",
         "accepted": [
@@ -8750,7 +9174,17 @@
       },
       {
         "id": "RATIO-8.09/f18-01.2",
-        "prompt": "Imagine 16 builders can finish a house in 36 days. Every builder works at the same rate.\n(a) How long would 32 builders take to finish the same house?\nAnswer: 18\n(b) How long would 24 builders take to finish the same house? Type the number only.",
+        "prompt": "Imagine 16 builders can finish a house in 36 days. Every builder works at the same rate.\n(b) How long would 24 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f18-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 16 builders can finish a house in 36 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 32 builders take to finish the same house?",
+            "answer": "18"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "24",
         "accepted": [
@@ -8802,7 +9236,21 @@
       },
       {
         "id": "RATIO-8.09/f18-01.3",
-        "prompt": "Imagine 16 builders can finish a house in 36 days. Every builder works at the same rate.\n(a) How long would 32 builders take to finish the same house?\nAnswer: 18\n(b) How long would 24 builders take to finish the same house?\nAnswer: 24\n(c) The 16 builders work for 6 days, then the remaining work must be finished in 10 days. How many builders are needed for the remaining work? Type the number only.",
+        "prompt": "Imagine 16 builders can finish a house in 36 days. Every builder works at the same rate.\n(c) The 16 builders work for 6 days, then the remaining work must be finished in 10 days. How many builders are needed for the remaining work? Type the number only.",
+        "group": "RATIO-8.09/f18-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 16 builders can finish a house in 36 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 32 builders take to finish the same house?",
+            "answer": "18"
+          },
+          {
+            "prompt": "(b) How long would 24 builders take to finish the same house?",
+            "answer": "24"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "48",
         "accepted": [
@@ -8849,6 +9297,10 @@
       {
         "id": "RATIO-8.09/f19-01.1",
         "prompt": "Imagine 8 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.\n(a) How long will 16 pumps take to empty the same tank? Type the number only.",
+        "group": "RATIO-8.09/f19-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 8 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.",
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "8",
         "accepted": [
@@ -8899,7 +9351,17 @@
       },
       {
         "id": "RATIO-8.09/f19-01.2",
-        "prompt": "Imagine 8 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.\n(a) How long will 16 pumps take to empty the same tank?\nAnswer: 8\n(b) How many pumps are needed to empty the same tank in 8 hours? Type the number only.",
+        "prompt": "Imagine 8 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.\n(b) How many pumps are needed to empty the same tank in 8 hours? Type the number only.",
+        "group": "RATIO-8.09/f19-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 8 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 16 pumps take to empty the same tank?",
+            "answer": "8"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "16",
         "accepted": [
@@ -8951,7 +9413,21 @@
       },
       {
         "id": "RATIO-8.09/f19-01.3",
-        "prompt": "Imagine 8 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.\n(a) How long will 16 pumps take to empty the same tank?\nAnswer: 8\n(b) How many pumps are needed to empty the same tank in 8 hours?\nAnswer: 16\n(c) If 1 of the 8 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "prompt": "Imagine 8 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.\n(c) If 1 of the 8 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "group": "RATIO-8.09/f19-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 8 pumps empty a flooded tank in 16 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 16 pumps take to empty the same tank?",
+            "answer": "8"
+          },
+          {
+            "prompt": "(b) How many pumps are needed to empty the same tank in 8 hours?",
+            "answer": "16"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "128/7",
         "accepted": [
@@ -9004,6 +9480,10 @@
       {
         "id": "RATIO-8.09/f20-01.1",
         "prompt": "Imagine 12 builders can finish a house in 36 days. Every builder works at the same rate.\n(a) How long would 36 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f20-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 12 builders can finish a house in 36 days. Every builder works at the same rate.",
         "context": "builders-finishing-a-house",
         "answer": "12",
         "accepted": [
@@ -9054,7 +9534,17 @@
       },
       {
         "id": "RATIO-8.09/f20-01.2",
-        "prompt": "Imagine 12 builders can finish a house in 36 days. Every builder works at the same rate.\n(a) How long would 36 builders take to finish the same house?\nAnswer: 12\n(b) How long would 16 builders take to finish the same house? Type the number only.",
+        "prompt": "Imagine 12 builders can finish a house in 36 days. Every builder works at the same rate.\n(b) How long would 16 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f20-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 12 builders can finish a house in 36 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 36 builders take to finish the same house?",
+            "answer": "12"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "27",
         "accepted": [
@@ -9106,7 +9596,21 @@
       },
       {
         "id": "RATIO-8.09/f20-01.3",
-        "prompt": "Imagine 12 builders can finish a house in 36 days. Every builder works at the same rate.\n(a) How long would 36 builders take to finish the same house?\nAnswer: 12\n(b) How long would 16 builders take to finish the same house?\nAnswer: 27\n(c) The 12 builders work for 6 days, then the remaining work must be finished in 9 days. How many builders are needed for the remaining work? Type the number only.",
+        "prompt": "Imagine 12 builders can finish a house in 36 days. Every builder works at the same rate.\n(c) The 12 builders work for 6 days, then the remaining work must be finished in 9 days. How many builders are needed for the remaining work? Type the number only.",
+        "group": "RATIO-8.09/f20-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 12 builders can finish a house in 36 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 36 builders take to finish the same house?",
+            "answer": "12"
+          },
+          {
+            "prompt": "(b) How long would 16 builders take to finish the same house?",
+            "answer": "27"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "40",
         "accepted": [
@@ -9153,6 +9657,10 @@
       {
         "id": "RATIO-8.09/f21-01.1",
         "prompt": "Imagine 6 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(a) How long will 24 pumps take to empty the same tank? Type the number only.",
+        "group": "RATIO-8.09/f21-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 6 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.",
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "2",
         "accepted": [
@@ -9203,7 +9711,17 @@
       },
       {
         "id": "RATIO-8.09/f21-01.2",
-        "prompt": "Imagine 6 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(a) How long will 24 pumps take to empty the same tank?\nAnswer: 2\n(b) How many pumps are needed to empty the same tank in 4 hours? Type the number only.",
+        "prompt": "Imagine 6 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(b) How many pumps are needed to empty the same tank in 4 hours? Type the number only.",
+        "group": "RATIO-8.09/f21-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 6 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 24 pumps take to empty the same tank?",
+            "answer": "2"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "12",
         "accepted": [
@@ -9255,7 +9773,21 @@
       },
       {
         "id": "RATIO-8.09/f21-01.3",
-        "prompt": "Imagine 6 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(a) How long will 24 pumps take to empty the same tank?\nAnswer: 2\n(b) How many pumps are needed to empty the same tank in 4 hours?\nAnswer: 12\n(c) If 1 of the 6 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "prompt": "Imagine 6 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.\n(c) If 1 of the 6 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+        "group": "RATIO-8.09/f21-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 6 pumps empty a flooded tank in 8 hours. All the pumps work at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long will 24 pumps take to empty the same tank?",
+            "answer": "2"
+          },
+          {
+            "prompt": "(b) How many pumps are needed to empty the same tank in 4 hours?",
+            "answer": "12"
+          }
+        ],
         "context": "pumps-emptying-a-flooded-tank",
         "answer": "9.6",
         "accepted": [
@@ -9309,7 +9841,17 @@
       },
       {
         "id": "RATIO-8.09/f22-01.2",
-        "prompt": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.\n(a) How long would 20 builders take to finish the same house?\nAnswer: 18\n(b) How long would 15 builders take to finish the same house? Type the number only.",
+        "prompt": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.\n(b) How long would 15 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f22-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 20 builders take to finish the same house?",
+            "answer": "18"
+          }
+        ],
         "context": "builders-finishing-a-house",
         "answer": "24",
         "accepted": [
@@ -9351,6 +9893,127 @@
           },
           {
             "value": "41",
+            "mistakeId": "RATIO-8.09/m3",
+            "failingStep": "RATIO-8.09/s2",
+            "reveals": [
+              "RATIO-8.09"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "RATIO-8.09/f22-01.1",
+        "prompt": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.\n(a) How long would 20 builders take to finish the same house? Type the number only.",
+        "group": "RATIO-8.09/f22-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.",
+        "context": "builders-finishing-a-house",
+        "answer": "18",
+        "accepted": [
+          "18",
+          "18.0",
+          "+18",
+          "18.00"
+        ],
+        "form": null,
+        "whys": {
+          "RATIO-8.09/s1": "The builders go from 10 to 20, so the days go the other way: indirect.",
+          "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 10 × 36 = 360 builder-days.",
+          "RATIO-8.09/s3": "10 × 36 = 360, and 360 ÷ 20 = 18 days.",
+          "RATIO-8.09/s4": "Check: 20 is more builders than 10, so 18 days is fewer than 36."
+        },
+        "templateId": "RATIO-8.09/t-exam-builders",
+        "numbers": [
+          "10",
+          "36",
+          "20"
+        ],
+        "distractors": [
+          {
+            "value": "72",
+            "mistakeId": "RATIO-8.09/m1",
+            "failingStep": "RATIO-8.09/s1",
+            "reveals": [
+              "RATIO-8.08"
+            ]
+          },
+          {
+            "value": "360",
+            "mistakeId": "RATIO-8.09/m2",
+            "failingStep": "RATIO-8.09/s3",
+            "reveals": [
+              "RATIO-8.09"
+            ]
+          },
+          {
+            "value": "46",
+            "mistakeId": "RATIO-8.09/m3",
+            "failingStep": "RATIO-8.09/s2",
+            "reveals": [
+              "RATIO-8.09"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "RATIO-8.09/f22-01.3",
+        "prompt": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.\n(c) The 10 builders work for 5 days, then the remaining work must be finished in 10 days. How many builders are needed for the remaining work? Type the number only.",
+        "group": "RATIO-8.09/f22-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine 10 builders can finish a house in 36 days. Every builder works at the same rate.",
+        "earlier": [
+          {
+            "prompt": "(a) How long would 20 builders take to finish the same house?",
+            "answer": "18"
+          },
+          {
+            "prompt": "(b) How long would 15 builders take to finish the same house?",
+            "answer": "24"
+          }
+        ],
+        "context": "builders-finishing-a-house",
+        "answer": "31",
+        "accepted": [
+          "31",
+          "31.0",
+          "+31",
+          "31.00"
+        ],
+        "form": null,
+        "whys": {
+          "RATIO-8.09/s2": "10 × 36 = 360. Take off 10 × 5 = 50: 310 builder-days left.",
+          "RATIO-8.09/s3": "10 × 36 − 10 × 5 = 310 left, and 310 ÷ 10 = 31 builders.",
+          "RATIO-8.09/s4": "You checked that more builders than the original 10 are needed, because the rest of the job must be done in fewer days."
+        },
+        "templateId": "RATIO-8.09/t-exam-builders",
+        "numbers": [
+          "10",
+          "36",
+          "18",
+          "24",
+          "10",
+          "5",
+          "10"
+        ],
+        "distractors": [
+          {
+            "value": "36",
+            "mistakeId": "RATIO-8.09/m2",
+            "failingStep": "RATIO-8.09/s3",
+            "reveals": [
+              "RATIO-8.09"
+            ]
+          },
+          {
+            "value": "20",
             "mistakeId": "RATIO-8.09/m3",
             "failingStep": "RATIO-8.09/s2",
             "reveals": [

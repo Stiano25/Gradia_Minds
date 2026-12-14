@@ -6635,6 +6635,10 @@
       {
         "id": "INT-8.01/f1-01.1",
         "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 3 and goes down 7 floors.\n(a) Write the floor where the lift stops as an integer.",
+        "group": "INT-8.01/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 3 and goes down 7 floors.",
         "context": "basement-lift",
         "answer": "-4",
         "accepted": [
@@ -6685,7 +6689,17 @@
       },
       {
         "id": "INT-8.01/f1-01.2",
-        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 3 and goes down 7 floors.\n(a) Write the floor where the lift stops as an integer.\nAnswer: -4\n(b) John then goes up 10 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 3 and goes down 7 floors.\n(b) John then goes up 10 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 3 and goes down 7 floors.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the floor where the lift stops as an integer.",
+            "answer": "-4"
+          }
+        ],
         "context": "basement-lift",
         "answer": "6",
         "accepted": [
@@ -6737,6 +6751,10 @@
       {
         "id": "INT-8.01/f2-01.1",
         "prompt": "Ruth runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.\n(a) Write her money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Ruth runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.",
         "context": "kiosk",
         "answer": "-100",
         "accepted": [
@@ -6786,7 +6804,17 @@
       },
       {
         "id": "INT-8.01/f2-01.2",
-        "prompt": "Ruth runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.\n(a) Write her money position as an integer.\nAnswer: -100\n(b) The next day customers pay her KSh 150. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Ruth runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.\n(b) The next day customers pay her KSh 150. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Ruth runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.",
+        "earlier": [
+          {
+            "prompt": "(a) Write her money position as an integer.",
+            "answer": "-100"
+          }
+        ],
         "context": "kiosk",
         "answer": "50",
         "accepted": [
@@ -6837,6 +6865,10 @@
       {
         "id": "INT-8.01/f3-01.1",
         "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 1 °C. By midnight it has fallen by 6 degrees.\n(a) Write the midnight temperature as a positive or negative number. Leave out the units when you type.",
+        "group": "INT-8.01/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 1 °C. By midnight it has fallen by 6 degrees.",
         "context": "night-warming",
         "answer": "-5",
         "accepted": [
@@ -6887,7 +6919,17 @@
       },
       {
         "id": "INT-8.01/f3-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 1 °C. By midnight it has fallen by 6 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -5\n(b) By noon the next day it has warmed up by 2 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 1 °C. By midnight it has fallen by 6 degrees.\n(b) By noon the next day it has warmed up by 2 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "group": "INT-8.01/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 1 °C. By midnight it has fallen by 6 degrees.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the midnight temperature as a positive or negative number.",
+            "answer": "-5"
+          }
+        ],
         "context": "night-warming",
         "answer": "-3",
         "accepted": [
@@ -6941,6 +6983,10 @@
       {
         "id": "INT-8.01/f4-01.1",
         "prompt": "Sarah runs a kiosk. She has KSh 120 in the till and owes her supplier KSh 160.\n(a) Write her money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Sarah runs a kiosk. She has KSh 120 in the till and owes her supplier KSh 160.",
         "context": "kiosk",
         "answer": "-40",
         "accepted": [
@@ -6990,7 +7036,17 @@
       },
       {
         "id": "INT-8.01/f4-01.2",
-        "prompt": "Sarah runs a kiosk. She has KSh 120 in the till and owes her supplier KSh 160.\n(a) Write her money position as an integer.\nAnswer: -40\n(b) The next day customers pay her KSh 20. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Sarah runs a kiosk. She has KSh 120 in the till and owes her supplier KSh 160.\n(b) The next day customers pay her KSh 20. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Sarah runs a kiosk. She has KSh 120 in the till and owes her supplier KSh 160.",
+        "earlier": [
+          {
+            "prompt": "(a) Write her money position as an integer.",
+            "answer": "-40"
+          }
+        ],
         "context": "kiosk",
         "answer": "-20",
         "accepted": [
@@ -7043,6 +7099,10 @@
       {
         "id": "INT-8.01/f5-01.1",
         "prompt": "Sarah runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 150.\n(a) Write her money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Sarah runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 150.",
         "context": "kiosk",
         "answer": "-70",
         "accepted": [
@@ -7092,7 +7152,17 @@
       },
       {
         "id": "INT-8.01/f5-01.2",
-        "prompt": "Sarah runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 150.\n(a) Write her money position as an integer.\nAnswer: -70\n(b) The next day customers pay her KSh 140. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Sarah runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 150.\n(b) The next day customers pay her KSh 140. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Sarah runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 150.",
+        "earlier": [
+          {
+            "prompt": "(a) Write her money position as an integer.",
+            "answer": "-70"
+          }
+        ],
         "context": "kiosk",
         "answer": "70",
         "accepted": [
@@ -7143,6 +7213,10 @@
       {
         "id": "INT-8.01/f6-01.1",
         "prompt": "Grace runs a kiosk. She has KSh 60 in the till and owes her supplier KSh 100.\n(a) Write her money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Grace runs a kiosk. She has KSh 60 in the till and owes her supplier KSh 100.",
         "context": "kiosk",
         "answer": "-40",
         "accepted": [
@@ -7192,7 +7266,17 @@
       },
       {
         "id": "INT-8.01/f6-01.2",
-        "prompt": "Grace runs a kiosk. She has KSh 60 in the till and owes her supplier KSh 100.\n(a) Write her money position as an integer.\nAnswer: -40\n(b) The next day customers pay her KSh 70. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Grace runs a kiosk. She has KSh 60 in the till and owes her supplier KSh 100.\n(b) The next day customers pay her KSh 70. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Grace runs a kiosk. She has KSh 60 in the till and owes her supplier KSh 100.",
+        "earlier": [
+          {
+            "prompt": "(a) Write her money position as an integer.",
+            "answer": "-40"
+          }
+        ],
         "context": "kiosk",
         "answer": "30",
         "accepted": [
@@ -7243,6 +7327,10 @@
       {
         "id": "INT-8.01/f7-01.1",
         "prompt": "Ruth runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 140.\n(a) Write her money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Ruth runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 140.",
         "context": "kiosk",
         "answer": "-60",
         "accepted": [
@@ -7292,7 +7380,17 @@
       },
       {
         "id": "INT-8.01/f7-01.2",
-        "prompt": "Ruth runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 140.\n(a) Write her money position as an integer.\nAnswer: -60\n(b) The next day customers pay her KSh 110. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Ruth runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 140.\n(b) The next day customers pay her KSh 110. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Ruth runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 140.",
+        "earlier": [
+          {
+            "prompt": "(a) Write her money position as an integer.",
+            "answer": "-60"
+          }
+        ],
         "context": "kiosk",
         "answer": "50",
         "accepted": [
@@ -7343,6 +7441,10 @@
       {
         "id": "INT-8.01/f8-01.1",
         "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 2 °C. By midnight it has fallen by 11 degrees.\n(a) Write the midnight temperature as a positive or negative number. Leave out the units when you type.",
+        "group": "INT-8.01/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 2 °C. By midnight it has fallen by 11 degrees.",
         "context": "night-warming",
         "answer": "-9",
         "accepted": [
@@ -7393,7 +7495,17 @@
       },
       {
         "id": "INT-8.01/f8-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 2 °C. By midnight it has fallen by 11 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -9\n(b) By noon the next day it has warmed up by 2 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 2 °C. By midnight it has fallen by 11 degrees.\n(b) By noon the next day it has warmed up by 2 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "group": "INT-8.01/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 2 °C. By midnight it has fallen by 11 degrees.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the midnight temperature as a positive or negative number.",
+            "answer": "-9"
+          }
+        ],
         "context": "night-warming",
         "answer": "-7",
         "accepted": [
@@ -7447,6 +7559,10 @@
       {
         "id": "INT-8.01/f9-01.1",
         "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 10 degrees.\n(a) Write the midnight temperature as a positive or negative number. Leave out the units when you type.",
+        "group": "INT-8.01/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 10 degrees.",
         "context": "night-warming",
         "answer": "-4",
         "accepted": [
@@ -7497,7 +7613,17 @@
       },
       {
         "id": "INT-8.01/f9-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 10 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -4\n(b) By noon the next day it has warmed up by 2 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 10 degrees.\n(b) By noon the next day it has warmed up by 2 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "group": "INT-8.01/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 10 degrees.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the midnight temperature as a positive or negative number.",
+            "answer": "-4"
+          }
+        ],
         "context": "night-warming",
         "answer": "-2",
         "accepted": [
@@ -7551,6 +7677,10 @@
       {
         "id": "INT-8.01/f10-01.1",
         "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 3 °C. By midnight it has fallen by 9 degrees.\n(a) Write the midnight temperature as a positive or negative number. Leave out the units when you type.",
+        "group": "INT-8.01/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 3 °C. By midnight it has fallen by 9 degrees.",
         "context": "night-warming",
         "answer": "-6",
         "accepted": [
@@ -7601,7 +7731,17 @@
       },
       {
         "id": "INT-8.01/f10-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 3 °C. By midnight it has fallen by 9 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -6\n(b) By noon the next day it has warmed up by 11 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 3 °C. By midnight it has fallen by 9 degrees.\n(b) By noon the next day it has warmed up by 11 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "group": "INT-8.01/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 3 °C. By midnight it has fallen by 9 degrees.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the midnight temperature as a positive or negative number.",
+            "answer": "-6"
+          }
+        ],
         "context": "night-warming",
         "answer": "5",
         "accepted": [
@@ -7653,6 +7793,10 @@
       {
         "id": "INT-8.01/f11-01.1",
         "prompt": "Faith has KSh 90 and owes KSh 130. A money position is the money a person has minus the money they owe.\n(a) Write Faith's money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f11-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Faith has KSh 90 and owes KSh 130. A money position is the money a person has minus the money they owe.",
         "context": "debts",
         "answer": "-40",
         "accepted": [
@@ -7702,7 +7846,17 @@
       },
       {
         "id": "INT-8.01/f11-01.2",
-        "prompt": "Faith has KSh 90 and owes KSh 130. A money position is the money a person has minus the money they owe.\n(a) Write Faith's money position as an integer.\nAnswer: -40\n(b) Peter owes KSh 30 and has no money. Write his money position as an integer.",
+        "prompt": "Faith has KSh 90 and owes KSh 130. A money position is the money a person has minus the money they owe.\n(b) Peter owes KSh 30 and has no money. Write his money position as an integer.",
+        "group": "INT-8.01/f11-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Faith has KSh 90 and owes KSh 130. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Faith's money position as an integer.",
+            "answer": "-40"
+          }
+        ],
         "context": "debts",
         "answer": "-30",
         "accepted": [
@@ -7747,6 +7901,10 @@
       {
         "id": "INT-8.01/f12-01.1",
         "prompt": "Grace runs a kiosk. She has KSh 100 in the till and owes her supplier KSh 160.\n(a) Write her money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Grace runs a kiosk. She has KSh 100 in the till and owes her supplier KSh 160.",
         "context": "kiosk",
         "answer": "-60",
         "accepted": [
@@ -7796,7 +7954,17 @@
       },
       {
         "id": "INT-8.01/f12-01.2",
-        "prompt": "Grace runs a kiosk. She has KSh 100 in the till and owes her supplier KSh 160.\n(a) Write her money position as an integer.\nAnswer: -60\n(b) The next day customers pay her KSh 50. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Grace runs a kiosk. She has KSh 100 in the till and owes her supplier KSh 160.\n(b) The next day customers pay her KSh 50. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Grace runs a kiosk. She has KSh 100 in the till and owes her supplier KSh 160.",
+        "earlier": [
+          {
+            "prompt": "(a) Write her money position as an integer.",
+            "answer": "-60"
+          }
+        ],
         "context": "kiosk",
         "answer": "-10",
         "accepted": [
@@ -7849,6 +8017,10 @@
       {
         "id": "INT-8.01/f13-01.1",
         "prompt": "Ruth has KSh 40 and owes KSh 70. A money position is the money a person has minus the money they owe.\n(a) Write Ruth's money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f13-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Ruth has KSh 40 and owes KSh 70. A money position is the money a person has minus the money they owe.",
         "context": "debts",
         "answer": "-30",
         "accepted": [
@@ -7898,7 +8070,17 @@
       },
       {
         "id": "INT-8.01/f13-01.2",
-        "prompt": "Ruth has KSh 40 and owes KSh 70. A money position is the money a person has minus the money they owe.\n(a) Write Ruth's money position as an integer.\nAnswer: -30\n(b) Peter owes KSh 10 and has no money. Write his money position as an integer.",
+        "prompt": "Ruth has KSh 40 and owes KSh 70. A money position is the money a person has minus the money they owe.\n(b) Peter owes KSh 10 and has no money. Write his money position as an integer.",
+        "group": "INT-8.01/f13-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Ruth has KSh 40 and owes KSh 70. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Ruth's money position as an integer.",
+            "answer": "-30"
+          }
+        ],
         "context": "debts",
         "answer": "-10",
         "accepted": [
@@ -7943,6 +8125,10 @@
       {
         "id": "INT-8.01/f14-01.1",
         "prompt": "Ruth has KSh 50 and owes KSh 80. A money position is the money a person has minus the money they owe.\n(a) Write Ruth's money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f14-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Ruth has KSh 50 and owes KSh 80. A money position is the money a person has minus the money they owe.",
         "context": "debts",
         "answer": "-30",
         "accepted": [
@@ -7992,7 +8178,17 @@
       },
       {
         "id": "INT-8.01/f14-01.2",
-        "prompt": "Ruth has KSh 50 and owes KSh 80. A money position is the money a person has minus the money they owe.\n(a) Write Ruth's money position as an integer.\nAnswer: -30\n(b) John owes KSh 20 and has no money. Write his money position as an integer.",
+        "prompt": "Ruth has KSh 50 and owes KSh 80. A money position is the money a person has minus the money they owe.\n(b) John owes KSh 20 and has no money. Write his money position as an integer.",
+        "group": "INT-8.01/f14-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Ruth has KSh 50 and owes KSh 80. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Ruth's money position as an integer.",
+            "answer": "-30"
+          }
+        ],
         "context": "debts",
         "answer": "-20",
         "accepted": [
@@ -8037,6 +8233,10 @@
       {
         "id": "INT-8.01/f15-01.1",
         "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 6 and goes down 11 floors.\n(a) Write the floor where the lift stops as an integer.",
+        "group": "INT-8.01/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 6 and goes down 11 floors.",
         "context": "basement-lift",
         "answer": "-5",
         "accepted": [
@@ -8087,7 +8287,17 @@
       },
       {
         "id": "INT-8.01/f15-01.2",
-        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 6 and goes down 11 floors.\n(a) Write the floor where the lift stops as an integer.\nAnswer: -5\n(b) Daniel then goes up 10 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 6 and goes down 11 floors.\n(b) Daniel then goes up 10 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 6 and goes down 11 floors.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the floor where the lift stops as an integer.",
+            "answer": "-5"
+          }
+        ],
         "context": "basement-lift",
         "answer": "5",
         "accepted": [
@@ -8138,7 +8348,17 @@
       },
       {
         "id": "INT-8.01/f16-01.2",
-        "prompt": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.\n(a) Write her money position as an integer.\nAnswer: -100\n(b) The next day customers pay her KSh 50. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.\n(b) The next day customers pay her KSh 50. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.",
+        "earlier": [
+          {
+            "prompt": "(a) Write her money position as an integer.",
+            "answer": "-100"
+          }
+        ],
         "context": "kiosk",
         "answer": "-50",
         "accepted": [
@@ -8191,6 +8411,10 @@
       {
         "id": "INT-8.01/f17-01.1",
         "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 4 and goes down 8 floors.\n(a) Write the floor where the lift stops as an integer.",
+        "group": "INT-8.01/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 4 and goes down 8 floors.",
         "context": "basement-lift",
         "answer": "-4",
         "accepted": [
@@ -8241,7 +8465,17 @@
       },
       {
         "id": "INT-8.01/f17-01.2",
-        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 4 and goes down 8 floors.\n(a) Write the floor where the lift stops as an integer.\nAnswer: -4\n(b) John then goes up 5 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 4 and goes down 8 floors.\n(b) John then goes up 5 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The ground floor of a building is 0. Floors below it have a minus sign. John's lift starts on floor 4 and goes down 8 floors.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the floor where the lift stops as an integer.",
+            "answer": "-4"
+          }
+        ],
         "context": "basement-lift",
         "answer": "1",
         "accepted": [
@@ -8293,6 +8527,10 @@
       {
         "id": "INT-8.01/f18-01.1",
         "prompt": "Grace has KSh 100 and owes KSh 150. A money position is the money a person has minus the money they owe.\n(a) Write Grace's money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f18-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Grace has KSh 100 and owes KSh 150. A money position is the money a person has minus the money they owe.",
         "context": "debts",
         "answer": "-50",
         "accepted": [
@@ -8342,7 +8580,17 @@
       },
       {
         "id": "INT-8.01/f18-01.2",
-        "prompt": "Grace has KSh 100 and owes KSh 150. A money position is the money a person has minus the money they owe.\n(a) Write Grace's money position as an integer.\nAnswer: -50\n(b) Peter owes KSh 20 and has no money. Write his money position as an integer.",
+        "prompt": "Grace has KSh 100 and owes KSh 150. A money position is the money a person has minus the money they owe.\n(b) Peter owes KSh 20 and has no money. Write his money position as an integer.",
+        "group": "INT-8.01/f18-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Grace has KSh 100 and owes KSh 150. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Grace's money position as an integer.",
+            "answer": "-50"
+          }
+        ],
         "context": "debts",
         "answer": "-20",
         "accepted": [
@@ -8387,6 +8635,10 @@
       {
         "id": "INT-8.01/f19-01.1",
         "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 14 degrees.\n(a) Write the midnight temperature as a positive or negative number. Leave out the units when you type.",
+        "group": "INT-8.01/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 14 degrees.",
         "context": "night-warming",
         "answer": "-8",
         "accepted": [
@@ -8437,7 +8689,17 @@
       },
       {
         "id": "INT-8.01/f19-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 14 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -8\n(b) By noon the next day it has warmed up by 12 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 14 degrees.\n(b) By noon the next day it has warmed up by 12 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "group": "INT-8.01/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 14 degrees.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the midnight temperature as a positive or negative number.",
+            "answer": "-8"
+          }
+        ],
         "context": "night-warming",
         "answer": "4",
         "accepted": [
@@ -8489,6 +8751,10 @@
       {
         "id": "INT-8.01/f20-01.1",
         "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 3 and goes down 9 floors.\n(a) Write the floor where the lift stops as an integer.",
+        "group": "INT-8.01/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 3 and goes down 9 floors.",
         "context": "basement-lift",
         "answer": "-6",
         "accepted": [
@@ -8539,7 +8805,17 @@
       },
       {
         "id": "INT-8.01/f20-01.2",
-        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 3 and goes down 9 floors.\n(a) Write the floor where the lift stops as an integer.\nAnswer: -6\n(b) Daniel then goes up 5 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 3 and goes down 9 floors.\n(b) Daniel then goes up 5 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 3 and goes down 9 floors.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the floor where the lift stops as an integer.",
+            "answer": "-6"
+          }
+        ],
         "context": "basement-lift",
         "answer": "-1",
         "accepted": [
@@ -8593,6 +8869,10 @@
       {
         "id": "INT-8.01/f21-01.1",
         "prompt": "Sarah has KSh 30 and owes KSh 80. A money position is the money a person has minus the money they owe.\n(a) Write Sarah's money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f21-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Sarah has KSh 30 and owes KSh 80. A money position is the money a person has minus the money they owe.",
         "context": "debts",
         "answer": "-50",
         "accepted": [
@@ -8642,7 +8922,17 @@
       },
       {
         "id": "INT-8.01/f21-01.2",
-        "prompt": "Sarah has KSh 30 and owes KSh 80. A money position is the money a person has minus the money they owe.\n(a) Write Sarah's money position as an integer.\nAnswer: -50\n(b) James owes KSh 30 and has no money. Write his money position as an integer.",
+        "prompt": "Sarah has KSh 30 and owes KSh 80. A money position is the money a person has minus the money they owe.\n(b) James owes KSh 30 and has no money. Write his money position as an integer.",
+        "group": "INT-8.01/f21-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Sarah has KSh 30 and owes KSh 80. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Sarah's money position as an integer.",
+            "answer": "-50"
+          }
+        ],
         "context": "debts",
         "answer": "-30",
         "accepted": [
@@ -8687,6 +8977,10 @@
       {
         "id": "INT-8.01/f22-01.1",
         "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 11 degrees.\n(a) Write the midnight temperature as a positive or negative number. Leave out the units when you type.",
+        "group": "INT-8.01/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 11 degrees.",
         "context": "night-warming",
         "answer": "-5",
         "accepted": [
@@ -8737,7 +9031,17 @@
       },
       {
         "id": "INT-8.01/f22-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 11 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -5\n(b) By noon the next day it has warmed up by 9 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 11 degrees.\n(b) By noon the next day it has warmed up by 9 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "group": "INT-8.01/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 6 °C. By midnight it has fallen by 11 degrees.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the midnight temperature as a positive or negative number.",
+            "answer": "-5"
+          }
+        ],
         "context": "night-warming",
         "answer": "4",
         "accepted": [
@@ -8789,6 +9093,10 @@
       {
         "id": "INT-8.01/f23-01.1",
         "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 4 °C. By midnight it has fallen by 11 degrees.\n(a) Write the midnight temperature as a positive or negative number. Leave out the units when you type.",
+        "group": "INT-8.01/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 4 °C. By midnight it has fallen by 11 degrees.",
         "context": "night-warming",
         "answer": "-7",
         "accepted": [
@@ -8839,7 +9147,17 @@
       },
       {
         "id": "INT-8.01/f23-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 4 °C. By midnight it has fallen by 11 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -7\n(b) By noon the next day it has warmed up by 5 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 4 °C. By midnight it has fallen by 11 degrees.\n(b) By noon the next day it has warmed up by 5 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "group": "INT-8.01/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 4 °C. By midnight it has fallen by 11 degrees.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the midnight temperature as a positive or negative number.",
+            "answer": "-7"
+          }
+        ],
         "context": "night-warming",
         "answer": "-2",
         "accepted": [
@@ -8893,6 +9211,10 @@
       {
         "id": "INT-8.01/f24-01.1",
         "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 5 °C. By midnight it has fallen by 13 degrees.\n(a) Write the midnight temperature as a positive or negative number. Leave out the units when you type.",
+        "group": "INT-8.01/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 5 °C. By midnight it has fallen by 13 degrees.",
         "context": "night-warming",
         "answer": "-8",
         "accepted": [
@@ -8943,7 +9265,17 @@
       },
       {
         "id": "INT-8.01/f24-01.2",
-        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 5 °C. By midnight it has fallen by 13 degrees.\n(a) Write the midnight temperature as a positive or negative number.\nAnswer: -8\n(b) By noon the next day it has warmed up by 12 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "prompt": "Imagine the temperature in Nyahururu at 6 p.m. is 5 °C. By midnight it has fallen by 13 degrees.\n(b) By noon the next day it has warmed up by 12 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+        "group": "INT-8.01/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 5 °C. By midnight it has fallen by 13 degrees.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the midnight temperature as a positive or negative number.",
+            "answer": "-8"
+          }
+        ],
         "context": "night-warming",
         "answer": "4",
         "accepted": [
@@ -8995,6 +9327,10 @@
       {
         "id": "INT-8.01/f25-01.1",
         "prompt": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 180.\n(a) Write her money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 180.",
         "context": "kiosk",
         "answer": "-70",
         "accepted": [
@@ -9044,7 +9380,17 @@
       },
       {
         "id": "INT-8.01/f25-01.2",
-        "prompt": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 180.\n(a) Write her money position as an integer.\nAnswer: -70\n(b) The next day customers pay her KSh 120. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 180.\n(b) The next day customers pay her KSh 120. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 180.",
+        "earlier": [
+          {
+            "prompt": "(a) Write her money position as an integer.",
+            "answer": "-70"
+          }
+        ],
         "context": "kiosk",
         "answer": "50",
         "accepted": [
@@ -9095,6 +9441,10 @@
       {
         "id": "INT-8.01/f26-01.1",
         "prompt": "Sarah has KSh 120 and owes KSh 160. A money position is the money a person has minus the money they owe.\n(a) Write Sarah's money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f26-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Sarah has KSh 120 and owes KSh 160. A money position is the money a person has minus the money they owe.",
         "context": "debts",
         "answer": "-40",
         "accepted": [
@@ -9144,7 +9494,17 @@
       },
       {
         "id": "INT-8.01/f26-01.2",
-        "prompt": "Sarah has KSh 120 and owes KSh 160. A money position is the money a person has minus the money they owe.\n(a) Write Sarah's money position as an integer.\nAnswer: -40\n(b) James owes KSh 10 and has no money. Write his money position as an integer.",
+        "prompt": "Sarah has KSh 120 and owes KSh 160. A money position is the money a person has minus the money they owe.\n(b) James owes KSh 10 and has no money. Write his money position as an integer.",
+        "group": "INT-8.01/f26-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Sarah has KSh 120 and owes KSh 160. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Sarah's money position as an integer.",
+            "answer": "-40"
+          }
+        ],
         "context": "debts",
         "answer": "-10",
         "accepted": [
@@ -9189,6 +9549,10 @@
       {
         "id": "INT-8.01/f27-01.1",
         "prompt": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 160.\n(a) Write her money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 160.",
         "context": "kiosk",
         "answer": "-80",
         "accepted": [
@@ -9238,7 +9602,17 @@
       },
       {
         "id": "INT-8.01/f27-01.2",
-        "prompt": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 160.\n(a) Write her money position as an integer.\nAnswer: -80\n(b) The next day customers pay her KSh 220. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 160.\n(b) The next day customers pay her KSh 220. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 160.",
+        "earlier": [
+          {
+            "prompt": "(a) Write her money position as an integer.",
+            "answer": "-80"
+          }
+        ],
         "context": "kiosk",
         "answer": "140",
         "accepted": [
@@ -9289,6 +9663,10 @@
       {
         "id": "INT-8.01/f28-01.1",
         "prompt": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 120.\n(a) Write her money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f28-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 120.",
         "context": "kiosk",
         "answer": "-40",
         "accepted": [
@@ -9338,7 +9716,17 @@
       },
       {
         "id": "INT-8.01/f28-01.2",
-        "prompt": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 120.\n(a) Write her money position as an integer.\nAnswer: -40\n(b) The next day customers pay her KSh 120. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 120.\n(b) The next day customers pay her KSh 120. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f28-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Esther runs a kiosk. She has KSh 80 in the till and owes her supplier KSh 120.",
+        "earlier": [
+          {
+            "prompt": "(a) Write her money position as an integer.",
+            "answer": "-40"
+          }
+        ],
         "context": "kiosk",
         "answer": "80",
         "accepted": [
@@ -9389,6 +9777,10 @@
       {
         "id": "INT-8.01/f29-01.1",
         "prompt": "Faith has KSh 70 and owes KSh 110. A money position is the money a person has minus the money they owe.\n(a) Write Faith's money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f29-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Faith has KSh 70 and owes KSh 110. A money position is the money a person has minus the money they owe.",
         "context": "debts",
         "answer": "-40",
         "accepted": [
@@ -9438,7 +9830,17 @@
       },
       {
         "id": "INT-8.01/f29-01.2",
-        "prompt": "Faith has KSh 70 and owes KSh 110. A money position is the money a person has minus the money they owe.\n(a) Write Faith's money position as an integer.\nAnswer: -40\n(b) Daniel owes KSh 20 and has no money. Write his money position as an integer.",
+        "prompt": "Faith has KSh 70 and owes KSh 110. A money position is the money a person has minus the money they owe.\n(b) Daniel owes KSh 20 and has no money. Write his money position as an integer.",
+        "group": "INT-8.01/f29-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Faith has KSh 70 and owes KSh 110. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Faith's money position as an integer.",
+            "answer": "-40"
+          }
+        ],
         "context": "debts",
         "answer": "-20",
         "accepted": [
@@ -9483,6 +9885,10 @@
       {
         "id": "INT-8.01/f30-01.1",
         "prompt": "Ruth runs a kiosk. She has KSh 70 in the till and owes her supplier KSh 140.\n(a) Write her money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f30-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Ruth runs a kiosk. She has KSh 70 in the till and owes her supplier KSh 140.",
         "context": "kiosk",
         "answer": "-70",
         "accepted": [
@@ -9532,7 +9938,17 @@
       },
       {
         "id": "INT-8.01/f30-01.2",
-        "prompt": "Ruth runs a kiosk. She has KSh 70 in the till and owes her supplier KSh 140.\n(a) Write her money position as an integer.\nAnswer: -70\n(b) The next day customers pay her KSh 80. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "prompt": "Ruth runs a kiosk. She has KSh 70 in the till and owes her supplier KSh 140.\n(b) The next day customers pay her KSh 80. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f30-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Ruth runs a kiosk. She has KSh 70 in the till and owes her supplier KSh 140.",
+        "earlier": [
+          {
+            "prompt": "(a) Write her money position as an integer.",
+            "answer": "-70"
+          }
+        ],
         "context": "kiosk",
         "answer": "10",
         "accepted": [
@@ -9583,6 +9999,10 @@
       {
         "id": "INT-8.01/f31-01.1",
         "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 4 and goes down 9 floors.\n(a) Write the floor where the lift stops as an integer.",
+        "group": "INT-8.01/f31-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 4 and goes down 9 floors.",
         "context": "basement-lift",
         "answer": "-5",
         "accepted": [
@@ -9627,6 +10047,575 @@
             "failingStep": "INT-8.01/s2",
             "reveals": [
               "ROOT-whole-number-line-and-subtraction"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "INT-8.01/f11-01.3",
+        "prompt": "Faith has KSh 90 and owes KSh 130. A money position is the money a person has minus the money they owe.\n(c) By how many shillings is Faith's position lower than Peter's? Use your answers to (a) and (b).",
+        "group": "INT-8.01/f11-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Faith has KSh 90 and owes KSh 130. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Faith's money position as an integer.",
+            "answer": "-40"
+          },
+          {
+            "prompt": "(b) Peter owes KSh 30 and has no money. Write his money position as an integer.",
+            "answer": "-30"
+          }
+        ],
+        "context": "debts",
+        "answer": "10",
+        "accepted": [
+          "10",
+          "10.0",
+          "+10",
+          "10.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.01/s2": "You found the gap between the two positions: 40 − 30 = 10.",
+          "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
+        },
+        "templateId": "INT-8.01/t-exam-debts",
+        "numbers": [
+          "90",
+          "130",
+          "40",
+          "30"
+        ],
+        "distractors": [
+          {
+            "value": "70",
+            "mistakeId": "INT-8.01/m2",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "-70",
+            "mistakeId": "INT-8.01/m3",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "40",
+            "mistakeId": "INT-8.01/m4",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "INT-8.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.01/f13-01.3",
+        "prompt": "Ruth has KSh 40 and owes KSh 70. A money position is the money a person has minus the money they owe.\n(c) By how many shillings is Ruth's position lower than Peter's? Use your answers to (a) and (b).",
+        "group": "INT-8.01/f13-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Ruth has KSh 40 and owes KSh 70. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Ruth's money position as an integer.",
+            "answer": "-30"
+          },
+          {
+            "prompt": "(b) Peter owes KSh 10 and has no money. Write his money position as an integer.",
+            "answer": "-10"
+          }
+        ],
+        "context": "debts",
+        "answer": "20",
+        "accepted": [
+          "20",
+          "20.0",
+          "+20",
+          "20.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.01/s2": "You found the gap between the two positions: 30 − 10 = 20.",
+          "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
+        },
+        "templateId": "INT-8.01/t-exam-debts",
+        "numbers": [
+          "40",
+          "70",
+          "30",
+          "10"
+        ],
+        "distractors": [
+          {
+            "value": "40",
+            "mistakeId": "INT-8.01/m2",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "-40",
+            "mistakeId": "INT-8.01/m3",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "30",
+            "mistakeId": "INT-8.01/m4",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "INT-8.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.01/f14-01.3",
+        "prompt": "Ruth has KSh 50 and owes KSh 80. A money position is the money a person has minus the money they owe.\n(c) By how many shillings is Ruth's position lower than John's? Use your answers to (a) and (b).",
+        "group": "INT-8.01/f14-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Ruth has KSh 50 and owes KSh 80. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Ruth's money position as an integer.",
+            "answer": "-30"
+          },
+          {
+            "prompt": "(b) John owes KSh 20 and has no money. Write his money position as an integer.",
+            "answer": "-20"
+          }
+        ],
+        "context": "debts",
+        "answer": "10",
+        "accepted": [
+          "10",
+          "10.0",
+          "+10",
+          "10.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.01/s2": "You found the gap between the two positions: 30 − 20 = 10.",
+          "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
+        },
+        "templateId": "INT-8.01/t-exam-debts",
+        "numbers": [
+          "50",
+          "80",
+          "30",
+          "20"
+        ],
+        "distractors": [
+          {
+            "value": "50",
+            "mistakeId": "INT-8.01/m2",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "-50",
+            "mistakeId": "INT-8.01/m3",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "30",
+            "mistakeId": "INT-8.01/m4",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "INT-8.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.01/f16-01.1",
+        "prompt": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.\n(a) Write her money position as an integer. Leave out the units when you type.",
+        "group": "INT-8.01/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Sarah runs a kiosk. She has KSh 110 in the till and owes her supplier KSh 210.",
+        "context": "kiosk",
+        "answer": "-100",
+        "accepted": [
+          "-100",
+          "−100",
+          "-100.0",
+          "−100.0",
+          "-100.00",
+          "−100.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.01/s2": "You took the smaller amount from the bigger: 210 − 110 = 100.",
+          "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −100."
+        },
+        "templateId": "INT-8.01/t-exam-kiosk",
+        "numbers": [
+          "110",
+          "210"
+        ],
+        "distractors": [
+          {
+            "value": "100",
+            "mistakeId": "INT-8.01/m1",
+            "failingStep": "INT-8.01/s3",
+            "reveals": [
+              "INT-8.01"
+            ]
+          },
+          {
+            "value": "320",
+            "mistakeId": "INT-8.01/m2",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "-210",
+            "mistakeId": "INT-8.01/m4",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "INT-8.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.01/f18-01.3",
+        "prompt": "Grace has KSh 100 and owes KSh 150. A money position is the money a person has minus the money they owe.\n(c) By how many shillings is Grace's position lower than Peter's? Use your answers to (a) and (b).",
+        "group": "INT-8.01/f18-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Grace has KSh 100 and owes KSh 150. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Grace's money position as an integer.",
+            "answer": "-50"
+          },
+          {
+            "prompt": "(b) Peter owes KSh 20 and has no money. Write his money position as an integer.",
+            "answer": "-20"
+          }
+        ],
+        "context": "debts",
+        "answer": "30",
+        "accepted": [
+          "30",
+          "30.0",
+          "+30",
+          "30.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.01/s2": "You found the gap between the two positions: 50 − 20 = 30.",
+          "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
+        },
+        "templateId": "INT-8.01/t-exam-debts",
+        "numbers": [
+          "100",
+          "150",
+          "50",
+          "20"
+        ],
+        "distractors": [
+          {
+            "value": "70",
+            "mistakeId": "INT-8.01/m2",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "-70",
+            "mistakeId": "INT-8.01/m3",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "50",
+            "mistakeId": "INT-8.01/m4",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "INT-8.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.01/f21-01.3",
+        "prompt": "Sarah has KSh 30 and owes KSh 80. A money position is the money a person has minus the money they owe.\n(c) By how many shillings is Sarah's position lower than James's? Use your answers to (a) and (b).",
+        "group": "INT-8.01/f21-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Sarah has KSh 30 and owes KSh 80. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Sarah's money position as an integer.",
+            "answer": "-50"
+          },
+          {
+            "prompt": "(b) James owes KSh 30 and has no money. Write his money position as an integer.",
+            "answer": "-30"
+          }
+        ],
+        "context": "debts",
+        "answer": "20",
+        "accepted": [
+          "20",
+          "20.0",
+          "+20",
+          "20.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.01/s2": "You found the gap between the two positions: 50 − 30 = 20.",
+          "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
+        },
+        "templateId": "INT-8.01/t-exam-debts",
+        "numbers": [
+          "30",
+          "80",
+          "50",
+          "30"
+        ],
+        "distractors": [
+          {
+            "value": "80",
+            "mistakeId": "INT-8.01/m2",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "-80",
+            "mistakeId": "INT-8.01/m3",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "50",
+            "mistakeId": "INT-8.01/m4",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "INT-8.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.01/f26-01.3",
+        "prompt": "Sarah has KSh 120 and owes KSh 160. A money position is the money a person has minus the money they owe.\n(c) By how many shillings is Sarah's position lower than James's? Use your answers to (a) and (b).",
+        "group": "INT-8.01/f26-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Sarah has KSh 120 and owes KSh 160. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Sarah's money position as an integer.",
+            "answer": "-40"
+          },
+          {
+            "prompt": "(b) James owes KSh 10 and has no money. Write his money position as an integer.",
+            "answer": "-10"
+          }
+        ],
+        "context": "debts",
+        "answer": "30",
+        "accepted": [
+          "30",
+          "30.0",
+          "+30",
+          "30.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.01/s2": "You found the gap between the two positions: 40 − 10 = 30.",
+          "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
+        },
+        "templateId": "INT-8.01/t-exam-debts",
+        "numbers": [
+          "120",
+          "160",
+          "40",
+          "10"
+        ],
+        "distractors": [
+          {
+            "value": "50",
+            "mistakeId": "INT-8.01/m2",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "-50",
+            "mistakeId": "INT-8.01/m3",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "40",
+            "mistakeId": "INT-8.01/m4",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "INT-8.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.01/f29-01.3",
+        "prompt": "Faith has KSh 70 and owes KSh 110. A money position is the money a person has minus the money they owe.\n(c) By how many shillings is Faith's position lower than Daniel's? Use your answers to (a) and (b).",
+        "group": "INT-8.01/f29-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Faith has KSh 70 and owes KSh 110. A money position is the money a person has minus the money they owe.",
+        "earlier": [
+          {
+            "prompt": "(a) Write Faith's money position as an integer.",
+            "answer": "-40"
+          },
+          {
+            "prompt": "(b) Daniel owes KSh 20 and has no money. Write his money position as an integer.",
+            "answer": "-20"
+          }
+        ],
+        "context": "debts",
+        "answer": "20",
+        "accepted": [
+          "20",
+          "20.0",
+          "+20",
+          "20.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.01/s2": "You found the gap between the two positions: 40 − 20 = 20.",
+          "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
+        },
+        "templateId": "INT-8.01/t-exam-debts",
+        "numbers": [
+          "70",
+          "110",
+          "40",
+          "20"
+        ],
+        "distractors": [
+          {
+            "value": "60",
+            "mistakeId": "INT-8.01/m2",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "-60",
+            "mistakeId": "INT-8.01/m3",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "40",
+            "mistakeId": "INT-8.01/m4",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "INT-8.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.01/f31-01.2",
+        "prompt": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 4 and goes down 9 floors.\n(b) Daniel then goes up 6 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+        "group": "INT-8.01/f31-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The ground floor of a building is 0. Floors below it have a minus sign. Daniel's lift starts on floor 4 and goes down 9 floors.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the floor where the lift stops as an integer.",
+            "answer": "-5"
+          }
+        ],
+        "context": "basement-lift",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.01/s2": "You took the smaller amount from the bigger: 6 − 5 = 1.",
+          "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 1."
+        },
+        "templateId": "INT-8.01/t-exam-basement",
+        "numbers": [
+          "0",
+          "4",
+          "9",
+          "5",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "11",
+            "mistakeId": "INT-8.01/m2",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "-11",
+            "mistakeId": "INT-8.01/m3",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "ROOT-whole-number-line-and-subtraction"
+            ]
+          },
+          {
+            "value": "-5",
+            "mistakeId": "INT-8.01/m4",
+            "failingStep": "INT-8.01/s2",
+            "reveals": [
+              "INT-8.01"
             ]
           }
         ]

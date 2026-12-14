@@ -7028,6 +7028,10 @@
       {
         "id": "WHL-7.03/f1-01.1",
         "prompt": "The number is 24,677,194.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 24,677,194.",
         "context": null,
         "answer": "24700000",
         "accepted": [
@@ -7082,7 +7086,17 @@
       },
       {
         "id": "WHL-7.03/f1-01.2",
-        "prompt": "The number is 24,677,194.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 24700000\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "prompt": "The number is 24,677,194.\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "group": "WHL-7.03/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 24,677,194.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "24700000"
+          }
+        ],
         "context": null,
         "answer": "25700000",
         "accepted": [
@@ -7136,6 +7150,10 @@
       {
         "id": "WHL-7.03/f2-01.1",
         "prompt": "Imagine 3,899,212 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine 3,899,212 people came to a national match.",
         "context": "match",
         "answer": "3900000",
         "accepted": [
@@ -7190,7 +7208,17 @@
       },
       {
         "id": "WHL-7.03/f2-01.2",
-        "prompt": "Imagine 3,899,212 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 3900000\n(b) Hence estimate how many groups of 50 people there are.",
+        "prompt": "Imagine 3,899,212 people came to a national match.\n(b) Hence estimate how many groups of 50 people there are.",
+        "group": "WHL-7.03/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine 3,899,212 people came to a national match.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "3900000"
+          }
+        ],
         "context": "match",
         "answer": "78000",
         "accepted": [
@@ -7234,6 +7262,10 @@
       {
         "id": "WHL-7.03/f3-01.1",
         "prompt": "Imagine a county has 5,483,297 people.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county has 5,483,297 people.",
         "context": "county",
         "answer": "5500000",
         "accepted": [
@@ -7288,7 +7320,17 @@
       },
       {
         "id": "WHL-7.03/f3-01.2",
-        "prompt": "Imagine a county has 5,483,297 people.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 5500000\n(b) Hence find how much the rounded number is above the real number.",
+        "prompt": "Imagine a county has 5,483,297 people.\n(b) Hence find how much the rounded number is above the real number.",
+        "group": "WHL-7.03/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county has 5,483,297 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "5500000"
+          }
+        ],
         "context": "county",
         "answer": "16703",
         "accepted": [
@@ -7339,6 +7381,10 @@
       {
         "id": "WHL-7.03/f4-01.1",
         "prompt": "Imagine a county has 1,483,874 people.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county has 1,483,874 people.",
         "context": "county",
         "answer": "1500000",
         "accepted": [
@@ -7393,7 +7439,17 @@
       },
       {
         "id": "WHL-7.03/f4-01.2",
-        "prompt": "Imagine a county has 1,483,874 people.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 1500000\n(b) Hence find how much the rounded number is above the real number.",
+        "prompt": "Imagine a county has 1,483,874 people.\n(b) Hence find how much the rounded number is above the real number.",
+        "group": "WHL-7.03/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county has 1,483,874 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "1500000"
+          }
+        ],
         "context": "county",
         "answer": "16126",
         "accepted": [
@@ -7444,6 +7500,10 @@
       {
         "id": "WHL-7.03/f5-01.1",
         "prompt": "The number is 50,578,008.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 50,578,008.",
         "context": null,
         "answer": "50600000",
         "accepted": [
@@ -7498,7 +7558,17 @@
       },
       {
         "id": "WHL-7.03/f5-01.2",
-        "prompt": "The number is 50,578,008.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 50600000\n(b) Hence round your answer to (a) to the nearest million.",
+        "prompt": "The number is 50,578,008.\n(b) Hence round your answer to (a) to the nearest million.",
+        "group": "WHL-7.03/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 50,578,008.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "50600000"
+          }
+        ],
         "context": null,
         "answer": "51000000",
         "accepted": [
@@ -7541,6 +7611,10 @@
       {
         "id": "WHL-7.03/f6-01.1",
         "prompt": "The number is 57,165,521.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 57,165,521.",
         "context": null,
         "answer": "57200000",
         "accepted": [
@@ -7595,7 +7669,17 @@
       },
       {
         "id": "WHL-7.03/f6-01.2",
-        "prompt": "The number is 57,165,521.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 57200000\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "prompt": "The number is 57,165,521.\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "group": "WHL-7.03/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 57,165,521.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "57200000"
+          }
+        ],
         "context": null,
         "answer": "58200000",
         "accepted": [
@@ -7649,6 +7733,10 @@
       {
         "id": "WHL-7.03/f7-01.1",
         "prompt": "The number is 84,889,301.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 84,889,301.",
         "context": null,
         "answer": "84900000",
         "accepted": [
@@ -7703,7 +7791,17 @@
       },
       {
         "id": "WHL-7.03/f7-01.2",
-        "prompt": "The number is 84,889,301.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 84900000\n(b) Hence round your answer to (a) to the nearest million.",
+        "prompt": "The number is 84,889,301.\n(b) Hence round your answer to (a) to the nearest million.",
+        "group": "WHL-7.03/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 84,889,301.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "84900000"
+          }
+        ],
         "context": null,
         "answer": "85000000",
         "accepted": [
@@ -7746,6 +7844,10 @@
       {
         "id": "WHL-7.03/f8-01.1",
         "prompt": "The number is 72,585,760.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 72,585,760.",
         "context": null,
         "answer": "72600000",
         "accepted": [
@@ -7800,7 +7902,17 @@
       },
       {
         "id": "WHL-7.03/f8-01.2",
-        "prompt": "The number is 72,585,760.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 72600000\n(b) Hence round your answer to (a) to the nearest million.",
+        "prompt": "The number is 72,585,760.\n(b) Hence round your answer to (a) to the nearest million.",
+        "group": "WHL-7.03/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 72,585,760.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "72600000"
+          }
+        ],
         "context": null,
         "answer": "73000000",
         "accepted": [
@@ -7843,6 +7955,10 @@
       {
         "id": "WHL-7.03/f9-01.1",
         "prompt": "Imagine a county has 53,491,806 people.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county has 53,491,806 people.",
         "context": "county",
         "answer": "53500000",
         "accepted": [
@@ -7897,7 +8013,17 @@
       },
       {
         "id": "WHL-7.03/f9-01.2",
-        "prompt": "Imagine a county has 53,491,806 people.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 53500000\n(b) Hence find how much the rounded number is above the real number.",
+        "prompt": "Imagine a county has 53,491,806 people.\n(b) Hence find how much the rounded number is above the real number.",
+        "group": "WHL-7.03/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county has 53,491,806 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "53500000"
+          }
+        ],
         "context": "county",
         "answer": "8194",
         "accepted": [
@@ -7948,6 +8074,10 @@
       {
         "id": "WHL-7.03/f10-01.1",
         "prompt": "The number is 20,767,157.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 20,767,157.",
         "context": null,
         "answer": "20800000",
         "accepted": [
@@ -8002,7 +8132,17 @@
       },
       {
         "id": "WHL-7.03/f10-01.2",
-        "prompt": "The number is 20,767,157.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 20800000\n(b) Hence round your answer to (a) to the nearest million.",
+        "prompt": "The number is 20,767,157.\n(b) Hence round your answer to (a) to the nearest million.",
+        "group": "WHL-7.03/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 20,767,157.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "20800000"
+          }
+        ],
         "context": null,
         "answer": "21000000",
         "accepted": [
@@ -8045,6 +8185,10 @@
       {
         "id": "WHL-7.03/f11-01.1",
         "prompt": "Imagine a county has 46,479,825 people.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county has 46,479,825 people.",
         "context": "county",
         "answer": "46500000",
         "accepted": [
@@ -8099,7 +8243,17 @@
       },
       {
         "id": "WHL-7.03/f11-01.2",
-        "prompt": "Imagine a county has 46,479,825 people.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 46500000\n(b) Hence find how much the rounded number is above the real number.",
+        "prompt": "Imagine a county has 46,479,825 people.\n(b) Hence find how much the rounded number is above the real number.",
+        "group": "WHL-7.03/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county has 46,479,825 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "46500000"
+          }
+        ],
         "context": "county",
         "answer": "20175",
         "accepted": [
@@ -8150,6 +8304,10 @@
       {
         "id": "WHL-7.03/f12-01.1",
         "prompt": "Imagine a county has 57,257,820 people.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county has 57,257,820 people.",
         "context": "county",
         "answer": "57300000",
         "accepted": [
@@ -8204,7 +8362,17 @@
       },
       {
         "id": "WHL-7.03/f12-01.2",
-        "prompt": "Imagine a county has 57,257,820 people.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 57300000\n(b) Hence find how much the rounded number is above the real number.",
+        "prompt": "Imagine a county has 57,257,820 people.\n(b) Hence find how much the rounded number is above the real number.",
+        "group": "WHL-7.03/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county has 57,257,820 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "57300000"
+          }
+        ],
         "context": "county",
         "answer": "42180",
         "accepted": [
@@ -8255,6 +8423,10 @@
       {
         "id": "WHL-7.03/f13-01.1",
         "prompt": "Imagine 34,682,448 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine 34,682,448 people came to a national match.",
         "context": "match",
         "answer": "34700000",
         "accepted": [
@@ -8309,7 +8481,17 @@
       },
       {
         "id": "WHL-7.03/f13-01.2",
-        "prompt": "Imagine 34,682,448 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 34700000\n(b) Hence estimate how many groups of 50 people there are.",
+        "prompt": "Imagine 34,682,448 people came to a national match.\n(b) Hence estimate how many groups of 50 people there are.",
+        "group": "WHL-7.03/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine 34,682,448 people came to a national match.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "34700000"
+          }
+        ],
         "context": "match",
         "answer": "694000",
         "accepted": [
@@ -8361,6 +8543,10 @@
       {
         "id": "WHL-7.03/f14-01.1",
         "prompt": "Imagine 5,194,820 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine 5,194,820 people came to a national match.",
         "context": "match",
         "answer": "5200000",
         "accepted": [
@@ -8415,7 +8601,17 @@
       },
       {
         "id": "WHL-7.03/f14-01.2",
-        "prompt": "Imagine 5,194,820 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 5200000\n(b) Hence estimate how many groups of 50 people there are.",
+        "prompt": "Imagine 5,194,820 people came to a national match.\n(b) Hence estimate how many groups of 50 people there are.",
+        "group": "WHL-7.03/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine 5,194,820 people came to a national match.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "5200000"
+          }
+        ],
         "context": "match",
         "answer": "104000",
         "accepted": [
@@ -8467,6 +8663,10 @@
       {
         "id": "WHL-7.03/f15-01.1",
         "prompt": "Imagine a county has 51,265,409 people.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county has 51,265,409 people.",
         "context": "county",
         "answer": "51300000",
         "accepted": [
@@ -8521,7 +8721,17 @@
       },
       {
         "id": "WHL-7.03/f15-01.2",
-        "prompt": "Imagine a county has 51,265,409 people.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 51300000\n(b) Hence find how much the rounded number is above the real number.",
+        "prompt": "Imagine a county has 51,265,409 people.\n(b) Hence find how much the rounded number is above the real number.",
+        "group": "WHL-7.03/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county has 51,265,409 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "51300000"
+          }
+        ],
         "context": "county",
         "answer": "34591",
         "accepted": [
@@ -8572,6 +8782,10 @@
       {
         "id": "WHL-7.03/f16-01.1",
         "prompt": "The number is 92,374,959.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 92,374,959.",
         "context": null,
         "answer": "92400000",
         "accepted": [
@@ -8626,7 +8840,17 @@
       },
       {
         "id": "WHL-7.03/f16-01.2",
-        "prompt": "The number is 92,374,959.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 92400000\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "prompt": "The number is 92,374,959.\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "group": "WHL-7.03/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 92,374,959.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "92400000"
+          }
+        ],
         "context": null,
         "answer": "93400000",
         "accepted": [
@@ -8680,6 +8904,10 @@
       {
         "id": "WHL-7.03/f17-01.1",
         "prompt": "Imagine a county has 1,795,763 people.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county has 1,795,763 people.",
         "context": "county",
         "answer": "1800000",
         "accepted": [
@@ -8734,7 +8962,17 @@
       },
       {
         "id": "WHL-7.03/f17-01.2",
-        "prompt": "Imagine a county has 1,795,763 people.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 1800000\n(b) Hence find how much the rounded number is above the real number.",
+        "prompt": "Imagine a county has 1,795,763 people.\n(b) Hence find how much the rounded number is above the real number.",
+        "group": "WHL-7.03/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county has 1,795,763 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "1800000"
+          }
+        ],
         "context": "county",
         "answer": "4237",
         "accepted": [
@@ -8785,6 +9023,10 @@
       {
         "id": "WHL-7.03/f18-01.1",
         "prompt": "Imagine 5,274,608 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine 5,274,608 people came to a national match.",
         "context": "match",
         "answer": "5300000",
         "accepted": [
@@ -8839,7 +9081,17 @@
       },
       {
         "id": "WHL-7.03/f18-01.2",
-        "prompt": "Imagine 5,274,608 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 5300000\n(b) Hence estimate how many groups of 50 people there are.",
+        "prompt": "Imagine 5,274,608 people came to a national match.\n(b) Hence estimate how many groups of 50 people there are.",
+        "group": "WHL-7.03/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine 5,274,608 people came to a national match.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "5300000"
+          }
+        ],
         "context": "match",
         "answer": "106000",
         "accepted": [
@@ -8891,6 +9143,10 @@
       {
         "id": "WHL-7.03/f19-01.1",
         "prompt": "The number is 40,371,640.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 40,371,640.",
         "context": null,
         "answer": "40400000",
         "accepted": [
@@ -8945,7 +9201,17 @@
       },
       {
         "id": "WHL-7.03/f19-01.2",
-        "prompt": "The number is 40,371,640.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 40400000\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "prompt": "The number is 40,371,640.\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "group": "WHL-7.03/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 40,371,640.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "40400000"
+          }
+        ],
         "context": null,
         "answer": "41400000",
         "accepted": [
@@ -8999,6 +9265,10 @@
       {
         "id": "WHL-7.03/f20-01.1",
         "prompt": "Imagine 77,388,618 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine 77,388,618 people came to a national match.",
         "context": "match",
         "answer": "77400000",
         "accepted": [
@@ -9053,7 +9323,17 @@
       },
       {
         "id": "WHL-7.03/f20-01.2",
-        "prompt": "Imagine 77,388,618 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 77400000\n(b) Hence estimate how many groups of 50 people there are.",
+        "prompt": "Imagine 77,388,618 people came to a national match.\n(b) Hence estimate how many groups of 50 people there are.",
+        "group": "WHL-7.03/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine 77,388,618 people came to a national match.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "77400000"
+          }
+        ],
         "context": "match",
         "answer": "1548000",
         "accepted": [
@@ -9105,6 +9385,10 @@
       {
         "id": "WHL-7.03/f21-01.1",
         "prompt": "The number is 1,476,959.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 1,476,959.",
         "context": null,
         "answer": "1500000",
         "accepted": [
@@ -9159,7 +9443,17 @@
       },
       {
         "id": "WHL-7.03/f21-01.2",
-        "prompt": "The number is 1,476,959.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 1500000\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "prompt": "The number is 1,476,959.\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "group": "WHL-7.03/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 1,476,959.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "1500000"
+          }
+        ],
         "context": null,
         "answer": "2500000",
         "accepted": [
@@ -9213,6 +9507,10 @@
       {
         "id": "WHL-7.03/f22-01.1",
         "prompt": "The number is 93,362,551.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 93,362,551.",
         "context": null,
         "answer": "93400000",
         "accepted": [
@@ -9267,7 +9565,17 @@
       },
       {
         "id": "WHL-7.03/f22-01.2",
-        "prompt": "The number is 93,362,551.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 93400000\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "prompt": "The number is 93,362,551.\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "group": "WHL-7.03/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 93,362,551.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "93400000"
+          }
+        ],
         "context": null,
         "answer": "94400000",
         "accepted": [
@@ -9321,6 +9629,10 @@
       {
         "id": "WHL-7.03/f23-01.1",
         "prompt": "The number is 5,691,051.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 5,691,051.",
         "context": null,
         "answer": "5700000",
         "accepted": [
@@ -9375,7 +9687,17 @@
       },
       {
         "id": "WHL-7.03/f23-01.2",
-        "prompt": "The number is 5,691,051.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 5700000\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "prompt": "The number is 5,691,051.\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "group": "WHL-7.03/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 5,691,051.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "5700000"
+          }
+        ],
         "context": null,
         "answer": "6700000",
         "accepted": [
@@ -9429,6 +9751,10 @@
       {
         "id": "WHL-7.03/f24-01.1",
         "prompt": "The number is 71,469,980.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 71,469,980.",
         "context": null,
         "answer": "71500000",
         "accepted": [
@@ -9483,7 +9809,17 @@
       },
       {
         "id": "WHL-7.03/f24-01.2",
-        "prompt": "The number is 71,469,980.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 71500000\n(b) Hence round your answer to (a) to the nearest million.",
+        "prompt": "The number is 71,469,980.\n(b) Hence round your answer to (a) to the nearest million.",
+        "group": "WHL-7.03/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 71,469,980.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "71500000"
+          }
+        ],
         "context": null,
         "answer": "72000000",
         "accepted": [
@@ -9534,6 +9870,10 @@
       {
         "id": "WHL-7.03/f25-01.1",
         "prompt": "Imagine a county has 1,494,048 people.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county has 1,494,048 people.",
         "context": "county",
         "answer": "1500000",
         "accepted": [
@@ -9588,7 +9928,17 @@
       },
       {
         "id": "WHL-7.03/f25-01.2",
-        "prompt": "Imagine a county has 1,494,048 people.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 1500000\n(b) Hence find how much the rounded number is above the real number.",
+        "prompt": "Imagine a county has 1,494,048 people.\n(b) Hence find how much the rounded number is above the real number.",
+        "group": "WHL-7.03/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county has 1,494,048 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "1500000"
+          }
+        ],
         "context": "county",
         "answer": "5952",
         "accepted": [
@@ -9639,6 +9989,10 @@
       {
         "id": "WHL-7.03/f26-01.1",
         "prompt": "Imagine 7,196,826 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f26-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine 7,196,826 people came to a national match.",
         "context": "match",
         "answer": "7200000",
         "accepted": [
@@ -9693,7 +10047,17 @@
       },
       {
         "id": "WHL-7.03/f26-01.2",
-        "prompt": "Imagine 7,196,826 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 7200000\n(b) Hence estimate how many groups of 50 people there are.",
+        "prompt": "Imagine 7,196,826 people came to a national match.\n(b) Hence estimate how many groups of 50 people there are.",
+        "group": "WHL-7.03/f26-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine 7,196,826 people came to a national match.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "7200000"
+          }
+        ],
         "context": "match",
         "answer": "144000",
         "accepted": [
@@ -9737,6 +10101,10 @@
       {
         "id": "WHL-7.03/f27-01.1",
         "prompt": "Imagine a county has 7,199,645 people.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county has 7,199,645 people.",
         "context": "county",
         "answer": "7200000",
         "accepted": [
@@ -9783,7 +10151,17 @@
       },
       {
         "id": "WHL-7.03/f27-01.2",
-        "prompt": "Imagine a county has 7,199,645 people.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 7200000\n(b) Hence find how much the rounded number is above the real number.",
+        "prompt": "Imagine a county has 7,199,645 people.\n(b) Hence find how much the rounded number is above the real number.",
+        "group": "WHL-7.03/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county has 7,199,645 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "7200000"
+          }
+        ],
         "context": "county",
         "answer": "355",
         "accepted": [
@@ -9834,6 +10212,10 @@
       {
         "id": "WHL-7.03/f28-01.1",
         "prompt": "The number is 14,282,617.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f28-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 14,282,617.",
         "context": null,
         "answer": "14300000",
         "accepted": [
@@ -9888,7 +10270,17 @@
       },
       {
         "id": "WHL-7.03/f28-01.2",
-        "prompt": "The number is 14,282,617.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 14300000\n(b) Hence round your answer to (a) to the nearest million.",
+        "prompt": "The number is 14,282,617.\n(b) Hence round your answer to (a) to the nearest million.",
+        "group": "WHL-7.03/f28-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 14,282,617.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "14300000"
+          }
+        ],
         "context": null,
         "answer": "14000000",
         "accepted": [
@@ -9931,6 +10323,10 @@
       {
         "id": "WHL-7.03/f29-01.1",
         "prompt": "Imagine a county has 42,357,519 people.\n(a) Round the number of people to the nearest hundred thousand.",
+        "group": "WHL-7.03/f29-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a county has 42,357,519 people.",
         "context": "county",
         "answer": "42400000",
         "accepted": [
@@ -9985,7 +10381,17 @@
       },
       {
         "id": "WHL-7.03/f29-01.2",
-        "prompt": "Imagine a county has 42,357,519 people.\n(a) Round the number of people to the nearest hundred thousand.\nAnswer: 42400000\n(b) Hence find how much the rounded number is above the real number.",
+        "prompt": "Imagine a county has 42,357,519 people.\n(b) Hence find how much the rounded number is above the real number.",
+        "group": "WHL-7.03/f29-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a county has 42,357,519 people.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "42400000"
+          }
+        ],
         "context": "county",
         "answer": "42481",
         "accepted": [
@@ -10036,6 +10442,10 @@
       {
         "id": "WHL-7.03/f30-01.1",
         "prompt": "The number is 78,691,513.\n(a) Round the number to the nearest hundred thousand.",
+        "group": "WHL-7.03/f30-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The number is 78,691,513.",
         "context": null,
         "answer": "78700000",
         "accepted": [
@@ -10090,7 +10500,17 @@
       },
       {
         "id": "WHL-7.03/f30-01.2",
-        "prompt": "The number is 78,691,513.\n(a) Round the number to the nearest hundred thousand.\nAnswer: 78700000\n(b) Hence round your answer to (a) to the nearest million.",
+        "prompt": "The number is 78,691,513.\n(b) Hence round your answer to (a) to the nearest million.",
+        "group": "WHL-7.03/f30-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The number is 78,691,513.",
+        "earlier": [
+          {
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "78700000"
+          }
+        ],
         "context": null,
         "answer": "79000000",
         "accepted": [
@@ -10131,6 +10551,11 @@
         ]
       }
     ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": []
   },
   "keys": []
 }

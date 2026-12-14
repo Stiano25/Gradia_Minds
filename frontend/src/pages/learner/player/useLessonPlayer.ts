@@ -14,6 +14,8 @@ import { recordRoundCheckin } from './checkinQueue'
 import { planRound, recordPractised, scoreRoundAnswer } from './roundPlan'
 import type { ReviewPick } from './roundPlan'
 import { placeUnmatched } from './placeMistake'
+import { composePrompt, findQ, nextPart, pickQuestion, qKey, serveNodeSlot } from './parts'
+import type { Cursors, Given } from './parts'
 import type { RoundSlot, SlotKind, PractisedLesson } from './roundPlan'
 
 export { clearResume }
@@ -78,6 +80,12 @@ export interface RoundState {
   /** The step-back was due on the last question, so the round's end screen offers it too. */
   stepBackAtEnd?: boolean
   qs: PQ[]
+  /** The band the current question came from (all parts of one question share it). */
+  qBand: Band
+  /** Answers to the settled parts of the current multi-part question. */
+  given: Given
+  /** A missed step held over while the remaining parts are asked. */
+  carryStep?: string | null
   worstMiss: number
   /** One mark per counted question, in the order asked: right first try, or not. */
   marks: ('right' | 'wrong' | 'close')[]
@@ -132,76 +140,6 @@ function save(id: string, data: Saved) {
   }
 }
 
-type Cursors = Record<Band, number>
-
-function pickQuestion(
-  node: PlayerNode,
-  band: Band,
-  used: string[],
-  cursors: Cursors,
-  usedQs: PQ[] = [],
-  missedStep: string | null = null
-): { q: PQ; band: Band; cursors: Cursors } | null {
-  const bi = BANDS.indexOf(band)
-  const order = [...BANDS].sort((a, b) => Math.abs(BANDS.indexOf(a) - bi) - Math.abs(BANDS.indexOf(b) - bi))
-  const next = { ...cursors }
-  const take = (b: Band, accept: (q: PQ) => boolean) => {
-    const list = node.bands[b] ?? []
-    for (let i = 0; i < list.length; i++) {
-      const q = list[(next[b] + i) % list.length]
-      if (accept(q)) {
-        next[b] = (next[b] + i + 1) % list.length
-        return { q, band: b, cursors: next }
-      }
-    }
-    return null
-  }
-  const fresh = (q: PQ) => !used.includes(q.prompt)
-  const usedTemplates = usedQs.map((u) => u.templateId).filter((t): t is string => !!t)
-  const otherTemplate = (q: PQ) => !q.templateId || !usedTemplates.includes(q.templateId)
-  const usedNums = usedQs.map((u) => u.numbers ?? [])
-  const usedSigs = usedNums.filter((n) => n.length).map((n) => [...n].sort().join('|'))
-  const usedBase = new Set(usedNums.flat())
-  const numFresh = (q: PQ) => {
-    const n = q.numbers ?? []
-    if (!n.length) return true
-    if (usedSigs.includes([...n].sort().join('|'))) return false
-    if (n.length >= 2 && n.some((x) => usedBase.has(x))) return false
-    return true
-  }
-  if (missedStep) {
-    const targets = [band, BANDS[Math.max(0, bi - 1)]].filter((b, i, a) => a.indexOf(b) === i)
-    for (const b of targets) {
-      const hit = take(b, (q) => fresh(q) && otherTemplate(q) && numFresh(q) && q.distractors.some((d) => d.failingStep === missedStep))
-      if (hit) return hit
-    }
-  }
-  const tiers: ((q: PQ) => boolean)[] = [
-    (q) => fresh(q) && otherTemplate(q) && numFresh(q),
-    (q) => fresh(q) && numFresh(q),
-    (q) => fresh(q) && otherTemplate(q),
-  ]
-  for (const accept of tiers) {
-    for (const b of order) {
-      const hit = take(b, accept)
-      if (hit) return hit
-    }
-  }
-  for (const b of order) {
-    const hit = take(b, fresh)
-    if (hit) return hit
-  }
-  for (const b of order) {
-    const list = node.bands[b] ?? []
-    if (list.length) {
-      const q = list[next[b] % list.length]
-      next[b] = (next[b] + 1) % list.length
-      return { q, band: b, cursors: next }
-    }
-  }
-  return null
-}
-
 interface S {
   phase: Phase
   iDoShown: number
@@ -254,7 +192,7 @@ interface PendingYouDo {
 // ---- Resume after refresh: this device only, never sent anywhere ----
 const RESUME_PHASES: Phase[] = ['iDo', 'hardestLine', 'youDo', 'confirm', 'weDo', 'practice', 'round', 'stepDown']
 
-type RoundSnap = Omit<RoundState, 'current' | 'qs'> & { currentId: string | null; qIds: string[] }
+type RoundSnap = Omit<RoundState, 'current' | 'qs'> & { currentKey: string | null; qKeys: string[] }
 
 /** Changes when the lesson content changes, so an old snapshot is ignored. */
 function nodeSig(node: PlayerNode): string {
@@ -273,7 +211,8 @@ function writeResume(node: PlayerNode, s: S) {
     // Nothing to resume at the start; a finished lesson starts again from the top.
     if (s.phase === 'intro' || s.phase === 'summary') return clearResume(node.nodeId)
     const r = s.round
-    const round = r ? { ...r, current: null, qs: [], currentId: r.current?.id ?? null, qIds: r.qs.map((q) => q.id) } : null
+    // Keys carry the band. An extra lesson's current question is restored from extraPicks instead.
+    const round = r ? { ...r, current: null, qs: [], currentKey: r.current ? qKey(node, r.current) : null, qKeys: r.qs.map((q) => qKey(node, q)) } : null
     const snap = {
       v: RESUME_VERSION,
       sig: nodeSig(node),
@@ -352,17 +291,18 @@ function readResume(node: PlayerNode): Partial<S> | null {
         : null
       if (!plan) return null
       const byId = new Map<string, PQ>()
-      for (const b of BANDS) for (const q of node.bands[b] ?? []) byId.set(q.id, q)
-      const qs = Array.isArray(rs.qIds) ? rs.qIds.map((id) => byId.get(id)) : []
+      for (const b of BANDS) for (const q of [...(node.bands[b] ?? []), ...(node.partners?.[b] ?? [])]) byId.set(`${b}:${q.id}`, q)
+      const qs = Array.isArray(rs.qKeys) ? rs.qKeys.map((k) => byId.get(k)) : []
       if (!qs.length || qs.some((q) => !q)) return null
       // A current question from this lesson is restored by id; an extra question is
       // restored by the extras effect after its lesson is fetched again.
       let current: PQ | null = null
       if (plan[rs.idx]?.kind === 'node') {
-        current = rs.currentId ? byId.get(rs.currentId) ?? null : null
+        current = rs.currentKey ? byId.get(rs.currentKey) ?? null : null
         if (!current) return null
       }
       if (!nat(rs.idx) || rs.idx >= ROUND_SIZE || !nat(rs.score) || !nat(rs.total) || !nat(rs.streak) || !nat(rs.missStreak) || !nat(rs.misses) || !nat(rs.worstMiss)) return null
+      if (!isBand(rs.qBand) || !Array.isArray(rs.given)) return null
       if (!isBand(rs.band) || !isBand(rs.maxBand) || (rs.attempt !== 0 && rs.attempt !== 1)) return null
       if (rs.status !== 'asking' && rs.status !== 'correct' && rs.status !== 'revealed') return null
       if (!Array.isArray(rs.asked) || !Array.isArray(rs.failedSteps) || !counts(rs.missCounts)) return null
@@ -433,14 +373,6 @@ const randomCursors = (n: PlayerNode): Cursors => {
     return c ? Math.floor(Math.random() * c) : 0
   }
   return { easy: off('easy'), standard: off('standard'), exam: off('exam') }
-}
-
-const findQ = (n: PlayerNode, qId: string): PQ | null => {
-  for (const b of BANDS) {
-    const q = (n.bands[b] ?? []).find((x) => x.id === qId)
-    if (q) return q
-  }
-  return null
 }
 
 export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []) {
@@ -669,26 +601,14 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           if (slot.kind !== 'node') {
             const en = extraNodes[slot.nodeId]
             const qId = round.extraPicks[round.idx]?.qId
-            q = en && qId ? findQ(en, qId) : null
+            q = en && qId ? findQ(en, qId, round.extraPicks[round.idx].band) : null
             if (q) round = { ...round, current: q }
           }
           if (!q) {
-            const mp = pickQuestion(node, round.band, round.asked, p.cursors, round.qs, round.lastMissStep)
-            if (mp) {
-              round = {
-                ...round,
-                plan: round.plan.map((sl, i) => (i === round.idx ? { kind: 'node' as SlotKind, nodeId: node.nodeId } : sl)),
-                current: mp.q,
-                asked: [...round.asked, mp.q.prompt],
-                qs: [...round.qs, mp.q],
-                band: mp.band,
-                maxBand: BANDS.indexOf(mp.band) > BANDS.indexOf(round.maxBand) ? mp.band : round.maxBand,
-                lastTemplate: mp.q.templateId ?? null,
-                lastMissStep: null,
-                attempt: 0,
-                status: 'asking',
-              }
-              p = { ...p, cursors: mp.cursors }
+            const served = serveLesson(round, round.idx, p.cursors)
+            if (served) {
+              round = served.round
+              p = { ...p, cursors: served.cursors }
             }
           }
         }
@@ -1020,21 +940,24 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const en = base.extraNodes[sl.nodeId]
       if (!en) return { kind: 'node' as SlotKind, nodeId: node.nodeId }
       const wantBand: Band = sl.kind === 'review' ? sl.band ?? 'easy' : 'easy'
-      const ep = pickQuestion(en, wantBand, [], randomCursors(en), [], null)
+      // One slot, so only a one-part question.
+      const ep = pickQuestion(en, wantBand, [], randomCursors(en), [], null, 1)
       if (!ep) return { kind: 'node' as SlotKind, nodeId: node.nodeId }
       extraPicks[i] = { nodeId: sl.nodeId, qId: ep.q.id, band: ep.band }
       return sl
     })
-    const pick = pickQuestion(node, band, [], base.cursors, [], null)
+    const pick = serveNodeSlot({ node, plan: resolvedPlan, extraPicks, idx: 0, band, asked: [], qs: [], missedStep: null, cursors: base.cursors })
     if (!pick) {
       return { ...base, phase: 'summary', round: null, feedback: null, input: '', locked: false, activeStep: null }
     }
     const round: RoundState = {
       idx: 0,
-      plan: resolvedPlan,
-      extraPicks,
+      plan: pick.plan,
+      extraPicks: pick.extraPicks,
       current: pick.q,
-      asked: [pick.q.prompt],
+      asked: [composePrompt(pick.q)],
+      qBand: pick.band,
+      given: [],
       score: 0,
       total: 0,
       band: pick.band,
@@ -1080,77 +1003,68 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     }
   }
 
+  /** A new question from this lesson at position idx. */
+  function serveLesson(r: RoundState, idx: number, cursors: Cursors): { round: RoundState; cursors: Cursors } | null {
+    const plan = r.plan.map((sl, i) => (i === idx ? { kind: 'node' as SlotKind, nodeId: node.nodeId } : sl))
+    const mp = serveNodeSlot({ node, plan, extraPicks: r.extraPicks, idx, band: r.band, asked: r.asked, qs: r.qs, missedStep: r.lastMissStep ?? r.carryStep ?? null, cursors })
+    if (!mp) return null
+    return {
+      round: {
+        ...r,
+        idx,
+        plan: mp.plan,
+        extraPicks: mp.extraPicks,
+        current: mp.q,
+        asked: [...r.asked, composePrompt(mp.q)],
+        qs: [...r.qs, mp.q],
+        qBand: mp.band,
+        given: [],
+        // Another band only because the question had to fit: the learner's band stays.
+        maxBand: BANDS.indexOf(mp.band) > BANDS.indexOf(r.maxBand) ? mp.band : r.maxBand,
+        lastTemplate: mp.q.templateId ?? null,
+        lastMissStep: null,
+        carryStep: null,
+        attempt: 0,
+        status: 'asking',
+      },
+      cursors: mp.cursors,
+    }
+  }
+
   function proceed(base: S, r: RoundState): S {
     const nextIdx = r.idx + 1
     if (nextIdx >= ROUND_SIZE) return finish(base, r)
+    const clean = { phase: 'round' as Phase, feedback: null, input: '', locked: false, activeStep: null }
+    // The next part of the same question comes first. The plan already holds a lesson slot for it.
+    const follow = r.current && r.plan[r.idx].kind === 'node' ? nextPart(node, r.qBand, r.current) : null
+    if (follow) {
+      return {
+        ...base,
+        ...clean,
+        round: {
+          ...r,
+          idx: nextIdx,
+          current: follow,
+          asked: [...r.asked, composePrompt(follow)],
+          qs: [...r.qs, follow],
+          carryStep: r.lastMissStep ?? r.carryStep ?? null,
+          lastMissStep: null,
+          attempt: 0,
+          status: 'asking',
+        },
+      }
+    }
     const slot = r.plan[nextIdx]
-    if (slot.kind === 'node') {
-      const pick = pickQuestion(node, r.band, r.asked, base.cursors, r.qs, r.lastMissStep)
-      if (!pick) return finish(base, r)
-      return {
-        ...base,
-        phase: 'round',
-        round: {
-          ...r,
-          idx: nextIdx,
-          current: pick.q,
-          asked: [...r.asked, pick.q.prompt],
-          qs: [...r.qs, pick.q],
-          band: pick.band,
-          maxBand: BANDS.indexOf(pick.band) > BANDS.indexOf(r.maxBand) ? pick.band : r.maxBand,
-          lastTemplate: pick.q.templateId ?? null,
-          lastMissStep: null,
-          attempt: 0,
-          status: 'asking',
-        },
-        cursors: pick.cursors,
-        feedback: null,
-        input: '',
-        locked: false,
-        activeStep: null,
-      }
+    if (slot.kind !== 'node') {
+      // Extra slot: use the prefetched question, or fall back to this lesson.
+      const picked = r.extraPicks[nextIdx]
+      const en = base.extraNodes[slot.nodeId]
+      const q = picked && en ? findQ(en, picked.qId, picked.band) : null
+      if (q) return { ...base, ...clean, round: { ...r, idx: nextIdx, current: q, given: [], attempt: 0, status: 'asking' } }
     }
-    // Extra slot: use the prefetched question, or fall back to this lesson.
-    const picked = r.extraPicks[nextIdx]
-    const en = base.extraNodes[slot.nodeId]
-    const q = picked && en ? findQ(en, picked.qId) : null
-    if (!q) {
-      const mp = pickQuestion(node, r.band, r.asked, base.cursors, r.qs, r.lastMissStep)
-      const plan = r.plan.map((sl, i) => (i === nextIdx ? { kind: 'node' as SlotKind, nodeId: node.nodeId } : sl))
-      if (!mp) return finish(base, { ...r, plan })
-      return {
-        ...base,
-        phase: 'round',
-        round: {
-          ...r,
-          idx: nextIdx,
-          plan,
-          current: mp.q,
-          asked: [...r.asked, mp.q.prompt],
-          qs: [...r.qs, mp.q],
-          band: mp.band,
-          maxBand: BANDS.indexOf(mp.band) > BANDS.indexOf(r.maxBand) ? mp.band : r.maxBand,
-          lastTemplate: mp.q.templateId ?? null,
-          lastMissStep: null,
-          attempt: 0,
-          status: 'asking',
-        },
-        cursors: mp.cursors,
-        feedback: null,
-        input: '',
-        locked: false,
-        activeStep: null,
-      }
-    }
-    return {
-      ...base,
-      phase: 'round',
-      round: { ...r, idx: nextIdx, current: q, attempt: 0, status: 'asking' },
-      feedback: null,
-      input: '',
-      locked: false,
-      activeStep: null,
-    }
+    const served = serveLesson(r, nextIdx, base.cursors)
+    if (!served) return finish(base, r)
+    return { ...base, ...clean, round: served.round, cursors: served.cursors }
   }
 
   const begin = () => setS((p) => ({ ...p, phase: 'iDo', iDoShown: 1, auto: node.iDoScreens ? false : !reducedMotion() }))
@@ -1314,14 +1228,22 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const r = s.round
       const slot = r.plan[r.idx]
       const isExtra = slot.kind !== 'node'
-      const q = r.current as PQ
+      const current = r.current as PQ
+      // Hints, walkthroughs and records read the earlier parts with their answers; all are settled by now.
+      const q: PQ = { ...current, prompt: composePrompt(current) }
+      /** Note how this part was settled, for the parts still to come. */
+      const settle = (typed: string | null): Given => {
+        const given = [...r.given]
+        if (current.part) given[current.part - 1] = typed
+        return given
+      }
       const qNode = isExtra ? s.extraNodes[slot.nodeId] : node
       if (!qNode) return
       if (r.status !== 'asking') return
       const res = markAnswer(s.input, q, qNode.nudges)
       if (res.status === 'empty') return set({ feedback: { kind: 'nudge', text: 'Type an answer first.' } })
       // Probe stays easy; a review uses the band chosen for it when the round was built.
-      const usedBand: Band = !isExtra ? r.band : slot.kind === 'review' ? r.extraPicks[r.idx]?.band ?? 'easy' : 'easy'
+      const usedBand: Band = !isExtra ? r.qBand : slot.kind === 'review' ? r.extraPicks[r.idx]?.band ?? 'easy' : 'easy'
       const band: Band = usedBand
       if (res.status === 'nudge') {
         recordRound(slot.kind, slot.nodeId, q, usedBand, s.input, 'wrong_form', null, null)
@@ -1341,13 +1263,13 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           }
           recordRound('node', slot.nodeId, q, band, s.input, 'correct', null, null)
           return set({
-            round: { ...r, status: 'correct', score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc), band: nb, streak, missStreak: 0 },
+            round: { ...r, status: 'correct', given: settle(s.input.trim()), score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc), band: nb, streak, missStreak: 0 },
             feedback: { kind: 'correct', text: 'Correct.', why: whyLine(whyStepOf(q.id, q.distractors), q, qNode) },
             locked: true,
           })
         }
         recordRound(slot.kind, slot.nodeId, q, band, s.input, 'correct', null, null)
-        return set({ round: { ...r, status: 'correct', score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc) }, feedback: { kind: 'correct', text: 'Correct.', why: whyLine(whyStepOf(q.id, q.distractors), q, qNode) }, locked: true })
+        return set({ round: { ...r, status: 'correct', given: settle(s.input.trim()), score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc) }, feedback: { kind: 'correct', text: 'Correct.', why: whyLine(whyStepOf(q.id, q.distractors), q, qNode) }, locked: true })
       }
 
       const miss = findMiss(s.input, q, qNode)
@@ -1406,7 +1328,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       recordRound(slot.kind, slot.nodeId, q, band, s.input, wrongResult, wrongMistakeId, wrongStepId, wrongSlip)
       return set({
-        round: { ...r, status: 'revealed' },
+        round: { ...r, status: 'revealed', given: settle(null) },
         feedback: null,
         fix: buildFix(s.input, q, qNode, isExtra ? null : r.lastMissStep),
         locked: true,

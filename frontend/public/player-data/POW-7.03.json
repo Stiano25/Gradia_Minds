@@ -4099,6 +4099,10 @@
       {
         "id": "POW-7.03/f1-01.1",
         "prompt": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f1-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.",
         "context": "tile-floor",
         "answer": "0.25",
         "accepted": [
@@ -4147,7 +4151,17 @@
       },
       {
         "id": "POW-7.03/f1-01.2",
-        "prompt": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 0.25\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f1-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.25"
+          }
+        ],
         "context": "tile-floor",
         "answer": "1",
         "accepted": [
@@ -4196,7 +4210,21 @@
       },
       {
         "id": "POW-7.03/f1-01.3",
-        "prompt": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 0.25\n(b) Find the area of the floor in m^2.\nAnswer: 1\n(c) Floor polish costs KSh 40 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.\n(c) Floor polish costs KSh 40 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.03/f1-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.25"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "1"
+          }
+        ],
         "context": "tile-floor",
         "answer": "40",
         "accepted": [
@@ -4247,6 +4275,10 @@
       {
         "id": "POW-7.03/f2-01.1",
         "prompt": "A square cloth has sides of 1.2 m.\n(a) Work out (1.2)^2.",
+        "group": "POW-7.03/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square cloth has sides of 1.2 m.",
         "context": "cloth-doubled",
         "answer": "1.44",
         "accepted": [
@@ -4296,7 +4328,17 @@
       },
       {
         "id": "POW-7.03/f2-01.2",
-        "prompt": "A square cloth has sides of 1.2 m.\n(a) Work out (1.2)^2.\nAnswer: 1.44\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square cloth has sides of 1.2 m.\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square cloth has sides of 1.2 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out (1.2)^2.",
+            "answer": "1.44"
+          }
+        ],
         "context": "cloth-doubled",
         "answer": "5.76",
         "accepted": [
@@ -4345,6 +4387,10 @@
       {
         "id": "POW-7.03/f3-01.1",
         "prompt": "A square cloth has sides of 1.1 m.\n(a) Work out (1.1)^2.",
+        "group": "POW-7.03/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square cloth has sides of 1.1 m.",
         "context": "cloth-doubled",
         "answer": "1.21",
         "accepted": [
@@ -4394,7 +4440,17 @@
       },
       {
         "id": "POW-7.03/f3-01.2",
-        "prompt": "A square cloth has sides of 1.1 m.\n(a) Work out (1.1)^2.\nAnswer: 1.21\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square cloth has sides of 1.1 m.\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square cloth has sides of 1.1 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out (1.1)^2.",
+            "answer": "1.21"
+          }
+        ],
         "context": "cloth-doubled",
         "answer": "4.84",
         "accepted": [
@@ -4443,6 +4499,10 @@
       {
         "id": "POW-7.03/f5-01.1",
         "prompt": "Two square tiles: one has sides of 0.8 m and the other has sides of 0.4 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f5-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.8 m and the other has sides of 0.4 m.",
         "context": "two-decimals",
         "answer": "0.64",
         "accepted": [
@@ -4491,7 +4551,17 @@
       },
       {
         "id": "POW-7.03/f5-01.2",
-        "prompt": "Two square tiles: one has sides of 0.8 m and the other has sides of 0.4 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.64\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.8 m and the other has sides of 0.4 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f5-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.8 m and the other has sides of 0.4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.64"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.16",
         "accepted": [
@@ -4541,7 +4611,21 @@
       },
       {
         "id": "POW-7.03/f5-01.3",
-        "prompt": "Two square tiles: one has sides of 0.8 m and the other has sides of 0.4 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.64\n(b) Find the area of the second tile in m^2.\nAnswer: 0.16\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.8 m and the other has sides of 0.4 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f5-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.8 m and the other has sides of 0.4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.64"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "0.16"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.8",
         "accepted": [
@@ -4591,6 +4675,10 @@
       {
         "id": "POW-7.03/f6-01.1",
         "prompt": "A square cloth has sides of 2.1 m.\n(a) Work out (2.1)^2.",
+        "group": "POW-7.03/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square cloth has sides of 2.1 m.",
         "context": "cloth-doubled",
         "answer": "4.41",
         "accepted": [
@@ -4640,7 +4728,17 @@
       },
       {
         "id": "POW-7.03/f6-01.2",
-        "prompt": "A square cloth has sides of 2.1 m.\n(a) Work out (2.1)^2.\nAnswer: 4.41\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square cloth has sides of 2.1 m.\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square cloth has sides of 2.1 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out (2.1)^2.",
+            "answer": "4.41"
+          }
+        ],
         "context": "cloth-doubled",
         "answer": "17.64",
         "accepted": [
@@ -4689,6 +4787,10 @@
       {
         "id": "POW-7.03/f8-01.1",
         "prompt": "Two square tiles: one has sides of 0.9 m and the other has sides of 0.6 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f8-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.9 m and the other has sides of 0.6 m.",
         "context": "two-decimals",
         "answer": "0.81",
         "accepted": [
@@ -4737,7 +4839,17 @@
       },
       {
         "id": "POW-7.03/f8-01.2",
-        "prompt": "Two square tiles: one has sides of 0.9 m and the other has sides of 0.6 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.81\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.9 m and the other has sides of 0.6 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f8-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.9 m and the other has sides of 0.6 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.81"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.36",
         "accepted": [
@@ -4787,7 +4899,21 @@
       },
       {
         "id": "POW-7.03/f8-01.3",
-        "prompt": "Two square tiles: one has sides of 0.9 m and the other has sides of 0.6 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.81\n(b) Find the area of the second tile in m^2.\nAnswer: 0.36\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.9 m and the other has sides of 0.6 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f8-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.9 m and the other has sides of 0.6 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.81"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "0.36"
+          }
+        ],
         "context": "two-decimals",
         "answer": "1.17",
         "accepted": [
@@ -4838,6 +4964,10 @@
       {
         "id": "POW-7.03/f9-01.1",
         "prompt": "A square mat has sides of 0.4 m, and 25 of these mats are laid out on a hall floor.\n(a) Work out (0.4)^2.",
+        "group": "POW-7.03/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square mat has sides of 0.4 m, and 25 of these mats are laid out on a hall floor.",
         "context": "mats-hall",
         "answer": "0.16",
         "accepted": [
@@ -4887,7 +5017,17 @@
       },
       {
         "id": "POW-7.03/f9-01.2",
-        "prompt": "A square mat has sides of 0.4 m, and 25 of these mats are laid out on a hall floor.\n(a) Work out (0.4)^2.\nAnswer: 0.16\n(b) Use your answer to (a) to find the area of the floor the 25 mats cover, in m^2. (Leave out the units when you type.)",
+        "prompt": "A square mat has sides of 0.4 m, and 25 of these mats are laid out on a hall floor.\n(b) Use your answer to (a) to find the area of the floor the 25 mats cover, in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square mat has sides of 0.4 m, and 25 of these mats are laid out on a hall floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out (0.4)^2.",
+            "answer": "0.16"
+          }
+        ],
         "context": "mats-hall",
         "answer": "4",
         "accepted": [
@@ -4938,6 +5078,10 @@
       {
         "id": "POW-7.03/f11-01.1",
         "prompt": "A square mat has sides of 0.8 m, and 25 of these mats are laid out on a hall floor.\n(a) Work out (0.8)^2.",
+        "group": "POW-7.03/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square mat has sides of 0.8 m, and 25 of these mats are laid out on a hall floor.",
         "context": "mats-hall",
         "answer": "0.64",
         "accepted": [
@@ -4987,7 +5131,17 @@
       },
       {
         "id": "POW-7.03/f11-01.2",
-        "prompt": "A square mat has sides of 0.8 m, and 25 of these mats are laid out on a hall floor.\n(a) Work out (0.8)^2.\nAnswer: 0.64\n(b) Use your answer to (a) to find the area of the floor the 25 mats cover, in m^2. (Leave out the units when you type.)",
+        "prompt": "A square mat has sides of 0.8 m, and 25 of these mats are laid out on a hall floor.\n(b) Use your answer to (a) to find the area of the floor the 25 mats cover, in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square mat has sides of 0.8 m, and 25 of these mats are laid out on a hall floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out (0.8)^2.",
+            "answer": "0.64"
+          }
+        ],
         "context": "mats-hall",
         "answer": "16",
         "accepted": [
@@ -5038,6 +5192,10 @@
       {
         "id": "POW-7.03/f12-01.1",
         "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.3 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f12-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.3 m.",
         "context": "two-decimals",
         "answer": "0.49",
         "accepted": [
@@ -5086,7 +5244,17 @@
       },
       {
         "id": "POW-7.03/f12-01.2",
-        "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.3 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.49\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.3 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f12-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.49"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.09",
         "accepted": [
@@ -5136,7 +5304,21 @@
       },
       {
         "id": "POW-7.03/f12-01.3",
-        "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.3 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.49\n(b) Find the area of the second tile in m^2.\nAnswer: 0.09\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.3 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f12-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.49"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "0.09"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.58",
         "accepted": [
@@ -5177,7 +5359,17 @@
       },
       {
         "id": "POW-7.03/f13-01.2",
-        "prompt": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.9 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.36\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.9 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f13-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.9 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.36"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.81",
         "accepted": [
@@ -5228,6 +5420,10 @@
       {
         "id": "POW-7.03/f14-01.1",
         "prompt": "A square cloth has sides of 1.4 m.\n(a) Work out (1.4)^2.",
+        "group": "POW-7.03/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square cloth has sides of 1.4 m.",
         "context": "cloth-doubled",
         "answer": "1.96",
         "accepted": [
@@ -5277,7 +5473,17 @@
       },
       {
         "id": "POW-7.03/f14-01.2",
-        "prompt": "A square cloth has sides of 1.4 m.\n(a) Work out (1.4)^2.\nAnswer: 1.96\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square cloth has sides of 1.4 m.\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square cloth has sides of 1.4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out (1.4)^2.",
+            "answer": "1.96"
+          }
+        ],
         "context": "cloth-doubled",
         "answer": "7.84",
         "accepted": [
@@ -5326,6 +5532,10 @@
       {
         "id": "POW-7.03/f15-01.1",
         "prompt": "Two square tiles: one has sides of 0.3 m and the other has sides of 0.2 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.3 m and the other has sides of 0.2 m.",
         "context": "two-decimals",
         "answer": "0.09",
         "accepted": [
@@ -5374,7 +5584,17 @@
       },
       {
         "id": "POW-7.03/f15-01.2",
-        "prompt": "Two square tiles: one has sides of 0.3 m and the other has sides of 0.2 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.09\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.3 m and the other has sides of 0.2 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.3 m and the other has sides of 0.2 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.09"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.04",
         "accepted": [
@@ -5416,7 +5636,21 @@
       },
       {
         "id": "POW-7.03/f15-01.3",
-        "prompt": "Two square tiles: one has sides of 0.3 m and the other has sides of 0.2 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.09\n(b) Find the area of the second tile in m^2.\nAnswer: 0.04\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.3 m and the other has sides of 0.2 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.3 m and the other has sides of 0.2 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.09"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "0.04"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.13",
         "accepted": [
@@ -5466,6 +5700,10 @@
       {
         "id": "POW-7.03/f17-01.1",
         "prompt": "A square cloth has sides of 1.3 m.\n(a) Work out (1.3)^2.",
+        "group": "POW-7.03/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square cloth has sides of 1.3 m.",
         "context": "cloth-doubled",
         "answer": "1.69",
         "accepted": [
@@ -5515,7 +5753,17 @@
       },
       {
         "id": "POW-7.03/f17-01.2",
-        "prompt": "A square cloth has sides of 1.3 m.\n(a) Work out (1.3)^2.\nAnswer: 1.69\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square cloth has sides of 1.3 m.\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square cloth has sides of 1.3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out (1.3)^2.",
+            "answer": "1.69"
+          }
+        ],
         "context": "cloth-doubled",
         "answer": "6.76",
         "accepted": [
@@ -5563,7 +5811,21 @@
       },
       {
         "id": "POW-7.03/f18-01.3",
-        "prompt": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 0.25\n(b) Find the area of the floor in m^2.\nAnswer: 1\n(c) Floor polish costs KSh 50 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.\n(c) Floor polish costs KSh 50 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.03/f18-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.25"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "1"
+          }
+        ],
         "context": "tile-floor",
         "answer": "50",
         "accepted": [
@@ -5614,6 +5876,10 @@
       {
         "id": "POW-7.03/f21-01.1",
         "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.8 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f21-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.8 m.",
         "context": "two-decimals",
         "answer": "0.49",
         "accepted": [
@@ -5662,7 +5928,17 @@
       },
       {
         "id": "POW-7.03/f21-01.2",
-        "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.8 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.49\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.8 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f21-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.8 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.49"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.64",
         "accepted": [
@@ -5712,7 +5988,21 @@
       },
       {
         "id": "POW-7.03/f21-01.3",
-        "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.8 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.49\n(b) Find the area of the second tile in m^2.\nAnswer: 0.64\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.8 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f21-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.8 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.49"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "0.64"
+          }
+        ],
         "context": "two-decimals",
         "answer": "1.13",
         "accepted": [
@@ -5762,7 +6052,17 @@
       },
       {
         "id": "POW-7.03/f22-01.2",
-        "prompt": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.3 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.04\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.3 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f22-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.04"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.09",
         "accepted": [
@@ -5813,6 +6113,10 @@
       {
         "id": "POW-7.03/f24-01.1",
         "prompt": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f24-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.",
         "context": "tile-floor",
         "answer": "0.04",
         "accepted": [
@@ -5861,7 +6165,17 @@
       },
       {
         "id": "POW-7.03/f24-01.2",
-        "prompt": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 0.04\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f24-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.04"
+          }
+        ],
         "context": "tile-floor",
         "answer": "1",
         "accepted": [
@@ -5910,7 +6224,21 @@
       },
       {
         "id": "POW-7.03/f24-01.3",
-        "prompt": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 0.04\n(b) Find the area of the floor in m^2.\nAnswer: 1\n(c) Floor polish costs KSh 30 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.\n(c) Floor polish costs KSh 30 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.03/f24-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.04"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "1"
+          }
+        ],
         "context": "tile-floor",
         "answer": "30",
         "accepted": [
@@ -5961,6 +6289,10 @@
       {
         "id": "POW-7.03/f25-01.1",
         "prompt": "A square mat has sides of 0.5 m, and 4 of these mats are laid out on a hall floor.\n(a) Work out (0.5)^2.",
+        "group": "POW-7.03/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square mat has sides of 0.5 m, and 4 of these mats are laid out on a hall floor.",
         "context": "mats-hall",
         "answer": "0.25",
         "accepted": [
@@ -6010,7 +6342,17 @@
       },
       {
         "id": "POW-7.03/f25-01.2",
-        "prompt": "A square mat has sides of 0.5 m, and 4 of these mats are laid out on a hall floor.\n(a) Work out (0.5)^2.\nAnswer: 0.25\n(b) Use your answer to (a) to find the area of the floor the 4 mats cover, in m^2. (Leave out the units when you type.)",
+        "prompt": "A square mat has sides of 0.5 m, and 4 of these mats are laid out on a hall floor.\n(b) Use your answer to (a) to find the area of the floor the 4 mats cover, in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square mat has sides of 0.5 m, and 4 of these mats are laid out on a hall floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out (0.5)^2.",
+            "answer": "0.25"
+          }
+        ],
         "context": "mats-hall",
         "answer": "1",
         "accepted": [
@@ -6060,7 +6402,21 @@
       },
       {
         "id": "POW-7.03/f26-01.3",
-        "prompt": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 0.25\n(b) Find the area of the floor in m^2.\nAnswer: 1\n(c) Floor polish costs KSh 30 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.\n(c) Floor polish costs KSh 30 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.03/f26-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.25"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "1"
+          }
+        ],
         "context": "tile-floor",
         "answer": "30",
         "accepted": [
@@ -6111,6 +6467,10 @@
       {
         "id": "POW-7.03/f27-01.1",
         "prompt": "A square cloth has sides of 1.5 m.\n(a) Work out (1.5)^2.",
+        "group": "POW-7.03/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square cloth has sides of 1.5 m.",
         "context": "cloth-doubled",
         "answer": "2.25",
         "accepted": [
@@ -6160,7 +6520,17 @@
       },
       {
         "id": "POW-7.03/f27-01.2",
-        "prompt": "A square cloth has sides of 1.5 m.\n(a) Work out (1.5)^2.\nAnswer: 2.25\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square cloth has sides of 1.5 m.\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square cloth has sides of 1.5 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out (1.5)^2.",
+            "answer": "2.25"
+          }
+        ],
         "context": "cloth-doubled",
         "answer": "9",
         "accepted": [
@@ -6209,6 +6579,10 @@
       {
         "id": "POW-7.03/f30-01.1",
         "prompt": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f30-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.",
         "context": "tile-floor",
         "answer": "0.36",
         "accepted": [
@@ -6257,7 +6631,17 @@
       },
       {
         "id": "POW-7.03/f30-01.2",
-        "prompt": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 0.36\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f30-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.36"
+          }
+        ],
         "context": "tile-floor",
         "answer": "9",
         "accepted": [
@@ -6306,7 +6690,21 @@
       },
       {
         "id": "POW-7.03/f30-01.3",
-        "prompt": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 0.36\n(b) Find the area of the floor in m^2.\nAnswer: 9\n(c) Floor polish costs KSh 50 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.\n(c) Floor polish costs KSh 50 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.03/f30-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.36"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "9"
+          }
+        ],
         "context": "tile-floor",
         "answer": "450",
         "accepted": [
@@ -6357,6 +6755,10 @@
       {
         "id": "POW-7.03/f31-01.1",
         "prompt": "A square cloth has sides of 1.6 m.\n(a) Work out (1.6)^2.",
+        "group": "POW-7.03/f31-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A square cloth has sides of 1.6 m.",
         "context": "cloth-doubled",
         "answer": "2.56",
         "accepted": [
@@ -6406,7 +6808,17 @@
       },
       {
         "id": "POW-7.03/f31-01.2",
-        "prompt": "A square cloth has sides of 1.6 m.\n(a) Work out (1.6)^2.\nAnswer: 2.56\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square cloth has sides of 1.6 m.\n(b) A second square cloth has every side twice as long. Find its area in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f31-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A square cloth has sides of 1.6 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out (1.6)^2.",
+            "answer": "2.56"
+          }
+        ],
         "context": "cloth-doubled",
         "answer": "10.24",
         "accepted": [
@@ -6455,6 +6867,10 @@
       {
         "id": "POW-7.03/f32-01.1",
         "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.4 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f32-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.4 m.",
         "context": "two-decimals",
         "answer": "0.49",
         "accepted": [
@@ -6503,7 +6919,17 @@
       },
       {
         "id": "POW-7.03/f32-01.2",
-        "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.4 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.49\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.4 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f32-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.49"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.16",
         "accepted": [
@@ -6553,7 +6979,21 @@
       },
       {
         "id": "POW-7.03/f32-01.3",
-        "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.4 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.49\n(b) Find the area of the second tile in m^2.\nAnswer: 0.16\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.4 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f32-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.7 m and the other has sides of 0.4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.49"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "0.16"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.65",
         "accepted": [
@@ -6603,6 +7043,10 @@
       {
         "id": "POW-7.03/f34-01.1",
         "prompt": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.2 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f34-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.2 m.",
         "context": "two-decimals",
         "answer": "0.36",
         "accepted": [
@@ -6651,7 +7095,17 @@
       },
       {
         "id": "POW-7.03/f34-01.2",
-        "prompt": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.2 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.36\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.2 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f34-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.2 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.36"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.04",
         "accepted": [
@@ -6693,7 +7147,21 @@
       },
       {
         "id": "POW-7.03/f34-01.3",
-        "prompt": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.2 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.36\n(b) Find the area of the second tile in m^2.\nAnswer: 0.04\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.2 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f34-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.2 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.36"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "0.04"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.4",
         "accepted": [
@@ -6742,7 +7210,21 @@
       },
       {
         "id": "POW-7.03/f35-01.3",
-        "prompt": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 0.36\n(b) Find the area of the floor in m^2.\nAnswer: 9\n(c) Floor polish costs KSh 40 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.\n(c) Floor polish costs KSh 40 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.03/f35-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.36"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "9"
+          }
+        ],
         "context": "tile-floor",
         "answer": "360",
         "accepted": [
@@ -6792,7 +7274,21 @@
       },
       {
         "id": "POW-7.03/f37-01.3",
-        "prompt": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 0.04\n(b) Find the area of the floor in m^2.\nAnswer: 1\n(c) Floor polish costs KSh 50 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.\n(c) Floor polish costs KSh 50 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.03/f37-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.04"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "1"
+          }
+        ],
         "context": "tile-floor",
         "answer": "50",
         "accepted": [
@@ -6843,6 +7339,10 @@
       {
         "id": "POW-7.03/f38-01.1",
         "prompt": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.8 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f38-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.8 m.",
         "context": "two-decimals",
         "answer": "0.04",
         "accepted": [
@@ -6883,7 +7383,17 @@
       },
       {
         "id": "POW-7.03/f38-01.2",
-        "prompt": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.8 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.04\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.8 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f38-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.8 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.04"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.64",
         "accepted": [
@@ -6933,7 +7443,21 @@
       },
       {
         "id": "POW-7.03/f38-01.3",
-        "prompt": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.8 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 0.04\n(b) Find the area of the second tile in m^2.\nAnswer: 0.64\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.8 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f38-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.8 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.04"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "0.64"
+          }
+        ],
         "context": "two-decimals",
         "answer": "0.68",
         "accepted": [
@@ -6975,6 +7499,10 @@
       {
         "id": "POW-7.03/f39-01.1",
         "prompt": "A square tile has sides of 0.8 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f39-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.8 m, and 25 of these tiles cover a floor.",
         "context": "tile-floor",
         "answer": "0.64",
         "accepted": [
@@ -7015,6 +7543,808 @@
             "value": "3.2",
             "mistakeId": "POW-7.03/m5",
             "failingStep": "POW-7.03/s1",
+            "reveals": [
+              "POW-7.03"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "POW-7.03/f13-01.1",
+        "prompt": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.9 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f13-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.9 m.",
+        "context": "two-decimals",
+        "answer": "0.36",
+        "accepted": [
+          "9/25",
+          "0.36",
+          "0.360"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s1": "Put the point aside and squared the digits: 6 × 6 = 36.",
+          "POW-7.03/s2": "0.6 has 1 decimal place, so the answer has 2 decimal places.",
+          "POW-7.03/s3": "Wrote 36 with 2 decimal places, filling in zeros in front: 0.36."
+        },
+        "templateId": "POW-7.03/t-exam-two-tiles",
+        "numbers": [
+          "0.6",
+          "0.9",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "1.2",
+            "mistakeId": "POW-7.03/m1",
+            "failingStep": "POW-7.03/s1",
+            "reveals": [
+              "POW-7.01"
+            ]
+          },
+          {
+            "value": "3.6",
+            "mistakeId": "POW-7.03/m2",
+            "failingStep": "POW-7.03/s2",
+            "reveals": [
+              "DEC-7.03"
+            ]
+          },
+          {
+            "value": "36",
+            "mistakeId": "POW-7.03/m3",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "DEC-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.03/f13-01.3",
+        "prompt": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.9 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f13-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.9 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.36"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "0.81"
+          }
+        ],
+        "context": "two-decimals",
+        "answer": "1.17",
+        "accepted": [
+          "117/100",
+          "1 17/100",
+          "1.17",
+          "1.170"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s3": "0.36 + 0.81 = 1.17."
+        },
+        "templateId": "POW-7.03/t-exam-two-tiles",
+        "numbers": [
+          "0.6",
+          "0.9",
+          "0.36",
+          "0.81",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "2.25",
+            "mistakeId": "POW-7.03/m9",
+            "failingStep": "POW-7.03/s2",
+            "reveals": [
+              "POW-7.03"
+            ]
+          },
+          {
+            "value": "0.45",
+            "mistakeId": "POW-7.03/m10",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          },
+          {
+            "value": "1.5",
+            "mistakeId": "POW-7.03/m11",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.03/f18-01.1",
+        "prompt": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f18-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.",
+        "context": "tile-floor",
+        "answer": "0.25",
+        "accepted": [
+          "1/4",
+          "0.25",
+          "0.250"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s1": "Put the point aside and squared the digits: 5 × 5 = 25.",
+          "POW-7.03/s2": "0.5 has 1 decimal place, so the answer has 2 decimal places.",
+          "POW-7.03/s3": "Wrote 25 with 2 decimal places, filling in zeros in front: 0.25."
+        },
+        "templateId": "POW-7.03/t-exam-floor-cost",
+        "numbers": [
+          "0.5",
+          "4",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "2.5",
+            "mistakeId": "POW-7.03/m2",
+            "failingStep": "POW-7.03/s2",
+            "reveals": [
+              "DEC-7.03"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "POW-7.03/m1",
+            "failingStep": "POW-7.03/s1",
+            "reveals": [
+              "POW-7.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-7.03/m5",
+            "failingStep": "POW-7.03/s1",
+            "reveals": [
+              "POW-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.03/f18-01.2",
+        "prompt": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f18-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.25"
+          }
+        ],
+        "context": "tile-floor",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s3": "Each tile is 0.25 m^2, and there are 4 of them: 4 × 0.25 = 1."
+        },
+        "templateId": "POW-7.03/t-exam-floor-cost",
+        "numbers": [
+          "0.5",
+          "4",
+          "0.25",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-7.03/m7",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          },
+          {
+            "value": "10",
+            "mistakeId": "POW-7.03/m2",
+            "failingStep": "POW-7.03/s2",
+            "reveals": [
+              "DEC-7.03"
+            ]
+          },
+          {
+            "value": "4.25",
+            "mistakeId": "POW-7.03/m8",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.03/f22-01.1",
+        "prompt": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.3 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f22-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.3 m.",
+        "context": "two-decimals",
+        "answer": "0.04",
+        "accepted": [
+          "1/25",
+          "0.04",
+          "0.040"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s1": "Put the point aside and squared the digits: 2 × 2 = 4.",
+          "POW-7.03/s2": "0.2 has 1 decimal place, so the answer has 2 decimal places.",
+          "POW-7.03/s3": "Wrote 4 with 2 decimal places, filling in zeros in front: 0.04."
+        },
+        "templateId": "POW-7.03/t-exam-two-tiles",
+        "numbers": [
+          "0.2",
+          "0.3",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "0.4",
+            "mistakeId": "POW-7.03/m1",
+            "failingStep": "POW-7.03/s1",
+            "reveals": [
+              "POW-7.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-7.03/m3",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "DEC-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.03/f22-01.3",
+        "prompt": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.3 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f22-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 0.2 m and the other has sides of 0.3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "0.04"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "0.09"
+          }
+        ],
+        "context": "two-decimals",
+        "answer": "0.13",
+        "accepted": [
+          "13/100",
+          "0.13",
+          "0.130"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s3": "0.04 + 0.09 = 0.13."
+        },
+        "templateId": "POW-7.03/t-exam-two-tiles",
+        "numbers": [
+          "0.2",
+          "0.3",
+          "0.04",
+          "0.09",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "0.25",
+            "mistakeId": "POW-7.03/m9",
+            "failingStep": "POW-7.03/s2",
+            "reveals": [
+              "POW-7.03"
+            ]
+          },
+          {
+            "value": "0.05",
+            "mistakeId": "POW-7.03/m10",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          },
+          {
+            "value": "0.5",
+            "mistakeId": "POW-7.03/m11",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.03/f26-01.1",
+        "prompt": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f26-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.",
+        "context": "tile-floor",
+        "answer": "0.25",
+        "accepted": [
+          "1/4",
+          "0.25",
+          "0.250"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s1": "Put the point aside and squared the digits: 5 × 5 = 25.",
+          "POW-7.03/s2": "0.5 has 1 decimal place, so the answer has 2 decimal places.",
+          "POW-7.03/s3": "Wrote 25 with 2 decimal places, filling in zeros in front: 0.25."
+        },
+        "templateId": "POW-7.03/t-exam-floor-cost",
+        "numbers": [
+          "0.5",
+          "4",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "2.5",
+            "mistakeId": "POW-7.03/m2",
+            "failingStep": "POW-7.03/s2",
+            "reveals": [
+              "DEC-7.03"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "POW-7.03/m1",
+            "failingStep": "POW-7.03/s1",
+            "reveals": [
+              "POW-7.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-7.03/m5",
+            "failingStep": "POW-7.03/s1",
+            "reveals": [
+              "POW-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.03/f26-01.2",
+        "prompt": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f26-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.5 m, and 4 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.25"
+          }
+        ],
+        "context": "tile-floor",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s3": "Each tile is 0.25 m^2, and there are 4 of them: 4 × 0.25 = 1."
+        },
+        "templateId": "POW-7.03/t-exam-floor-cost",
+        "numbers": [
+          "0.5",
+          "4",
+          "0.25",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-7.03/m7",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          },
+          {
+            "value": "10",
+            "mistakeId": "POW-7.03/m2",
+            "failingStep": "POW-7.03/s2",
+            "reveals": [
+              "DEC-7.03"
+            ]
+          },
+          {
+            "value": "4.25",
+            "mistakeId": "POW-7.03/m8",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.03/f35-01.1",
+        "prompt": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f35-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.",
+        "context": "tile-floor",
+        "answer": "0.36",
+        "accepted": [
+          "9/25",
+          "0.36",
+          "0.360"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s1": "Put the point aside and squared the digits: 6 × 6 = 36.",
+          "POW-7.03/s2": "0.6 has 1 decimal place, so the answer has 2 decimal places.",
+          "POW-7.03/s3": "Wrote 36 with 2 decimal places, filling in zeros in front: 0.36."
+        },
+        "templateId": "POW-7.03/t-exam-floor-cost",
+        "numbers": [
+          "0.6",
+          "25",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "3.6",
+            "mistakeId": "POW-7.03/m2",
+            "failingStep": "POW-7.03/s2",
+            "reveals": [
+              "DEC-7.03"
+            ]
+          },
+          {
+            "value": "1.2",
+            "mistakeId": "POW-7.03/m1",
+            "failingStep": "POW-7.03/s1",
+            "reveals": [
+              "POW-7.01"
+            ]
+          },
+          {
+            "value": "2.4",
+            "mistakeId": "POW-7.03/m5",
+            "failingStep": "POW-7.03/s1",
+            "reveals": [
+              "POW-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.03/f35-01.2",
+        "prompt": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f35-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.6 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.36"
+          }
+        ],
+        "context": "tile-floor",
+        "answer": "9",
+        "accepted": [
+          "9",
+          "9.0",
+          "+9",
+          "9.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s3": "Each tile is 0.36 m^2, and there are 25 of them: 25 × 0.36 = 9."
+        },
+        "templateId": "POW-7.03/t-exam-floor-cost",
+        "numbers": [
+          "0.6",
+          "25",
+          "0.36",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "15",
+            "mistakeId": "POW-7.03/m7",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          },
+          {
+            "value": "90",
+            "mistakeId": "POW-7.03/m2",
+            "failingStep": "POW-7.03/s2",
+            "reveals": [
+              "DEC-7.03"
+            ]
+          },
+          {
+            "value": "25.36",
+            "mistakeId": "POW-7.03/m8",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.03/f37-01.1",
+        "prompt": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f37-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.",
+        "context": "tile-floor",
+        "answer": "0.04",
+        "accepted": [
+          "1/25",
+          "0.04",
+          "0.040"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s1": "Put the point aside and squared the digits: 2 × 2 = 4.",
+          "POW-7.03/s2": "0.2 has 1 decimal place, so the answer has 2 decimal places.",
+          "POW-7.03/s3": "Wrote 4 with 2 decimal places, filling in zeros in front: 0.04."
+        },
+        "templateId": "POW-7.03/t-exam-floor-cost",
+        "numbers": [
+          "0.2",
+          "25",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "0.4",
+            "mistakeId": "POW-7.03/m2",
+            "failingStep": "POW-7.03/s2",
+            "reveals": [
+              "DEC-7.03"
+            ]
+          },
+          {
+            "value": "0.8",
+            "mistakeId": "POW-7.03/m5",
+            "failingStep": "POW-7.03/s1",
+            "reveals": [
+              "POW-7.03"
+            ]
+          },
+          {
+            "value": "0.004",
+            "mistakeId": "POW-7.03/m4",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "DEC-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.03/f37-01.2",
+        "prompt": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f37-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.2 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.04"
+          }
+        ],
+        "context": "tile-floor",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s3": "Each tile is 0.04 m^2, and there are 25 of them: 25 × 0.04 = 1."
+        },
+        "templateId": "POW-7.03/t-exam-floor-cost",
+        "numbers": [
+          "0.2",
+          "25",
+          "0.04",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "5",
+            "mistakeId": "POW-7.03/m7",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          },
+          {
+            "value": "10",
+            "mistakeId": "POW-7.03/m2",
+            "failingStep": "POW-7.03/s2",
+            "reveals": [
+              "DEC-7.03"
+            ]
+          },
+          {
+            "value": "25.04",
+            "mistakeId": "POW-7.03/m8",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.03/f39-01.2",
+        "prompt": "A square tile has sides of 0.8 m, and 25 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.03/f39-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.8 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.64"
+          }
+        ],
+        "context": "tile-floor",
+        "answer": "16",
+        "accepted": [
+          "16",
+          "16.0",
+          "+16",
+          "16.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s3": "Each tile is 0.64 m^2, and there are 25 of them: 25 × 0.64 = 16."
+        },
+        "templateId": "POW-7.03/t-exam-floor-cost",
+        "numbers": [
+          "0.8",
+          "25",
+          "0.64",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "20",
+            "mistakeId": "POW-7.03/m7",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          },
+          {
+            "value": "160",
+            "mistakeId": "POW-7.03/m2",
+            "failingStep": "POW-7.03/s2",
+            "reveals": [
+              "DEC-7.03"
+            ]
+          },
+          {
+            "value": "25.64",
+            "mistakeId": "POW-7.03/m8",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.03/f39-01.3",
+        "prompt": "A square tile has sides of 0.8 m, and 25 of these tiles cover a floor.\n(c) Floor polish costs KSh 40 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.03/f39-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 0.8 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "0.64"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "16"
+          }
+        ],
+        "context": "tile-floor",
+        "answer": "640",
+        "accepted": [
+          "640",
+          "640.0",
+          "+640",
+          "640.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.03/s3": "The floor is 16 m^2, and each square metre costs KSh 40: 16 × 40 = 640."
+        },
+        "templateId": "POW-7.03/t-exam-floor-cost",
+        "numbers": [
+          "0.8",
+          "25",
+          "0.64",
+          "16",
+          "40"
+        ],
+        "distractors": [
+          {
+            "value": "25.6",
+            "mistakeId": "POW-7.03/m14",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          },
+          {
+            "value": "800",
+            "mistakeId": "POW-7.03/m7",
+            "failingStep": "POW-7.03/s3",
+            "reveals": [
+              "POW-7.03"
+            ]
+          },
+          {
+            "value": "56",
+            "mistakeId": "POW-7.03/m8",
+            "failingStep": "POW-7.03/s3",
             "reveals": [
               "POW-7.03"
             ]

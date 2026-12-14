@@ -216,7 +216,7 @@ export default {
           stem: `Here are four numbers: ${whichList(s.order)}.`,
           parts: [
             whichPart(s, { label: '(a)', marks: 1, prompt: 'Which of these numbers is prime?' }),
-            nextPart(s.p, { label: '(b)', marks: 2, prompt: `Hence write down the smallest prime number bigger than ${fmt(s.p)}.` }),
+            nextPart(s.p, { label: '(b)', marks: 2, prompt: 'Hence write down the smallest prime number bigger than your answer to (a).' }),
           ],
         };
       },

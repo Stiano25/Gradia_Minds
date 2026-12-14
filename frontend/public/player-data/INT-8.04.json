@@ -6178,6 +6178,10 @@
       {
         "id": "INT-8.04/f1-01.1",
         "prompt": "Imagine Nairobi is 19 °C at noon and the top of Mt Kenya is −9 °C.\n(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 19 − (−9). Type the number of degrees.",
+        "group": "INT-8.04/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 19 °C at noon and the top of Mt Kenya is −9 °C.",
         "context": "nairobi-mt-kenya",
         "answer": "28",
         "accepted": [
@@ -6221,7 +6225,17 @@
       },
       {
         "id": "INT-8.04/f1-01.2",
-        "prompt": "Imagine Nairobi is 19 °C at noon and the top of Mt Kenya is −9 °C.\n(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 19 − (−9).\nAnswer: 28\n(b) Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+        "prompt": "Imagine Nairobi is 19 °C at noon and the top of Mt Kenya is −9 °C.\n(b) Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+        "group": "INT-8.04/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 19 °C at noon and the top of Mt Kenya is −9 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 19 − (−9).",
+            "answer": "28"
+          }
+        ],
         "context": "nairobi-mt-kenya",
         "answer": "-37",
         "accepted": [
@@ -6275,6 +6289,10 @@
       {
         "id": "INT-8.04/f2-01.1",
         "prompt": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −9 °C.\n(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 23 − (−9). Type the number of degrees.",
+        "group": "INT-8.04/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −9 °C.",
         "context": "nairobi-mt-kenya",
         "answer": "32",
         "accepted": [
@@ -6318,7 +6336,17 @@
       },
       {
         "id": "INT-8.04/f2-01.2",
-        "prompt": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −9 °C.\n(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 23 − (−9).\nAnswer: 32\n(b) Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+        "prompt": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −9 °C.\n(b) Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+        "group": "INT-8.04/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −9 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 23 − (−9).",
+            "answer": "32"
+          }
+        ],
         "context": "nairobi-mt-kenya",
         "answer": "-41",
         "accepted": [
@@ -6372,6 +6400,10 @@
       {
         "id": "INT-8.04/f3-01.1",
         "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 2 is above the ground and floor −3 is a basement.\n(a) How many floors higher is floor 2 than floor −3? Work out 2 − (−3). Type the number of floors.",
+        "group": "INT-8.04/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 2 is above the ground and floor −3 is a basement.",
         "context": "tower-lift",
         "answer": "5",
         "accepted": [
@@ -6418,7 +6450,17 @@
       },
       {
         "id": "INT-8.04/f3-01.2",
-        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 2 is above the ground and floor −3 is a basement.\n(a) How many floors higher is floor 2 than floor −3? Work out 2 − (−3).\nAnswer: 5\n(b) A lift starts on floor 6 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 2 is above the ground and floor −3 is a basement.\n(b) A lift starts on floor 6 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "group": "INT-8.04/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 2 is above the ground and floor −3 is a basement.",
+        "earlier": [
+          {
+            "prompt": "(a) How many floors higher is floor 2 than floor −3? Work out 2 − (−3).",
+            "answer": "5"
+          }
+        ],
         "context": "tower-lift",
         "answer": "1",
         "accepted": [
@@ -6464,6 +6506,10 @@
       {
         "id": "INT-8.04/f4-01.1",
         "prompt": "Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−50) − (−10) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-40",
         "accepted": [
@@ -6518,7 +6564,17 @@
       },
       {
         "id": "INT-8.04/f4-01.2",
-        "prompt": "Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−50) − (−10) to find her new money position.\nAnswer: -40\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 10 from her. Work out (−50) − (−10) to find her new money position.",
+            "answer": "-40"
+          }
+        ],
         "context": "cancelled-debt",
         "answer": "10",
         "accepted": [
@@ -6571,6 +6627,10 @@
       {
         "id": "INT-8.04/f5-01.1",
         "prompt": "Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−80) − (−40) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-40",
         "accepted": [
@@ -6625,7 +6685,17 @@
       },
       {
         "id": "INT-8.04/f5-01.2",
-        "prompt": "Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−80) − (−40) to find her new money position.\nAnswer: -40\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 40 from her. Work out (−80) − (−40) to find her new money position.",
+            "answer": "-40"
+          }
+        ],
         "context": "cancelled-debt",
         "answer": "0",
         "accepted": [
@@ -6677,6 +6747,10 @@
       {
         "id": "INT-8.04/f6-01.1",
         "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −3 °C.\n(a) It falls by 8 degrees by 7 a.m. Write this as a subtraction and find the temperature. Type the temperature, without the units.",
+        "group": "INT-8.04/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −3 °C.",
         "context": "nyahururu",
         "answer": "-11",
         "accepted": [
@@ -6730,7 +6804,17 @@
       },
       {
         "id": "INT-8.04/f6-01.2",
-        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −3 °C.\n(a) It falls by 8 degrees by 7 a.m. Write this as a subtraction and find the temperature.\nAnswer: -11\n(b) At noon it is 12 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −3 °C.\n(b) At noon it is 12 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+        "group": "INT-8.04/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −3 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) It falls by 8 degrees by 7 a.m. Write this as a subtraction and find the temperature.",
+            "answer": "-11"
+          }
+        ],
         "context": "nyahururu",
         "answer": "23",
         "accepted": [
@@ -6776,6 +6860,10 @@
       {
         "id": "INT-8.04/f7-01.1",
         "prompt": "Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−60) − (−40) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-20",
         "accepted": [
@@ -6830,7 +6918,17 @@
       },
       {
         "id": "INT-8.04/f7-01.2",
-        "prompt": "Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−60) − (−40) to find her new money position.\nAnswer: -20\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 40 from her. Work out (−60) − (−40) to find her new money position.",
+            "answer": "-20"
+          }
+        ],
         "context": "cancelled-debt",
         "answer": "40",
         "accepted": [
@@ -6883,6 +6981,10 @@
       {
         "id": "INT-8.04/f8-01.1",
         "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−50) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-20",
         "accepted": [
@@ -6937,7 +7039,17 @@
       },
       {
         "id": "INT-8.04/f8-01.2",
-        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−50) − (−30) to find her new money position.\nAnswer: -20\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 30 from her. Work out (−50) − (−30) to find her new money position.",
+            "answer": "-20"
+          }
+        ],
         "context": "cancelled-debt",
         "answer": "0",
         "accepted": [
@@ -6989,6 +7101,10 @@
       {
         "id": "INT-8.04/f9-01.1",
         "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.\n(a) It falls by 4 degrees by 7 a.m. Write this as a subtraction and find the temperature. Type the temperature, without the units.",
+        "group": "INT-8.04/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.",
         "context": "nyahururu",
         "answer": "-9",
         "accepted": [
@@ -7042,7 +7158,17 @@
       },
       {
         "id": "INT-8.04/f9-01.2",
-        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.\n(a) It falls by 4 degrees by 7 a.m. Write this as a subtraction and find the temperature.\nAnswer: -9\n(b) At noon it is 11 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.\n(b) At noon it is 11 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+        "group": "INT-8.04/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) It falls by 4 degrees by 7 a.m. Write this as a subtraction and find the temperature.",
+            "answer": "-9"
+          }
+        ],
         "context": "nyahururu",
         "answer": "20",
         "accepted": [
@@ -7088,6 +7214,10 @@
       {
         "id": "INT-8.04/f10-01.1",
         "prompt": "Imagine Nairobi is 17 °C at noon and the top of Mt Kenya is −4 °C.\n(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 17 − (−4). Type the number of degrees.",
+        "group": "INT-8.04/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 17 °C at noon and the top of Mt Kenya is −4 °C.",
         "context": "nairobi-mt-kenya",
         "answer": "21",
         "accepted": [
@@ -7131,7 +7261,17 @@
       },
       {
         "id": "INT-8.04/f10-01.2",
-        "prompt": "Imagine Nairobi is 17 °C at noon and the top of Mt Kenya is −4 °C.\n(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 17 − (−4).\nAnswer: 21\n(b) Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+        "prompt": "Imagine Nairobi is 17 °C at noon and the top of Mt Kenya is −4 °C.\n(b) Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+        "group": "INT-8.04/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 17 °C at noon and the top of Mt Kenya is −4 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 17 − (−4).",
+            "answer": "21"
+          }
+        ],
         "context": "nairobi-mt-kenya",
         "answer": "-25",
         "accepted": [
@@ -7185,6 +7325,10 @@
       {
         "id": "INT-8.04/f11-01.1",
         "prompt": "Imagine Nairobi is 16 °C at noon and the top of Mt Kenya is −9 °C.\n(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 16 − (−9). Type the number of degrees.",
+        "group": "INT-8.04/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 16 °C at noon and the top of Mt Kenya is −9 °C.",
         "context": "nairobi-mt-kenya",
         "answer": "25",
         "accepted": [
@@ -7228,7 +7372,17 @@
       },
       {
         "id": "INT-8.04/f11-01.2",
-        "prompt": "Imagine Nairobi is 16 °C at noon and the top of Mt Kenya is −9 °C.\n(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 16 − (−9).\nAnswer: 25\n(b) Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+        "prompt": "Imagine Nairobi is 16 °C at noon and the top of Mt Kenya is −9 °C.\n(b) Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+        "group": "INT-8.04/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 16 °C at noon and the top of Mt Kenya is −9 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 16 − (−9).",
+            "answer": "25"
+          }
+        ],
         "context": "nairobi-mt-kenya",
         "answer": "-34",
         "accepted": [
@@ -7282,6 +7436,10 @@
       {
         "id": "INT-8.04/f12-01.1",
         "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −6 is a basement.\n(a) How many floors higher is floor 4 than floor −6? Work out 4 − (−6). Type the number of floors.",
+        "group": "INT-8.04/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −6 is a basement.",
         "context": "tower-lift",
         "answer": "10",
         "accepted": [
@@ -7328,7 +7486,17 @@
       },
       {
         "id": "INT-8.04/f12-01.2",
-        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −6 is a basement.\n(a) How many floors higher is floor 4 than floor −6? Work out 4 − (−6).\nAnswer: 10\n(b) A lift starts on floor 3 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −6 is a basement.\n(b) A lift starts on floor 3 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "group": "INT-8.04/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −6 is a basement.",
+        "earlier": [
+          {
+            "prompt": "(a) How many floors higher is floor 4 than floor −6? Work out 4 − (−6).",
+            "answer": "10"
+          }
+        ],
         "context": "tower-lift",
         "answer": "-7",
         "accepted": [
@@ -7376,6 +7544,10 @@
       {
         "id": "INT-8.04/f13-01.1",
         "prompt": "Imagine Nairobi is 25 °C at noon and the top of Mt Kenya is −5 °C.\n(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 25 − (−5). Type the number of degrees.",
+        "group": "INT-8.04/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 25 °C at noon and the top of Mt Kenya is −5 °C.",
         "context": "nairobi-mt-kenya",
         "answer": "30",
         "accepted": [
@@ -7419,7 +7591,17 @@
       },
       {
         "id": "INT-8.04/f13-01.2",
-        "prompt": "Imagine Nairobi is 25 °C at noon and the top of Mt Kenya is −5 °C.\n(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 25 − (−5).\nAnswer: 30\n(b) Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+        "prompt": "Imagine Nairobi is 25 °C at noon and the top of Mt Kenya is −5 °C.\n(b) Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+        "group": "INT-8.04/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 25 °C at noon and the top of Mt Kenya is −5 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 25 − (−5).",
+            "answer": "30"
+          }
+        ],
         "context": "nairobi-mt-kenya",
         "answer": "-35",
         "accepted": [
@@ -7472,7 +7654,17 @@
       },
       {
         "id": "INT-8.04/f14-01.2",
-        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.\n(a) It falls by 4 degrees by 7 a.m. Write this as a subtraction and find the temperature.\nAnswer: -9\n(b) At noon it is 8 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.\n(b) At noon it is 8 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+        "group": "INT-8.04/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) It falls by 4 degrees by 7 a.m. Write this as a subtraction and find the temperature.",
+            "answer": "-9"
+          }
+        ],
         "context": "nyahururu",
         "answer": "17",
         "accepted": [
@@ -7518,6 +7710,10 @@
       {
         "id": "INT-8.04/f15-01.1",
         "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−70) − (−20) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-50",
         "accepted": [
@@ -7572,7 +7768,17 @@
       },
       {
         "id": "INT-8.04/f15-01.2",
-        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−70) − (−20) to find her new money position.\nAnswer: -50\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 20 from her. Work out (−70) − (−20) to find her new money position.",
+            "answer": "-50"
+          }
+        ],
         "context": "cancelled-debt",
         "answer": "10",
         "accepted": [
@@ -7625,6 +7831,10 @@
       {
         "id": "INT-8.04/f16-01.1",
         "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 80 from her. Work out (−50) − (−80) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "30",
         "accepted": [
@@ -7677,7 +7887,17 @@
       },
       {
         "id": "INT-8.04/f16-01.2",
-        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 80 from her. Work out (−50) − (−80) to find her new money position.\nAnswer: 30\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 80 from her. Work out (−50) − (−80) to find her new money position.",
+            "answer": "30"
+          }
+        ],
         "context": "cancelled-debt",
         "answer": "90",
         "accepted": [
@@ -7722,6 +7942,10 @@
       {
         "id": "INT-8.04/f17-01.1",
         "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−60) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-30",
         "accepted": [
@@ -7776,7 +8000,17 @@
       },
       {
         "id": "INT-8.04/f17-01.2",
-        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−60) − (−30) to find her new money position.\nAnswer: -30\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 30 from her. Work out (−60) − (−30) to find her new money position.",
+            "answer": "-30"
+          }
+        ],
         "context": "cancelled-debt",
         "answer": "30",
         "accepted": [
@@ -7829,6 +8063,10 @@
       {
         "id": "INT-8.04/f18-01.1",
         "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 8 is above the ground and floor −2 is a basement.\n(a) How many floors higher is floor 8 than floor −2? Work out 8 − (−2). Type the number of floors.",
+        "group": "INT-8.04/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 8 is above the ground and floor −2 is a basement.",
         "context": "tower-lift",
         "answer": "10",
         "accepted": [
@@ -7875,7 +8113,17 @@
       },
       {
         "id": "INT-8.04/f18-01.2",
-        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 8 is above the ground and floor −2 is a basement.\n(a) How many floors higher is floor 8 than floor −2? Work out 8 − (−2).\nAnswer: 10\n(b) A lift starts on floor 4 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 8 is above the ground and floor −2 is a basement.\n(b) A lift starts on floor 4 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "group": "INT-8.04/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 8 is above the ground and floor −2 is a basement.",
+        "earlier": [
+          {
+            "prompt": "(a) How many floors higher is floor 8 than floor −2? Work out 8 − (−2).",
+            "answer": "10"
+          }
+        ],
         "context": "tower-lift",
         "answer": "-6",
         "accepted": [
@@ -7923,6 +8171,10 @@
       {
         "id": "INT-8.04/f19-01.1",
         "prompt": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −8 °C.\n(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 23 − (−8). Type the number of degrees.",
+        "group": "INT-8.04/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −8 °C.",
         "context": "nairobi-mt-kenya",
         "answer": "31",
         "accepted": [
@@ -7966,7 +8218,17 @@
       },
       {
         "id": "INT-8.04/f19-01.2",
-        "prompt": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −8 °C.\n(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 23 − (−8).\nAnswer: 31\n(b) Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+        "prompt": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −8 °C.\n(b) Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+        "group": "INT-8.04/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −8 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 23 − (−8).",
+            "answer": "31"
+          }
+        ],
         "context": "nairobi-mt-kenya",
         "answer": "-39",
         "accepted": [
@@ -8020,6 +8282,10 @@
       {
         "id": "INT-8.04/f20-01.1",
         "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −4 °C.\n(a) It falls by 3 degrees by 7 a.m. Write this as a subtraction and find the temperature. Type the temperature, without the units.",
+        "group": "INT-8.04/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −4 °C.",
         "context": "nyahururu",
         "answer": "-7",
         "accepted": [
@@ -8073,7 +8339,17 @@
       },
       {
         "id": "INT-8.04/f20-01.2",
-        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −4 °C.\n(a) It falls by 3 degrees by 7 a.m. Write this as a subtraction and find the temperature.\nAnswer: -7\n(b) At noon it is 5 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −4 °C.\n(b) At noon it is 5 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+        "group": "INT-8.04/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −4 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) It falls by 3 degrees by 7 a.m. Write this as a subtraction and find the temperature.",
+            "answer": "-7"
+          }
+        ],
         "context": "nyahururu",
         "answer": "12",
         "accepted": [
@@ -8118,7 +8394,17 @@
       },
       {
         "id": "INT-8.04/f21-01.2",
-        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 6 is above the ground and floor −4 is a basement.\n(a) How many floors higher is floor 6 than floor −4? Work out 6 − (−4).\nAnswer: 10\n(b) A lift starts on floor 5 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 6 is above the ground and floor −4 is a basement.\n(b) A lift starts on floor 5 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "group": "INT-8.04/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 6 is above the ground and floor −4 is a basement.",
+        "earlier": [
+          {
+            "prompt": "(a) How many floors higher is floor 6 than floor −4? Work out 6 − (−4).",
+            "answer": "10"
+          }
+        ],
         "context": "tower-lift",
         "answer": "-5",
         "accepted": [
@@ -8166,6 +8452,10 @@
       {
         "id": "INT-8.04/f22-01.1",
         "prompt": "Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-20",
         "accepted": [
@@ -8220,7 +8510,17 @@
       },
       {
         "id": "INT-8.04/f22-01.2",
-        "prompt": "Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position.\nAnswer: -20\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position.",
+            "answer": "-20"
+          }
+        ],
         "context": "cancelled-debt",
         "answer": "0",
         "accepted": [
@@ -8272,6 +8572,10 @@
       {
         "id": "INT-8.04/f23-01.1",
         "prompt": "Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−80) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-50",
         "accepted": [
@@ -8326,7 +8630,17 @@
       },
       {
         "id": "INT-8.04/f23-01.2",
-        "prompt": "Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−80) − (−30) to find her new money position.\nAnswer: -50\n(b) Then a friend takes away another debt of KSh 10. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 10. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 30 from her. Work out (−80) − (−30) to find her new money position.",
+            "answer": "-50"
+          }
+        ],
         "context": "cancelled-debt",
         "answer": "-40",
         "accepted": [
@@ -8380,7 +8694,17 @@
       },
       {
         "id": "INT-8.04/f24-01.2",
-        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position.\nAnswer: -20\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position.",
+            "answer": "-20"
+          }
+        ],
         "context": "cancelled-debt",
         "answer": "30",
         "accepted": [
@@ -8433,6 +8757,10 @@
       {
         "id": "INT-8.04/f25-01.1",
         "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 2 is above the ground and floor −2 is a basement.\n(a) How many floors higher is floor 2 than floor −2? Work out 2 − (−2). Type the number of floors.",
+        "group": "INT-8.04/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 2 is above the ground and floor −2 is a basement.",
         "context": "tower-lift",
         "answer": "4",
         "accepted": [
@@ -8479,7 +8807,17 @@
       },
       {
         "id": "INT-8.04/f25-01.2",
-        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 2 is above the ground and floor −2 is a basement.\n(a) How many floors higher is floor 2 than floor −2? Work out 2 − (−2).\nAnswer: 4\n(b) A lift starts on floor 1 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 2 is above the ground and floor −2 is a basement.\n(b) A lift starts on floor 1 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "group": "INT-8.04/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 2 is above the ground and floor −2 is a basement.",
+        "earlier": [
+          {
+            "prompt": "(a) How many floors higher is floor 2 than floor −2? Work out 2 − (−2).",
+            "answer": "4"
+          }
+        ],
         "context": "tower-lift",
         "answer": "-3",
         "accepted": [
@@ -8527,6 +8865,10 @@
       {
         "id": "INT-8.04/f26-01.1",
         "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.\n(a) It falls by 6 degrees by 7 a.m. Write this as a subtraction and find the temperature. Type the temperature, without the units.",
+        "group": "INT-8.04/f26-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.",
         "context": "nyahururu",
         "answer": "-11",
         "accepted": [
@@ -8580,7 +8922,17 @@
       },
       {
         "id": "INT-8.04/f26-01.2",
-        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.\n(a) It falls by 6 degrees by 7 a.m. Write this as a subtraction and find the temperature.\nAnswer: -11\n(b) At noon it is 7 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.\n(b) At noon it is 7 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+        "group": "INT-8.04/f26-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) It falls by 6 degrees by 7 a.m. Write this as a subtraction and find the temperature.",
+            "answer": "-11"
+          }
+        ],
         "context": "nyahururu",
         "answer": "18",
         "accepted": [
@@ -8626,6 +8978,10 @@
       {
         "id": "INT-8.04/f27-01.1",
         "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −5 is a basement.\n(a) How many floors higher is floor 4 than floor −5? Work out 4 − (−5). Type the number of floors.",
+        "group": "INT-8.04/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −5 is a basement.",
         "context": "tower-lift",
         "answer": "9",
         "accepted": [
@@ -8672,7 +9028,17 @@
       },
       {
         "id": "INT-8.04/f27-01.2",
-        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −5 is a basement.\n(a) How many floors higher is floor 4 than floor −5? Work out 4 − (−5).\nAnswer: 9\n(b) A lift starts on floor 5 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −5 is a basement.\n(b) A lift starts on floor 5 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "group": "INT-8.04/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −5 is a basement.",
+        "earlier": [
+          {
+            "prompt": "(a) How many floors higher is floor 4 than floor −5? Work out 4 − (−5).",
+            "answer": "9"
+          }
+        ],
         "context": "tower-lift",
         "answer": "-4",
         "accepted": [
@@ -8720,6 +9086,10 @@
       {
         "id": "INT-8.04/f29-01.1",
         "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−60) − (−10) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f29-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-50",
         "accepted": [
@@ -8774,7 +9144,17 @@
       },
       {
         "id": "INT-8.04/f29-01.2",
-        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−60) − (−10) to find her new money position.\nAnswer: -50\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f29-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 10 from her. Work out (−60) − (−10) to find her new money position.",
+            "answer": "-50"
+          }
+        ],
         "context": "cancelled-debt",
         "answer": "-30",
         "accepted": [
@@ -8829,6 +9209,10 @@
       {
         "id": "INT-8.04/f30-01.1",
         "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −2 is a basement.\n(a) How many floors higher is floor 4 than floor −2? Work out 4 − (−2). Type the number of floors.",
+        "group": "INT-8.04/f30-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −2 is a basement.",
         "context": "tower-lift",
         "answer": "6",
         "accepted": [
@@ -8875,7 +9259,17 @@
       },
       {
         "id": "INT-8.04/f30-01.2",
-        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −2 is a basement.\n(a) How many floors higher is floor 4 than floor −2? Work out 4 − (−2).\nAnswer: 6\n(b) A lift starts on floor 4 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −2 is a basement.\n(b) A lift starts on floor 4 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "group": "INT-8.04/f30-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −2 is a basement.",
+        "earlier": [
+          {
+            "prompt": "(a) How many floors higher is floor 4 than floor −2? Work out 4 − (−2).",
+            "answer": "6"
+          }
+        ],
         "context": "tower-lift",
         "answer": "-2",
         "accepted": [
@@ -8923,6 +9317,10 @@
       {
         "id": "INT-8.04/f31-01.1",
         "prompt": "Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−70) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f31-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-40",
         "accepted": [
@@ -8977,7 +9375,17 @@
       },
       {
         "id": "INT-8.04/f31-01.2",
-        "prompt": "Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−70) − (−30) to find her new money position.\nAnswer: -40\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f31-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 30 from her. Work out (−70) − (−30) to find her new money position.",
+            "answer": "-40"
+          }
+        ],
         "context": "cancelled-debt",
         "answer": "0",
         "accepted": [
@@ -9029,6 +9437,10 @@
       {
         "id": "INT-8.04/f32-01.1",
         "prompt": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−50) − (−20) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f32-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-30",
         "accepted": [
@@ -9083,7 +9495,17 @@
       },
       {
         "id": "INT-8.04/f32-01.2",
-        "prompt": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−50) − (−20) to find her new money position.\nAnswer: -30\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f32-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 20 from her. Work out (−50) − (−20) to find her new money position.",
+            "answer": "-30"
+          }
+        ],
         "context": "cancelled-debt",
         "answer": "-10",
         "accepted": [
@@ -9137,7 +9559,17 @@
       },
       {
         "id": "INT-8.04/f33-01.2",
-        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −3 °C.\n(a) It falls by 8 degrees by 7 a.m. Write this as a subtraction and find the temperature.\nAnswer: -11\n(b) At noon it is 11 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −3 °C.\n(b) At noon it is 11 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+        "group": "INT-8.04/f33-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −3 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) It falls by 8 degrees by 7 a.m. Write this as a subtraction and find the temperature.",
+            "answer": "-11"
+          }
+        ],
         "context": "nyahururu",
         "answer": "22",
         "accepted": [
@@ -9172,6 +9604,238 @@
           },
           {
             "value": "21",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "INT-8.04/f14-01.1",
+        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.\n(a) It falls by 4 degrees by 7 a.m. Write this as a subtraction and find the temperature. Type the temperature, without the units.",
+        "group": "INT-8.04/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −5 °C.",
+        "context": "nyahururu",
+        "answer": "-9",
+        "accepted": [
+          "-9",
+          "−9",
+          "-9.0",
+          "−9.0",
+          "-9.00",
+          "−9.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −9 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-nyahururu",
+        "numbers": [
+          "6",
+          "5",
+          "4",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "-1",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "INT-8.04/m2",
+            "failingStep": "INT-8.04/s1",
+            "reveals": [
+              "INT-8.02"
+            ]
+          },
+          {
+            "value": "-8",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.04/f21-01.1",
+        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 6 is above the ground and floor −4 is a basement.\n(a) How many floors higher is floor 6 than floor −4? Work out 6 − (−4). Type the number of floors.",
+        "group": "INT-8.04/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 6 is above the ground and floor −4 is a basement.",
+        "context": "tower-lift",
+        "answer": "10",
+        "accepted": [
+          "10",
+          "10.0",
+          "+10",
+          "10.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on 10 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-tower-lift",
+        "numbers": [
+          "0",
+          "6",
+          "4",
+          "6",
+          "4",
+          "6",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "9",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.04/f24-01.1",
+        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "context": "cancelled-debt",
+        "answer": "-20",
+        "accepted": [
+          "-20",
+          "−20",
+          "-20.0",
+          "−20.0",
+          "-20.00",
+          "−20.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −50, so you moved right.",
+          "INT-8.04/s3": "You counted 50 jumps along the line.",
+          "INT-8.04/s4": "You landed on −20 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-cancelled-debt",
+        "numbers": [
+          "70",
+          "70",
+          "50",
+          "70",
+          "50"
+        ],
+        "distractors": [
+          {
+            "value": "-120",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "120",
+            "mistakeId": "INT-8.04/m2",
+            "failingStep": "INT-8.04/s1",
+            "reveals": [
+              "INT-8.02"
+            ]
+          },
+          {
+            "value": "-21",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.04/f33-01.1",
+        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −3 °C.\n(a) It falls by 8 degrees by 7 a.m. Write this as a subtraction and find the temperature. Type the temperature, without the units.",
+        "group": "INT-8.04/f33-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −3 °C.",
+        "context": "nyahururu",
+        "answer": "-11",
+        "accepted": [
+          "-11",
+          "−11",
+          "-11.0",
+          "−11.0",
+          "-11.00",
+          "−11.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.04/s2": "You took away 8, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 8 jumps along the line.",
+          "INT-8.04/s4": "You landed on −11 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-nyahururu",
+        "numbers": [
+          "6",
+          "3",
+          "8",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "5",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "-5",
+            "mistakeId": "INT-8.04/m2",
+            "failingStep": "INT-8.04/s1",
+            "reveals": [
+              "INT-8.02"
+            ]
+          },
+          {
+            "value": "-10",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [

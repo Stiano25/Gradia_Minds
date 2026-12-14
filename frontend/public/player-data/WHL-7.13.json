@@ -5853,6 +5853,9 @@
       {
         "id": "WHL-7.13/f1-01.1",
         "prompt": "(a) Write 600 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f1-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^3 × 3 × 5^2",
         "accepted": [
@@ -5900,7 +5903,16 @@
       },
       {
         "id": "WHL-7.13/f1-01.2",
-        "prompt": "(a) Write 600 as a product of prime factors, in index form.\nAnswer: 2^3 × 3 × 5^2\n(b) Multiply your answer to part (a) back out. What number does it make?",
+        "prompt": "(b) Multiply your answer to part (a) back out. What number does it make?",
+        "group": "WHL-7.13/f1-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 600 as a product of prime factors, in index form.",
+            "answer": "2^3 × 3 × 5^2"
+          }
+        ],
         "context": null,
         "answer": "600",
         "accepted": [
@@ -5953,6 +5965,10 @@
       {
         "id": "WHL-7.13/f2-01.1",
         "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 4,641 on the back of a card.\n(a) Write the code 4,641 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a game hides its safe code as a product of primes. A player finds the number 4,641 on the back of a card.",
         "context": "codes",
         "answer": "3 × 7 × 13 × 17",
         "accepted": [
@@ -6003,7 +6019,17 @@
       },
       {
         "id": "WHL-7.13/f2-01.2",
-        "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 4,641 on the back of a card.\n(a) Write the code 4,641 as a product of prime factors, in index form.\nAnswer: 3 × 7 × 13 × 17\n(b) Hence write the biggest prime factor of the code.",
+        "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 4,641 on the back of a card.\n(b) Hence write the biggest prime factor of the code.",
+        "group": "WHL-7.13/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a game hides its safe code as a product of primes. A player finds the number 4,641 on the back of a card.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the code 4,641 as a product of prime factors, in index form.",
+            "answer": "3 × 7 × 13 × 17"
+          }
+        ],
         "context": "codes",
         "answer": "17",
         "accepted": [
@@ -6057,6 +6083,9 @@
       {
         "id": "WHL-7.13/f3-01.1",
         "prompt": "(a) Write 2,772 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f3-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^2 × 3^2 × 7 × 11",
         "accepted": [
@@ -6105,7 +6134,16 @@
       },
       {
         "id": "WHL-7.13/f3-01.2",
-        "prompt": "(a) Write 2,772 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^2 × 7 × 11\n(b) Hence write the biggest prime factor of the number.",
+        "prompt": "(b) Hence write the biggest prime factor of the number.",
+        "group": "WHL-7.13/f3-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 2,772 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3^2 × 7 × 11"
+          }
+        ],
         "context": null,
         "answer": "11",
         "accepted": [
@@ -6158,6 +6196,10 @@
       {
         "id": "WHL-7.13/f4-01.1",
         "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 2,310 on the back of a card.\n(a) Write the code 2,310 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a game hides its safe code as a product of primes. A player finds the number 2,310 on the back of a card.",
         "context": "codes",
         "answer": "2 × 3 × 5 × 7 × 11",
         "accepted": [
@@ -6207,7 +6249,17 @@
       },
       {
         "id": "WHL-7.13/f4-01.2",
-        "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 2,310 on the back of a card.\n(a) Write the code 2,310 as a product of prime factors, in index form.\nAnswer: 2 × 3 × 5 × 7 × 11\n(b) Hence write the biggest prime factor of the code.",
+        "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 2,310 on the back of a card.\n(b) Hence write the biggest prime factor of the code.",
+        "group": "WHL-7.13/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a game hides its safe code as a product of primes. A player finds the number 2,310 on the back of a card.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the code 2,310 as a product of prime factors, in index form.",
+            "answer": "2 × 3 × 5 × 7 × 11"
+          }
+        ],
         "context": "codes",
         "answer": "11",
         "accepted": [
@@ -6262,6 +6314,9 @@
       {
         "id": "WHL-7.13/f5-01.1",
         "prompt": "(a) Write 462 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f5-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 × 3 × 7 × 11",
         "accepted": [
@@ -6308,7 +6363,16 @@
       },
       {
         "id": "WHL-7.13/f5-01.2",
-        "prompt": "(a) Write 462 as a product of prime factors, in index form.\nAnswer: 2 × 3 × 7 × 11\n(b) Hence write how many primes appear in the factorisation of 462. Count repeats too.",
+        "prompt": "(b) Hence write how many primes appear in the factorisation of 462. Count repeats too.",
+        "group": "WHL-7.13/f5-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 462 as a product of prime factors, in index form.",
+            "answer": "2 × 3 × 7 × 11"
+          }
+        ],
         "context": null,
         "answer": "4",
         "accepted": [
@@ -6360,6 +6424,9 @@
       {
         "id": "WHL-7.13/f6-01.1",
         "prompt": "(a) Write 792 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f6-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^3 × 3^2 × 11",
         "accepted": [
@@ -6407,7 +6474,16 @@
       },
       {
         "id": "WHL-7.13/f6-01.2",
-        "prompt": "(a) Write 792 as a product of prime factors, in index form.\nAnswer: 2^3 × 3^2 × 11\n(b) Multiply your answer to part (a) back out. What number does it make?",
+        "prompt": "(b) Multiply your answer to part (a) back out. What number does it make?",
+        "group": "WHL-7.13/f6-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 792 as a product of prime factors, in index form.",
+            "answer": "2^3 × 3^2 × 11"
+          }
+        ],
         "context": null,
         "answer": "792",
         "accepted": [
@@ -6460,6 +6536,9 @@
       {
         "id": "WHL-7.13/f7-01.1",
         "prompt": "(a) Write 2,431 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f7-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "11 × 13 × 17",
         "accepted": [
@@ -6508,7 +6587,16 @@
       },
       {
         "id": "WHL-7.13/f7-01.2",
-        "prompt": "(a) Write 2,431 as a product of prime factors, in index form.\nAnswer: 11 × 13 × 17\n(b) Hence write the biggest prime factor of the number.",
+        "prompt": "(b) Hence write the biggest prime factor of the number.",
+        "group": "WHL-7.13/f7-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 2,431 as a product of prime factors, in index form.",
+            "answer": "11 × 13 × 17"
+          }
+        ],
         "context": null,
         "answer": "17",
         "accepted": [
@@ -6559,6 +6647,9 @@
       {
         "id": "WHL-7.13/f8-01.1",
         "prompt": "(a) Write 3,465 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f8-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3^2 × 5 × 7 × 11",
         "accepted": [
@@ -6607,7 +6698,16 @@
       },
       {
         "id": "WHL-7.13/f8-01.2",
-        "prompt": "(a) Write 3,465 as a product of prime factors, in index form.\nAnswer: 3^2 × 5 × 7 × 11\n(b) Hence write the biggest prime factor of the number.",
+        "prompt": "(b) Hence write the biggest prime factor of the number.",
+        "group": "WHL-7.13/f8-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 3,465 as a product of prime factors, in index form.",
+            "answer": "3^2 × 5 × 7 × 11"
+          }
+        ],
         "context": null,
         "answer": "11",
         "accepted": [
@@ -6660,6 +6760,9 @@
       {
         "id": "WHL-7.13/f10-01.1",
         "prompt": "(a) Write 1,540 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f10-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^2 × 5 × 7 × 11",
         "accepted": [
@@ -6708,7 +6811,16 @@
       },
       {
         "id": "WHL-7.13/f10-01.2",
-        "prompt": "(a) Write 1,540 as a product of prime factors, in index form.\nAnswer: 2^2 × 5 × 7 × 11\n(b) Hence write the biggest prime factor of the number.",
+        "prompt": "(b) Hence write the biggest prime factor of the number.",
+        "group": "WHL-7.13/f10-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 1,540 as a product of prime factors, in index form.",
+            "answer": "2^2 × 5 × 7 × 11"
+          }
+        ],
         "context": null,
         "answer": "11",
         "accepted": [
@@ -6760,6 +6872,9 @@
       {
         "id": "WHL-7.13/f11-01.1",
         "prompt": "(a) Write 1,890 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f11-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 × 3^3 × 5 × 7",
         "accepted": [
@@ -6808,7 +6923,16 @@
       },
       {
         "id": "WHL-7.13/f11-01.2",
-        "prompt": "(a) Write 1,890 as a product of prime factors, in index form.\nAnswer: 2 × 3^3 × 5 × 7\n(b) Hence write the biggest prime factor of the number.",
+        "prompt": "(b) Hence write the biggest prime factor of the number.",
+        "group": "WHL-7.13/f11-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 1,890 as a product of prime factors, in index form.",
+            "answer": "2 × 3^3 × 5 × 7"
+          }
+        ],
         "context": null,
         "answer": "7",
         "accepted": [
@@ -6861,6 +6985,10 @@
       {
         "id": "WHL-7.13/f12-01.1",
         "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,575 on the back of a card.\n(a) Write the code 1,575 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,575 on the back of a card.",
         "context": "codes",
         "answer": "3^2 × 5^2 × 7",
         "accepted": [
@@ -6911,7 +7039,17 @@
       },
       {
         "id": "WHL-7.13/f12-01.2",
-        "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,575 on the back of a card.\n(a) Write the code 1,575 as a product of prime factors, in index form.\nAnswer: 3^2 × 5^2 × 7\n(b) Hence write the biggest prime factor of the code.",
+        "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,575 on the back of a card.\n(b) Hence write the biggest prime factor of the code.",
+        "group": "WHL-7.13/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,575 on the back of a card.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the code 1,575 as a product of prime factors, in index form.",
+            "answer": "3^2 × 5^2 × 7"
+          }
+        ],
         "context": "codes",
         "answer": "7",
         "accepted": [
@@ -6966,6 +7104,9 @@
       {
         "id": "WHL-7.13/f13-01.1",
         "prompt": "(a) Write 396 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f13-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^2 × 3^2 × 11",
         "accepted": [
@@ -7013,7 +7154,16 @@
       },
       {
         "id": "WHL-7.13/f13-01.2",
-        "prompt": "(a) Write 396 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^2 × 11\n(b) Hence write how many primes appear in the factorisation of 396. Count repeats too.",
+        "prompt": "(b) Hence write how many primes appear in the factorisation of 396. Count repeats too.",
+        "group": "WHL-7.13/f13-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 396 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3^2 × 11"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -7066,6 +7216,9 @@
       {
         "id": "WHL-7.13/f14-01.1",
         "prompt": "(a) Write 504 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f14-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^3 × 3^2 × 7",
         "accepted": [
@@ -7113,7 +7266,16 @@
       },
       {
         "id": "WHL-7.13/f14-01.2",
-        "prompt": "(a) Write 504 as a product of prime factors, in index form.\nAnswer: 2^3 × 3^2 × 7\n(b) Hence write how many primes appear in the factorisation of 504. Count repeats too.",
+        "prompt": "(b) Hence write how many primes appear in the factorisation of 504. Count repeats too.",
+        "group": "WHL-7.13/f14-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 504 as a product of prime factors, in index form.",
+            "answer": "2^3 × 3^2 × 7"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -7166,6 +7328,9 @@
       {
         "id": "WHL-7.13/f15-01.1",
         "prompt": "(a) Write 960 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f15-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^6 × 3 × 5",
         "accepted": [
@@ -7213,7 +7378,16 @@
       },
       {
         "id": "WHL-7.13/f15-01.2",
-        "prompt": "(a) Write 960 as a product of prime factors, in index form.\nAnswer: 2^6 × 3 × 5\n(b) Multiply your answer to part (a) back out. What number does it make?",
+        "prompt": "(b) Multiply your answer to part (a) back out. What number does it make?",
+        "group": "WHL-7.13/f15-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 960 as a product of prime factors, in index form.",
+            "answer": "2^6 × 3 × 5"
+          }
+        ],
         "context": null,
         "answer": "960",
         "accepted": [
@@ -7265,6 +7439,9 @@
       {
         "id": "WHL-7.13/f16-01.1",
         "prompt": "(a) Write 672 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f16-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^5 × 3 × 7",
         "accepted": [
@@ -7312,7 +7489,16 @@
       },
       {
         "id": "WHL-7.13/f16-01.2",
-        "prompt": "(a) Write 672 as a product of prime factors, in index form.\nAnswer: 2^5 × 3 × 7\n(b) Multiply your answer to part (a) back out. What number does it make?",
+        "prompt": "(b) Multiply your answer to part (a) back out. What number does it make?",
+        "group": "WHL-7.13/f16-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 672 as a product of prime factors, in index form.",
+            "answer": "2^5 × 3 × 7"
+          }
+        ],
         "context": null,
         "answer": "672",
         "accepted": [
@@ -7364,6 +7550,9 @@
       {
         "id": "WHL-7.13/f17-01.1",
         "prompt": "(a) Write 945 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f17-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3^3 × 5 × 7",
         "accepted": [
@@ -7411,7 +7600,16 @@
       },
       {
         "id": "WHL-7.13/f17-01.2",
-        "prompt": "(a) Write 945 as a product of prime factors, in index form.\nAnswer: 3^3 × 5 × 7\n(b) Multiply your answer to part (a) back out. What number does it make?",
+        "prompt": "(b) Multiply your answer to part (a) back out. What number does it make?",
+        "group": "WHL-7.13/f17-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 945 as a product of prime factors, in index form.",
+            "answer": "3^3 × 5 × 7"
+          }
+        ],
         "context": null,
         "answer": "945",
         "accepted": [
@@ -7463,6 +7661,10 @@
       {
         "id": "WHL-7.13/f18-01.1",
         "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,584 on the back of a card.\n(a) Write the code 1,584 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,584 on the back of a card.",
         "context": "codes",
         "answer": "2^4 × 3^2 × 11",
         "accepted": [
@@ -7513,7 +7715,17 @@
       },
       {
         "id": "WHL-7.13/f18-01.2",
-        "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,584 on the back of a card.\n(a) Write the code 1,584 as a product of prime factors, in index form.\nAnswer: 2^4 × 3^2 × 11\n(b) Hence write the biggest prime factor of the code.",
+        "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,584 on the back of a card.\n(b) Hence write the biggest prime factor of the code.",
+        "group": "WHL-7.13/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,584 on the back of a card.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the code 1,584 as a product of prime factors, in index form.",
+            "answer": "2^4 × 3^2 × 11"
+          }
+        ],
         "context": "codes",
         "answer": "11",
         "accepted": [
@@ -7567,6 +7779,9 @@
       {
         "id": "WHL-7.13/f19-01.1",
         "prompt": "(a) Write 315 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f19-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3^2 × 5 × 7",
         "accepted": [
@@ -7614,7 +7829,16 @@
       },
       {
         "id": "WHL-7.13/f19-01.2",
-        "prompt": "(a) Write 315 as a product of prime factors, in index form.\nAnswer: 3^2 × 5 × 7\n(b) Hence write how many primes appear in the factorisation of 315. Count repeats too.",
+        "prompt": "(b) Hence write how many primes appear in the factorisation of 315. Count repeats too.",
+        "group": "WHL-7.13/f19-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 315 as a product of prime factors, in index form.",
+            "answer": "3^2 × 5 × 7"
+          }
+        ],
         "context": null,
         "answer": "4",
         "accepted": [
@@ -7666,6 +7890,10 @@
       {
         "id": "WHL-7.13/f20-01.1",
         "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,755 on the back of a card.\n(a) Write the code 1,755 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,755 on the back of a card.",
         "context": "codes",
         "answer": "3^3 × 5 × 13",
         "accepted": [
@@ -7716,7 +7944,17 @@
       },
       {
         "id": "WHL-7.13/f20-01.2",
-        "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,755 on the back of a card.\n(a) Write the code 1,755 as a product of prime factors, in index form.\nAnswer: 3^3 × 5 × 13\n(b) Hence write the biggest prime factor of the code.",
+        "prompt": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,755 on the back of a card.\n(b) Hence write the biggest prime factor of the code.",
+        "group": "WHL-7.13/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a game hides its safe code as a product of primes. A player finds the number 1,755 on the back of a card.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the code 1,755 as a product of prime factors, in index form.",
+            "answer": "3^3 × 5 × 13"
+          }
+        ],
         "context": "codes",
         "answer": "13",
         "accepted": [
@@ -7770,6 +8008,9 @@
       {
         "id": "WHL-7.13/f21-01.1",
         "prompt": "(a) Write 294 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f21-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 × 3 × 7^2",
         "accepted": [
@@ -7817,7 +8058,16 @@
       },
       {
         "id": "WHL-7.13/f21-01.2",
-        "prompt": "(a) Write 294 as a product of prime factors, in index form.\nAnswer: 2 × 3 × 7^2\n(b) Hence write how many primes appear in the factorisation of 294. Count repeats too.",
+        "prompt": "(b) Hence write how many primes appear in the factorisation of 294. Count repeats too.",
+        "group": "WHL-7.13/f21-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 294 as a product of prime factors, in index form.",
+            "answer": "2 × 3 × 7^2"
+          }
+        ],
         "context": null,
         "answer": "4",
         "accepted": [
@@ -7869,6 +8119,9 @@
       {
         "id": "WHL-7.13/f22-01.1",
         "prompt": "(a) Write 330 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f22-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 × 3 × 5 × 11",
         "accepted": [
@@ -7915,7 +8168,16 @@
       },
       {
         "id": "WHL-7.13/f22-01.2",
-        "prompt": "(a) Write 330 as a product of prime factors, in index form.\nAnswer: 2 × 3 × 5 × 11\n(b) Hence write how many primes appear in the factorisation of 330. Count repeats too.",
+        "prompt": "(b) Hence write how many primes appear in the factorisation of 330. Count repeats too.",
+        "group": "WHL-7.13/f22-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 330 as a product of prime factors, in index form.",
+            "answer": "2 × 3 × 5 × 11"
+          }
+        ],
         "context": null,
         "answer": "4",
         "accepted": [
@@ -7967,6 +8229,9 @@
       {
         "id": "WHL-7.13/f23-01.1",
         "prompt": "(a) Write 2,376 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f23-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^3 × 3^3 × 11",
         "accepted": [
@@ -8015,7 +8280,16 @@
       },
       {
         "id": "WHL-7.13/f23-01.2",
-        "prompt": "(a) Write 2,376 as a product of prime factors, in index form.\nAnswer: 2^3 × 3^3 × 11\n(b) Hence write the biggest prime factor of the number.",
+        "prompt": "(b) Hence write the biggest prime factor of the number.",
+        "group": "WHL-7.13/f23-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 2,376 as a product of prime factors, in index form.",
+            "answer": "2^3 × 3^3 × 11"
+          }
+        ],
         "context": null,
         "answer": "11",
         "accepted": [
@@ -8067,6 +8341,9 @@
       {
         "id": "WHL-7.13/f24-01.1",
         "prompt": "(a) Write 270 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f24-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 × 3^3 × 5",
         "accepted": [
@@ -8114,7 +8391,16 @@
       },
       {
         "id": "WHL-7.13/f24-01.2",
-        "prompt": "(a) Write 270 as a product of prime factors, in index form.\nAnswer: 2 × 3^3 × 5\n(b) Hence write how many primes appear in the factorisation of 270. Count repeats too.",
+        "prompt": "(b) Hence write how many primes appear in the factorisation of 270. Count repeats too.",
+        "group": "WHL-7.13/f24-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 270 as a product of prime factors, in index form.",
+            "answer": "2 × 3^3 × 5"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -8166,6 +8452,9 @@
       {
         "id": "WHL-7.13/f25-01.1",
         "prompt": "(a) Write 1,755 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f25-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3^3 × 5 × 13",
         "accepted": [
@@ -8214,7 +8503,16 @@
       },
       {
         "id": "WHL-7.13/f25-01.2",
-        "prompt": "(a) Write 1,755 as a product of prime factors, in index form.\nAnswer: 3^3 × 5 × 13\n(b) Hence write the biggest prime factor of the number.",
+        "prompt": "(b) Hence write the biggest prime factor of the number.",
+        "group": "WHL-7.13/f25-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 1,755 as a product of prime factors, in index form.",
+            "answer": "3^3 × 5 × 13"
+          }
+        ],
         "context": null,
         "answer": "13",
         "accepted": [
@@ -8266,6 +8564,9 @@
       {
         "id": "WHL-7.13/f26-01.1",
         "prompt": "(a) Write 1,716 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f26-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^2 × 3 × 11 × 13",
         "accepted": [
@@ -8314,7 +8615,16 @@
       },
       {
         "id": "WHL-7.13/f26-01.2",
-        "prompt": "(a) Write 1,716 as a product of prime factors, in index form.\nAnswer: 2^2 × 3 × 11 × 13\n(b) Hence write the biggest prime factor of the number.",
+        "prompt": "(b) Hence write the biggest prime factor of the number.",
+        "group": "WHL-7.13/f26-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 1,716 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3 × 11 × 13"
+          }
+        ],
         "context": null,
         "answer": "13",
         "accepted": [
@@ -8366,6 +8676,9 @@
       {
         "id": "WHL-7.13/f27-01.1",
         "prompt": "(a) Write 420 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f27-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^2 × 3 × 5 × 7",
         "accepted": [
@@ -8413,7 +8726,16 @@
       },
       {
         "id": "WHL-7.13/f27-01.2",
-        "prompt": "(a) Write 420 as a product of prime factors, in index form.\nAnswer: 2^2 × 3 × 5 × 7\n(b) Hence write how many primes appear in the factorisation of 420. Count repeats too.",
+        "prompt": "(b) Hence write how many primes appear in the factorisation of 420. Count repeats too.",
+        "group": "WHL-7.13/f27-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 420 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3 × 5 × 7"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -8466,6 +8788,9 @@
       {
         "id": "WHL-7.13/f28-01.1",
         "prompt": "(a) Write 3,150 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f28-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 × 3^2 × 5^2 × 7",
         "accepted": [
@@ -8514,7 +8839,16 @@
       },
       {
         "id": "WHL-7.13/f28-01.2",
-        "prompt": "(a) Write 3,150 as a product of prime factors, in index form.\nAnswer: 2 × 3^2 × 5^2 × 7\n(b) Hence write the biggest prime factor of the number.",
+        "prompt": "(b) Hence write the biggest prime factor of the number.",
+        "group": "WHL-7.13/f28-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 3,150 as a product of prime factors, in index form.",
+            "answer": "2 × 3^2 × 5^2 × 7"
+          }
+        ],
         "context": null,
         "answer": "7",
         "accepted": [
@@ -8568,6 +8902,9 @@
       {
         "id": "WHL-7.13/f29-01.1",
         "prompt": "(a) Write 540 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f29-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^2 × 3^3 × 5",
         "accepted": [
@@ -8615,7 +8952,16 @@
       },
       {
         "id": "WHL-7.13/f29-01.2",
-        "prompt": "(a) Write 540 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^3 × 5\n(b) Hence write how many primes appear in the factorisation of 540. Count repeats too.",
+        "prompt": "(b) Hence write how many primes appear in the factorisation of 540. Count repeats too.",
+        "group": "WHL-7.13/f29-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 540 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3^3 × 5"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -8667,7 +9013,16 @@
       },
       {
         "id": "WHL-7.13/f30-01.2",
-        "prompt": "(a) Write 396 as a product of prime factors, in index form.\nAnswer: 2^2 × 3^2 × 11\n(b) Multiply your answer to part (a) back out. What number does it make?",
+        "prompt": "(b) Multiply your answer to part (a) back out. What number does it make?",
+        "group": "WHL-7.13/f30-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 396 as a product of prime factors, in index form.",
+            "answer": "2^2 × 3^2 × 11"
+          }
+        ],
         "context": null,
         "answer": "396",
         "accepted": [
@@ -8720,6 +9075,9 @@
       {
         "id": "WHL-7.13/f31-01.1",
         "prompt": "(a) Write 378 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f31-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2 × 3^3 × 7",
         "accepted": [
@@ -8767,7 +9125,16 @@
       },
       {
         "id": "WHL-7.13/f31-01.2",
-        "prompt": "(a) Write 378 as a product of prime factors, in index form.\nAnswer: 2 × 3^3 × 7\n(b) Multiply your answer to part (a) back out. What number does it make?",
+        "prompt": "(b) Multiply your answer to part (a) back out. What number does it make?",
+        "group": "WHL-7.13/f31-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 378 as a product of prime factors, in index form.",
+            "answer": "2 × 3^3 × 7"
+          }
+        ],
         "context": null,
         "answer": "378",
         "accepted": [
@@ -8819,6 +9186,9 @@
       {
         "id": "WHL-7.13/f32-01.1",
         "prompt": "(a) Write 720 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f32-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2^4 × 3^2 × 5",
         "accepted": [
@@ -8860,6 +9230,124 @@
             "failingStep": "WHL-7.13/s1",
             "reveals": [
               "WHL-7.08"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "WHL-7.13/f30-01.1",
+        "prompt": "(a) Write 396 as a product of prime factors, in index form.",
+        "group": "WHL-7.13/f30-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "2^2 × 3^2 × 11",
+        "accepted": [
+          "2^2 × 3^2 × 11",
+          "2² × 3² × 11",
+          "2^2 x 3^2 x 11"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.13/s1": "The smallest prime that divides 396 is 2.",
+          "WHL-7.13/s2": "Dividing again and again gives 2 × 2 × 3 × 3 × 11.",
+          "WHL-7.13/s3": "Every number in 2 × 2 × 3 × 3 × 11 is prime, so nothing is left to split.",
+          "WHL-7.13/s4": "In index form that is 2^2 × 3^2 × 11, and it multiplies back to 396. ✓"
+        },
+        "templateId": "WHL-7.13/t-exam-factor-back",
+        "numbers": [
+          "396"
+        ],
+        "distractors": [
+          {
+            "value": "2 × 198",
+            "mistakeId": "WHL-7.13/m1",
+            "failingStep": "WHL-7.13/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "3^2 × 4 × 11",
+            "mistakeId": "WHL-7.13/m2",
+            "failingStep": "WHL-7.13/s3",
+            "reveals": [
+              "WHL-7.07"
+            ]
+          },
+          {
+            "value": "3 × 132",
+            "mistakeId": "WHL-7.13/m4",
+            "failingStep": "WHL-7.13/s1",
+            "reveals": [
+              "WHL-7.08"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.13/f32-01.2",
+        "prompt": "(b) Multiply your answer to part (a) back out. What number does it make?",
+        "group": "WHL-7.13/f32-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Write 720 as a product of prime factors, in index form.",
+            "answer": "2^4 × 3^2 × 5"
+          }
+        ],
+        "context": null,
+        "answer": "720",
+        "accepted": [
+          "720",
+          "720.0",
+          "+720",
+          "720.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.13/s2": "2^4 × 3^2 × 5 means 2 × 2 × 2 × 2 × 3 × 3 × 5.",
+          "WHL-7.13/s4": "2 × 2 × 2 × 2 × 3 × 3 × 5 = 720, so 2^4 × 3^2 × 5 is the factorisation of 720. ✓"
+        },
+        "templateId": "WHL-7.13/t-exam-factor-back",
+        "numbers": [
+          "2",
+          "4",
+          "3",
+          "2",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "19",
+            "mistakeId": "WHL-7.13/m5",
+            "failingStep": "WHL-7.13/s4",
+            "reveals": [
+              "WHL-7.13",
+              "WHL-7.07"
+            ]
+          },
+          {
+            "value": "144",
+            "mistakeId": "WHL-7.13/m3",
+            "failingStep": "WHL-7.13/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "360",
+            "mistakeId": "WHL-7.13/m1",
+            "failingStep": "WHL-7.13/s2",
+            "reveals": [
+              "WHL-7.13"
             ]
           }
         ]

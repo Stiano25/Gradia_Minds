@@ -6119,6 +6119,10 @@
       {
         "id": "POW-7.02/f1-01.1",
         "prompt": "9 identical square cloths, each with sides of 1/3 m.\n(a) Work out (1/3)^2.",
+        "group": "POW-7.02/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "9 identical square cloths, each with sides of 1/3 m.",
         "context": "cloth-stack",
         "answer": "1/9",
         "accepted": [
@@ -6169,7 +6173,17 @@
       },
       {
         "id": "POW-7.02/f1-01.2",
-        "prompt": "9 identical square cloths, each with sides of 1/3 m.\n(a) Work out (1/3)^2.\nAnswer: 1/9\n(b) Use your answer to (a) to find the total area of the 9 cloths in m^2. (Leave out the units when you type.)",
+        "prompt": "9 identical square cloths, each with sides of 1/3 m.\n(b) Use your answer to (a) to find the total area of the 9 cloths in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "9 identical square cloths, each with sides of 1/3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out (1/3)^2.",
+            "answer": "1/9"
+          }
+        ],
         "context": "cloth-stack",
         "answer": "1",
         "accepted": [
@@ -6222,6 +6236,10 @@
       {
         "id": "POW-7.02/f2-01.1",
         "prompt": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f2-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.",
         "context": "tile-floor",
         "answer": "4/25",
         "accepted": [
@@ -6272,7 +6290,17 @@
       },
       {
         "id": "POW-7.02/f2-01.2",
-        "prompt": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 4/25\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f2-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "4/25"
+          }
+        ],
         "context": "tile-floor",
         "answer": "4",
         "accepted": [
@@ -6323,7 +6351,21 @@
       },
       {
         "id": "POW-7.02/f2-01.3",
-        "prompt": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 4/25\n(b) Find the area of the floor in m^2.\nAnswer: 4\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.02/f2-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "4/25"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "4"
+          }
+        ],
         "context": "tile-floor",
         "answer": "80",
         "accepted": [
@@ -6376,6 +6418,10 @@
       {
         "id": "POW-7.02/f3-01.1",
         "prompt": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/4 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f3-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/4 m.",
         "context": "two-tiles",
         "answer": "1/36",
         "accepted": [
@@ -6425,7 +6471,17 @@
       },
       {
         "id": "POW-7.02/f3-01.2",
-        "prompt": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/4 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 1/36\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/4 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f3-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "1/36"
+          }
+        ],
         "context": "two-tiles",
         "answer": "1/16",
         "accepted": [
@@ -6479,7 +6535,21 @@
       },
       {
         "id": "POW-7.02/f3-01.3",
-        "prompt": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/4 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 1/36\n(b) Find the area of the second tile in m^2.\nAnswer: 1/16\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/4 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f3-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "1/36"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "1/16"
+          }
+        ],
         "context": "two-tiles",
         "answer": "13/144",
         "accepted": [
@@ -6531,6 +6601,10 @@
       {
         "id": "POW-7.02/f5-01.1",
         "prompt": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f5-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.",
         "context": "tile-floor",
         "answer": "9/25",
         "accepted": [
@@ -6581,7 +6655,17 @@
       },
       {
         "id": "POW-7.02/f5-01.2",
-        "prompt": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 9/25\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f5-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "9/25"
+          }
+        ],
         "context": "tile-floor",
         "answer": "9",
         "accepted": [
@@ -6632,7 +6716,21 @@
       },
       {
         "id": "POW-7.02/f5-01.3",
-        "prompt": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 9/25\n(b) Find the area of the floor in m^2.\nAnswer: 9\n(c) Floor polish costs KSh 40 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.\n(c) Floor polish costs KSh 40 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.02/f5-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "9/25"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "9"
+          }
+        ],
         "context": "tile-floor",
         "answer": "360",
         "accepted": [
@@ -6685,6 +6783,10 @@
       {
         "id": "POW-7.02/f6-01.1",
         "prompt": "A square rug has sides of 1 1/4 m.\n(a) Write 1 1/4 as an improper fraction.",
+        "group": "POW-7.02/f6-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square rug has sides of 1 1/4 m.",
         "context": "rug-doubled",
         "answer": "5/4",
         "accepted": [
@@ -6727,7 +6829,17 @@
       },
       {
         "id": "POW-7.02/f6-01.2",
-        "prompt": "A square rug has sides of 1 1/4 m.\n(a) Write 1 1/4 as an improper fraction.\nAnswer: 5/4\n(b) Work out (1 1/4)^2.",
+        "prompt": "A square rug has sides of 1 1/4 m.\n(b) Work out (1 1/4)^2.",
+        "group": "POW-7.02/f6-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square rug has sides of 1 1/4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 1 1/4 as an improper fraction.",
+            "answer": "5/4"
+          }
+        ],
         "context": "rug-doubled",
         "answer": "1 9/16",
         "accepted": [
@@ -6784,7 +6896,21 @@
       },
       {
         "id": "POW-7.02/f6-01.3",
-        "prompt": "A square rug has sides of 1 1/4 m.\n(a) Write 1 1/4 as an improper fraction.\nAnswer: 5/4\n(b) Work out (1 1/4)^2.\nAnswer: 1 9/16\n(c) A second rug is square too, but every side is twice as long as this one. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square rug has sides of 1 1/4 m.\n(c) A second rug is square too, but every side is twice as long as this one. Find its area in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f6-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square rug has sides of 1 1/4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 1 1/4 as an improper fraction.",
+            "answer": "5/4"
+          },
+          {
+            "prompt": "(b) Work out (1 1/4)^2.",
+            "answer": "1 9/16"
+          }
+        ],
         "context": "rug-doubled",
         "answer": "6 1/4",
         "accepted": [
@@ -6839,6 +6965,10 @@
       {
         "id": "POW-7.02/f8-01.1",
         "prompt": "A square rug has sides of 2 1/4 m.\n(a) Write 2 1/4 as an improper fraction.",
+        "group": "POW-7.02/f8-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square rug has sides of 2 1/4 m.",
         "context": "rug-doubled",
         "answer": "9/4",
         "accepted": [
@@ -6889,7 +7019,17 @@
       },
       {
         "id": "POW-7.02/f8-01.2",
-        "prompt": "A square rug has sides of 2 1/4 m.\n(a) Write 2 1/4 as an improper fraction.\nAnswer: 9/4\n(b) Work out (2 1/4)^2.",
+        "prompt": "A square rug has sides of 2 1/4 m.\n(b) Work out (2 1/4)^2.",
+        "group": "POW-7.02/f8-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square rug has sides of 2 1/4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 2 1/4 as an improper fraction.",
+            "answer": "9/4"
+          }
+        ],
         "context": "rug-doubled",
         "answer": "5 1/16",
         "accepted": [
@@ -6946,7 +7086,21 @@
       },
       {
         "id": "POW-7.02/f8-01.3",
-        "prompt": "A square rug has sides of 2 1/4 m.\n(a) Write 2 1/4 as an improper fraction.\nAnswer: 9/4\n(b) Work out (2 1/4)^2.\nAnswer: 5 1/16\n(c) A second rug is square too, but every side is twice as long as this one. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square rug has sides of 2 1/4 m.\n(c) A second rug is square too, but every side is twice as long as this one. Find its area in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f8-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square rug has sides of 2 1/4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 2 1/4 as an improper fraction.",
+            "answer": "9/4"
+          },
+          {
+            "prompt": "(b) Work out (2 1/4)^2.",
+            "answer": "5 1/16"
+          }
+        ],
         "context": "rug-doubled",
         "answer": "20 1/4",
         "accepted": [
@@ -7001,6 +7155,10 @@
       {
         "id": "POW-7.02/f9-01.1",
         "prompt": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f9-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.",
         "context": "tile-floor",
         "answer": "9/16",
         "accepted": [
@@ -7051,7 +7209,17 @@
       },
       {
         "id": "POW-7.02/f9-01.2",
-        "prompt": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 9/16\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f9-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "9/16"
+          }
+        ],
         "context": "tile-floor",
         "answer": "9",
         "accepted": [
@@ -7102,7 +7270,21 @@
       },
       {
         "id": "POW-7.02/f9-01.3",
-        "prompt": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 9/16\n(b) Find the area of the floor in m^2.\nAnswer: 9\n(c) Floor polish costs KSh 60 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.\n(c) Floor polish costs KSh 60 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.02/f9-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "9/16"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "9"
+          }
+        ],
         "context": "tile-floor",
         "answer": "540",
         "accepted": [
@@ -7155,6 +7337,10 @@
       {
         "id": "POW-7.02/f11-01.1",
         "prompt": "Two square tiles: one has sides of 1/3 m and the other has sides of 1/4 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f11-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/3 m and the other has sides of 1/4 m.",
         "context": "two-tiles",
         "answer": "1/9",
         "accepted": [
@@ -7204,7 +7390,17 @@
       },
       {
         "id": "POW-7.02/f11-01.2",
-        "prompt": "Two square tiles: one has sides of 1/3 m and the other has sides of 1/4 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 1/9\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 1/3 m and the other has sides of 1/4 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f11-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/3 m and the other has sides of 1/4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "1/9"
+          }
+        ],
         "context": "two-tiles",
         "answer": "1/16",
         "accepted": [
@@ -7258,7 +7454,21 @@
       },
       {
         "id": "POW-7.02/f11-01.3",
-        "prompt": "Two square tiles: one has sides of 1/3 m and the other has sides of 1/4 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 1/9\n(b) Find the area of the second tile in m^2.\nAnswer: 1/16\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 1/3 m and the other has sides of 1/4 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f11-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/3 m and the other has sides of 1/4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "1/9"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "1/16"
+          }
+        ],
         "context": "two-tiles",
         "answer": "25/144",
         "accepted": [
@@ -7310,6 +7520,10 @@
       {
         "id": "POW-7.02/f12-01.1",
         "prompt": "A square rug has sides of 2 2/3 m.\n(a) Write 2 2/3 as an improper fraction.",
+        "group": "POW-7.02/f12-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square rug has sides of 2 2/3 m.",
         "context": "rug-doubled",
         "answer": "8/3",
         "accepted": [
@@ -7358,7 +7572,17 @@
       },
       {
         "id": "POW-7.02/f12-01.2",
-        "prompt": "A square rug has sides of 2 2/3 m.\n(a) Write 2 2/3 as an improper fraction.\nAnswer: 8/3\n(b) Work out (2 2/3)^2.",
+        "prompt": "A square rug has sides of 2 2/3 m.\n(b) Work out (2 2/3)^2.",
+        "group": "POW-7.02/f12-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square rug has sides of 2 2/3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 2 2/3 as an improper fraction.",
+            "answer": "8/3"
+          }
+        ],
         "context": "rug-doubled",
         "answer": "7 1/9",
         "accepted": [
@@ -7413,7 +7637,21 @@
       },
       {
         "id": "POW-7.02/f12-01.3",
-        "prompt": "A square rug has sides of 2 2/3 m.\n(a) Write 2 2/3 as an improper fraction.\nAnswer: 8/3\n(b) Work out (2 2/3)^2.\nAnswer: 7 1/9\n(c) A second rug is square too, but every side is twice as long as this one. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square rug has sides of 2 2/3 m.\n(c) A second rug is square too, but every side is twice as long as this one. Find its area in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f12-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square rug has sides of 2 2/3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 2 2/3 as an improper fraction.",
+            "answer": "8/3"
+          },
+          {
+            "prompt": "(b) Work out (2 2/3)^2.",
+            "answer": "7 1/9"
+          }
+        ],
         "context": "rug-doubled",
         "answer": "28 4/9",
         "accepted": [
@@ -7466,6 +7704,10 @@
       {
         "id": "POW-7.02/f13-01.1",
         "prompt": "A square rug has sides of 1 3/4 m.\n(a) Write 1 3/4 as an improper fraction.",
+        "group": "POW-7.02/f13-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square rug has sides of 1 3/4 m.",
         "context": "rug-doubled",
         "answer": "7/4",
         "accepted": [
@@ -7508,7 +7750,17 @@
       },
       {
         "id": "POW-7.02/f13-01.2",
-        "prompt": "A square rug has sides of 1 3/4 m.\n(a) Write 1 3/4 as an improper fraction.\nAnswer: 7/4\n(b) Work out (1 3/4)^2.",
+        "prompt": "A square rug has sides of 1 3/4 m.\n(b) Work out (1 3/4)^2.",
+        "group": "POW-7.02/f13-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square rug has sides of 1 3/4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 1 3/4 as an improper fraction.",
+            "answer": "7/4"
+          }
+        ],
         "context": "rug-doubled",
         "answer": "3 1/16",
         "accepted": [
@@ -7565,7 +7817,21 @@
       },
       {
         "id": "POW-7.02/f13-01.3",
-        "prompt": "A square rug has sides of 1 3/4 m.\n(a) Write 1 3/4 as an improper fraction.\nAnswer: 7/4\n(b) Work out (1 3/4)^2.\nAnswer: 3 1/16\n(c) A second rug is square too, but every side is twice as long as this one. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square rug has sides of 1 3/4 m.\n(c) A second rug is square too, but every side is twice as long as this one. Find its area in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f13-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square rug has sides of 1 3/4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 1 3/4 as an improper fraction.",
+            "answer": "7/4"
+          },
+          {
+            "prompt": "(b) Work out (1 3/4)^2.",
+            "answer": "3 1/16"
+          }
+        ],
         "context": "rug-doubled",
         "answer": "12 1/4",
         "accepted": [
@@ -7619,7 +7885,21 @@
       },
       {
         "id": "POW-7.02/f14-01.3",
-        "prompt": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 9/16\n(b) Find the area of the floor in m^2.\nAnswer: 9\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.02/f14-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "9/16"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "9"
+          }
+        ],
         "context": "tile-floor",
         "answer": "180",
         "accepted": [
@@ -7672,6 +7952,10 @@
       {
         "id": "POW-7.02/f15-01.1",
         "prompt": "A square rug has sides of 2 1/3 m.\n(a) Write 2 1/3 as an improper fraction.",
+        "group": "POW-7.02/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square rug has sides of 2 1/3 m.",
         "context": "rug-doubled",
         "answer": "7/3",
         "accepted": [
@@ -7720,7 +8004,17 @@
       },
       {
         "id": "POW-7.02/f15-01.2",
-        "prompt": "A square rug has sides of 2 1/3 m.\n(a) Write 2 1/3 as an improper fraction.\nAnswer: 7/3\n(b) Work out (2 1/3)^2.",
+        "prompt": "A square rug has sides of 2 1/3 m.\n(b) Work out (2 1/3)^2.",
+        "group": "POW-7.02/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square rug has sides of 2 1/3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 2 1/3 as an improper fraction.",
+            "answer": "7/3"
+          }
+        ],
         "context": "rug-doubled",
         "answer": "5 4/9",
         "accepted": [
@@ -7775,7 +8069,21 @@
       },
       {
         "id": "POW-7.02/f15-01.3",
-        "prompt": "A square rug has sides of 2 1/3 m.\n(a) Write 2 1/3 as an improper fraction.\nAnswer: 7/3\n(b) Work out (2 1/3)^2.\nAnswer: 5 4/9\n(c) A second rug is square too, but every side is twice as long as this one. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square rug has sides of 2 1/3 m.\n(c) A second rug is square too, but every side is twice as long as this one. Find its area in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square rug has sides of 2 1/3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 2 1/3 as an improper fraction.",
+            "answer": "7/3"
+          },
+          {
+            "prompt": "(b) Work out (2 1/3)^2.",
+            "answer": "5 4/9"
+          }
+        ],
         "context": "rug-doubled",
         "answer": "21 7/9",
         "accepted": [
@@ -7828,6 +8136,10 @@
       {
         "id": "POW-7.02/f16-01.1",
         "prompt": "A square rug has sides of 2 1/2 m.\n(a) Write 2 1/2 as an improper fraction.",
+        "group": "POW-7.02/f16-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square rug has sides of 2 1/2 m.",
         "context": "rug-doubled",
         "answer": "5/2",
         "accepted": [
@@ -7878,7 +8190,17 @@
       },
       {
         "id": "POW-7.02/f16-01.2",
-        "prompt": "A square rug has sides of 2 1/2 m.\n(a) Write 2 1/2 as an improper fraction.\nAnswer: 5/2\n(b) Work out (2 1/2)^2.",
+        "prompt": "A square rug has sides of 2 1/2 m.\n(b) Work out (2 1/2)^2.",
+        "group": "POW-7.02/f16-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square rug has sides of 2 1/2 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 2 1/2 as an improper fraction.",
+            "answer": "5/2"
+          }
+        ],
         "context": "rug-doubled",
         "answer": "6 1/4",
         "accepted": [
@@ -7927,7 +8249,21 @@
       },
       {
         "id": "POW-7.02/f16-01.3",
-        "prompt": "A square rug has sides of 2 1/2 m.\n(a) Write 2 1/2 as an improper fraction.\nAnswer: 5/2\n(b) Work out (2 1/2)^2.\nAnswer: 6 1/4\n(c) A second rug is square too, but every side is twice as long as this one. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square rug has sides of 2 1/2 m.\n(c) A second rug is square too, but every side is twice as long as this one. Find its area in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f16-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square rug has sides of 2 1/2 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Write 2 1/2 as an improper fraction.",
+            "answer": "5/2"
+          },
+          {
+            "prompt": "(b) Work out (2 1/2)^2.",
+            "answer": "6 1/4"
+          }
+        ],
         "context": "rug-doubled",
         "answer": "25",
         "accepted": [
@@ -7982,6 +8318,10 @@
       {
         "id": "POW-7.02/f17-01.1",
         "prompt": "16 identical square cloths, each with sides of 3/4 m.\n(a) Work out (3/4)^2.",
+        "group": "POW-7.02/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "16 identical square cloths, each with sides of 3/4 m.",
         "context": "cloth-stack",
         "answer": "9/16",
         "accepted": [
@@ -8034,7 +8374,17 @@
       },
       {
         "id": "POW-7.02/f17-01.2",
-        "prompt": "16 identical square cloths, each with sides of 3/4 m.\n(a) Work out (3/4)^2.\nAnswer: 9/16\n(b) Use your answer to (a) to find the total area of the 16 cloths in m^2. (Leave out the units when you type.)",
+        "prompt": "16 identical square cloths, each with sides of 3/4 m.\n(b) Use your answer to (a) to find the total area of the 16 cloths in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "16 identical square cloths, each with sides of 3/4 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out (3/4)^2.",
+            "answer": "9/16"
+          }
+        ],
         "context": "cloth-stack",
         "answer": "9",
         "accepted": [
@@ -8087,6 +8437,10 @@
       {
         "id": "POW-7.02/f19-01.1",
         "prompt": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f19-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.",
         "context": "tile-floor",
         "answer": "1/16",
         "accepted": [
@@ -8137,7 +8491,17 @@
       },
       {
         "id": "POW-7.02/f19-01.2",
-        "prompt": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 1/16\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f19-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "1/16"
+          }
+        ],
         "context": "tile-floor",
         "answer": "1",
         "accepted": [
@@ -8188,7 +8552,21 @@
       },
       {
         "id": "POW-7.02/f19-01.3",
-        "prompt": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 1/16\n(b) Find the area of the floor in m^2.\nAnswer: 1\n(c) Floor polish costs KSh 40 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.\n(c) Floor polish costs KSh 40 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.02/f19-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "1/16"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "1"
+          }
+        ],
         "context": "tile-floor",
         "answer": "40",
         "accepted": [
@@ -8240,7 +8618,21 @@
       },
       {
         "id": "POW-7.02/f21-01.3",
-        "prompt": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 4/25\n(b) Find the area of the floor in m^2.\nAnswer: 4\n(c) Floor polish costs KSh 60 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.\n(c) Floor polish costs KSh 60 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.02/f21-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "4/25"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "4"
+          }
+        ],
         "context": "tile-floor",
         "answer": "240",
         "accepted": [
@@ -8293,6 +8685,10 @@
       {
         "id": "POW-7.02/f22-01.1",
         "prompt": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f22-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.",
         "context": "tile-floor",
         "answer": "16/25",
         "accepted": [
@@ -8343,7 +8739,17 @@
       },
       {
         "id": "POW-7.02/f22-01.2",
-        "prompt": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 16/25\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f22-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "16/25"
+          }
+        ],
         "context": "tile-floor",
         "answer": "16",
         "accepted": [
@@ -8394,7 +8800,21 @@
       },
       {
         "id": "POW-7.02/f22-01.3",
-        "prompt": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 16/25\n(b) Find the area of the floor in m^2.\nAnswer: 16\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.02/f22-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "16/25"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "16"
+          }
+        ],
         "context": "tile-floor",
         "answer": "320",
         "accepted": [
@@ -8446,7 +8866,21 @@
       },
       {
         "id": "POW-7.02/f23-01.3",
-        "prompt": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 9/25\n(b) Find the area of the floor in m^2.\nAnswer: 9\n(c) Floor polish costs KSh 60 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.\n(c) Floor polish costs KSh 60 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.02/f23-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "9/25"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "9"
+          }
+        ],
         "context": "tile-floor",
         "answer": "540",
         "accepted": [
@@ -8499,6 +8933,10 @@
       {
         "id": "POW-7.02/f24-01.1",
         "prompt": "25 identical square cloths, each with sides of 1/5 m.\n(a) Work out (1/5)^2.",
+        "group": "POW-7.02/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "25 identical square cloths, each with sides of 1/5 m.",
         "context": "cloth-stack",
         "answer": "1/25",
         "accepted": [
@@ -8551,7 +8989,17 @@
       },
       {
         "id": "POW-7.02/f24-01.2",
-        "prompt": "25 identical square cloths, each with sides of 1/5 m.\n(a) Work out (1/5)^2.\nAnswer: 1/25\n(b) Use your answer to (a) to find the total area of the 25 cloths in m^2. (Leave out the units when you type.)",
+        "prompt": "25 identical square cloths, each with sides of 1/5 m.\n(b) Use your answer to (a) to find the total area of the 25 cloths in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "25 identical square cloths, each with sides of 1/5 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out (1/5)^2.",
+            "answer": "1/25"
+          }
+        ],
         "context": "cloth-stack",
         "answer": "1",
         "accepted": [
@@ -8604,6 +9052,10 @@
       {
         "id": "POW-7.02/f28-01.1",
         "prompt": "A square tile has sides of 1/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f28-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 1/5 m, and 25 of these tiles cover a floor.",
         "context": "tile-floor",
         "answer": "1/25",
         "accepted": [
@@ -8654,7 +9106,17 @@
       },
       {
         "id": "POW-7.02/f28-01.2",
-        "prompt": "A square tile has sides of 1/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 1/25\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square tile has sides of 1/5 m, and 25 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f28-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 1/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "1/25"
+          }
+        ],
         "context": "tile-floor",
         "answer": "1",
         "accepted": [
@@ -8705,7 +9167,21 @@
       },
       {
         "id": "POW-7.02/f28-01.3",
-        "prompt": "A square tile has sides of 1/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 1/25\n(b) Find the area of the floor in m^2.\nAnswer: 1\n(c) Floor polish costs KSh 60 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 1/5 m, and 25 of these tiles cover a floor.\n(c) Floor polish costs KSh 60 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.02/f28-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 1/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "1/25"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "1"
+          }
+        ],
         "context": "tile-floor",
         "answer": "60",
         "accepted": [
@@ -8757,7 +9233,21 @@
       },
       {
         "id": "POW-7.02/f31-01.3",
-        "prompt": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 1/16\n(b) Find the area of the floor in m^2.\nAnswer: 1\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.02/f31-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "1/16"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "1"
+          }
+        ],
         "context": "tile-floor",
         "answer": "20",
         "accepted": [
@@ -8809,7 +9299,17 @@
       },
       {
         "id": "POW-7.02/f32-01.2",
-        "prompt": "Two square tiles: one has sides of 1/4 m and the other has sides of 1/6 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 1/16\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 1/4 m and the other has sides of 1/6 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f32-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/4 m and the other has sides of 1/6 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "1/16"
+          }
+        ],
         "context": "two-tiles",
         "answer": "1/36",
         "accepted": [
@@ -8862,6 +9362,10 @@
       {
         "id": "POW-7.02/f35-01.1",
         "prompt": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/3 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f35-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/3 m.",
         "context": "two-tiles",
         "answer": "1/36",
         "accepted": [
@@ -8911,7 +9415,17 @@
       },
       {
         "id": "POW-7.02/f35-01.2",
-        "prompt": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/3 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 1/36\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/3 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f35-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "1/36"
+          }
+        ],
         "context": "two-tiles",
         "answer": "1/9",
         "accepted": [
@@ -8963,7 +9477,21 @@
       },
       {
         "id": "POW-7.02/f35-01.3",
-        "prompt": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/3 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 1/36\n(b) Find the area of the second tile in m^2.\nAnswer: 1/9\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/3 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f35-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/6 m and the other has sides of 1/3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "1/36"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "1/9"
+          }
+        ],
         "context": "two-tiles",
         "answer": "5/36",
         "accepted": [
@@ -9015,6 +9543,10 @@
       {
         "id": "POW-7.02/f37-01.1",
         "prompt": "Two square tiles: one has sides of 1/5 m and the other has sides of 1/3 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f37-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/5 m and the other has sides of 1/3 m.",
         "context": "two-tiles",
         "answer": "1/25",
         "accepted": [
@@ -9066,7 +9598,17 @@
       },
       {
         "id": "POW-7.02/f37-01.2",
-        "prompt": "Two square tiles: one has sides of 1/5 m and the other has sides of 1/3 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 1/25\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 1/5 m and the other has sides of 1/3 m.\n(b) Find the area of the second tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f37-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/5 m and the other has sides of 1/3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "1/25"
+          }
+        ],
         "context": "two-tiles",
         "answer": "1/9",
         "accepted": [
@@ -9118,7 +9660,21 @@
       },
       {
         "id": "POW-7.02/f37-01.3",
-        "prompt": "Two square tiles: one has sides of 1/5 m and the other has sides of 1/3 m.\n(a) Find the area of the first tile in m^2.\nAnswer: 1/25\n(b) Find the area of the second tile in m^2.\nAnswer: 1/9\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "prompt": "Two square tiles: one has sides of 1/5 m and the other has sides of 1/3 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f37-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/5 m and the other has sides of 1/3 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "1/25"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "1/9"
+          }
+        ],
         "context": "two-tiles",
         "answer": "34/225",
         "accepted": [
@@ -9169,7 +9725,21 @@
       },
       {
         "id": "POW-7.02/f40-01.3",
-        "prompt": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2.\nAnswer: 16/25\n(b) Find the area of the floor in m^2.\nAnswer: 16\n(c) Floor polish costs KSh 40 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.\n(c) Floor polish costs KSh 40 for each square metre. Find the cost of polishing the whole floor.",
+        "group": "POW-7.02/f40-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "16/25"
+          },
+          {
+            "prompt": "(b) Find the area of the floor in m^2.",
+            "answer": "16"
+          }
+        ],
         "context": "tile-floor",
         "answer": "640",
         "accepted": [
@@ -9215,6 +9785,713 @@
             "failingStep": "POW-7.02/s3",
             "reveals": [
               "FRAC-7.05"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "POW-7.02/f14-01.1",
+        "prompt": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f14-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.",
+        "context": "tile-floor",
+        "answer": "9/16",
+        "accepted": [
+          "9/16",
+          "0.5625",
+          "0.56250"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.02/s1": "3/4 is already one fraction: 3 on top and 4 on the bottom.",
+          "POW-7.02/s2": "You squared the top: 3 × 3 = 9.",
+          "POW-7.02/s3": "You squared the bottom too: 4 × 4 = 16, so the answer is 9/16.",
+          "POW-7.02/s4": "The top 9 and the bottom 16 share no factor, so 9/16 is already simplest."
+        },
+        "templateId": "POW-7.02/t-exam-tile-floor",
+        "numbers": [
+          "3",
+          "4",
+          "16",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "3",
+            "mistakeId": "POW-7.02/m5",
+            "failingStep": "POW-7.02/s1",
+            "reveals": [
+              "POW-7.02"
+            ]
+          },
+          {
+            "value": "2 1/4",
+            "mistakeId": "POW-7.02/m1",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "1 1/8",
+            "mistakeId": "POW-7.02/m3",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.02/f14-01.2",
+        "prompt": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f14-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 3/4 m, and 16 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "9/16"
+          }
+        ],
+        "context": "tile-floor",
+        "answer": "9",
+        "accepted": [
+          "9",
+          "9.0",
+          "+9",
+          "9.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.02/s3": "Each tile is 9/16 m^2, and there are 16 of them: 16 × 9/16 = 9."
+        },
+        "templateId": "POW-7.02/t-exam-tile-floor",
+        "numbers": [
+          "3",
+          "4",
+          "16",
+          "9",
+          "16",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "36",
+            "mistakeId": "POW-7.02/m1",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "16 9/16",
+            "mistakeId": "POW-7.02/m8",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.02"
+            ]
+          },
+          {
+            "value": "18",
+            "mistakeId": "POW-7.02/m3",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.02/f21-01.1",
+        "prompt": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f21-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.",
+        "context": "tile-floor",
+        "answer": "4/25",
+        "accepted": [
+          "4/25",
+          "0.16",
+          "0.160"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.02/s1": "2/5 is already one fraction: 2 on top and 5 on the bottom.",
+          "POW-7.02/s2": "You squared the top: 2 × 2 = 4.",
+          "POW-7.02/s3": "You squared the bottom too: 5 × 5 = 25, so the answer is 4/25.",
+          "POW-7.02/s4": "The top 4 and the bottom 25 share no factor, so 4/25 is already simplest."
+        },
+        "templateId": "POW-7.02/t-exam-tile-floor",
+        "numbers": [
+          "2",
+          "5",
+          "25",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "1 3/5",
+            "mistakeId": "POW-7.02/m5",
+            "failingStep": "POW-7.02/s1",
+            "reveals": [
+              "POW-7.02"
+            ]
+          },
+          {
+            "value": "4/5",
+            "mistakeId": "POW-7.02/m1",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "2/5",
+            "mistakeId": "POW-7.02/m3",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.02/f21-01.2",
+        "prompt": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f21-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 2/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "4/25"
+          }
+        ],
+        "context": "tile-floor",
+        "answer": "4",
+        "accepted": [
+          "4",
+          "4.0",
+          "+4",
+          "4.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.02/s3": "Each tile is 4/25 m^2, and there are 25 of them: 25 × 4/25 = 4."
+        },
+        "templateId": "POW-7.02/t-exam-tile-floor",
+        "numbers": [
+          "2",
+          "5",
+          "25",
+          "4",
+          "25",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "20",
+            "mistakeId": "POW-7.02/m1",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "25 4/25",
+            "mistakeId": "POW-7.02/m8",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.02"
+            ]
+          },
+          {
+            "value": "10",
+            "mistakeId": "POW-7.02/m3",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.02/f23-01.1",
+        "prompt": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f23-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.",
+        "context": "tile-floor",
+        "answer": "9/25",
+        "accepted": [
+          "9/25",
+          "0.36",
+          "0.360"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.02/s1": "3/5 is already one fraction: 3 on top and 5 on the bottom.",
+          "POW-7.02/s2": "You squared the top: 3 × 3 = 9.",
+          "POW-7.02/s3": "You squared the bottom too: 5 × 5 = 25, so the answer is 9/25.",
+          "POW-7.02/s4": "The top 9 and the bottom 25 share no factor, so 9/25 is already simplest."
+        },
+        "templateId": "POW-7.02/t-exam-tile-floor",
+        "numbers": [
+          "3",
+          "5",
+          "25",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "2 2/5",
+            "mistakeId": "POW-7.02/m5",
+            "failingStep": "POW-7.02/s1",
+            "reveals": [
+              "POW-7.02"
+            ]
+          },
+          {
+            "value": "1 4/5",
+            "mistakeId": "POW-7.02/m1",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "9/10",
+            "mistakeId": "POW-7.02/m3",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.02/f23-01.2",
+        "prompt": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f23-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 3/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "9/25"
+          }
+        ],
+        "context": "tile-floor",
+        "answer": "9",
+        "accepted": [
+          "9",
+          "9.0",
+          "+9",
+          "9.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.02/s3": "Each tile is 9/25 m^2, and there are 25 of them: 25 × 9/25 = 9."
+        },
+        "templateId": "POW-7.02/t-exam-tile-floor",
+        "numbers": [
+          "3",
+          "5",
+          "25",
+          "9",
+          "25",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "45",
+            "mistakeId": "POW-7.02/m1",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "25 9/25",
+            "mistakeId": "POW-7.02/m8",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.02"
+            ]
+          },
+          {
+            "value": "22 1/2",
+            "mistakeId": "POW-7.02/m3",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.02/f31-01.1",
+        "prompt": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f31-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.",
+        "context": "tile-floor",
+        "answer": "1/16",
+        "accepted": [
+          "1/16",
+          "0.0625",
+          "0.06250"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.02/s1": "1/4 is already one fraction: 1 on top and 4 on the bottom.",
+          "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
+          "POW-7.02/s3": "You squared the bottom too: 4 × 4 = 16, so the answer is 1/16.",
+          "POW-7.02/s4": "The top 1 and the bottom 16 share no factor, so 1/16 is already simplest."
+        },
+        "templateId": "POW-7.02/t-exam-tile-floor",
+        "numbers": [
+          "1",
+          "4",
+          "16",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "1",
+            "mistakeId": "POW-7.02/m5",
+            "failingStep": "POW-7.02/s1",
+            "reveals": [
+              "POW-7.02"
+            ]
+          },
+          {
+            "value": "1/4",
+            "mistakeId": "POW-7.02/m1",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "1/8",
+            "mistakeId": "POW-7.02/m3",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.02/f31-01.2",
+        "prompt": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f31-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 1/4 m, and 16 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "1/16"
+          }
+        ],
+        "context": "tile-floor",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.02/s3": "Each tile is 1/16 m^2, and there are 16 of them: 16 × 1/16 = 1."
+        },
+        "templateId": "POW-7.02/t-exam-tile-floor",
+        "numbers": [
+          "1",
+          "4",
+          "16",
+          "1",
+          "16",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "4",
+            "mistakeId": "POW-7.02/m1",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "16 1/16",
+            "mistakeId": "POW-7.02/m8",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.02"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-7.02/m3",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.02/f32-01.1",
+        "prompt": "Two square tiles: one has sides of 1/4 m and the other has sides of 1/6 m.\n(a) Find the area of the first tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f32-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/4 m and the other has sides of 1/6 m.",
+        "context": "two-tiles",
+        "answer": "1/16",
+        "accepted": [
+          "1/16",
+          "0.0625",
+          "0.06250"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.02/s1": "1/4 is already one fraction: 1 on top and 4 on the bottom.",
+          "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
+          "POW-7.02/s3": "You squared the bottom too: 4 × 4 = 16, so the answer is 1/16.",
+          "POW-7.02/s4": "The top 1 and the bottom 16 share no factor, so 1/16 is already simplest."
+        },
+        "templateId": "POW-7.02/t-exam-two-tiles",
+        "numbers": [
+          "1",
+          "4",
+          "1",
+          "6",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "1/4",
+            "mistakeId": "POW-7.02/m4",
+            "failingStep": "POW-7.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "1/2",
+            "mistakeId": "POW-7.02/m7",
+            "failingStep": "POW-7.02/s1",
+            "reveals": [
+              "POW-7.02"
+            ]
+          },
+          {
+            "value": "1/8",
+            "mistakeId": "POW-7.02/m3",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.02/f32-01.3",
+        "prompt": "Two square tiles: one has sides of 1/4 m and the other has sides of 1/6 m.\n(c) Find the total area of the two tiles in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f32-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Two square tiles: one has sides of 1/4 m and the other has sides of 1/6 m.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of the first tile in m^2.",
+            "answer": "1/16"
+          },
+          {
+            "prompt": "(b) Find the area of the second tile in m^2.",
+            "answer": "1/36"
+          }
+        ],
+        "context": "two-tiles",
+        "answer": "13/144",
+        "accepted": [
+          "13/144"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.02/s3": "1/16 + 1/36 = 13/144."
+        },
+        "templateId": "POW-7.02/t-exam-two-tiles",
+        "numbers": [
+          "1",
+          "4",
+          "1",
+          "6",
+          "1",
+          "16",
+          "1",
+          "36",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "1/26",
+            "mistakeId": "POW-7.02/m9",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.02"
+            ]
+          },
+          {
+            "value": "5/144",
+            "mistakeId": "POW-7.02/m11",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.02"
+            ]
+          },
+          {
+            "value": "25/144",
+            "mistakeId": "POW-7.02/m10",
+            "failingStep": "POW-7.02/s2",
+            "reveals": [
+              "POW-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.02/f40-01.1",
+        "prompt": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.\n(a) Find the area of one tile in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f40-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.",
+        "context": "tile-floor",
+        "answer": "16/25",
+        "accepted": [
+          "16/25",
+          "0.64",
+          "0.640"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.02/s1": "4/5 is already one fraction: 4 on top and 5 on the bottom.",
+          "POW-7.02/s2": "You squared the top: 4 × 4 = 16.",
+          "POW-7.02/s3": "You squared the bottom too: 5 × 5 = 25, so the answer is 16/25.",
+          "POW-7.02/s4": "The top 16 and the bottom 25 share no factor, so 16/25 is already simplest."
+        },
+        "templateId": "POW-7.02/t-exam-tile-floor",
+        "numbers": [
+          "4",
+          "5",
+          "25",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "3 1/5",
+            "mistakeId": "POW-7.02/m5",
+            "failingStep": "POW-7.02/s1",
+            "reveals": [
+              "POW-7.02"
+            ]
+          },
+          {
+            "value": "1 3/5",
+            "mistakeId": "POW-7.02/m3",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.01"
+            ]
+          },
+          {
+            "value": "4/25",
+            "mistakeId": "POW-7.02/m2",
+            "failingStep": "POW-7.02/s2",
+            "reveals": [
+              "POW-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-7.02/f40-01.2",
+        "prompt": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "group": "POW-7.02/f40-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "A square tile has sides of 4/5 m, and 25 of these tiles cover a floor.",
+        "earlier": [
+          {
+            "prompt": "(a) Find the area of one tile in m^2.",
+            "answer": "16/25"
+          }
+        ],
+        "context": "tile-floor",
+        "answer": "16",
+        "accepted": [
+          "16",
+          "16.0",
+          "+16",
+          "16.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-7.02/s3": "Each tile is 16/25 m^2, and there are 25 of them: 25 × 16/25 = 16."
+        },
+        "templateId": "POW-7.02/t-exam-tile-floor",
+        "numbers": [
+          "4",
+          "5",
+          "25",
+          "16",
+          "25",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "80",
+            "mistakeId": "POW-7.02/m1",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "25 16/25",
+            "mistakeId": "POW-7.02/m8",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.02"
+            ]
+          },
+          {
+            "value": "40",
+            "mistakeId": "POW-7.02/m3",
+            "failingStep": "POW-7.02/s3",
+            "reveals": [
+              "POW-7.01"
             ]
           }
         ]

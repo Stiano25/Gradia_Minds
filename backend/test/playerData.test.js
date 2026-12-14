@@ -8,7 +8,8 @@ const bundles = fs.readdirSync(DIR)
   .filter((f) => f.endsWith('.json') && f !== 'index.json')
   .map((f) => [f, JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8'))]);
 
-const bandQuestions = (b) => Object.values(b.bands).flat();
+// Band questions plus the parts kept beside a band.
+const bandQuestions = (b) => [...Object.values(b.bands).flat(), ...Object.values(b.partners ?? {}).flat()];
 const items = (b) => [b.youDoCheck, ...b.weDo, ...bandQuestions(b)];
 const wrapped = (s) => /^\s*["“][^"“”]*["”][.?!]?\s*$/.test(s);
 const failures = (check) => bundles.flatMap(([f, b]) => check(b).map((x) => `${f}: ${x}`));
@@ -28,13 +29,20 @@ test('player data: no prompt or check question is wholly wrapped in quotes', () 
   assert.deepEqual(failures((b) => [...items(b).map((q) => q.prompt), ...screens(b)].filter(wrapped)), []);
 });
 
-test('player data: an earlier part shows its question, not only its answer', () => {
-  // The bad form is a labelled answer with nothing but the stem or another answer before it.
-  const bare = (p) => {
-    const lines = p.split('\n');
-    return lines.some((l, i) => /^\([a-h]\) Answer:/.test(l) && !/^\([a-h]\) (?!Answer:)/.test(lines[i - 1] ?? ''));
-  };
-  assert.deepEqual(failures((b) => bandQuestions(b).filter((q) => bare(q.prompt)).map((q) => q.id)), []);
+test('player data: no prompt prints an answer', () => {
+  assert.deepEqual(failures((b) => items(b).filter((q) => /Answer:/.test(q.prompt)).map((q) => q.prompt)), []);
+});
+
+test('player data: every part of a question is there, and later parts carry the earlier ones', () => {
+  assert.deepEqual(failures((b) => Object.keys(b.bands).flatMap((band) => {
+    const groups = new Map();
+    for (const q of [...b.bands[band], ...(b.partners?.[band] ?? [])]) if (q.group) groups.set(q.group, [...(groups.get(q.group) ?? []), q]);
+    return [...groups].filter(([, parts]) => {
+      parts.sort((x, y) => x.part - y.part);
+      return !parts.every((q, i) => q.part === i + 1 && q.parts === parts.length && (q.earlier?.length ?? 0) === i
+        && (q.earlier ?? []).every((e, j) => e.answer === parts[j].answer && parts[j].prompt.includes(e.prompt.slice(0, 20))));
+    }).map(([g]) => `${band} ${g}`);
+  })), []);
 });
 
 test('player data: an answer with a unit word also accepts the bare number', () => {

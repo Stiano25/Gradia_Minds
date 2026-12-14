@@ -7292,6 +7292,10 @@
       {
         "id": "FRAC-7.11/f1-01.1",
         "prompt": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/3 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.11/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/3 of a litre.",
         "context": "juice-5-4-1-3",
         "answer": "3 3/4",
         "accepted": [
@@ -7352,7 +7356,17 @@
       },
       {
         "id": "FRAC-7.11/f1-01.2",
-        "prompt": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/3 of a litre.\na How many cups can be filled from the jug?\nAnswer: 3 3/4\nb How many cups could be filled if each cup held 1/3 of a litre?",
+        "prompt": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/3 of a litre.\nb How many cups could be filled if each cup held 1/3 of a litre?",
+        "group": "FRAC-7.11/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "3 3/4"
+          }
+        ],
         "context": "juice-5-4-1-3",
         "answer": "3 3/4",
         "accepted": [
@@ -7419,6 +7433,10 @@
       {
         "id": "FRAC-7.11/f2-01.1",
         "prompt": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/4 kilometres.\na How many trips are needed to cover the route? Type the answer.",
+        "group": "FRAC-7.11/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/4 kilometres.",
         "context": "bus-5-3-5-4",
         "answer": "1 1/3",
         "accepted": [
@@ -7478,7 +7496,17 @@
       },
       {
         "id": "FRAC-7.11/f2-01.2",
-        "prompt": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/4 kilometres.\na How many trips are needed to cover the route?\nAnswer: 1 1/3\nb How many trips would be needed if each trip covered 3/4 km?",
+        "prompt": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/4 kilometres.\nb How many trips would be needed if each trip covered 3/4 km?",
+        "group": "FRAC-7.11/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/4 kilometres.",
+        "earlier": [
+          {
+            "prompt": "a How many trips are needed to cover the route?",
+            "answer": "1 1/3"
+          }
+        ],
         "context": "bus-5-3-5-4",
         "answer": "2 2/9",
         "accepted": [
@@ -7544,6 +7572,10 @@
       {
         "id": "FRAC-7.11/f3-01.1",
         "prompt": "Imagine a roll of fencing wire is 1 2/3 metres long. Pieces of 1 1/2 metres are cut from it.\na How many pieces are cut from the roll? Type the answer.",
+        "group": "FRAC-7.11/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a roll of fencing wire is 1 2/3 metres long. Pieces of 1 1/2 metres are cut from it.",
         "context": "wire2-5-3-3-2",
         "answer": "1 1/9",
         "accepted": [
@@ -7603,7 +7635,17 @@
       },
       {
         "id": "FRAC-7.11/f3-01.2",
-        "prompt": "Imagine a roll of fencing wire is 1 2/3 metres long. Pieces of 1 1/2 metres are cut from it.\na How many pieces are cut from the roll?\nAnswer: 1 1/9\nb How many pieces would be cut if each piece were 1 1/3 metres long?",
+        "prompt": "Imagine a roll of fencing wire is 1 2/3 metres long. Pieces of 1 1/2 metres are cut from it.\nb How many pieces would be cut if each piece were 1 1/3 metres long?",
+        "group": "FRAC-7.11/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a roll of fencing wire is 1 2/3 metres long. Pieces of 1 1/2 metres are cut from it.",
+        "earlier": [
+          {
+            "prompt": "a How many pieces are cut from the roll?",
+            "answer": "1 1/9"
+          }
+        ],
         "context": "wire2-5-3-3-2",
         "answer": "1 1/4",
         "accepted": [
@@ -7671,7 +7713,17 @@
       },
       {
         "id": "FRAC-7.11/f4-01.2",
-        "prompt": "Imagine a bus route is 1 3/4 kilometres long. On each trip the bus covers 1 1/2 kilometres.\na How many trips are needed to cover the route?\nAnswer: 1 1/6\nb How many trips would be needed if each trip covered 4/5 km?",
+        "prompt": "Imagine a bus route is 1 3/4 kilometres long. On each trip the bus covers 1 1/2 kilometres.\nb How many trips would be needed if each trip covered 4/5 km?",
+        "group": "FRAC-7.11/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a bus route is 1 3/4 kilometres long. On each trip the bus covers 1 1/2 kilometres.",
+        "earlier": [
+          {
+            "prompt": "a How many trips are needed to cover the route?",
+            "answer": "1 1/6"
+          }
+        ],
         "context": "bus-7-4-3-2",
         "answer": "2 3/16",
         "accepted": [
@@ -7739,6 +7791,10 @@
       {
         "id": "FRAC-7.11/f5-01.1",
         "prompt": "Imagine a roll of fencing wire is 1 3/4 metres long. Pieces of 1 1/2 metres are cut from it.\na How many pieces are cut from the roll? Type the answer.",
+        "group": "FRAC-7.11/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a roll of fencing wire is 1 3/4 metres long. Pieces of 1 1/2 metres are cut from it.",
         "context": "wire2-7-4-3-2",
         "answer": "1 1/6",
         "accepted": [
@@ -7798,7 +7854,17 @@
       },
       {
         "id": "FRAC-7.11/f5-01.2",
-        "prompt": "Imagine a roll of fencing wire is 1 3/4 metres long. Pieces of 1 1/2 metres are cut from it.\na How many pieces are cut from the roll?\nAnswer: 1 1/6\nb How many pieces would be cut if each piece were 1 1/3 metres long?",
+        "prompt": "Imagine a roll of fencing wire is 1 3/4 metres long. Pieces of 1 1/2 metres are cut from it.\nb How many pieces would be cut if each piece were 1 1/3 metres long?",
+        "group": "FRAC-7.11/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a roll of fencing wire is 1 3/4 metres long. Pieces of 1 1/2 metres are cut from it.",
+        "earlier": [
+          {
+            "prompt": "a How many pieces are cut from the roll?",
+            "answer": "1 1/6"
+          }
+        ],
         "context": "wire2-7-4-3-2",
         "answer": "1 5/16",
         "accepted": [
@@ -7867,6 +7933,10 @@
       {
         "id": "FRAC-7.11/f6-01.1",
         "prompt": "Imagine a rover has 1 1/2 hours of power left. Each work shift uses 3/4 of an hour of power.\na How many full shifts can the rover work? Type the answer.",
+        "group": "FRAC-7.11/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 1/2 hours of power left. Each work shift uses 3/4 of an hour of power.",
         "context": "shifts-3-2-3-4",
         "answer": "2",
         "accepted": [
@@ -7927,7 +7997,17 @@
       },
       {
         "id": "FRAC-7.11/f6-01.2",
-        "prompt": "Imagine a rover has 1 1/2 hours of power left. Each work shift uses 3/4 of an hour of power.\na How many full shifts can the rover work?\nAnswer: 2\nb How many shifts could it work if each shift used 5/8 of an hour?",
+        "prompt": "Imagine a rover has 1 1/2 hours of power left. Each work shift uses 3/4 of an hour of power.\nb How many shifts could it work if each shift used 5/8 of an hour?",
+        "group": "FRAC-7.11/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 1/2 hours of power left. Each work shift uses 3/4 of an hour of power.",
+        "earlier": [
+          {
+            "prompt": "a How many full shifts can the rover work?",
+            "answer": "2"
+          }
+        ],
         "context": "shifts-3-2-3-4",
         "answer": "2 2/5",
         "accepted": [
@@ -7991,7 +8071,17 @@
       },
       {
         "id": "FRAC-7.11/f7-01.2",
-        "prompt": "Imagine a bus route is 1 3/4 kilometres long. On each trip the bus covers 1 1/2 kilometres.\na How many trips are needed to cover the route?\nAnswer: 1 1/6\nb How many trips would be needed if each trip covered 3/4 km?",
+        "prompt": "Imagine a bus route is 1 3/4 kilometres long. On each trip the bus covers 1 1/2 kilometres.\nb How many trips would be needed if each trip covered 3/4 km?",
+        "group": "FRAC-7.11/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a bus route is 1 3/4 kilometres long. On each trip the bus covers 1 1/2 kilometres.",
+        "earlier": [
+          {
+            "prompt": "a How many trips are needed to cover the route?",
+            "answer": "1 1/6"
+          }
+        ],
         "context": "bus-7-4-3-2",
         "answer": "2 1/3",
         "accepted": [
@@ -8057,6 +8147,10 @@
       {
         "id": "FRAC-7.11/f8-01.1",
         "prompt": "Imagine a jug holds 1 3/5 litres of juice. Each cup holds 1/4 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.11/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 3/5 litres of juice. Each cup holds 1/4 of a litre.",
         "context": "juice-8-5-1-4",
         "answer": "6 2/5",
         "accepted": [
@@ -8117,7 +8211,17 @@
       },
       {
         "id": "FRAC-7.11/f8-01.2",
-        "prompt": "Imagine a jug holds 1 3/5 litres of juice. Each cup holds 1/4 of a litre.\na How many cups can be filled from the jug?\nAnswer: 6 2/5\nb How many cups could be filled if each cup held 1/3 of a litre?",
+        "prompt": "Imagine a jug holds 1 3/5 litres of juice. Each cup holds 1/4 of a litre.\nb How many cups could be filled if each cup held 1/3 of a litre?",
+        "group": "FRAC-7.11/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 3/5 litres of juice. Each cup holds 1/4 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "6 2/5"
+          }
+        ],
         "context": "juice-8-5-1-4",
         "answer": "4 4/5",
         "accepted": [
@@ -8184,6 +8288,10 @@
       {
         "id": "FRAC-7.11/f9-01.1",
         "prompt": "Imagine a roll of fencing wire is 1 4/5 metres long. Pieces of 1 1/2 metres are cut from it.\na How many pieces are cut from the roll? Type the answer.",
+        "group": "FRAC-7.11/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a roll of fencing wire is 1 4/5 metres long. Pieces of 1 1/2 metres are cut from it.",
         "context": "wire2-9-5-3-2",
         "answer": "1 1/5",
         "accepted": [
@@ -8245,7 +8353,17 @@
       },
       {
         "id": "FRAC-7.11/f9-01.2",
-        "prompt": "Imagine a roll of fencing wire is 1 4/5 metres long. Pieces of 1 1/2 metres are cut from it.\na How many pieces are cut from the roll?\nAnswer: 1 1/5\nb How many pieces would be cut if each piece were 1 1/3 metres long?",
+        "prompt": "Imagine a roll of fencing wire is 1 4/5 metres long. Pieces of 1 1/2 metres are cut from it.\nb How many pieces would be cut if each piece were 1 1/3 metres long?",
+        "group": "FRAC-7.11/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a roll of fencing wire is 1 4/5 metres long. Pieces of 1 1/2 metres are cut from it.",
+        "earlier": [
+          {
+            "prompt": "a How many pieces are cut from the roll?",
+            "answer": "1 1/5"
+          }
+        ],
         "context": "wire2-9-5-3-2",
         "answer": "1 7/20",
         "accepted": [
@@ -8314,6 +8432,10 @@
       {
         "id": "FRAC-7.11/f10-01.1",
         "prompt": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/4 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.11/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/4 of a litre.",
         "context": "juice-5-4-1-4",
         "answer": "5",
         "accepted": [
@@ -8374,7 +8496,17 @@
       },
       {
         "id": "FRAC-7.11/f10-01.2",
-        "prompt": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/4 of a litre.\na How many cups can be filled from the jug?\nAnswer: 5\nb How many cups could be filled if each cup held 1/6 of a litre?",
+        "prompt": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/4 of a litre.\nb How many cups could be filled if each cup held 1/6 of a litre?",
+        "group": "FRAC-7.11/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/4 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "5"
+          }
+        ],
         "context": "juice-5-4-1-4",
         "answer": "7 1/2",
         "accepted": [
@@ -8439,6 +8571,10 @@
       {
         "id": "FRAC-7.11/f11-01.1",
         "prompt": "Imagine a roll of fencing wire is 1 3/4 metres long. Pieces of 1 2/3 metres are cut from it.\na How many pieces are cut from the roll? Type the answer.",
+        "group": "FRAC-7.11/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a roll of fencing wire is 1 3/4 metres long. Pieces of 1 2/3 metres are cut from it.",
         "context": "wire2-7-4-5-3",
         "answer": "1 1/20",
         "accepted": [
@@ -8500,7 +8636,17 @@
       },
       {
         "id": "FRAC-7.11/f11-01.2",
-        "prompt": "Imagine a roll of fencing wire is 1 3/4 metres long. Pieces of 1 2/3 metres are cut from it.\na How many pieces are cut from the roll?\nAnswer: 1 1/20\nb How many pieces would be cut if each piece were 1 1/3 metres long?",
+        "prompt": "Imagine a roll of fencing wire is 1 3/4 metres long. Pieces of 1 2/3 metres are cut from it.\nb How many pieces would be cut if each piece were 1 1/3 metres long?",
+        "group": "FRAC-7.11/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a roll of fencing wire is 1 3/4 metres long. Pieces of 1 2/3 metres are cut from it.",
+        "earlier": [
+          {
+            "prompt": "a How many pieces are cut from the roll?",
+            "answer": "1 1/20"
+          }
+        ],
         "context": "wire2-7-4-5-3",
         "answer": "1 5/16",
         "accepted": [
@@ -8569,6 +8715,10 @@
       {
         "id": "FRAC-7.11/f13-01.1",
         "prompt": "Imagine a bus route is 1 1/2 kilometres long. On each trip the bus covers 1 1/4 kilometres.\na How many trips are needed to cover the route? Type the answer.",
+        "group": "FRAC-7.11/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a bus route is 1 1/2 kilometres long. On each trip the bus covers 1 1/4 kilometres.",
         "context": "bus-3-2-5-4",
         "answer": "1 1/5",
         "accepted": [
@@ -8630,7 +8780,17 @@
       },
       {
         "id": "FRAC-7.11/f13-01.2",
-        "prompt": "Imagine a bus route is 1 1/2 kilometres long. On each trip the bus covers 1 1/4 kilometres.\na How many trips are needed to cover the route?\nAnswer: 1 1/5\nb How many trips would be needed if each trip covered 3/4 km?",
+        "prompt": "Imagine a bus route is 1 1/2 kilometres long. On each trip the bus covers 1 1/4 kilometres.\nb How many trips would be needed if each trip covered 3/4 km?",
+        "group": "FRAC-7.11/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a bus route is 1 1/2 kilometres long. On each trip the bus covers 1 1/4 kilometres.",
+        "earlier": [
+          {
+            "prompt": "a How many trips are needed to cover the route?",
+            "answer": "1 1/5"
+          }
+        ],
         "context": "bus-3-2-5-4",
         "answer": "2",
         "accepted": [
@@ -8698,6 +8858,10 @@
       {
         "id": "FRAC-7.11/f14-01.1",
         "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 4/5 of an hour of power.\na How many full shifts can the rover work? Type the answer.",
+        "group": "FRAC-7.11/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 4/5 of an hour of power.",
         "context": "shifts-5-3-4-5",
         "answer": "2 1/12",
         "accepted": [
@@ -8756,7 +8920,17 @@
       },
       {
         "id": "FRAC-7.11/f14-01.2",
-        "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 4/5 of an hour of power.\na How many full shifts can the rover work?\nAnswer: 2 1/12\nb How many shifts could it work if each shift used 5/6 of an hour?",
+        "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 4/5 of an hour of power.\nb How many shifts could it work if each shift used 5/6 of an hour?",
+        "group": "FRAC-7.11/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 4/5 of an hour of power.",
+        "earlier": [
+          {
+            "prompt": "a How many full shifts can the rover work?",
+            "answer": "2 1/12"
+          }
+        ],
         "context": "shifts-5-3-4-5",
         "answer": "2",
         "accepted": [
@@ -8823,6 +8997,10 @@
       {
         "id": "FRAC-7.11/f15-01.1",
         "prompt": "Imagine a jug holds 1 3/4 litres of juice. Each cup holds 3/4 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.11/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 3/4 litres of juice. Each cup holds 3/4 of a litre.",
         "context": "juice-7-4-3-4",
         "answer": "2 1/3",
         "accepted": [
@@ -8881,7 +9059,17 @@
       },
       {
         "id": "FRAC-7.11/f15-01.2",
-        "prompt": "Imagine a jug holds 1 3/4 litres of juice. Each cup holds 3/4 of a litre.\na How many cups can be filled from the jug?\nAnswer: 2 1/3\nb How many cups could be filled if each cup held 1/3 of a litre?",
+        "prompt": "Imagine a jug holds 1 3/4 litres of juice. Each cup holds 3/4 of a litre.\nb How many cups could be filled if each cup held 1/3 of a litre?",
+        "group": "FRAC-7.11/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 3/4 litres of juice. Each cup holds 3/4 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "2 1/3"
+          }
+        ],
         "context": "juice-7-4-3-4",
         "answer": "5 1/4",
         "accepted": [
@@ -8948,6 +9136,10 @@
       {
         "id": "FRAC-7.11/f16-01.1",
         "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/5 of an hour of power.\na How many full shifts can the rover work? Type the answer.",
+        "group": "FRAC-7.11/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/5 of an hour of power.",
         "context": "shifts-5-3-1-5",
         "answer": "8 1/3",
         "accepted": [
@@ -9006,7 +9198,17 @@
       },
       {
         "id": "FRAC-7.11/f16-01.2",
-        "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/5 of an hour of power.\na How many full shifts can the rover work?\nAnswer: 8 1/3\nb How many shifts could it work if each shift used 1/6 of an hour?",
+        "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/5 of an hour of power.\nb How many shifts could it work if each shift used 1/6 of an hour?",
+        "group": "FRAC-7.11/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/5 of an hour of power.",
+        "earlier": [
+          {
+            "prompt": "a How many full shifts can the rover work?",
+            "answer": "8 1/3"
+          }
+        ],
         "context": "shifts-5-3-1-5",
         "answer": "10",
         "accepted": [
@@ -9073,6 +9275,10 @@
       {
         "id": "FRAC-7.11/f17-01.1",
         "prompt": "Imagine a roll of fencing wire is 1 2/3 metres long. Pieces of 1 1/3 metres are cut from it.\na How many pieces are cut from the roll? Type the answer.",
+        "group": "FRAC-7.11/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a roll of fencing wire is 1 2/3 metres long. Pieces of 1 1/3 metres are cut from it.",
         "context": "wire2-5-3-4-3",
         "answer": "1 1/4",
         "accepted": [
@@ -9134,7 +9340,17 @@
       },
       {
         "id": "FRAC-7.11/f17-01.2",
-        "prompt": "Imagine a roll of fencing wire is 1 2/3 metres long. Pieces of 1 1/3 metres are cut from it.\na How many pieces are cut from the roll?\nAnswer: 1 1/4\nb How many pieces would be cut if each piece were 1 1/2 metres long?",
+        "prompt": "Imagine a roll of fencing wire is 1 2/3 metres long. Pieces of 1 1/3 metres are cut from it.\nb How many pieces would be cut if each piece were 1 1/2 metres long?",
+        "group": "FRAC-7.11/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a roll of fencing wire is 1 2/3 metres long. Pieces of 1 1/3 metres are cut from it.",
+        "earlier": [
+          {
+            "prompt": "a How many pieces are cut from the roll?",
+            "answer": "1 1/4"
+          }
+        ],
         "context": "wire2-5-3-4-3",
         "answer": "1 1/9",
         "accepted": [
@@ -9201,6 +9417,10 @@
       {
         "id": "FRAC-7.11/f18-01.1",
         "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 2/3 of an hour of power.\na How many full shifts can the rover work? Type the answer.",
+        "group": "FRAC-7.11/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 2/3 of an hour of power.",
         "context": "shifts-5-3-2-3",
         "answer": "2 1/2",
         "accepted": [
@@ -9261,7 +9481,17 @@
       },
       {
         "id": "FRAC-7.11/f18-01.2",
-        "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 2/3 of an hour of power.\na How many full shifts can the rover work?\nAnswer: 2 1/2\nb How many shifts could it work if each shift used 3/8 of an hour?",
+        "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 2/3 of an hour of power.\nb How many shifts could it work if each shift used 3/8 of an hour?",
+        "group": "FRAC-7.11/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 2/3 of an hour of power.",
+        "earlier": [
+          {
+            "prompt": "a How many full shifts can the rover work?",
+            "answer": "2 1/2"
+          }
+        ],
         "context": "shifts-5-3-2-3",
         "answer": "4 4/9",
         "accepted": [
@@ -9325,7 +9555,17 @@
       },
       {
         "id": "FRAC-7.11/f19-01.2",
-        "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/4 of an hour of power.\na How many full shifts can the rover work?\nAnswer: 6 2/3\nb How many shifts could it work if each shift used 1/6 of an hour?",
+        "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/4 of an hour of power.\nb How many shifts could it work if each shift used 1/6 of an hour?",
+        "group": "FRAC-7.11/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/4 of an hour of power.",
+        "earlier": [
+          {
+            "prompt": "a How many full shifts can the rover work?",
+            "answer": "6 2/3"
+          }
+        ],
         "context": "shifts-5-3-1-4",
         "answer": "10",
         "accepted": [
@@ -9391,7 +9631,17 @@
       },
       {
         "id": "FRAC-7.11/f20-01.2",
-        "prompt": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/4 kilometres.\na How many trips are needed to cover the route?\nAnswer: 1 1/3\nb How many trips would be needed if each trip covered 2/3 km?",
+        "prompt": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/4 kilometres.\nb How many trips would be needed if each trip covered 2/3 km?",
+        "group": "FRAC-7.11/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/4 kilometres.",
+        "earlier": [
+          {
+            "prompt": "a How many trips are needed to cover the route?",
+            "answer": "1 1/3"
+          }
+        ],
         "context": "bus-5-3-5-4",
         "answer": "2 1/2",
         "accepted": [
@@ -9459,6 +9709,10 @@
       {
         "id": "FRAC-7.11/f21-01.1",
         "prompt": "Imagine a jug holds 1 3/4 litres of juice. Each cup holds 2/3 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.11/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 3/4 litres of juice. Each cup holds 2/3 of a litre.",
         "context": "juice-7-4-2-3",
         "answer": "2 5/8",
         "accepted": [
@@ -9519,7 +9773,17 @@
       },
       {
         "id": "FRAC-7.11/f21-01.2",
-        "prompt": "Imagine a jug holds 1 3/4 litres of juice. Each cup holds 2/3 of a litre.\na How many cups can be filled from the jug?\nAnswer: 2 5/8\nb How many cups could be filled if each cup held 1/4 of a litre?",
+        "prompt": "Imagine a jug holds 1 3/4 litres of juice. Each cup holds 2/3 of a litre.\nb How many cups could be filled if each cup held 1/4 of a litre?",
+        "group": "FRAC-7.11/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 3/4 litres of juice. Each cup holds 2/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "2 5/8"
+          }
+        ],
         "context": "juice-7-4-2-3",
         "answer": "7",
         "accepted": [
@@ -9586,6 +9850,10 @@
       {
         "id": "FRAC-7.11/f23-01.1",
         "prompt": "Imagine a jug holds 1 2/3 litres of juice. Each cup holds 1/4 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.11/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 2/3 litres of juice. Each cup holds 1/4 of a litre.",
         "context": "juice-5-3-1-4",
         "answer": "6 2/3",
         "accepted": [
@@ -9644,7 +9912,17 @@
       },
       {
         "id": "FRAC-7.11/f23-01.2",
-        "prompt": "Imagine a jug holds 1 2/3 litres of juice. Each cup holds 1/4 of a litre.\na How many cups can be filled from the jug?\nAnswer: 6 2/3\nb How many cups could be filled if each cup held 1/6 of a litre?",
+        "prompt": "Imagine a jug holds 1 2/3 litres of juice. Each cup holds 1/4 of a litre.\nb How many cups could be filled if each cup held 1/6 of a litre?",
+        "group": "FRAC-7.11/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 2/3 litres of juice. Each cup holds 1/4 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "6 2/3"
+          }
+        ],
         "context": "juice-5-3-1-4",
         "answer": "10",
         "accepted": [
@@ -9711,6 +9989,10 @@
       {
         "id": "FRAC-7.11/f25-01.1",
         "prompt": "Imagine a roll of fencing wire is 1 3/5 metres long. Pieces of 1 1/2 metres are cut from it.\na How many pieces are cut from the roll? Type the answer.",
+        "group": "FRAC-7.11/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a roll of fencing wire is 1 3/5 metres long. Pieces of 1 1/2 metres are cut from it.",
         "context": "wire2-8-5-3-2",
         "answer": "1 1/15",
         "accepted": [
@@ -9770,7 +10052,17 @@
       },
       {
         "id": "FRAC-7.11/f25-01.2",
-        "prompt": "Imagine a roll of fencing wire is 1 3/5 metres long. Pieces of 1 1/2 metres are cut from it.\na How many pieces are cut from the roll?\nAnswer: 1 1/15\nb How many pieces would be cut if each piece were 1 1/3 metres long?",
+        "prompt": "Imagine a roll of fencing wire is 1 3/5 metres long. Pieces of 1 1/2 metres are cut from it.\nb How many pieces would be cut if each piece were 1 1/3 metres long?",
+        "group": "FRAC-7.11/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a roll of fencing wire is 1 3/5 metres long. Pieces of 1 1/2 metres are cut from it.",
+        "earlier": [
+          {
+            "prompt": "a How many pieces are cut from the roll?",
+            "answer": "1 1/15"
+          }
+        ],
         "context": "wire2-8-5-3-2",
         "answer": "1 1/5",
         "accepted": [
@@ -9839,6 +10131,10 @@
       {
         "id": "FRAC-7.11/f27-01.1",
         "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 2/5 of an hour of power.\na How many full shifts can the rover work? Type the answer.",
+        "group": "FRAC-7.11/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 2/5 of an hour of power.",
         "context": "shifts-5-3-2-5",
         "answer": "4 1/6",
         "accepted": [
@@ -9897,7 +10193,17 @@
       },
       {
         "id": "FRAC-7.11/f27-01.2",
-        "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 2/5 of an hour of power.\na How many full shifts can the rover work?\nAnswer: 4 1/6\nb How many shifts could it work if each shift used 4/5 of an hour?",
+        "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 2/5 of an hour of power.\nb How many shifts could it work if each shift used 4/5 of an hour?",
+        "group": "FRAC-7.11/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 2/5 of an hour of power.",
+        "earlier": [
+          {
+            "prompt": "a How many full shifts can the rover work?",
+            "answer": "4 1/6"
+          }
+        ],
         "context": "shifts-5-3-2-5",
         "answer": "2 1/12",
         "accepted": [
@@ -9962,6 +10268,10 @@
       {
         "id": "FRAC-7.11/f28-01.1",
         "prompt": "Imagine a rover has 1 1/4 hours of power left. Each work shift uses 3/5 of an hour of power.\na How many full shifts can the rover work? Type the answer.",
+        "group": "FRAC-7.11/f28-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 1/4 hours of power left. Each work shift uses 3/5 of an hour of power.",
         "context": "shifts-5-4-3-5",
         "answer": "2 1/12",
         "accepted": [
@@ -10020,7 +10330,17 @@
       },
       {
         "id": "FRAC-7.11/f28-01.2",
-        "prompt": "Imagine a rover has 1 1/4 hours of power left. Each work shift uses 3/5 of an hour of power.\na How many full shifts can the rover work?\nAnswer: 2 1/12\nb How many shifts could it work if each shift used 3/5 of an hour?",
+        "prompt": "Imagine a rover has 1 1/4 hours of power left. Each work shift uses 3/5 of an hour of power.\nb How many shifts could it work if each shift used 3/5 of an hour?",
+        "group": "FRAC-7.11/f28-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 1/4 hours of power left. Each work shift uses 3/5 of an hour of power.",
+        "earlier": [
+          {
+            "prompt": "a How many full shifts can the rover work?",
+            "answer": "2 1/12"
+          }
+        ],
         "context": "shifts-5-4-3-5",
         "answer": "2 1/12",
         "accepted": [
@@ -10085,6 +10405,10 @@
       {
         "id": "FRAC-7.11/f29-01.1",
         "prompt": "Imagine a jug holds 1 4/5 litres of juice. Each cup holds 1/4 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.11/f29-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 4/5 litres of juice. Each cup holds 1/4 of a litre.",
         "context": "juice-9-5-1-4",
         "answer": "7 1/5",
         "accepted": [
@@ -10145,7 +10469,17 @@
       },
       {
         "id": "FRAC-7.11/f29-01.2",
-        "prompt": "Imagine a jug holds 1 4/5 litres of juice. Each cup holds 1/4 of a litre.\na How many cups can be filled from the jug?\nAnswer: 7 1/5\nb How many cups could be filled if each cup held 1/3 of a litre?",
+        "prompt": "Imagine a jug holds 1 4/5 litres of juice. Each cup holds 1/4 of a litre.\nb How many cups could be filled if each cup held 1/3 of a litre?",
+        "group": "FRAC-7.11/f29-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 4/5 litres of juice. Each cup holds 1/4 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "7 1/5"
+          }
+        ],
         "context": "juice-9-5-1-4",
         "answer": "5 2/5",
         "accepted": [
@@ -10212,6 +10546,10 @@
       {
         "id": "FRAC-7.11/f30-01.1",
         "prompt": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/2 kilometres.\na How many trips are needed to cover the route? Type the answer.",
+        "group": "FRAC-7.11/f30-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/2 kilometres.",
         "context": "bus-5-3-3-2",
         "answer": "1 1/9",
         "accepted": [
@@ -10271,7 +10609,17 @@
       },
       {
         "id": "FRAC-7.11/f30-01.2",
-        "prompt": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/2 kilometres.\na How many trips are needed to cover the route?\nAnswer: 1 1/9\nb How many trips would be needed if each trip covered 4/5 km?",
+        "prompt": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/2 kilometres.\nb How many trips would be needed if each trip covered 4/5 km?",
+        "group": "FRAC-7.11/f30-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/2 kilometres.",
+        "earlier": [
+          {
+            "prompt": "a How many trips are needed to cover the route?",
+            "answer": "1 1/9"
+          }
+        ],
         "context": "bus-5-3-3-2",
         "answer": "2 1/12",
         "accepted": [
@@ -10336,7 +10684,17 @@
       },
       {
         "id": "FRAC-7.11/f32-01.2",
-        "prompt": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/3 of a litre.\na How many cups can be filled from the jug?\nAnswer: 3 3/4\nb How many cups could be filled if each cup held 1/6 of a litre?",
+        "prompt": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/3 of a litre.\nb How many cups could be filled if each cup held 1/6 of a litre?",
+        "group": "FRAC-7.11/f32-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "3 3/4"
+          }
+        ],
         "context": "juice-5-4-1-3",
         "answer": "7 1/2",
         "accepted": [
@@ -10403,6 +10761,10 @@
       {
         "id": "FRAC-7.11/f33-01.1",
         "prompt": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 2/3 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.11/f33-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 2/3 of a litre.",
         "context": "juice-4-3-2-3",
         "answer": "2",
         "accepted": [
@@ -10455,7 +10817,17 @@
       },
       {
         "id": "FRAC-7.11/f33-01.2",
-        "prompt": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 2/3 of a litre.\na How many cups can be filled from the jug?\nAnswer: 2\nb How many cups could be filled if each cup held 1/3 of a litre?",
+        "prompt": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 2/3 of a litre.\nb How many cups could be filled if each cup held 1/3 of a litre?",
+        "group": "FRAC-7.11/f33-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 2/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "2"
+          }
+        ],
         "context": "juice-4-3-2-3",
         "answer": "4",
         "accepted": [
@@ -10520,6 +10892,10 @@
       {
         "id": "FRAC-7.11/f37-01.1",
         "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/3 of an hour of power.\na How many full shifts can the rover work? Type the answer.",
+        "group": "FRAC-7.11/f37-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/3 of an hour of power.",
         "context": "shifts-5-3-1-3",
         "answer": "5",
         "accepted": [
@@ -10580,7 +10956,17 @@
       },
       {
         "id": "FRAC-7.11/f37-01.2",
-        "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/3 of an hour of power.\na How many full shifts can the rover work?\nAnswer: 5\nb How many shifts could it work if each shift used 4/5 of an hour?",
+        "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/3 of an hour of power.\nb How many shifts could it work if each shift used 4/5 of an hour?",
+        "group": "FRAC-7.11/f37-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/3 of an hour of power.",
+        "earlier": [
+          {
+            "prompt": "a How many full shifts can the rover work?",
+            "answer": "5"
+          }
+        ],
         "context": "shifts-5-3-1-3",
         "answer": "2 1/12",
         "accepted": [
@@ -10643,6 +11029,10 @@
       {
         "id": "FRAC-7.11/f38-01.1",
         "prompt": "Imagine a rover has 1 1/2 hours of power left. Each work shift uses 2/5 of an hour of power.\na How many full shifts can the rover work? Type the answer.",
+        "group": "FRAC-7.11/f38-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 1/2 hours of power left. Each work shift uses 2/5 of an hour of power.",
         "context": "shifts-3-2-2-5",
         "answer": "3 3/4",
         "accepted": [
@@ -10703,7 +11093,17 @@
       },
       {
         "id": "FRAC-7.11/f38-01.2",
-        "prompt": "Imagine a rover has 1 1/2 hours of power left. Each work shift uses 2/5 of an hour of power.\na How many full shifts can the rover work?\nAnswer: 3 3/4\nb How many shifts could it work if each shift used 4/5 of an hour?",
+        "prompt": "Imagine a rover has 1 1/2 hours of power left. Each work shift uses 2/5 of an hour of power.\nb How many shifts could it work if each shift used 4/5 of an hour?",
+        "group": "FRAC-7.11/f38-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 1/2 hours of power left. Each work shift uses 2/5 of an hour of power.",
+        "earlier": [
+          {
+            "prompt": "a How many full shifts can the rover work?",
+            "answer": "3 3/4"
+          }
+        ],
         "context": "shifts-3-2-2-5",
         "answer": "1 7/8",
         "accepted": [
@@ -10770,6 +11170,10 @@
       {
         "id": "FRAC-7.11/f39-01.1",
         "prompt": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 3/4 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.11/f39-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 3/4 of a litre.",
         "context": "juice-4-3-3-4",
         "answer": "1 7/9",
         "accepted": [
@@ -10820,7 +11224,17 @@
       },
       {
         "id": "FRAC-7.11/f39-01.2",
-        "prompt": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 3/4 of a litre.\na How many cups can be filled from the jug?\nAnswer: 1 7/9\nb How many cups could be filled if each cup held 1/3 of a litre?",
+        "prompt": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 3/4 of a litre.\nb How many cups could be filled if each cup held 1/3 of a litre?",
+        "group": "FRAC-7.11/f39-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 3/4 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "1 7/9"
+          }
+        ],
         "context": "juice-4-3-3-4",
         "answer": "4",
         "accepted": [
@@ -10886,7 +11300,17 @@
       },
       {
         "id": "FRAC-7.11/f40-01.2",
-        "prompt": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 2/3 of a litre.\na How many cups can be filled from the jug?\nAnswer: 2\nb How many cups could be filled if each cup held 1/6 of a litre?",
+        "prompt": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 2/3 of a litre.\nb How many cups could be filled if each cup held 1/6 of a litre?",
+        "group": "FRAC-7.11/f40-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 2/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many cups can be filled from the jug?",
+            "answer": "2"
+          }
+        ],
         "context": "juice-4-3-2-3",
         "answer": "8",
         "accepted": [
@@ -10951,6 +11375,10 @@
       {
         "id": "FRAC-7.11/f41-01.1",
         "prompt": "Imagine a rover has 1 3/4 hours of power left. Each work shift uses 4/5 of an hour of power.\na How many full shifts can the rover work? Type the answer.",
+        "group": "FRAC-7.11/f41-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 3/4 hours of power left. Each work shift uses 4/5 of an hour of power.",
         "context": "shifts-7-4-4-5",
         "answer": "2 3/16",
         "accepted": [
@@ -11011,7 +11439,17 @@
       },
       {
         "id": "FRAC-7.11/f41-01.2",
-        "prompt": "Imagine a rover has 1 3/4 hours of power left. Each work shift uses 4/5 of an hour of power.\na How many full shifts can the rover work?\nAnswer: 2 3/16\nb How many shifts could it work if each shift used 2/5 of an hour?",
+        "prompt": "Imagine a rover has 1 3/4 hours of power left. Each work shift uses 4/5 of an hour of power.\nb How many shifts could it work if each shift used 2/5 of an hour?",
+        "group": "FRAC-7.11/f41-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 3/4 hours of power left. Each work shift uses 4/5 of an hour of power.",
+        "earlier": [
+          {
+            "prompt": "a How many full shifts can the rover work?",
+            "answer": "2 3/16"
+          }
+        ],
         "context": "shifts-7-4-4-5",
         "answer": "4 3/8",
         "accepted": [
@@ -11067,6 +11505,389 @@
           },
           {
             "value": "1 3/7",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "FRAC-7.11/f4-01.1",
+        "prompt": "Imagine a bus route is 1 3/4 kilometres long. On each trip the bus covers 1 1/2 kilometres.\na How many trips are needed to cover the route? Type the answer.",
+        "group": "FRAC-7.11/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a bus route is 1 3/4 kilometres long. On each trip the bus covers 1 1/2 kilometres.",
+        "context": "bus-7-4-3-2",
+        "answer": "1 1/6",
+        "accepted": [
+          "7/6",
+          "1 1/6"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 1 1/2 = 3/2.",
+          "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 1 1/2 to 2/3, and multiply.",
+          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 3/4 ÷ 1 1/2 = 7/6, which is the mixed number 1 1/6."
+        },
+        "templateId": "FRAC-7.11/t-exam-bus",
+        "numbers": [
+          "1",
+          "3",
+          "4",
+          "1",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "2 1/2",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "2 5/8",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f7-01.1",
+        "prompt": "Imagine a bus route is 1 3/4 kilometres long. On each trip the bus covers 1 1/2 kilometres.\na How many trips are needed to cover the route? Type the answer.",
+        "group": "FRAC-7.11/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a bus route is 1 3/4 kilometres long. On each trip the bus covers 1 1/2 kilometres.",
+        "context": "bus-7-4-3-2",
+        "answer": "1 1/6",
+        "accepted": [
+          "7/6",
+          "1 1/6"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 1 1/2 = 3/2.",
+          "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 1 1/2 to 2/3, and multiply.",
+          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 3/4 ÷ 1 1/2 = 7/6, which is the mixed number 1 1/6."
+        },
+        "templateId": "FRAC-7.11/t-exam-bus",
+        "numbers": [
+          "1",
+          "3",
+          "4",
+          "1",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "2 1/2",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "2 5/8",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f19-01.1",
+        "prompt": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/4 of an hour of power.\na How many full shifts can the rover work? Type the answer.",
+        "group": "FRAC-7.11/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/4 of an hour of power.",
+        "context": "shifts-5-3-1-4",
+        "answer": "6 2/3",
+        "accepted": [
+          "20/3",
+          "6 2/3"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1/4.",
+          "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1/4 to 4/1, and multiply.",
+          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 2/3 ÷ 1/4 = 20/3, which is the mixed number 6 2/3."
+        },
+        "templateId": "FRAC-7.11/t-exam-shifts",
+        "numbers": [
+          "1",
+          "2",
+          "3",
+          "1",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "2 2/3",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "5/12",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "3/20",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "2 2/5",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f20-01.1",
+        "prompt": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/4 kilometres.\na How many trips are needed to cover the route? Type the answer.",
+        "group": "FRAC-7.11/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/4 kilometres.",
+        "context": "bus-5-3-5-4",
+        "answer": "1 1/3",
+        "accepted": [
+          "4/3",
+          "1 1/3"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1 1/4 = 5/4.",
+          "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1 1/4 to 4/5, and multiply.",
+          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 2/3 ÷ 1 1/4 = 4/3, which is the mixed number 1 1/3."
+        },
+        "templateId": "FRAC-7.11/t-exam-bus",
+        "numbers": [
+          "1",
+          "2",
+          "3",
+          "1",
+          "1",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "3 2/3",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "8/15",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "2 1/12",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f32-01.1",
+        "prompt": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/3 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.11/f32-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 1/3 of a litre.",
+        "context": "juice-5-4-1-3",
+        "answer": "3 3/4",
+        "accepted": [
+          "15/4",
+          "3 3/4",
+          "3.75",
+          "3.750"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 1/3.",
+          "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 1/3 to 3/1, and multiply.",
+          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 1/4 ÷ 1/3 = 15/4, which is the mixed number 3 3/4."
+        },
+        "templateId": "FRAC-7.11/t-exam-juice",
+        "numbers": [
+          "1",
+          "1",
+          "4",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "5/12",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "4/15",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "2 2/5",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f40-01.1",
+        "prompt": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 2/3 of a litre.\na How many cups can be filled from the jug? Type the answer.",
+        "group": "FRAC-7.11/f40-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 2/3 of a litre.",
+        "context": "juice-4-3-2-3",
+        "answer": "2",
+        "accepted": [
+          "2",
+          "2.0",
+          "+2",
+          "2.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 2/3.",
+          "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 2/3 to 3/2, and multiply.",
+          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "Your answer came out as the whole number 2, so no mixed number was needed."
+        },
+        "templateId": "FRAC-7.11/t-exam-juice",
+        "numbers": [
+          "1",
+          "1",
+          "3",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "8/9",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "1 1/8",
             "mistakeId": "FRAC-7.11/m4",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [

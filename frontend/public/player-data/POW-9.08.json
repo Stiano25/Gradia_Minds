@@ -5132,6 +5132,10 @@
       {
         "id": "POW-9.08/f1-01.1",
         "prompt": "Imagine one grain of rice has a mass of about 10^-3 g.\n(a) Write the mass of one grain as a fraction of a gram.",
+        "group": "POW-9.08/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine one grain of rice has a mass of about 10^-3 g.",
         "context": "grain-mass",
         "answer": "1/1000",
         "accepted": [
@@ -5179,7 +5183,17 @@
       },
       {
         "id": "POW-9.08/f1-01.2",
-        "prompt": "Imagine one grain of rice has a mass of about 10^-3 g.\n(a) Write the mass of one grain as a fraction of a gram.\nAnswer: 1/1000\n(b) Find the mass of 400 grains of rice, in g.",
+        "prompt": "Imagine one grain of rice has a mass of about 10^-3 g.\n(b) Find the mass of 400 grains of rice, in g.",
+        "group": "POW-9.08/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine one grain of rice has a mass of about 10^-3 g.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of one grain as a fraction of a gram.",
+            "answer": "1/1000"
+          }
+        ],
         "context": "grain-mass",
         "answer": "2/5",
         "accepted": [
@@ -5223,6 +5237,9 @@
       {
         "id": "POW-9.08/f2-01.1",
         "prompt": "(a) Simplify a^3 × a^-3.",
+        "group": "POW-9.08/f2-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -5260,7 +5277,16 @@
       },
       {
         "id": "POW-9.08/f2-01.2",
-        "prompt": "(a) Simplify a^3 × a^-3.\nAnswer: 1\n(b) Write a^-3 × a^-3 as a single power of a.",
+        "prompt": "(b) Write a^-3 × a^-3 as a single power of a.",
+        "group": "POW-9.08/f2-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify a^3 × a^-3.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "a^-6",
         "accepted": [
@@ -5302,6 +5328,10 @@
       {
         "id": "POW-9.08/f3-01.1",
         "prompt": "Imagine one grain of rice has a mass of about 10^-2 g.\n(a) Write the mass of one grain as a fraction of a gram.",
+        "group": "POW-9.08/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine one grain of rice has a mass of about 10^-2 g.",
         "context": "grain-mass",
         "answer": "1/100",
         "accepted": [
@@ -5349,7 +5379,17 @@
       },
       {
         "id": "POW-9.08/f3-01.2",
-        "prompt": "Imagine one grain of rice has a mass of about 10^-2 g.\n(a) Write the mass of one grain as a fraction of a gram.\nAnswer: 1/100\n(b) Find the mass of 500 grains of rice, in g.",
+        "prompt": "Imagine one grain of rice has a mass of about 10^-2 g.\n(b) Find the mass of 500 grains of rice, in g.",
+        "group": "POW-9.08/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine one grain of rice has a mass of about 10^-2 g.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of one grain as a fraction of a gram.",
+            "answer": "1/100"
+          }
+        ],
         "context": "grain-mass",
         "answer": "5",
         "accepted": [
@@ -5394,6 +5434,9 @@
       {
         "id": "POW-9.08/f4-01.1",
         "prompt": "(a) Work out 4^-3 as a fraction.",
+        "group": "POW-9.08/f4-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1/64",
         "accepted": [
@@ -5441,7 +5484,16 @@
       },
       {
         "id": "POW-9.08/f4-01.2",
-        "prompt": "(a) Work out 4^-3 as a fraction.\nAnswer: 1/64\n(b) Work out 5 × 4^-3 and simplify your answer.",
+        "prompt": "(b) Work out 5 × 4^-3 and simplify your answer.",
+        "group": "POW-9.08/f4-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4^-3 as a fraction.",
+            "answer": "1/64"
+          }
+        ],
         "context": null,
         "answer": "5/64",
         "accepted": [
@@ -5492,7 +5544,20 @@
       },
       {
         "id": "POW-9.08/f4-01.3",
-        "prompt": "(a) Work out 4^-3 as a fraction.\nAnswer: 1/64\n(b) Work out 5 × 4^-3 and simplify your answer.\nAnswer: 5/64\n(c) Work out 4^-3 × 4^3.",
+        "prompt": "(c) Work out 4^-3 × 4^3.",
+        "group": "POW-9.08/f4-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4^-3 as a fraction.",
+            "answer": "1/64"
+          },
+          {
+            "prompt": "(b) Work out 5 × 4^-3 and simplify your answer.",
+            "answer": "5/64"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -5539,6 +5604,9 @@
       {
         "id": "POW-9.08/f5-01.1",
         "prompt": "(a) Simplify p^4 × p^-3.",
+        "group": "POW-9.08/f5-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "p",
         "accepted": [
@@ -5576,7 +5644,16 @@
       },
       {
         "id": "POW-9.08/f5-01.2",
-        "prompt": "(a) Simplify p^4 × p^-3.\nAnswer: p\n(b) Write p^-3 × p^-2 as a single power of p.",
+        "prompt": "(b) Write p^-3 × p^-2 as a single power of p.",
+        "group": "POW-9.08/f5-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify p^4 × p^-3.",
+            "answer": "p"
+          }
+        ],
         "context": null,
         "answer": "p^-5",
         "accepted": [
@@ -5617,6 +5694,9 @@
       {
         "id": "POW-9.08/f6-01.1",
         "prompt": "(a) Work out 5^-2 as a fraction.",
+        "group": "POW-9.08/f6-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1/25",
         "accepted": [
@@ -5664,7 +5744,16 @@
       },
       {
         "id": "POW-9.08/f6-01.2",
-        "prompt": "(a) Work out 5^-2 as a fraction.\nAnswer: 1/25\n(b) Work out 5 × 5^-2 and simplify your answer.",
+        "prompt": "(b) Work out 5 × 5^-2 and simplify your answer.",
+        "group": "POW-9.08/f6-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5^-2 as a fraction.",
+            "answer": "1/25"
+          }
+        ],
         "context": null,
         "answer": "1/5",
         "accepted": [
@@ -5715,7 +5804,20 @@
       },
       {
         "id": "POW-9.08/f6-01.3",
-        "prompt": "(a) Work out 5^-2 as a fraction.\nAnswer: 1/25\n(b) Work out 5 × 5^-2 and simplify your answer.\nAnswer: 1/5\n(c) Work out 5^-2 × 5^2.",
+        "prompt": "(c) Work out 5^-2 × 5^2.",
+        "group": "POW-9.08/f6-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5^-2 as a fraction.",
+            "answer": "1/25"
+          },
+          {
+            "prompt": "(b) Work out 5 × 5^-2 and simplify your answer.",
+            "answer": "1/5"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -5762,6 +5864,9 @@
       {
         "id": "POW-9.08/f7-01.1",
         "prompt": "(a) Write 10^-2 as a fraction.",
+        "group": "POW-9.08/f7-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1/100",
         "accepted": [
@@ -5809,7 +5914,16 @@
       },
       {
         "id": "POW-9.08/f7-01.2",
-        "prompt": "(a) Write 10^-2 as a fraction.\nAnswer: 1/100\n(b) Use your answer to (a) to work out 4500 × 10^-2.",
+        "prompt": "(b) Use your answer to (a) to work out 4500 × 10^-2.",
+        "group": "POW-9.08/f7-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write 10^-2 as a fraction.",
+            "answer": "1/100"
+          }
+        ],
         "context": null,
         "answer": "45",
         "accepted": [
@@ -5861,7 +5975,20 @@
       },
       {
         "id": "POW-9.08/f7-01.3",
-        "prompt": "(a) Write 10^-2 as a fraction.\nAnswer: 1/100\n(b) Use your answer to (a) to work out 4500 × 10^-2.\nAnswer: 45\n(c) Work out 10^-2 × 10^2.",
+        "prompt": "(c) Work out 10^-2 × 10^2.",
+        "group": "POW-9.08/f7-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write 10^-2 as a fraction.",
+            "answer": "1/100"
+          },
+          {
+            "prompt": "(b) Use your answer to (a) to work out 4500 × 10^-2.",
+            "answer": "45"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -5906,7 +6033,17 @@
       },
       {
         "id": "POW-9.08/f8-01.2",
-        "prompt": "Imagine one grain of rice has a mass of about 10^-3 g.\n(a) Write the mass of one grain as a fraction of a gram.\nAnswer: 1/1000\n(b) Find the mass of 500 grains of rice, in g.",
+        "prompt": "Imagine one grain of rice has a mass of about 10^-3 g.\n(b) Find the mass of 500 grains of rice, in g.",
+        "group": "POW-9.08/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine one grain of rice has a mass of about 10^-3 g.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of one grain as a fraction of a gram.",
+            "answer": "1/1000"
+          }
+        ],
         "context": "grain-mass",
         "answer": "1/2",
         "accepted": [
@@ -5950,6 +6087,9 @@
       {
         "id": "POW-9.08/f9-01.1",
         "prompt": "(a) Simplify x^6 × x^-2.",
+        "group": "POW-9.08/f9-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "x^4",
         "accepted": [
@@ -5988,7 +6128,16 @@
       },
       {
         "id": "POW-9.08/f9-01.2",
-        "prompt": "(a) Simplify x^6 × x^-2.\nAnswer: x^4\n(b) Write x^-2 × x^-3 as a single power of x.",
+        "prompt": "(b) Write x^-2 × x^-3 as a single power of x.",
+        "group": "POW-9.08/f9-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify x^6 × x^-2.",
+            "answer": "x^4"
+          }
+        ],
         "context": null,
         "answer": "x^-5",
         "accepted": [
@@ -6029,7 +6178,16 @@
       },
       {
         "id": "POW-9.08/f10-01.2",
-        "prompt": "(a) Simplify x^3 × x^-2.\nAnswer: x\n(b) Write x^-2 × x^-2 as a single power of x.",
+        "prompt": "(b) Write x^-2 × x^-2 as a single power of x.",
+        "group": "POW-9.08/f10-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify x^3 × x^-2.",
+            "answer": "x"
+          }
+        ],
         "context": null,
         "answer": "x^-4",
         "accepted": [
@@ -6069,7 +6227,16 @@
       },
       {
         "id": "POW-9.08/f11-01.2",
-        "prompt": "(a) Simplify p^3 × p^-3.\nAnswer: 1\n(b) Write p^-3 × p^-2 as a single power of p.",
+        "prompt": "(b) Write p^-3 × p^-2 as a single power of p.",
+        "group": "POW-9.08/f11-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify p^3 × p^-3.",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "p^-5",
         "accepted": [
@@ -6111,6 +6278,9 @@
       {
         "id": "POW-9.08/f12-01.1",
         "prompt": "(a) Work out 2^-2 as a fraction.",
+        "group": "POW-9.08/f12-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1/4",
         "accepted": [
@@ -6150,7 +6320,16 @@
       },
       {
         "id": "POW-9.08/f12-01.2",
-        "prompt": "(a) Work out 2^-2 as a fraction.\nAnswer: 1/4\n(b) Work out 2 × 2^-2 and simplify your answer.",
+        "prompt": "(b) Work out 2 × 2^-2 and simplify your answer.",
+        "group": "POW-9.08/f12-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^-2 as a fraction.",
+            "answer": "1/4"
+          }
+        ],
         "context": null,
         "answer": "1/2",
         "accepted": [
@@ -6193,7 +6372,20 @@
       },
       {
         "id": "POW-9.08/f12-01.3",
-        "prompt": "(a) Work out 2^-2 as a fraction.\nAnswer: 1/4\n(b) Work out 2 × 2^-2 and simplify your answer.\nAnswer: 1/2\n(c) Work out 2^-2 × 2^2.",
+        "prompt": "(c) Work out 2^-2 × 2^2.",
+        "group": "POW-9.08/f12-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^-2 as a fraction.",
+            "answer": "1/4"
+          },
+          {
+            "prompt": "(b) Work out 2 × 2^-2 and simplify your answer.",
+            "answer": "1/2"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6240,6 +6432,9 @@
       {
         "id": "POW-9.08/f13-01.1",
         "prompt": "(a) Write 10^-3 as a fraction.",
+        "group": "POW-9.08/f13-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1/1000",
         "accepted": [
@@ -6287,7 +6482,16 @@
       },
       {
         "id": "POW-9.08/f13-01.2",
-        "prompt": "(a) Write 10^-3 as a fraction.\nAnswer: 1/1000\n(b) Use your answer to (a) to work out 4500 × 10^-3.",
+        "prompt": "(b) Use your answer to (a) to work out 4500 × 10^-3.",
+        "group": "POW-9.08/f13-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write 10^-3 as a fraction.",
+            "answer": "1/1000"
+          }
+        ],
         "context": null,
         "answer": "9/2",
         "accepted": [
@@ -6339,7 +6543,20 @@
       },
       {
         "id": "POW-9.08/f13-01.3",
-        "prompt": "(a) Write 10^-3 as a fraction.\nAnswer: 1/1000\n(b) Use your answer to (a) to work out 4500 × 10^-3.\nAnswer: 9/2\n(c) Work out 10^-3 × 10^3.",
+        "prompt": "(c) Work out 10^-3 × 10^3.",
+        "group": "POW-9.08/f13-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Write 10^-3 as a fraction.",
+            "answer": "1/1000"
+          },
+          {
+            "prompt": "(b) Use your answer to (a) to work out 4500 × 10^-3.",
+            "answer": "9/2"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6386,6 +6603,9 @@
       {
         "id": "POW-9.08/f14-01.1",
         "prompt": "(a) Simplify x^4 × x^-2.",
+        "group": "POW-9.08/f14-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "x^2",
         "accepted": [
@@ -6424,7 +6644,16 @@
       },
       {
         "id": "POW-9.08/f14-01.2",
-        "prompt": "(a) Simplify x^4 × x^-2.\nAnswer: x^2\n(b) Write x^-2 × x^-2 as a single power of x.",
+        "prompt": "(b) Write x^-2 × x^-2 as a single power of x.",
+        "group": "POW-9.08/f14-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify x^4 × x^-2.",
+            "answer": "x^2"
+          }
+        ],
         "context": null,
         "answer": "x^-4",
         "accepted": [
@@ -6465,7 +6694,16 @@
       },
       {
         "id": "POW-9.08/f17-01.2",
-        "prompt": "(a) Simplify p^6 × p^-2.\nAnswer: p^4\n(b) Write p^-2 × p^-2 as a single power of p.",
+        "prompt": "(b) Write p^-2 × p^-2 as a single power of p.",
+        "group": "POW-9.08/f17-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify p^6 × p^-2.",
+            "answer": "p^4"
+          }
+        ],
         "context": null,
         "answer": "p^-4",
         "accepted": [
@@ -6507,6 +6745,9 @@
       {
         "id": "POW-9.08/f18-01.1",
         "prompt": "(a) Simplify a^5 × a^-3.",
+        "group": "POW-9.08/f18-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "a^2",
         "accepted": [
@@ -6545,7 +6786,16 @@
       },
       {
         "id": "POW-9.08/f18-01.2",
-        "prompt": "(a) Simplify a^5 × a^-3.\nAnswer: a^2\n(b) Write a^-3 × a^-2 as a single power of a.",
+        "prompt": "(b) Write a^-3 × a^-2 as a single power of a.",
+        "group": "POW-9.08/f18-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify a^5 × a^-3.",
+            "answer": "a^2"
+          }
+        ],
         "context": null,
         "answer": "a^-5",
         "accepted": [
@@ -6586,7 +6836,17 @@
       },
       {
         "id": "POW-9.08/f22-01.2",
-        "prompt": "Imagine one grain of rice has a mass of about 10^-3 g.\n(a) Write the mass of one grain as a fraction of a gram.\nAnswer: 1/1000\n(b) Find the mass of 250 grains of rice, in g.",
+        "prompt": "Imagine one grain of rice has a mass of about 10^-3 g.\n(b) Find the mass of 250 grains of rice, in g.",
+        "group": "POW-9.08/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine one grain of rice has a mass of about 10^-3 g.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of one grain as a fraction of a gram.",
+            "answer": "1/1000"
+          }
+        ],
         "context": "grain-mass",
         "answer": "1/4",
         "accepted": [
@@ -6629,7 +6889,17 @@
       },
       {
         "id": "POW-9.08/f26-01.2",
-        "prompt": "Imagine one grain of rice has a mass of about 10^-2 g.\n(a) Write the mass of one grain as a fraction of a gram.\nAnswer: 1/100\n(b) Find the mass of 400 grains of rice, in g.",
+        "prompt": "Imagine one grain of rice has a mass of about 10^-2 g.\n(b) Find the mass of 400 grains of rice, in g.",
+        "group": "POW-9.08/f26-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine one grain of rice has a mass of about 10^-2 g.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of one grain as a fraction of a gram.",
+            "answer": "1/100"
+          }
+        ],
         "context": "grain-mass",
         "answer": "4",
         "accepted": [
@@ -6674,6 +6944,9 @@
       {
         "id": "POW-9.08/f27-01.1",
         "prompt": "(a) Simplify p^6 × p^-3.",
+        "group": "POW-9.08/f27-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "p^3",
         "accepted": [
@@ -6712,7 +6985,16 @@
       },
       {
         "id": "POW-9.08/f27-01.2",
-        "prompt": "(a) Simplify p^6 × p^-3.\nAnswer: p^3\n(b) Write p^-3 × p^-3 as a single power of p.",
+        "prompt": "(b) Write p^-3 × p^-3 as a single power of p.",
+        "group": "POW-9.08/f27-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify p^6 × p^-3.",
+            "answer": "p^3"
+          }
+        ],
         "context": null,
         "answer": "p^-6",
         "accepted": [
@@ -6754,6 +7036,9 @@
       {
         "id": "POW-9.08/f28-01.1",
         "prompt": "(a) Work out 4^-2 as a fraction.",
+        "group": "POW-9.08/f28-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1/16",
         "accepted": [
@@ -6801,7 +7086,16 @@
       },
       {
         "id": "POW-9.08/f28-01.2",
-        "prompt": "(a) Work out 4^-2 as a fraction.\nAnswer: 1/16\n(b) Work out 3 × 4^-2 and simplify your answer.",
+        "prompt": "(b) Work out 3 × 4^-2 and simplify your answer.",
+        "group": "POW-9.08/f28-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4^-2 as a fraction.",
+            "answer": "1/16"
+          }
+        ],
         "context": null,
         "answer": "3/16",
         "accepted": [
@@ -6852,7 +7146,20 @@
       },
       {
         "id": "POW-9.08/f28-01.3",
-        "prompt": "(a) Work out 4^-2 as a fraction.\nAnswer: 1/16\n(b) Work out 3 × 4^-2 and simplify your answer.\nAnswer: 3/16\n(c) Work out 4^-2 × 4^2.",
+        "prompt": "(c) Work out 4^-2 × 4^2.",
+        "group": "POW-9.08/f28-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4^-2 as a fraction.",
+            "answer": "1/16"
+          },
+          {
+            "prompt": "(b) Work out 3 × 4^-2 and simplify your answer.",
+            "answer": "3/16"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -6899,6 +7206,9 @@
       {
         "id": "POW-9.08/f29-01.1",
         "prompt": "(a) Work out 3^-2 as a fraction.",
+        "group": "POW-9.08/f29-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1/9",
         "accepted": [
@@ -6944,7 +7254,16 @@
       },
       {
         "id": "POW-9.08/f29-01.2",
-        "prompt": "(a) Work out 3^-2 as a fraction.\nAnswer: 1/9\n(b) Work out 3 × 3^-2 and simplify your answer.",
+        "prompt": "(b) Work out 3 × 3^-2 and simplify your answer.",
+        "group": "POW-9.08/f29-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^-2 as a fraction.",
+            "answer": "1/9"
+          }
+        ],
         "context": null,
         "answer": "1/3",
         "accepted": [
@@ -6993,7 +7312,20 @@
       },
       {
         "id": "POW-9.08/f29-01.3",
-        "prompt": "(a) Work out 3^-2 as a fraction.\nAnswer: 1/9\n(b) Work out 3 × 3^-2 and simplify your answer.\nAnswer: 1/3\n(c) Work out 3^-2 × 3^2.",
+        "prompt": "(c) Work out 3^-2 × 3^2.",
+        "group": "POW-9.08/f29-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^-2 as a fraction.",
+            "answer": "1/9"
+          },
+          {
+            "prompt": "(b) Work out 3 × 3^-2 and simplify your answer.",
+            "answer": "1/3"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7039,7 +7371,16 @@
       },
       {
         "id": "POW-9.08/f32-01.2",
-        "prompt": "(a) Work out 4^-3 as a fraction.\nAnswer: 1/64\n(b) Work out 2 × 4^-3 and simplify your answer.",
+        "prompt": "(b) Work out 2 × 4^-3 and simplify your answer.",
+        "group": "POW-9.08/f32-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4^-3 as a fraction.",
+            "answer": "1/64"
+          }
+        ],
         "context": null,
         "answer": "1/32",
         "accepted": [
@@ -7090,7 +7431,20 @@
       },
       {
         "id": "POW-9.08/f32-01.3",
-        "prompt": "(a) Work out 4^-3 as a fraction.\nAnswer: 1/64\n(b) Work out 2 × 4^-3 and simplify your answer.\nAnswer: 1/32\n(c) Work out 4^-3 × 4^3.",
+        "prompt": "(c) Work out 4^-3 × 4^3.",
+        "group": "POW-9.08/f32-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4^-3 as a fraction.",
+            "answer": "1/64"
+          },
+          {
+            "prompt": "(b) Work out 2 × 4^-3 and simplify your answer.",
+            "answer": "1/32"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7136,7 +7490,16 @@
       },
       {
         "id": "POW-9.08/f36-01.2",
-        "prompt": "(a) Work out 4^-2 as a fraction.\nAnswer: 1/16\n(b) Work out 5 × 4^-2 and simplify your answer.",
+        "prompt": "(b) Work out 5 × 4^-2 and simplify your answer.",
+        "group": "POW-9.08/f36-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4^-2 as a fraction.",
+            "answer": "1/16"
+          }
+        ],
         "context": null,
         "answer": "5/16",
         "accepted": [
@@ -7187,7 +7550,20 @@
       },
       {
         "id": "POW-9.08/f36-01.3",
-        "prompt": "(a) Work out 4^-2 as a fraction.\nAnswer: 1/16\n(b) Work out 5 × 4^-2 and simplify your answer.\nAnswer: 5/16\n(c) Work out 4^-2 × 4^2.",
+        "prompt": "(c) Work out 4^-2 × 4^2.",
+        "group": "POW-9.08/f36-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4^-2 as a fraction.",
+            "answer": "1/16"
+          },
+          {
+            "prompt": "(b) Work out 5 × 4^-2 and simplify your answer.",
+            "answer": "5/16"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7234,6 +7610,9 @@
       {
         "id": "POW-9.08/f37-01.1",
         "prompt": "(a) Work out 5^-3 as a fraction.",
+        "group": "POW-9.08/f37-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1/125",
         "accepted": [
@@ -7281,7 +7660,16 @@
       },
       {
         "id": "POW-9.08/f37-01.2",
-        "prompt": "(a) Work out 5^-3 as a fraction.\nAnswer: 1/125\n(b) Work out 3 × 5^-3 and simplify your answer.",
+        "prompt": "(b) Work out 3 × 5^-3 and simplify your answer.",
+        "group": "POW-9.08/f37-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5^-3 as a fraction.",
+            "answer": "1/125"
+          }
+        ],
         "context": null,
         "answer": "3/125",
         "accepted": [
@@ -7332,7 +7720,20 @@
       },
       {
         "id": "POW-9.08/f37-01.3",
-        "prompt": "(a) Work out 5^-3 as a fraction.\nAnswer: 1/125\n(b) Work out 3 × 5^-3 and simplify your answer.\nAnswer: 3/125\n(c) Work out 5^-3 × 5^3.",
+        "prompt": "(c) Work out 5^-3 × 5^3.",
+        "group": "POW-9.08/f37-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5^-3 as a fraction.",
+            "answer": "1/125"
+          },
+          {
+            "prompt": "(b) Work out 3 × 5^-3 and simplify your answer.",
+            "answer": "3/125"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7378,7 +7779,16 @@
       },
       {
         "id": "POW-9.08/f39-01.2",
-        "prompt": "(a) Work out 3^-2 as a fraction.\nAnswer: 1/9\n(b) Work out 5 × 3^-2 and simplify your answer.",
+        "prompt": "(b) Work out 5 × 3^-2 and simplify your answer.",
+        "group": "POW-9.08/f39-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^-2 as a fraction.",
+            "answer": "1/9"
+          }
+        ],
         "context": null,
         "answer": "5/9",
         "accepted": [
@@ -7427,7 +7837,20 @@
       },
       {
         "id": "POW-9.08/f39-01.3",
-        "prompt": "(a) Work out 3^-2 as a fraction.\nAnswer: 1/9\n(b) Work out 5 × 3^-2 and simplify your answer.\nAnswer: 5/9\n(c) Work out 3^-2 × 3^2.",
+        "prompt": "(c) Work out 3^-2 × 3^2.",
+        "group": "POW-9.08/f39-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^-2 as a fraction.",
+            "answer": "1/9"
+          },
+          {
+            "prompt": "(b) Work out 5 × 3^-2 and simplify your answer.",
+            "answer": "5/9"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7473,7 +7896,16 @@
       },
       {
         "id": "POW-9.08/f43-01.2",
-        "prompt": "(a) Simplify p^5 × p^-3.\nAnswer: p^2\n(b) Write p^-3 × p^-3 as a single power of p.",
+        "prompt": "(b) Write p^-3 × p^-3 as a single power of p.",
+        "group": "POW-9.08/f43-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify p^5 × p^-3.",
+            "answer": "p^2"
+          }
+        ],
         "context": null,
         "answer": "p^-6",
         "accepted": [
@@ -7514,7 +7946,16 @@
       },
       {
         "id": "POW-9.08/f44-01.2",
-        "prompt": "(a) Work out 2^-3 as a fraction.\nAnswer: 1/8\n(b) Work out 2 × 2^-3 and simplify your answer.",
+        "prompt": "(b) Work out 2 × 2^-3 and simplify your answer.",
+        "group": "POW-9.08/f44-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^-3 as a fraction.",
+            "answer": "1/8"
+          }
+        ],
         "context": null,
         "answer": "1/4",
         "accepted": [
@@ -7565,7 +8006,20 @@
       },
       {
         "id": "POW-9.08/f44-01.3",
-        "prompt": "(a) Work out 2^-3 as a fraction.\nAnswer: 1/8\n(b) Work out 2 × 2^-3 and simplify your answer.\nAnswer: 1/4\n(c) Work out 2^-3 × 2^3.",
+        "prompt": "(c) Work out 2^-3 × 2^3.",
+        "group": "POW-9.08/f44-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2^-3 as a fraction.",
+            "answer": "1/8"
+          },
+          {
+            "prompt": "(b) Work out 2 × 2^-3 and simplify your answer.",
+            "answer": "1/4"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7612,6 +8066,9 @@
       {
         "id": "POW-9.08/f47-01.1",
         "prompt": "(a) Work out 3^-3 as a fraction.",
+        "group": "POW-9.08/f47-01",
+        "part": 1,
+        "parts": 3,
         "context": null,
         "answer": "1/27",
         "accepted": [
@@ -7657,7 +8114,16 @@
       },
       {
         "id": "POW-9.08/f47-01.2",
-        "prompt": "(a) Work out 3^-3 as a fraction.\nAnswer: 1/27\n(b) Work out 3 × 3^-3 and simplify your answer.",
+        "prompt": "(b) Work out 3 × 3^-3 and simplify your answer.",
+        "group": "POW-9.08/f47-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^-3 as a fraction.",
+            "answer": "1/27"
+          }
+        ],
         "context": null,
         "answer": "1/9",
         "accepted": [
@@ -7706,7 +8172,20 @@
       },
       {
         "id": "POW-9.08/f47-01.3",
-        "prompt": "(a) Work out 3^-3 as a fraction.\nAnswer: 1/27\n(b) Work out 3 × 3^-3 and simplify your answer.\nAnswer: 1/9\n(c) Work out 3^-3 × 3^3.",
+        "prompt": "(c) Work out 3^-3 × 3^3.",
+        "group": "POW-9.08/f47-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^-3 as a fraction.",
+            "answer": "1/27"
+          },
+          {
+            "prompt": "(b) Work out 3 × 3^-3 and simplify your answer.",
+            "answer": "1/9"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7752,7 +8231,17 @@
       },
       {
         "id": "POW-9.08/f55-01.2",
-        "prompt": "Imagine one grain of rice has a mass of about 10^-2 g.\n(a) Write the mass of one grain as a fraction of a gram.\nAnswer: 1/100\n(b) Find the mass of 250 grains of rice, in g.",
+        "prompt": "Imagine one grain of rice has a mass of about 10^-2 g.\n(b) Find the mass of 250 grains of rice, in g.",
+        "group": "POW-9.08/f55-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine one grain of rice has a mass of about 10^-2 g.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the mass of one grain as a fraction of a gram.",
+            "answer": "1/100"
+          }
+        ],
         "context": "grain-mass",
         "answer": "5/2",
         "accepted": [
@@ -7796,7 +8285,16 @@
       },
       {
         "id": "POW-9.08/f57-01.2",
-        "prompt": "(a) Work out 3^-3 as a fraction.\nAnswer: 1/27\n(b) Work out 2 × 3^-3 and simplify your answer.",
+        "prompt": "(b) Work out 2 × 3^-3 and simplify your answer.",
+        "group": "POW-9.08/f57-01",
+        "part": 2,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^-3 as a fraction.",
+            "answer": "1/27"
+          }
+        ],
         "context": null,
         "answer": "2/27",
         "accepted": [
@@ -7839,6 +8337,696 @@
             "failingStep": "POW-9.08/s3",
             "reveals": [
               "POW-9.03"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "POW-9.08/f8-01.1",
+        "prompt": "Imagine one grain of rice has a mass of about 10^-3 g.\n(a) Write the mass of one grain as a fraction of a gram.",
+        "group": "POW-9.08/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine one grain of rice has a mass of about 10^-3 g.",
+        "context": "grain-mass",
+        "answer": "1/1000",
+        "accepted": [
+          "1/1000",
+          "0.001",
+          "0.0010"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s1": "The minus index belongs to the 10.",
+          "POW-9.08/s2": "Flip it: 10^-3 = 1/10^3.",
+          "POW-9.08/s3": "10^3 = 1000, so one grain is 1/1000 g."
+        },
+        "templateId": "POW-9.08/t-exam-grain-word",
+        "numbers": [
+          "10",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1000",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-1000",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
+            ]
+          },
+          {
+            "value": "1/30",
+            "mistakeId": "POW-9.08/m3",
+            "failingStep": "POW-9.08/s3",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.08/f10-01.1",
+        "prompt": "(a) Simplify x^3 × x^-2.",
+        "group": "POW-9.08/f10-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "x",
+        "accepted": [
+          "x"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s1": "Both powers have the base x, so the indices are added.",
+          "POW-9.08/s2": "3 + (−2) = 1.",
+          "POW-9.08/s3": "Keep the base: x."
+        },
+        "templateId": "POW-9.08/t-exam-letters",
+        "numbers": [
+          "3",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "x^5",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-x",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.08/f11-01.1",
+        "prompt": "(a) Simplify p^3 × p^-3.",
+        "group": "POW-9.08/f11-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s1": "Both powers have the base p, so the indices are added.",
+          "POW-9.08/s2": "3 + (−3) = 0.",
+          "POW-9.08/s3": "Keep the base: p^0."
+        },
+        "templateId": "POW-9.08/t-exam-letters",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "p^6",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-p",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.08/f17-01.1",
+        "prompt": "(a) Simplify p^6 × p^-2.",
+        "group": "POW-9.08/f17-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "p^4",
+        "accepted": [
+          "p^4",
+          "p⁴"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s1": "Both powers have the base p, so the indices are added.",
+          "POW-9.08/s2": "6 + (−2) = 4.",
+          "POW-9.08/s3": "Keep the base: p^4."
+        },
+        "templateId": "POW-9.08/t-exam-letters",
+        "numbers": [
+          "6",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "p^8",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-p^4",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.08/f22-01.1",
+        "prompt": "Imagine one grain of rice has a mass of about 10^-3 g.\n(a) Write the mass of one grain as a fraction of a gram.",
+        "group": "POW-9.08/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine one grain of rice has a mass of about 10^-3 g.",
+        "context": "grain-mass",
+        "answer": "1/1000",
+        "accepted": [
+          "1/1000",
+          "0.001",
+          "0.0010"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s1": "The minus index belongs to the 10.",
+          "POW-9.08/s2": "Flip it: 10^-3 = 1/10^3.",
+          "POW-9.08/s3": "10^3 = 1000, so one grain is 1/1000 g."
+        },
+        "templateId": "POW-9.08/t-exam-grain-word",
+        "numbers": [
+          "10",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1000",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-1000",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
+            ]
+          },
+          {
+            "value": "1/30",
+            "mistakeId": "POW-9.08/m3",
+            "failingStep": "POW-9.08/s3",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.08/f26-01.1",
+        "prompt": "Imagine one grain of rice has a mass of about 10^-2 g.\n(a) Write the mass of one grain as a fraction of a gram.",
+        "group": "POW-9.08/f26-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine one grain of rice has a mass of about 10^-2 g.",
+        "context": "grain-mass",
+        "answer": "1/100",
+        "accepted": [
+          "1/100",
+          "0.01",
+          "0.010"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s1": "The minus index belongs to the 10.",
+          "POW-9.08/s2": "Flip it: 10^-2 = 1/10^2.",
+          "POW-9.08/s3": "10^2 = 100, so one grain is 1/100 g."
+        },
+        "templateId": "POW-9.08/t-exam-grain-word",
+        "numbers": [
+          "10",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "100",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-100",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
+            ]
+          },
+          {
+            "value": "1/20",
+            "mistakeId": "POW-9.08/m3",
+            "failingStep": "POW-9.08/s3",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.08/f32-01.1",
+        "prompt": "(a) Work out 4^-3 as a fraction.",
+        "group": "POW-9.08/f32-01",
+        "part": 1,
+        "parts": 3,
+        "context": null,
+        "answer": "1/64",
+        "accepted": [
+          "1/64",
+          "0.015625",
+          "0.0156250"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s1": "The minus index belongs to the 4.",
+          "POW-9.08/s2": "Flip it: 4^-3 = 1/4^3.",
+          "POW-9.08/s3": "4^3 = 64, so the fraction is 1/64."
+        },
+        "templateId": "POW-9.08/t-exam-value-chain",
+        "numbers": [
+          "4",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "64",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-64",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
+            ]
+          },
+          {
+            "value": "1/12",
+            "mistakeId": "POW-9.08/m3",
+            "failingStep": "POW-9.08/s3",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.08/f36-01.1",
+        "prompt": "(a) Work out 4^-2 as a fraction.",
+        "group": "POW-9.08/f36-01",
+        "part": 1,
+        "parts": 3,
+        "context": null,
+        "answer": "1/16",
+        "accepted": [
+          "1/16",
+          "0.0625",
+          "0.06250"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s1": "The minus index belongs to the 4.",
+          "POW-9.08/s2": "Flip it: 4^-2 = 1/4^2.",
+          "POW-9.08/s3": "4^2 = 16, so the fraction is 1/16."
+        },
+        "templateId": "POW-9.08/t-exam-value-chain",
+        "numbers": [
+          "4",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "16",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-16",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
+            ]
+          },
+          {
+            "value": "1/8",
+            "mistakeId": "POW-9.08/m3",
+            "failingStep": "POW-9.08/s3",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.08/f39-01.1",
+        "prompt": "(a) Work out 3^-2 as a fraction.",
+        "group": "POW-9.08/f39-01",
+        "part": 1,
+        "parts": 3,
+        "context": null,
+        "answer": "1/9",
+        "accepted": [
+          "1/9"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s1": "The minus index belongs to the 3.",
+          "POW-9.08/s2": "Flip it: 3^-2 = 1/3^2.",
+          "POW-9.08/s3": "3^2 = 9, so the fraction is 1/9."
+        },
+        "templateId": "POW-9.08/t-exam-value-chain",
+        "numbers": [
+          "3",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "9",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-9",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
+            ]
+          },
+          {
+            "value": "1/6",
+            "mistakeId": "POW-9.08/m3",
+            "failingStep": "POW-9.08/s3",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.08/f43-01.1",
+        "prompt": "(a) Simplify p^5 × p^-3.",
+        "group": "POW-9.08/f43-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "p^2",
+        "accepted": [
+          "p^2",
+          "p²"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s1": "Both powers have the base p, so the indices are added.",
+          "POW-9.08/s2": "5 + (−3) = 2.",
+          "POW-9.08/s3": "Keep the base: p^2."
+        },
+        "templateId": "POW-9.08/t-exam-letters",
+        "numbers": [
+          "5",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "p^8",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-p^2",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.08/f44-01.1",
+        "prompt": "(a) Work out 2^-3 as a fraction.",
+        "group": "POW-9.08/f44-01",
+        "part": 1,
+        "parts": 3,
+        "context": null,
+        "answer": "1/8",
+        "accepted": [
+          "1/8",
+          "0.125",
+          "0.1250"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s1": "The minus index belongs to the 2.",
+          "POW-9.08/s2": "Flip it: 2^-3 = 1/2^3.",
+          "POW-9.08/s3": "2^3 = 8, so the fraction is 1/8."
+        },
+        "templateId": "POW-9.08/t-exam-value-chain",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "8",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-8",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
+            ]
+          },
+          {
+            "value": "1/6",
+            "mistakeId": "POW-9.08/m3",
+            "failingStep": "POW-9.08/s3",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.08/f55-01.1",
+        "prompt": "Imagine one grain of rice has a mass of about 10^-2 g.\n(a) Write the mass of one grain as a fraction of a gram.",
+        "group": "POW-9.08/f55-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine one grain of rice has a mass of about 10^-2 g.",
+        "context": "grain-mass",
+        "answer": "1/100",
+        "accepted": [
+          "1/100",
+          "0.01",
+          "0.010"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s1": "The minus index belongs to the 10.",
+          "POW-9.08/s2": "Flip it: 10^-2 = 1/10^2.",
+          "POW-9.08/s3": "10^2 = 100, so one grain is 1/100 g."
+        },
+        "templateId": "POW-9.08/t-exam-grain-word",
+        "numbers": [
+          "10",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "100",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-100",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
+            ]
+          },
+          {
+            "value": "1/20",
+            "mistakeId": "POW-9.08/m3",
+            "failingStep": "POW-9.08/s3",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.08/f57-01.1",
+        "prompt": "(a) Work out 3^-3 as a fraction.",
+        "group": "POW-9.08/f57-01",
+        "part": 1,
+        "parts": 3,
+        "context": null,
+        "answer": "1/27",
+        "accepted": [
+          "1/27"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s1": "The minus index belongs to the 3.",
+          "POW-9.08/s2": "Flip it: 3^-3 = 1/3^3.",
+          "POW-9.08/s3": "3^3 = 27, so the fraction is 1/27."
+        },
+        "templateId": "POW-9.08/t-exam-value-chain",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "27",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-27",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
+            ]
+          },
+          {
+            "value": "1/9",
+            "mistakeId": "POW-9.08/m3",
+            "failingStep": "POW-9.08/s3",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.08/f57-01.3",
+        "prompt": "(c) Work out 3^-3 × 3^3.",
+        "group": "POW-9.08/f57-01",
+        "part": 3,
+        "parts": 3,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3^-3 as a fraction.",
+            "answer": "1/27"
+          },
+          {
+            "prompt": "(b) Work out 2 × 3^-3 and simplify your answer.",
+            "answer": "2/27"
+          }
+        ],
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "POW-9.08/s2": "3^-3 = 1/3^3.",
+          "POW-9.08/s3": "Multiplying by 3^3 = 27 gives 1, which is 3^0."
+        },
+        "templateId": "POW-9.08/t-exam-value-chain",
+        "numbers": [
+          "1",
+          "27",
+          "2",
+          "27",
+          "3",
+          "3",
+          "3",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "729",
+            "mistakeId": "POW-9.08/m1",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "FRAC-8.01"
+            ]
+          },
+          {
+            "value": "-1",
+            "mistakeId": "POW-9.08/m2",
+            "failingStep": "POW-9.08/s2",
+            "reveals": [
+              "POW-9.08"
             ]
           }
         ]

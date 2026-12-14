@@ -7012,6 +7012,9 @@
       {
         "id": "INT-9.03/f1-01.1",
         "prompt": "(a) Work out (-16) ÷ 2.",
+        "group": "INT-9.03/f1-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-8",
         "accepted": [
@@ -7062,7 +7065,16 @@
       },
       {
         "id": "INT-9.03/f1-01.2",
-        "prompt": "(a) Work out (-16) ÷ 2.\nAnswer: -8\n(b) Use your answer to (a) to work out (-16) ÷ 2 ÷ (-4).",
+        "prompt": "(b) Use your answer to (a) to work out (-16) ÷ 2 ÷ (-4).",
+        "group": "INT-9.03/f1-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-16) ÷ 2.",
+            "answer": "-8"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -7114,6 +7126,9 @@
       {
         "id": "INT-9.03/f2-01.1",
         "prompt": "(a) Work out (-14) ÷ 7.",
+        "group": "INT-9.03/f2-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -7164,7 +7179,16 @@
       },
       {
         "id": "INT-9.03/f2-01.2",
-        "prompt": "(a) Work out (-14) ÷ 7.\nAnswer: -2\n(b) Use your answer to (a) to work out (-10) ÷ ((-14) ÷ 7).",
+        "prompt": "(b) Use your answer to (a) to work out (-10) ÷ ((-14) ÷ 7).",
+        "group": "INT-9.03/f2-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-14) ÷ 7.",
+            "answer": "-2"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -7216,6 +7240,10 @@
       {
         "id": "INT-9.03/f3-01.1",
         "prompt": "The temperature in a freezer falls by 20 °C in 5 hours, at an even rate. A fall is a negative change.\n(a) Write the total change as a negative number, then find the change each hour. Leave out the units when you type.",
+        "group": "INT-9.03/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The temperature in a freezer falls by 20 °C in 5 hours, at an even rate. A fall is a negative change.",
         "context": "freezer",
         "answer": "-4",
         "accepted": [
@@ -7266,7 +7294,17 @@
       },
       {
         "id": "INT-9.03/f3-01.2",
-        "prompt": "The temperature in a freezer falls by 20 °C in 5 hours, at an even rate. A fall is a negative change.\n(a) Write the total change as a negative number, then find the change each hour.\nAnswer: -4\n(b) The temperature must fall a further 12 °C at the same rate. Find the number of hours. Leave out the units when you type.",
+        "prompt": "The temperature in a freezer falls by 20 °C in 5 hours, at an even rate. A fall is a negative change.\n(b) The temperature must fall a further 12 °C at the same rate. Find the number of hours. Leave out the units when you type.",
+        "group": "INT-9.03/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The temperature in a freezer falls by 20 °C in 5 hours, at an even rate. A fall is a negative change.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total change as a negative number, then find the change each hour.",
+            "answer": "-4"
+          }
+        ],
         "context": "freezer",
         "answer": "3",
         "accepted": [
@@ -7318,6 +7356,10 @@
       {
         "id": "INT-9.03/f4-01.1",
         "prompt": "Bank fees take KSh 140 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
+        "group": "INT-9.03/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Bank fees take KSh 140 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.",
         "context": "fees",
         "answer": "-35",
         "accepted": [
@@ -7368,7 +7410,17 @@
       },
       {
         "id": "INT-9.03/f4-01.2",
-        "prompt": "Bank fees take KSh 140 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month.\nAnswer: -35\n(b) At the same monthly change, the fees reach KSh 140 in total. Find the number of months. Leave out the units when you type.",
+        "prompt": "Bank fees take KSh 140 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.\n(b) At the same monthly change, the fees reach KSh 140 in total. Find the number of months. Leave out the units when you type.",
+        "group": "INT-9.03/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Bank fees take KSh 140 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total change as a negative number, then find the change each month.",
+            "answer": "-35"
+          }
+        ],
         "context": "fees",
         "answer": "4",
         "accepted": [
@@ -7420,6 +7472,9 @@
       {
         "id": "INT-9.03/f5-01.1",
         "prompt": "(a) Work out (-81) ÷ (-9).",
+        "group": "INT-9.03/f5-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "9",
         "accepted": [
@@ -7468,7 +7523,16 @@
       },
       {
         "id": "INT-9.03/f5-01.2",
-        "prompt": "(a) Work out (-81) ÷ (-9).\nAnswer: 9\n(b) Use your answer to (a) to work out (-81) ÷ (-9) ÷ (-3).",
+        "prompt": "(b) Use your answer to (a) to work out (-81) ÷ (-9) ÷ (-3).",
+        "group": "INT-9.03/f5-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-81) ÷ (-9).",
+            "answer": "9"
+          }
+        ],
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -7521,7 +7585,16 @@
       },
       {
         "id": "INT-9.03/f6-01.2",
-        "prompt": "(a) Work out 16 ÷ 2.\nAnswer: 8\n(b) Use your answer to (a) to work out 16 ÷ 2 ÷ 2.",
+        "prompt": "(b) Use your answer to (a) to work out 16 ÷ 2 ÷ 2.",
+        "group": "INT-9.03/f6-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 16 ÷ 2.",
+            "answer": "8"
+          }
+        ],
         "context": null,
         "answer": "4",
         "accepted": [
@@ -7572,7 +7645,16 @@
       },
       {
         "id": "INT-9.03/f7-01.2",
-        "prompt": "(a) Work out (-14) ÷ 7.\nAnswer: -2\n(b) Use your answer to (a) to work out (-12) ÷ ((-14) ÷ 7).",
+        "prompt": "(b) Use your answer to (a) to work out (-12) ÷ ((-14) ÷ 7).",
+        "group": "INT-9.03/f7-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-14) ÷ 7.",
+            "answer": "-2"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -7624,6 +7706,10 @@
       {
         "id": "INT-9.03/f8-01.1",
         "prompt": "Bank fees take KSh 100 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
+        "group": "INT-9.03/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Bank fees take KSh 100 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.",
         "context": "fees",
         "answer": "-20",
         "accepted": [
@@ -7674,7 +7760,17 @@
       },
       {
         "id": "INT-9.03/f8-01.2",
-        "prompt": "Bank fees take KSh 100 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month.\nAnswer: -20\n(b) At the same monthly change, the fees reach KSh 60 in total. Find the number of months. Leave out the units when you type.",
+        "prompt": "Bank fees take KSh 100 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.\n(b) At the same monthly change, the fees reach KSh 60 in total. Find the number of months. Leave out the units when you type.",
+        "group": "INT-9.03/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Bank fees take KSh 100 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total change as a negative number, then find the change each month.",
+            "answer": "-20"
+          }
+        ],
         "context": "fees",
         "answer": "3",
         "accepted": [
@@ -7726,6 +7822,10 @@
       {
         "id": "INT-9.03/f9-01.1",
         "prompt": "The temperature in a freezer falls by 30 °C in 5 hours, at an even rate. A fall is a negative change.\n(a) Write the total change as a negative number, then find the change each hour. Leave out the units when you type.",
+        "group": "INT-9.03/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The temperature in a freezer falls by 30 °C in 5 hours, at an even rate. A fall is a negative change.",
         "context": "freezer",
         "answer": "-6",
         "accepted": [
@@ -7776,7 +7876,17 @@
       },
       {
         "id": "INT-9.03/f9-01.2",
-        "prompt": "The temperature in a freezer falls by 30 °C in 5 hours, at an even rate. A fall is a negative change.\n(a) Write the total change as a negative number, then find the change each hour.\nAnswer: -6\n(b) The temperature must fall a further 42 °C at the same rate. Find the number of hours. Leave out the units when you type.",
+        "prompt": "The temperature in a freezer falls by 30 °C in 5 hours, at an even rate. A fall is a negative change.\n(b) The temperature must fall a further 42 °C at the same rate. Find the number of hours. Leave out the units when you type.",
+        "group": "INT-9.03/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The temperature in a freezer falls by 30 °C in 5 hours, at an even rate. A fall is a negative change.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total change as a negative number, then find the change each hour.",
+            "answer": "-6"
+          }
+        ],
         "context": "freezer",
         "answer": "7",
         "accepted": [
@@ -7828,6 +7938,9 @@
       {
         "id": "INT-9.03/f10-01.1",
         "prompt": "(a) Work out (-48) ÷ 6.",
+        "group": "INT-9.03/f10-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-8",
         "accepted": [
@@ -7878,7 +7991,16 @@
       },
       {
         "id": "INT-9.03/f10-01.2",
-        "prompt": "(a) Work out (-48) ÷ 6.\nAnswer: -8\n(b) Use your answer to (a) to work out 24 ÷ ((-48) ÷ 6).",
+        "prompt": "(b) Use your answer to (a) to work out 24 ÷ ((-48) ÷ 6).",
+        "group": "INT-9.03/f10-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-48) ÷ 6.",
+            "answer": "-8"
+          }
+        ],
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -7932,6 +8054,10 @@
       {
         "id": "INT-9.03/f11-01.1",
         "prompt": "Bank fees take KSh 160 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
+        "group": "INT-9.03/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Bank fees take KSh 160 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.",
         "context": "fees",
         "answer": "-40",
         "accepted": [
@@ -7982,7 +8108,17 @@
       },
       {
         "id": "INT-9.03/f11-01.2",
-        "prompt": "Bank fees take KSh 160 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month.\nAnswer: -40\n(b) At the same monthly change, the fees reach KSh 80 in total. Find the number of months. Leave out the units when you type.",
+        "prompt": "Bank fees take KSh 160 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.\n(b) At the same monthly change, the fees reach KSh 80 in total. Find the number of months. Leave out the units when you type.",
+        "group": "INT-9.03/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Bank fees take KSh 160 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total change as a negative number, then find the change each month.",
+            "answer": "-40"
+          }
+        ],
         "context": "fees",
         "answer": "2",
         "accepted": [
@@ -8034,6 +8170,10 @@
       {
         "id": "INT-9.03/f12-01.1",
         "prompt": "Bank fees take KSh 180 from Sarah's account in total, spread over 6 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
+        "group": "INT-9.03/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Bank fees take KSh 180 from Sarah's account in total, spread over 6 equal months. Each fee is a negative change.",
         "context": "fees",
         "answer": "-30",
         "accepted": [
@@ -8084,7 +8224,17 @@
       },
       {
         "id": "INT-9.03/f12-01.2",
-        "prompt": "Bank fees take KSh 180 from Sarah's account in total, spread over 6 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month.\nAnswer: -30\n(b) At the same monthly change, the fees reach KSh 240 in total. Find the number of months. Leave out the units when you type.",
+        "prompt": "Bank fees take KSh 180 from Sarah's account in total, spread over 6 equal months. Each fee is a negative change.\n(b) At the same monthly change, the fees reach KSh 240 in total. Find the number of months. Leave out the units when you type.",
+        "group": "INT-9.03/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Bank fees take KSh 180 from Sarah's account in total, spread over 6 equal months. Each fee is a negative change.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total change as a negative number, then find the change each month.",
+            "answer": "-30"
+          }
+        ],
         "context": "fees",
         "answer": "8",
         "accepted": [
@@ -8136,6 +8286,10 @@
       {
         "id": "INT-9.03/f13-01.1",
         "prompt": "Bank fees take KSh 150 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
+        "group": "INT-9.03/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Bank fees take KSh 150 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.",
         "context": "fees",
         "answer": "-30",
         "accepted": [
@@ -8186,7 +8340,17 @@
       },
       {
         "id": "INT-9.03/f13-01.2",
-        "prompt": "Bank fees take KSh 150 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month.\nAnswer: -30\n(b) At the same monthly change, the fees reach KSh 60 in total. Find the number of months. Leave out the units when you type.",
+        "prompt": "Bank fees take KSh 150 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.\n(b) At the same monthly change, the fees reach KSh 60 in total. Find the number of months. Leave out the units when you type.",
+        "group": "INT-9.03/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Bank fees take KSh 150 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total change as a negative number, then find the change each month.",
+            "answer": "-30"
+          }
+        ],
         "context": "fees",
         "answer": "2",
         "accepted": [
@@ -8238,6 +8402,10 @@
       {
         "id": "INT-9.03/f14-01.1",
         "prompt": "The temperature in a freezer falls by 36 °C in 6 hours, at an even rate. A fall is a negative change.\n(a) Write the total change as a negative number, then find the change each hour. Leave out the units when you type.",
+        "group": "INT-9.03/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The temperature in a freezer falls by 36 °C in 6 hours, at an even rate. A fall is a negative change.",
         "context": "freezer",
         "answer": "-6",
         "accepted": [
@@ -8288,7 +8456,17 @@
       },
       {
         "id": "INT-9.03/f14-01.2",
-        "prompt": "The temperature in a freezer falls by 36 °C in 6 hours, at an even rate. A fall is a negative change.\n(a) Write the total change as a negative number, then find the change each hour.\nAnswer: -6\n(b) The temperature must fall a further 18 °C at the same rate. Find the number of hours. Leave out the units when you type.",
+        "prompt": "The temperature in a freezer falls by 36 °C in 6 hours, at an even rate. A fall is a negative change.\n(b) The temperature must fall a further 18 °C at the same rate. Find the number of hours. Leave out the units when you type.",
+        "group": "INT-9.03/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The temperature in a freezer falls by 36 °C in 6 hours, at an even rate. A fall is a negative change.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total change as a negative number, then find the change each hour.",
+            "answer": "-6"
+          }
+        ],
         "context": "freezer",
         "answer": "3",
         "accepted": [
@@ -8340,6 +8518,9 @@
       {
         "id": "INT-9.03/f15-01.1",
         "prompt": "(a) Work out 72 ÷ (-6).",
+        "group": "INT-9.03/f15-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-12",
         "accepted": [
@@ -8390,7 +8571,16 @@
       },
       {
         "id": "INT-9.03/f15-01.2",
-        "prompt": "(a) Work out 72 ÷ (-6).\nAnswer: -12\n(b) Use your answer to (a) to work out 72 ÷ (-6) ÷ (-2).",
+        "prompt": "(b) Use your answer to (a) to work out 72 ÷ (-6) ÷ (-2).",
+        "group": "INT-9.03/f15-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 72 ÷ (-6).",
+            "answer": "-12"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -8442,6 +8632,10 @@
       {
         "id": "INT-9.03/f16-01.1",
         "prompt": "The temperature in a freezer falls by 18 °C in 3 hours, at an even rate. A fall is a negative change.\n(a) Write the total change as a negative number, then find the change each hour. Leave out the units when you type.",
+        "group": "INT-9.03/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The temperature in a freezer falls by 18 °C in 3 hours, at an even rate. A fall is a negative change.",
         "context": "freezer",
         "answer": "-6",
         "accepted": [
@@ -8492,7 +8686,17 @@
       },
       {
         "id": "INT-9.03/f16-01.2",
-        "prompt": "The temperature in a freezer falls by 18 °C in 3 hours, at an even rate. A fall is a negative change.\n(a) Write the total change as a negative number, then find the change each hour.\nAnswer: -6\n(b) The temperature must fall a further 18 °C at the same rate. Find the number of hours. Leave out the units when you type.",
+        "prompt": "The temperature in a freezer falls by 18 °C in 3 hours, at an even rate. A fall is a negative change.\n(b) The temperature must fall a further 18 °C at the same rate. Find the number of hours. Leave out the units when you type.",
+        "group": "INT-9.03/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The temperature in a freezer falls by 18 °C in 3 hours, at an even rate. A fall is a negative change.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total change as a negative number, then find the change each hour.",
+            "answer": "-6"
+          }
+        ],
         "context": "freezer",
         "answer": "3",
         "accepted": [
@@ -8544,6 +8748,9 @@
       {
         "id": "INT-9.03/f17-01.1",
         "prompt": "(a) Work out (-70) ÷ (-7).",
+        "group": "INT-9.03/f17-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "10",
         "accepted": [
@@ -8592,7 +8799,16 @@
       },
       {
         "id": "INT-9.03/f17-01.2",
-        "prompt": "(a) Work out (-70) ÷ (-7).\nAnswer: 10\n(b) Use your answer to (a) to work out (-70) ÷ (-7) ÷ (-2).",
+        "prompt": "(b) Use your answer to (a) to work out (-70) ÷ (-7) ÷ (-2).",
+        "group": "INT-9.03/f17-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-70) ÷ (-7).",
+            "answer": "10"
+          }
+        ],
         "context": null,
         "answer": "-5",
         "accepted": [
@@ -8646,6 +8862,9 @@
       {
         "id": "INT-9.03/f18-01.1",
         "prompt": "(a) Work out (-64) ÷ 8.",
+        "group": "INT-9.03/f18-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-8",
         "accepted": [
@@ -8696,7 +8915,16 @@
       },
       {
         "id": "INT-9.03/f18-01.2",
-        "prompt": "(a) Work out (-64) ÷ 8.\nAnswer: -8\n(b) Use your answer to (a) to work out (-40) ÷ ((-64) ÷ 8).",
+        "prompt": "(b) Use your answer to (a) to work out (-40) ÷ ((-64) ÷ 8).",
+        "group": "INT-9.03/f18-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-64) ÷ 8.",
+            "answer": "-8"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -8747,7 +8975,17 @@
       },
       {
         "id": "INT-9.03/f19-01.2",
-        "prompt": "The temperature in a freezer falls by 30 °C in 5 hours, at an even rate. A fall is a negative change.\n(a) Write the total change as a negative number, then find the change each hour.\nAnswer: -6\n(b) The temperature must fall a further 24 °C at the same rate. Find the number of hours. Leave out the units when you type.",
+        "prompt": "The temperature in a freezer falls by 30 °C in 5 hours, at an even rate. A fall is a negative change.\n(b) The temperature must fall a further 24 °C at the same rate. Find the number of hours. Leave out the units when you type.",
+        "group": "INT-9.03/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The temperature in a freezer falls by 30 °C in 5 hours, at an even rate. A fall is a negative change.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total change as a negative number, then find the change each hour.",
+            "answer": "-6"
+          }
+        ],
         "context": "freezer",
         "answer": "4",
         "accepted": [
@@ -8799,6 +9037,9 @@
       {
         "id": "INT-9.03/f20-01.1",
         "prompt": "(a) Work out (-54) ÷ (-3).",
+        "group": "INT-9.03/f20-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "18",
         "accepted": [
@@ -8847,7 +9088,16 @@
       },
       {
         "id": "INT-9.03/f20-01.2",
-        "prompt": "(a) Work out (-54) ÷ (-3).\nAnswer: 18\n(b) Use your answer to (a) to work out (-54) ÷ (-3) ÷ (-3).",
+        "prompt": "(b) Use your answer to (a) to work out (-54) ÷ (-3) ÷ (-3).",
+        "group": "INT-9.03/f20-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-54) ÷ (-3).",
+            "answer": "18"
+          }
+        ],
         "context": null,
         "answer": "-6",
         "accepted": [
@@ -8901,6 +9151,9 @@
       {
         "id": "INT-9.03/f21-01.1",
         "prompt": "(a) Work out (-72) ÷ 8.",
+        "group": "INT-9.03/f21-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-9",
         "accepted": [
@@ -8951,7 +9204,16 @@
       },
       {
         "id": "INT-9.03/f21-01.2",
-        "prompt": "(a) Work out (-72) ÷ 8.\nAnswer: -9\n(b) Use your answer to (a) to work out (-81) ÷ ((-72) ÷ 8).",
+        "prompt": "(b) Use your answer to (a) to work out (-81) ÷ ((-72) ÷ 8).",
+        "group": "INT-9.03/f21-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-72) ÷ 8.",
+            "answer": "-9"
+          }
+        ],
         "context": null,
         "answer": "9",
         "accepted": [
@@ -9003,6 +9265,10 @@
       {
         "id": "INT-9.03/f22-01.1",
         "prompt": "Bank fees take KSh 135 from Grace's account in total, spread over 3 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
+        "group": "INT-9.03/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Bank fees take KSh 135 from Grace's account in total, spread over 3 equal months. Each fee is a negative change.",
         "context": "fees",
         "answer": "-45",
         "accepted": [
@@ -9053,7 +9319,17 @@
       },
       {
         "id": "INT-9.03/f22-01.2",
-        "prompt": "Bank fees take KSh 135 from Grace's account in total, spread over 3 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month.\nAnswer: -45\n(b) At the same monthly change, the fees reach KSh 360 in total. Find the number of months. Leave out the units when you type.",
+        "prompt": "Bank fees take KSh 135 from Grace's account in total, spread over 3 equal months. Each fee is a negative change.\n(b) At the same monthly change, the fees reach KSh 360 in total. Find the number of months. Leave out the units when you type.",
+        "group": "INT-9.03/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Bank fees take KSh 135 from Grace's account in total, spread over 3 equal months. Each fee is a negative change.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total change as a negative number, then find the change each month.",
+            "answer": "-45"
+          }
+        ],
         "context": "fees",
         "answer": "8",
         "accepted": [
@@ -9105,6 +9381,9 @@
       {
         "id": "INT-9.03/f23-01.1",
         "prompt": "(a) Work out 36 ÷ (-9).",
+        "group": "INT-9.03/f23-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -9155,7 +9434,16 @@
       },
       {
         "id": "INT-9.03/f23-01.2",
-        "prompt": "(a) Work out 36 ÷ (-9).\nAnswer: -4\n(b) Use your answer to (a) to work out 36 ÷ (-9) ÷ (-2).",
+        "prompt": "(b) Use your answer to (a) to work out 36 ÷ (-9) ÷ (-2).",
+        "group": "INT-9.03/f23-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 36 ÷ (-9).",
+            "answer": "-4"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -9199,6 +9487,9 @@
       {
         "id": "INT-9.03/f24-01.1",
         "prompt": "(a) Work out 18 ÷ (-3).",
+        "group": "INT-9.03/f24-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-6",
         "accepted": [
@@ -9249,7 +9540,16 @@
       },
       {
         "id": "INT-9.03/f24-01.2",
-        "prompt": "(a) Work out 18 ÷ (-3).\nAnswer: -6\n(b) Use your answer to (a) to work out 18 ÷ (-3) ÷ 2.",
+        "prompt": "(b) Use your answer to (a) to work out 18 ÷ (-3) ÷ 2.",
+        "group": "INT-9.03/f24-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 18 ÷ (-3).",
+            "answer": "-6"
+          }
+        ],
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -9303,6 +9603,9 @@
       {
         "id": "INT-9.03/f25-01.1",
         "prompt": "(a) Work out (-81) ÷ 9.",
+        "group": "INT-9.03/f25-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-9",
         "accepted": [
@@ -9353,7 +9656,16 @@
       },
       {
         "id": "INT-9.03/f25-01.2",
-        "prompt": "(a) Work out (-81) ÷ 9.\nAnswer: -9\n(b) Use your answer to (a) to work out (-81) ÷ ((-81) ÷ 9).",
+        "prompt": "(b) Use your answer to (a) to work out (-81) ÷ ((-81) ÷ 9).",
+        "group": "INT-9.03/f25-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-81) ÷ 9.",
+            "answer": "-9"
+          }
+        ],
         "context": null,
         "answer": "9",
         "accepted": [
@@ -9405,6 +9717,9 @@
       {
         "id": "INT-9.03/f26-01.1",
         "prompt": "(a) Work out (-160) ÷ 8.",
+        "group": "INT-9.03/f26-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-20",
         "accepted": [
@@ -9455,7 +9770,16 @@
       },
       {
         "id": "INT-9.03/f26-01.2",
-        "prompt": "(a) Work out (-160) ÷ 8.\nAnswer: -20\n(b) Use your answer to (a) to work out (-160) ÷ 8 ÷ 4.",
+        "prompt": "(b) Use your answer to (a) to work out (-160) ÷ 8 ÷ 4.",
+        "group": "INT-9.03/f26-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-160) ÷ 8.",
+            "answer": "-20"
+          }
+        ],
         "context": null,
         "answer": "-5",
         "accepted": [
@@ -9509,6 +9833,9 @@
       {
         "id": "INT-9.03/f27-01.1",
         "prompt": "(a) Work out (-24) ÷ 2.",
+        "group": "INT-9.03/f27-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-12",
         "accepted": [
@@ -9559,7 +9886,16 @@
       },
       {
         "id": "INT-9.03/f27-01.2",
-        "prompt": "(a) Work out (-24) ÷ 2.\nAnswer: -12\n(b) Use your answer to (a) to work out (-24) ÷ 2 ÷ (-4).",
+        "prompt": "(b) Use your answer to (a) to work out (-24) ÷ 2 ÷ (-4).",
+        "group": "INT-9.03/f27-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-24) ÷ 2.",
+            "answer": "-12"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -9611,6 +9947,9 @@
       {
         "id": "INT-9.03/f28-01.1",
         "prompt": "(a) Work out (-6) ÷ 3.",
+        "group": "INT-9.03/f28-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -9661,7 +10000,16 @@
       },
       {
         "id": "INT-9.03/f28-01.2",
-        "prompt": "(a) Work out (-6) ÷ 3.\nAnswer: -2\n(b) Use your answer to (a) to work out (-4) ÷ ((-6) ÷ 3).",
+        "prompt": "(b) Use your answer to (a) to work out (-4) ÷ ((-6) ÷ 3).",
+        "group": "INT-9.03/f28-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-6) ÷ 3.",
+            "answer": "-2"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -9705,6 +10053,9 @@
       {
         "id": "INT-9.03/f29-01.1",
         "prompt": "(a) Work out 84 ÷ (-7).",
+        "group": "INT-9.03/f29-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-12",
         "accepted": [
@@ -9755,7 +10106,16 @@
       },
       {
         "id": "INT-9.03/f29-01.2",
-        "prompt": "(a) Work out 84 ÷ (-7).\nAnswer: -12\n(b) Use your answer to (a) to work out 84 ÷ (-7) ÷ 2.",
+        "prompt": "(b) Use your answer to (a) to work out 84 ÷ (-7) ÷ 2.",
+        "group": "INT-9.03/f29-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 84 ÷ (-7).",
+            "answer": "-12"
+          }
+        ],
         "context": null,
         "answer": "-6",
         "accepted": [
@@ -9809,6 +10169,9 @@
       {
         "id": "INT-9.03/f30-01.1",
         "prompt": "(a) Work out (-54) ÷ 6.",
+        "group": "INT-9.03/f30-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-9",
         "accepted": [
@@ -9859,7 +10222,16 @@
       },
       {
         "id": "INT-9.03/f30-01.2",
-        "prompt": "(a) Work out (-54) ÷ 6.\nAnswer: -9\n(b) Use your answer to (a) to work out (-54) ÷ 6 ÷ 3.",
+        "prompt": "(b) Use your answer to (a) to work out (-54) ÷ 6 ÷ 3.",
+        "group": "INT-9.03/f30-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-54) ÷ 6.",
+            "answer": "-9"
+          }
+        ],
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -9913,6 +10285,9 @@
       {
         "id": "INT-9.03/f31-01.1",
         "prompt": "(a) Work out 20 ÷ (-5).",
+        "group": "INT-9.03/f31-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -9963,7 +10338,16 @@
       },
       {
         "id": "INT-9.03/f31-01.2",
-        "prompt": "(a) Work out 20 ÷ (-5).\nAnswer: -4\n(b) Use your answer to (a) to work out 20 ÷ (-5) ÷ 2.",
+        "prompt": "(b) Use your answer to (a) to work out 20 ÷ (-5) ÷ 2.",
+        "group": "INT-9.03/f31-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 20 ÷ (-5).",
+            "answer": "-4"
+          }
+        ],
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -10017,6 +10401,9 @@
       {
         "id": "INT-9.03/f32-01.1",
         "prompt": "(a) Work out (-20) ÷ 5.",
+        "group": "INT-9.03/f32-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -10061,6 +10448,233 @@
             "failingStep": "INT-9.03/s1",
             "reveals": [
               "INT-9.01"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "INT-9.03/f6-01.1",
+        "prompt": "(a) Work out 16 ÷ 2.",
+        "group": "INT-9.03/f6-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "8",
+        "accepted": [
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-9.03/s1": "Divide without the signs first: 16 ÷ 2 = 8.",
+          "INT-9.03/s2": "0 minus signs leave the answer positive.",
+          "INT-9.03/s3": "You multiplied back: 8 × 2 = 16."
+        },
+        "templateId": "INT-9.03/t-exam-divide-again",
+        "numbers": [
+          "16",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "-8",
+            "mistakeId": "INT-9.03/m1",
+            "failingStep": "INT-9.03/s2",
+            "reveals": [
+              "INT-9.02"
+            ]
+          },
+          {
+            "value": "14",
+            "mistakeId": "INT-9.03/m2",
+            "failingStep": "INT-9.03/s1",
+            "reveals": [
+              "ROOT-whole-numbers-divide"
+            ]
+          },
+          {
+            "value": "32",
+            "mistakeId": "INT-9.03/m3",
+            "failingStep": "INT-9.03/s1",
+            "reveals": [
+              "INT-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-9.03/f7-01.1",
+        "prompt": "(a) Work out (-14) ÷ 7.",
+        "group": "INT-9.03/f7-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "-2",
+        "accepted": [
+          "-2",
+          "−2",
+          "-2.0",
+          "−2.0",
+          "-2.00",
+          "−2.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-9.03/s1": "Divide without the signs first: 14 ÷ 7 = 2.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-2) × 7 = (-14)."
+        },
+        "templateId": "INT-9.03/t-exam-use-answer",
+        "numbers": [
+          "14",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "7",
+            "mistakeId": "INT-9.03/m2",
+            "failingStep": "INT-9.03/s1",
+            "reveals": [
+              "ROOT-whole-numbers-divide"
+            ]
+          },
+          {
+            "value": "-98",
+            "mistakeId": "INT-9.03/m3",
+            "failingStep": "INT-9.03/s1",
+            "reveals": [
+              "INT-9.02"
+            ]
+          },
+          {
+            "value": "-21",
+            "mistakeId": "INT-9.03/m4",
+            "failingStep": "INT-9.03/s1",
+            "reveals": [
+              "INT-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-9.03/f19-01.1",
+        "prompt": "The temperature in a freezer falls by 30 °C in 5 hours, at an even rate. A fall is a negative change.\n(a) Write the total change as a negative number, then find the change each hour. Leave out the units when you type.",
+        "group": "INT-9.03/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The temperature in a freezer falls by 30 °C in 5 hours, at an even rate. A fall is a negative change.",
+        "context": "freezer",
+        "answer": "-6",
+        "accepted": [
+          "-6",
+          "−6",
+          "-6.0",
+          "−6.0",
+          "-6.00",
+          "−6.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-9.03/s1": "Divide without the signs first: 30 ÷ 5 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × 5 = (-30)."
+        },
+        "templateId": "INT-9.03/t-exam-freezer",
+        "numbers": [
+          "30",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "25",
+            "mistakeId": "INT-9.03/m2",
+            "failingStep": "INT-9.03/s1",
+            "reveals": [
+              "ROOT-whole-numbers-divide"
+            ]
+          },
+          {
+            "value": "-150",
+            "mistakeId": "INT-9.03/m3",
+            "failingStep": "INT-9.03/s1",
+            "reveals": [
+              "INT-9.02"
+            ]
+          },
+          {
+            "value": "-35",
+            "mistakeId": "INT-9.03/m4",
+            "failingStep": "INT-9.03/s1",
+            "reveals": [
+              "INT-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-9.03/f32-01.2",
+        "prompt": "(b) Use your answer to (a) to work out (-8) ÷ ((-20) ÷ 5).",
+        "group": "INT-9.03/f32-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out (-20) ÷ 5.",
+            "answer": "-4"
+          }
+        ],
+        "context": null,
+        "answer": "2",
+        "accepted": [
+          "2",
+          "2.0",
+          "+2",
+          "2.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-9.03/s1": "Divide without the signs first: 8 ÷ 4 = 2.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 2 × (-4) = (-8)."
+        },
+        "templateId": "INT-9.03/t-exam-use-answer",
+        "numbers": [
+          "4",
+          "8",
+          "20",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "-2",
+            "mistakeId": "INT-9.03/m1",
+            "failingStep": "INT-9.03/s2",
+            "reveals": [
+              "INT-9.02"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "INT-9.03/m2",
+            "failingStep": "INT-9.03/s1",
+            "reveals": [
+              "ROOT-whole-numbers-divide"
+            ]
+          },
+          {
+            "value": "32",
+            "mistakeId": "INT-9.03/m3",
+            "failingStep": "INT-9.03/s1",
+            "reveals": [
+              "INT-9.02"
             ]
           }
         ]

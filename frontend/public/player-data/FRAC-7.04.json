@@ -7185,6 +7185,10 @@
       {
         "id": "FRAC-7.04/f1-01.1",
         "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 7/8 of a metre of cloth.\n(a) How much cloth is needed for 6 uniforms? Type the answer in metres.",
+        "group": "FRAC-7.04/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor has an order for school uniforms. Each uniform uses 7/8 of a metre of cloth.",
         "context": "tailor-78-6",
         "answer": "5 1/4",
         "accepted": [
@@ -7243,7 +7247,17 @@
       },
       {
         "id": "FRAC-7.04/f1-01.2",
-        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 7/8 of a metre of cloth.\n(a) How much cloth is needed for 6 uniforms?\nAnswer: 5 1/4\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 7/8 of a metre of cloth.\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "group": "FRAC-7.04/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor has an order for school uniforms. Each uniform uses 7/8 of a metre of cloth.",
+        "earlier": [
+          {
+            "prompt": "(a) How much cloth is needed for 6 uniforms?",
+            "answer": "5 1/4"
+          }
+        ],
         "context": "tailor-78-6",
         "answer": "7",
         "accepted": [
@@ -7306,6 +7320,10 @@
       {
         "id": "FRAC-7.04/f2-01.1",
         "prompt": "Imagine Achieng's water bottle holds 2/3 of a litre.\n(a) She fills it 5 times on a hike. How many litres is that? Type the answer in litres.",
+        "group": "FRAC-7.04/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 2/3 of a litre.",
         "context": "bottle-23-5",
         "answer": "3 1/3",
         "accepted": [
@@ -7362,7 +7380,17 @@
       },
       {
         "id": "FRAC-7.04/f2-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 2/3 of a litre.\n(a) She fills it 5 times on a hike. How many litres is that?\nAnswer: 3 1/3\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 2/3 of a litre.\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "group": "FRAC-7.04/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 2/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "(a) She fills it 5 times on a hike. How many litres is that?",
+            "answer": "3 1/3"
+          }
+        ],
         "context": "bottle-23-5",
         "answer": "10",
         "accepted": [
@@ -7425,6 +7453,10 @@
       {
         "id": "FRAC-7.04/f3-01.1",
         "prompt": "Imagine a rover travels 1/3 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 4 hours? Type the answer in kilometres.",
+        "group": "FRAC-7.04/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover travels 1/3 of a kilometre in one hour at a steady speed.",
         "context": "rover-day-13-4",
         "answer": "1 1/3",
         "accepted": [
@@ -7481,7 +7513,17 @@
       },
       {
         "id": "FRAC-7.04/f3-01.2",
-        "prompt": "Imagine a rover travels 1/3 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 4 hours?\nAnswer: 1 1/3\n(b) The next day it drives for 7 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 1/3 of a kilometre in one hour at a steady speed.\n(b) The next day it drives for 7 hours at the same speed. How far does it go?",
+        "group": "FRAC-7.04/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover travels 1/3 of a kilometre in one hour at a steady speed.",
+        "earlier": [
+          {
+            "prompt": "(a) How far does it travel in 4 hours?",
+            "answer": "1 1/3"
+          }
+        ],
         "context": "rover-day-13-4",
         "answer": "2 1/3",
         "accepted": [
@@ -7542,6 +7584,10 @@
       {
         "id": "FRAC-7.04/f4-01.1",
         "prompt": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 4 hours? Type the answer in kilometres.",
+        "group": "FRAC-7.04/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.",
         "context": "rover-day-56-4",
         "answer": "3 1/3",
         "accepted": [
@@ -7598,7 +7644,17 @@
       },
       {
         "id": "FRAC-7.04/f4-01.2",
-        "prompt": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 4 hours?\nAnswer: 3 1/3\n(b) The next day it drives for 7 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.\n(b) The next day it drives for 7 hours at the same speed. How far does it go?",
+        "group": "FRAC-7.04/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.",
+        "earlier": [
+          {
+            "prompt": "(a) How far does it travel in 4 hours?",
+            "answer": "3 1/3"
+          }
+        ],
         "context": "rover-day-56-4",
         "answer": "5 5/6",
         "accepted": [
@@ -7659,6 +7715,10 @@
       {
         "id": "FRAC-7.04/f5-01.1",
         "prompt": "Imagine a rover travels 4/5 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 5 hours? Type the answer in kilometres.",
+        "group": "FRAC-7.04/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover travels 4/5 of a kilometre in one hour at a steady speed.",
         "context": "rover-day-45-5",
         "answer": "4",
         "accepted": [
@@ -7717,7 +7777,17 @@
       },
       {
         "id": "FRAC-7.04/f5-01.2",
-        "prompt": "Imagine a rover travels 4/5 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 5 hours?\nAnswer: 4\n(b) The next day it drives for 8 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 4/5 of a kilometre in one hour at a steady speed.\n(b) The next day it drives for 8 hours at the same speed. How far does it go?",
+        "group": "FRAC-7.04/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover travels 4/5 of a kilometre in one hour at a steady speed.",
+        "earlier": [
+          {
+            "prompt": "(a) How far does it travel in 5 hours?",
+            "answer": "4"
+          }
+        ],
         "context": "rover-day-45-5",
         "answer": "6 2/5",
         "accepted": [
@@ -7778,6 +7848,10 @@
       {
         "id": "FRAC-7.04/f6-01.1",
         "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.\n(a) How much cloth is needed for 5 uniforms? Type the answer in metres.",
+        "group": "FRAC-7.04/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.",
         "context": "tailor-23-5",
         "answer": "3 1/3",
         "accepted": [
@@ -7834,7 +7908,17 @@
       },
       {
         "id": "FRAC-7.04/f6-01.2",
-        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.\n(a) How much cloth is needed for 5 uniforms?\nAnswer: 3 1/3\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "group": "FRAC-7.04/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.",
+        "earlier": [
+          {
+            "prompt": "(a) How much cloth is needed for 5 uniforms?",
+            "answer": "3 1/3"
+          }
+        ],
         "context": "tailor-23-5",
         "answer": "4 2/3",
         "accepted": [
@@ -7895,6 +7979,10 @@
       {
         "id": "FRAC-7.04/f7-01.1",
         "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 3/4 of a metre of cloth.\n(a) How much cloth is needed for 6 uniforms? Type the answer in metres.",
+        "group": "FRAC-7.04/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor has an order for school uniforms. Each uniform uses 3/4 of a metre of cloth.",
         "context": "tailor-34-6",
         "answer": "4 1/2",
         "accepted": [
@@ -7953,7 +8041,17 @@
       },
       {
         "id": "FRAC-7.04/f7-01.2",
-        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 3/4 of a metre of cloth.\n(a) How much cloth is needed for 6 uniforms?\nAnswer: 4 1/2\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 3/4 of a metre of cloth.\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "group": "FRAC-7.04/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor has an order for school uniforms. Each uniform uses 3/4 of a metre of cloth.",
+        "earlier": [
+          {
+            "prompt": "(a) How much cloth is needed for 6 uniforms?",
+            "answer": "4 1/2"
+          }
+        ],
         "context": "tailor-34-6",
         "answer": "6",
         "accepted": [
@@ -8016,6 +8114,10 @@
       {
         "id": "FRAC-7.04/f8-01.1",
         "prompt": "Imagine a jerrycan holds 4/5 of a litre of milk.\n(a) How much milk is in 3 full jerrycans? Type the answer in litres.",
+        "group": "FRAC-7.04/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 4/5 of a litre of milk.",
         "context": "jerrycan-45-3",
         "answer": "2 2/5",
         "accepted": [
@@ -8074,7 +8176,17 @@
       },
       {
         "id": "FRAC-7.04/f8-01.2",
-        "prompt": "Imagine a jerrycan holds 4/5 of a litre of milk.\n(a) How much milk is in 3 full jerrycans?\nAnswer: 2 2/5\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 4/5 of a litre of milk.\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "group": "FRAC-7.04/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 4/5 of a litre of milk.",
+        "earlier": [
+          {
+            "prompt": "(a) How much milk is in 3 full jerrycans?",
+            "answer": "2 2/5"
+          }
+        ],
         "context": "jerrycan-45-3",
         "answer": "4 4/5",
         "accepted": [
@@ -8136,6 +8248,10 @@
       {
         "id": "FRAC-7.04/f9-01.1",
         "prompt": "Imagine Achieng's water bottle holds 4/5 of a litre.\n(a) She fills it 6 times on a hike. How many litres is that? Type the answer in litres.",
+        "group": "FRAC-7.04/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 4/5 of a litre.",
         "context": "bottle-45-6",
         "answer": "4 4/5",
         "accepted": [
@@ -8194,7 +8310,17 @@
       },
       {
         "id": "FRAC-7.04/f9-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 4/5 of a litre.\n(a) She fills it 6 times on a hike. How many litres is that?\nAnswer: 4 4/5\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 4/5 of a litre.\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "group": "FRAC-7.04/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 4/5 of a litre.",
+        "earlier": [
+          {
+            "prompt": "(a) She fills it 6 times on a hike. How many litres is that?",
+            "answer": "4 4/5"
+          }
+        ],
         "context": "bottle-45-6",
         "answer": "14 2/5",
         "accepted": [
@@ -8257,6 +8383,10 @@
       {
         "id": "FRAC-7.04/f10-01.1",
         "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 1/3 of a metre of cloth.\n(a) How much cloth is needed for 6 uniforms? Type the answer in metres.",
+        "group": "FRAC-7.04/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor has an order for school uniforms. Each uniform uses 1/3 of a metre of cloth.",
         "context": "tailor-13-6",
         "answer": "2",
         "accepted": [
@@ -8315,7 +8445,17 @@
       },
       {
         "id": "FRAC-7.04/f10-01.2",
-        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 1/3 of a metre of cloth.\n(a) How much cloth is needed for 6 uniforms?\nAnswer: 2\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 1/3 of a metre of cloth.\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "group": "FRAC-7.04/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor has an order for school uniforms. Each uniform uses 1/3 of a metre of cloth.",
+        "earlier": [
+          {
+            "prompt": "(a) How much cloth is needed for 6 uniforms?",
+            "answer": "2"
+          }
+        ],
         "context": "tailor-13-6",
         "answer": "2 2/3",
         "accepted": [
@@ -8374,6 +8514,10 @@
       {
         "id": "FRAC-7.04/f11-01.1",
         "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(a) She fills it 4 times on a hike. How many litres is that? Type the answer in litres.",
+        "group": "FRAC-7.04/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 1/3 of a litre.",
         "context": "bottle-13-4",
         "answer": "1 1/3",
         "accepted": [
@@ -8430,7 +8574,17 @@
       },
       {
         "id": "FRAC-7.04/f11-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(a) She fills it 4 times on a hike. How many litres is that?\nAnswer: 1 1/3\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "group": "FRAC-7.04/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 1/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "(a) She fills it 4 times on a hike. How many litres is that?",
+            "answer": "1 1/3"
+          }
+        ],
         "context": "bottle-13-4",
         "answer": "4",
         "accepted": [
@@ -8493,6 +8647,10 @@
       {
         "id": "FRAC-7.04/f13-01.1",
         "prompt": "Imagine Achieng's water bottle holds 3/8 of a litre.\n(a) She fills it 5 times on a hike. How many litres is that? Type the answer in litres.",
+        "group": "FRAC-7.04/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 3/8 of a litre.",
         "context": "bottle-38-5",
         "answer": "1 7/8",
         "accepted": [
@@ -8551,7 +8709,17 @@
       },
       {
         "id": "FRAC-7.04/f13-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 3/8 of a litre.\n(a) She fills it 5 times on a hike. How many litres is that?\nAnswer: 1 7/8\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 3/8 of a litre.\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "group": "FRAC-7.04/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 3/8 of a litre.",
+        "earlier": [
+          {
+            "prompt": "(a) She fills it 5 times on a hike. How many litres is that?",
+            "answer": "1 7/8"
+          }
+        ],
         "context": "bottle-38-5",
         "answer": "5 5/8",
         "accepted": [
@@ -8613,7 +8781,17 @@
       },
       {
         "id": "FRAC-7.04/f14-01.2",
-        "prompt": "Imagine a jerrycan holds 3/4 of a litre of milk.\n(a) How much milk is in 5 full jerrycans?\nAnswer: 3 3/4\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 3/4 of a litre of milk.\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "group": "FRAC-7.04/f14-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 3/4 of a litre of milk.",
+        "earlier": [
+          {
+            "prompt": "(a) How much milk is in 5 full jerrycans?",
+            "answer": "3 3/4"
+          }
+        ],
         "context": "jerrycan-34-5",
         "answer": "7 1/2",
         "accepted": [
@@ -8675,6 +8853,10 @@
       {
         "id": "FRAC-7.04/f15-01.1",
         "prompt": "Imagine a rover travels 1/4 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 5 hours? Type the answer in kilometres.",
+        "group": "FRAC-7.04/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover travels 1/4 of a kilometre in one hour at a steady speed.",
         "context": "rover-day-14-5",
         "answer": "1 1/4",
         "accepted": [
@@ -8733,7 +8915,17 @@
       },
       {
         "id": "FRAC-7.04/f15-01.2",
-        "prompt": "Imagine a rover travels 1/4 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 5 hours?\nAnswer: 1 1/4\n(b) The next day it drives for 8 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 1/4 of a kilometre in one hour at a steady speed.\n(b) The next day it drives for 8 hours at the same speed. How far does it go?",
+        "group": "FRAC-7.04/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover travels 1/4 of a kilometre in one hour at a steady speed.",
+        "earlier": [
+          {
+            "prompt": "(a) How far does it travel in 5 hours?",
+            "answer": "1 1/4"
+          }
+        ],
         "context": "rover-day-14-5",
         "answer": "2",
         "accepted": [
@@ -8796,6 +8988,10 @@
       {
         "id": "FRAC-7.04/f16-01.1",
         "prompt": "Imagine Achieng's water bottle holds 4/5 of a litre.\n(a) She fills it 4 times on a hike. How many litres is that? Type the answer in litres.",
+        "group": "FRAC-7.04/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 4/5 of a litre.",
         "context": "bottle-45-4",
         "answer": "3 1/5",
         "accepted": [
@@ -8854,7 +9050,17 @@
       },
       {
         "id": "FRAC-7.04/f16-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 4/5 of a litre.\n(a) She fills it 4 times on a hike. How many litres is that?\nAnswer: 3 1/5\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 4/5 of a litre.\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "group": "FRAC-7.04/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 4/5 of a litre.",
+        "earlier": [
+          {
+            "prompt": "(a) She fills it 4 times on a hike. How many litres is that?",
+            "answer": "3 1/5"
+          }
+        ],
         "context": "bottle-45-4",
         "answer": "9 3/5",
         "accepted": [
@@ -8917,6 +9123,10 @@
       {
         "id": "FRAC-7.04/f17-01.1",
         "prompt": "Imagine a rover travels 2/3 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 4 hours? Type the answer in kilometres.",
+        "group": "FRAC-7.04/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover travels 2/3 of a kilometre in one hour at a steady speed.",
         "context": "rover-day-23-4",
         "answer": "2 2/3",
         "accepted": [
@@ -8973,7 +9183,17 @@
       },
       {
         "id": "FRAC-7.04/f17-01.2",
-        "prompt": "Imagine a rover travels 2/3 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 4 hours?\nAnswer: 2 2/3\n(b) The next day it drives for 7 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 2/3 of a kilometre in one hour at a steady speed.\n(b) The next day it drives for 7 hours at the same speed. How far does it go?",
+        "group": "FRAC-7.04/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover travels 2/3 of a kilometre in one hour at a steady speed.",
+        "earlier": [
+          {
+            "prompt": "(a) How far does it travel in 4 hours?",
+            "answer": "2 2/3"
+          }
+        ],
         "context": "rover-day-23-4",
         "answer": "4 2/3",
         "accepted": [
@@ -9034,6 +9254,10 @@
       {
         "id": "FRAC-7.04/f18-01.1",
         "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(a) She fills it 6 times on a hike. How many litres is that? Type the answer in litres.",
+        "group": "FRAC-7.04/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 1/3 of a litre.",
         "context": "bottle-13-6",
         "answer": "2",
         "accepted": [
@@ -9092,7 +9316,17 @@
       },
       {
         "id": "FRAC-7.04/f18-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(a) She fills it 6 times on a hike. How many litres is that?\nAnswer: 2\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "group": "FRAC-7.04/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 1/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "(a) She fills it 6 times on a hike. How many litres is that?",
+            "answer": "2"
+          }
+        ],
         "context": "bottle-13-6",
         "answer": "6",
         "accepted": [
@@ -9145,6 +9379,10 @@
       {
         "id": "FRAC-7.04/f20-01.1",
         "prompt": "Imagine a jerrycan holds 2/5 of a litre of milk.\n(a) How much milk is in 3 full jerrycans? Type the answer in litres.",
+        "group": "FRAC-7.04/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 2/5 of a litre of milk.",
         "context": "jerrycan-25-3",
         "answer": "1 1/5",
         "accepted": [
@@ -9203,7 +9441,17 @@
       },
       {
         "id": "FRAC-7.04/f20-01.2",
-        "prompt": "Imagine a jerrycan holds 2/5 of a litre of milk.\n(a) How much milk is in 3 full jerrycans?\nAnswer: 1 1/5\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 2/5 of a litre of milk.\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "group": "FRAC-7.04/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 2/5 of a litre of milk.",
+        "earlier": [
+          {
+            "prompt": "(a) How much milk is in 3 full jerrycans?",
+            "answer": "1 1/5"
+          }
+        ],
         "context": "jerrycan-25-3",
         "answer": "2 2/5",
         "accepted": [
@@ -9265,6 +9513,10 @@
       {
         "id": "FRAC-7.04/f22-01.1",
         "prompt": "Imagine Achieng's water bottle holds 2/3 of a litre.\n(a) She fills it 4 times on a hike. How many litres is that? Type the answer in litres.",
+        "group": "FRAC-7.04/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 2/3 of a litre.",
         "context": "bottle-23-4",
         "answer": "2 2/3",
         "accepted": [
@@ -9321,7 +9573,17 @@
       },
       {
         "id": "FRAC-7.04/f22-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 2/3 of a litre.\n(a) She fills it 4 times on a hike. How many litres is that?\nAnswer: 2 2/3\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 2/3 of a litre.\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "group": "FRAC-7.04/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 2/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "(a) She fills it 4 times on a hike. How many litres is that?",
+            "answer": "2 2/3"
+          }
+        ],
         "context": "bottle-23-4",
         "answer": "8",
         "accepted": [
@@ -9384,6 +9646,10 @@
       {
         "id": "FRAC-7.04/f23-01.1",
         "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(a) She fills it 5 times on a hike. How many litres is that? Type the answer in litres.",
+        "group": "FRAC-7.04/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 1/3 of a litre.",
         "context": "bottle-13-5",
         "answer": "1 2/3",
         "accepted": [
@@ -9440,7 +9706,17 @@
       },
       {
         "id": "FRAC-7.04/f23-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(a) She fills it 5 times on a hike. How many litres is that?\nAnswer: 1 2/3\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 1/3 of a litre.\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "group": "FRAC-7.04/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 1/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "(a) She fills it 5 times on a hike. How many litres is that?",
+            "answer": "1 2/3"
+          }
+        ],
         "context": "bottle-13-5",
         "answer": "5",
         "accepted": [
@@ -9503,6 +9779,10 @@
       {
         "id": "FRAC-7.04/f24-01.1",
         "prompt": "Imagine a jerrycan holds 5/8 of a litre of milk.\n(a) How much milk is in 4 full jerrycans? Type the answer in litres.",
+        "group": "FRAC-7.04/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 5/8 of a litre of milk.",
         "context": "jerrycan-58-4",
         "answer": "2 1/2",
         "accepted": [
@@ -9561,7 +9841,17 @@
       },
       {
         "id": "FRAC-7.04/f24-01.2",
-        "prompt": "Imagine a jerrycan holds 5/8 of a litre of milk.\n(a) How much milk is in 4 full jerrycans?\nAnswer: 2 1/2\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 5/8 of a litre of milk.\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "group": "FRAC-7.04/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 5/8 of a litre of milk.",
+        "earlier": [
+          {
+            "prompt": "(a) How much milk is in 4 full jerrycans?",
+            "answer": "2 1/2"
+          }
+        ],
         "context": "jerrycan-58-4",
         "answer": "5",
         "accepted": [
@@ -9623,6 +9913,10 @@
       {
         "id": "FRAC-7.04/f25-01.1",
         "prompt": "Imagine a jerrycan holds 1/4 of a litre of milk.\n(a) How much milk is in 5 full jerrycans? Type the answer in litres.",
+        "group": "FRAC-7.04/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1/4 of a litre of milk.",
         "context": "jerrycan-14-5",
         "answer": "1 1/4",
         "accepted": [
@@ -9681,7 +9975,17 @@
       },
       {
         "id": "FRAC-7.04/f25-01.2",
-        "prompt": "Imagine a jerrycan holds 1/4 of a litre of milk.\n(a) How much milk is in 5 full jerrycans?\nAnswer: 1 1/4\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 1/4 of a litre of milk.\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "group": "FRAC-7.04/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 1/4 of a litre of milk.",
+        "earlier": [
+          {
+            "prompt": "(a) How much milk is in 5 full jerrycans?",
+            "answer": "1 1/4"
+          }
+        ],
         "context": "jerrycan-14-5",
         "answer": "2 1/2",
         "accepted": [
@@ -9743,6 +10047,10 @@
       {
         "id": "FRAC-7.04/f26-01.1",
         "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.\n(a) How much cloth is needed for 6 uniforms? Type the answer in metres.",
+        "group": "FRAC-7.04/f26-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.",
         "context": "tailor-23-6",
         "answer": "4",
         "accepted": [
@@ -9801,7 +10109,17 @@
       },
       {
         "id": "FRAC-7.04/f26-01.2",
-        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.\n(a) How much cloth is needed for 6 uniforms?\nAnswer: 4\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "group": "FRAC-7.04/f26-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor has an order for school uniforms. Each uniform uses 2/3 of a metre of cloth.",
+        "earlier": [
+          {
+            "prompt": "(a) How much cloth is needed for 6 uniforms?",
+            "answer": "4"
+          }
+        ],
         "context": "tailor-23-6",
         "answer": "5 1/3",
         "accepted": [
@@ -9860,6 +10178,10 @@
       {
         "id": "FRAC-7.04/f27-01.1",
         "prompt": "Imagine a jerrycan holds 7/8 of a litre of milk.\n(a) How much milk is in 3 full jerrycans? Type the answer in litres.",
+        "group": "FRAC-7.04/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 7/8 of a litre of milk.",
         "context": "jerrycan-78-3",
         "answer": "2 5/8",
         "accepted": [
@@ -9918,7 +10240,17 @@
       },
       {
         "id": "FRAC-7.04/f27-01.2",
-        "prompt": "Imagine a jerrycan holds 7/8 of a litre of milk.\n(a) How much milk is in 3 full jerrycans?\nAnswer: 2 5/8\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 7/8 of a litre of milk.\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "group": "FRAC-7.04/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 7/8 of a litre of milk.",
+        "earlier": [
+          {
+            "prompt": "(a) How much milk is in 3 full jerrycans?",
+            "answer": "2 5/8"
+          }
+        ],
         "context": "jerrycan-78-3",
         "answer": "5 1/4",
         "accepted": [
@@ -9980,6 +10312,10 @@
       {
         "id": "FRAC-7.04/f28-01.1",
         "prompt": "Imagine a rover travels 3/5 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 5 hours? Type the answer in kilometres.",
+        "group": "FRAC-7.04/f28-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover travels 3/5 of a kilometre in one hour at a steady speed.",
         "context": "rover-day-35-5",
         "answer": "3",
         "accepted": [
@@ -10038,7 +10374,17 @@
       },
       {
         "id": "FRAC-7.04/f28-01.2",
-        "prompt": "Imagine a rover travels 3/5 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 5 hours?\nAnswer: 3\n(b) The next day it drives for 8 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 3/5 of a kilometre in one hour at a steady speed.\n(b) The next day it drives for 8 hours at the same speed. How far does it go?",
+        "group": "FRAC-7.04/f28-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover travels 3/5 of a kilometre in one hour at a steady speed.",
+        "earlier": [
+          {
+            "prompt": "(a) How far does it travel in 5 hours?",
+            "answer": "3"
+          }
+        ],
         "context": "rover-day-35-5",
         "answer": "4 4/5",
         "accepted": [
@@ -10099,6 +10445,10 @@
       {
         "id": "FRAC-7.04/f29-01.1",
         "prompt": "Imagine Achieng's water bottle holds 1/4 of a litre.\n(a) She fills it 6 times on a hike. How many litres is that? Type the answer in litres.",
+        "group": "FRAC-7.04/f29-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 1/4 of a litre.",
         "context": "bottle-14-6",
         "answer": "1 1/2",
         "accepted": [
@@ -10157,7 +10507,17 @@
       },
       {
         "id": "FRAC-7.04/f29-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 1/4 of a litre.\n(a) She fills it 6 times on a hike. How many litres is that?\nAnswer: 1 1/2\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 1/4 of a litre.\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "group": "FRAC-7.04/f29-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 1/4 of a litre.",
+        "earlier": [
+          {
+            "prompt": "(a) She fills it 6 times on a hike. How many litres is that?",
+            "answer": "1 1/2"
+          }
+        ],
         "context": "bottle-14-6",
         "answer": "4 1/2",
         "accepted": [
@@ -10212,6 +10572,10 @@
       {
         "id": "FRAC-7.04/f32-01.1",
         "prompt": "Imagine Achieng's water bottle holds 1/5 of a litre.\n(a) She fills it 6 times on a hike. How many litres is that? Type the answer in litres.",
+        "group": "FRAC-7.04/f32-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 1/5 of a litre.",
         "context": "bottle-15-6",
         "answer": "1 1/5",
         "accepted": [
@@ -10270,7 +10634,17 @@
       },
       {
         "id": "FRAC-7.04/f32-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 1/5 of a litre.\n(a) She fills it 6 times on a hike. How many litres is that?\nAnswer: 1 1/5\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 1/5 of a litre.\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "group": "FRAC-7.04/f32-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 1/5 of a litre.",
+        "earlier": [
+          {
+            "prompt": "(a) She fills it 6 times on a hike. How many litres is that?",
+            "answer": "1 1/5"
+          }
+        ],
         "context": "bottle-15-6",
         "answer": "3 3/5",
         "accepted": [
@@ -10333,6 +10707,10 @@
       {
         "id": "FRAC-7.04/f33-01.1",
         "prompt": "Imagine Achieng's water bottle holds 1/4 of a litre.\n(a) She fills it 5 times on a hike. How many litres is that? Type the answer in litres.",
+        "group": "FRAC-7.04/f33-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 1/4 of a litre.",
         "context": "bottle-14-5",
         "answer": "1 1/4",
         "accepted": [
@@ -10391,7 +10769,17 @@
       },
       {
         "id": "FRAC-7.04/f33-01.2",
-        "prompt": "Imagine Achieng's water bottle holds 1/4 of a litre.\n(a) She fills it 5 times on a hike. How many litres is that?\nAnswer: 1 1/4\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "prompt": "Imagine Achieng's water bottle holds 1/4 of a litre.\n(b) On a longer trip she needs 3 times the amount in (a). How many litres is that?",
+        "group": "FRAC-7.04/f33-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Achieng's water bottle holds 1/4 of a litre.",
+        "earlier": [
+          {
+            "prompt": "(a) She fills it 5 times on a hike. How many litres is that?",
+            "answer": "1 1/4"
+          }
+        ],
         "context": "bottle-14-5",
         "answer": "3 3/4",
         "accepted": [
@@ -10454,6 +10842,10 @@
       {
         "id": "FRAC-7.04/f34-01.1",
         "prompt": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 3 hours? Type the answer in kilometres.",
+        "group": "FRAC-7.04/f34-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.",
         "context": "rover-day-56-3",
         "answer": "2 1/2",
         "accepted": [
@@ -10512,7 +10904,17 @@
       },
       {
         "id": "FRAC-7.04/f34-01.2",
-        "prompt": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.\n(a) How far does it travel in 3 hours?\nAnswer: 2 1/2\n(b) The next day it drives for 6 hours at the same speed. How far does it go?",
+        "prompt": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.\n(b) The next day it drives for 6 hours at the same speed. How far does it go?",
+        "group": "FRAC-7.04/f34-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rover travels 5/6 of a kilometre in one hour at a steady speed.",
+        "earlier": [
+          {
+            "prompt": "(a) How far does it travel in 3 hours?",
+            "answer": "2 1/2"
+          }
+        ],
         "context": "rover-day-56-3",
         "answer": "5",
         "accepted": [
@@ -10574,7 +10976,17 @@
       },
       {
         "id": "FRAC-7.04/f35-01.2",
-        "prompt": "Imagine a jerrycan holds 3/5 of a litre of milk.\n(a) How much milk is in 4 full jerrycans?\nAnswer: 2 2/5\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 3/5 of a litre of milk.\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "group": "FRAC-7.04/f35-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 3/5 of a litre of milk.",
+        "earlier": [
+          {
+            "prompt": "(a) How much milk is in 4 full jerrycans?",
+            "answer": "2 2/5"
+          }
+        ],
         "context": "jerrycan-35-4",
         "answer": "4 4/5",
         "accepted": [
@@ -10635,7 +11047,17 @@
       },
       {
         "id": "FRAC-7.04/f36-01.2",
-        "prompt": "Imagine a jerrycan holds 2/3 of a litre of milk.\n(a) How much milk is in 5 full jerrycans?\nAnswer: 3 1/3\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "prompt": "Imagine a jerrycan holds 2/3 of a litre of milk.\n(b) A shop orders twice as many full jerrycans. How much milk is that?",
+        "group": "FRAC-7.04/f36-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 2/3 of a litre of milk.",
+        "earlier": [
+          {
+            "prompt": "(a) How much milk is in 5 full jerrycans?",
+            "answer": "3 1/3"
+          }
+        ],
         "context": "jerrycan-23-5",
         "answer": "6 2/3",
         "accepted": [
@@ -10695,6 +11117,10 @@
       {
         "id": "FRAC-7.04/f37-01.1",
         "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 4/5 of a metre of cloth.\n(a) How much cloth is needed for 6 uniforms? Type the answer in metres.",
+        "group": "FRAC-7.04/f37-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor has an order for school uniforms. Each uniform uses 4/5 of a metre of cloth.",
         "context": "tailor-45-6",
         "answer": "4 4/5",
         "accepted": [
@@ -10743,6 +11169,271 @@
           },
           {
             "value": "6 4/5",
+            "mistakeId": "FRAC-7.04/m4",
+            "failingStep": "FRAC-7.04/s1",
+            "reveals": [
+              "ROOT-fraction-of-a-quantity"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "FRAC-7.04/f14-01.1",
+        "prompt": "Imagine a jerrycan holds 3/4 of a litre of milk.\n(a) How much milk is in 5 full jerrycans? Type the answer in litres.",
+        "group": "FRAC-7.04/f14-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 3/4 of a litre of milk.",
+        "context": "jerrycan-34-5",
+        "answer": "3 3/4",
+        "accepted": [
+          "15/4",
+          "3 3/4",
+          "3.75",
+          "3.750"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.04/s1": "5 times 3/4 means 5 lots of 3/4, added together.",
+          "FRAC-7.04/s2": "You multiplied only the top: 5 × 3 = 15, and the bottom stayed 4.",
+          "FRAC-7.04/s3": "5 × 3/4 = 15/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 3/4 = 15/4, which is the mixed number 3 3/4."
+        },
+        "templateId": "FRAC-7.04/t-exam-jerrycan-word",
+        "numbers": [
+          "3",
+          "4",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-7.04/m1",
+            "failingStep": "FRAC-7.04/s2",
+            "reveals": [
+              "FRAC-7.04"
+            ]
+          },
+          {
+            "value": "3/20",
+            "mistakeId": "FRAC-7.04/m2",
+            "failingStep": "FRAC-7.04/s2",
+            "reveals": [
+              "FRAC-7.04"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "FRAC-7.04/m3",
+            "failingStep": "FRAC-7.04/s1",
+            "reveals": [
+              "ROOT-fraction-of-a-quantity"
+            ]
+          },
+          {
+            "value": "5 3/4",
+            "mistakeId": "FRAC-7.04/m4",
+            "failingStep": "FRAC-7.04/s1",
+            "reveals": [
+              "ROOT-fraction-of-a-quantity"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.04/f35-01.1",
+        "prompt": "Imagine a jerrycan holds 3/5 of a litre of milk.\n(a) How much milk is in 4 full jerrycans? Type the answer in litres.",
+        "group": "FRAC-7.04/f35-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 3/5 of a litre of milk.",
+        "context": "jerrycan-35-4",
+        "answer": "2 2/5",
+        "accepted": [
+          "12/5",
+          "2 2/5",
+          "2.4",
+          "2.40"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.04/s1": "4 times 3/5 means 4 lots of 3/5, added together.",
+          "FRAC-7.04/s2": "You multiplied only the top: 4 × 3 = 12, and the bottom stayed 5.",
+          "FRAC-7.04/s3": "4 × 3/5 = 12/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "4 × 3/5 = 12/5, which is the mixed number 2 2/5."
+        },
+        "templateId": "FRAC-7.04/t-exam-jerrycan-word",
+        "numbers": [
+          "3",
+          "5",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "3/5",
+            "mistakeId": "FRAC-7.04/m1",
+            "failingStep": "FRAC-7.04/s2",
+            "reveals": [
+              "FRAC-7.04"
+            ]
+          },
+          {
+            "value": "3/20",
+            "mistakeId": "FRAC-7.04/m2",
+            "failingStep": "FRAC-7.04/s2",
+            "reveals": [
+              "FRAC-7.04"
+            ]
+          },
+          {
+            "value": "1 2/5",
+            "mistakeId": "FRAC-7.04/m3",
+            "failingStep": "FRAC-7.04/s1",
+            "reveals": [
+              "ROOT-fraction-of-a-quantity"
+            ]
+          },
+          {
+            "value": "4 3/5",
+            "mistakeId": "FRAC-7.04/m4",
+            "failingStep": "FRAC-7.04/s1",
+            "reveals": [
+              "ROOT-fraction-of-a-quantity"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.04/f36-01.1",
+        "prompt": "Imagine a jerrycan holds 2/3 of a litre of milk.\n(a) How much milk is in 5 full jerrycans? Type the answer in litres.",
+        "group": "FRAC-7.04/f36-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a jerrycan holds 2/3 of a litre of milk.",
+        "context": "jerrycan-23-5",
+        "answer": "3 1/3",
+        "accepted": [
+          "10/3",
+          "3 1/3"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.04/s1": "5 times 2/3 means 5 lots of 2/3, added together.",
+          "FRAC-7.04/s2": "You multiplied only the top: 5 × 2 = 10, and the bottom stayed 3.",
+          "FRAC-7.04/s3": "5 × 2/3 = 10/3. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "5 × 2/3 = 10/3, which is the mixed number 3 1/3."
+        },
+        "templateId": "FRAC-7.04/t-exam-jerrycan-word",
+        "numbers": [
+          "2",
+          "3",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.04/m1",
+            "failingStep": "FRAC-7.04/s2",
+            "reveals": [
+              "FRAC-7.04"
+            ]
+          },
+          {
+            "value": "2/15",
+            "mistakeId": "FRAC-7.04/m2",
+            "failingStep": "FRAC-7.04/s2",
+            "reveals": [
+              "FRAC-7.04"
+            ]
+          },
+          {
+            "value": "2 1/3",
+            "mistakeId": "FRAC-7.04/m3",
+            "failingStep": "FRAC-7.04/s1",
+            "reveals": [
+              "ROOT-fraction-of-a-quantity"
+            ]
+          },
+          {
+            "value": "5 2/3",
+            "mistakeId": "FRAC-7.04/m4",
+            "failingStep": "FRAC-7.04/s1",
+            "reveals": [
+              "ROOT-fraction-of-a-quantity"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.04/f37-01.2",
+        "prompt": "Imagine a tailor has an order for school uniforms. Each uniform uses 4/5 of a metre of cloth.\n(b) The school then adds 2 more uniforms to the order. How much cloth is needed for all of them?",
+        "group": "FRAC-7.04/f37-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor has an order for school uniforms. Each uniform uses 4/5 of a metre of cloth.",
+        "earlier": [
+          {
+            "prompt": "(a) How much cloth is needed for 6 uniforms?",
+            "answer": "4 4/5"
+          }
+        ],
+        "context": "tailor-45-6",
+        "answer": "6 2/5",
+        "accepted": [
+          "32/5",
+          "6 2/5",
+          "6.4",
+          "6.40"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.04/s1": "8 times 4/5 means 8 lots of 4/5, added together.",
+          "FRAC-7.04/s2": "You multiplied only the top: 8 × 4 = 32, and the bottom stayed 5.",
+          "FRAC-7.04/s3": "8 × 4/5 = 32/5. Nothing cancels, so it is already simplest.",
+          "FRAC-7.04/s4": "8 × 4/5 = 32/5, which is the mixed number 6 2/5."
+        },
+        "templateId": "FRAC-7.04/t-exam-uniform-word",
+        "numbers": [
+          "4",
+          "5",
+          "4",
+          "4",
+          "5",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "4/5",
+            "mistakeId": "FRAC-7.04/m1",
+            "failingStep": "FRAC-7.04/s2",
+            "reveals": [
+              "FRAC-7.04"
+            ]
+          },
+          {
+            "value": "1/10",
+            "mistakeId": "FRAC-7.04/m2",
+            "failingStep": "FRAC-7.04/s2",
+            "reveals": [
+              "FRAC-7.04"
+            ]
+          },
+          {
+            "value": "2 2/5",
+            "mistakeId": "FRAC-7.04/m3",
+            "failingStep": "FRAC-7.04/s1",
+            "reveals": [
+              "ROOT-fraction-of-a-quantity"
+            ]
+          },
+          {
+            "value": "8 4/5",
             "mistakeId": "FRAC-7.04/m4",
             "failingStep": "FRAC-7.04/s1",
             "reveals": [

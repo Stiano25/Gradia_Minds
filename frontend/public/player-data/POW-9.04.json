@@ -6982,6 +6982,9 @@
       {
         "id": "POW-9.04/f1-01.1",
         "prompt": "(a) Simplify 3y × 2y^2 × y.",
+        "group": "POW-9.04/f1-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "6y^4",
         "accepted": [
@@ -7024,7 +7027,16 @@
       },
       {
         "id": "POW-9.04/f1-01.2",
-        "prompt": "(a) Simplify 3y × 2y^2 × y.\nAnswer: 6y^4\n(b) Find the value of your answer to (a) when y = 2.",
+        "prompt": "(b) Find the value of your answer to (a) when y = 2.",
+        "group": "POW-9.04/f1-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 3y × 2y^2 × y.",
+            "answer": "6y^4"
+          }
+        ],
         "context": null,
         "answer": "96",
         "accepted": [
@@ -7070,6 +7082,9 @@
       {
         "id": "POW-9.04/f2-01.1",
         "prompt": "(a) Simplify 4a^4 × 3a^2 × a.",
+        "group": "POW-9.04/f2-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "12a^7",
         "accepted": [
@@ -7113,7 +7128,16 @@
       },
       {
         "id": "POW-9.04/f2-01.2",
-        "prompt": "(a) Simplify 4a^4 × 3a^2 × a.\nAnswer: 12a^7\n(b) Given that 2^n × 2^2 = 2^7, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^2 = 2^7, find the value of n.",
+        "group": "POW-9.04/f2-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 4a^4 × 3a^2 × a.",
+            "answer": "12a^7"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -7163,6 +7187,9 @@
       {
         "id": "POW-9.04/f3-01.1",
         "prompt": "(a) Simplify 4y × 3y × y.",
+        "group": "POW-9.04/f3-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "12y^3",
         "accepted": [
@@ -7204,7 +7231,16 @@
       },
       {
         "id": "POW-9.04/f3-01.2",
-        "prompt": "(a) Simplify 4y × 3y × y.\nAnswer: 12y^3\n(b) Find the value of your answer to (a) when y = 2.",
+        "prompt": "(b) Find the value of your answer to (a) when y = 2.",
+        "group": "POW-9.04/f3-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 4y × 3y × y.",
+            "answer": "12y^3"
+          }
+        ],
         "context": null,
         "answer": "96",
         "accepted": [
@@ -7397,6 +7433,10 @@
       {
         "id": "POW-9.04/f8-01.1",
         "prompt": "A photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.",
+        "group": "POW-9.04/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size.",
         "context": "photos",
         "answer": "2^6",
         "accepted": [
@@ -7441,7 +7481,17 @@
       },
       {
         "id": "POW-9.04/f8-01.2",
-        "prompt": "A photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.\n(a) Answer: 2^6\n(b) Work out the total memory in KB.",
+        "prompt": "A photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size.\n(b) Work out the total memory in KB.",
+        "group": "POW-9.04/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total memory used by the folder as a single power of 2.",
+            "answer": "2^6"
+          }
+        ],
         "context": "photos",
         "answer": "64",
         "accepted": [
@@ -7490,6 +7540,9 @@
       {
         "id": "POW-9.04/f10-01.1",
         "prompt": "(a) Simplify 3y^3 × 4y^4 × y.",
+        "group": "POW-9.04/f10-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "12y^8",
         "accepted": [
@@ -7533,7 +7586,16 @@
       },
       {
         "id": "POW-9.04/f10-01.2",
-        "prompt": "(a) Simplify 3y^3 × 4y^4 × y.\nAnswer: 12y^8\n(b) Given that 2^n × 2^4 = 2^10, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^4 = 2^10, find the value of n.",
+        "group": "POW-9.04/f10-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 3y^3 × 4y^4 × y.",
+            "answer": "12y^8"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -7632,6 +7694,10 @@
       {
         "id": "POW-9.04/f16-01.1",
         "prompt": "A photo on a phone takes up 2^2 KB of memory. A folder holds 2^3 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.",
+        "group": "POW-9.04/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A photo on a phone takes up 2^2 KB of memory. A folder holds 2^3 photos of this size.",
         "context": "photos",
         "answer": "2^5",
         "accepted": [
@@ -7676,7 +7742,17 @@
       },
       {
         "id": "POW-9.04/f16-01.2",
-        "prompt": "A photo on a phone takes up 2^2 KB of memory. A folder holds 2^3 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.\n(a) Answer: 2^5\n(b) Work out the total memory in KB.",
+        "prompt": "A photo on a phone takes up 2^2 KB of memory. A folder holds 2^3 photos of this size.\n(b) Work out the total memory in KB.",
+        "group": "POW-9.04/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A photo on a phone takes up 2^2 KB of memory. A folder holds 2^3 photos of this size.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total memory used by the folder as a single power of 2.",
+            "answer": "2^5"
+          }
+        ],
         "context": "photos",
         "answer": "32",
         "accepted": [
@@ -7725,6 +7801,9 @@
       {
         "id": "POW-9.04/f18-01.1",
         "prompt": "(a) Simplify 3x × 3x × x.",
+        "group": "POW-9.04/f18-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "9x^3",
         "accepted": [
@@ -7766,7 +7845,16 @@
       },
       {
         "id": "POW-9.04/f18-01.2",
-        "prompt": "(a) Simplify 3x × 3x × x.\nAnswer: 9x^3\n(b) Find the value of your answer to (a) when x = 2.",
+        "prompt": "(b) Find the value of your answer to (a) when x = 2.",
+        "group": "POW-9.04/f18-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 3x × 3x × x.",
+            "answer": "9x^3"
+          }
+        ],
         "context": null,
         "answer": "72",
         "accepted": [
@@ -7812,6 +7900,9 @@
       {
         "id": "POW-9.04/f20-01.1",
         "prompt": "(a) Simplify 3y^3 × 2y^4 × y.",
+        "group": "POW-9.04/f20-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "6y^8",
         "accepted": [
@@ -7855,7 +7946,16 @@
       },
       {
         "id": "POW-9.04/f20-01.2",
-        "prompt": "(a) Simplify 3y^3 × 2y^4 × y.\nAnswer: 6y^8\n(b) Given that 2^n × 2^2 = 2^11, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^2 = 2^11, find the value of n.",
+        "group": "POW-9.04/f20-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 3y^3 × 2y^4 × y.",
+            "answer": "6y^8"
+          }
+        ],
         "context": null,
         "answer": "9",
         "accepted": [
@@ -8101,6 +8201,9 @@
       {
         "id": "POW-9.04/f31-01.1",
         "prompt": "(a) Simplify 3a^4 × 3a^3 × a.",
+        "group": "POW-9.04/f31-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "9a^8",
         "accepted": [
@@ -8144,7 +8247,16 @@
       },
       {
         "id": "POW-9.04/f31-01.2",
-        "prompt": "(a) Simplify 3a^4 × 3a^3 × a.\nAnswer: 9a^8\n(b) Given that 2^n × 2^2 = 2^12, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^2 = 2^12, find the value of n.",
+        "group": "POW-9.04/f31-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 3a^4 × 3a^3 × a.",
+            "answer": "9a^8"
+          }
+        ],
         "context": null,
         "answer": "10",
         "accepted": [
@@ -8194,6 +8306,10 @@
       {
         "id": "POW-9.04/f34-01.1",
         "prompt": "A photo on a phone takes up 2^3 KB of memory. A folder holds 2^3 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.",
+        "group": "POW-9.04/f34-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A photo on a phone takes up 2^3 KB of memory. A folder holds 2^3 photos of this size.",
         "context": "photos",
         "answer": "2^6",
         "accepted": [
@@ -8238,7 +8354,17 @@
       },
       {
         "id": "POW-9.04/f34-01.2",
-        "prompt": "A photo on a phone takes up 2^3 KB of memory. A folder holds 2^3 photos of this size.\n(a) Write the total memory used by the folder as a single power of 2.\n(a) Answer: 2^6\n(b) Work out the total memory in KB.",
+        "prompt": "A photo on a phone takes up 2^3 KB of memory. A folder holds 2^3 photos of this size.\n(b) Work out the total memory in KB.",
+        "group": "POW-9.04/f34-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A photo on a phone takes up 2^3 KB of memory. A folder holds 2^3 photos of this size.",
+        "earlier": [
+          {
+            "prompt": "(a) Write the total memory used by the folder as a single power of 2.",
+            "answer": "2^6"
+          }
+        ],
         "context": "photos",
         "answer": "64",
         "accepted": [
@@ -8434,6 +8560,9 @@
       {
         "id": "POW-9.04/f41-01.1",
         "prompt": "(a) Simplify 2y × 3y × y.",
+        "group": "POW-9.04/f41-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "6y^3",
         "accepted": [
@@ -8475,7 +8604,16 @@
       },
       {
         "id": "POW-9.04/f41-01.2",
-        "prompt": "(a) Simplify 2y × 3y × y.\nAnswer: 6y^3\n(b) Find the value of your answer to (a) when y = 2.",
+        "prompt": "(b) Find the value of your answer to (a) when y = 2.",
+        "group": "POW-9.04/f41-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 2y × 3y × y.",
+            "answer": "6y^3"
+          }
+        ],
         "context": null,
         "answer": "48",
         "accepted": [
@@ -8570,6 +8708,9 @@
       {
         "id": "POW-9.04/f49-01.1",
         "prompt": "(a) Simplify 4y^3 × 4y^4 × y.",
+        "group": "POW-9.04/f49-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "16y^8",
         "accepted": [
@@ -8613,7 +8754,16 @@
       },
       {
         "id": "POW-9.04/f49-01.2",
-        "prompt": "(a) Simplify 4y^3 × 4y^4 × y.\nAnswer: 16y^8\n(b) Given that 2^n × 2^4 = 2^9, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^4 = 2^9, find the value of n.",
+        "group": "POW-9.04/f49-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 4y^3 × 4y^4 × y.",
+            "answer": "16y^8"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -8663,6 +8813,9 @@
       {
         "id": "POW-9.04/f50-01.1",
         "prompt": "(a) Simplify 5y × 3y × y.",
+        "group": "POW-9.04/f50-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "15y^3",
         "accepted": [
@@ -8704,7 +8857,16 @@
       },
       {
         "id": "POW-9.04/f50-01.2",
-        "prompt": "(a) Simplify 5y × 3y × y.\nAnswer: 15y^3\n(b) Find the value of your answer to (a) when y = 2.",
+        "prompt": "(b) Find the value of your answer to (a) when y = 2.",
+        "group": "POW-9.04/f50-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 5y × 3y × y.",
+            "answer": "15y^3"
+          }
+        ],
         "context": null,
         "answer": "120",
         "accepted": [
@@ -8750,6 +8912,9 @@
       {
         "id": "POW-9.04/f51-01.1",
         "prompt": "(a) Simplify 2x^3 × 3x^3 × x.",
+        "group": "POW-9.04/f51-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "6x^7",
         "accepted": [
@@ -8793,7 +8958,16 @@
       },
       {
         "id": "POW-9.04/f51-01.2",
-        "prompt": "(a) Simplify 2x^3 × 3x^3 × x.\nAnswer: 6x^7\n(b) Given that 2^n × 2^4 = 2^12, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^4 = 2^12, find the value of n.",
+        "group": "POW-9.04/f51-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 2x^3 × 3x^3 × x.",
+            "answer": "6x^7"
+          }
+        ],
         "context": null,
         "answer": "8",
         "accepted": [
@@ -8842,7 +9016,16 @@
       },
       {
         "id": "POW-9.04/f53-01.2",
-        "prompt": "(a) Simplify 3a^4 × 4a^3 × a.\nAnswer: 12a^8\n(b) Given that 2^n × 2^2 = 2^11, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^2 = 2^11, find the value of n.",
+        "group": "POW-9.04/f53-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 3a^4 × 4a^3 × a.",
+            "answer": "12a^8"
+          }
+        ],
         "context": null,
         "answer": "9",
         "accepted": [
@@ -8940,7 +9123,16 @@
       },
       {
         "id": "POW-9.04/f56-01.2",
-        "prompt": "(a) Simplify 2x^3 × 3x^3 × x.\nAnswer: 6x^7\n(b) Given that 2^n × 2^2 = 2^12, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^2 = 2^12, find the value of n.",
+        "group": "POW-9.04/f56-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 2x^3 × 3x^3 × x.",
+            "answer": "6x^7"
+          }
+        ],
         "context": null,
         "answer": "10",
         "accepted": [
@@ -8989,7 +9181,16 @@
       },
       {
         "id": "POW-9.04/f57-01.2",
-        "prompt": "(a) Simplify 2x^3 × 3x^4 × x.\nAnswer: 6x^8\n(b) Given that 2^n × 2^4 = 2^9, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^4 = 2^9, find the value of n.",
+        "group": "POW-9.04/f57-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 2x^3 × 3x^4 × x.",
+            "answer": "6x^8"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -9038,7 +9239,16 @@
       },
       {
         "id": "POW-9.04/f59-01.2",
-        "prompt": "(a) Simplify 3x^3 × 4x^4 × x.\nAnswer: 12x^8\n(b) Given that 2^n × 2^3 = 2^8, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^3 = 2^8, find the value of n.",
+        "group": "POW-9.04/f59-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 3x^3 × 4x^4 × x.",
+            "answer": "12x^8"
+          }
+        ],
         "context": null,
         "answer": "5",
         "accepted": [
@@ -9088,6 +9298,9 @@
       {
         "id": "POW-9.04/f61-01.1",
         "prompt": "(a) Simplify 4y × 2y × y.",
+        "group": "POW-9.04/f61-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "8y^3",
         "accepted": [
@@ -9129,7 +9342,16 @@
       },
       {
         "id": "POW-9.04/f61-01.2",
-        "prompt": "(a) Simplify 4y × 2y × y.\nAnswer: 8y^3\n(b) Find the value of your answer to (a) when y = 2.",
+        "prompt": "(b) Find the value of your answer to (a) when y = 2.",
+        "group": "POW-9.04/f61-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 4y × 2y × y.",
+            "answer": "8y^3"
+          }
+        ],
         "context": null,
         "answer": "64",
         "accepted": [
@@ -9175,6 +9397,9 @@
       {
         "id": "POW-9.04/f62-01.1",
         "prompt": "(a) Simplify 3x^2 × 2x^4 × x.",
+        "group": "POW-9.04/f62-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "6x^7",
         "accepted": [
@@ -9218,7 +9443,16 @@
       },
       {
         "id": "POW-9.04/f62-01.2",
-        "prompt": "(a) Simplify 3x^2 × 2x^4 × x.\nAnswer: 6x^7\n(b) Given that 2^n × 2^4 = 2^7, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^4 = 2^7, find the value of n.",
+        "group": "POW-9.04/f62-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 3x^2 × 2x^4 × x.",
+            "answer": "6x^7"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -9267,7 +9501,16 @@
       },
       {
         "id": "POW-9.04/f67-01.2",
-        "prompt": "(a) Simplify 3x^4 × 3x^3 × x.\nAnswer: 9x^8\n(b) Given that 2^n × 2^4 = 2^7, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^4 = 2^7, find the value of n.",
+        "group": "POW-9.04/f67-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 3x^4 × 3x^3 × x.",
+            "answer": "9x^8"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -9366,6 +9609,9 @@
       {
         "id": "POW-9.04/f73-01.1",
         "prompt": "(a) Simplify 4y^2 × 2y^4 × y.",
+        "group": "POW-9.04/f73-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "8y^7",
         "accepted": [
@@ -9409,7 +9655,16 @@
       },
       {
         "id": "POW-9.04/f73-01.2",
-        "prompt": "(a) Simplify 4y^2 × 2y^4 × y.\nAnswer: 8y^7\n(b) Given that 2^n × 2^3 = 2^11, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^3 = 2^11, find the value of n.",
+        "group": "POW-9.04/f73-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 4y^2 × 2y^4 × y.",
+            "answer": "8y^7"
+          }
+        ],
         "context": null,
         "answer": "8",
         "accepted": [
@@ -9606,6 +9861,9 @@
       {
         "id": "POW-9.04/f81-01.1",
         "prompt": "(a) Simplify 5x × 2x × x.",
+        "group": "POW-9.04/f81-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "10x^3",
         "accepted": [
@@ -9647,7 +9905,16 @@
       },
       {
         "id": "POW-9.04/f81-01.2",
-        "prompt": "(a) Simplify 5x × 2x × x.\nAnswer: 10x^3\n(b) Find the value of your answer to (a) when x = 2.",
+        "prompt": "(b) Find the value of your answer to (a) when x = 2.",
+        "group": "POW-9.04/f81-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 5x × 2x × x.",
+            "answer": "10x^3"
+          }
+        ],
         "context": null,
         "answer": "80",
         "accepted": [
@@ -9741,7 +10008,16 @@
       },
       {
         "id": "POW-9.04/f88-01.2",
-        "prompt": "(a) Simplify 3y^4 × 4y^4 × y.\nAnswer: 12y^9\n(b) Given that 2^n × 2^3 = 2^12, find the value of n.",
+        "prompt": "(b) Given that 2^n × 2^3 = 2^12, find the value of n.",
+        "group": "POW-9.04/f88-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Simplify 3y^4 × 4y^4 × y.",
+            "answer": "12y^9"
+          }
+        ],
         "context": null,
         "answer": "9",
         "accepted": [
@@ -9784,6 +10060,294 @@
             "failingStep": "POW-9.04/s2",
             "reveals": [
               "POW-9.04"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "POW-9.04/f53-01.1",
+        "prompt": "(a) Simplify 3a^4 × 4a^3 × a.",
+        "group": "POW-9.04/f53-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "12a^8",
+        "accepted": [
+          "12a^8",
+          "12a⁸"
+        ],
+        "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
+        "numbers": [
+          "3",
+          "4",
+          "4",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "12a^7",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2",
+            "reveals": [
+              "POW-9.03"
+            ]
+          },
+          {
+            "value": "7a^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          },
+          {
+            "value": "12a^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f56-01.1",
+        "prompt": "(a) Simplify 2x^3 × 3x^3 × x.",
+        "group": "POW-9.04/f56-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "6x^7",
+        "accepted": [
+          "6x^7",
+          "6x⁷"
+        ],
+        "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
+        "numbers": [
+          "2",
+          "3",
+          "3",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "6x^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2",
+            "reveals": [
+              "POW-9.03"
+            ]
+          },
+          {
+            "value": "5x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          },
+          {
+            "value": "6x^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f57-01.1",
+        "prompt": "(a) Simplify 2x^3 × 3x^4 × x.",
+        "group": "POW-9.04/f57-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "6x^8",
+        "accepted": [
+          "6x^8",
+          "6x⁸"
+        ],
+        "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
+        "numbers": [
+          "2",
+          "3",
+          "3",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "6x^7",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2",
+            "reveals": [
+              "POW-9.03"
+            ]
+          },
+          {
+            "value": "5x^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          },
+          {
+            "value": "6x^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f59-01.1",
+        "prompt": "(a) Simplify 3x^3 × 4x^4 × x.",
+        "group": "POW-9.04/f59-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "12x^8",
+        "accepted": [
+          "12x^8",
+          "12x⁸"
+        ],
+        "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
+        "numbers": [
+          "3",
+          "3",
+          "4",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "12x^7",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2",
+            "reveals": [
+              "POW-9.03"
+            ]
+          },
+          {
+            "value": "7x^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          },
+          {
+            "value": "12x^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f67-01.1",
+        "prompt": "(a) Simplify 3x^4 × 3x^3 × x.",
+        "group": "POW-9.04/f67-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "9x^8",
+        "accepted": [
+          "9x^8",
+          "9x⁸"
+        ],
+        "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
+        "numbers": [
+          "3",
+          "4",
+          "3",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "9x^7",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2",
+            "reveals": [
+              "POW-9.03"
+            ]
+          },
+          {
+            "value": "6x^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          },
+          {
+            "value": "9x^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2",
+            "reveals": [
+              "POW-9.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f88-01.1",
+        "prompt": "(a) Simplify 3y^4 × 4y^4 × y.",
+        "group": "POW-9.04/f88-01",
+        "part": 1,
+        "parts": 2,
+        "context": null,
+        "answer": "12y^9",
+        "accepted": [
+          "12y^9",
+          "12y⁹"
+        ],
+        "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
+        "numbers": [
+          "3",
+          "4",
+          "4",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "12y^8",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2",
+            "reveals": [
+              "POW-9.03"
+            ]
+          },
+          {
+            "value": "7y^9",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          },
+          {
+            "value": "12y^16",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2",
+            "reveals": [
+              "POW-9.03"
             ]
           }
         ]

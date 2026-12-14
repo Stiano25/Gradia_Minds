@@ -5385,6 +5385,10 @@
       {
         "id": "FRAC-7.06/f1-01.1",
         "prompt": "Imagine each bag of maize flour has a mass of 3 1/3 kg.\n(a) What is the mass of 4 bags? Type the answer in kg.",
+        "group": "FRAC-7.06/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 3 1/3 kg.",
         "context": "flour-313-4-234",
         "answer": "13 1/3",
         "accepted": [
@@ -5426,7 +5430,17 @@
       },
       {
         "id": "FRAC-7.06/f1-01.2",
-        "prompt": "Imagine each bag of maize flour has a mass of 3 1/3 kg.\n(a) What is the mass of 4 bags?\nAnswer: 13 1/3\n(b) A shop instead buys 2 3/4 times the mass of those 4 bags. What mass is that? Type the answer in kg.",
+        "prompt": "Imagine each bag of maize flour has a mass of 3 1/3 kg.\n(b) A shop instead buys 2 3/4 times the mass of those 4 bags. What mass is that? Type the answer in kg.",
+        "group": "FRAC-7.06/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 3 1/3 kg.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the mass of 4 bags?",
+            "answer": "13 1/3"
+          }
+        ],
         "context": "flour-313-4-234",
         "answer": "36 2/3",
         "accepted": [
@@ -5483,6 +5497,10 @@
       {
         "id": "FRAC-7.06/f2-01.1",
         "prompt": "Imagine a farmer has 1 2/3 acres of land and plants 3/4 of it with beans.\n(a) How many acres are planted with beans? Type the answer in acres.",
+        "group": "FRAC-7.06/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer has 1 2/3 acres of land and plants 3/4 of it with beans.",
         "context": "bean-123-34-23",
         "answer": "1 1/4",
         "accepted": [
@@ -5535,7 +5553,17 @@
       },
       {
         "id": "FRAC-7.06/f2-01.2",
-        "prompt": "Imagine a farmer has 1 2/3 acres of land and plants 3/4 of it with beans.\n(a) How many acres are planted with beans?\nAnswer: 1 1/4\n(b) The farmer also plants 2/3 of the bean land with maize. How many acres is that? Type the answer in acres.",
+        "prompt": "Imagine a farmer has 1 2/3 acres of land and plants 3/4 of it with beans.\n(b) The farmer also plants 2/3 of the bean land with maize. How many acres is that? Type the answer in acres.",
+        "group": "FRAC-7.06/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer has 1 2/3 acres of land and plants 3/4 of it with beans.",
+        "earlier": [
+          {
+            "prompt": "(a) How many acres are planted with beans?",
+            "answer": "1 1/4"
+          }
+        ],
         "context": "bean-123-34-23",
         "answer": "5/6",
         "accepted": [
@@ -5590,7 +5618,17 @@
       },
       {
         "id": "FRAC-7.06/f3-01.2",
-        "prompt": "Imagine a farmer has 1 3/4 acres of land and plants 2/3 of it with beans.\n(a) How many acres are planted with beans?\nAnswer: 1 1/6\n(b) The farmer also plants 3/4 of the bean land with maize. How many acres is that? Type the answer in acres.",
+        "prompt": "Imagine a farmer has 1 3/4 acres of land and plants 2/3 of it with beans.\n(b) The farmer also plants 3/4 of the bean land with maize. How many acres is that? Type the answer in acres.",
+        "group": "FRAC-7.06/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer has 1 3/4 acres of land and plants 2/3 of it with beans.",
+        "earlier": [
+          {
+            "prompt": "(a) How many acres are planted with beans?",
+            "answer": "1 1/6"
+          }
+        ],
         "context": "bean-134-23-34",
         "answer": "7/8",
         "accepted": [
@@ -5648,6 +5686,10 @@
       {
         "id": "FRAC-7.06/f4-01.1",
         "prompt": "Imagine a farmer has 2 1/2 acres of land and plants 3/4 of it with beans.\n(a) How many acres are planted with beans? Type the answer in acres.",
+        "group": "FRAC-7.06/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer has 2 1/2 acres of land and plants 3/4 of it with beans.",
         "context": "bean-212-34-34",
         "answer": "1 7/8",
         "accepted": [
@@ -5700,7 +5742,17 @@
       },
       {
         "id": "FRAC-7.06/f4-01.2",
-        "prompt": "Imagine a farmer has 2 1/2 acres of land and plants 3/4 of it with beans.\n(a) How many acres are planted with beans?\nAnswer: 1 7/8\n(b) The farmer also plants 3/4 of the bean land with maize. How many acres is that? Type the answer in acres.",
+        "prompt": "Imagine a farmer has 2 1/2 acres of land and plants 3/4 of it with beans.\n(b) The farmer also plants 3/4 of the bean land with maize. How many acres is that? Type the answer in acres.",
+        "group": "FRAC-7.06/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer has 2 1/2 acres of land and plants 3/4 of it with beans.",
+        "earlier": [
+          {
+            "prompt": "(a) How many acres are planted with beans?",
+            "answer": "1 7/8"
+          }
+        ],
         "context": "bean-212-34-34",
         "answer": "1 13/32",
         "accepted": [
@@ -5759,6 +5811,10 @@
       {
         "id": "FRAC-7.06/f5-01.1",
         "prompt": "Imagine each bag of maize flour has a mass of 2 1/4 kg.\n(a) What is the mass of 3 bags? Type the answer in kg.",
+        "group": "FRAC-7.06/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 1/4 kg.",
         "context": "flour-214-3-212",
         "answer": "6 3/4",
         "accepted": [
@@ -5802,7 +5858,17 @@
       },
       {
         "id": "FRAC-7.06/f5-01.2",
-        "prompt": "Imagine each bag of maize flour has a mass of 2 1/4 kg.\n(a) What is the mass of 3 bags?\nAnswer: 6 3/4\n(b) A shop instead buys 2 1/2 times the mass of those 3 bags. What mass is that? Type the answer in kg.",
+        "prompt": "Imagine each bag of maize flour has a mass of 2 1/4 kg.\n(b) A shop instead buys 2 1/2 times the mass of those 3 bags. What mass is that? Type the answer in kg.",
+        "group": "FRAC-7.06/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 1/4 kg.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the mass of 3 bags?",
+            "answer": "6 3/4"
+          }
+        ],
         "context": "flour-214-3-212",
         "answer": "16 7/8",
         "accepted": [
@@ -5861,6 +5927,10 @@
       {
         "id": "FRAC-7.06/f6-01.1",
         "prompt": "Imagine a garden bed is 2 3/4 metres long and 1 2/3 metres wide. Each square metre needs 1 2/3 kg of fertiliser.\n(a) What is the area of the bed? Type the answer in square metres.",
+        "group": "FRAC-7.06/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 2 3/4 metres long and 1 2/3 metres wide. Each square metre needs 1 2/3 kg of fertiliser.",
         "context": "garden-234-123",
         "answer": "4 7/12",
         "accepted": [
@@ -5915,7 +5985,17 @@
       },
       {
         "id": "FRAC-7.06/f6-01.2",
-        "prompt": "Imagine a garden bed is 2 3/4 metres long and 1 2/3 metres wide. Each square metre needs 1 2/3 kg of fertiliser.\n(a) What is the area of the bed?\nAnswer: 4 7/12\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "prompt": "Imagine a garden bed is 2 3/4 metres long and 1 2/3 metres wide. Each square metre needs 1 2/3 kg of fertiliser.\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "group": "FRAC-7.06/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 2 3/4 metres long and 1 2/3 metres wide. Each square metre needs 1 2/3 kg of fertiliser.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the bed?",
+            "answer": "4 7/12"
+          }
+        ],
         "context": "garden-234-123",
         "answer": "7 23/36",
         "accepted": [
@@ -5974,6 +6054,10 @@
       {
         "id": "FRAC-7.06/f7-01.1",
         "prompt": "Imagine each bag of maize flour has a mass of 3 3/4 kg.\n(a) What is the mass of 2 bags? Type the answer in kg.",
+        "group": "FRAC-7.06/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 3 3/4 kg.",
         "context": "flour-334-2-212",
         "answer": "7 1/2",
         "accepted": [
@@ -6017,7 +6101,17 @@
       },
       {
         "id": "FRAC-7.06/f7-01.2",
-        "prompt": "Imagine each bag of maize flour has a mass of 3 3/4 kg.\n(a) What is the mass of 2 bags?\nAnswer: 7 1/2\n(b) A shop instead buys 2 1/2 times the mass of those 2 bags. What mass is that? Type the answer in kg.",
+        "prompt": "Imagine each bag of maize flour has a mass of 3 3/4 kg.\n(b) A shop instead buys 2 1/2 times the mass of those 2 bags. What mass is that? Type the answer in kg.",
+        "group": "FRAC-7.06/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 3 3/4 kg.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the mass of 2 bags?",
+            "answer": "7 1/2"
+          }
+        ],
         "context": "flour-334-2-212",
         "answer": "18 3/4",
         "accepted": [
@@ -6076,6 +6170,10 @@
       {
         "id": "FRAC-7.06/f8-01.1",
         "prompt": "Imagine a garden bed is 3 1/2 metres long and 1 1/2 metres wide. Each square metre needs 1 1/4 kg of fertiliser.\n(a) What is the area of the bed? Type the answer in square metres.",
+        "group": "FRAC-7.06/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 3 1/2 metres long and 1 1/2 metres wide. Each square metre needs 1 1/4 kg of fertiliser.",
         "context": "garden-312-112",
         "answer": "5 1/4",
         "accepted": [
@@ -6132,7 +6230,17 @@
       },
       {
         "id": "FRAC-7.06/f8-01.2",
-        "prompt": "Imagine a garden bed is 3 1/2 metres long and 1 1/2 metres wide. Each square metre needs 1 1/4 kg of fertiliser.\n(a) What is the area of the bed?\nAnswer: 5 1/4\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "prompt": "Imagine a garden bed is 3 1/2 metres long and 1 1/2 metres wide. Each square metre needs 1 1/4 kg of fertiliser.\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "group": "FRAC-7.06/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 3 1/2 metres long and 1 1/2 metres wide. Each square metre needs 1 1/4 kg of fertiliser.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the bed?",
+            "answer": "5 1/4"
+          }
+        ],
         "context": "garden-312-112",
         "answer": "6 9/16",
         "accepted": [
@@ -6193,6 +6301,10 @@
       {
         "id": "FRAC-7.06/f9-01.1",
         "prompt": "Imagine a wall is 1 1/4 metres high and 2 2/3 metres wide. Each square metre needs 3/4 litre of paint.\n(a) What is the area of the wall? Type the answer in square metres.",
+        "group": "FRAC-7.06/f9-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a wall is 1 1/4 metres high and 2 2/3 metres wide. Each square metre needs 3/4 litre of paint.",
         "context": "wall-114-223",
         "answer": "3 1/3",
         "accepted": [
@@ -6246,7 +6358,17 @@
       },
       {
         "id": "FRAC-7.06/f9-01.2",
-        "prompt": "Imagine a wall is 1 1/4 metres high and 2 2/3 metres wide. Each square metre needs 3/4 litre of paint.\n(a) What is the area of the wall?\nAnswer: 3 1/3\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "prompt": "Imagine a wall is 1 1/4 metres high and 2 2/3 metres wide. Each square metre needs 3/4 litre of paint.\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "group": "FRAC-7.06/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a wall is 1 1/4 metres high and 2 2/3 metres wide. Each square metre needs 3/4 litre of paint.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the wall?",
+            "answer": "3 1/3"
+          }
+        ],
         "context": "wall-114-223",
         "answer": "2 1/2",
         "accepted": [
@@ -6305,7 +6427,17 @@
       },
       {
         "id": "FRAC-7.06/f10-01.2",
-        "prompt": "Imagine each bag of maize flour has a mass of 2 1/4 kg.\n(a) What is the mass of 3 bags?\nAnswer: 6 3/4\n(b) A shop instead buys 2 2/3 times the mass of those 3 bags. What mass is that? Type the answer in kg.",
+        "prompt": "Imagine each bag of maize flour has a mass of 2 1/4 kg.\n(b) A shop instead buys 2 2/3 times the mass of those 3 bags. What mass is that? Type the answer in kg.",
+        "group": "FRAC-7.06/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 1/4 kg.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the mass of 3 bags?",
+            "answer": "6 3/4"
+          }
+        ],
         "context": "flour-214-3-223",
         "answer": "18",
         "accepted": [
@@ -6364,6 +6496,10 @@
       {
         "id": "FRAC-7.06/f11-01.1",
         "prompt": "Imagine a farmer has 3 3/4 acres of land and plants 3/4 of it with beans.\n(a) How many acres are planted with beans? Type the answer in acres.",
+        "group": "FRAC-7.06/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer has 3 3/4 acres of land and plants 3/4 of it with beans.",
         "context": "bean-334-34-23",
         "answer": "2 13/16",
         "accepted": [
@@ -6416,7 +6552,17 @@
       },
       {
         "id": "FRAC-7.06/f11-01.2",
-        "prompt": "Imagine a farmer has 3 3/4 acres of land and plants 3/4 of it with beans.\n(a) How many acres are planted with beans?\nAnswer: 2 13/16\n(b) The farmer also plants 2/3 of the bean land with maize. How many acres is that? Type the answer in acres.",
+        "prompt": "Imagine a farmer has 3 3/4 acres of land and plants 3/4 of it with beans.\n(b) The farmer also plants 2/3 of the bean land with maize. How many acres is that? Type the answer in acres.",
+        "group": "FRAC-7.06/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer has 3 3/4 acres of land and plants 3/4 of it with beans.",
+        "earlier": [
+          {
+            "prompt": "(a) How many acres are planted with beans?",
+            "answer": "2 13/16"
+          }
+        ],
         "context": "bean-334-34-23",
         "answer": "1 7/8",
         "accepted": [
@@ -6475,6 +6621,10 @@
       {
         "id": "FRAC-7.06/f12-01.1",
         "prompt": "Imagine each bag of maize flour has a mass of 2 3/4 kg.\n(a) What is the mass of 4 bags? Type the answer in kg.",
+        "group": "FRAC-7.06/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 3/4 kg.",
         "context": "flour-234-4-234",
         "answer": "11",
         "accepted": [
@@ -6518,7 +6668,17 @@
       },
       {
         "id": "FRAC-7.06/f12-01.2",
-        "prompt": "Imagine each bag of maize flour has a mass of 2 3/4 kg.\n(a) What is the mass of 4 bags?\nAnswer: 11\n(b) A shop instead buys 2 3/4 times the mass of those 4 bags. What mass is that? Type the answer in kg.",
+        "prompt": "Imagine each bag of maize flour has a mass of 2 3/4 kg.\n(b) A shop instead buys 2 3/4 times the mass of those 4 bags. What mass is that? Type the answer in kg.",
+        "group": "FRAC-7.06/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 3/4 kg.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the mass of 4 bags?",
+            "answer": "11"
+          }
+        ],
         "context": "flour-234-4-234",
         "answer": "30 1/4",
         "accepted": [
@@ -6575,6 +6735,10 @@
       {
         "id": "FRAC-7.06/f13-01.1",
         "prompt": "Imagine a garden bed is 2 3/4 metres long and 1 2/3 metres wide. Each square metre needs 1 1/2 kg of fertiliser.\n(a) What is the area of the bed? Type the answer in square metres.",
+        "group": "FRAC-7.06/f13-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 2 3/4 metres long and 1 2/3 metres wide. Each square metre needs 1 1/2 kg of fertiliser.",
         "context": "garden-234-123",
         "answer": "4 7/12",
         "accepted": [
@@ -6629,7 +6793,17 @@
       },
       {
         "id": "FRAC-7.06/f13-01.2",
-        "prompt": "Imagine a garden bed is 2 3/4 metres long and 1 2/3 metres wide. Each square metre needs 1 1/2 kg of fertiliser.\n(a) What is the area of the bed?\nAnswer: 4 7/12\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "prompt": "Imagine a garden bed is 2 3/4 metres long and 1 2/3 metres wide. Each square metre needs 1 1/2 kg of fertiliser.\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "group": "FRAC-7.06/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 2 3/4 metres long and 1 2/3 metres wide. Each square metre needs 1 1/2 kg of fertiliser.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the bed?",
+            "answer": "4 7/12"
+          }
+        ],
         "context": "garden-234-123",
         "answer": "6 7/8",
         "accepted": [
@@ -6690,6 +6864,10 @@
       {
         "id": "FRAC-7.06/f15-01.1",
         "prompt": "Imagine a garden bed is 3 2/3 metres long and 2 2/3 metres wide. Each square metre needs 1 1/2 kg of fertiliser.\n(a) What is the area of the bed? Type the answer in square metres.",
+        "group": "FRAC-7.06/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 3 2/3 metres long and 2 2/3 metres wide. Each square metre needs 1 1/2 kg of fertiliser.",
         "context": "garden-323-223",
         "answer": "9 7/9",
         "accepted": [
@@ -6744,7 +6922,17 @@
       },
       {
         "id": "FRAC-7.06/f15-01.2",
-        "prompt": "Imagine a garden bed is 3 2/3 metres long and 2 2/3 metres wide. Each square metre needs 1 1/2 kg of fertiliser.\n(a) What is the area of the bed?\nAnswer: 9 7/9\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "prompt": "Imagine a garden bed is 3 2/3 metres long and 2 2/3 metres wide. Each square metre needs 1 1/2 kg of fertiliser.\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "group": "FRAC-7.06/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 3 2/3 metres long and 2 2/3 metres wide. Each square metre needs 1 1/2 kg of fertiliser.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the bed?",
+            "answer": "9 7/9"
+          }
+        ],
         "context": "garden-323-223",
         "answer": "14 2/3",
         "accepted": [
@@ -6803,6 +6991,10 @@
       {
         "id": "FRAC-7.06/f16-01.1",
         "prompt": "Imagine each bag of maize flour has a mass of 2 1/4 kg.\n(a) What is the mass of 4 bags? Type the answer in kg.",
+        "group": "FRAC-7.06/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 1/4 kg.",
         "context": "flour-214-4-212",
         "answer": "9",
         "accepted": [
@@ -6846,7 +7038,17 @@
       },
       {
         "id": "FRAC-7.06/f16-01.2",
-        "prompt": "Imagine each bag of maize flour has a mass of 2 1/4 kg.\n(a) What is the mass of 4 bags?\nAnswer: 9\n(b) A shop instead buys 2 1/2 times the mass of those 4 bags. What mass is that? Type the answer in kg.",
+        "prompt": "Imagine each bag of maize flour has a mass of 2 1/4 kg.\n(b) A shop instead buys 2 1/2 times the mass of those 4 bags. What mass is that? Type the answer in kg.",
+        "group": "FRAC-7.06/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 1/4 kg.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the mass of 4 bags?",
+            "answer": "9"
+          }
+        ],
         "context": "flour-214-4-212",
         "answer": "22 1/2",
         "accepted": [
@@ -6903,6 +7105,10 @@
       {
         "id": "FRAC-7.06/f17-01.1",
         "prompt": "Imagine a garden bed is 3 1/3 metres long and 1 1/2 metres wide. Each square metre needs 1 3/4 kg of fertiliser.\n(a) What is the area of the bed? Type the answer in square metres.",
+        "group": "FRAC-7.06/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 3 1/3 metres long and 1 1/2 metres wide. Each square metre needs 1 3/4 kg of fertiliser.",
         "context": "garden-313-112",
         "answer": "5",
         "accepted": [
@@ -6959,7 +7165,17 @@
       },
       {
         "id": "FRAC-7.06/f17-01.2",
-        "prompt": "Imagine a garden bed is 3 1/3 metres long and 1 1/2 metres wide. Each square metre needs 1 3/4 kg of fertiliser.\n(a) What is the area of the bed?\nAnswer: 5\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "prompt": "Imagine a garden bed is 3 1/3 metres long and 1 1/2 metres wide. Each square metre needs 1 3/4 kg of fertiliser.\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "group": "FRAC-7.06/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 3 1/3 metres long and 1 1/2 metres wide. Each square metre needs 1 3/4 kg of fertiliser.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the bed?",
+            "answer": "5"
+          }
+        ],
         "context": "garden-313-112",
         "answer": "8 3/4",
         "accepted": [
@@ -7017,7 +7233,17 @@
       },
       {
         "id": "FRAC-7.06/f18-01.2",
-        "prompt": "Imagine a garden bed is 2 1/2 metres long and 1 2/3 metres wide. Each square metre needs 1 3/4 kg of fertiliser.\n(a) What is the area of the bed?\nAnswer: 4 1/6\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "prompt": "Imagine a garden bed is 2 1/2 metres long and 1 2/3 metres wide. Each square metre needs 1 3/4 kg of fertiliser.\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "group": "FRAC-7.06/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 2 1/2 metres long and 1 2/3 metres wide. Each square metre needs 1 3/4 kg of fertiliser.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the bed?",
+            "answer": "4 1/6"
+          }
+        ],
         "context": "garden-212-123",
         "answer": "7 7/24",
         "accepted": [
@@ -7076,6 +7302,10 @@
       {
         "id": "FRAC-7.06/f19-01.1",
         "prompt": "Imagine a wall is 2 1/2 metres high and 1 1/2 metres wide. Each square metre needs 1/4 litre of paint.\n(a) What is the area of the wall? Type the answer in square metres.",
+        "group": "FRAC-7.06/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a wall is 2 1/2 metres high and 1 1/2 metres wide. Each square metre needs 1/4 litre of paint.",
         "context": "wall-212-112",
         "answer": "3 3/4",
         "accepted": [
@@ -7131,7 +7361,17 @@
       },
       {
         "id": "FRAC-7.06/f19-01.2",
-        "prompt": "Imagine a wall is 2 1/2 metres high and 1 1/2 metres wide. Each square metre needs 1/4 litre of paint.\n(a) What is the area of the wall?\nAnswer: 3 3/4\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "prompt": "Imagine a wall is 2 1/2 metres high and 1 1/2 metres wide. Each square metre needs 1/4 litre of paint.\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "group": "FRAC-7.06/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a wall is 2 1/2 metres high and 1 1/2 metres wide. Each square metre needs 1/4 litre of paint.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the wall?",
+            "answer": "3 3/4"
+          }
+        ],
         "context": "wall-212-112",
         "answer": "15/16",
         "accepted": [
@@ -7190,6 +7430,10 @@
       {
         "id": "FRAC-7.06/f20-01.1",
         "prompt": "Imagine a wall is 2 1/2 metres high and 2 1/3 metres wide. Each square metre needs 1/3 litre of paint.\n(a) What is the area of the wall? Type the answer in square metres.",
+        "group": "FRAC-7.06/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a wall is 2 1/2 metres high and 2 1/3 metres wide. Each square metre needs 1/3 litre of paint.",
         "context": "wall-212-213",
         "answer": "5 5/6",
         "accepted": [
@@ -7243,7 +7487,17 @@
       },
       {
         "id": "FRAC-7.06/f20-01.2",
-        "prompt": "Imagine a wall is 2 1/2 metres high and 2 1/3 metres wide. Each square metre needs 1/3 litre of paint.\n(a) What is the area of the wall?\nAnswer: 5 5/6\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "prompt": "Imagine a wall is 2 1/2 metres high and 2 1/3 metres wide. Each square metre needs 1/3 litre of paint.\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "group": "FRAC-7.06/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a wall is 2 1/2 metres high and 2 1/3 metres wide. Each square metre needs 1/3 litre of paint.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the wall?",
+            "answer": "5 5/6"
+          }
+        ],
         "context": "wall-212-213",
         "answer": "1 17/18",
         "accepted": [
@@ -7301,6 +7555,10 @@
       {
         "id": "FRAC-7.06/f21-01.1",
         "prompt": "Imagine a garden bed is 2 1/2 metres long and 2 1/2 metres wide. Each square metre needs 1 1/2 kg of fertiliser.\n(a) What is the area of the bed? Type the answer in square metres.",
+        "group": "FRAC-7.06/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 2 1/2 metres long and 2 1/2 metres wide. Each square metre needs 1 1/2 kg of fertiliser.",
         "context": "garden-212-212",
         "answer": "6 1/4",
         "accepted": [
@@ -7357,7 +7615,17 @@
       },
       {
         "id": "FRAC-7.06/f21-01.2",
-        "prompt": "Imagine a garden bed is 2 1/2 metres long and 2 1/2 metres wide. Each square metre needs 1 1/2 kg of fertiliser.\n(a) What is the area of the bed?\nAnswer: 6 1/4\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "prompt": "Imagine a garden bed is 2 1/2 metres long and 2 1/2 metres wide. Each square metre needs 1 1/2 kg of fertiliser.\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "group": "FRAC-7.06/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 2 1/2 metres long and 2 1/2 metres wide. Each square metre needs 1 1/2 kg of fertiliser.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the bed?",
+            "answer": "6 1/4"
+          }
+        ],
         "context": "garden-212-212",
         "answer": "9 3/8",
         "accepted": [
@@ -7418,6 +7686,10 @@
       {
         "id": "FRAC-7.06/f22-01.1",
         "prompt": "Imagine a garden bed is 3 3/4 metres long and 1 1/4 metres wide. Each square metre needs 1 1/2 kg of fertiliser.\n(a) What is the area of the bed? Type the answer in square metres.",
+        "group": "FRAC-7.06/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 3 3/4 metres long and 1 1/4 metres wide. Each square metre needs 1 1/2 kg of fertiliser.",
         "context": "garden-334-114",
         "answer": "4 11/16",
         "accepted": [
@@ -7474,7 +7746,17 @@
       },
       {
         "id": "FRAC-7.06/f22-01.2",
-        "prompt": "Imagine a garden bed is 3 3/4 metres long and 1 1/4 metres wide. Each square metre needs 1 1/2 kg of fertiliser.\n(a) What is the area of the bed?\nAnswer: 4 11/16\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "prompt": "Imagine a garden bed is 3 3/4 metres long and 1 1/4 metres wide. Each square metre needs 1 1/2 kg of fertiliser.\n(b) How much fertiliser is needed for the whole bed? Type the answer in kg.",
+        "group": "FRAC-7.06/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 3 3/4 metres long and 1 1/4 metres wide. Each square metre needs 1 1/2 kg of fertiliser.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the bed?",
+            "answer": "4 11/16"
+          }
+        ],
         "context": "garden-334-114",
         "answer": "7 1/32",
         "accepted": [
@@ -7535,6 +7817,10 @@
       {
         "id": "FRAC-7.06/f23-01.1",
         "prompt": "Imagine a farmer has 2 1/2 acres of land and plants 2/3 of it with beans.\n(a) How many acres are planted with beans? Type the answer in acres.",
+        "group": "FRAC-7.06/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer has 2 1/2 acres of land and plants 2/3 of it with beans.",
         "context": "bean-212-23-23",
         "answer": "1 2/3",
         "accepted": [
@@ -7585,7 +7871,17 @@
       },
       {
         "id": "FRAC-7.06/f23-01.2",
-        "prompt": "Imagine a farmer has 2 1/2 acres of land and plants 2/3 of it with beans.\n(a) How many acres are planted with beans?\nAnswer: 1 2/3\n(b) The farmer also plants 2/3 of the bean land with maize. How many acres is that? Type the answer in acres.",
+        "prompt": "Imagine a farmer has 2 1/2 acres of land and plants 2/3 of it with beans.\n(b) The farmer also plants 2/3 of the bean land with maize. How many acres is that? Type the answer in acres.",
+        "group": "FRAC-7.06/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer has 2 1/2 acres of land and plants 2/3 of it with beans.",
+        "earlier": [
+          {
+            "prompt": "(a) How many acres are planted with beans?",
+            "answer": "1 2/3"
+          }
+        ],
         "context": "bean-212-23-23",
         "answer": "1 1/9",
         "accepted": [
@@ -7642,6 +7938,10 @@
       {
         "id": "FRAC-7.06/f25-01.1",
         "prompt": "Imagine a wall is 2 1/2 metres high and 1 1/2 metres wide. Each square metre needs 2/3 litre of paint.\n(a) What is the area of the wall? Type the answer in square metres.",
+        "group": "FRAC-7.06/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a wall is 2 1/2 metres high and 1 1/2 metres wide. Each square metre needs 2/3 litre of paint.",
         "context": "wall-212-112",
         "answer": "3 3/4",
         "accepted": [
@@ -7697,7 +7997,17 @@
       },
       {
         "id": "FRAC-7.06/f25-01.2",
-        "prompt": "Imagine a wall is 2 1/2 metres high and 1 1/2 metres wide. Each square metre needs 2/3 litre of paint.\n(a) What is the area of the wall?\nAnswer: 3 3/4\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "prompt": "Imagine a wall is 2 1/2 metres high and 1 1/2 metres wide. Each square metre needs 2/3 litre of paint.\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "group": "FRAC-7.06/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a wall is 2 1/2 metres high and 1 1/2 metres wide. Each square metre needs 2/3 litre of paint.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the wall?",
+            "answer": "3 3/4"
+          }
+        ],
         "context": "wall-212-112",
         "answer": "2 1/2",
         "accepted": [
@@ -7756,7 +8066,17 @@
       },
       {
         "id": "FRAC-7.06/f26-01.2",
-        "prompt": "Imagine each bag of maize flour has a mass of 3 1/4 kg.\n(a) What is the mass of 2 bags?\nAnswer: 6 1/2\n(b) A shop instead buys 1 3/4 times the mass of those 2 bags. What mass is that? Type the answer in kg.",
+        "prompt": "Imagine each bag of maize flour has a mass of 3 1/4 kg.\n(b) A shop instead buys 1 3/4 times the mass of those 2 bags. What mass is that? Type the answer in kg.",
+        "group": "FRAC-7.06/f26-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 3 1/4 kg.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the mass of 2 bags?",
+            "answer": "6 1/2"
+          }
+        ],
         "context": "flour-314-2-134",
         "answer": "11 3/8",
         "accepted": [
@@ -7815,6 +8135,10 @@
       {
         "id": "FRAC-7.06/f27-01.1",
         "prompt": "Imagine each bag of maize flour has a mass of 2 2/3 kg.\n(a) What is the mass of 3 bags? Type the answer in kg.",
+        "group": "FRAC-7.06/f27-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 2/3 kg.",
         "context": "flour-223-3-223",
         "answer": "8",
         "accepted": [
@@ -7858,7 +8182,17 @@
       },
       {
         "id": "FRAC-7.06/f27-01.2",
-        "prompt": "Imagine each bag of maize flour has a mass of 2 2/3 kg.\n(a) What is the mass of 3 bags?\nAnswer: 8\n(b) A shop instead buys 2 2/3 times the mass of those 3 bags. What mass is that? Type the answer in kg.",
+        "prompt": "Imagine each bag of maize flour has a mass of 2 2/3 kg.\n(b) A shop instead buys 2 2/3 times the mass of those 3 bags. What mass is that? Type the answer in kg.",
+        "group": "FRAC-7.06/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 2/3 kg.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the mass of 3 bags?",
+            "answer": "8"
+          }
+        ],
         "context": "flour-223-3-223",
         "answer": "21 1/3",
         "accepted": [
@@ -7913,6 +8247,10 @@
       {
         "id": "FRAC-7.06/f28-01.1",
         "prompt": "Imagine a wall is 1 2/3 metres high and 1 1/2 metres wide. Each square metre needs 3/4 litre of paint.\n(a) What is the area of the wall? Type the answer in square metres.",
+        "group": "FRAC-7.06/f28-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a wall is 1 2/3 metres high and 1 1/2 metres wide. Each square metre needs 3/4 litre of paint.",
         "context": "wall-123-112",
         "answer": "2 1/2",
         "accepted": [
@@ -7968,7 +8306,17 @@
       },
       {
         "id": "FRAC-7.06/f28-01.2",
-        "prompt": "Imagine a wall is 1 2/3 metres high and 1 1/2 metres wide. Each square metre needs 3/4 litre of paint.\n(a) What is the area of the wall?\nAnswer: 2 1/2\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "prompt": "Imagine a wall is 1 2/3 metres high and 1 1/2 metres wide. Each square metre needs 3/4 litre of paint.\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "group": "FRAC-7.06/f28-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a wall is 1 2/3 metres high and 1 1/2 metres wide. Each square metre needs 3/4 litre of paint.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the wall?",
+            "answer": "2 1/2"
+          }
+        ],
         "context": "wall-123-112",
         "answer": "1 7/8",
         "accepted": [
@@ -8028,6 +8376,10 @@
       {
         "id": "FRAC-7.06/f29-01.1",
         "prompt": "Imagine a wall is 2 1/2 metres high and 1 1/4 metres wide. Each square metre needs 2/3 litre of paint.\n(a) What is the area of the wall? Type the answer in square metres.",
+        "group": "FRAC-7.06/f29-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a wall is 2 1/2 metres high and 1 1/4 metres wide. Each square metre needs 2/3 litre of paint.",
         "context": "wall-212-114",
         "answer": "3 1/8",
         "accepted": [
@@ -8083,7 +8435,17 @@
       },
       {
         "id": "FRAC-7.06/f29-01.2",
-        "prompt": "Imagine a wall is 2 1/2 metres high and 1 1/4 metres wide. Each square metre needs 2/3 litre of paint.\n(a) What is the area of the wall?\nAnswer: 3 1/8\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "prompt": "Imagine a wall is 2 1/2 metres high and 1 1/4 metres wide. Each square metre needs 2/3 litre of paint.\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "group": "FRAC-7.06/f29-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a wall is 2 1/2 metres high and 1 1/4 metres wide. Each square metre needs 2/3 litre of paint.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the wall?",
+            "answer": "3 1/8"
+          }
+        ],
         "context": "wall-212-114",
         "answer": "2 1/12",
         "accepted": [
@@ -8141,6 +8503,10 @@
       {
         "id": "FRAC-7.06/f30-01.1",
         "prompt": "Imagine each bag of maize flour has a mass of 2 1/2 kg.\n(a) What is the mass of 3 bags? Type the answer in kg.",
+        "group": "FRAC-7.06/f30-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 1/2 kg.",
         "context": "flour-212-3-234",
         "answer": "7 1/2",
         "accepted": [
@@ -8185,6 +8551,10 @@
       {
         "id": "FRAC-7.06/f31-01.1",
         "prompt": "Imagine each bag of maize flour has a mass of 1 1/3 kg.\n(a) What is the mass of 3 bags? Type the answer in kg.",
+        "group": "FRAC-7.06/f31-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 1 1/3 kg.",
         "context": "flour-113-3-223",
         "answer": "4",
         "accepted": [
@@ -8228,7 +8598,17 @@
       },
       {
         "id": "FRAC-7.06/f31-01.2",
-        "prompt": "Imagine each bag of maize flour has a mass of 1 1/3 kg.\n(a) What is the mass of 3 bags?\nAnswer: 4\n(b) A shop instead buys 2 2/3 times the mass of those 3 bags. What mass is that? Type the answer in kg.",
+        "prompt": "Imagine each bag of maize flour has a mass of 1 1/3 kg.\n(b) A shop instead buys 2 2/3 times the mass of those 3 bags. What mass is that? Type the answer in kg.",
+        "group": "FRAC-7.06/f31-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 1 1/3 kg.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the mass of 3 bags?",
+            "answer": "4"
+          }
+        ],
         "context": "flour-113-3-223",
         "answer": "10 2/3",
         "accepted": [
@@ -8282,7 +8662,17 @@
       },
       {
         "id": "FRAC-7.06/f32-01.2",
-        "prompt": "Imagine each bag of maize flour has a mass of 3 1/4 kg.\n(a) What is the mass of 2 bags?\nAnswer: 6 1/2\n(b) A shop instead buys 1 1/3 times the mass of those 2 bags. What mass is that? Type the answer in kg.",
+        "prompt": "Imagine each bag of maize flour has a mass of 3 1/4 kg.\n(b) A shop instead buys 1 1/3 times the mass of those 2 bags. What mass is that? Type the answer in kg.",
+        "group": "FRAC-7.06/f32-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 3 1/4 kg.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the mass of 2 bags?",
+            "answer": "6 1/2"
+          }
+        ],
         "context": "flour-314-2-113",
         "answer": "8 2/3",
         "accepted": [
@@ -8338,7 +8728,17 @@
       },
       {
         "id": "FRAC-7.06/f34-01.2",
-        "prompt": "Imagine a farmer has 1 3/4 acres of land and plants 2/3 of it with beans.\n(a) How many acres are planted with beans?\nAnswer: 1 1/6\n(b) The farmer also plants 2/3 of the bean land with maize. How many acres is that? Type the answer in acres.",
+        "prompt": "Imagine a farmer has 1 3/4 acres of land and plants 2/3 of it with beans.\n(b) The farmer also plants 2/3 of the bean land with maize. How many acres is that? Type the answer in acres.",
+        "group": "FRAC-7.06/f34-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer has 1 3/4 acres of land and plants 2/3 of it with beans.",
+        "earlier": [
+          {
+            "prompt": "(a) How many acres are planted with beans?",
+            "answer": "1 1/6"
+          }
+        ],
         "context": "bean-134-23-23",
         "answer": "7/9",
         "accepted": [
@@ -8394,6 +8794,10 @@
       {
         "id": "FRAC-7.06/f35-01.1",
         "prompt": "Imagine each bag of maize flour has a mass of 2 1/2 kg.\n(a) What is the mass of 4 bags? Type the answer in kg.",
+        "group": "FRAC-7.06/f35-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 1/2 kg.",
         "context": "flour-212-4-212",
         "answer": "10",
         "accepted": [
@@ -8437,7 +8841,17 @@
       },
       {
         "id": "FRAC-7.06/f35-01.2",
-        "prompt": "Imagine each bag of maize flour has a mass of 2 1/2 kg.\n(a) What is the mass of 4 bags?\nAnswer: 10\n(b) A shop instead buys 2 1/2 times the mass of those 4 bags. What mass is that? Type the answer in kg.",
+        "prompt": "Imagine each bag of maize flour has a mass of 2 1/2 kg.\n(b) A shop instead buys 2 1/2 times the mass of those 4 bags. What mass is that? Type the answer in kg.",
+        "group": "FRAC-7.06/f35-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 1/2 kg.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the mass of 4 bags?",
+            "answer": "10"
+          }
+        ],
         "context": "flour-212-4-212",
         "answer": "25",
         "accepted": [
@@ -8494,6 +8908,10 @@
       {
         "id": "FRAC-7.06/f37-01.1",
         "prompt": "Imagine a wall is 2 2/3 metres high and 2 1/2 metres wide. Each square metre needs 3/4 litre of paint.\n(a) What is the area of the wall? Type the answer in square metres.",
+        "group": "FRAC-7.06/f37-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a wall is 2 2/3 metres high and 2 1/2 metres wide. Each square metre needs 3/4 litre of paint.",
         "context": "wall-223-212",
         "answer": "6 2/3",
         "accepted": [
@@ -8547,7 +8965,17 @@
       },
       {
         "id": "FRAC-7.06/f37-01.2",
-        "prompt": "Imagine a wall is 2 2/3 metres high and 2 1/2 metres wide. Each square metre needs 3/4 litre of paint.\n(a) What is the area of the wall?\nAnswer: 6 2/3\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "prompt": "Imagine a wall is 2 2/3 metres high and 2 1/2 metres wide. Each square metre needs 3/4 litre of paint.\n(b) How many litres of paint are needed for the wall? Type the answer in litres.",
+        "group": "FRAC-7.06/f37-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a wall is 2 2/3 metres high and 2 1/2 metres wide. Each square metre needs 3/4 litre of paint.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the area of the wall?",
+            "answer": "6 2/3"
+          }
+        ],
         "context": "wall-223-212",
         "answer": "5",
         "accepted": [
@@ -8607,6 +9035,10 @@
       {
         "id": "FRAC-7.06/f38-01.1",
         "prompt": "Imagine a farmer has 3 1/4 acres of land and plants 3/4 of it with beans.\n(a) How many acres are planted with beans? Type the answer in acres.",
+        "group": "FRAC-7.06/f38-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer has 3 1/4 acres of land and plants 3/4 of it with beans.",
         "context": "bean-314-34-34",
         "answer": "2 7/16",
         "accepted": [
@@ -8649,6 +9081,461 @@
           },
           {
             "value": "9 3/4",
+            "mistakeId": "FRAC-7.06/m4",
+            "failingStep": "FRAC-7.06/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "FRAC-7.06/f3-01.1",
+        "prompt": "Imagine a farmer has 1 3/4 acres of land and plants 2/3 of it with beans.\n(a) How many acres are planted with beans? Type the answer in acres.",
+        "group": "FRAC-7.06/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer has 1 3/4 acres of land and plants 2/3 of it with beans.",
+        "context": "bean-134-23-34",
+        "answer": "1 1/6",
+        "accepted": [
+          "7/6",
+          "1 1/6"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.06/s1": "You changed 1 3/4 to 7/4 and 2/3 to 2/3.",
+          "FRAC-7.06/s2": "You multiplied the tops (7 × 2 = 14) and the bottoms (4 × 3 = 12).",
+          "FRAC-7.06/s3": "1 3/4 × 2/3 = 14/12. Cancel 2 to get 7/6.",
+          "FRAC-7.06/s4": "1 3/4 × 2/3 = 7/6 = 1 1/6, which is bigger than 2/3."
+        },
+        "templateId": "FRAC-7.06/t-exam-bean-word",
+        "numbers": [
+          "1",
+          "3",
+          "4",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-7.06/m1",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "FRAC-7.06"
+            ]
+          },
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.06/m2",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "3 1/2",
+            "mistakeId": "FRAC-7.06/m4",
+            "failingStep": "FRAC-7.06/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.06/f10-01.1",
+        "prompt": "Imagine each bag of maize flour has a mass of 2 1/4 kg.\n(a) What is the mass of 3 bags? Type the answer in kg.",
+        "group": "FRAC-7.06/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 1/4 kg.",
+        "context": "flour-214-3-223",
+        "answer": "6 3/4",
+        "accepted": [
+          "27/4",
+          "6 3/4",
+          "6.75",
+          "6.750"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.06/s1": "You changed 2 1/4 to 9/4 and 3 to 3/1.",
+          "FRAC-7.06/s2": "You multiplied the tops (9 × 3 = 27) and the bottoms (4 × 1 = 4).",
+          "FRAC-7.06/s3": "2 1/4 × 3 = 27/4. Nothing cancels, so it is already simplest.",
+          "FRAC-7.06/s4": "2 1/4 × 3 = 27/4 = 6 3/4, which is bigger than 3."
+        },
+        "templateId": "FRAC-7.06/t-exam-flour-word",
+        "numbers": [
+          "2",
+          "1",
+          "4",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "6",
+            "mistakeId": "FRAC-7.06/m1",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "FRAC-7.06"
+            ]
+          },
+          {
+            "value": "2 1/4",
+            "mistakeId": "FRAC-7.06/m2",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.06/f18-01.1",
+        "prompt": "Imagine a garden bed is 2 1/2 metres long and 1 2/3 metres wide. Each square metre needs 1 3/4 kg of fertiliser.\n(a) What is the area of the bed? Type the answer in square metres.",
+        "group": "FRAC-7.06/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a garden bed is 2 1/2 metres long and 1 2/3 metres wide. Each square metre needs 1 3/4 kg of fertiliser.",
+        "context": "garden-212-123",
+        "answer": "4 1/6",
+        "accepted": [
+          "25/6",
+          "4 1/6"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 1 2/3 to 5/3.",
+          "FRAC-7.06/s2": "You multiplied the tops (5 × 5 = 25) and the bottoms (2 × 3 = 6).",
+          "FRAC-7.06/s3": "2 1/2 × 1 2/3 = 25/6. Nothing cancels, so it is already simplest.",
+          "FRAC-7.06/s4": "2 1/2 × 1 2/3 = 25/6 = 4 1/6, which is bigger than 1 2/3."
+        },
+        "templateId": "FRAC-7.06/t-exam-garden-word",
+        "numbers": [
+          "2",
+          "1",
+          "2",
+          "1",
+          "2",
+          "3",
+          "1",
+          "3",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "2 1/3",
+            "mistakeId": "FRAC-7.06/m1",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "FRAC-7.06"
+            ]
+          },
+          {
+            "value": "1 1/2",
+            "mistakeId": "FRAC-7.06/m2",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1 2/3",
+            "mistakeId": "FRAC-7.06/m3",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "FRAC-7.06"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.06/f26-01.1",
+        "prompt": "Imagine each bag of maize flour has a mass of 3 1/4 kg.\n(a) What is the mass of 2 bags? Type the answer in kg.",
+        "group": "FRAC-7.06/f26-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 3 1/4 kg.",
+        "context": "flour-314-2-134",
+        "answer": "6 1/2",
+        "accepted": [
+          "13/2",
+          "6 1/2",
+          "6.5",
+          "6.50"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.06/s1": "You changed 3 1/4 to 13/4 and 2 to 2/1.",
+          "FRAC-7.06/s2": "You multiplied the tops (13 × 2 = 26) and the bottoms (4 × 1 = 4).",
+          "FRAC-7.06/s3": "3 1/4 × 2 = 26/4. Cancel 2 to get 13/2.",
+          "FRAC-7.06/s4": "3 1/4 × 2 = 13/2 = 6 1/2, which is bigger than 2."
+        },
+        "templateId": "FRAC-7.06/t-exam-flour-word",
+        "numbers": [
+          "3",
+          "1",
+          "4",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "6",
+            "mistakeId": "FRAC-7.06/m1",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "FRAC-7.06"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "FRAC-7.06/m2",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.06/f30-01.2",
+        "prompt": "Imagine each bag of maize flour has a mass of 2 1/2 kg.\n(b) A shop instead buys 2 3/4 times the mass of those 3 bags. What mass is that? Type the answer in kg.",
+        "group": "FRAC-7.06/f30-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 2 1/2 kg.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the mass of 3 bags?",
+            "answer": "7 1/2"
+          }
+        ],
+        "context": "flour-212-3-234",
+        "answer": "20 5/8",
+        "accepted": [
+          "165/8",
+          "20 5/8",
+          "20.625",
+          "20.6250"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.06/s1": "You changed 7 1/2 to 15/2 and 2 3/4 to 11/4.",
+          "FRAC-7.06/s2": "You multiplied the tops (15 × 11 = 165) and the bottoms (2 × 4 = 8).",
+          "FRAC-7.06/s3": "7 1/2 × 2 3/4 = 165/8. Nothing cancels, so it is already simplest.",
+          "FRAC-7.06/s4": "7 1/2 × 2 3/4 = 165/8 = 20 5/8, which is bigger than 2 3/4."
+        },
+        "templateId": "FRAC-7.06/t-exam-flour-word",
+        "numbers": [
+          "2",
+          "1",
+          "2",
+          "7",
+          "1",
+          "2",
+          "2",
+          "3",
+          "4",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "14 3/8",
+            "mistakeId": "FRAC-7.06/m1",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "FRAC-7.06"
+            ]
+          },
+          {
+            "value": "5",
+            "mistakeId": "FRAC-7.06/m2",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "5 5/8",
+            "mistakeId": "FRAC-7.06/m3",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "FRAC-7.06"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.06/f32-01.1",
+        "prompt": "Imagine each bag of maize flour has a mass of 3 1/4 kg.\n(a) What is the mass of 2 bags? Type the answer in kg.",
+        "group": "FRAC-7.06/f32-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine each bag of maize flour has a mass of 3 1/4 kg.",
+        "context": "flour-314-2-113",
+        "answer": "6 1/2",
+        "accepted": [
+          "13/2",
+          "6 1/2",
+          "6.5",
+          "6.50"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.06/s1": "You changed 3 1/4 to 13/4 and 2 to 2/1.",
+          "FRAC-7.06/s2": "You multiplied the tops (13 × 2 = 26) and the bottoms (4 × 1 = 4).",
+          "FRAC-7.06/s3": "3 1/4 × 2 = 26/4. Cancel 2 to get 13/2.",
+          "FRAC-7.06/s4": "3 1/4 × 2 = 13/2 = 6 1/2, which is bigger than 2."
+        },
+        "templateId": "FRAC-7.06/t-exam-flour-word",
+        "numbers": [
+          "3",
+          "1",
+          "4",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "6",
+            "mistakeId": "FRAC-7.06/m1",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "FRAC-7.06"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "FRAC-7.06/m2",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.06/f34-01.1",
+        "prompt": "Imagine a farmer has 1 3/4 acres of land and plants 2/3 of it with beans.\n(a) How many acres are planted with beans? Type the answer in acres.",
+        "group": "FRAC-7.06/f34-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a farmer has 1 3/4 acres of land and plants 2/3 of it with beans.",
+        "context": "bean-134-23-23",
+        "answer": "1 1/6",
+        "accepted": [
+          "7/6",
+          "1 1/6"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.06/s1": "You changed 1 3/4 to 7/4 and 2/3 to 2/3.",
+          "FRAC-7.06/s2": "You multiplied the tops (7 × 2 = 14) and the bottoms (4 × 3 = 12).",
+          "FRAC-7.06/s3": "1 3/4 × 2/3 = 14/12. Cancel 2 to get 7/6.",
+          "FRAC-7.06/s4": "1 3/4 × 2/3 = 7/6 = 1 1/6, which is bigger than 2/3."
+        },
+        "templateId": "FRAC-7.06/t-exam-bean-word",
+        "numbers": [
+          "1",
+          "3",
+          "4",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-7.06/m1",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "FRAC-7.06"
+            ]
+          },
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.06/m2",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "3 1/2",
+            "mistakeId": "FRAC-7.06/m4",
+            "failingStep": "FRAC-7.06/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.06/f38-01.2",
+        "prompt": "Imagine a farmer has 3 1/4 acres of land and plants 3/4 of it with beans.\n(b) The farmer also plants 3/4 of the bean land with maize. How many acres is that? Type the answer in acres.",
+        "group": "FRAC-7.06/f38-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a farmer has 3 1/4 acres of land and plants 3/4 of it with beans.",
+        "earlier": [
+          {
+            "prompt": "(a) How many acres are planted with beans?",
+            "answer": "2 7/16"
+          }
+        ],
+        "context": "bean-314-34-34",
+        "answer": "1 53/64",
+        "accepted": [
+          "117/64",
+          "1 53/64",
+          "1.828125",
+          "1.8281250"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.06/s1": "You changed 2 7/16 to 39/16 and 3/4 to 3/4.",
+          "FRAC-7.06/s2": "You multiplied the tops (39 × 3 = 117) and the bottoms (16 × 4 = 64).",
+          "FRAC-7.06/s3": "2 7/16 × 3/4 = 117/64. Nothing cancels, so it is already simplest.",
+          "FRAC-7.06/s4": "2 7/16 × 3/4 = 117/64 = 1 53/64, which is bigger than 3/4."
+        },
+        "templateId": "FRAC-7.06/t-exam-bean-word",
+        "numbers": [
+          "3",
+          "1",
+          "4",
+          "3",
+          "4",
+          "2",
+          "7",
+          "16",
+          "3",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "21/64",
+            "mistakeId": "FRAC-7.06/m1",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "FRAC-7.06"
+            ]
+          },
+          {
+            "value": "27/64",
+            "mistakeId": "FRAC-7.06/m2",
+            "failingStep": "FRAC-7.06/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "7 5/16",
             "mistakeId": "FRAC-7.06/m4",
             "failingStep": "FRAC-7.06/s2",
             "reveals": [

@@ -6550,6 +6550,10 @@
       {
         "id": "RATIO-9.02/f1-01.1",
         "prompt": "20 workers can harvest a farm in 18 days.\n(a) How many worker-days is the whole job? Type the number only.",
+        "group": "RATIO-9.02/f1-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "20 workers can harvest a farm in 18 days.",
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "360",
         "accepted": [
@@ -6589,7 +6593,17 @@
       },
       {
         "id": "RATIO-9.02/f1-01.2",
-        "prompt": "20 workers can harvest a farm in 18 days.\n(a) How many worker-days is the whole job?\nAnswer: 360\n(b) They work for 6 days. Then 4 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
+        "prompt": "20 workers can harvest a farm in 18 days.\n(b) They work for 6 days. Then 4 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
+        "group": "RATIO-9.02/f1-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "20 workers can harvest a farm in 18 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many worker-days is the whole job?",
+            "answer": "360"
+          }
+        ],
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "15",
         "accepted": [
@@ -6642,7 +6656,21 @@
       },
       {
         "id": "RATIO-9.02/f1-01.3",
-        "prompt": "20 workers can harvest a farm in 18 days.\n(a) How many worker-days is the whole job?\nAnswer: 360\n(b) They work for 6 days. Then 4 of the workers are sent to another farm. How many more days does the crew that is left need?\nAnswer: 15\n(c) The farmer now wants the whole job done in 15 days. How many workers must she hire from the start? Type the number only.",
+        "prompt": "20 workers can harvest a farm in 18 days.\n(c) The farmer now wants the whole job done in 15 days. How many workers must she hire from the start? Type the number only.",
+        "group": "RATIO-9.02/f1-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "20 workers can harvest a farm in 18 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many worker-days is the whole job?",
+            "answer": "360"
+          },
+          {
+            "prompt": "(b) They work for 6 days. Then 4 of the workers are sent to another farm. How many more days does the crew that is left need?",
+            "answer": "15"
+          }
+        ],
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "24",
         "accepted": [
@@ -6687,6 +6715,10 @@
       {
         "id": "RATIO-9.02/f2-01.1",
         "prompt": "9 workers can build 396 m of road in 11 days.\n(a) How many metres of road does one worker build in one day? Type the number only.",
+        "group": "RATIO-9.02/f2-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "9 workers can build 396 m of road in 11 days.",
         "context": "workers-building-a-village-access-road",
         "answer": "4",
         "accepted": [
@@ -6736,7 +6768,17 @@
       },
       {
         "id": "RATIO-9.02/f2-01.2",
-        "prompt": "9 workers can build 396 m of road in 11 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 4\n(b) After 6 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "prompt": "9 workers can build 396 m of road in 11 days.\n(b) After 6 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "group": "RATIO-9.02/f2-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "9 workers can build 396 m of road in 11 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many metres of road does one worker build in one day?",
+            "answer": "4"
+          }
+        ],
         "context": "workers-building-a-village-access-road",
         "answer": "9",
         "accepted": [
@@ -6790,7 +6832,21 @@
       },
       {
         "id": "RATIO-9.02/f2-01.3",
-        "prompt": "9 workers can build 396 m of road in 11 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 4\n(b) After 6 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?\nAnswer: 9\n(c) Suppose no one leaves and the chief wants the road finished in 9 days instead. How many workers would the gang need from the start? Type the number only.",
+        "prompt": "9 workers can build 396 m of road in 11 days.\n(c) Suppose no one leaves and the chief wants the road finished in 9 days instead. How many workers would the gang need from the start? Type the number only.",
+        "group": "RATIO-9.02/f2-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "9 workers can build 396 m of road in 11 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many metres of road does one worker build in one day?",
+            "answer": "4"
+          },
+          {
+            "prompt": "(b) After 6 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?",
+            "answer": "9"
+          }
+        ],
         "context": "workers-building-a-village-access-road",
         "answer": "11",
         "accepted": [
@@ -6837,6 +6893,10 @@
       {
         "id": "RATIO-9.02/f3-01.1",
         "prompt": "12 workers can harvest a farm in 15 days.\n(a) How many worker-days is the whole job? Type the number only.",
+        "group": "RATIO-9.02/f3-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "12 workers can harvest a farm in 15 days.",
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "180",
         "accepted": [
@@ -6876,7 +6936,17 @@
       },
       {
         "id": "RATIO-9.02/f3-01.2",
-        "prompt": "12 workers can harvest a farm in 15 days.\n(a) How many worker-days is the whole job?\nAnswer: 180\n(b) They work for 3 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
+        "prompt": "12 workers can harvest a farm in 15 days.\n(b) They work for 3 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
+        "group": "RATIO-9.02/f3-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "12 workers can harvest a farm in 15 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many worker-days is the whole job?",
+            "answer": "180"
+          }
+        ],
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "16",
         "accepted": [
@@ -6929,7 +6999,21 @@
       },
       {
         "id": "RATIO-9.02/f3-01.3",
-        "prompt": "12 workers can harvest a farm in 15 days.\n(a) How many worker-days is the whole job?\nAnswer: 180\n(b) They work for 3 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need?\nAnswer: 16\n(c) The farmer now wants the whole job done in 12 days. How many workers must she hire from the start? Type the number only.",
+        "prompt": "12 workers can harvest a farm in 15 days.\n(c) The farmer now wants the whole job done in 12 days. How many workers must she hire from the start? Type the number only.",
+        "group": "RATIO-9.02/f3-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "12 workers can harvest a farm in 15 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many worker-days is the whole job?",
+            "answer": "180"
+          },
+          {
+            "prompt": "(b) They work for 3 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need?",
+            "answer": "16"
+          }
+        ],
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "15",
         "accepted": [
@@ -6974,6 +7058,10 @@
       {
         "id": "RATIO-9.02/f4-01.1",
         "prompt": "In a trial, 3 drones plant 525 seedlings on a hillside in 5 days.\n(a) How many seedlings does one drone plant in one day? Type the number only.",
+        "group": "RATIO-9.02/f4-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "In a trial, 3 drones plant 525 seedlings on a hillside in 5 days.",
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "35",
         "accepted": [
@@ -7023,7 +7111,17 @@
       },
       {
         "id": "RATIO-9.02/f4-01.2",
-        "prompt": "In a trial, 3 drones plant 525 seedlings on a hillside in 5 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 35\n(b) How many days would 4 drones need to plant 840 seedlings, each working at the same rate? Type the number only.",
+        "prompt": "In a trial, 3 drones plant 525 seedlings on a hillside in 5 days.\n(b) How many days would 4 drones need to plant 840 seedlings, each working at the same rate? Type the number only.",
+        "group": "RATIO-9.02/f4-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "In a trial, 3 drones plant 525 seedlings on a hillside in 5 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings does one drone plant in one day?",
+            "answer": "35"
+          }
+        ],
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "6",
         "accepted": [
@@ -7077,7 +7175,21 @@
       },
       {
         "id": "RATIO-9.02/f4-01.3",
-        "prompt": "In a trial, 3 drones plant 525 seedlings on a hillside in 5 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 35\n(b) How many days would 4 drones need to plant 840 seedlings, each working at the same rate?\nAnswer: 6\n(c) The whole hillside needs 525 seedlings in 3 days. How many drones would be needed? Type the number only.",
+        "prompt": "In a trial, 3 drones plant 525 seedlings on a hillside in 5 days.\n(c) The whole hillside needs 525 seedlings in 3 days. How many drones would be needed? Type the number only.",
+        "group": "RATIO-9.02/f4-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "In a trial, 3 drones plant 525 seedlings on a hillside in 5 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings does one drone plant in one day?",
+            "answer": "35"
+          },
+          {
+            "prompt": "(b) How many days would 4 drones need to plant 840 seedlings, each working at the same rate?",
+            "answer": "6"
+          }
+        ],
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "5",
         "accepted": [
@@ -7125,6 +7237,10 @@
       {
         "id": "RATIO-9.02/f5-01.1",
         "prompt": "6 carpenters make 324 desks in 6 days.\n(a) How many desks does one carpenter make in one day? Type the number only.",
+        "group": "RATIO-9.02/f5-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "6 carpenters make 324 desks in 6 days.",
         "context": "carpenters-making-school-desks",
         "answer": "9",
         "accepted": [
@@ -7174,7 +7290,17 @@
       },
       {
         "id": "RATIO-9.02/f5-01.2",
-        "prompt": "6 carpenters make 324 desks in 6 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 9\n(b) How many days do 7 carpenters need to make 378 desks, each working at the same rate? Type the number only.",
+        "prompt": "6 carpenters make 324 desks in 6 days.\n(b) How many days do 7 carpenters need to make 378 desks, each working at the same rate? Type the number only.",
+        "group": "RATIO-9.02/f5-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "6 carpenters make 324 desks in 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many desks does one carpenter make in one day?",
+            "answer": "9"
+          }
+        ],
         "context": "carpenters-making-school-desks",
         "answer": "6",
         "accepted": [
@@ -7228,7 +7354,21 @@
       },
       {
         "id": "RATIO-9.02/f5-01.3",
-        "prompt": "6 carpenters make 324 desks in 6 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 9\n(b) How many days do 7 carpenters need to make 378 desks, each working at the same rate?\nAnswer: 6\n(c) The school needs all 324 desks in 9 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "prompt": "6 carpenters make 324 desks in 6 days.\n(c) The school needs all 324 desks in 9 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "group": "RATIO-9.02/f5-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "6 carpenters make 324 desks in 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many desks does one carpenter make in one day?",
+            "answer": "9"
+          },
+          {
+            "prompt": "(b) How many days do 7 carpenters need to make 378 desks, each working at the same rate?",
+            "answer": "6"
+          }
+        ],
         "context": "carpenters-making-school-desks",
         "answer": "4",
         "accepted": [
@@ -7276,6 +7416,10 @@
       {
         "id": "RATIO-9.02/f6-01.1",
         "prompt": "8 carpenters make 512 desks in 8 days.\n(a) How many desks does one carpenter make in one day? Type the number only.",
+        "group": "RATIO-9.02/f6-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "8 carpenters make 512 desks in 8 days.",
         "context": "carpenters-making-school-desks",
         "answer": "8",
         "accepted": [
@@ -7317,7 +7461,17 @@
       },
       {
         "id": "RATIO-9.02/f6-01.2",
-        "prompt": "8 carpenters make 512 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 8\n(b) How many days do 5 carpenters need to make 160 desks, each working at the same rate? Type the number only.",
+        "prompt": "8 carpenters make 512 desks in 8 days.\n(b) How many days do 5 carpenters need to make 160 desks, each working at the same rate? Type the number only.",
+        "group": "RATIO-9.02/f6-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "8 carpenters make 512 desks in 8 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many desks does one carpenter make in one day?",
+            "answer": "8"
+          }
+        ],
         "context": "carpenters-making-school-desks",
         "answer": "4",
         "accepted": [
@@ -7371,7 +7525,21 @@
       },
       {
         "id": "RATIO-9.02/f6-01.3",
-        "prompt": "8 carpenters make 512 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 8\n(b) How many days do 5 carpenters need to make 160 desks, each working at the same rate?\nAnswer: 4\n(c) The school needs all 512 desks in 2 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "prompt": "8 carpenters make 512 desks in 8 days.\n(c) The school needs all 512 desks in 2 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "group": "RATIO-9.02/f6-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "8 carpenters make 512 desks in 8 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many desks does one carpenter make in one day?",
+            "answer": "8"
+          },
+          {
+            "prompt": "(b) How many days do 5 carpenters need to make 160 desks, each working at the same rate?",
+            "answer": "4"
+          }
+        ],
         "context": "carpenters-making-school-desks",
         "answer": "32",
         "accepted": [
@@ -7419,6 +7587,10 @@
       {
         "id": "RATIO-9.02/f7-01.1",
         "prompt": "In a trial, 4 drones plant 580 seedlings on a hillside in 5 days.\n(a) How many seedlings does one drone plant in one day? Type the number only.",
+        "group": "RATIO-9.02/f7-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "In a trial, 4 drones plant 580 seedlings on a hillside in 5 days.",
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "29",
         "accepted": [
@@ -7468,7 +7640,17 @@
       },
       {
         "id": "RATIO-9.02/f7-01.2",
-        "prompt": "In a trial, 4 drones plant 580 seedlings on a hillside in 5 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 29\n(b) How many days would 6 drones need to plant 1044 seedlings, each working at the same rate? Type the number only.",
+        "prompt": "In a trial, 4 drones plant 580 seedlings on a hillside in 5 days.\n(b) How many days would 6 drones need to plant 1044 seedlings, each working at the same rate? Type the number only.",
+        "group": "RATIO-9.02/f7-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "In a trial, 4 drones plant 580 seedlings on a hillside in 5 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings does one drone plant in one day?",
+            "answer": "29"
+          }
+        ],
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "6",
         "accepted": [
@@ -7522,7 +7704,21 @@
       },
       {
         "id": "RATIO-9.02/f7-01.3",
-        "prompt": "In a trial, 4 drones plant 580 seedlings on a hillside in 5 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 29\n(b) How many days would 6 drones need to plant 1044 seedlings, each working at the same rate?\nAnswer: 6\n(c) The whole hillside needs 580 seedlings in 4 days. How many drones would be needed? Type the number only.",
+        "prompt": "In a trial, 4 drones plant 580 seedlings on a hillside in 5 days.\n(c) The whole hillside needs 580 seedlings in 4 days. How many drones would be needed? Type the number only.",
+        "group": "RATIO-9.02/f7-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "In a trial, 4 drones plant 580 seedlings on a hillside in 5 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings does one drone plant in one day?",
+            "answer": "29"
+          },
+          {
+            "prompt": "(b) How many days would 6 drones need to plant 1044 seedlings, each working at the same rate?",
+            "answer": "6"
+          }
+        ],
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "5",
         "accepted": [
@@ -7570,6 +7766,10 @@
       {
         "id": "RATIO-9.02/f8-01.1",
         "prompt": "8 workers can build 576 m of road in 18 days.\n(a) How many metres of road does one worker build in one day? Type the number only.",
+        "group": "RATIO-9.02/f8-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "8 workers can build 576 m of road in 18 days.",
         "context": "workers-building-a-village-access-road",
         "answer": "4",
         "accepted": [
@@ -7619,7 +7819,17 @@
       },
       {
         "id": "RATIO-9.02/f8-01.2",
-        "prompt": "8 workers can build 576 m of road in 18 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 4\n(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "prompt": "8 workers can build 576 m of road in 18 days.\n(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "group": "RATIO-9.02/f8-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "8 workers can build 576 m of road in 18 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many metres of road does one worker build in one day?",
+            "answer": "4"
+          }
+        ],
         "context": "workers-building-a-village-access-road",
         "answer": "48",
         "accepted": [
@@ -7673,7 +7883,21 @@
       },
       {
         "id": "RATIO-9.02/f8-01.3",
-        "prompt": "8 workers can build 576 m of road in 18 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 4\n(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?\nAnswer: 48\n(c) Suppose no one leaves and the chief wants the road finished in 16 days instead. How many workers would the gang need from the start? Type the number only.",
+        "prompt": "8 workers can build 576 m of road in 18 days.\n(c) Suppose no one leaves and the chief wants the road finished in 16 days instead. How many workers would the gang need from the start? Type the number only.",
+        "group": "RATIO-9.02/f8-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "8 workers can build 576 m of road in 18 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many metres of road does one worker build in one day?",
+            "answer": "4"
+          },
+          {
+            "prompt": "(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?",
+            "answer": "48"
+          }
+        ],
         "context": "workers-building-a-village-access-road",
         "answer": "9",
         "accepted": [
@@ -7720,6 +7944,10 @@
       {
         "id": "RATIO-9.02/f9-01.1",
         "prompt": "In a trial, 3 drones plant 546 seedlings on a hillside in 7 days.\n(a) How many seedlings does one drone plant in one day? Type the number only.",
+        "group": "RATIO-9.02/f9-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "In a trial, 3 drones plant 546 seedlings on a hillside in 7 days.",
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "26",
         "accepted": [
@@ -7769,7 +7997,17 @@
       },
       {
         "id": "RATIO-9.02/f9-01.2",
-        "prompt": "In a trial, 3 drones plant 546 seedlings on a hillside in 7 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 26\n(b) How many days would 5 drones need to plant 1040 seedlings, each working at the same rate? Type the number only.",
+        "prompt": "In a trial, 3 drones plant 546 seedlings on a hillside in 7 days.\n(b) How many days would 5 drones need to plant 1040 seedlings, each working at the same rate? Type the number only.",
+        "group": "RATIO-9.02/f9-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "In a trial, 3 drones plant 546 seedlings on a hillside in 7 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings does one drone plant in one day?",
+            "answer": "26"
+          }
+        ],
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "8",
         "accepted": [
@@ -7823,7 +8061,21 @@
       },
       {
         "id": "RATIO-9.02/f9-01.3",
-        "prompt": "In a trial, 3 drones plant 546 seedlings on a hillside in 7 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 26\n(b) How many days would 5 drones need to plant 1040 seedlings, each working at the same rate?\nAnswer: 8\n(c) The whole hillside needs 546 seedlings in 3 days. How many drones would be needed? Type the number only.",
+        "prompt": "In a trial, 3 drones plant 546 seedlings on a hillside in 7 days.\n(c) The whole hillside needs 546 seedlings in 3 days. How many drones would be needed? Type the number only.",
+        "group": "RATIO-9.02/f9-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "In a trial, 3 drones plant 546 seedlings on a hillside in 7 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings does one drone plant in one day?",
+            "answer": "26"
+          },
+          {
+            "prompt": "(b) How many days would 5 drones need to plant 1040 seedlings, each working at the same rate?",
+            "answer": "8"
+          }
+        ],
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "7",
         "accepted": [
@@ -7871,6 +8123,10 @@
       {
         "id": "RATIO-9.02/f10-01.1",
         "prompt": "5 carpenters make 240 desks in 8 days.\n(a) How many desks does one carpenter make in one day? Type the number only.",
+        "group": "RATIO-9.02/f10-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "5 carpenters make 240 desks in 8 days.",
         "context": "carpenters-making-school-desks",
         "answer": "6",
         "accepted": [
@@ -7920,7 +8176,17 @@
       },
       {
         "id": "RATIO-9.02/f10-01.2",
-        "prompt": "5 carpenters make 240 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 6\n(b) How many days do 7 carpenters need to make 294 desks, each working at the same rate? Type the number only.",
+        "prompt": "5 carpenters make 240 desks in 8 days.\n(b) How many days do 7 carpenters need to make 294 desks, each working at the same rate? Type the number only.",
+        "group": "RATIO-9.02/f10-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "5 carpenters make 240 desks in 8 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many desks does one carpenter make in one day?",
+            "answer": "6"
+          }
+        ],
         "context": "carpenters-making-school-desks",
         "answer": "7",
         "accepted": [
@@ -7974,7 +8240,21 @@
       },
       {
         "id": "RATIO-9.02/f10-01.3",
-        "prompt": "5 carpenters make 240 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 6\n(b) How many days do 7 carpenters need to make 294 desks, each working at the same rate?\nAnswer: 7\n(c) The school needs all 240 desks in 5 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "prompt": "5 carpenters make 240 desks in 8 days.\n(c) The school needs all 240 desks in 5 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "group": "RATIO-9.02/f10-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "5 carpenters make 240 desks in 8 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many desks does one carpenter make in one day?",
+            "answer": "6"
+          },
+          {
+            "prompt": "(b) How many days do 7 carpenters need to make 294 desks, each working at the same rate?",
+            "answer": "7"
+          }
+        ],
         "context": "carpenters-making-school-desks",
         "answer": "8",
         "accepted": [
@@ -8022,6 +8302,10 @@
       {
         "id": "RATIO-9.02/f11-01.1",
         "prompt": "16 workers can harvest a farm in 18 days.\n(a) How many worker-days is the whole job? Type the number only.",
+        "group": "RATIO-9.02/f11-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "16 workers can harvest a farm in 18 days.",
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "288",
         "accepted": [
@@ -8061,7 +8345,17 @@
       },
       {
         "id": "RATIO-9.02/f11-01.2",
-        "prompt": "16 workers can harvest a farm in 18 days.\n(a) How many worker-days is the whole job?\nAnswer: 288\n(b) They work for 4 days. Then 2 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
+        "prompt": "16 workers can harvest a farm in 18 days.\n(b) They work for 4 days. Then 2 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
+        "group": "RATIO-9.02/f11-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "16 workers can harvest a farm in 18 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many worker-days is the whole job?",
+            "answer": "288"
+          }
+        ],
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "16",
         "accepted": [
@@ -8114,7 +8408,21 @@
       },
       {
         "id": "RATIO-9.02/f11-01.3",
-        "prompt": "16 workers can harvest a farm in 18 days.\n(a) How many worker-days is the whole job?\nAnswer: 288\n(b) They work for 4 days. Then 2 of the workers are sent to another farm. How many more days does the crew that is left need?\nAnswer: 16\n(c) The farmer now wants the whole job done in 16 days. How many workers must she hire from the start? Type the number only.",
+        "prompt": "16 workers can harvest a farm in 18 days.\n(c) The farmer now wants the whole job done in 16 days. How many workers must she hire from the start? Type the number only.",
+        "group": "RATIO-9.02/f11-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "16 workers can harvest a farm in 18 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many worker-days is the whole job?",
+            "answer": "288"
+          },
+          {
+            "prompt": "(b) They work for 4 days. Then 2 of the workers are sent to another farm. How many more days does the crew that is left need?",
+            "answer": "16"
+          }
+        ],
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "18",
         "accepted": [
@@ -8159,6 +8467,10 @@
       {
         "id": "RATIO-9.02/f12-01.1",
         "prompt": "15 workers can harvest a farm in 14 days.\n(a) How many worker-days is the whole job? Type the number only.",
+        "group": "RATIO-9.02/f12-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "15 workers can harvest a farm in 14 days.",
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "210",
         "accepted": [
@@ -8198,7 +8510,17 @@
       },
       {
         "id": "RATIO-9.02/f12-01.2",
-        "prompt": "15 workers can harvest a farm in 14 days.\n(a) How many worker-days is the whole job?\nAnswer: 210\n(b) They work for 6 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
+        "prompt": "15 workers can harvest a farm in 14 days.\n(b) They work for 6 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need? Type the number only.",
+        "group": "RATIO-9.02/f12-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "15 workers can harvest a farm in 14 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many worker-days is the whole job?",
+            "answer": "210"
+          }
+        ],
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "10",
         "accepted": [
@@ -8251,7 +8573,21 @@
       },
       {
         "id": "RATIO-9.02/f12-01.3",
-        "prompt": "15 workers can harvest a farm in 14 days.\n(a) How many worker-days is the whole job?\nAnswer: 210\n(b) They work for 6 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need?\nAnswer: 10\n(c) The farmer now wants the whole job done in 10 days. How many workers must she hire from the start? Type the number only.",
+        "prompt": "15 workers can harvest a farm in 14 days.\n(c) The farmer now wants the whole job done in 10 days. How many workers must she hire from the start? Type the number only.",
+        "group": "RATIO-9.02/f12-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "15 workers can harvest a farm in 14 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many worker-days is the whole job?",
+            "answer": "210"
+          },
+          {
+            "prompt": "(b) They work for 6 days. Then 3 of the workers are sent to another farm. How many more days does the crew that is left need?",
+            "answer": "10"
+          }
+        ],
         "context": "workers-harvesting-a-farm-before-the-rain",
         "answer": "21",
         "accepted": [
@@ -8296,6 +8632,10 @@
       {
         "id": "RATIO-9.02/f14-01.1",
         "prompt": "6 carpenters make 528 desks in 8 days.\n(a) How many desks does one carpenter make in one day? Type the number only.",
+        "group": "RATIO-9.02/f14-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "6 carpenters make 528 desks in 8 days.",
         "context": "carpenters-making-school-desks",
         "answer": "11",
         "accepted": [
@@ -8345,7 +8685,17 @@
       },
       {
         "id": "RATIO-9.02/f14-01.2",
-        "prompt": "6 carpenters make 528 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 11\n(b) How many days do 4 carpenters need to make 264 desks, each working at the same rate? Type the number only.",
+        "prompt": "6 carpenters make 528 desks in 8 days.\n(b) How many days do 4 carpenters need to make 264 desks, each working at the same rate? Type the number only.",
+        "group": "RATIO-9.02/f14-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "6 carpenters make 528 desks in 8 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many desks does one carpenter make in one day?",
+            "answer": "11"
+          }
+        ],
         "context": "carpenters-making-school-desks",
         "answer": "6",
         "accepted": [
@@ -8399,7 +8749,21 @@
       },
       {
         "id": "RATIO-9.02/f14-01.3",
-        "prompt": "6 carpenters make 528 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 11\n(b) How many days do 4 carpenters need to make 264 desks, each working at the same rate?\nAnswer: 6\n(c) The school needs all 528 desks in 4 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "prompt": "6 carpenters make 528 desks in 8 days.\n(c) The school needs all 528 desks in 4 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "group": "RATIO-9.02/f14-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "6 carpenters make 528 desks in 8 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many desks does one carpenter make in one day?",
+            "answer": "11"
+          },
+          {
+            "prompt": "(b) How many days do 4 carpenters need to make 264 desks, each working at the same rate?",
+            "answer": "6"
+          }
+        ],
         "context": "carpenters-making-school-desks",
         "answer": "12",
         "accepted": [
@@ -8447,6 +8811,10 @@
       {
         "id": "RATIO-9.02/f15-01.1",
         "prompt": "8 workers can build 432 m of road in 18 days.\n(a) How many metres of road does one worker build in one day? Type the number only.",
+        "group": "RATIO-9.02/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "8 workers can build 432 m of road in 18 days.",
         "context": "workers-building-a-village-access-road",
         "answer": "3",
         "accepted": [
@@ -8496,7 +8864,17 @@
       },
       {
         "id": "RATIO-9.02/f15-01.2",
-        "prompt": "8 workers can build 432 m of road in 18 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 3\n(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "prompt": "8 workers can build 432 m of road in 18 days.\n(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "group": "RATIO-9.02/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "8 workers can build 432 m of road in 18 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many metres of road does one worker build in one day?",
+            "answer": "3"
+          }
+        ],
         "context": "workers-building-a-village-access-road",
         "answer": "48",
         "accepted": [
@@ -8550,7 +8928,21 @@
       },
       {
         "id": "RATIO-9.02/f15-01.3",
-        "prompt": "8 workers can build 432 m of road in 18 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 3\n(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?\nAnswer: 48\n(c) Suppose no one leaves and the chief wants the road finished in 16 days instead. How many workers would the gang need from the start? Type the number only.",
+        "prompt": "8 workers can build 432 m of road in 18 days.\n(c) Suppose no one leaves and the chief wants the road finished in 16 days instead. How many workers would the gang need from the start? Type the number only.",
+        "group": "RATIO-9.02/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "8 workers can build 432 m of road in 18 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many metres of road does one worker build in one day?",
+            "answer": "3"
+          },
+          {
+            "prompt": "(b) After 6 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?",
+            "answer": "48"
+          }
+        ],
         "context": "workers-building-a-village-access-road",
         "answer": "9",
         "accepted": [
@@ -8597,6 +8989,10 @@
       {
         "id": "RATIO-9.02/f17-01.1",
         "prompt": "5 carpenters make 320 desks in 8 days.\n(a) How many desks does one carpenter make in one day? Type the number only.",
+        "group": "RATIO-9.02/f17-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "5 carpenters make 320 desks in 8 days.",
         "context": "carpenters-making-school-desks",
         "answer": "8",
         "accepted": [
@@ -8646,7 +9042,17 @@
       },
       {
         "id": "RATIO-9.02/f17-01.2",
-        "prompt": "5 carpenters make 320 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 8\n(b) How many days do 4 carpenters need to make 224 desks, each working at the same rate? Type the number only.",
+        "prompt": "5 carpenters make 320 desks in 8 days.\n(b) How many days do 4 carpenters need to make 224 desks, each working at the same rate? Type the number only.",
+        "group": "RATIO-9.02/f17-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "5 carpenters make 320 desks in 8 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many desks does one carpenter make in one day?",
+            "answer": "8"
+          }
+        ],
         "context": "carpenters-making-school-desks",
         "answer": "7",
         "accepted": [
@@ -8700,7 +9106,21 @@
       },
       {
         "id": "RATIO-9.02/f17-01.3",
-        "prompt": "5 carpenters make 320 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 8\n(b) How many days do 4 carpenters need to make 224 desks, each working at the same rate?\nAnswer: 7\n(c) The school needs all 320 desks in 2 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "prompt": "5 carpenters make 320 desks in 8 days.\n(c) The school needs all 320 desks in 2 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "group": "RATIO-9.02/f17-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "5 carpenters make 320 desks in 8 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many desks does one carpenter make in one day?",
+            "answer": "8"
+          },
+          {
+            "prompt": "(b) How many days do 4 carpenters need to make 224 desks, each working at the same rate?",
+            "answer": "7"
+          }
+        ],
         "context": "carpenters-making-school-desks",
         "answer": "20",
         "accepted": [
@@ -8748,6 +9168,10 @@
       {
         "id": "RATIO-9.02/f18-01.1",
         "prompt": "12 workers can build 720 m of road in 10 days.\n(a) How many metres of road does one worker build in one day? Type the number only.",
+        "group": "RATIO-9.02/f18-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "12 workers can build 720 m of road in 10 days.",
         "context": "workers-building-a-village-access-road",
         "answer": "6",
         "accepted": [
@@ -8797,7 +9221,17 @@
       },
       {
         "id": "RATIO-9.02/f18-01.2",
-        "prompt": "12 workers can build 720 m of road in 10 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 6\n(b) After 4 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "prompt": "12 workers can build 720 m of road in 10 days.\n(b) After 4 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "group": "RATIO-9.02/f18-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "12 workers can build 720 m of road in 10 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many metres of road does one worker build in one day?",
+            "answer": "6"
+          }
+        ],
         "context": "workers-building-a-village-access-road",
         "answer": "9",
         "accepted": [
@@ -8851,7 +9285,21 @@
       },
       {
         "id": "RATIO-9.02/f18-01.3",
-        "prompt": "12 workers can build 720 m of road in 10 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 6\n(b) After 4 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?\nAnswer: 9\n(c) Suppose no one leaves and the chief wants the road finished in 8 days instead. How many workers would the gang need from the start? Type the number only.",
+        "prompt": "12 workers can build 720 m of road in 10 days.\n(c) Suppose no one leaves and the chief wants the road finished in 8 days instead. How many workers would the gang need from the start? Type the number only.",
+        "group": "RATIO-9.02/f18-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "12 workers can build 720 m of road in 10 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many metres of road does one worker build in one day?",
+            "answer": "6"
+          },
+          {
+            "prompt": "(b) After 4 days, 4 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?",
+            "answer": "9"
+          }
+        ],
         "context": "workers-building-a-village-access-road",
         "answer": "15",
         "accepted": [
@@ -8898,6 +9346,10 @@
       {
         "id": "RATIO-9.02/f19-01.1",
         "prompt": "4 carpenters make 224 desks in 8 days.\n(a) How many desks does one carpenter make in one day? Type the number only.",
+        "group": "RATIO-9.02/f19-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "4 carpenters make 224 desks in 8 days.",
         "context": "carpenters-making-school-desks",
         "answer": "7",
         "accepted": [
@@ -8947,7 +9399,17 @@
       },
       {
         "id": "RATIO-9.02/f19-01.2",
-        "prompt": "4 carpenters make 224 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 7\n(b) How many days do 6 carpenters need to make 294 desks, each working at the same rate? Type the number only.",
+        "prompt": "4 carpenters make 224 desks in 8 days.\n(b) How many days do 6 carpenters need to make 294 desks, each working at the same rate? Type the number only.",
+        "group": "RATIO-9.02/f19-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "4 carpenters make 224 desks in 8 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many desks does one carpenter make in one day?",
+            "answer": "7"
+          }
+        ],
         "context": "carpenters-making-school-desks",
         "answer": "7",
         "accepted": [
@@ -9001,7 +9463,21 @@
       },
       {
         "id": "RATIO-9.02/f19-01.3",
-        "prompt": "4 carpenters make 224 desks in 8 days.\n(a) How many desks does one carpenter make in one day?\nAnswer: 7\n(b) How many days do 6 carpenters need to make 294 desks, each working at the same rate?\nAnswer: 7\n(c) The school needs all 224 desks in 2 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "prompt": "4 carpenters make 224 desks in 8 days.\n(c) The school needs all 224 desks in 2 days. How many carpenters must the workshop put on the job? Type the number only.",
+        "group": "RATIO-9.02/f19-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "4 carpenters make 224 desks in 8 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many desks does one carpenter make in one day?",
+            "answer": "7"
+          },
+          {
+            "prompt": "(b) How many days do 6 carpenters need to make 294 desks, each working at the same rate?",
+            "answer": "7"
+          }
+        ],
         "context": "carpenters-making-school-desks",
         "answer": "16",
         "accepted": [
@@ -9049,6 +9525,10 @@
       {
         "id": "RATIO-9.02/f20-01.1",
         "prompt": "16 workers can build 1920 m of road in 20 days.\n(a) How many metres of road does one worker build in one day? Type the number only.",
+        "group": "RATIO-9.02/f20-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "16 workers can build 1920 m of road in 20 days.",
         "context": "workers-building-a-village-access-road",
         "answer": "6",
         "accepted": [
@@ -9098,7 +9578,17 @@
       },
       {
         "id": "RATIO-9.02/f20-01.2",
-        "prompt": "16 workers can build 1920 m of road in 20 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 6\n(b) After 5 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "prompt": "16 workers can build 1920 m of road in 20 days.\n(b) After 5 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "group": "RATIO-9.02/f20-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "16 workers can build 1920 m of road in 20 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many metres of road does one worker build in one day?",
+            "answer": "6"
+          }
+        ],
         "context": "workers-building-a-village-access-road",
         "answer": "24",
         "accepted": [
@@ -9152,7 +9642,21 @@
       },
       {
         "id": "RATIO-9.02/f20-01.3",
-        "prompt": "16 workers can build 1920 m of road in 20 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 6\n(b) After 5 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?\nAnswer: 24\n(c) Suppose no one leaves and the chief wants the road finished in 16 days instead. How many workers would the gang need from the start? Type the number only.",
+        "prompt": "16 workers can build 1920 m of road in 20 days.\n(c) Suppose no one leaves and the chief wants the road finished in 16 days instead. How many workers would the gang need from the start? Type the number only.",
+        "group": "RATIO-9.02/f20-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "16 workers can build 1920 m of road in 20 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many metres of road does one worker build in one day?",
+            "answer": "6"
+          },
+          {
+            "prompt": "(b) After 5 days, 6 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?",
+            "answer": "24"
+          }
+        ],
         "context": "workers-building-a-village-access-road",
         "answer": "20",
         "accepted": [
@@ -9199,6 +9703,10 @@
       {
         "id": "RATIO-9.02/f21-01.1",
         "prompt": "In a trial, 5 drones plant 1110 seedlings on a hillside in 6 days.\n(a) How many seedlings does one drone plant in one day? Type the number only.",
+        "group": "RATIO-9.02/f21-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "In a trial, 5 drones plant 1110 seedlings on a hillside in 6 days.",
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "37",
         "accepted": [
@@ -9248,7 +9756,17 @@
       },
       {
         "id": "RATIO-9.02/f21-01.2",
-        "prompt": "In a trial, 5 drones plant 1110 seedlings on a hillside in 6 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 37\n(b) How many days would 4 drones need to plant 1184 seedlings, each working at the same rate? Type the number only.",
+        "prompt": "In a trial, 5 drones plant 1110 seedlings on a hillside in 6 days.\n(b) How many days would 4 drones need to plant 1184 seedlings, each working at the same rate? Type the number only.",
+        "group": "RATIO-9.02/f21-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "In a trial, 5 drones plant 1110 seedlings on a hillside in 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings does one drone plant in one day?",
+            "answer": "37"
+          }
+        ],
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "8",
         "accepted": [
@@ -9302,7 +9820,21 @@
       },
       {
         "id": "RATIO-9.02/f21-01.3",
-        "prompt": "In a trial, 5 drones plant 1110 seedlings on a hillside in 6 days.\n(a) How many seedlings does one drone plant in one day?\nAnswer: 37\n(b) How many days would 4 drones need to plant 1184 seedlings, each working at the same rate?\nAnswer: 8\n(c) The whole hillside needs 1110 seedlings in 5 days. How many drones would be needed? Type the number only.",
+        "prompt": "In a trial, 5 drones plant 1110 seedlings on a hillside in 6 days.\n(c) The whole hillside needs 1110 seedlings in 5 days. How many drones would be needed? Type the number only.",
+        "group": "RATIO-9.02/f21-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "In a trial, 5 drones plant 1110 seedlings on a hillside in 6 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many seedlings does one drone plant in one day?",
+            "answer": "37"
+          },
+          {
+            "prompt": "(b) How many days would 4 drones need to plant 1184 seedlings, each working at the same rate?",
+            "answer": "8"
+          }
+        ],
         "context": "drones-planting-seedlings-on-a-hillside",
         "answer": "6",
         "accepted": [
@@ -9350,6 +9882,10 @@
       {
         "id": "RATIO-9.02/f22-01.1",
         "prompt": "10 workers can build 900 m of road in 18 days.\n(a) How many metres of road does one worker build in one day? Type the number only.",
+        "group": "RATIO-9.02/f22-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "10 workers can build 900 m of road in 18 days.",
         "context": "workers-building-a-village-access-road",
         "answer": "5",
         "accepted": [
@@ -9399,7 +9935,17 @@
       },
       {
         "id": "RATIO-9.02/f22-01.2",
-        "prompt": "10 workers can build 900 m of road in 18 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 5\n(b) After 4 days, 3 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "prompt": "10 workers can build 900 m of road in 18 days.\n(b) After 4 days, 3 of the workers are moved to another site. How many more days do the workers who stay need to finish the road? Type the number only.",
+        "group": "RATIO-9.02/f22-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "10 workers can build 900 m of road in 18 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many metres of road does one worker build in one day?",
+            "answer": "5"
+          }
+        ],
         "context": "workers-building-a-village-access-road",
         "answer": "20",
         "accepted": [
@@ -9453,7 +9999,21 @@
       },
       {
         "id": "RATIO-9.02/f22-01.3",
-        "prompt": "10 workers can build 900 m of road in 18 days.\n(a) How many metres of road does one worker build in one day?\nAnswer: 5\n(b) After 4 days, 3 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?\nAnswer: 20\n(c) Suppose no one leaves and the chief wants the road finished in 15 days instead. How many workers would the gang need from the start? Type the number only.",
+        "prompt": "10 workers can build 900 m of road in 18 days.\n(c) Suppose no one leaves and the chief wants the road finished in 15 days instead. How many workers would the gang need from the start? Type the number only.",
+        "group": "RATIO-9.02/f22-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "10 workers can build 900 m of road in 18 days.",
+        "earlier": [
+          {
+            "prompt": "(a) How many metres of road does one worker build in one day?",
+            "answer": "5"
+          },
+          {
+            "prompt": "(b) After 4 days, 3 of the workers are moved to another site. How many more days do the workers who stay need to finish the road?",
+            "answer": "20"
+          }
+        ],
         "context": "workers-building-a-village-access-road",
         "answer": "12",
         "accepted": [
@@ -9498,6 +10058,11 @@
         ]
       }
     ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": []
   },
   "keys": [
     "fraction"

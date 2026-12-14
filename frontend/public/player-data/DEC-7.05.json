@@ -6165,6 +6165,10 @@
       {
         "id": "DEC-7.05/f1-01.1",
         "prompt": "Imagine a simulation has 4.56 seconds to run, in equal steps of 0.19 s each.\n(a) How many steps does the simulation take?",
+        "group": "DEC-7.05/f1-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a simulation has 4.56 seconds to run, in equal steps of 0.19 s each.",
         "context": "simulation",
         "answer": "24",
         "accepted": [
@@ -6214,7 +6218,17 @@
       },
       {
         "id": "DEC-7.05/f1-01.2",
-        "prompt": "Imagine a simulation has 4.56 seconds to run, in equal steps of 0.19 s each.\n(a) How many steps does the simulation take?\nAnswer: 24\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 4.56 seconds to run, in equal steps of 0.19 s each.\n(b) Hence, find the number of steps in 100 times as long.",
+        "group": "DEC-7.05/f1-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a simulation has 4.56 seconds to run, in equal steps of 0.19 s each.",
+        "earlier": [
+          {
+            "prompt": "(a) How many steps does the simulation take?",
+            "answer": "24"
+          }
+        ],
         "context": "simulation",
         "answer": "2400",
         "accepted": [
@@ -6261,6 +6275,10 @@
       {
         "id": "DEC-7.05/f2-01.1",
         "prompt": "Imagine a simulation has 29.7 seconds to run, in equal steps of 0.9 s each.\n(a) How many steps does the simulation take?",
+        "group": "DEC-7.05/f2-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a simulation has 29.7 seconds to run, in equal steps of 0.9 s each.",
         "context": "simulation",
         "answer": "33",
         "accepted": [
@@ -6310,7 +6328,17 @@
       },
       {
         "id": "DEC-7.05/f2-01.2",
-        "prompt": "Imagine a simulation has 29.7 seconds to run, in equal steps of 0.9 s each.\n(a) How many steps does the simulation take?\nAnswer: 33\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 29.7 seconds to run, in equal steps of 0.9 s each.\n(b) Hence, find the number of steps in 100 times as long.",
+        "group": "DEC-7.05/f2-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a simulation has 29.7 seconds to run, in equal steps of 0.9 s each.",
+        "earlier": [
+          {
+            "prompt": "(a) How many steps does the simulation take?",
+            "answer": "33"
+          }
+        ],
         "context": "simulation",
         "answer": "3300",
         "accepted": [
@@ -6357,6 +6385,10 @@
       {
         "id": "DEC-7.05/f3-01.1",
         "prompt": "The numbers are 5.4 and 0.6.\n(a) Work out 5.4 ÷ 0.6.",
+        "group": "DEC-7.05/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The numbers are 5.4 and 0.6.",
         "context": null,
         "answer": "9",
         "accepted": [
@@ -6408,7 +6440,17 @@
       },
       {
         "id": "DEC-7.05/f3-01.2",
-        "prompt": "The numbers are 5.4 and 0.6.\n(a) Work out 5.4 ÷ 0.6.\nAnswer: 9\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 5.4 and 0.6.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.05/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The numbers are 5.4 and 0.6.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5.4 ÷ 0.6.",
+            "answer": "9"
+          }
+        ],
         "context": null,
         "answer": "90",
         "accepted": [
@@ -6455,6 +6497,10 @@
       {
         "id": "DEC-7.05/f4-01.1",
         "prompt": "Imagine a simulation has 2.96 seconds to run, in equal steps of 0.08 s each.\n(a) How many steps does the simulation take?",
+        "group": "DEC-7.05/f4-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a simulation has 2.96 seconds to run, in equal steps of 0.08 s each.",
         "context": "simulation",
         "answer": "37",
         "accepted": [
@@ -6504,7 +6550,17 @@
       },
       {
         "id": "DEC-7.05/f4-01.2",
-        "prompt": "Imagine a simulation has 2.96 seconds to run, in equal steps of 0.08 s each.\n(a) How many steps does the simulation take?\nAnswer: 37\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 2.96 seconds to run, in equal steps of 0.08 s each.\n(b) Hence, find the number of steps in 100 times as long.",
+        "group": "DEC-7.05/f4-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a simulation has 2.96 seconds to run, in equal steps of 0.08 s each.",
+        "earlier": [
+          {
+            "prompt": "(a) How many steps does the simulation take?",
+            "answer": "37"
+          }
+        ],
         "context": "simulation",
         "answer": "3700",
         "accepted": [
@@ -6551,6 +6607,10 @@
       {
         "id": "DEC-7.05/f5-01.1",
         "prompt": "The numbers are 15.6 and 0.4.\n(a) Work out 15.6 ÷ 0.4.",
+        "group": "DEC-7.05/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The numbers are 15.6 and 0.4.",
         "context": null,
         "answer": "39",
         "accepted": [
@@ -6602,7 +6662,17 @@
       },
       {
         "id": "DEC-7.05/f5-01.2",
-        "prompt": "The numbers are 15.6 and 0.4.\n(a) Work out 15.6 ÷ 0.4.\nAnswer: 39\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 15.6 and 0.4.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.05/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The numbers are 15.6 and 0.4.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out 15.6 ÷ 0.4.",
+            "answer": "39"
+          }
+        ],
         "context": null,
         "answer": "390",
         "accepted": [
@@ -6649,6 +6719,10 @@
       {
         "id": "DEC-7.05/f6-01.1",
         "prompt": "Imagine a tank holds 5.72 litres of water. Cups that hold 0.22 litres each are filled from it, and each cup is sold for KSh 19.\n(a) How many cups are filled?",
+        "group": "DEC-7.05/f6-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a tank holds 5.72 litres of water. Cups that hold 0.22 litres each are filled from it, and each cup is sold for KSh 19.",
         "context": "tank",
         "answer": "26",
         "accepted": [
@@ -6699,7 +6773,17 @@
       },
       {
         "id": "DEC-7.05/f6-01.2",
-        "prompt": "Imagine a tank holds 5.72 litres of water. Cups that hold 0.22 litres each are filled from it, and each cup is sold for KSh 19.\n(a) How many cups are filled?\nAnswer: 26\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 5.72 litres of water. Cups that hold 0.22 litres each are filled from it, and each cup is sold for KSh 19.\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "group": "DEC-7.05/f6-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a tank holds 5.72 litres of water. Cups that hold 0.22 litres each are filled from it, and each cup is sold for KSh 19.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "26"
+          }
+        ],
         "context": "tank",
         "answer": "494",
         "accepted": [
@@ -6745,7 +6829,21 @@
       },
       {
         "id": "DEC-7.05/f6-01.3",
-        "prompt": "Imagine a tank holds 5.72 litres of water. Cups that hold 0.22 litres each are filled from it, and each cup is sold for KSh 19.\n(a) How many cups are filled?\nAnswer: 26\n(b) Hence, find the money from selling all the cups in (a), in KSh.\nAnswer: 494\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "prompt": "Imagine a tank holds 5.72 litres of water. Cups that hold 0.22 litres each are filled from it, and each cup is sold for KSh 19.\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "group": "DEC-7.05/f6-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a tank holds 5.72 litres of water. Cups that hold 0.22 litres each are filled from it, and each cup is sold for KSh 19.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "26"
+          },
+          {
+            "prompt": "(b) Hence, find the money from selling all the cups in (a), in KSh.",
+            "answer": "494"
+          }
+        ],
         "context": "tank",
         "answer": "13",
         "accepted": [
@@ -6793,6 +6891,10 @@
       {
         "id": "DEC-7.05/f7-01.1",
         "prompt": "The numbers are 1.8 and 0.2.\n(a) Work out 1.8 ÷ 0.2.",
+        "group": "DEC-7.05/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The numbers are 1.8 and 0.2.",
         "context": null,
         "answer": "9",
         "accepted": [
@@ -6844,7 +6946,17 @@
       },
       {
         "id": "DEC-7.05/f7-01.2",
-        "prompt": "The numbers are 1.8 and 0.2.\n(a) Work out 1.8 ÷ 0.2.\nAnswer: 9\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 1.8 and 0.2.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.05/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The numbers are 1.8 and 0.2.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out 1.8 ÷ 0.2.",
+            "answer": "9"
+          }
+        ],
         "context": null,
         "answer": "90",
         "accepted": [
@@ -6891,6 +7003,10 @@
       {
         "id": "DEC-7.05/f8-01.1",
         "prompt": "The numbers are 1.5 and 0.3.\n(a) Work out 1.5 ÷ 0.3.",
+        "group": "DEC-7.05/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The numbers are 1.5 and 0.3.",
         "context": null,
         "answer": "5",
         "accepted": [
@@ -6942,7 +7058,17 @@
       },
       {
         "id": "DEC-7.05/f8-01.2",
-        "prompt": "The numbers are 1.5 and 0.3.\n(a) Work out 1.5 ÷ 0.3.\nAnswer: 5\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 1.5 and 0.3.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.05/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The numbers are 1.5 and 0.3.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out 1.5 ÷ 0.3.",
+            "answer": "5"
+          }
+        ],
         "context": null,
         "answer": "50",
         "accepted": [
@@ -6989,6 +7115,10 @@
       {
         "id": "DEC-7.05/f9-01.1",
         "prompt": "Imagine a tank holds 7.5 litres of water. Cups that hold 0.25 litres each are filled from it, and each cup is sold for KSh 7.\n(a) How many cups are filled?",
+        "group": "DEC-7.05/f9-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a tank holds 7.5 litres of water. Cups that hold 0.25 litres each are filled from it, and each cup is sold for KSh 7.",
         "context": "tank",
         "answer": "30",
         "accepted": [
@@ -7039,7 +7169,17 @@
       },
       {
         "id": "DEC-7.05/f9-01.2",
-        "prompt": "Imagine a tank holds 7.5 litres of water. Cups that hold 0.25 litres each are filled from it, and each cup is sold for KSh 7.\n(a) How many cups are filled?\nAnswer: 30\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 7.5 litres of water. Cups that hold 0.25 litres each are filled from it, and each cup is sold for KSh 7.\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "group": "DEC-7.05/f9-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a tank holds 7.5 litres of water. Cups that hold 0.25 litres each are filled from it, and each cup is sold for KSh 7.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "30"
+          }
+        ],
         "context": "tank",
         "answer": "210",
         "accepted": [
@@ -7085,7 +7225,21 @@
       },
       {
         "id": "DEC-7.05/f9-01.3",
-        "prompt": "Imagine a tank holds 7.5 litres of water. Cups that hold 0.25 litres each are filled from it, and each cup is sold for KSh 7.\n(a) How many cups are filled?\nAnswer: 30\n(b) Hence, find the money from selling all the cups in (a), in KSh.\nAnswer: 210\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "prompt": "Imagine a tank holds 7.5 litres of water. Cups that hold 0.25 litres each are filled from it, and each cup is sold for KSh 7.\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "group": "DEC-7.05/f9-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a tank holds 7.5 litres of water. Cups that hold 0.25 litres each are filled from it, and each cup is sold for KSh 7.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "30"
+          },
+          {
+            "prompt": "(b) Hence, find the money from selling all the cups in (a), in KSh.",
+            "answer": "210"
+          }
+        ],
         "context": "tank",
         "answer": "15",
         "accepted": [
@@ -7133,6 +7287,10 @@
       {
         "id": "DEC-7.05/f10-01.1",
         "prompt": "The numbers are 8.1 and 0.3.\n(a) Work out 8.1 ÷ 0.3.",
+        "group": "DEC-7.05/f10-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The numbers are 8.1 and 0.3.",
         "context": null,
         "answer": "27",
         "accepted": [
@@ -7184,7 +7342,17 @@
       },
       {
         "id": "DEC-7.05/f10-01.2",
-        "prompt": "The numbers are 8.1 and 0.3.\n(a) Work out 8.1 ÷ 0.3.\nAnswer: 27\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 8.1 and 0.3.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.05/f10-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The numbers are 8.1 and 0.3.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out 8.1 ÷ 0.3.",
+            "answer": "27"
+          }
+        ],
         "context": null,
         "answer": "270",
         "accepted": [
@@ -7231,6 +7399,10 @@
       {
         "id": "DEC-7.05/f11-01.1",
         "prompt": "Imagine a simulation has 5.29 seconds to run, in equal steps of 0.23 s each.\n(a) How many steps does the simulation take?",
+        "group": "DEC-7.05/f11-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a simulation has 5.29 seconds to run, in equal steps of 0.23 s each.",
         "context": "simulation",
         "answer": "23",
         "accepted": [
@@ -7280,7 +7452,17 @@
       },
       {
         "id": "DEC-7.05/f11-01.2",
-        "prompt": "Imagine a simulation has 5.29 seconds to run, in equal steps of 0.23 s each.\n(a) How many steps does the simulation take?\nAnswer: 23\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 5.29 seconds to run, in equal steps of 0.23 s each.\n(b) Hence, find the number of steps in 100 times as long.",
+        "group": "DEC-7.05/f11-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a simulation has 5.29 seconds to run, in equal steps of 0.23 s each.",
+        "earlier": [
+          {
+            "prompt": "(a) How many steps does the simulation take?",
+            "answer": "23"
+          }
+        ],
         "context": "simulation",
         "answer": "2300",
         "accepted": [
@@ -7327,6 +7509,10 @@
       {
         "id": "DEC-7.05/f12-01.1",
         "prompt": "Imagine a simulation has 13.5 seconds to run, in equal steps of 0.5 s each.\n(a) How many steps does the simulation take?",
+        "group": "DEC-7.05/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a simulation has 13.5 seconds to run, in equal steps of 0.5 s each.",
         "context": "simulation",
         "answer": "27",
         "accepted": [
@@ -7376,7 +7562,17 @@
       },
       {
         "id": "DEC-7.05/f12-01.2",
-        "prompt": "Imagine a simulation has 13.5 seconds to run, in equal steps of 0.5 s each.\n(a) How many steps does the simulation take?\nAnswer: 27\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 13.5 seconds to run, in equal steps of 0.5 s each.\n(b) Hence, find the number of steps in 100 times as long.",
+        "group": "DEC-7.05/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a simulation has 13.5 seconds to run, in equal steps of 0.5 s each.",
+        "earlier": [
+          {
+            "prompt": "(a) How many steps does the simulation take?",
+            "answer": "27"
+          }
+        ],
         "context": "simulation",
         "answer": "2700",
         "accepted": [
@@ -7423,6 +7619,10 @@
       {
         "id": "DEC-7.05/f13-01.1",
         "prompt": "Imagine a tank holds 2.88 litres of water. Cups that hold 0.16 litres each are filled from it, and each cup is sold for KSh 15.\n(a) How many cups are filled?",
+        "group": "DEC-7.05/f13-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a tank holds 2.88 litres of water. Cups that hold 0.16 litres each are filled from it, and each cup is sold for KSh 15.",
         "context": "tank",
         "answer": "18",
         "accepted": [
@@ -7473,7 +7673,17 @@
       },
       {
         "id": "DEC-7.05/f13-01.2",
-        "prompt": "Imagine a tank holds 2.88 litres of water. Cups that hold 0.16 litres each are filled from it, and each cup is sold for KSh 15.\n(a) How many cups are filled?\nAnswer: 18\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 2.88 litres of water. Cups that hold 0.16 litres each are filled from it, and each cup is sold for KSh 15.\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "group": "DEC-7.05/f13-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a tank holds 2.88 litres of water. Cups that hold 0.16 litres each are filled from it, and each cup is sold for KSh 15.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "18"
+          }
+        ],
         "context": "tank",
         "answer": "270",
         "accepted": [
@@ -7519,7 +7729,21 @@
       },
       {
         "id": "DEC-7.05/f13-01.3",
-        "prompt": "Imagine a tank holds 2.88 litres of water. Cups that hold 0.16 litres each are filled from it, and each cup is sold for KSh 15.\n(a) How many cups are filled?\nAnswer: 18\n(b) Hence, find the money from selling all the cups in (a), in KSh.\nAnswer: 270\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "prompt": "Imagine a tank holds 2.88 litres of water. Cups that hold 0.16 litres each are filled from it, and each cup is sold for KSh 15.\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "group": "DEC-7.05/f13-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a tank holds 2.88 litres of water. Cups that hold 0.16 litres each are filled from it, and each cup is sold for KSh 15.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "18"
+          },
+          {
+            "prompt": "(b) Hence, find the money from selling all the cups in (a), in KSh.",
+            "answer": "270"
+          }
+        ],
         "context": "tank",
         "answer": "9",
         "accepted": [
@@ -7567,6 +7791,10 @@
       {
         "id": "DEC-7.05/f14-01.1",
         "prompt": "Imagine a tank holds 7.2 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 8.\n(a) How many cups are filled?",
+        "group": "DEC-7.05/f14-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a tank holds 7.2 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 8.",
         "context": "tank",
         "answer": "40",
         "accepted": [
@@ -7617,7 +7845,17 @@
       },
       {
         "id": "DEC-7.05/f14-01.2",
-        "prompt": "Imagine a tank holds 7.2 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 8.\n(a) How many cups are filled?\nAnswer: 40\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 7.2 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 8.\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "group": "DEC-7.05/f14-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a tank holds 7.2 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 8.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "40"
+          }
+        ],
         "context": "tank",
         "answer": "320",
         "accepted": [
@@ -7663,7 +7901,21 @@
       },
       {
         "id": "DEC-7.05/f14-01.3",
-        "prompt": "Imagine a tank holds 7.2 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 8.\n(a) How many cups are filled?\nAnswer: 40\n(b) Hence, find the money from selling all the cups in (a), in KSh.\nAnswer: 320\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "prompt": "Imagine a tank holds 7.2 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 8.\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "group": "DEC-7.05/f14-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a tank holds 7.2 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 8.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "40"
+          },
+          {
+            "prompt": "(b) Hence, find the money from selling all the cups in (a), in KSh.",
+            "answer": "320"
+          }
+        ],
         "context": "tank",
         "answer": "20",
         "accepted": [
@@ -7711,6 +7963,10 @@
       {
         "id": "DEC-7.05/f15-01.1",
         "prompt": "Imagine a simulation has 0.14 seconds to run, in equal steps of 0.02 s each.\n(a) How many steps does the simulation take?",
+        "group": "DEC-7.05/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a simulation has 0.14 seconds to run, in equal steps of 0.02 s each.",
         "context": "simulation",
         "answer": "7",
         "accepted": [
@@ -7760,7 +8016,17 @@
       },
       {
         "id": "DEC-7.05/f15-01.2",
-        "prompt": "Imagine a simulation has 0.14 seconds to run, in equal steps of 0.02 s each.\n(a) How many steps does the simulation take?\nAnswer: 7\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 0.14 seconds to run, in equal steps of 0.02 s each.\n(b) Hence, find the number of steps in 100 times as long.",
+        "group": "DEC-7.05/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a simulation has 0.14 seconds to run, in equal steps of 0.02 s each.",
+        "earlier": [
+          {
+            "prompt": "(a) How many steps does the simulation take?",
+            "answer": "7"
+          }
+        ],
         "context": "simulation",
         "answer": "700",
         "accepted": [
@@ -7807,6 +8073,10 @@
       {
         "id": "DEC-7.05/f16-01.1",
         "prompt": "The numbers are 11.4 and 0.3.\n(a) Work out 11.4 ÷ 0.3.",
+        "group": "DEC-7.05/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The numbers are 11.4 and 0.3.",
         "context": null,
         "answer": "38",
         "accepted": [
@@ -7858,7 +8128,17 @@
       },
       {
         "id": "DEC-7.05/f16-01.2",
-        "prompt": "The numbers are 11.4 and 0.3.\n(a) Work out 11.4 ÷ 0.3.\nAnswer: 38\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 11.4 and 0.3.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.05/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The numbers are 11.4 and 0.3.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out 11.4 ÷ 0.3.",
+            "answer": "38"
+          }
+        ],
         "context": null,
         "answer": "380",
         "accepted": [
@@ -7905,6 +8185,10 @@
       {
         "id": "DEC-7.05/f17-01.1",
         "prompt": "Imagine a wall is 1.26 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 37.\n(a) How many tiles fit along the wall?",
+        "group": "DEC-7.05/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a wall is 1.26 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 37.",
         "context": "tiles",
         "answer": "7",
         "accepted": [
@@ -7955,7 +8239,17 @@
       },
       {
         "id": "DEC-7.05/f17-01.2",
-        "prompt": "Imagine a wall is 1.26 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 37.\n(a) How many tiles fit along the wall?\nAnswer: 7\n(b) Hence, find the total cost of the tiles, in KSh.",
+        "prompt": "Imagine a wall is 1.26 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 37.\n(b) Hence, find the total cost of the tiles, in KSh.",
+        "group": "DEC-7.05/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a wall is 1.26 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 37.",
+        "earlier": [
+          {
+            "prompt": "(a) How many tiles fit along the wall?",
+            "answer": "7"
+          }
+        ],
         "context": "tiles",
         "answer": "259",
         "accepted": [
@@ -8002,6 +8296,10 @@
       {
         "id": "DEC-7.05/f18-01.1",
         "prompt": "Imagine a simulation has 0.72 seconds to run, in equal steps of 0.04 s each.\n(a) How many steps does the simulation take?",
+        "group": "DEC-7.05/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a simulation has 0.72 seconds to run, in equal steps of 0.04 s each.",
         "context": "simulation",
         "answer": "18",
         "accepted": [
@@ -8051,7 +8349,17 @@
       },
       {
         "id": "DEC-7.05/f18-01.2",
-        "prompt": "Imagine a simulation has 0.72 seconds to run, in equal steps of 0.04 s each.\n(a) How many steps does the simulation take?\nAnswer: 18\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 0.72 seconds to run, in equal steps of 0.04 s each.\n(b) Hence, find the number of steps in 100 times as long.",
+        "group": "DEC-7.05/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a simulation has 0.72 seconds to run, in equal steps of 0.04 s each.",
+        "earlier": [
+          {
+            "prompt": "(a) How many steps does the simulation take?",
+            "answer": "18"
+          }
+        ],
         "context": "simulation",
         "answer": "1800",
         "accepted": [
@@ -8098,6 +8406,10 @@
       {
         "id": "DEC-7.05/f19-01.1",
         "prompt": "Imagine a tank holds 0.65 litres of water. Cups that hold 0.05 litres each are filled from it, and each cup is sold for KSh 17.\n(a) How many cups are filled?",
+        "group": "DEC-7.05/f19-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a tank holds 0.65 litres of water. Cups that hold 0.05 litres each are filled from it, and each cup is sold for KSh 17.",
         "context": "tank",
         "answer": "13",
         "accepted": [
@@ -8148,7 +8460,17 @@
       },
       {
         "id": "DEC-7.05/f19-01.2",
-        "prompt": "Imagine a tank holds 0.65 litres of water. Cups that hold 0.05 litres each are filled from it, and each cup is sold for KSh 17.\n(a) How many cups are filled?\nAnswer: 13\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 0.65 litres of water. Cups that hold 0.05 litres each are filled from it, and each cup is sold for KSh 17.\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "group": "DEC-7.05/f19-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a tank holds 0.65 litres of water. Cups that hold 0.05 litres each are filled from it, and each cup is sold for KSh 17.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "13"
+          }
+        ],
         "context": "tank",
         "answer": "221",
         "accepted": [
@@ -8194,7 +8516,21 @@
       },
       {
         "id": "DEC-7.05/f19-01.3",
-        "prompt": "Imagine a tank holds 0.65 litres of water. Cups that hold 0.05 litres each are filled from it, and each cup is sold for KSh 17.\n(a) How many cups are filled?\nAnswer: 13\n(b) Hence, find the money from selling all the cups in (a), in KSh.\nAnswer: 221\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "prompt": "Imagine a tank holds 0.65 litres of water. Cups that hold 0.05 litres each are filled from it, and each cup is sold for KSh 17.\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "group": "DEC-7.05/f19-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a tank holds 0.65 litres of water. Cups that hold 0.05 litres each are filled from it, and each cup is sold for KSh 17.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "13"
+          },
+          {
+            "prompt": "(b) Hence, find the money from selling all the cups in (a), in KSh.",
+            "answer": "221"
+          }
+        ],
         "context": "tank",
         "answer": "6.5",
         "accepted": [
@@ -8242,6 +8578,10 @@
       {
         "id": "DEC-7.05/f20-01.1",
         "prompt": "The numbers are 8.4 and 0.7.\n(a) Work out 8.4 ÷ 0.7.",
+        "group": "DEC-7.05/f20-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The numbers are 8.4 and 0.7.",
         "context": null,
         "answer": "12",
         "accepted": [
@@ -8293,7 +8633,17 @@
       },
       {
         "id": "DEC-7.05/f20-01.2",
-        "prompt": "The numbers are 8.4 and 0.7.\n(a) Work out 8.4 ÷ 0.7.\nAnswer: 12\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 8.4 and 0.7.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.05/f20-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The numbers are 8.4 and 0.7.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out 8.4 ÷ 0.7.",
+            "answer": "12"
+          }
+        ],
         "context": null,
         "answer": "120",
         "accepted": [
@@ -8340,6 +8690,10 @@
       {
         "id": "DEC-7.05/f21-01.1",
         "prompt": "Imagine a simulation has 13.8 seconds to run, in equal steps of 0.6 s each.\n(a) How many steps does the simulation take?",
+        "group": "DEC-7.05/f21-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a simulation has 13.8 seconds to run, in equal steps of 0.6 s each.",
         "context": "simulation",
         "answer": "23",
         "accepted": [
@@ -8389,7 +8743,17 @@
       },
       {
         "id": "DEC-7.05/f21-01.2",
-        "prompt": "Imagine a simulation has 13.8 seconds to run, in equal steps of 0.6 s each.\n(a) How many steps does the simulation take?\nAnswer: 23\n(b) Hence, find the number of steps in 100 times as long.",
+        "prompt": "Imagine a simulation has 13.8 seconds to run, in equal steps of 0.6 s each.\n(b) Hence, find the number of steps in 100 times as long.",
+        "group": "DEC-7.05/f21-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a simulation has 13.8 seconds to run, in equal steps of 0.6 s each.",
+        "earlier": [
+          {
+            "prompt": "(a) How many steps does the simulation take?",
+            "answer": "23"
+          }
+        ],
         "context": "simulation",
         "answer": "2300",
         "accepted": [
@@ -8436,6 +8800,10 @@
       {
         "id": "DEC-7.05/f22-01.1",
         "prompt": "The numbers are 19.5 and 0.5.\n(a) Work out 19.5 ÷ 0.5.",
+        "group": "DEC-7.05/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The numbers are 19.5 and 0.5.",
         "context": null,
         "answer": "39",
         "accepted": [
@@ -8487,7 +8855,17 @@
       },
       {
         "id": "DEC-7.05/f22-01.2",
-        "prompt": "The numbers are 19.5 and 0.5.\n(a) Work out 19.5 ÷ 0.5.\nAnswer: 39\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 19.5 and 0.5.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.05/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The numbers are 19.5 and 0.5.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out 19.5 ÷ 0.5.",
+            "answer": "39"
+          }
+        ],
         "context": null,
         "answer": "390",
         "accepted": [
@@ -8534,6 +8912,10 @@
       {
         "id": "DEC-7.05/f23-01.1",
         "prompt": "Imagine a tank holds 2.16 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 6.\n(a) How many cups are filled?",
+        "group": "DEC-7.05/f23-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a tank holds 2.16 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 6.",
         "context": "tank",
         "answer": "12",
         "accepted": [
@@ -8584,7 +8966,17 @@
       },
       {
         "id": "DEC-7.05/f23-01.2",
-        "prompt": "Imagine a tank holds 2.16 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 6.\n(a) How many cups are filled?\nAnswer: 12\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 2.16 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 6.\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "group": "DEC-7.05/f23-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a tank holds 2.16 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 6.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "12"
+          }
+        ],
         "context": "tank",
         "answer": "72",
         "accepted": [
@@ -8630,7 +9022,21 @@
       },
       {
         "id": "DEC-7.05/f23-01.3",
-        "prompt": "Imagine a tank holds 2.16 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 6.\n(a) How many cups are filled?\nAnswer: 12\n(b) Hence, find the money from selling all the cups in (a), in KSh.\nAnswer: 72\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "prompt": "Imagine a tank holds 2.16 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 6.\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "group": "DEC-7.05/f23-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a tank holds 2.16 litres of water. Cups that hold 0.18 litres each are filled from it, and each cup is sold for KSh 6.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "12"
+          },
+          {
+            "prompt": "(b) Hence, find the money from selling all the cups in (a), in KSh.",
+            "answer": "72"
+          }
+        ],
         "context": "tank",
         "answer": "6",
         "accepted": [
@@ -8678,6 +9084,10 @@
       {
         "id": "DEC-7.05/f24-01.1",
         "prompt": "The numbers are 2.6 and 0.2.\n(a) Work out 2.6 ÷ 0.2.",
+        "group": "DEC-7.05/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The numbers are 2.6 and 0.2.",
         "context": null,
         "answer": "13",
         "accepted": [
@@ -8729,7 +9139,17 @@
       },
       {
         "id": "DEC-7.05/f24-01.2",
-        "prompt": "The numbers are 2.6 and 0.2.\n(a) Work out 2.6 ÷ 0.2.\nAnswer: 13\n(b) Hence, work out 10 × your answer to (a).",
+        "prompt": "The numbers are 2.6 and 0.2.\n(b) Hence, work out 10 × your answer to (a).",
+        "group": "DEC-7.05/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The numbers are 2.6 and 0.2.",
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2.6 ÷ 0.2.",
+            "answer": "13"
+          }
+        ],
         "context": null,
         "answer": "130",
         "accepted": [
@@ -8776,6 +9196,10 @@
       {
         "id": "DEC-7.05/f25-01.1",
         "prompt": "Imagine a wall is 5.04 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 79.\n(a) How many tiles fit along the wall?",
+        "group": "DEC-7.05/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a wall is 5.04 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 79.",
         "context": "tiles",
         "answer": "28",
         "accepted": [
@@ -8826,7 +9250,17 @@
       },
       {
         "id": "DEC-7.05/f25-01.2",
-        "prompt": "Imagine a wall is 5.04 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 79.\n(a) How many tiles fit along the wall?\nAnswer: 28\n(b) Hence, find the total cost of the tiles, in KSh.",
+        "prompt": "Imagine a wall is 5.04 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 79.\n(b) Hence, find the total cost of the tiles, in KSh.",
+        "group": "DEC-7.05/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a wall is 5.04 m long. Square tiles 0.18 m wide are fixed in one row along it, and each tile costs KSh 79.",
+        "earlier": [
+          {
+            "prompt": "(a) How many tiles fit along the wall?",
+            "answer": "28"
+          }
+        ],
         "context": "tiles",
         "answer": "2212",
         "accepted": [
@@ -8873,6 +9307,10 @@
       {
         "id": "DEC-7.05/f26-01.1",
         "prompt": "Imagine a wall is 5.76 m long. Square tiles 0.24 m wide are fixed in one row along it, and each tile costs KSh 26.\n(a) How many tiles fit along the wall?",
+        "group": "DEC-7.05/f26-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a wall is 5.76 m long. Square tiles 0.24 m wide are fixed in one row along it, and each tile costs KSh 26.",
         "context": "tiles",
         "answer": "24",
         "accepted": [
@@ -8923,7 +9361,17 @@
       },
       {
         "id": "DEC-7.05/f26-01.2",
-        "prompt": "Imagine a wall is 5.76 m long. Square tiles 0.24 m wide are fixed in one row along it, and each tile costs KSh 26.\n(a) How many tiles fit along the wall?\nAnswer: 24\n(b) Hence, find the total cost of the tiles, in KSh.",
+        "prompt": "Imagine a wall is 5.76 m long. Square tiles 0.24 m wide are fixed in one row along it, and each tile costs KSh 26.\n(b) Hence, find the total cost of the tiles, in KSh.",
+        "group": "DEC-7.05/f26-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a wall is 5.76 m long. Square tiles 0.24 m wide are fixed in one row along it, and each tile costs KSh 26.",
+        "earlier": [
+          {
+            "prompt": "(a) How many tiles fit along the wall?",
+            "answer": "24"
+          }
+        ],
         "context": "tiles",
         "answer": "624",
         "accepted": [
@@ -8970,6 +9418,10 @@
       {
         "id": "DEC-7.05/f27-01.1",
         "prompt": "Imagine a tank holds 3.74 litres of water. Cups that hold 0.17 litres each are filled from it, and each cup is sold for KSh 9.\n(a) How many cups are filled?",
+        "group": "DEC-7.05/f27-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "Imagine a tank holds 3.74 litres of water. Cups that hold 0.17 litres each are filled from it, and each cup is sold for KSh 9.",
         "context": "tank",
         "answer": "22",
         "accepted": [
@@ -9020,7 +9472,17 @@
       },
       {
         "id": "DEC-7.05/f27-01.2",
-        "prompt": "Imagine a tank holds 3.74 litres of water. Cups that hold 0.17 litres each are filled from it, and each cup is sold for KSh 9.\n(a) How many cups are filled?\nAnswer: 22\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "prompt": "Imagine a tank holds 3.74 litres of water. Cups that hold 0.17 litres each are filled from it, and each cup is sold for KSh 9.\n(b) Hence, find the money from selling all the cups in (a), in KSh.",
+        "group": "DEC-7.05/f27-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "Imagine a tank holds 3.74 litres of water. Cups that hold 0.17 litres each are filled from it, and each cup is sold for KSh 9.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "22"
+          }
+        ],
         "context": "tank",
         "answer": "198",
         "accepted": [
@@ -9056,6 +9518,73 @@
           },
           {
             "value": "0.198",
+            "mistakeId": "DEC-7.05/m3",
+            "failingStep": "DEC-7.05/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "DEC-7.05/f27-01.3",
+        "prompt": "Imagine a tank holds 3.74 litres of water. Cups that hold 0.17 litres each are filled from it, and each cup is sold for KSh 9.\n(c) Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+        "group": "DEC-7.05/f27-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "Imagine a tank holds 3.74 litres of water. Cups that hold 0.17 litres each are filled from it, and each cup is sold for KSh 9.",
+        "earlier": [
+          {
+            "prompt": "(a) How many cups are filled?",
+            "answer": "22"
+          },
+          {
+            "prompt": "(b) Hence, find the money from selling all the cups in (a), in KSh.",
+            "answer": "198"
+          }
+        ],
+        "context": "tank",
+        "answer": "11",
+        "accepted": [
+          "11",
+          "11.0",
+          "+11",
+          "11.00"
+        ],
+        "form": null,
+        "templateId": "DEC-7.05/t-exam-drum-cups",
+        "numbers": [
+          "3.74",
+          "0.17",
+          "9",
+          "22",
+          "198"
+        ],
+        "distractors": [
+          {
+            "value": "0.11",
+            "mistakeId": "DEC-7.05/m1",
+            "failingStep": "DEC-7.05/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "1.1",
+            "mistakeId": "DEC-7.05/m2",
+            "failingStep": "DEC-7.05/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "0.011",
             "mistakeId": "DEC-7.05/m3",
             "failingStep": "DEC-7.05/s2",
             "reveals": [

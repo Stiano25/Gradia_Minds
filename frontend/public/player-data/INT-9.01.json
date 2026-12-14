@@ -6556,6 +6556,10 @@
       {
         "id": "INT-9.01/f1-01.1",
         "prompt": "The temperature in a town at midnight is -7 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "group": "INT-9.01/f1-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -7 °C.",
         "context": "temperature",
         "answer": "-13",
         "accepted": [
@@ -6600,7 +6604,17 @@
       },
       {
         "id": "INT-9.01/f1-01.2",
-        "prompt": "The temperature in a town at midnight is -7 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m.\nAnswer: -13\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -7 °C.\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
+        "group": "INT-9.01/f1-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -7 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m.",
+            "answer": "-13"
+          }
+        ],
         "context": "temperature",
         "answer": "1",
         "accepted": [
@@ -6642,7 +6656,21 @@
       },
       {
         "id": "INT-9.01/f1-01.3",
-        "prompt": "The temperature in a town at midnight is -7 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m.\nAnswer: -13\n(b) By noon it has risen by 14 °C. Find the temperature at noon.\nAnswer: 1\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -7 °C.\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "group": "INT-9.01/f1-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -7 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m.",
+            "answer": "-13"
+          },
+          {
+            "prompt": "(b) By noon it has risen by 14 °C. Find the temperature at noon.",
+            "answer": "1"
+          }
+        ],
         "context": "temperature",
         "answer": "8",
         "accepted": [
@@ -6694,6 +6722,9 @@
       {
         "id": "INT-9.01/f2-01.1",
         "prompt": "(a) Find the value of -6 + 4.",
+        "group": "INT-9.01/f2-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -6736,7 +6767,16 @@
       },
       {
         "id": "INT-9.01/f2-01.2",
-        "prompt": "(a) Find the value of -6 + 4.\nAnswer: -2\n(b) Use your answer to (a) to find the value of -6 + 4 - (-4).",
+        "prompt": "(b) Use your answer to (a) to find the value of -6 + 4 - (-4).",
+        "group": "INT-9.01/f2-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the value of -6 + 4.",
+            "answer": "-2"
+          }
+        ],
         "context": null,
         "answer": "2",
         "accepted": [
@@ -6789,6 +6829,10 @@
       {
         "id": "INT-9.01/f3-01.1",
         "prompt": "A diving robot is at -10 m. The sea bed is at -17 m.\n(a) The robot rises 5 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "group": "INT-9.01/f3-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A diving robot is at -10 m. The sea bed is at -17 m.",
         "context": "robot",
         "answer": "-5",
         "accepted": [
@@ -6833,6 +6877,10 @@
       {
         "id": "INT-9.01/f4-01.1",
         "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "group": "INT-9.01/f4-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -3 °C.",
         "context": "temperature",
         "answer": "-9",
         "accepted": [
@@ -6877,7 +6925,17 @@
       },
       {
         "id": "INT-9.01/f4-01.2",
-        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m.\nAnswer: -9\n(b) By noon it has risen by 13 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(b) By noon it has risen by 13 °C. Find the temperature at noon. Leave out the units when you type.",
+        "group": "INT-9.01/f4-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -3 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m.",
+            "answer": "-9"
+          }
+        ],
         "context": "temperature",
         "answer": "4",
         "accepted": [
@@ -6919,7 +6977,21 @@
       },
       {
         "id": "INT-9.01/f4-01.3",
-        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m.\nAnswer: -9\n(b) By noon it has risen by 13 °C. Find the temperature at noon.\nAnswer: 4\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "group": "INT-9.01/f4-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -3 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m.",
+            "answer": "-9"
+          },
+          {
+            "prompt": "(b) By noon it has risen by 13 °C. Find the temperature at noon.",
+            "answer": "4"
+          }
+        ],
         "context": "temperature",
         "answer": "7",
         "accepted": [
@@ -6963,6 +7035,10 @@
       {
         "id": "INT-9.01/f5-01.1",
         "prompt": "A diving robot is at -9 m. The sea bed is at -22 m.\n(a) The robot rises 5 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "group": "INT-9.01/f5-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A diving robot is at -9 m. The sea bed is at -22 m.",
         "context": "robot",
         "answer": "-4",
         "accepted": [
@@ -7006,7 +7082,17 @@
       },
       {
         "id": "INT-9.01/f5-01.2",
-        "prompt": "A diving robot is at -9 m. The sea bed is at -22 m.\n(a) The robot rises 5 m. Find its new depth. Use a negative number for below the surface.\nAnswer: -4\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "prompt": "A diving robot is at -9 m. The sea bed is at -22 m.\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "group": "INT-9.01/f5-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A diving robot is at -9 m. The sea bed is at -22 m.",
+        "earlier": [
+          {
+            "prompt": "(a) The robot rises 5 m. Find its new depth. Use a negative number for below the surface.",
+            "answer": "-4"
+          }
+        ],
         "context": "robot",
         "answer": "18",
         "accepted": [
@@ -7050,6 +7136,9 @@
       {
         "id": "INT-9.01/f6-01.1",
         "prompt": "(a) Work out 2 - 4 - (-5).",
+        "group": "INT-9.01/f6-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "3",
         "accepted": [
@@ -7100,7 +7189,16 @@
       },
       {
         "id": "INT-9.01/f6-01.2",
-        "prompt": "(a) Work out 2 - 4 - (-5).\nAnswer: 3\n(b) Use your answer to (a) to work out 2 - 4 - (-5) - 8.",
+        "prompt": "(b) Use your answer to (a) to work out 2 - 4 - (-5) - 8.",
+        "group": "INT-9.01/f6-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2 - 4 - (-5).",
+            "answer": "3"
+          }
+        ],
         "context": null,
         "answer": "-5",
         "accepted": [
@@ -7156,6 +7254,10 @@
       {
         "id": "INT-9.01/f7-01.1",
         "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "group": "INT-9.01/f7-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -3 °C.",
         "context": "temperature",
         "answer": "-8",
         "accepted": [
@@ -7200,7 +7302,17 @@
       },
       {
         "id": "INT-9.01/f7-01.2",
-        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m.\nAnswer: -8\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
+        "group": "INT-9.01/f7-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -3 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m.",
+            "answer": "-8"
+          }
+        ],
         "context": "temperature",
         "answer": "6",
         "accepted": [
@@ -7242,7 +7354,21 @@
       },
       {
         "id": "INT-9.01/f7-01.3",
-        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m.\nAnswer: -8\n(b) By noon it has risen by 14 °C. Find the temperature at noon.\nAnswer: 6\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "group": "INT-9.01/f7-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -3 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m.",
+            "answer": "-8"
+          },
+          {
+            "prompt": "(b) By noon it has risen by 14 °C. Find the temperature at noon.",
+            "answer": "6"
+          }
+        ],
         "context": "temperature",
         "answer": "9",
         "accepted": [
@@ -7286,6 +7412,9 @@
       {
         "id": "INT-9.01/f8-01.1",
         "prompt": "(a) Work out 5 - 7 - (-3).",
+        "group": "INT-9.01/f8-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "1",
         "accepted": [
@@ -7336,7 +7465,16 @@
       },
       {
         "id": "INT-9.01/f8-01.2",
-        "prompt": "(a) Work out 5 - 7 - (-3).\nAnswer: 1\n(b) Use your answer to (a) to work out 5 - 7 - (-3) - 9.",
+        "prompt": "(b) Use your answer to (a) to work out 5 - 7 - (-3) - 9.",
+        "group": "INT-9.01/f8-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5 - 7 - (-3).",
+            "answer": "1"
+          }
+        ],
         "context": null,
         "answer": "-8",
         "accepted": [
@@ -7392,6 +7530,9 @@
       {
         "id": "INT-9.01/f9-01.1",
         "prompt": "(a) Work out 5 - 8 - (-8).",
+        "group": "INT-9.01/f9-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "5",
         "accepted": [
@@ -7442,7 +7583,16 @@
       },
       {
         "id": "INT-9.01/f9-01.2",
-        "prompt": "(a) Work out 5 - 8 - (-8).\nAnswer: 5\n(b) Use your answer to (a) to work out 5 - 8 - (-8) - 9.",
+        "prompt": "(b) Use your answer to (a) to work out 5 - 8 - (-8) - 9.",
+        "group": "INT-9.01/f9-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 5 - 8 - (-8).",
+            "answer": "5"
+          }
+        ],
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -7498,6 +7648,9 @@
       {
         "id": "INT-9.01/f10-01.1",
         "prompt": "(a) Work out 7 - 11 - (-2).",
+        "group": "INT-9.01/f10-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -7550,7 +7703,16 @@
       },
       {
         "id": "INT-9.01/f10-01.2",
-        "prompt": "(a) Work out 7 - 11 - (-2).\nAnswer: -2\n(b) Use your answer to (a) to work out 7 - 11 - (-2) - 7.",
+        "prompt": "(b) Use your answer to (a) to work out 7 - 11 - (-2) - 7.",
+        "group": "INT-9.01/f10-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 7 - 11 - (-2).",
+            "answer": "-2"
+          }
+        ],
         "context": null,
         "answer": "-9",
         "accepted": [
@@ -7606,6 +7768,10 @@
       {
         "id": "INT-9.01/f11-01.1",
         "prompt": "The temperature in a town at midnight is -4 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "group": "INT-9.01/f11-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -4 °C.",
         "context": "temperature",
         "answer": "-7",
         "accepted": [
@@ -7650,7 +7816,17 @@
       },
       {
         "id": "INT-9.01/f11-01.2",
-        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.\nAnswer: -7\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(b) By noon it has risen by 14 °C. Find the temperature at noon. Leave out the units when you type.",
+        "group": "INT-9.01/f11-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -4 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.",
+            "answer": "-7"
+          }
+        ],
         "context": "temperature",
         "answer": "7",
         "accepted": [
@@ -7692,7 +7868,21 @@
       },
       {
         "id": "INT-9.01/f11-01.3",
-        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.\nAnswer: -7\n(b) By noon it has risen by 14 °C. Find the temperature at noon.\nAnswer: 7\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "group": "INT-9.01/f11-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -4 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.",
+            "answer": "-7"
+          },
+          {
+            "prompt": "(b) By noon it has risen by 14 °C. Find the temperature at noon.",
+            "answer": "7"
+          }
+        ],
         "context": "temperature",
         "answer": "11",
         "accepted": [
@@ -7736,6 +7926,10 @@
       {
         "id": "INT-9.01/f12-01.1",
         "prompt": "A diving robot is at -15 m. The sea bed is at -25 m.\n(a) The robot rises 2 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "group": "INT-9.01/f12-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A diving robot is at -15 m. The sea bed is at -25 m.",
         "context": "robot",
         "answer": "-13",
         "accepted": [
@@ -7779,7 +7973,17 @@
       },
       {
         "id": "INT-9.01/f12-01.2",
-        "prompt": "A diving robot is at -15 m. The sea bed is at -25 m.\n(a) The robot rises 2 m. Find its new depth. Use a negative number for below the surface.\nAnswer: -13\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "prompt": "A diving robot is at -15 m. The sea bed is at -25 m.\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "group": "INT-9.01/f12-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A diving robot is at -15 m. The sea bed is at -25 m.",
+        "earlier": [
+          {
+            "prompt": "(a) The robot rises 2 m. Find its new depth. Use a negative number for below the surface.",
+            "answer": "-13"
+          }
+        ],
         "context": "robot",
         "answer": "12",
         "accepted": [
@@ -7823,6 +8027,9 @@
       {
         "id": "INT-9.01/f13-01.1",
         "prompt": "(a) Find the value of -11 + 9.",
+        "group": "INT-9.01/f13-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -7865,7 +8072,16 @@
       },
       {
         "id": "INT-9.01/f13-01.2",
-        "prompt": "(a) Find the value of -11 + 9.\nAnswer: -2\n(b) Use your answer to (a) to find the value of -11 + 9 - (-8).",
+        "prompt": "(b) Use your answer to (a) to find the value of -11 + 9 - (-8).",
+        "group": "INT-9.01/f13-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the value of -11 + 9.",
+            "answer": "-2"
+          }
+        ],
         "context": null,
         "answer": "6",
         "accepted": [
@@ -7918,6 +8134,9 @@
       {
         "id": "INT-9.01/f14-01.1",
         "prompt": "(a) Work out 4 - 10 - (-3).",
+        "group": "INT-9.01/f14-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -7970,7 +8189,16 @@
       },
       {
         "id": "INT-9.01/f14-01.2",
-        "prompt": "(a) Work out 4 - 10 - (-3).\nAnswer: -3\n(b) Use your answer to (a) to work out 4 - 10 - (-3) - 7.",
+        "prompt": "(b) Use your answer to (a) to work out 4 - 10 - (-3) - 7.",
+        "group": "INT-9.01/f14-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 4 - 10 - (-3).",
+            "answer": "-3"
+          }
+        ],
         "context": null,
         "answer": "-10",
         "accepted": [
@@ -8025,7 +8253,17 @@
       },
       {
         "id": "INT-9.01/f15-01.2",
-        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m.\nAnswer: -8\n(b) By noon it has risen by 11 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(b) By noon it has risen by 11 °C. Find the temperature at noon. Leave out the units when you type.",
+        "group": "INT-9.01/f15-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -3 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m.",
+            "answer": "-8"
+          }
+        ],
         "context": "temperature",
         "answer": "3",
         "accepted": [
@@ -8067,7 +8305,21 @@
       },
       {
         "id": "INT-9.01/f15-01.3",
-        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m.\nAnswer: -8\n(b) By noon it has risen by 11 °C. Find the temperature at noon.\nAnswer: 3\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "group": "INT-9.01/f15-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -3 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m.",
+            "answer": "-8"
+          },
+          {
+            "prompt": "(b) By noon it has risen by 11 °C. Find the temperature at noon.",
+            "answer": "3"
+          }
+        ],
         "context": "temperature",
         "answer": "6",
         "accepted": [
@@ -8111,6 +8363,9 @@
       {
         "id": "INT-9.01/f16-01.1",
         "prompt": "(a) Work out 2 - 10 - (-2).",
+        "group": "INT-9.01/f16-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-6",
         "accepted": [
@@ -8163,7 +8418,16 @@
       },
       {
         "id": "INT-9.01/f16-01.2",
-        "prompt": "(a) Work out 2 - 10 - (-2).\nAnswer: -6\n(b) Use your answer to (a) to work out 2 - 10 - (-2) - 6.",
+        "prompt": "(b) Use your answer to (a) to work out 2 - 10 - (-2) - 6.",
+        "group": "INT-9.01/f16-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 2 - 10 - (-2).",
+            "answer": "-6"
+          }
+        ],
         "context": null,
         "answer": "-12",
         "accepted": [
@@ -8219,6 +8483,10 @@
       {
         "id": "INT-9.01/f17-01.1",
         "prompt": "The temperature in a town at midnight is -2 °C.\n(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "group": "INT-9.01/f17-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -2 °C.",
         "context": "temperature",
         "answer": "-4",
         "accepted": [
@@ -8263,7 +8531,17 @@
       },
       {
         "id": "INT-9.01/f17-01.2",
-        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m.\nAnswer: -4\n(b) By noon it has risen by 12 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(b) By noon it has risen by 12 °C. Find the temperature at noon. Leave out the units when you type.",
+        "group": "INT-9.01/f17-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -2 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m.",
+            "answer": "-4"
+          }
+        ],
         "context": "temperature",
         "answer": "8",
         "accepted": [
@@ -8305,7 +8583,21 @@
       },
       {
         "id": "INT-9.01/f17-01.3",
-        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m.\nAnswer: -4\n(b) By noon it has risen by 12 °C. Find the temperature at noon.\nAnswer: 8\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "group": "INT-9.01/f17-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -2 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m.",
+            "answer": "-4"
+          },
+          {
+            "prompt": "(b) By noon it has risen by 12 °C. Find the temperature at noon.",
+            "answer": "8"
+          }
+        ],
         "context": "temperature",
         "answer": "10",
         "accepted": [
@@ -8349,6 +8641,9 @@
       {
         "id": "INT-9.01/f18-01.1",
         "prompt": "(a) Work out 3 - 9 - (-5).",
+        "group": "INT-9.01/f18-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-1",
         "accepted": [
@@ -8401,7 +8696,16 @@
       },
       {
         "id": "INT-9.01/f18-01.2",
-        "prompt": "(a) Work out 3 - 9 - (-5).\nAnswer: -1\n(b) Use your answer to (a) to work out 3 - 9 - (-5) - 3.",
+        "prompt": "(b) Use your answer to (a) to work out 3 - 9 - (-5) - 3.",
+        "group": "INT-9.01/f18-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 3 - 9 - (-5).",
+            "answer": "-1"
+          }
+        ],
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -8457,6 +8761,9 @@
       {
         "id": "INT-9.01/f19-01.1",
         "prompt": "(a) Find the value of -9 + 6.",
+        "group": "INT-9.01/f19-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -8499,7 +8806,16 @@
       },
       {
         "id": "INT-9.01/f19-01.2",
-        "prompt": "(a) Find the value of -9 + 6.\nAnswer: -3\n(b) Use your answer to (a) to find the value of -9 + 6 - (-4).",
+        "prompt": "(b) Use your answer to (a) to find the value of -9 + 6 - (-4).",
+        "group": "INT-9.01/f19-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the value of -9 + 6.",
+            "answer": "-3"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8552,6 +8868,9 @@
       {
         "id": "INT-9.01/f20-01.1",
         "prompt": "(a) Find the value of -11 + 8.",
+        "group": "INT-9.01/f20-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -8594,7 +8913,16 @@
       },
       {
         "id": "INT-9.01/f20-01.2",
-        "prompt": "(a) Find the value of -11 + 8.\nAnswer: -3\n(b) Use your answer to (a) to find the value of -11 + 8 - (-4).",
+        "prompt": "(b) Use your answer to (a) to find the value of -11 + 8 - (-4).",
+        "group": "INT-9.01/f20-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the value of -11 + 8.",
+            "answer": "-3"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8647,6 +8975,9 @@
       {
         "id": "INT-9.01/f21-01.1",
         "prompt": "(a) Find the value of -9 + 2.",
+        "group": "INT-9.01/f21-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-7",
         "accepted": [
@@ -8689,7 +9020,16 @@
       },
       {
         "id": "INT-9.01/f21-01.2",
-        "prompt": "(a) Find the value of -9 + 2.\nAnswer: -7\n(b) Use your answer to (a) to find the value of -9 + 2 - (-8).",
+        "prompt": "(b) Use your answer to (a) to find the value of -9 + 2 - (-8).",
+        "group": "INT-9.01/f21-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the value of -9 + 2.",
+            "answer": "-7"
+          }
+        ],
         "context": null,
         "answer": "1",
         "accepted": [
@@ -8742,6 +9082,10 @@
       {
         "id": "INT-9.01/f22-01.1",
         "prompt": "A diving robot is at -9 m. The sea bed is at -14 m.\n(a) The robot rises 4 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "group": "INT-9.01/f22-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A diving robot is at -9 m. The sea bed is at -14 m.",
         "context": "robot",
         "answer": "-5",
         "accepted": [
@@ -8785,7 +9129,17 @@
       },
       {
         "id": "INT-9.01/f22-01.2",
-        "prompt": "A diving robot is at -9 m. The sea bed is at -14 m.\n(a) The robot rises 4 m. Find its new depth. Use a negative number for below the surface.\nAnswer: -5\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "prompt": "A diving robot is at -9 m. The sea bed is at -14 m.\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "group": "INT-9.01/f22-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A diving robot is at -9 m. The sea bed is at -14 m.",
+        "earlier": [
+          {
+            "prompt": "(a) The robot rises 4 m. Find its new depth. Use a negative number for below the surface.",
+            "answer": "-5"
+          }
+        ],
         "context": "robot",
         "answer": "9",
         "accepted": [
@@ -8829,6 +9183,10 @@
       {
         "id": "INT-9.01/f23-01.1",
         "prompt": "A diving robot is at -15 m. The sea bed is at -24 m.\n(a) The robot rises 9 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "group": "INT-9.01/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "A diving robot is at -15 m. The sea bed is at -24 m.",
         "context": "robot",
         "answer": "-6",
         "accepted": [
@@ -8872,7 +9230,17 @@
       },
       {
         "id": "INT-9.01/f23-01.2",
-        "prompt": "A diving robot is at -15 m. The sea bed is at -24 m.\n(a) The robot rises 9 m. Find its new depth. Use a negative number for below the surface.\nAnswer: -6\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "prompt": "A diving robot is at -15 m. The sea bed is at -24 m.\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "group": "INT-9.01/f23-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A diving robot is at -15 m. The sea bed is at -24 m.",
+        "earlier": [
+          {
+            "prompt": "(a) The robot rises 9 m. Find its new depth. Use a negative number for below the surface.",
+            "answer": "-6"
+          }
+        ],
         "context": "robot",
         "answer": "18",
         "accepted": [
@@ -8916,6 +9284,9 @@
       {
         "id": "INT-9.01/f24-01.1",
         "prompt": "(a) Find the value of -8 + 6.",
+        "group": "INT-9.01/f24-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -8958,7 +9329,16 @@
       },
       {
         "id": "INT-9.01/f24-01.2",
-        "prompt": "(a) Find the value of -8 + 6.\nAnswer: -2\n(b) Use your answer to (a) to find the value of -8 + 6 - (-5).",
+        "prompt": "(b) Use your answer to (a) to find the value of -8 + 6 - (-5).",
+        "group": "INT-9.01/f24-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Find the value of -8 + 6.",
+            "answer": "-2"
+          }
+        ],
         "context": null,
         "answer": "3",
         "accepted": [
@@ -9010,7 +9390,17 @@
       },
       {
         "id": "INT-9.01/f25-01.2",
-        "prompt": "The temperature in a town at midnight is -5 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.\nAnswer: -8\n(b) By noon it has risen by 7 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -5 °C.\n(b) By noon it has risen by 7 °C. Find the temperature at noon. Leave out the units when you type.",
+        "group": "INT-9.01/f25-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -5 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.",
+            "answer": "-8"
+          }
+        ],
         "context": "temperature",
         "answer": "-1",
         "accepted": [
@@ -9062,7 +9452,21 @@
       },
       {
         "id": "INT-9.01/f25-01.3",
-        "prompt": "The temperature in a town at midnight is -5 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.\nAnswer: -8\n(b) By noon it has risen by 7 °C. Find the temperature at noon.\nAnswer: -1\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -5 °C.\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "group": "INT-9.01/f25-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -5 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.",
+            "answer": "-8"
+          },
+          {
+            "prompt": "(b) By noon it has risen by 7 °C. Find the temperature at noon.",
+            "answer": "-1"
+          }
+        ],
         "context": "temperature",
         "answer": "4",
         "accepted": [
@@ -9114,6 +9518,9 @@
       {
         "id": "INT-9.01/f26-01.1",
         "prompt": "(a) Work out 7 - 12 - (-7).",
+        "group": "INT-9.01/f26-01",
+        "part": 1,
+        "parts": 2,
         "context": null,
         "answer": "2",
         "accepted": [
@@ -9164,7 +9571,16 @@
       },
       {
         "id": "INT-9.01/f26-01.2",
-        "prompt": "(a) Work out 7 - 12 - (-7).\nAnswer: 2\n(b) Use your answer to (a) to work out 7 - 12 - (-7) - 9.",
+        "prompt": "(b) Use your answer to (a) to work out 7 - 12 - (-7) - 9.",
+        "group": "INT-9.01/f26-01",
+        "part": 2,
+        "parts": 2,
+        "earlier": [
+          {
+            "prompt": "(a) Work out 7 - 12 - (-7).",
+            "answer": "2"
+          }
+        ],
         "context": null,
         "answer": "-7",
         "accepted": [
@@ -9219,7 +9635,17 @@
       },
       {
         "id": "INT-9.01/f27-01.2",
-        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m.\nAnswer: -4\n(b) By noon it has risen by 9 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(b) By noon it has risen by 9 °C. Find the temperature at noon. Leave out the units when you type.",
+        "group": "INT-9.01/f27-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -2 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m.",
+            "answer": "-4"
+          }
+        ],
         "context": "temperature",
         "answer": "5",
         "accepted": [
@@ -9261,7 +9687,21 @@
       },
       {
         "id": "INT-9.01/f27-01.3",
-        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m.\nAnswer: -4\n(b) By noon it has risen by 9 °C. Find the temperature at noon.\nAnswer: 5\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "group": "INT-9.01/f27-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -2 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m.",
+            "answer": "-4"
+          },
+          {
+            "prompt": "(b) By noon it has risen by 9 °C. Find the temperature at noon.",
+            "answer": "5"
+          }
+        ],
         "context": "temperature",
         "answer": "7",
         "accepted": [
@@ -9304,7 +9744,17 @@
       },
       {
         "id": "INT-9.01/f28-01.2",
-        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.\nAnswer: -7\n(b) By noon it has risen by 11 °C. Find the temperature at noon. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(b) By noon it has risen by 11 °C. Find the temperature at noon. Leave out the units when you type.",
+        "group": "INT-9.01/f28-01",
+        "part": 2,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -4 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.",
+            "answer": "-7"
+          }
+        ],
         "context": "temperature",
         "answer": "4",
         "accepted": [
@@ -9346,7 +9796,21 @@
       },
       {
         "id": "INT-9.01/f28-01.3",
-        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.\nAnswer: -7\n(b) By noon it has risen by 11 °C. Find the temperature at noon.\nAnswer: 4\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(c) Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+        "group": "INT-9.01/f28-01",
+        "part": 3,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -4 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m.",
+            "answer": "-7"
+          },
+          {
+            "prompt": "(b) By noon it has risen by 11 °C. Find the temperature at noon.",
+            "answer": "4"
+          }
+        ],
         "context": "temperature",
         "answer": "8",
         "accepted": [
@@ -9383,6 +9847,261 @@
             "failingStep": "INT-9.01/s3",
             "reveals": [
               "INT-8.03"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "easy": [],
+    "standard": [],
+    "exam": [
+      {
+        "id": "INT-9.01/f3-01.2",
+        "prompt": "A diving robot is at -10 m. The sea bed is at -17 m.\n(b) Find how far the robot is above the sea bed now. Leave out the units when you type.",
+        "group": "INT-9.01/f3-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "A diving robot is at -10 m. The sea bed is at -17 m.",
+        "earlier": [
+          {
+            "prompt": "(a) The robot rises 5 m. Find its new depth. Use a negative number for below the surface.",
+            "answer": "-5"
+          }
+        ],
+        "context": "robot",
+        "answer": "12",
+        "accepted": [
+          "12",
+          "12.0",
+          "+12",
+          "12.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-9.01/s2": "Below zero: 5. Above zero: 17. 17 - 5 = 12, so 12.",
+          "INT-9.01/s3": "Below zero: 5. Above zero: 17. 17 - 5 = 12, so 12.",
+          "INT-9.01/s4": "Below zero: 5. Above zero: 17. 17 - 5 = 12, so 12.",
+          "INT-9.01/s1": "Taking away a negative adds: - (-17) is + 17."
+        },
+        "templateId": "INT-9.01/t-exam-robot",
+        "numbers": [
+          "10",
+          "17",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "-22",
+            "mistakeId": "INT-9.01/m1",
+            "failingStep": "INT-9.01/s1",
+            "reveals": [
+              "INT-8.04"
+            ]
+          },
+          {
+            "value": "22",
+            "mistakeId": "INT-9.01/m2",
+            "failingStep": "INT-9.01/s3",
+            "reveals": [
+              "INT-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-9.01/f15-01.1",
+        "prompt": "The temperature in a town at midnight is -3 °C.\n(a) By 6 a.m. it has fallen by 5 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "group": "INT-9.01/f15-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -3 °C.",
+        "context": "temperature",
+        "answer": "-8",
+        "accepted": [
+          "-8",
+          "−8",
+          "-8.0",
+          "−8.0",
+          "-8.00",
+          "−8.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-9.01/s2": "Both are below zero: 3 + 5 = 8, so -8.",
+          "INT-9.01/s3": "Both are below zero: 3 + 5 = 8, so -8.",
+          "INT-9.01/s4": "Both are below zero: 3 + 5 = 8, so -8."
+        },
+        "templateId": "INT-9.01/t-exam-temperature",
+        "numbers": [
+          "3",
+          "6",
+          "5",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "8",
+            "mistakeId": "INT-9.01/m2",
+            "failingStep": "INT-9.01/s3",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "INT-9.01/m3",
+            "failingStep": "INT-9.01/s4",
+            "reveals": [
+              "INT-8.04"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-9.01/f25-01.1",
+        "prompt": "The temperature in a town at midnight is -5 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "group": "INT-9.01/f25-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -5 °C.",
+        "context": "temperature",
+        "answer": "-8",
+        "accepted": [
+          "-8",
+          "−8",
+          "-8.0",
+          "−8.0",
+          "-8.00",
+          "−8.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-9.01/s2": "Both are below zero: 5 + 3 = 8, so -8.",
+          "INT-9.01/s3": "Both are below zero: 5 + 3 = 8, so -8.",
+          "INT-9.01/s4": "Both are below zero: 5 + 3 = 8, so -8."
+        },
+        "templateId": "INT-9.01/t-exam-temperature",
+        "numbers": [
+          "5",
+          "6",
+          "3",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "8",
+            "mistakeId": "INT-9.01/m2",
+            "failingStep": "INT-9.01/s3",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "INT-9.01/m3",
+            "failingStep": "INT-9.01/s4",
+            "reveals": [
+              "INT-8.04"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-9.01/f27-01.1",
+        "prompt": "The temperature in a town at midnight is -2 °C.\n(a) By 6 a.m. it has fallen by 2 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "group": "INT-9.01/f27-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -2 °C.",
+        "context": "temperature",
+        "answer": "-4",
+        "accepted": [
+          "-4",
+          "−4",
+          "-4.0",
+          "−4.0",
+          "-4.00",
+          "−4.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-9.01/s2": "Both are below zero: 2 + 2 = 4, so -4.",
+          "INT-9.01/s3": "Both are below zero: 2 + 2 = 4, so -4.",
+          "INT-9.01/s4": "Both are below zero: 2 + 2 = 4, so -4."
+        },
+        "templateId": "INT-9.01/t-exam-temperature",
+        "numbers": [
+          "2",
+          "6",
+          "2",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "4",
+            "mistakeId": "INT-9.01/m2",
+            "failingStep": "INT-9.01/s3",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "0",
+            "mistakeId": "INT-9.01/m3",
+            "failingStep": "INT-9.01/s4",
+            "reveals": [
+              "INT-8.04"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-9.01/f28-01.1",
+        "prompt": "The temperature in a town at midnight is -4 °C.\n(a) By 6 a.m. it has fallen by 3 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+        "group": "INT-9.01/f28-01",
+        "part": 1,
+        "parts": 3,
+        "stem": "The temperature in a town at midnight is -4 °C.",
+        "context": "temperature",
+        "answer": "-7",
+        "accepted": [
+          "-7",
+          "−7",
+          "-7.0",
+          "−7.0",
+          "-7.00",
+          "−7.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-9.01/s2": "Both are below zero: 4 + 3 = 7, so -7.",
+          "INT-9.01/s3": "Both are below zero: 4 + 3 = 7, so -7.",
+          "INT-9.01/s4": "Both are below zero: 4 + 3 = 7, so -7."
+        },
+        "templateId": "INT-9.01/t-exam-temperature",
+        "numbers": [
+          "4",
+          "6",
+          "3",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "7",
+            "mistakeId": "INT-9.01/m2",
+            "failingStep": "INT-9.01/s3",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "INT-9.01/m3",
+            "failingStep": "INT-9.01/s4",
+            "reveals": [
+              "INT-8.04"
             ]
           }
         ]
