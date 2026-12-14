@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PinBoxes } from '../../components/auth/PinBoxes'
 import { Link } from 'react-router-dom'
 import { AVATARS, Avatar, DEFAULT_AVATAR_ID } from '@/components/avatars'
 import { AuthFrame, AxError, AxField, AxTick, type SideStep } from './AuthFrame'
@@ -174,8 +175,8 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     </div>
   )
 
-  const frame = (p: { title: string; lead?: React.ReactNode; icon?: number; cluster?: [number, number, number]; children: React.ReactNode }) => (
-    <AuthFrame {...p} side={side} back={back} overlay={mode === 'add'}>
+  const frame = (p: { title: string; lead?: React.ReactNode; children: React.ReactNode }) => (
+    <AuthFrame {...p} icon={null} cluster={null} side={side} back={back} overlay={mode === 'add'}>
       {p.children}
       {dotRow}
     </AuthFrame>
@@ -188,26 +189,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
         relock || !needsPin
           ? 'You need your PIN to add a learner.'
           : 'Pick 4 digits. You use this PIN to add learners and change settings. Learners never need it.',
-      icon: 5,
-      cluster: [5, 8, 4],
       children: (
         <form onSubmit={submitPin} className="ax-form" noValidate>
-          <AxField
-            id="ob-pin"
-            label="Your 4-digit PIN"
-            size="big"
-            type="password"
-            inputMode="numeric"
-            maxLength={4}
-            value={parentPin}
-            onChange={(e) => {
-              setParentPin(e.target.value.replace(/\D/g, ''))
-              setError('')
-            }}
-            placeholder="••••"
-            autoComplete="off"
-            autoFocus
-          />
+          <PinBoxes id="ob-pin" label="Your 4-digit PIN" value={parentPin} onChange={(v) => { setParentPin(v); setError('') }} autoFocus />
           <AxError message={error} />
           <div className="ax-btns">
             <button type="submit" className="ax-btn" disabled={busy}>
@@ -223,8 +207,6 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     return frame({
       title: mode === 'onboard' ? 'Who is your first learner?' : 'Who is the learner?',
       lead: 'A first name or nickname is enough.',
-      icon: 7,
-      cluster: [7, 11, 1],
       children: (
         <form onSubmit={submitName} className="ax-form" noValidate>
           <AxField
@@ -255,8 +237,6 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     return frame({
       title: 'Choose a Gradia ID',
       lead: `You choose it. ${first || 'Your learner'} types it to log in on any phone. You can skip this.`,
-      icon: 11,
-      cluster: [11, 7, 0],
       children: (
         <form
           onSubmit={(e) => {
@@ -292,26 +272,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     return frame({
       title: `Set ${first || 'the learner'}’s PIN`,
       lead: `4 digits. You choose it, and ${first || 'your learner'} types it every time they log in.`,
-      icon: 1,
-      cluster: [1, 9, 4],
       children: (
         <form onSubmit={submitLpin} className="ax-form" noValidate>
-          <AxField
-            id="cl-pin"
-            label="Learner's 4-digit PIN"
-            size="big"
-            type="password"
-            inputMode="numeric"
-            maxLength={4}
-            value={lpin}
-            onChange={(e) => {
-              setLpin(e.target.value.replace(/\D/g, ''))
-              setError('')
-            }}
-            placeholder="••••"
-            autoComplete="off"
-            autoFocus
-          />
+          <PinBoxes id="cl-pin" label="Learner's 4-digit PIN" value={lpin} onChange={(v) => { setLpin(v); setError('') }} autoFocus />
           <AxError message={error} />
           <div className="ax-btns">
             <button type="submit" className="ax-btn">
@@ -327,8 +290,6 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     return frame({
       title: 'Which grade?',
       lead: 'Joining Grade 7, 8 or 9 in January 2027.',
-      icon: 3,
-      cluster: [3, 2, 9],
       children: (
         <form
           onSubmit={(e) => {
@@ -380,8 +341,6 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   if (step === 'confirm') {
     return frame({
       title: 'Check and finish',
-      icon: 9,
-      cluster: [9, 3, 7],
       children: (
         <form onSubmit={submitCreate} className="ax-form" noValidate>
           <dl className="ax-sum">
@@ -433,8 +392,8 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           ? `Gradia ID: ${createdId}. This is how ${first} signs in, with the PIN you set. Write it down.`
           : `You'll see ${first} on the next screen. Tap their picture to start.`
       }
-      icon={9}
-      cluster={[9, 3, 7]}
+      icon={null}
+      cluster={null}
       side={
         mode === 'onboard'
           ? {

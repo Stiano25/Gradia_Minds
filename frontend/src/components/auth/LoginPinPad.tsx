@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { PinBoxes } from './PinBoxes'
 import '@/styles/login-flow.css'
 
 export interface LoginPinResult {
@@ -130,11 +131,7 @@ export const LoginPinPad = ({ onSubmit, onSuccess, showForgot = false, children 
 
   return (
     <div className="lg-pin">
-      <div className={`lg-dots${shake ? ' shake' : ''}`} role="img" aria-label={`${pin.length} of ${PIN_LENGTH} digits typed`}>
-        {Array.from({ length: PIN_LENGTH }, (_, i) => (
-          <i key={i} className={i < pin.length ? 'on' : ''} />
-        ))}
-      </div>
+      <PinBoxes value={pin} shake={shake} length={PIN_LENGTH} />
       <p className={`lg-pin-msg${bad && !forgotShown ? ' bad' : ''}`} role="status" aria-live="polite">
         {status}
       </p>

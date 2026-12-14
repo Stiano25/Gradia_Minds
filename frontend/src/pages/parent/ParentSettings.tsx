@@ -19,6 +19,7 @@ import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
 import type { FamilyProfile } from '@/types'
 import type { PaymentRecord, SubscriptionStatus } from '@/lib/api'
+import { PinBoxes } from '@/components/auth/PinBoxes'
 import { AvatarPicker } from '@/components/auth/AvatarPicker'
 import { Avatar } from '@/components/avatars'
 import { BandTitle } from '@/components/parent/BandSlots'
@@ -546,17 +547,7 @@ export const ParentSettings = () => {
 
               <div>
                 <label htmlFor="reset-pin" className="gp-label">New 4-digit PIN</label>
-                <input
-                  id="reset-pin"
-                  type="password"
-                  inputMode="numeric"
-                  maxLength={4}
-                  value={newPin}
-                  onChange={(e) => setNewPin(e.target.value.replace(/\D/g, ''))}
-                  placeholder="4 digits"
-                  className="gp-input text-center font-semibold tracking-[0.4em]"
-                  required
-                />
+                <PinBoxes id="reset-pin" label="New 4-digit PIN" value={newPin} onChange={setNewPin} />
               </div>
 
               <div className="gp-modal-actions">
@@ -607,17 +598,7 @@ export const ParentSettings = () => {
             <form onSubmit={handleDeleteChild} className="space-y-5">
               <div>
                 <label htmlFor="delete-pin" className="gp-label">Parent 4-digit PIN</label>
-                <input
-                  id="delete-pin"
-                  type="password"
-                  inputMode="numeric"
-                  maxLength={4}
-                  value={parentPinForDelete}
-                  onChange={(e) => setParentPinForDelete(e.target.value.replace(/\D/g, ''))}
-                  placeholder="Parent PIN"
-                  className="gp-input is-danger text-center font-semibold tracking-[0.4em]"
-                  required
-                />
+                <PinBoxes id="delete-pin" label="Parent 4-digit PIN" value={parentPinForDelete} onChange={setParentPinForDelete} danger />
               </div>
 
               <div className="gp-modal-actions">
