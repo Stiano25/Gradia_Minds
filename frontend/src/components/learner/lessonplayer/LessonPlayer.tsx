@@ -6,7 +6,6 @@ import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, Play, Star, X } 
 import { RoundDoneStage } from '@/components/learner/celebrations/Celebrations'
 import { AnswerInput } from './AnswerInput'
 import { CloseSheet, CorrectSheet, SheetNext, answerStatus } from './FeedbackSheet'
-import { playSignalSound } from '@/lib/quizSound'
 import { QuestionPaper } from './QuestionPaper'
 import { splitDigits } from './handwritten'
 import { StepBoxes } from './StepBoxes'
@@ -65,7 +64,6 @@ export function FeedbackBox({ f, cta, answer }: { f: Feedback | null; cta: Cta |
   const [fixed, setFixed] = useState<Feedback | null>(null)
   useEffect(() => {
     if (f) ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
-    if (f && (f.kind === 'wrong' || f.kind === 'reveal')) playSignalSound('wrong')
   }, [f])
   if (!f) return null
   if (f.kind === 'correct') {
