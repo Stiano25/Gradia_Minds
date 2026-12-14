@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ICO } from './careers'
-import { NAV_ITEMS } from './nav'
+import { NAV_ITEMS, currentIndex } from './nav'
 
 interface Props {
   open: boolean
@@ -10,10 +10,11 @@ interface Props {
 }
 
 export function MenuOverlay({ open, fixed = false }: Props) {
+  const { pathname } = useLocation()
   const gridRef = useRef<HTMLDivElement>(null)
   const ringRef = useRef<HTMLElement>(null)
   const itemRefs = useRef<(HTMLElement | null)[]>([])
-  const [cur, setCur] = useState(0)
+  const [cur, setCur] = useState(() => currentIndex(pathname))
 
   const put = useCallback((i: number, draw: boolean) => {
     const g = gridRef.current
@@ -79,15 +80,7 @@ export function MenuOverlay({ open, fixed = false }: Props) {
               {inner}
             </Link>
           ) : (
-            <a
-              key={item.key}
-              href="#"
-              {...common}
-              onClick={(e) => {
-                e.preventDefault()
-                choose(i)
-              }}
-            >
+            <a key={item.key} href={item.href} {...common}>
               {inner}
             </a>
           )

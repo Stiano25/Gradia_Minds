@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { GradiaLogo } from './GradiaLogo'
-import { NAV_ITEMS } from './nav'
+import { NAV_ITEMS, currentIndex } from './nav'
 
 interface Props {
   open: boolean
@@ -14,7 +14,7 @@ export function NavBar({ open, onToggle, placeKey = 0 }: Props) {
   const boxRef = useRef<HTMLDivElement>(null)
   const uRef = useRef<SVGSVGElement>(null)
   const linkRefs = useRef<(HTMLElement | null)[]>([])
-  const [cur, setCur] = useState(0)
+  const cur = currentIndex(useLocation().pathname)
   const [hover, setHover] = useState<number | null>(null)
   const target = hover ?? cur
   const targetRef = useRef(target)
@@ -60,7 +60,7 @@ export function NavBar({ open, onToggle, placeKey = 0 }: Props) {
 
   return (
     <nav className="gm-nav">
-      <GradiaLogo />
+      <Link to="/" className="lgl" aria-label="Gradia Minds home"><GradiaLogo /></Link>
       <div className="links" ref={boxRef} onMouseLeave={() => setHover(null)}>
         {NAV_ITEMS.map((item, i) => {
           const common = {
@@ -72,19 +72,11 @@ export function NavBar({ open, onToggle, placeKey = 0 }: Props) {
             onMouseEnter: () => setHover(i),
           }
           return item.to ? (
-            <Link key={item.key} to={item.to} {...common} onClick={() => setCur(i)}>
+            <Link key={item.key} to={item.to} {...common}>
               {item.label}
             </Link>
           ) : (
-            <a
-              key={item.key}
-              href="#"
-              {...common}
-              onClick={(e) => {
-                e.preventDefault()
-                setCur(i)
-              }}
-            >
+            <a key={item.key} href={item.href} {...common}>
               {item.label}
             </a>
           )

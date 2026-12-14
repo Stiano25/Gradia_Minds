@@ -10,6 +10,9 @@ import { LoginParent } from '@/pages/landing/LoginParent'
 import { LoginLearnerId } from '@/pages/landing/LoginLearnerId'
 import { LoginLearnerPin } from '@/pages/landing/LoginLearnerPin'
 import { Landing } from '@/pages/landing/Landing'
+import { About } from '@/pages/landing/gradia/About'
+import { Blog } from '@/pages/landing/gradia/Blog'
+import { BlogPost } from '@/pages/landing/gradia/BlogPost'
 import { Signup } from '@/pages/landing/Signup'
 import { NotFound } from '@/pages/NotFound'
 import { LearnerPage } from '@/components/layout/LearnerPage'
@@ -203,6 +206,9 @@ function App() {
       <ToastContainer />
       <Routes>
         <Route path="/" element={<HomeRoute />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/login" element={<Login />} />
         <Route path="/login/learner" element={<LoginLearnerId />} />
         <Route path="/login/learner/pin" element={<LoginLearnerPin />} />
