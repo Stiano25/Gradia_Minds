@@ -137,12 +137,19 @@ export interface QueueStatus {
   sending: boolean
   /** The last send failed while answers were waiting (offline shows its own strip). */
   failed: boolean
+  /** The server said the login has ended (401 or expired): the child must type their PIN again. */
+  authExpired: boolean
 }
-let status: QueueStatus = { sending: false, failed: false }
+let status: QueueStatus = { sending: false, failed: false, authExpired: false }
 const statusListeners = new Set<() => void>()
 
 function setStatus(next: Partial<QueueStatus>): void {
-  if ((next.sending ?? status.sending) === status.sending && (next.failed ?? status.failed) === status.failed) return
+  if (
+    (next.sending ?? status.sending) === status.sending &&
+    (next.failed ?? status.failed) === status.failed &&
+    (next.authExpired ?? status.authExpired) === status.authExpired
+  )
+    return
   status = { ...status, ...next }
   statusListeners.forEach((l) => l())
 }
@@ -160,7 +167,7 @@ export function subscribeQueueStatus(listener: () => void): () => void {
 
 let sending = false
 let sendTimer: ReturnType<typeof setInterval> | null = null
-let started = false
+let users = 0
 
 /** Queue one answer for the logged-in learner, then try to send. Never throws. */
 export async function recordAnswer(input: AnswerInput): Promise<void> {
@@ -186,6 +193,7 @@ export async function flush(): Promise<void> {
   if (!userId) return
   sending = true
   let failed = false
+  let authExpired = false
   try {
     const { api } = await import('@/lib/api')
     // Drain the queue: keep sending while the last reply made progress.
@@ -202,32 +210,40 @@ export async function flush(): Promise<void> {
         break
       }
     }
-  } catch {
+  } catch (err) {
     // offline, 401, 402, 404, 429, 500 or a network error: keep everything and retry later.
     failed = true
+    const e = err as { status?: number; message?: string } | null
+    if (e?.status === 401 || /expired/i.test(e?.message ?? '')) authExpired = true
   } finally {
     sending = false
-    setStatus({ sending: false, failed })
+    setStatus({ sending: false, failed, authExpired })
   }
 }
 
-/** Start the background sender: on open, on reconnect and every 30s while waiting. */
+/** Start the background sender: on open, on reconnect and every 30s while waiting. Safe to call from several places. */
 export function startAnswerQueue(): () => void {
   void flush()
-  if (started) return () => {}
-  started = true
-  const onOnline = () => void flush()
-  try {
-    window.addEventListener('online', onOnline)
-  } catch {
-    /* ignore */
+  users += 1
+  if (users === 1) {
+    try {
+      window.addEventListener('online', onOnline)
+    } catch {
+      /* ignore */
+    }
+    try {
+      sendTimer = setInterval(() => void flush(), SEND_INTERVAL_MS)
+    } catch {
+      /* ignore */
+    }
   }
-  try {
-    sendTimer = setInterval(() => void flush(), SEND_INTERVAL_MS)
-  } catch {
-    /* ignore */
-  }
+  let stopped = false
   return () => {
+    if (stopped) return
+    stopped = true
+    users -= 1
+    if (users > 0) return
+    users = 0
     try {
       window.removeEventListener('online', onOnline)
     } catch {
@@ -237,6 +253,9 @@ export function startAnswerQueue(): () => void {
       clearInterval(sendTimer)
       sendTimer = null
     }
-    started = false
   }
+}
+
+function onOnline(): void {
+  void flush()
 }

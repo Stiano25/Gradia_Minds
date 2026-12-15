@@ -8,6 +8,7 @@ import {
 } from './parentWeeklyReportShape.js';
 import {
   compareActionPractice,
+  endedWithStepBack,
   nairobiDateKey,
   nairobiWeekWindow,
   parentFamilyStatus,
@@ -363,17 +364,18 @@ export const getChildWeeklyReport = async (parentId, childId) => {
       const family = addFamily(families, familyId, familyName, parseRoundTime(round.at));
       const outcomeKey = `step:${stepId}`;
       const mastery = masteryByOutcome.get(outcomeKey);
-      const isGap = state.needsHelp === true || ['struggling', 'scaffolding'].includes(mastery?.status);
+      const steppedBack = endedWithStepBack(state);
+      const isGap = state.needsHelp === true || steppedBack || ['struggling', 'scaffolding'].includes(mastery?.status);
       const isOnTrack = state.status === 'finished' || ['mastered', 'developing'].includes(mastery?.status);
       if (isGap) {
-        family.gapSkills.add(state.needsHelp ? (step.childTitle || step.title) : mastery.skillFocus);
+        family.gapSkills.add(state.needsHelp || steppedBack ? (step.childTitle || step.title) : mastery.skillFocus);
       }
       if (isOnTrack) family.hasOnTrackEvidence = true;
       family.activityKeys.add(outcomeKey);
       const focus = {
         kind: 'step',
         key: outcomeKey,
-        name: state.needsHelp ? (step.childTitle || step.title) : mastery?.skillFocus || step.summary || step.title,
+        name: state.needsHelp || steppedBack ? (step.childTitle || step.title) : mastery?.skillFocus || step.summary || step.title,
         isGap,
         at: parseRoundTime(round.at).getTime()
       };

@@ -36,7 +36,7 @@
 .st-tb { display: flex; justify-content: center; align-items: center; width: 100%; max-width: 320px; min-height: 48px; margin: 4px auto 0; padding: 0; border: 0; background: none; font: 600 17px Lexend, system-ui, sans-serif; color: #14111F; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
 /* ---------- 9 problems A: big picture, two ways out ---------- */
-.st-pr { text-align: center; padding: 28px 16px 24px; }
+.st-pr { text-align: center; padding: 28px 16px calc(96px + env(safe-area-inset-bottom)); }
 .st-mc { width: 210px; height: 210px; border-radius: 50%; background: #E7F9EE; display: grid; place-items: center; margin: 0 auto; animation: st-pop .55s cubic-bezier(.2, 1.5, .4, 1) .15s both; }
 .st-mc .st-dr { width: 160px; height: 160px; }
 .st-pr h2 { margin: 14px 0 0; font: 800 32px/1.1 'Baloo 2', system-ui, sans-serif; text-wrap: balance; }

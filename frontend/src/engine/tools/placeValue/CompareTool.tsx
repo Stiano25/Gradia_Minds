@@ -345,7 +345,7 @@ export const CompareTool = ({
                   className="flex flex-col items-center justify-center rounded-xl border-2 border-slate-300 bg-white p-1 font-heading text-2xl font-bold text-gradia-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60"
                 >
                   {n}
-                  <span className="text-[11px] font-bold leading-tight text-slate-500">{numberToWords(n, k)}</span>
+                  <span className="text-xs font-bold leading-tight text-slate-600">{numberToWords(n, k)}</span>
                 </button>
                 {places.map((pl) => (
                   <div key={pl} className={`flex items-center justify-center rounded-xl border p-1 transition-colors ${ring(pl)} ${used.includes(pl) ? 'border-slate-200' : 'border-dashed border-slate-300'}`}>

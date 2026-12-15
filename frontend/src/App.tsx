@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom'
 import { useEffect, Suspense, lazy, type ReactNode } from 'react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { Shell } from '@/components/layout/Shell'
@@ -18,6 +18,9 @@ import { NotFound } from '@/pages/NotFound'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { ToastContainer } from '@/components/ui/ToastContainer'
 import { Logo } from '@/components/brand/Logo'
+import { startAnswerQueue } from '@/pages/learner/player/answerQueue'
+import { SessionPinSheet } from '@/components/learner/states/States'
+import { ChunkErrorBoundary } from '@/components/ui/ChunkErrorBoundary'
 
 // Heavy admin/learner pages load only when navigated to
 const AdminDashboard = lazy(() =>
@@ -89,9 +92,6 @@ const LearnPathGate = lazy(() =>
 const LessonPlayerPage = lazy(() =>
   import('@/pages/learner/player/LessonPlayerPage').then((m) => ({ default: m.LessonPlayerPage }))
 )
-const LessonPlayerIndex = lazy(() =>
-  import('@/pages/learner/player/LessonPlayerPage').then((m) => ({ default: m.LessonPlayerIndex }))
-)
 const ParentDashboard = lazy(() =>
   import('@/pages/parent/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
 )
@@ -120,6 +120,16 @@ const PageFallback = () => (
     <Logo variant="mark" tone="light" alt="" />
   </div>
 )
+
+// Keyed by path so moving to another page clears a failed-load message.
+const LazyPage = ({ children }: { children: ReactNode }) => {
+  const { pathname } = useLocation()
+  return (
+    <ChunkErrorBoundary key={pathname}>
+      <Suspense fallback={<PageFallback />}>{children}</Suspense>
+    </ChunkErrorBoundary>
+  )
+}
 
 const ProtectedRoute = ({
   children,
@@ -154,7 +164,7 @@ const ProtectedRoute = ({
   const Frame = user?.role === 'admin' ? AdminShell : Shell
   return (
     <Frame>
-      <Suspense fallback={<PageFallback />}>{children}</Suspense>
+      <LazyPage>{children}</LazyPage>
     </Frame>
   )
 }
@@ -166,7 +176,7 @@ const AccountRoute = ({ children }: { children: ReactNode }) => {
     return <Navigate to="/login" replace />
   }
 
-  return <Suspense fallback={<PageFallback />}>{children}</Suspense>
+  return <LazyPage>{children}</LazyPage>
 }
 
 // Remembered parent phone: skip the landing page and open "Who's learning?"
@@ -193,6 +203,13 @@ const SubscriptionRedirectHandler = () => {
   return null
 }
 
+/** Sends waiting lesson answers from anywhere in the app, and asks for the PIN when the login has ended. */
+function AnswerQueueRoot() {
+  const userId = useAuthStore((s) => s.user?.id)
+  useEffect(() => startAnswerQueue(), [userId])
+  return <SessionPinSheet />
+}
+
 function App() {
   const { initializeAuth } = useAuthStore()
 
@@ -203,6 +220,7 @@ function App() {
   return (
     <BrowserRouter>
       <SubscriptionRedirectHandler />
+      <AnswerQueueRoot />
       <ToastContainer />
       <Routes>
         <Route path="/" element={<HomeRoute />} />
@@ -446,14 +464,7 @@ function App() {
             </ProtectedRoute>
           }
         />
-        <Route
-          path="/learner/player"
-          element={
-            <ProtectedRoute requiredRole="learner">
-              <LessonPlayerIndex />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/learner/player" element={<Navigate to="/learner/learn" replace />} />
         <Route
           path="/learner/player/:nodeId"
           element={

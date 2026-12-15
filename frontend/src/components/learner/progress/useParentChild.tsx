@@ -5,6 +5,25 @@ import { api } from '@/lib/api'
 import type { ParentChild } from '@/types'
 import { StatePanel } from './StatePanel'
 
+/** One child order for Home, Progress and Tips: oldest first, then by name. */
+export const sortChildren = (children: ParentChild[]) =>
+  [...children].sort((a, b) => {
+    const aYear = a.birthYear ?? null
+    const bYear = b.birthYear ?? null
+    if (aYear !== bYear) {
+      if (aYear == null) return 1
+      if (bYear == null) return -1
+      return aYear - bYear
+    }
+    if (aYear != null) {
+      const aMonth = a.birthMonth ?? 0
+      const bMonth = b.birthMonth ?? 0
+      if (aMonth !== bMonth) return aMonth - bMonth
+    }
+    return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) ||
+      a.id.localeCompare(b.id)
+  })
+
 const STORAGE_KEY = 'gradia_parent_selected_child'
 
 /** For a parent on the Progress and Recommendations pages: their linked children and which one is shown. */
@@ -19,7 +38,8 @@ export const useParentChildren = (enabled: boolean) => {
     setLoading(true)
     setFailed(false)
     try {
-      const { children: list } = await api.parent.getChildren()
+      const { children: unsorted } = await api.parent.getChildren()
+      const list = sortChildren(unsorted)
       setChildren(list)
       const saved = sessionStorage.getItem(STORAGE_KEY)
       setChildId(list.find((c) => c.id === saved)?.id ?? list[0]?.id ?? null)

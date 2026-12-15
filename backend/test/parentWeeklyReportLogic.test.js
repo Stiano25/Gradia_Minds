@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   compareActionPractice,
+  endedWithStepBack,
   nairobiDateKey,
   nairobiWeekWindow,
   parentFamilyStatus,
@@ -38,4 +39,11 @@ test('parent action comparison ignores retry and guided attempts', () => {
   assert.equal(compareActionPractice(baseline, { correct: 0, total: 2 }), 'not_improved');
   assert.equal(compareActionPractice({ correct: 0, total: 0 }, { correct: 1, total: 1 }), 'not_enough_data');
   assert.equal(compareActionPractice(baseline, { correct: 0, total: 0 }), 'waiting');
+});
+
+test('a step whose latest round ended with a step back is flagged, until a later round or finishing', () => {
+  assert.equal(endedWithStepBack({ stepBackAtRound: 3, rounds: [1, 2, 3] }), true);
+  assert.equal(endedWithStepBack({ stepBackAtRound: 3, rounds: [1, 2, 3, 4] }), false);
+  assert.equal(endedWithStepBack({ stepBackAtRound: 3, rounds: [1, 2, 3], status: 'finished' }), false);
+  assert.equal(endedWithStepBack({ rounds: [1] }), false);
 });

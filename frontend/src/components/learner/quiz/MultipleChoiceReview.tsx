@@ -21,7 +21,7 @@ export const MultipleChoiceReview = ({
     <div className="flex flex-wrap items-center gap-2 mb-2">
       <span className="text-xs font-bold text-ev-muted">Q{index + 1}</span>
       {item.modality && (
-        <span className="px-2 py-0.5 text-[10px] font-semibold bg-gradia-mint text-gradia-deep rounded-full">
+        <span className="px-2 py-0.5 text-xs font-semibold bg-gradia-mint text-gradia-deep rounded-full">
           {modalityLabel(item.modality)}
         </span>
       )}
@@ -84,10 +84,10 @@ export const MultipleChoiceReview = ({
             <span className="font-semibold mr-2">{String.fromCharCode(65 + oi)}.</span>
             <OptionVisual option={opt} compact />
             {isSelected && !isCorrectOpt && (
-              <span className="ml-2 text-[10px] font-bold text-[#7A5C07]">Your answer</span>
+              <span className="ml-2 text-xs font-bold text-[#7A5C07]">Your answer</span>
             )}
             {isCorrectOpt && (
-              <span className="ml-2 text-[10px] font-bold text-ev-green-edge">Correct</span>
+              <span className="ml-2 text-xs font-bold text-ev-green-edge">Correct</span>
             )}
           </div>
         )
