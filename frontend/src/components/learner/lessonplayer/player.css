@@ -18,7 +18,8 @@
 .tl-seg.done { background: var(--c); }
 .tl-seg.cur { background: #fff; box-shadow: inset 0 0 0 3px var(--c); }
 .tl-pg.show .tl-seg.cur { box-shadow: inset 0 0 0 3px var(--yellowEdge); }
-button.tl-seg { cursor: pointer; }
+button.tl-seg { cursor: pointer; position: relative; }
+button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 
 /* ---------- Lesson opening: green band with the title, white panel over its edge ---------- */
 .tl-intro { flex: 1 1 auto; display: flex; flex-direction: column; background: #fff; }
@@ -90,7 +91,7 @@ button.tl-seg { cursor: pointer; }
 .tl-pad-btn:disabled { opacity: .5; cursor: default; }
 .tl-pad-btn.op { background: var(--mint); }
 .tl-pad-btn.pow { background: var(--yellow); border-color: var(--yellowEdge); box-shadow: 0 3px 0 var(--yellowEdge); flex-direction: column; font-weight: 600; line-height: 1; }
-.tl-pad-btn.pow small { margin-top: 2px; font: 600 10px/1 var(--body); }
+.tl-pad-btn.pow small { margin-top: 2px; font: 600 12px/1 var(--body); }
 .tl-pad-btn.let { background: var(--yellowSoft); }
 .tl-pad-btn.del { background: #F1F0F6; }
 .tl-enter { width: 100%; min-height: 54px; margin-top: 10px; border-radius: 10px; border: 2px solid var(--ink); background: var(--yellow); color: var(--ink); font: 700 1.1rem/1 var(--head); box-shadow: 0 4px 0 var(--ink); display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform .1s, box-shadow .1s; }
@@ -214,7 +215,7 @@ button.tl-seg { cursor: pointer; }
 .sc-wrong .tl-sdisc { background: var(--sg-red); }
 .tl-stab { position: absolute; left: 16px; top: -14px; padding: 1px 11px; border-radius: 99px; font: 600 12px/1.75 var(--body); color: #fff; background: var(--green); pointer-events: none; animation: tl-sdiscPop .4s ease-out .3s both; }
 .sc-close .tl-stab { background: var(--yellow); color: var(--ink); }
-.sc-wrong .tl-stab { background: var(--sg-red); }
+.sc-wrong .tl-stab { background: var(--sg-redE); }
 /* Close: the learner's own answer, with a yellow pen circle drawn round the slip and a small ink caret under it. */
 .tl-ansbox.sc-close .tl-answer:not(:focus) { color: transparent; }
 .tl-ansbox.sc-close:has(.tl-answer:focus) .tl-slipv { display: none; }

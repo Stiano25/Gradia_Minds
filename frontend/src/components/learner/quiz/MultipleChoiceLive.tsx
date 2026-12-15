@@ -22,12 +22,12 @@ export const MultipleChoiceLive = ({
   <div className={`${LEARNER_PANEL} p-5 space-y-3`}>
     <div className="flex flex-wrap gap-2">
       {question.modality && (
-        <span className="px-2 py-0.5 text-[10px] font-semibold bg-gradia-mint text-gradia-deep rounded-full">
+        <span className="px-2 py-0.5 text-xs font-semibold bg-gradia-mint text-gradia-deep rounded-full">
           {modalityLabel(question.modality)}
         </span>
       )}
       {question.bloomLevel && (
-        <span className="px-2 py-0.5 text-[10px] font-semibold bg-ev-line/50 text-ev-muted rounded-full capitalize">
+        <span className="px-2 py-0.5 text-xs font-semibold bg-ev-line/50 text-ev-muted rounded-full capitalize">
           {question.bloomLevel}
         </span>
       )}

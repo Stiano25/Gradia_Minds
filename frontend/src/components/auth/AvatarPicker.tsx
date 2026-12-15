@@ -40,7 +40,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({ selectedAvatar, onSe
             <div className="flex justify-center gap-1.5">
               {group.options.map((avatar) => {
                 const isSelected = resolveAvatarId(selectedAvatar) === avatar.id
-                const look = avatar.id.endsWith('-f') ? 'female look' : 'male look'
+                const look = avatar.id.endsWith('-f') ? 'girl' : 'boy'
                 return (
                   <motion.button
                     key={avatar.id}

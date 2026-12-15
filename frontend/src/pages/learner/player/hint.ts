@@ -40,3 +40,23 @@ export function buildRoundHint(i: RoundHintInput): { did?: string; text: string 
   }
   return { did, text: parts.join(' ') }
 }
+
+const NUM_RUN = /\d+(?:\.\d+)?(?:\s*(?:[×x*+÷/^−-]|and|by)\s*\d+(?:\.\d+)?)*/g
+
+/**
+ * A listed mistake note, kept even when it quotes numbers that are not in this question.
+ * Whole when every number is known; else the numeric example clause is dropped; else foreign
+ * number groups become "the numbers". Undefined when letters from another example remain.
+ */
+export function softenNote(text: string | null | undefined, prompt: string, wrongAnswer: string): string | undefined {
+  const raw = tidy(text ?? '')
+  if (!raw) return undefined
+  if (usesOnlyKnownTokens(raw, prompt, wrongAnswer)) return raw
+  const known = new Set([...tokensOf(prompt), ...tokensOf(wrongAnswer)])
+  const bad = (t: string) => tokensOf(t).some((k) => !known.has(k))
+  // Drop an example clause ("(...)", ", e.g. ...", ", like ...", "; ...") that holds the foreign numbers.
+  const cut = raw.split(/\s*(?:\(|,\s*(?:e\.g\.|for example|like|so)\b|;|\s—|\s-\s)/)[0]
+  if (cut.split(/\s+/).length >= 3 && !bad(cut)) return cut
+  const swapped = raw.replace(NUM_RUN, (m) => (bad(m) ? 'the numbers' : m)).replace(/(the numbers)(\s+(?:and|,)\s+the numbers)+/g, '$1')
+  return bad(swapped) ? undefined : swapped
+}

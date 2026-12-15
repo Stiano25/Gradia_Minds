@@ -27,6 +27,8 @@ export interface LeadInput {
   worked: LeadWorkedStep[] | null
   /** The question's correct answer, used only to spot a right value written in the wrong form. Never shown. */
   answer?: string | null
+  /** A listed mistake for this step (already number-softened), shown as "a common slip" when the miss matched none. */
+  commonSlip?: string | null
 }
 
 export type LeadKind = 'sameValue' | 'mistake' | 'step'
@@ -179,6 +181,41 @@ function stepLine(short: string | undefined, step: LeadWorkedStep): { saw: strin
   return { saw: sentence(step.title), nudge: 'Do that step again with the numbers in this question.' }
 }
 
+/** Put this question's own numbers into a step label that talks about "n" (n × n × n, n × 3). */
+export function fillLabel(label: string, prompt: string): string {
+  const m = /(\d+)\s*(?:\^\s*(\d+)|([⁰¹²³⁴⁵⁶⁷⁸⁹]+))/.exec(prompt)
+  if (!m) return label
+  const base = m[1]
+  const exp = m[2] ?? [...m[3]].map((c) => SUPD[c]).join('')
+  const e = Number(exp)
+  if (!(e >= 2 && e <= 8)) return label
+  return label
+    .replace(/\bn(?:\s*×\s*n)+/g, Array<string>(e).fill(base).join(' × '))
+    .replace(/\bn\s*×\s*\d+/g, `${base} × ${exp}`)
+}
+
+const FRAC = /^(\d+)\s*\/\s*(\d+)$/
+
+/** The wrong input is the right answer upside down (a/b written b/a, or n written 1/n). */
+function isFlipped(wrote: string, answer: string | null | undefined): boolean {
+  if (!answer) return false
+  const w = wrote.trim()
+  const a = answer.trim()
+  const wf = FRAC.exec(w)
+  const af = FRAC.exec(a)
+  if (wf && af) return wf[1] === af[2] && wf[2] === af[1] && wf[1] !== wf[2]
+  if (wf && /^\d+$/.test(a)) return wf[1] === '1' && wf[2] === a && a !== '1'
+  if (af && /^\d+$/.test(w)) return af[1] === '1' && af[2] === w && w !== '1'
+  return false
+}
+
+/** The wrong input is just a number that already sits in the question. */
+function isQuestionNumber(wrote: string, prompt: string): boolean {
+  if (!/^\d+(?:\.\d+)?$/.test(wrote.trim())) return false
+  const text = prompt.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => ' ' + [...m].map((c) => SUPD[c]).join('') + ' ')
+  return (text.match(/\d+(?:\.\d+)?/g) ?? [] as string[]).includes(wrote.trim())
+}
+
 /** Build the first-miss lead. Never throws; never includes the final answer. */
 export function firstMissLead(i: LeadInput): Lead {
   const wrote = tidy(i.wrote ?? '')
@@ -208,11 +245,20 @@ export function firstMissLead(i: LeadInput): Lead {
       }
     } else {
       nudge = i.steps.length
-        ? `Start with step 1: ${sentence(i.steps[0].label)} Then check each step in turn.`
+        ? `Start with step 1: ${sentence(fillLabel(i.steps[0].label, i.prompt))} Then check each step in turn.`
         : 'Try it again, one step at a time.'
     }
   }
 
+  if (!i.matched && wrote) {
+    if (isFlipped(wrote, i.answer)) {
+      return { kind: 'step', saw: 'That looks flipped: the top and bottom swapped.', stepNo, nudge: 'Check which number goes on top.' }
+    }
+    if (isQuestionNumber(wrote, i.prompt)) {
+      return { kind: 'step', saw: `You wrote ${wrote}, which is a number already in the question. Use it in the steps.`, stepNo, nudge }
+    }
+    if (i.commonSlip) return { kind: 'step', saw: `A common slip here: ${i.commonSlip}.`, stepNo, nudge }
+  }
   if (i.matched && wrote) {
     const saw = i.did ? `I can see ${wrote} — ${didPhrase(i.did)}.` : `I can see ${wrote}.`
     return { kind: 'mistake', saw, stepNo, nudge }

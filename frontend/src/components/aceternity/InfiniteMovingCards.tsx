@@ -33,7 +33,7 @@ export const InfiniteMovingCards = ({ items, className = '', speed = 'normal' }:
             <div className="mt-3 flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold text-text-primary">{item.name}</p>
-                {item.role && <p className="text-[11px] text-text-tertiary">{item.role}</p>}
+                {item.role && <p className="text-xs text-ev-muted">{item.role}</p>}
               </div>
               <span className="h-8 w-8 rounded-2xl bg-gradient-to-br from-primary-100 via-white to-success-100 border border-white/70 shadow-sm" />
             </div>

@@ -382,7 +382,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
             </span>
             <div className="ax-strip" role="group" aria-labelledby="cl-av">
               {AVATARS.map((a) => (
-                <button key={a.id} type="button" aria-label={a.label} aria-pressed={avatar === a.id} onClick={() => setAvatar(a.id)}>
+                <button key={a.id} type="button" aria-label={`${a.label}, ${a.id.endsWith('-f') ? 'girl' : 'boy'}`} aria-pressed={avatar === a.id} onClick={() => setAvatar(a.id)}>
                   <Avatar id={a.id} size={44} />
                 </button>
               ))}

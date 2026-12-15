@@ -64,7 +64,7 @@ export const AdditionWorkedExample = ({
         {current?.text}
       </p>
       <div className="flex items-center justify-center gap-2">
-        <span className="text-[11px] font-semibold text-amber-800">
+        <span className="text-xs font-semibold text-amber-800">
           Step {safeIndex + 1} of {steps.length}
         </span>
         {last ? (
