@@ -1,15 +1,33 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import { AuthFrame, AxError, AxField, AxPassword, AxTick } from '../auth-ui/AuthFrame'
+
+const DRAFT_KEY = 'gradia-signup-draft'
+// Only name, email, phone and the step are kept. Passwords and consent ticks are never stored.
+const readDraft = (): { name: string; email: string; phone: string; step: number } => {
+  try {
+    const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || '{}')
+    return {
+      name: typeof d.name === 'string' ? d.name : '',
+      email: typeof d.email === 'string' ? d.email : '',
+      phone: typeof d.phone === 'string' ? d.phone : '',
+      // passwords are not stored, so never resume past the password step
+      step: Math.min(Math.max(Number(d.step) || 0, 0), 3),
+    }
+  } catch {
+    return { name: '', email: '', phone: '', step: 0 }
+  }
+}
 
 export const Signup = () => {
   const navigate = useNavigate()
   const register = useAuthStore((state) => state.register)
 
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [phone, setPhone] = useState('')
+  const [draft] = useState(readDraft)
+  const [name, setName] = useState(draft.name)
+  const [email, setEmail] = useState(draft.email)
+  const [phone, setPhone] = useState(draft.phone)
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [isAdult, setIsAdult] = useState(false)
@@ -19,8 +37,16 @@ export const Signup = () => {
   const [done, setDone] = useState(false)
   const [showPasswords, setShowPasswords] = useState(false)
 
-  const [step, setStep] = useState(0)
-  const [reached, setReached] = useState(0)
+  const [step, setStep] = useState(draft.step)
+  const [reached, setReached] = useState(draft.step)
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ name, email, phone, step: reached }))
+    } catch {
+      /* storage unavailable: skip */
+    }
+  }, [name, email, phone, reached])
 
   const STEPS = [
     { key: 'name', label: 'Name', title: 'What should we call you?', lead: '' },
@@ -84,6 +110,11 @@ export const Signup = () => {
         return
       }
 
+      try {
+        sessionStorage.removeItem(DRAFT_KEY)
+      } catch {
+        /* ignore */
+      }
       setDone(true)
       await new Promise((resolve) => setTimeout(resolve, 650))
       navigate('/profiles', { replace: true })
