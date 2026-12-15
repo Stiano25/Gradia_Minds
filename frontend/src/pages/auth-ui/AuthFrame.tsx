@@ -102,6 +102,18 @@ export function AuthFrame({ title, lead, side, back, overlay, className, heading
   )
 }
 
+export type AxNoteState = 'rule' | 'ok' | 'bad'
+
+/** Handwritten helper under a field: the rule before typing, then live status as the user types. Green = fine, ink = still to fix. */
+export function AxNote({ text, state = 'rule' }: { text?: string; state?: AxNoteState }) {
+  if (!text) return null
+  return (
+    <p className={`ax-hint ${state}`} role="status" aria-live="polite">
+      {text}
+    </p>
+  )
+}
+
 /** Field with its label inside the box. */
 export function AxField({
   id,

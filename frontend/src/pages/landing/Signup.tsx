@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
-import { AuthFrame, AxError, AxField, AxPassword, AxTick } from '../auth-ui/AuthFrame'
+import { AuthFrame, AxError, AxField, AxNote, AxPassword, AxTick, type AxNoteState } from '../auth-ui/AuthFrame'
 
 const DRAFT_KEY = 'gradia-signup-draft'
 // Only name, email, phone and the step are kept. Passwords and consent ticks are never stored.
@@ -52,10 +52,28 @@ export const Signup = () => {
     { key: 'name', label: 'Name', title: 'What should we call you?', lead: '' },
     { key: 'email', label: 'Email', title: 'And your email?', lead: 'You will log in with it.' },
     { key: 'phone', label: 'M-Pesa number', title: 'And your M-Pesa number?', lead: 'Only used for M-Pesa payments.' },
-    { key: 'password', label: 'Password', title: 'Choose a password', lead: 'At least 6 characters.' },
+    { key: 'password', label: 'Password', title: 'Choose a password', lead: '' },
     { key: 'consent', label: '', title: 'Nearly there', lead: 'Two quick confirmations.' },
   ]
   const last = STEPS.length - 1
+
+  // Live helper notes. The password rule matches the real check in check() below (6 or more).
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())
+  const emailNote: { text: string; state: AxNoteState } | null = !email.trim()
+    ? null
+    : emailOk
+      ? { text: 'Looks right.', state: 'ok' }
+      : { text: 'Add the @ and the ending, like mary@example.com.', state: 'bad' }
+  const pwNote: { text: string; state: AxNoteState } = !password
+    ? { text: 'At least 6 characters.', state: 'rule' }
+    : password.length < 6
+      ? { text: `${6 - password.length} more to go.`, state: 'rule' }
+      : { text: 'Long enough.', state: 'ok' }
+  const confirmNote: { text: string; state: AxNoteState } | null = !confirmPassword
+    ? null
+    : confirmPassword === password
+      ? { text: 'They match.', state: 'ok' }
+      : { text: 'Not the same yet.', state: 'bad' }
 
   const check = (i: number): string => {
     if (i === 0 && !name.trim()) return 'Please enter your full name.'
@@ -178,13 +196,16 @@ export const Signup = () => {
           {step === 1 && (
             <AxField id="email" label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="e.g. mary@example.com" autoComplete="email" autoFocus />
           )}
+          {step === 1 && emailNote && <AxNote {...emailNote} />}
           {step === 2 && (
             <AxField id="phone" label="M-Pesa phone number" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 0712 345 678" autoComplete="tel" autoFocus />
           )}
           {step === 3 && (
             <div className="ax-grp">
               <AxPassword id="password" label="Password" shown={showPasswords} onToggle={() => setShowPasswords(!showPasswords)} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Create a password" autoComplete="new-password" autoFocus />
+              <AxNote {...pwNote} />
               <AxPassword id="confirm" label="Confirm password" shown={showPasswords} onToggle={() => setShowPasswords(!showPasswords)} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Repeat password" autoComplete="new-password" />
+              {confirmNote && <AxNote {...confirmNote} />}
             </div>
           )}
           {step === 4 && (
