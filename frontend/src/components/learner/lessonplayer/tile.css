@@ -245,3 +245,16 @@
 .tl-instr .tl-key.tl-pill { border-bottom: 0; padding: .04em .42em .06em; }
 .tl-instr .tl-num { display: inline-block; font: 800 1em/1 var(--fun); background: var(--yellow); color: var(--ink); padding: .12em .3em .02em; border-radius: .3em; box-shadow: 0 3px 0 var(--yellowEdge); margin: 0 .05em; min-width: 1em; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .tl-act svg { animation: none !important; } }
+
+/* Stacked fractions and recurring decimals (display only, see mathFraction). Same size as the words round them. */
+.tl-fr { display: inline; white-space: nowrap; margin: 0 .08em; }
+.tl-fr-w { margin-right: .18em; }
+.tl-fr-s { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; vertical-align: middle; line-height: 1; margin: -.46em 0; }
+.tl-fr-n { display: block; padding: 0 .14em .02em; border-bottom: .08em solid currentColor; line-height: .92; }
+.tl-fr-d { display: block; padding: .04em .14em 0; line-height: .92; }
+.tl-rec { white-space: nowrap; }
+.tl-rd { position: relative; display: inline-block; line-height: 1; }
+.tl-rd::before { content: ''; position: absolute; left: 50%; top: -.12em; width: .15em; height: .15em; margin-left: -.075em; border-radius: 50%; background: currentColor; }
+.tl-pretty .tl-fr-s { font-size: .75em; }
+.tl-root .tl-prompt:has(.tl-fr-s) { line-height: 1.5; }
+.tl-root .tl-prompt:has(.tl-fr-s):has(.tl-rd) { line-height: 1.85; }

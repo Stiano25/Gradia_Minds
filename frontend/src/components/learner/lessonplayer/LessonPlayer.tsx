@@ -19,6 +19,7 @@ import { GlossLine } from './ReadAid'
 import './tile.css'
 import './player.css'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
+import { Fx } from './mathFraction'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
 import { powerParts } from '@/pages/learner/player/mathRuns'
 import { composePrompt } from '@/pages/learner/player/parts'
@@ -540,7 +541,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             if (p.auto && p.iDoShown < p.iDoTotal && !(e.target as HTMLElement).closest('button')) p.showAllIDo()
           }}
         >
-          <h2 className="text-xl font-semibold">{pp(node.iDo.heading)}</h2>
+          <h2 className="text-xl font-semibold"><Fx text={pp(node.iDo.heading)} /></h2>
           <ul className="mt-3 space-y-2">
             {idoLines.map((l, i) => (
               <li
@@ -553,15 +554,15 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
                       : 'rounded-md bg-[#E7F9EE] p-2 text-lg font-semibold text-[#038A43]'
                 }
               >
-                {pp(l.text)}
+                <Fx text={pp(l.text)} />
               </li>
             ))}
           </ul>
           {mistakeVisible && node.iDo.mistake && (
             <div className="mt-4 border-t-4 border-[#14111F] bg-[#FFF8E1] p-3">
               <p className="text-xs font-semibold uppercase tracking-wide text-[#14111F]">A common mistake</p>
-              <p className="mt-1 text-lg line-through decoration-2">{pp(node.iDo.mistake.wrong)}</p>
-              <p className="mt-1 text-sm">{pp(node.iDo.mistake.note)}</p>
+              <p className="mt-1 text-lg line-through decoration-2"><Fx text={pp(node.iDo.mistake.wrong)} /></p>
+              <p className="mt-1 text-sm"><Fx text={pp(node.iDo.mistake.note)} /></p>
             </div>
           )}
           <Dock el={dockEl}>

@@ -36,7 +36,7 @@ import '@/components/learner/lessonplayer/player.css'
  * Registered in App.tsx only when import.meta.env.DEV is true.
  */
 
-const STATES = ['right', 'right3', 'streak5', 'streak10', 'close', 'close-round', 'close-whole', 'check-right', 'check-wrong', 'wrong-lead', 'wrong-plain', 'answer-typed', 'long', 'choices', 'round', 'summary', 'summary-ask', 'notes', 'show', 'intro', 'popup', 'round-strong', 'round-mixed', 'round-tough', 'round-ask', 'win-lesson', 'win-level', 'win-mastered', 'win-badge', 'win-nonext', 'lock-locked', 'lock-unlock', 'lock-plan', 'load-home', 'load-slow', 'load-player', 'save', 'prob-load', 'prob-notfound', 'prob-signedout', 'prob-saving', 'prob-offline', 'prob-online', 'empty-badges', 'empty-progress', 'empty-tips', 'empty-done', 'resume', 'resume-plain', 'leave', 'icons', 'greet', 'greet-ask'] as const
+const STATES = ['right', 'right3', 'streak5', 'streak10', 'close', 'close-round', 'close-whole', 'check-right', 'check-wrong', 'wrong-lead', 'wrong-plain', 'answer-typed', 'long', 'choices', 'round', 'summary', 'summary-ask', 'notes', 'show', 'intro', 'popup', 'round-strong', 'round-mixed', 'round-tough', 'round-ask', 'win-lesson', 'win-level', 'win-mastered', 'win-badge', 'win-nonext', 'lock-locked', 'lock-unlock', 'lock-plan', 'load-home', 'load-slow', 'load-player', 'save', 'prob-load', 'prob-notfound', 'prob-signedout', 'prob-saving', 'prob-offline', 'prob-online', 'empty-badges', 'empty-progress', 'empty-tips', 'empty-done', 'resume', 'resume-plain', 'leave', 'icons', 'greet', 'greet-ask', 'fractions', 'fractions-sum'] as const
 
 const noop = () => {}
 const ALL_KEYS: KeyName[] = ['minus', 'plus', 'dot', 'fraction', 'caret', 'times10', 'recurring']
@@ -587,6 +587,21 @@ export function PlayerPreview() {
       return <Round feedback={wrongLead} value="6" collapse width={width} />
     case 'wrong-plain':
       return <Round feedback={wrongPlain} value="6" collapse width={width} />
+    case 'fractions':
+      return <Round feedback={{ kind: 'wrong', text: 'Remember 1/2 + 1/3 = 5/6 and 0.8(3) = 5/6.', wrote: '3/4', did: 'added the tops and the bottoms' }} prompt={'Work out 1/2 + 2 1/2 + 1 1/33.\nThen write 0.8(3) and 0.1(45) as fractions.'} value="3/4" collapse width={width} />
+    case 'fractions-sum':
+      return (
+        <Frame at={2} width={width}>
+          {() => (
+            <section>
+              <div className="tl-stage tl-stage-plain" style={{ gap: 18 }}>
+                <Eq rows={[[{ t: '1/2 + 2 1/2 + 1 1/33 = 4 1/33' }], [{ t: '0.8(3) + 0.(27) = 1.1(1)' }]]} size="lg" />
+                <p className="tl-line">Add 3/4 and 1 1/2 on one line. 12/05/2024, 60 km/h and 3:4 stay plain.</p>
+              </div>
+            </section>
+          )}
+        </Frame>
+      )
     case 'long':
       return <LongTyped width={width} />
     case 'answer-typed':

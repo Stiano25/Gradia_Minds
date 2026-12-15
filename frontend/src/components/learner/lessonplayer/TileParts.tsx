@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
+import { Fx } from './mathFraction'
 import type { ScreenPart, TileColor } from '@/pages/learner/player/types'
 
 /** Every part has an id for notes to point at: the author's id, or its position. */
@@ -41,13 +42,13 @@ function Roll({ value }: { value: string }) {
   }
   return (
     <>
-      {old !== null && <span className="tl-roll tl-roll-out">{pp(old)}</span>}
+      {old !== null && <span className="tl-roll tl-roll-out"><Fx text={pp(old)} /></span>}
       <span
         className="tl-roll tl-roll-in"
         onAnimationEnd={() => { setOld(null); setRunning(false) }}
         style={running ? undefined : { animation: 'none' }}
       >
-        {pp(cur)}
+        <Fx text={pp(cur)} />
       </span>
     </>
   )
@@ -150,7 +151,7 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
             nodes.push(
               <span key={i} className="tl-pw">
                 <span {...props('tl-base')}>
-                  {pp(part.t)}
+                  <Fx text={pp(part.t)} />
                   {ring}
                 </span>
                 <span
@@ -190,14 +191,14 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
           } else if (part.role === 'base' || canTap || wrongTap) {
             nodes.push(
               <span key={i} {...props('tl-base')}>
-                {pp(part.t)}
+                <Fx text={pp(part.t)} />
                 {ring}
               </span>
             )
           } else {
             nodes.push(
               <span key={i} data-pid={pid} className={`tl-txt ${tone} ${hlc} ${/^[,.;:)!?]/.test(part.t) ? 'glue' : ''}`.replace(/\s+/g, ' ').trim()}>
-                {pp(part.t)}
+                <Fx text={pp(part.t)} />
               </span>
             )
           }

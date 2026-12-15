@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { PointerEvent as RPointerEvent } from 'react'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
+import { Fx } from './mathFraction'
 import type { CounterSign, IDoScreen } from '@/pages/learner/player/types'
 import type { StageApi } from './BuildJoin'
 import { flyIn, replay, wait } from './TileParts'
@@ -177,7 +178,7 @@ export function Counters({ cfg, api }: { cfg: NonNullable<IDoScreen['counters']>
         <div className="tl-chips" role="group" aria-label="Your guess">
           {cfg.predict.map((v) => (
             <button key={v} type="button" className={`tl-chip ${guess === v ? 'picked' : guess !== null ? 'fadeout' : ''}`} onClick={() => lock(v)}>
-              {pp(v)}
+              <Fx text={pp(v)} />
             </button>
           ))}
         </div>

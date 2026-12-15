@@ -12,6 +12,7 @@ import type { NoteSpec } from './Notes'
 import { Eq, pidOf, replay, wait } from './TileParts'
 import { GlossLine, HearButton, VerbIcon, plainInstruction, verbOf } from './ReadAid'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
+import { Fx } from './mathFraction'
 import { SLOW_LOAD_MS, currentSession, upsertRow } from '@/pages/learner/player/readLog'
 import type { ReadRow } from '@/pages/learner/player/readLog'
 import type { IDoScreen, ScreenPart } from '@/pages/learner/player/types'
@@ -371,7 +372,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
         <span className="tl-stage-tag" data-avoid>Screen {pos}</span>
         {screen.lines?.map((l, i) => (
           <p key={i} className="tl-line">
-            {pp(l)}
+            <Fx text={pp(l)} />
           </p>
         ))}
 
@@ -391,14 +392,14 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
                 {r.rows && <Eq rows={r.rows} rowOffset={100 * (i + 1)} size="md" fresh />}
                 {r.lines?.map((l, j) => (
                   <p key={j} className="tl-line">
-                    {pp(l)}
+                    <Fx text={pp(l)} />
                   </p>
                 ))}
               </div>
             ))}
             {revealed < screen.reveal.length && (
               <button type="button" className="tl-chip small" onClick={() => setRevealed((n) => n + 1)}>
-                {pp(screen.reveal[revealed].button)}
+                <Fx text={pp(screen.reveal[revealed].button)} />
               </button>
             )}
           </div>
@@ -412,7 +413,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           <div ref={checkRef} style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
             {screen.check.question && (
               <div className="tl-qrow">
-                <p className="tl-eq xs" style={{ textAlign: 'center', whiteSpace: 'normal', flexWrap: 'wrap' }}>{pp(screen.check.question)}</p>
+                <p className="tl-eq xs" style={{ textAlign: 'center', whiteSpace: 'normal', flexWrap: 'wrap' }}><Fx text={pp(screen.check.question)} /></p>
                 <HearButton text={screen.check.question} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the question" />
               </div>
             )}
@@ -456,7 +457,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
                     }}
                     className={`tl-chip ${c.t.length > 8 ? 'small' : ''} ${isPicked ? 'picked' : wrong && !c.ok ? 'wrong' : ''}`}
                   >
-                    {pp(c.t)}
+                    <Fx text={pp(c.t)} />
                   </button>
                 )
               })}

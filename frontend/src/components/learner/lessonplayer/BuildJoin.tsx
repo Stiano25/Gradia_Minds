@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import type { PointerEvent as RPointerEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
+import { Fx } from './mathFraction'
 import type { IDoScreen } from '@/pages/learner/player/types'
 import type { NoteSpec } from './Notes'
 import { Tile, flyIn, replay, wait } from './TileParts'
@@ -289,7 +290,7 @@ export function Join({ cfg, api, onBounced }: { cfg: NonNullable<IDoScreen['join
               className={`tl-chip ${guess === v ? 'picked' : guess !== null ? 'fadeout' : ''}`}
               onClick={() => lock(v)}
             >
-              {pp(String(v))}
+              <Fx text={pp(String(v))} />
             </button>
           ))}
         </div>

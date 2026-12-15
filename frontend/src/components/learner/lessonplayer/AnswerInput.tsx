@@ -8,6 +8,8 @@ import type { KeyName } from '@/pages/learner/player/types'
 import { isMoneyForm } from '@/pages/learner/player/marking'
 import { prettyOps } from '@/pages/learner/player/prettyOps'
 import { powerParts } from '@/pages/learner/player/mathRuns'
+import { hasFraction } from '@/pages/learner/player/mathFraction'
+import { fractionNodes } from './mathFraction'
 import { SavingMark } from '@/components/learner/states/States'
 import './player.css'
 
@@ -40,9 +42,9 @@ interface Props {
 
 /** What is shown for a typed answer: ^ and a raised number as a raised number, x and spaced hyphen as times and minus. The typed string itself is never changed. */
 function Shown({ text }: { text: string }) {
-  return <>{powerParts(prettyOps(text)).map((p, i) => (p.sup ? <sup key={i}>{p.text}</sup> : p.text))}</>
+  return <>{powerParts(prettyOps(text)).map((p, i) => (p.sup ? <sup key={i}>{p.text}</sup> : <span key={i}>{fractionNodes(p.text)}</span>))}</>
 }
-const shownDiffers = (v: string) => !!v && (v.includes('^') || prettyOps(v) !== v)
+const shownDiffers = (v: string) => !!v && (v.includes('^') || prettyOps(v) !== v || hasFraction(v))
 
 const LABEL: Record<AnswerStatus, string> = { right: 'Correct', close: 'Close', wrong: 'Wrong' }
 
