@@ -92,7 +92,17 @@ export function markAnswer(
   const list = isList(target.answer)
   const k = key(input, target.form, list)
   const accepted = [target.answer, ...(target.accepted ?? [])].map((a) => key(a, target.form, list))
-  if (accepted.includes(k)) return { status: 'correct' }
+  if (accepted.includes(k)) {
+    const places = target.round?.places
+    const plain = /^-?\d*\.?\d+$/.exec(input.trim().replace(/,/g, ''))
+    if (typeof places === 'number' && places >= 0 && plain) {
+      const typedPlaces = (input.trim().split('.')[1] ?? '').length
+      if (typedPlaces !== places) {
+        return { status: 'nudge', text: `Right value. Write it with ${places} decimal ${places === 1 ? 'place' : 'places'}.` }
+      }
+    }
+    return { status: 'correct' }
+  }
   for (const n of nudges) {
     if (key(n.match, target.form, list) === k) return { status: 'nudge', text: n.text }
   }

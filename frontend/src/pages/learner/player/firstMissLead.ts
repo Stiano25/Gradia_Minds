@@ -54,14 +54,17 @@ export function sentence(s: string): string {
   return /[?!]$/.test(t) ? t.replace(/([?!])[?!.]+$/, '$1') : `${t}.`
 }
 
+const IRREGULAR = /^(forgot|wrote|read|used|took|put|kept|left|did|thought|got|gave|found|lost|cut|went|saw|said|swapped|counted|rewrote|built|split|spread|let|only checked|[a-z-]+ed)\b/
+
+/** A mistake note as "you ...". Notes start with a past-tense verb; anything else keeps the older wording. */
 function didPhrase(did: string): string {
   const d = lowerFirst(tidy(did))
   if (/^two negatives stay negative/.test(d)) return 'you kept two negatives negative'
-  if (/^(forgot|wrote|read|used|turned|combined|added|multiplied|raised|[a-z]+ed)\b/.test(d)) {
-    return 'you ' + d.replace(/^forgot (?!that\b)/, 'forgot that ')
-  }
-  return `that looks like a ${d}`
+  if (IRREGULAR.test(d)) return 'you ' + d
+  return `that looks like ${/^the\b/.test(d) ? '' : /^[aeiou]/.test(d) ? 'an ' : 'a '}${d}`
 }
+
+export const didPhraseForCheck = didPhrase
 
 const SUPD: Record<string, string> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' }
 
@@ -214,7 +217,8 @@ export function firstMissLead(i: LeadInput): Lead {
   }
 
   if (i.matched && wrote) {
-    const saw = i.did ? `I can see ${wrote} — ${didPhrase(i.did)}.` : `I can see ${wrote}.`
+    const cap = (t: string) => t.replace(/^./, (c) => c.toUpperCase())
+    const saw = i.did ? `I can see ${wrote}. ${cap(didPhrase(i.did))}.` : `I can see ${wrote}.`
     return { kind: 'mistake', saw, stepNo, nudge }
   }
   return { kind: 'step', saw: line, stepNo, nudge }

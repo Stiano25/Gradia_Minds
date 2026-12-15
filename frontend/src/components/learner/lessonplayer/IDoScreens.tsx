@@ -160,6 +160,18 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
   const tapRole = screen.tap?.role
   const tapTotal = tapRole ? rows.flat().filter((x) => x.role === tapRole).length : 0
   const tapDone = !!tapRole && tapped.length >= tapTotal
+  const choiceOrder = useMemo(() => {
+    const n = screen.check?.choices.length ?? 0
+    const order = Array.from({ length: n }, (_, k) => k)
+    let h = 2166136261
+    for (const ch of `${screen.id}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
+    const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) + 0x6d2b79f5 | 0), ((h ^ (h >>> 13)) >>> 0) / 4294967296)
+    for (let k = n - 1; k > 0; k--) {
+      const j = Math.floor(rnd() * (k + 1))
+      ;[order[k], order[j]] = [order[j], order[k]]
+    }
+    return order
+  }, [screen.id, screen.check?.choices.length])
   const checkOk = !!screen.check && picked !== null && !!screen.check.choices[picked]?.ok
   const last = pos >= total
 
@@ -405,7 +417,8 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
               </div>
             )}
             <div className="tl-chips" role="group" aria-label="Choices">
-              {screen.check.choices.map((c, i) => {
+              {choiceOrder.map((i) => {
+                const c = screen.check!.choices[i]
                 const isPicked = picked === i && !!c.ok
                 const wrong = wrongSeen.has(i)
                 return (

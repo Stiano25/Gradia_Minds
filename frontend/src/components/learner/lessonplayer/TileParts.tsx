@@ -145,6 +145,13 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
               </span>
             )
             i++
+          } else if (isOp(part.t) && (canTap || wrongTap)) {
+            nodes.push(
+              <span key={i} {...props('tl-op')}>
+                {part.t.trim()}
+                {ring}
+              </span>
+            )
           } else if (isOp(part.t)) {
             nodes.push(
               <span key={i} data-pid={pid} className={`tl-op ${tone}`}>

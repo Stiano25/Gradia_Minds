@@ -67,7 +67,8 @@
 /* Tappable numbers keep a little extra room, so a circle drawn round them never touches their neighbours. */
 .tl-base.tap { padding: 0 .16em; margin: 0 4px; }
 .tl-idx.tap { padding: 0 .1em; margin: -.3em 4px 0 4px; }
-.tl-base.tap, .tl-idx.tap { cursor: pointer; }
+.tl-base.tap, .tl-idx.tap, .tl-op.tap { cursor: pointer; }
+.tl-op.tap { padding: 0 .16em; margin: 0 4px; }
 .tl-idx { font-size: .5em; margin-top: -.3em; margin-left: .1em; display: inline-block; overflow: hidden; height: 1.15em; position: relative; isolation: isolate; }
 .tl-idx .tl-roll { display: block; }
 .tl-idx .tl-roll-out, .tl-idx .tl-roll-in { animation: tl-roll .26s ease-in; }
