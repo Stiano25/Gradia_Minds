@@ -43,6 +43,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   const [parentPin, setParentPin] = useState('')
   const [parentPin2, setParentPin2] = useState('')
   const [pinSaved, setPinSaved] = useState(!needsPin)
+  const [confirming, setConfirming] = useState(false)
   const [name, setName] = useState('')
   const [gid, setGid] = useState('')
   const [lpin, setLpin] = useState('')
@@ -100,7 +101,15 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     e.preventDefault()
     setError('')
     if (!/^\d{4}$/.test(parentPin)) return setError('PIN must be exactly 4 digits')
-    if (!pinSaved && parentPin !== parentPin2) return setError('The two PINs do not match. Try again.')
+    if (!pinSaved && !confirming) {
+      setParentPin2('')
+      setConfirming(true)
+      return
+    }
+    if (!pinSaved && parentPin !== parentPin2) {
+      setParentPin2('')
+      return setError('The two PINs do not match. Try again.')
+    }
     setBusy(true)
     try {
       if (!pinSaved) {
@@ -205,22 +214,30 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
 
   if (step === 'pin') {
     return frame({
-      title: relock || !needsPin ? 'Enter your PIN' : 'Set your PIN',
+      title: relock || !needsPin ? 'Enter your PIN' : confirming && !pinSaved ? 'Type your PIN again' : 'Set your PIN',
       lead:
         relock || !needsPin
           ? 'You need your PIN to add a learner.'
-          : 'Pick 4 digits. You use this PIN to add learners and change settings. Learners never need it.',
+          : confirming && !pinSaved
+            ? 'Once more, so we know it is right.'
+            : 'Pick 4 digits. You use this PIN to add learners and change settings. Learners never need it.',
       children: (
         <form onSubmit={submitPin} className="ax-form" noValidate>
-          <PinBoxes id="ob-pin" label="Your 4-digit PIN" value={parentPin} onChange={(v) => { setParentPin(v); setError('') }} autoFocus />
-          {!pinSaved && (
-            <PinBoxes id="ob-pin-2" label="Type your PIN again" value={parentPin2} onChange={(v) => { setParentPin2(v); setError('') }} />
+          {!pinSaved && confirming ? (
+            <PinBoxes key="c" id="ob-pin-2" label="Type your PIN again" value={parentPin2} onChange={(v) => { setParentPin2(v); setError('') }} autoFocus />
+          ) : (
+            <PinBoxes key="a" id="ob-pin" label="Your 4-digit PIN" value={parentPin} onChange={(v) => { setParentPin(v); setError('') }} autoFocus />
           )}
           <AxError message={error} />
           <div className="ax-btns">
             <button type="submit" className="ax-btn" disabled={busy}>
               {busy ? 'Saving...' : 'Next'}
             </button>
+            {!pinSaved && confirming && (
+              <button type="button" className="ax-textbtn" onClick={() => { setConfirming(false); setParentPin2(''); setError('') }}>
+                Back
+              </button>
+            )}
           </div>
         </form>
       ),
