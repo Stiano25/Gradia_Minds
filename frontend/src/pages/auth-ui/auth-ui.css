@@ -221,15 +221,12 @@
 @media (prefers-reduced-motion:reduce){.gm-auth.ax-signup .ax-q{animation:none}.gm-auth.ax-signup .ax-line i{transition:none}}
 .gm-auth.ax-signup .ax-body{justify-content:flex-start;padding-top:12px}
 
-/* live helper notes under fields: Caveat is the official helper voice */
-.gm-auth .ax-hint{margin:8px 2px 0;font:700 20px/1.15 Caveat,cursive;color:#34313f;text-align:left;transform:rotate(-1deg);transform-origin:left;animation:axhint .2s ease both}
+/* live helper notes under fields: Lexend, same voice as the rest of the form */
+.gm-auth .ax-hint{margin:8px 2px 0;font:500 14px/1.4 Lexend,sans-serif;color:#34313f;text-align:left}
 .gm-auth .ax-hint.ok{color:#02753a}
-.gm-auth.dark .ax-hint.ok{color:var(--acc)}
+.gm-auth .ax-hint.bad{color:var(--ink)}
 .gm-auth.dark .ax-hint{color:rgba(255,255,255,.88)}
 .gm-auth.dark .ax-hint.bad{color:#fff}
 .gm-auth.dark .ax-hint.ok{color:var(--acc)}
-.gm-auth .ax-hint.bad{color:var(--ink)}
-@keyframes axhint{from{opacity:0;transform:translateY(-2px) rotate(-1deg)}to{opacity:1;transform:rotate(-1deg)}}
-@media (prefers-reduced-motion:reduce){.gm-auth .ax-hint{animation:none}}
-.gm-auth .pbx+.ax-hint{text-align:center;transform-origin:center}
+.gm-auth .pbx+.ax-hint{text-align:center}
 .gm-auth .ax-grp .ax-hint{margin-top:-4px}
