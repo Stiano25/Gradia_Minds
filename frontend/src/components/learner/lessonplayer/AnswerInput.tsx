@@ -6,6 +6,8 @@ import { Keypad } from './Keypad'
 import { Dock } from './Dock'
 import type { KeyName } from '@/pages/learner/player/types'
 import { isMoneyForm } from '@/pages/learner/player/marking'
+import { prettyOps } from '@/pages/learner/player/prettyOps'
+import { powerParts } from '@/pages/learner/player/mathRuns'
 import { SavingMark } from '@/components/learner/states/States'
 import './player.css'
 
@@ -36,6 +38,12 @@ interface Props {
   saving?: boolean
 }
 
+/** What is shown for a typed answer: ^ and a raised number as a raised number, x and spaced hyphen as times and minus. The typed string itself is never changed. */
+function Shown({ text }: { text: string }) {
+  return <>{powerParts(prettyOps(text)).map((p, i) => (p.sup ? <sup key={i}>{p.text}</sup> : p.text))}</>
+}
+const shownDiffers = (v: string) => !!v && (v.includes('^') || prettyOps(v) !== v)
+
 const LABEL: Record<AnswerStatus, string> = { right: 'Correct', close: 'Close', wrong: 'Wrong' }
 
 /** Close: the learner's own answer with a yellow pen circle drawn round the slip and a small ink caret under it. */
@@ -57,7 +65,7 @@ function SlipView({ value, slip, kept }: { value: string; slip?: { start: number
       <span className={box} aria-hidden="true">
         <span className="tl-slp">
           {ring}
-          {value}
+          <Shown text={value} />
         </span>
       </span>
     )
@@ -79,6 +87,7 @@ function SlipView({ value, slip, kept }: { value: string; slip?: { start: number
 export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, submitLabel = 'Check', prompt, feedback, collapse, onRetry, dockEl = null, hideKeys = false, status = null, slip, saving = false, needs, wrote }: Props) {
   const money = isMoneyForm(form)
   // Some answers are cleared from the input once marked; keep showing them over the empty box.
+  const pretty = status !== 'close' && shownDiffers(value)
   const kept = !value && (status === 'wrong' || status === 'close') ? wrote ?? '' : ''
   return (
     <div>
@@ -102,8 +111,14 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
                 onSubmit()
               }
             }}
-            className="tl-answer"
+            className={`tl-answer${pretty ? ' pretty' : ''}`}
           />
+          {pretty && (
+            <span className="tl-pretty" aria-hidden="true">
+              <Shown text={value} />
+              {!disabled && <i className="tl-pcar" />}
+            </span>
+          )}
           {status && (
             <>
               <i className="tl-sdisc" aria-hidden="true">
@@ -113,7 +128,7 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
               {status === 'close' && <SlipView value={value || kept} slip={slip} kept={!!kept} />}
               {status === 'wrong' && kept && (
                 <span className="tl-slipv kept" aria-hidden="true">
-                  {kept}
+                  <Shown text={kept} />
                 </span>
               )}
             </>

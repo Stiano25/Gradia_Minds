@@ -206,7 +206,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
 
   // Screen start: build counter at zero, authored notes and highlights, the rule when there is nothing to find first.
   useEffect(() => {
-    if (screen.build?.counter && idxPid) setValues({ [idxPid]: '0' })
+    if (screen.build?.counter && idxPid) setValues({ [idxPid]: '0 tiles' })
     const h: Record<string, 'y' | 'r'> = {}
     screen.highlights?.forEach((x) => x.targets.forEach((t) => { h[t] = x.tone === 'red' ? 'r' : 'y' }))
     if (Object.keys(h).length) setHl(h)
@@ -412,7 +412,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           <div ref={checkRef} style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
             {screen.check.question && (
               <div className="tl-qrow">
-                <p className="tl-eq xs" style={{ textAlign: 'center' }}>{pp(screen.check.question)}</p>
+                <p className="tl-eq xs" style={{ textAlign: 'center', whiteSpace: 'normal', flexWrap: 'wrap' }}>{pp(screen.check.question)}</p>
                 <HearButton text={screen.check.question} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the question" />
               </div>
             )}

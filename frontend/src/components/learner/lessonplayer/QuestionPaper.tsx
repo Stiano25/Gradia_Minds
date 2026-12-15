@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
+import { partLetters } from '@/pages/learner/player/prettyOps'
 import { GlossLine, HearButton, plainInstruction } from './ReadAid'
 import { splitDigits } from './handwritten'
 import './player.css'
@@ -16,7 +17,7 @@ interface Props {
 
 /** The question on a clear white paper panel: small tagged instruction, then a large Encode Sans prompt with Lexend numbers. */
 export function QuestionPaper({ icon: Icon, instruction, tagText, prompt }: Props) {
-  const shown = pp(prompt)
+  const shown = partLetters(pp(prompt))
   return (
     <div className="tl-paper">
       <div className="tl-tag">

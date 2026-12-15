@@ -20,6 +20,7 @@ import './tile.css'
 import './player.css'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
+import { powerParts } from '@/pages/learner/player/mathRuns'
 import { composePrompt } from '@/pages/learner/player/parts'
 import type { Feedback, Fix } from '@/pages/learner/player/useLessonPlayer'
 import { isHelping, setHelping, startSession } from '@/pages/learner/player/readLog'
@@ -227,7 +228,7 @@ function FixWalk({ fix }: { fix: Fix }) {
   )
 }
 
-/** The lesson title on the opening band: one line, shrinking until it fits. */
+/** The lesson title on the opening band: up to two lines, shrinking until it fits. Powers are raised. */
 function FitTitle({ text }: { text: string }) {
   const ref = useRef<HTMLHeadingElement>(null)
   useLayoutEffect(() => {
@@ -236,7 +237,8 @@ function FitTitle({ text }: { text: string }) {
     const fit = () => {
       el.style.fontSize = ''
       let size = parseFloat(getComputedStyle(el).fontSize)
-      while (el.scrollWidth > el.clientWidth && size > 16) {
+      const tooTall = () => el.scrollHeight > parseFloat(getComputedStyle(el).lineHeight) * 2 + 2
+      while ((el.scrollWidth > el.clientWidth || tooTall()) && size > 16) {
         size -= 1
         el.style.fontSize = `${size}px`
       }
@@ -248,7 +250,7 @@ function FitTitle({ text }: { text: string }) {
   }, [text])
   return (
     <h1 ref={ref} className="tl-band-title">
-      {splitDigits(text, 'tl-pn')}
+      {powerParts(text).map((p, i) => (p.sup ? <sup key={i}>{p.text}</sup> : <span key={i}>{splitDigits(p.text, 'tl-pn')}</span>))}
     </h1>
   )
 }

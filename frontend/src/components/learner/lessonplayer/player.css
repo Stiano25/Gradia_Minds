@@ -27,7 +27,8 @@ button.tl-seg { cursor: pointer; }
 .tl-band-in { position: relative; z-index: 1; max-width: 40rem; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
 .tl-band-text { min-width: 0; flex: 1 1 0; }
 .tl-band-kicker { display: block; margin-bottom: 6px; font: 600 .78rem/1 var(--body); letter-spacing: .06em; color: rgba(255, 255, 255, .8); }
-.tl-band-title { margin: 0; padding-bottom: .06em; font: 700 2rem/1.15 var(--head); letter-spacing: -.02em; color: #fff; white-space: nowrap; overflow: hidden; }
+.tl-band-title { margin: 0; padding-bottom: .06em; font: 700 2rem/1.15 var(--head); letter-spacing: -.02em; color: #fff; overflow-wrap: anywhere; text-wrap: balance; }
+.tl-band-title sup { font-size: .6em; line-height: 0; }
 .tl-exit.on-band { flex: 0 0 auto; margin-left: -7px; color: #fff; }
 .tl-exit.on-band:hover { color: var(--yellow); }
 .tl-exit.on-band:focus-visible { outline-color: #fff; }
@@ -47,7 +48,7 @@ button.tl-seg { cursor: pointer; }
 .tl-pc.c1 { background: var(--yellow); color: var(--ink); }
 .tl-pc.c2 { background: var(--ink); color: #fff; }
 .tl-path-t { min-width: 0; padding-top: 5px; font: 400 1.1rem/1.5 var(--body); color: var(--ink); overflow-wrap: anywhere; }
-.tl-path-t .tl-dg { font-size: .92em; }
+.tl-path-t .tl-dg { font-size: 1em; }
 .tl-open-actions { display: flex; flex-direction: column; gap: 12px; margin-top: auto; padding-top: 28px; }
 .tl-start { width: 100%; min-height: 66px; padding: 0 20px; border: 0; border-radius: 14px; background: var(--green); color: var(--ink); font: 700 1.3rem/1 var(--head); display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; box-shadow: 0 5px 0 var(--greenEdge), 0 16px 26px -10px rgba(5, 190, 85, .55); transition: transform .12s, box-shadow .12s; }
 .tl-start:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--greenEdge), 0 20px 30px -10px rgba(5, 190, 85, .6); }
@@ -76,7 +77,7 @@ button.tl-seg { cursor: pointer; }
 .tl-tag-text { margin: 8px 0 0; font: 600 .95rem/1.4 var(--body); color: var(--ink); text-transform: none; }
 .tl-prompt { margin: 0; font: 800 clamp(1.6rem, 5vw + .5rem, 2.4rem)/1.2 var(--fun); color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; letter-spacing: -.01em; }
 .tl-prompt.long { font-size: clamp(1.2rem, 3vw + .6rem, 1.55rem); line-height: 1.35; }
-.tl-pn { font: 600 .9em/1 var(--body); letter-spacing: 0; }
+.tl-pn { font: 600 1em/1 var(--body); letter-spacing: 0; }
 
 /* ---------- Typed answer and keypad ---------- */
 .tl-answer { width: 100%; height: 68px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 8px; background: #fff; padding: 0 16px; font: 600 1.9rem/1 var(--body); color: var(--ink); box-shadow: 0 4px 0 var(--ink); transition: box-shadow .15s, border-color .15s; }
@@ -220,6 +221,12 @@ button.tl-seg { cursor: pointer; }
 .tl-ansbox.sc-close:has(.tl-answer:focus) .tl-slipv { display: none; }
 /* The marked answer shown over an emptied box: stays visible even while the box has focus. */
 .tl-ansbox.sc .tl-answer ~ .tl-slipv.kept { display: flex; }
+.tl-answer.pretty { color: transparent; caret-color: transparent; }
+.tl-pretty { position: absolute; left: 18px; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; font: 600 1.9rem/1 var(--body); color: var(--ink); white-space: pre; overflow: hidden; pointer-events: none; }
+.tl-pretty sup { font-size: .62em; line-height: 0; position: relative; top: -.1em; }
+.tl-pcar { display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; background: var(--ink); animation: tl-blink 1s steps(1) infinite; }
+@keyframes tl-blink { 50% { opacity: 0; } }
+.tl-ansbox.sc .tl-pretty { left: 71px; }
 .tl-slipv { position: absolute; left: 71px; right: 12px; top: 0; bottom: 0; display: flex; align-items: center; font: 600 1.9rem/1 var(--body); color: var(--ink); white-space: pre; pointer-events: none; }
 .tl-slp { position: relative; display: inline-block; }
 .tl-slp.gap { width: 46px; height: 1em; }
@@ -287,7 +294,7 @@ button.tl-seg { cursor: pointer; }
   .tl-sheet, .tl-sheet *, .tl-yesbar, .tl-yesbar *, .tl-wnote, .tl-wnote *, .tl-ansbox *, .tl-ckbar, .tl-ckbar *, .tl-schip, .tl-schip *, .tl-uline path, .tl-paper, .tl-prog * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .tl-chip:hover:not(:disabled), .tl-opt:hover, .tl-btn:hover, .tl-start:hover, .tl-yes-next:hover, .tl-exit:hover { transform: none; }
 }
-.tl-big .tl-dg { font-size: .92em; }
+.tl-big .tl-dg { font-size: 1em; }
 
 /* ---------- Phone fit: every player screen fits the viewport with no page or inner scrolling ---------- */
 /* The player frame is exactly one dynamic viewport tall (100vh fallback); the page behind it does not scroll. */
@@ -410,6 +417,8 @@ button.tl-seg { cursor: pointer; }
   .tl-root .tl-sdisc { width: 34px; height: 34px; margin-top: -17px; }
   .tl-root .tl-ansbox.sc .tl-answer { padding-left: 58px; }
   .tl-root .tl-slipv { left: 61px; font-size: 1.6rem; }
+  .tl-root .tl-pretty { font-size: 1.6rem; }
+  .tl-root .tl-ansbox.sc .tl-pretty { left: 61px; }
   .tl-root .tl-cir { height: 42px; margin-top: -23px; }
   .tl-root .tl-sheet-close { padding: 16px 16px 12px; gap: 4px; }
   .tl-root .tl-close-head { font-size: 2.2rem; }

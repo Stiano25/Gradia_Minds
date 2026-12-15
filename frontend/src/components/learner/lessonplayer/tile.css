@@ -50,12 +50,12 @@
 .tl-next:focus-visible, .tl-chip:focus-visible, .tl-tile:focus-visible, .tl-base:focus-visible, .tl-idx:focus-visible, .tl-grp:focus-visible, .tl-back:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
 
 /* Big numbers: Lexend, 72px on a phone and 96px on a laptop, with room round them. */
-.tl-eq { font: 800 4.5rem/1.1 var(--fun); letter-spacing: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: .2em; padding: .12em 0; user-select: none; color: var(--ink); }
+.tl-eq { font: 800 4.5rem/1.1 var(--fun); letter-spacing: 0; display: flex; flex-wrap: nowrap; white-space: nowrap; justify-content: center; align-items: flex-start; --g: .2em; gap: var(--g); padding: .12em 0; user-select: none; color: var(--ink); }
 @media (min-width: 900px) { .tl-eq { font-size: 6rem; } }
 .tl-eq.sm { font-size: 3rem; }
-.tl-eq.md { font-size: 1.9rem; line-height: 1.3; gap: .16em; padding: 0; -webkit-text-stroke: 0; }
-.tl-eq.xs { font-size: 1.4rem; line-height: 1.35; font-weight: 600; gap: .16em; padding: 0; -webkit-text-stroke: 0; }
-.tl-eq.sm { gap: .16em; }
+.tl-eq.md { font-size: 1.9rem; line-height: 1.3; --g: .16em; gap: var(--g); padding: 0; -webkit-text-stroke: 0; }
+.tl-eq.xs { font-size: 1.4rem; line-height: 1.35; font-weight: 600; --g: .16em; gap: var(--g); padding: 0; -webkit-text-stroke: 0; }
+.tl-eq.sm { --g: .16em; gap: var(--g); }
 .tl-eq.fade { transition: opacity .3s, transform .3s; opacity: 0; transform: scale(.8); }
 .tl-eq.hide { opacity: 0; }
 .tl-eq.show { animation: tl-fadeUp .35s both; }
@@ -69,7 +69,7 @@
 .tl-idx.tap { padding: 0 .1em; margin: -.3em 4px 0 4px; }
 .tl-base.tap, .tl-idx.tap, .tl-op.tap { cursor: pointer; }
 .tl-op.tap { padding: 0 .16em; margin: 0 4px; }
-.tl-idx { font-size: .5em; margin-top: -.3em; margin-left: .1em; display: inline-block; overflow: hidden; height: 1.15em; position: relative; isolation: isolate; }
+.tl-idx { white-space: nowrap; font-size: .5em; margin-top: -.3em; margin-left: .1em; display: inline-block; overflow: hidden; height: 1.15em; position: relative; isolation: isolate; }
 .tl-idx .tl-roll { display: block; }
 .tl-idx .tl-roll-out, .tl-idx .tl-roll-in { animation: tl-roll .26s ease-in; }
 .tl-idx.ring-on { overflow: visible; }
@@ -78,6 +78,9 @@
 .tl-idx.tone-red, .tl-base.tone-red { color: var(--red); }
 .tl-op { color: var(--muted); font-weight: 600; margin-top: .1em; }
 .tl-txt { white-space: pre-wrap; }
+.tl-eq .tl-txt { white-space: pre; }
+/* A comma or full stop that starts a part stays against the number before it. */
+.tl-eq .tl-txt.glue { margin-left: calc(-1 * var(--g)); }
 /* Circle round a number: behind the digits (z-index -1 inside the number's own stacking context), reaching 14px past the
    number left and right and 12px above and below, so the stroke never crosses a glyph. Drawn as an ellipse that hugs that box. */
 /* The ellipse is sized to circle the whole glyph box (not sit inside it): every side keeps at least 10px clear of the digit, corners included. */
@@ -147,8 +150,8 @@
 .tl-note.sun { color: var(--plum); }
 .tl-kind { display: block; font: 600 1.15rem/1.15 var(--hand); color: var(--greenEdge); margin-top: 4px; }
 .tl-note.sun .tl-kind { color: var(--plum); opacity: .8; }
-/* Numbers inside handwriting are Lexend, sized to sit level with the Caveat words. */
-.tl-dg { font: 600 .8em/1 var(--body); letter-spacing: 0; }
+/* Numbers inside handwriting are Lexend, the same size as the words round them. */
+.tl-dg { font: 600 1em/1 var(--body); letter-spacing: 0; }
 .tl-note.panel { transform: none; }
 /* A wrong choice: a calm, kind panel in ink and warm yellow. */
 .tl-note.sun.panel { width: 100%; max-width: 34rem; box-sizing: border-box; background: var(--yellowSoft); border-top: 4px solid var(--ink); border-radius: 4px 4px 18px 18px; box-shadow: inset 0 0 0 1px rgba(245, 165, 36, .28), 0 2px 4px rgba(20, 17, 31, .06), 0 18px 28px -14px rgba(20, 17, 31, .28); padding: 12px 16px 14px; text-align: center; animation: tl-fadeUp .35s both; }
@@ -161,8 +164,8 @@
 .tl-mistake .why { font: 600 1.4rem/1.15 var(--hand); color: var(--plum); }
 
 /* Powers inside corrections (MathText): Lexend in a yellow pill. Whole expression in one pill; wraps only if wider than the line. */
-.tl-math { display: inline-block; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; font: 600 .8em/1.45 var(--body); color: var(--ink); background: var(--yellowSoft); border: 2px solid var(--yellow); border-radius: .7em; padding: 0 .4em; text-align: center; }
-.tl-math sup { font-size: .72em; line-height: 0; }
+.tl-math { display: inline-block; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; font: 600 1em/1.45 var(--body); color: var(--ink); background: var(--yellowSoft); border: 2px solid var(--yellow); border-radius: .7em; padding: 0 .4em; text-align: center; }
+.tl-math sup { font-size: .8em; line-height: 0; }
 .tl-onyellow .tl-math { background: var(--card); border-color: var(--yellowEdge); }
 .tl-bodytext .tl-math { font-size: 1em; }
 .tl-mistake .wrongtxt .tl-math { color: var(--red); text-decoration: line-through; text-decoration-thickness: 2px; }

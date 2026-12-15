@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import type { ScreenPart, TileColor } from '@/pages/learner/player/types'
@@ -69,6 +69,35 @@ export interface EqProps {
   fadeRows?: Set<number>
   fresh?: boolean
   className?: string
+}
+
+/** One equation on one line: if it is wider than its box, the font shrinks (never wraps) until it fits. */
+function EqRow({ className, children }: { className: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const fit = () => {
+      el.style.fontSize = ''
+      el.style.justifyContent = 'flex-start'
+      const full = parseFloat(getComputedStyle(el).fontSize)
+      let size = full
+      while (el.scrollWidth > el.clientWidth + 1 && size > full * 0.3) {
+        size = Math.max(full * 0.3, size * 0.94)
+        el.style.fontSize = `${size}px`
+      }
+      el.style.justifyContent = ''
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    void document.fonts?.ready?.then(fit)
+    return () => window.removeEventListener('resize', fit)
+  })
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  )
 }
 
 /** The maths: bases big, raised numbers small and rolling, operators muted. Baloo 2 via .tl-eq. */
@@ -148,14 +177,14 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
           } else if (isOp(part.t) && (canTap || wrongTap)) {
             nodes.push(
               <span key={i} {...props('tl-op')}>
-                {part.t.trim()}
+                {part.t.trim().replace(/^-$/, '−')}
                 {ring}
               </span>
             )
           } else if (isOp(part.t)) {
             nodes.push(
               <span key={i} data-pid={pid} className={`tl-op ${tone}`}>
-                {part.t.trim()}
+                {part.t.trim().replace(/^-$/, '−')}
               </span>
             )
           } else if (part.role === 'base' || canTap || wrongTap) {
@@ -167,7 +196,7 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
             )
           } else {
             nodes.push(
-              <span key={i} data-pid={pid} className={`tl-txt ${tone} ${hlc}`.trim()}>
+              <span key={i} data-pid={pid} className={`tl-txt ${tone} ${hlc} ${/^[,.;:)!?]/.test(part.t) ? 'glue' : ''}`.replace(/\s+/g, ' ').trim()}>
                 {pp(part.t)}
               </span>
             )
@@ -176,12 +205,12 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
         const len = row.reduce((n, x) => n + x.t.length, 0)
         const sz = size === 'lg' ? (len > 44 ? 'xs' : len > 22 ? 'md' : 'lg') : size === 'sm' && len > 44 ? 'xs' : size === 'sm' && len > 22 ? 'md' : size
         return (
-          <div
+          <EqRow
             key={ri}
             className={`tl-eq ${sz === 'lg' ? '' : sz} ${hiddenRows?.has(gri) ? 'hide' : ''} ${fadeRows?.has(gri) ? 'show' : ''} ${fresh ? 'show' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
           >
             {nodes}
-          </div>
+          </EqRow>
         )
       })}
     </>
