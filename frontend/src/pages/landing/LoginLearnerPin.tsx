@@ -34,7 +34,6 @@ export const LoginLearnerPin = () => {
   return (
     <AuthFrame
       title={`Hi ${displayName}`}
-      icon={7}
       cluster={null}
       back={{ label: `Not ${displayName}?`, onClick: () => navigate('/login/learner') }}
       side={{

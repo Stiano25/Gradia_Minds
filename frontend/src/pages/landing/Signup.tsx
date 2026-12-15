@@ -64,7 +64,6 @@ export const Signup = () => {
     <AuthFrame
       title="Create your account"
       lead="You can add your learners straight after."
-      icon={13}
       cluster={[13, 3, 5]}
       back={{ label: 'Log in', to: '/login' }}
       side={{
@@ -76,7 +75,7 @@ export const Signup = () => {
           { label: 'Set your PIN', state: 'next' },
           { label: 'Add your first learner', state: 'next' },
         ],
-        pile: [13, 3, 2, 5, 9],
+        pile: [],
       }}
     >
       <form onSubmit={handleSubmit} className="ax-form">

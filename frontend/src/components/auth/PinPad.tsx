@@ -1,13 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { ArrowLeft, Keyboard } from 'lucide-react'
-import { Avatar } from '@/components/avatars'
 import { ProfilesStage } from '@/components/profiles/ProfilesStage'
 
 interface PinPadProps {
   title?: string
   subtitle?: string
   profileName?: string
-  /** Avatar id of the profile being opened (shown beside the boxes). */
+  /** Avatar id of the profile being opened (no longer shown; kept so callers still compile). */
   avatarId?: string | null
   /** Name of the profile being opened ("Hi {name},"). */
   name?: string
@@ -21,16 +20,11 @@ interface PinPadProps {
   onSuccess?: () => void
 }
 
-/** Where the avatar sits in the learner frame: laptop 40,34 at 76px; phone 20,18 at 56px (laptop layout starts at 900px). */
-const homeSlot = () =>
-  typeof window !== 'undefined' && window.innerWidth < 900 ? { x: 20, y: 18, s: 56 } : { x: 40, y: 34, s: 76 }
-
 const LOCKED_TEXT ='5 consecutive wrong PINs were entered. For security, this profile is locked for 15 minutes.'
 
 export const PinPad: React.FC<PinPadProps> = ({
   title = 'Enter 4-Digit PIN',
   subtitle,
-  avatarId,
   name,
   isParent = false,
   isLocked = false,
@@ -46,9 +40,7 @@ export const PinPad: React.FC<PinPadProps> = ({
   const [attemptsRemaining, setAttemptsRemaining] = useState<number | null>(null)
   const [lockedState, setLockedState] = useState(isLocked)
   const [success, setSuccess] = useState(false)
-  const [fly, setFly] = useState<{ left: number; top: number; size: number; go: boolean } | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
-  const avatarRef = useRef<HTMLDivElement>(null)
 
   const inputDisabled = lockedState || submitting || bad || success
 
@@ -84,7 +76,7 @@ export const PinPad: React.FC<PinPadProps> = ({
     }, 1400)
   }
 
-  // Success: boxes go yellow, text fades, avatar flies to the top-left, white layer fades in, then onSuccess runs
+  // Success: boxes go yellow, text fades, white layer fades in, then onSuccess runs
   const runSuccess = () => {
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     if (reduce || !onSuccess) {
@@ -92,11 +84,6 @@ export const PinPad: React.FC<PinPadProps> = ({
       return
     }
     setSuccess(true)
-    const r = avatarRef.current?.getBoundingClientRect()
-    if (r) {
-      setFly({ left: r.left, top: r.top, size: r.width, go: false })
-      requestAnimationFrame(() => requestAnimationFrame(() => setFly((f) => (f ? { ...f, go: true } : f))))
-    }
     setTimeout(() => onSuccess(), 1700)
   }
 
@@ -183,12 +170,6 @@ export const PinPad: React.FC<PinPadProps> = ({
       )}
 
       <div className="min-h-full flex flex-col items-center pt-[84px] pb-8 px-5 gap-5 md:pt-0 md:flex-row md:justify-center md:gap-16">
-        {avatarId ? (
-          <div ref={avatarRef} style={fly ? { visibility: 'hidden' } : undefined} className="shrink-0 rounded-[26%] overflow-hidden drop-shadow-[0_10px_14px_rgba(0,0,0,0.2)] w-24 h-24 md:w-[180px] md:h-[180px]">
-            <Avatar id={avatarId} name={name} size={180} className="w-full! h-full!" />
-          </div>
-        ) : null}
-
         <div className={`flex flex-col items-center md:items-start gap-5 md:gap-7 ${success ? 'pin-fo' : ''}`}>
           <h2 className="font-brand font-semibold tracking-[-0.02em] leading-[1.1] text-[28px] md:text-[48px] text-center md:text-left">
             {heading}
@@ -264,23 +245,6 @@ export const PinPad: React.FC<PinPadProps> = ({
       </div>
 
       {success && <div className="pin-white fixed inset-0 z-[5] bg-white" aria-hidden="true" />}
-      {fly && avatarId && (
-        <div
-          aria-hidden="true"
-          className="fixed z-[6] rounded-[26%] overflow-hidden"
-          style={{
-            left: fly.left,
-            top: fly.top,
-            width: fly.size,
-            height: fly.size,
-            transformOrigin: 'top left',
-            transform: fly.go ? `translate(${homeSlot().x - fly.left}px, ${homeSlot().y - fly.top}px) scale(${homeSlot().s / fly.size})` : 'none',
-            transition: 'transform .9s cubic-bezier(.6,0,.3,1) .8s',
-          }}
-        >
-          <Avatar id={avatarId} name={name} size={Math.round(fly.size)} className="w-full! h-full!" />
-        </div>
-      )}
     </ProfilesStage>
   )
 }

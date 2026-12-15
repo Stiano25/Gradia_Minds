@@ -35,7 +35,6 @@ export const LoginLearnerId = () => {
     <AuthFrame
       title="Your Gradia ID"
       lead="Your parent chose it when they added you."
-      icon={7}
       cluster={[7, 1, 11]}
       back={{ label: 'Back', onClick: () => navigate('/login') }}
       side={{

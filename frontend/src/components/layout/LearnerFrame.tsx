@@ -1,7 +1,6 @@
 import { ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Brain, Star, Users } from 'lucide-react'
-import { Avatar } from '@/components/avatars'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useRewardsStore } from '@/store/useRewardsStore'
 import { prefetchEngine } from '@/lib/learnerEngineCache'
@@ -191,8 +190,6 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
     { label: 'Badges', to: '/learner/badges', icon: <SolidBadgeCheck /> },
   ]
 
-  const avatar = <Avatar id={user?.avatar} name={name} size={76} />
-
   return (
     <LearnerFrameContext.Provider value={api}>
       <div
@@ -219,13 +216,6 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
           </div>
 
           <div className="lh-band-in">
-            {isHome ? (
-              <button type="button" className="lh-av" aria-label="Say hi to me" onClick={() => avatarTap.current?.()}>
-                {avatar}
-              </button>
-            ) : (
-              <span className="lh-av">{avatar}</span>
-            )}
             <div className="lh-who lh-rise" style={{ '--i': 0 } as CSSProperties}>
               <b>{name || 'Learner'}</b>
               {grade ? <span>{grade}</span> : null}

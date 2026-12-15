@@ -41,7 +41,7 @@
   box-shadow: 0 0 0 4px rgba(255, 255, 255, .9); filter: drop-shadow(0 10px 16px rgba(20, 17, 31, .22)); }
 button.lh-av { cursor: pointer; }
 .lh-av > span { display: block !important; width: 100% !important; height: 100% !important; }
-.lh-who { position: absolute; left: 90px; top: 24px; color: #fff; z-index: 4; max-width: calc(100% - 200px); }
+.lh-who { position: absolute; left: 20px; top: 24px; color: #fff; z-index: 4; max-width: calc(100% - 200px); }
 .lh-who b { display: block; font: 700 20px/1.1 'Encode Sans', sans-serif; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lh-who span { display: block; font-size: 12px; color: rgba(255, 255, 255, .85); }
 .lh-title { position: absolute; left: 20px; top: 90px; margin: 0; font: 700 22px/1.1 'Encode Sans', sans-serif; letter-spacing: -.025em; color: #fff; z-index: 4; white-space: nowrap; }
@@ -273,7 +273,7 @@ button.lh-av { cursor: pointer; }
   .lh-gl { width: 560px; height: 400px; }
   .lh-b7 { font-size: 420px; right: 30px; top: -40px; }
   .lh-av { left: max(40px, calc(50% - 720px)); top: 34px; width: 76px; height: 76px; }
-  .lh-who { left: max(136px, calc(50% - 624px)); top: 44px; max-width: 28vw; }
+  .lh-who { left: max(40px, calc(50% - 720px)); top: 44px; max-width: 28vw; }
   .lh-who b { font-size: 26px; }
   .lh-who span { font-size: 14px; }
   .lh-title { left: max(40px, calc(50% - 720px)); top: 126px; font-size: 30px; }
