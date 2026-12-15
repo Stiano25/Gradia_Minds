@@ -156,7 +156,7 @@ export const Privacy = () => {
           <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <p className="text-xs text-slate-500">Questions or Data Inquiries?</p>
-              <p className="text-sm font-bold text-slate-800">privacy@eduvibe.co.ke</p>
+              <p className="text-sm font-bold text-slate-800">info@gradiaminds.co.ke</p>
             </div>
             <Link
               to="/signup"
