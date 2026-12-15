@@ -34,14 +34,11 @@ export const LoginLearnerPin = () => {
   return (
     <AuthFrame
       title={`Hi ${displayName}`}
-      icon={7}
-      cluster={null}
       back={{ label: `Not ${displayName}?`, onClick: () => navigate('/login/learner') }}
       side={{
         head: 'Hi',
         green: displayName,
         text: 'Type the 4-digit PIN your parent set for you. If you forgot it, ask them.',
-        pile: [3, 11, 7, 1, 9],
         note: 'almost in',
       }}
       heading={

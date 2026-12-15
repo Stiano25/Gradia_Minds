@@ -5,7 +5,6 @@ import { useAuthStore } from '@/store/useAuthStore'
 import { ChartNoAxesColumn, House, Lightbulb, LogOut, Settings2, type LucideIcon } from 'lucide-react'
 import { LearnerFrame } from './LearnerFrame'
 import { Logo } from '@/components/brand/Logo'
-import { Avatar } from '@/components/avatars'
 import { BandActionsSlot, BandTitleSlot, ParentBandProvider } from '@/components/parent/BandSlots'
 import { ParentModal } from '@/components/parent/ParentModal'
 import { useReportLanguage, type ReportLanguage } from '@/components/parent/useReportLanguage'
@@ -106,9 +105,6 @@ const ParentFrame = ({ children }: ShellProps) => {
               <Logo variant="mark" tone="white" alt="" className="h-8 w-auto lg:h-9" />
             </Link>
             <div className="gp-who">
-              <span className="gp-avatar">
-                <Avatar id={user?.avatar || 'parent-m'} name={user?.name} size={44} />
-              </span>
               <div className="min-w-0">
                 <p className="gp-who-name">{firstName(user?.name) || 'Parent'}</p>
                 <p className="gp-who-role">Parent</p>

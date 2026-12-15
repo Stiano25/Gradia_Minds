@@ -19,18 +19,52 @@ export const Signup = () => {
   const [done, setDone] = useState(false)
   const [showPasswords, setShowPasswords] = useState(false)
 
+  const [step, setStep] = useState(0)
+  const [reached, setReached] = useState(0)
+
+  const STEPS = [
+    { key: 'name', label: 'Name', title: 'What should we call you?', lead: '' },
+    { key: 'email', label: 'Email', title: 'And your email?', lead: 'You will log in with it.' },
+    { key: 'phone', label: 'M-Pesa number', title: 'And your M-Pesa number?', lead: 'Only used for M-Pesa payments.' },
+    { key: 'password', label: 'Password', title: 'Choose a password', lead: 'At least 6 characters.' },
+    { key: 'consent', label: '', title: 'Nearly there', lead: 'Two quick confirmations.' },
+  ]
+  const last = STEPS.length - 1
+
+  const check = (i: number): string => {
+    if (i === 0 && !name.trim()) return 'Please enter your full name.'
+    if (i === 1 && !email.trim()) return 'Please enter your email address.'
+    if (i === 2 && !phone.trim()) return 'Please enter your M-Pesa phone number.'
+    if (i === 3) {
+      if (!password) return 'Please create a password.'
+      if (password.length < 6) return 'Password should be at least 6 characters.'
+      if (password !== confirmPassword) return 'Passwords do not match.'
+    }
+    if (i === 4) {
+      if (!isAdult) return 'You must confirm you are 18 years of age or older.'
+      if (!acceptedPrivacy) return 'You must accept the Privacy Notice to create an account.'
+    }
+    return ''
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
-
-    if (!name.trim()) return setError('Please enter your full name.')
-    if (!email.trim()) return setError('Please enter your email address.')
-    if (!phone.trim()) return setError('Please enter your M-Pesa phone number.')
-    if (!password) return setError('Please create a password.')
-    if (password.length < 6) return setError('Password should be at least 6 characters.')
-    if (password !== confirmPassword) return setError('Passwords do not match.')
-    if (!isAdult) return setError('You must confirm you are 18 years of age or older.')
-    if (!acceptedPrivacy) return setError('You must accept the Privacy Notice to create an account.')
+    const problem = check(step)
+    if (problem) return setError(problem)
+    if (step < last) {
+      const next = step < reached ? reached : step + 1
+      setReached(next)
+      setStep(next)
+      return
+    }
+    for (let i = 0; i < last; i++) {
+      const p = check(i)
+      if (p) {
+        setStep(i)
+        return setError(p)
+      }
+    }
 
     setLoading(true)
     try {
@@ -63,9 +97,8 @@ export const Signup = () => {
   return (
     <AuthFrame
       title="Create your account"
-      lead="You can add your learners straight after."
-      icon={13}
-      cluster={[13, 3, 5]}
+      heading={<span className="ax-sr">Create your account</span>}
+      className="ax-signup"
       back={{ label: 'Log in', to: '/login' }}
       side={{
         head: 'Set up Gradia for',
@@ -76,75 +109,78 @@ export const Signup = () => {
           { label: 'Set your PIN', state: 'next' },
           { label: 'Add your first learner', state: 'next' },
         ],
-        pile: [13, 3, 2, 5, 9],
       }}
     >
-      <form onSubmit={handleSubmit} className="ax-form">
-        <AxField
-          id="name"
-          label="Full name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="e.g. Mary Wanjiku"
-          autoComplete="name"
-          required
-        />
-        <AxField
-          id="email"
-          label="Email"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="e.g. mary@example.com"
-          autoComplete="email"
-          required
-        />
-        <AxField
-          id="phone"
-          label="M-Pesa phone number"
-          type="tel"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          placeholder="e.g. 0712 345 678"
-          autoComplete="tel"
-          required
-        />
-        <AxPassword
-          id="password"
-          label="Password"
-          shown={showPasswords}
-          onToggle={() => setShowPasswords(!showPasswords)}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Create a password"
-          autoComplete="new-password"
-          required
-        />
-        <AxField
-          id="confirm"
-          label="Confirm password"
-          type={showPasswords ? 'text' : 'password'}
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          placeholder="Repeat password"
-          autoComplete="new-password"
-          required
-        />
-        <AxTick checked={isAdult} onChange={setIsAdult}>
-          I am 18 or older, and I am the parent or guardian of the learners.
-        </AxTick>
-        <AxTick checked={acceptedPrivacy} onChange={setAcceptedPrivacy}>
-          I accept the{' '}
-          <Link to="/privacy" target="_blank" rel="noreferrer">
-            Privacy &amp; Child Data Notice
-          </Link>
-          .
-        </AxTick>
+      <form onSubmit={handleSubmit} className="ax-form ax-steps" noValidate>
+        <div className="ax-line" aria-hidden="true">
+          <i style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
+        </div>
+        {STEPS.slice(0, reached + 1).map((st, i) =>
+          i === step || i === last ? null : (
+            <button
+              type="button"
+              key={st.key}
+              className="ax-row"
+              aria-label={`Edit ${st.label}`}
+              onClick={() => {
+                setError('')
+                setStep(i)
+              }}
+            >
+              <span>
+                <small>{st.label}</small>
+                {st.key === 'name' ? name : st.key === 'email' ? email : st.key === 'phone' ? phone : '••••••••'}
+              </span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 20h4L19 9l-4-4L4 16z" />
+                <path d="M13.5 6.5l4 4" />
+              </svg>
+            </button>
+          ),
+        )}
+        <div className="ax-q" key={step}>
+          <h1 className="ax-h">{STEPS[step].title}</h1>
+          {STEPS[step].lead && <p className="ax-lead">{STEPS[step].lead}</p>}
+          {step === 0 && (
+            <AxField id="name" label="Full name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Mary Wanjiku" autoComplete="name" autoFocus />
+          )}
+          {step === 1 && (
+            <AxField id="email" label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="e.g. mary@example.com" autoComplete="email" autoFocus />
+          )}
+          {step === 2 && (
+            <AxField id="phone" label="M-Pesa phone number" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 0712 345 678" autoComplete="tel" autoFocus />
+          )}
+          {step === 3 && (
+            <div className="ax-grp">
+              <AxPassword id="password" label="Password" shown={showPasswords} onToggle={() => setShowPasswords(!showPasswords)} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Create a password" autoComplete="new-password" autoFocus />
+              <AxField id="confirm" label="Confirm password" type={showPasswords ? 'text' : 'password'} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Repeat password" autoComplete="new-password" />
+            </div>
+          )}
+          {step === 4 && (
+            <div className="ax-consent">
+              <AxTick checked={isAdult} onChange={setIsAdult}>
+                I am 18 or older, and I am the parent or guardian of the learners.
+              </AxTick>
+              <AxTick checked={acceptedPrivacy} onChange={setAcceptedPrivacy}>
+                I accept the{' '}
+                <Link to="/privacy" target="_blank" rel="noreferrer">
+                  Privacy &amp; Child Data Notice
+                </Link>
+                .
+              </AxTick>
+            </div>
+          )}
+        </div>
         <AxError message={error} />
         <div className="ax-btns">
           <button type="submit" className="ax-btn" disabled={loading || done}>
-            {done ? 'Account ready' : loading ? 'Creating your account...' : 'Create account'}
+            {step < last ? 'Continue' : done ? 'Account ready' : loading ? 'Creating your account...' : 'Create account'}
           </button>
+          {step > 0 && (
+            <button type="button" className="ax-textbtn" onClick={() => { setError(''); setStep(step - 1) }}>
+              Back
+            </button>
+          )}
         </div>
       </form>
     </AuthFrame>

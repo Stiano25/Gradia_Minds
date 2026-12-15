@@ -80,13 +80,11 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
             { label: needsPin ? 'Set your PIN' : 'Enter your PIN', state: step === 'pin' ? 'now' : 'done' },
             { label: 'Add your first learner', state: step === 'pin' ? 'next' : 'now' },
           ] as SideStep[],
-          pile: [3, 7, 1, 11, 9],
         }
       : {
           head: 'Add a',
           green: 'learner',
           text: 'You choose the learner’s Gradia ID and PIN. They type both to log in.',
-          pile: [3, 7, 1, 11, 9],
           note: 'takes about a minute',
         }
 
@@ -199,7 +197,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   )
 
   const frame = (p: { title: string; lead?: React.ReactNode; children: React.ReactNode }) => (
-    <AuthFrame {...p} icon={null} cluster={null} side={side} back={back} overlay={mode === 'add'}>
+    <AuthFrame {...p} icon={null} side={side} back={back} overlay={mode === 'add'}>
       {p.children}
       {dotRow}
     </AuthFrame>
@@ -416,7 +414,6 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           : `You'll see ${first} on the next screen. Tap their picture to start.`
       }
       icon={null}
-      cluster={null}
       side={
         mode === 'onboard'
           ? {
@@ -428,7 +425,6 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
               { label: needsPin ? 'Set your PIN' : 'Enter your PIN', state: 'done' },
               { label: 'Add your first learner', state: 'done' },
             ],
-            pile: [3, 7, 1, 11, 9],
           }
           : side
       }

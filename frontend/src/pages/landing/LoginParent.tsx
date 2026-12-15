@@ -53,14 +53,11 @@ export const LoginParent = () => {
     <AuthFrame
       title="Welcome back"
       lead="Log in to see how your learners are doing."
-      icon={5}
-      cluster={[5, 4, 6]}
       back={{ label: 'Back', onClick: () => navigate('/login') }}
       side={{
         head: 'Log in as a',
         green: 'parent',
         text: 'See how each learner is doing, add learners and manage settings.',
-        pile: [4, 6, 5, 8, 12],
         note: 'good to see you',
       }}
     >

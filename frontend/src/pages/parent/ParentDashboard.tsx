@@ -6,7 +6,6 @@ import { useReportLanguage } from '@/components/parent/useReportLanguage'
 import { Check, CircleAlert, Lightbulb, Loader2, Plus, Printer, TrendingUp, type LucideIcon } from 'lucide-react'
 import { api, type ParentWeeklyReport } from '@/lib/api'
 import type { ParentChild } from '@/types'
-import { Avatar } from '@/components/avatars'
 import { sortChildren } from '@/components/learner/progress/useParentChild'
 import { BandActions, BandTitle } from '@/components/parent/BandSlots'
 
@@ -200,7 +199,6 @@ const familyDetails = (
 }
 
 export const ParentDashboard = () => {
-  const [avatars, setAvatars] = useState<Record<string, string>>({})
   const [language, setLanguage] = useReportLanguage()
   const parentName = useAuthStore((state) => state.user?.name)
   const [children, setChildren] = useState<ParentChild[]>([])
@@ -256,21 +254,6 @@ export const ParentDashboard = () => {
 
   useEffect(() => {
     void loadChildren()
-  }, [])
-
-  // The report data has no avatar, so read the family profiles once for the picture only.
-  // If this fails the child just shows the neutral avatar.
-  useEffect(() => {
-    let active = true
-    api.profiles.getProfiles()
-      .then((data) => {
-        if (!active) return
-        setAvatars(Object.fromEntries((data.children || []).flatMap((profile) => (
-          profile.avatar ? [[profile.id, profile.avatar]] : []
-        ))))
-      })
-      .catch(() => {})
-    return () => { active = false }
   }, [])
 
   const answerAction = async (childId: string, response: 'we_did_it' | 'not_yet') => {
@@ -364,9 +347,6 @@ export const ParentDashboard = () => {
                   <div className="gp-kid-grid">
                     <div className="space-y-5">
                       <div className="gp-kid-head">
-                        <span className="gp-avtile is-lg">
-                          <Avatar id={avatars[child.id]} name={childName} size={96} />
-                        </span>
                         <div className="gp-kid-who">
                           <h2
                             className="gp-h gp-kid-name"

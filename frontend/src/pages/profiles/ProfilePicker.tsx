@@ -6,7 +6,6 @@ import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
 import type { FamilyProfile } from '@/types'
 import { PinPad } from '@/components/auth/PinPad'
-import { Avatar } from '@/components/avatars'
 import { LoginPinPad, type LoginPinResult } from '@/components/auth/LoginPinPad'
 import { LgBack, LgBrand } from '@/pages/landing/LoginParts'
 import { LearnerWizard, type NewLearner } from '@/pages/auth-ui/LearnerWizard'
@@ -237,8 +236,8 @@ export const ProfilePicker = () => {
     const isAdmin = isAdminProfile(profile)
     return (
       <button key={profile.id} type="button" onClick={() => handleProfileClick(profile)} className="lg-pc">
-        <span className="lg-avsq" style={{ width: 76, height: 76 }}>
-          <Avatar id={profile.avatar} name={profile.name} size={76} />
+        <span className="lg-init" aria-hidden="true">
+          {profile.name.trim().charAt(0).toUpperCase()}
         </span>
         <span className="nm">{profile.name}</span>
         {isAdmin && <small>Admin</small>}
@@ -280,8 +279,8 @@ export const ProfilePicker = () => {
         <>
           <LgBack label={`Not ${learnerPinProfile.name}?`} onClick={() => setSelectedProfile(null)} />
           <div className="lg-who">
-            <span className="lg-avsq" style={{ width: 84, height: 84 }}>
-              <Avatar id={learnerPinProfile.avatar} name={learnerPinProfile.name} size={84} />
+            <span className="lg-init" aria-hidden="true">
+              {learnerPinProfile.name.trim().charAt(0).toUpperCase()}
             </span>
             <h1 className="lg-h1">Hi {learnerPinProfile.name}</h1>
             <p className="lg-sub">Type your 4-digit PIN</p>
