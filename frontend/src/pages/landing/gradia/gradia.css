@@ -9,7 +9,8 @@
 .gm-landing .burger i{display:block;height:2.5px;width:24px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}.gm-landing .burger i:nth-child(2){width:17px}
 .gm-landing .burger[aria-expanded=true] i:nth-child(1){transform:translateY(8.5px) rotate(45deg)}.gm-landing .burger[aria-expanded=true] i:nth-child(2){opacity:0}.gm-landing .burger[aria-expanded=true] i:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
 .gm-landing nav.gm-nav .links{display:none;position:relative;gap:30px}
-.gm-landing nav.gm-nav .links a{font-weight:500;font-size:15px;color:var(--ink);text-decoration:none;padding:9px 0;opacity:.62;transition:opacity .2s}.gm-landing nav.gm-nav .links a.on{opacity:1}
+.gm-landing nav.gm-nav .links a{font-weight:500;font-size:15px;color:var(--ink);text-decoration:none;padding:9px 0;position:relative;opacity:.62;transition:opacity .2s}.gm-landing nav.gm-nav .links a.on{opacity:1}
+.gm-landing nav.gm-nav .links a::after{content:"";position:absolute;inset:-5px -6px}
 .gm-landing .uline{position:absolute;left:0;bottom:0;height:12px;width:40px;pointer-events:none;overflow:visible;transition:transform .5s cubic-bezier(.3,1.3,.45,1),width .5s cubic-bezier(.3,1.3,.45,1)}
 .gm-landing .uline path{fill:none;stroke:#05BE55;stroke-width:3.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .gm-landing .menu{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-start;padding:min(18vh,150px) 22px 26px;background:var(--veil);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);opacity:0;visibility:hidden;transition:opacity .3s,backdrop-filter .45s,-webkit-backdrop-filter .45s,visibility 0s .45s}
@@ -88,7 +89,7 @@
 .gm-landing .story.live .step.on .tx{opacity:1;transform:none;transition:opacity .5s .2s,transform .7s .2s cubic-bezier(.2,.9,.3,1)}
 .gm-landing .story.live .step:nth-child(1){--fx:70px}.gm-landing .story.live .step:nth-child(2){--fx:-70px}.gm-landing .story.live .step:nth-child(3){--fx:70px}
 .gm-landing .story.live .dots{display:flex;position:absolute;left:0;right:0;bottom:22px;justify-content:center;gap:6px;z-index:3}
-.gm-landing .dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.gm-landing .dots button{width:44px;height:44px;border:0;background:none;padding:0;margin:-8px -5px;cursor:pointer;display:grid;place-items:center}
 .gm-landing .dots button i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .25s,transform .4s cubic-bezier(.3,1.6,.45,1)}
 .gm-landing .dots button[aria-current=true] i{background:var(--acc);transform:scale(1.5)}
 .gm-landing .dots button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}

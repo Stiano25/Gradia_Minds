@@ -104,7 +104,7 @@ const PathNode = ({
       <span className="mt-2 max-w-[9.5rem] text-center text-sm font-bold leading-tight text-ev-ink">
         {lesson.title}
       </span>
-      <span className="mt-0.5 text-[11px] font-bold text-ev-muted">{statusWord}</span>
+      <span className="mt-0.5 text-xs font-bold text-ev-muted">{statusWord}</span>
     </>
   )
 
@@ -210,7 +210,7 @@ const UnitCheckpoint = ({
             )}
           </span>
           <span className="min-w-0">
-            <span className="block text-[11px] font-bold uppercase tracking-wide opacity-80">{label}</span>
+            <span className="block text-xs font-bold uppercase tracking-wide opacity-80">{label}</span>
             <span className="block truncate text-lg font-black leading-tight">{unit.unitName}</span>
             {fog ? (
               <span className="mt-0.5 block text-xs font-bold text-ev-blue-edge">
@@ -249,7 +249,7 @@ const UnitObstacle = ({
       </span>
       <span className="mt-1 text-center text-sm font-black text-ev-ink">{OBSTACLE_LABEL[stop.obstacleKey]}</span>
       {cleared ? (
-        <span className="text-[11px] font-bold text-ev-green-edge">Cleared</span>
+        <span className="text-xs font-bold text-ev-green-edge">Cleared</span>
       ) : (
         <div className="mt-1 w-[9.5rem]">
           <ResistanceMeter remaining={remaining} />
@@ -443,7 +443,7 @@ const StrandSection = ({
         <span className={`h-2.5 w-2.5 rounded-full ${ACCENT_BG[accent]}`} aria-hidden />
         <h2 className="text-sm font-black text-ev-ink">{strand.strandName}</h2>
         {sectionDone ? (
-          <span className="text-[11px] font-bold text-ev-green-edge">{QUEST_COPY.statusDone}</span>
+          <span className="text-xs font-bold text-ev-green-edge">{QUEST_COPY.statusDone}</span>
         ) : null}
       </div>
       <div className="rounded-ev-lg bg-white/70 py-3 shadow-ev-sm">

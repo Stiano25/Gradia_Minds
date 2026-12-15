@@ -4,6 +4,7 @@ import { ArrowRight, Lightbulb, Play, RotateCcw, RotateCw, Sparkles, Target, typ
 import { api, type LearnerLessonCatalog } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { isGrade7to9, usesQuestNavigation } from '@/lib/complexityBands'
+import { useReportLanguage } from '@/components/parent/useReportLanguage'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { ChildPicker, NoChildrenPanel, useParentChildren } from '@/components/learner/progress/useParentChild'
 import { PageFrame } from '@/components/learner/progress/PageFrame'
@@ -23,6 +24,8 @@ interface Rec {
 export const LearnerRecommendations = () => {
   const user = useAuthStore((s) => s.user)
   const isParent = user?.role === 'parent'
+  const [reportLanguage] = useReportLanguage()
+  const sw = isParent && reportLanguage === 'sw'
   const questNav = !isParent && usesQuestNavigation(user?.grade)
   const parentKids = useParentChildren(isParent)
   const childId = parentKids.child?.id ?? null
@@ -63,9 +66,9 @@ export const LearnerRecommendations = () => {
   const items = (catalog?.lessons ?? []) as CatalogItem[]
   const learnHref = nodeGrade ? '/learner/lessons' : '/learner/learn'
   const LOOK = {
-    next: { icon: Play, kind: 'Next up' },
-    finish: { icon: RotateCcw, kind: 'Pick up again' },
-    skill: { icon: Target, kind: 'Worth practising' },
+    next: { icon: Play, kind: sw ? 'Inayofuata' : 'Next up' },
+    finish: { icon: RotateCcw, kind: sw ? 'Endelea tena' : 'Pick up again' },
+    skill: { icon: Target, kind: sw ? 'Inafaa kufanyia mazoezi' : 'Worth practising' },
   }
   const shown: Rec[] = pickRecommendations(items, report?.skillsNeedingPractice ?? []).map((pick) => ({
     key: pick.key,
@@ -104,7 +107,7 @@ export const LearnerRecommendations = () => {
       {isParent && <ChildPicker children={parentKids.children} selectedId={childId} onSelect={parentKids.select} />}
       <div className="ls-top">
         <div className="ls-who">
-          <h2>{isParent && parentKids.child ? `What ${parentKids.child.name} could do next` : 'What to do next'}</h2>
+          <h2>{isParent && parentKids.child ? (sw ? `Ambacho ${parentKids.child.name} anaweza kufanya baadaye` : `What ${parentKids.child.name} could do next`) : 'What to do next'}</h2>
         </div>
       </div>
 

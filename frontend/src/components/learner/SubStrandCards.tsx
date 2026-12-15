@@ -79,7 +79,7 @@ export const SubStrandCards = ({ subStrands, strand, subject }: SubStrandCardsPr
             >
               {locked && (
                 <div className="absolute top-3 right-3">
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200 text-[10px] font-bold text-slate-700">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200 text-xs font-bold text-slate-700">
                     <Lock className="w-3 h-3" />
                     Locked
                   </span>
@@ -88,7 +88,7 @@ export const SubStrandCards = ({ subStrands, strand, subject }: SubStrandCardsPr
               {isSpotlight && (
                 <div className="absolute -top-2 right-3 rotate-[-3deg]">
                   <span
-                    className="inline-flex px-3 py-1 rounded-2xl bg-amber-400 text-[10px] font-black text-ev-ink shadow-md"
+                    className="inline-flex px-3 py-1 rounded-2xl bg-amber-400 text-xs font-black text-ev-ink shadow-md"
                      
                   >
                     New!
@@ -113,7 +113,7 @@ export const SubStrandCards = ({ subStrands, strand, subject }: SubStrandCardsPr
                       {subStrand.name}
                     </h3>
                     <p
-                      className="text-[11px] sm:text-xs text-ev-muted line-clamp-2 leading-relaxed"
+                      className="text-xs sm:text-xs text-ev-muted line-clamp-2 leading-relaxed"
                        
                     >
                       {locked
@@ -163,7 +163,7 @@ export const SubStrandCards = ({ subStrands, strand, subject }: SubStrandCardsPr
                       />
                     </div>
                     <span
-                      className="text-[10px] font-bold text-ev-muted tabular-nums shrink-0"
+                      className="text-xs font-bold text-ev-muted tabular-nums shrink-0"
                        
                     >
                       {progress}%

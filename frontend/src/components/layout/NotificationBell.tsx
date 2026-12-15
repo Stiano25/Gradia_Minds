@@ -108,7 +108,7 @@ export const NotificationBell = () => {
       >
         <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-rose-500 text-white text-[10px] font-black border-2 border-white shadow-xs">
+          <span className="absolute top-1 right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-rose-500 text-white text-xs font-black border-2 border-white shadow-xs">
             {unreadCount}
           </span>
         )}
@@ -133,7 +133,7 @@ export const NotificationBell = () => {
                   Notifications
                 </h3>
                 {unreadCount > 0 && (
-                  <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradia-mint-dark text-gradia-deep">
+                  <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-gradia-mint-dark text-gradia-deep">
                     {unreadCount} new
                   </span>
                 )}
@@ -144,7 +144,7 @@ export const NotificationBell = () => {
                   <button
                     type="button"
                     onClick={markAllAsRead}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-gradia-deep hover:text-gradia-deep px-2 py-1 rounded-lg hover:bg-gradia-mint transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-gradia-deep hover:text-gradia-deep px-2 py-1 rounded-lg hover:bg-gradia-mint transition-colors cursor-pointer"
                   >
                     <Check className="w-3.5 h-3.5" />
                     Mark read
@@ -171,7 +171,7 @@ export const NotificationBell = () => {
                     <CheckCircle2 className="w-6 h-6 text-slate-400" />
                   </div>
                   <p className="text-xs font-semibold text-slate-600">All caught up!</p>
-                  <p className="text-[11px]">No notifications right now.</p>
+                  <p className="text-xs">No notifications right now.</p>
                 </div>
               ) : (
                 notifications.map((item) => (
@@ -194,11 +194,11 @@ export const NotificationBell = () => {
                         >
                           {item.title}
                         </p>
-                        <span className="text-[10px] text-slate-400 shrink-0 font-medium">
+                        <span className="text-xs text-slate-600 shrink-0 font-medium">
                           {item.time}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500 leading-snug line-clamp-2">
+                      <p className="text-xs text-slate-600 leading-snug line-clamp-2">
                         {item.message}
                       </p>
                     </div>
@@ -212,7 +212,7 @@ export const NotificationBell = () => {
 
             {/* Footer */}
             <div className="p-2.5 bg-slate-50/80 border-t border-slate-100 text-center">
-              <span className="text-[10px] text-slate-400 font-medium">
+              <span className="text-xs text-slate-600 font-medium">
                 Gradia Minds Activity Feed • Updated in real-time
               </span>
             </div>

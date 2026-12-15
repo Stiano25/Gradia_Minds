@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { PinBoxes } from '../../components/auth/PinBoxes'
 import { Link } from 'react-router-dom'
 import { AVATARS, Avatar, DEFAULT_AVATAR_ID } from '@/components/avatars'
+import { api } from '@/lib/api'
 import { AuthFrame, AxError, AxField, AxTick, type SideStep } from './AuthFrame'
 
 type Step = 'pin' | 'name' | 'gid' | 'lpin' | 'grade' | 'confirm' | 'done'
@@ -40,6 +41,7 @@ const YEARS = [2010, 2011, 2012, 2013, 2014, 2015]
 export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, onCreate, onFinish, onBack, backLabel }: Props) {
   const [step, setStep] = useState<Step>(unlocked ? 'name' : 'pin')
   const [parentPin, setParentPin] = useState('')
+  const [parentPin2, setParentPin2] = useState('')
   const [pinSaved, setPinSaved] = useState(!needsPin)
   const [name, setName] = useState('')
   const [gid, setGid] = useState('')
@@ -100,6 +102,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     e.preventDefault()
     setError('')
     if (!/^\d{4}$/.test(parentPin)) return setError('PIN must be exactly 4 digits')
+    if (!pinSaved && parentPin !== parentPin2) return setError('The two PINs do not match. Try again.')
     setBusy(true)
     try {
       if (!pinSaved) {
@@ -124,6 +127,26 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     e.preventDefault()
     if (!first) return setError('Child name is required')
     go('gid')
+  }
+
+  const submitGid = async (e: React.FormEvent) => {
+    e.preventDefault()
+    const id = gid.trim().toLowerCase()
+    if (!id) return go('lpin')
+    if (!/^[a-z][a-z0-9]{2,19}$/.test(id)) {
+      return setError('Gradia ID must be 3 to 20 characters. Start with a letter, then use only letters or numbers (no dots or spaces).')
+    }
+    setBusy(true)
+    try {
+      // The lookup finds an existing learner, so a found ID is already taken. 404 means it is free.
+      await api.profiles.gradiaLookup(id)
+      setError('That Gradia ID is already taken. Please choose another.')
+    } catch {
+      // 404 means the ID is free. Any other failure: carry on; the final step still checks.
+      go('lpin')
+    } finally {
+      setBusy(false)
+    }
   }
 
   const submitLpin = (e: React.FormEvent) => {
@@ -192,6 +215,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       children: (
         <form onSubmit={submitPin} className="ax-form" noValidate>
           <PinBoxes id="ob-pin" label="Your 4-digit PIN" value={parentPin} onChange={(v) => { setParentPin(v); setError('') }} autoFocus />
+          {!pinSaved && (
+            <PinBoxes id="ob-pin-2" label="Type your PIN again" value={parentPin2} onChange={(v) => { setParentPin2(v); setError('') }} />
+          )}
           <AxError message={error} />
           <div className="ax-btns">
             <button type="submit" className="ax-btn" disabled={busy}>
@@ -238,29 +264,26 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       title: 'Choose a Gradia ID',
       lead: `You choose it. ${first || 'Your learner'} types it to log in on any phone. You can skip this.`,
       children: (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            go('lpin')
-          }}
-          className="ax-form"
-        >
+        <form onSubmit={submitGid} className="ax-form" noValidate>
           <AxField
             id="cl-gid"
             label="Gradia ID (optional)"
             size="txt"
             value={gid}
-            onChange={(e) => setGid(e.target.value.replace(/\s/g, '').toLowerCase())}
+            onChange={(e) => {
+              setGid(e.target.value.replace(/\s/g, '').toLowerCase())
+              setError('')
+            }}
             placeholder="e.g. amani7"
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
             autoFocus
           />
-          <p className="ax-note">lowercase, no spaces</p>
+          {error ? <AxError message={error} /> : <p className="ax-note">3 to 20 characters. Start with a letter, then only letters or numbers. Lowercase, no spaces.</p>}
           <div className="ax-btns">
-            <button type="submit" className="ax-btn">
-              {gid.trim() ? 'Next' : 'Skip for now'}
+            <button type="submit" className="ax-btn" disabled={busy}>
+              {busy ? 'Checking...' : gid.trim() ? 'Next' : 'Skip for now'}
             </button>
           </div>
         </form>
@@ -359,7 +382,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
             </span>
             <div className="ax-strip" role="group" aria-labelledby="cl-av">
               {AVATARS.map((a) => (
-                <button key={a.id} type="button" aria-label={a.label} aria-pressed={avatar === a.id} onClick={() => setAvatar(a.id)}>
+                <button key={a.id} type="button" aria-label={`${a.label}, ${a.id.endsWith('-f') ? 'girl' : 'boy'}`} aria-pressed={avatar === a.id} onClick={() => setAvatar(a.id)}>
                   <Avatar id={a.id} size={44} />
                 </button>
               ))}

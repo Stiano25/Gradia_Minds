@@ -4,6 +4,7 @@ import { api, type LearnerLessonCatalog } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useRewardsStore } from '@/store/useRewardsStore'
 import { isGrade7to9 } from '@/lib/complexityBands'
+import { useReportLanguage } from '@/components/parent/useReportLanguage'
 import { BandActions } from '@/components/parent/BandSlots'
 import { CardSkeleton, Skeleton } from '@/components/ui/Skeleton'
 import { PageFrame } from '@/components/learner/progress/PageFrame'
@@ -18,6 +19,8 @@ import type { LearnerProgressReport } from '@/types/api'
 export const LearnerProgress = () => {
   const { user } = useAuthStore()
   const isParent = user?.role === 'parent'
+  const [reportLanguage] = useReportLanguage()
+  const sw = isParent && reportLanguage === 'sw'
   const parentKids = useParentChildren(isParent)
   const child = parentKids.child
   const shownName = isParent ? child?.name : user?.name
@@ -90,7 +93,7 @@ export const LearnerProgress = () => {
   const printButton = (
     <button type="button" onClick={() => window.print()} className="gp-btn gp-btn-onband print:hidden">
       <Printer strokeWidth={2} aria-hidden />
-      Print report
+      {sw ? 'Chapisha ripoti' : 'Print report'}
     </button>
   )
 
@@ -128,7 +131,7 @@ export const LearnerProgress = () => {
 
       <div className="ls-top">
         <div className="ls-who">
-          <h2>{shownName ? `${shownName}'s progress` : 'Progress'}</h2>
+          <h2>{sw ? (shownName ? `Maendeleo ya ${shownName}` : 'Maendeleo') : shownName ? `${shownName}'s progress` : 'Progress'}</h2>
           {grade && <span className="ls-grade">{grade}</span>}
         </div>
         {!isParent && printButton}
@@ -142,7 +145,7 @@ export const LearnerProgress = () => {
             ))}
           </div>
           <div className="ls-h">
-            <h2>Topics</h2>
+            <h2>{sw ? 'Mada' : 'Topics'}</h2>
           </div>
           <div className="ls-fams">
             <CardSkeleton count={3} />
@@ -171,7 +174,7 @@ export const LearnerProgress = () => {
                 </span>
                 <div>
                   <div className="ls-stat-n">{mastered}</div>
-                  <div className="ls-stat-l">Lessons mastered</div>
+                  <div className="ls-stat-l">{sw ? 'Masomo yaliyofahamika' : 'Lessons mastered'}</div>
                 </div>
               </div>
               <div className="ls-stat k">
@@ -180,7 +183,7 @@ export const LearnerProgress = () => {
                 </span>
                 <div>
                   <div className="ls-stat-n">{parentSummary.started}</div>
-                  <div className="ls-stat-l">Lessons started</div>
+                  <div className="ls-stat-l">{sw ? 'Masomo yaliyoanza' : 'Lessons started'}</div>
                 </div>
               </div>
               <div className="ls-stat y">
@@ -189,7 +192,7 @@ export const LearnerProgress = () => {
                 </span>
                 <div>
                   <div className="ls-stat-n">{parentSummary.average == null ? '-' : `${Math.round(parentSummary.average)}%`}</div>
-                  <div className="ls-stat-l">Average score</div>
+                  <div className="ls-stat-l">{sw ? 'Alama ya wastani' : 'Average score'}</div>
                 </div>
               </div>
             </div>
@@ -198,8 +201,8 @@ export const LearnerProgress = () => {
           )}
 
           <div className="ls-h">
-            <h2>Topics</h2>
-            {families.length > 0 && <span>{families.length} to explore</span>}
+            <h2>{sw ? 'Mada' : 'Topics'}</h2>
+            {families.length > 0 && <span>{sw ? `${families.length} za kuchunguza` : `${families.length} to explore`}</span>}
           </div>
           {families.length === 0 ? (
             <StatePanel icon={ChartNoAxesColumn} title="No topics yet" text="Finish a lesson and your topics will show up here." />
@@ -216,7 +219,7 @@ export const LearnerProgress = () => {
             {practice.length > 0 && (
               <div>
                 <div className="ls-h">
-                  <h2>Worth practising</h2>
+                  <h2>{sw ? 'Inafaa kufanyia mazoezi' : 'Worth practising'}</h2>
                 </div>
                 <div className="ls-list">
                   {practice.slice(0, 6).map((s) => (
@@ -234,7 +237,7 @@ export const LearnerProgress = () => {
             {scores.length >= 2 && (
               <div>
                 <div className="ls-h">
-                  <h2>Recent scores</h2>
+                  <h2>{sw ? 'Alama za hivi karibuni' : 'Recent scores'}</h2>
                 </div>
                 <ScoresChart points={scores} />
               </div>

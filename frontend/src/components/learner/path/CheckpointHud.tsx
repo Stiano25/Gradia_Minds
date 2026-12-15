@@ -17,7 +17,7 @@ export const CheckpointHud = ({ obstacleKey, unitName, remaining }: CheckpointHu
     <div className="flex items-center gap-3">
       <QuestObstacleArt obstacleKey={obstacleKey} className="h-36 w-36 shrink-0" />
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-bold uppercase tracking-wide text-ev-muted">{unitName}</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-ev-muted">{unitName}</p>
         <p className="text-lg font-black leading-tight text-ev-ink">{OBSTACLE_LABEL[obstacleKey]}</p>
         <p className="text-sm font-bold text-ev-muted">{OBSTACLE_HINT[obstacleKey]}</p>
       </div>

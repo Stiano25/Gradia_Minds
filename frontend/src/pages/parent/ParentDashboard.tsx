@@ -1,12 +1,27 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
+import { Logo } from '@/components/brand/Logo'
+import { useAuthStore } from '@/store/useAuthStore'
+import { useReportLanguage } from '@/components/parent/useReportLanguage'
 import { Check, CircleAlert, Lightbulb, Loader2, Plus, Printer, TrendingUp, type LucideIcon } from 'lucide-react'
 import { api, type ParentWeeklyReport } from '@/lib/api'
 import type { ParentChild } from '@/types'
 import { Avatar } from '@/components/avatars'
+import { sortChildren } from '@/components/learner/progress/useParentChild'
 import { BandActions, BandTitle } from '@/components/parent/BandSlots'
 
 type Language = 'en' | 'sw'
+
+const MONTH_NAMES = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  sw: ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ago', 'Sep', 'Okt', 'Nov', 'Des'],
+} as const
+
+const formatDay = (iso: string, language: Language) => {
+  const [year, month, day] = iso.slice(0, 10).split('-').map(Number)
+  if (!year || !month || !day) return iso
+  return `${day} ${MONTH_NAMES[language][month - 1]} ${year}`
+}
 
 const COPY = {
   en: {
@@ -46,6 +61,9 @@ const COPY = {
     grade: 'Grade',
     practiceLabel: 'Days practised',
     goal: (target: number) => `Goal ${target} days`,
+    and: 'and',
+    printFor: 'Weekly report for',
+    printWeek: 'Week',
   },
   sw: {
     portal: 'Ripoti ya mzazi',
@@ -84,31 +102,16 @@ const COPY = {
     grade: 'Darasa',
     practiceLabel: 'Siku za mazoezi',
     goal: (target: number) => `Lengo siku ${target}`,
+    and: 'na',
+    printFor: 'Ripoti ya wiki ya',
+    printWeek: 'Wiki',
   },
 } as const
 
-const sortChildren = (children: ParentChild[]) =>
-  [...children].sort((a, b) => {
-    const aYear = a.birthYear ?? null
-    const bYear = b.birthYear ?? null
-    if (aYear !== bYear) {
-      if (aYear == null) return 1
-      if (bYear == null) return -1
-      return aYear - bYear
-    }
-    if (aYear != null) {
-      const aMonth = a.birthMonth ?? 0
-      const bMonth = b.birthMonth ?? 0
-      if (aMonth !== bMonth) return aMonth - bMonth
-    }
-    return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) ||
-      a.id.localeCompare(b.id)
-  })
-
-const joinNames = (names: string[]) => {
+const joinNames = (names: string[], word = 'and') => {
   if (names.length < 2) return names[0] || ''
-  if (names.length === 2) return `${names[0]} and ${names[1]}`
-  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+  if (names.length === 2) return `${names[0]} ${word} ${names[1]}`
+  return `${names.slice(0, -1).join(', ')} ${word} ${names[names.length - 1]}`
 }
 
 const statusLook = (
@@ -168,7 +171,7 @@ const childFamiliesSummary = (
   const names = families.slice(0, visibleCount)
     .map((family) => language === 'sw' ? family.familyNameSw : family.familyName)
   if (names.length === 1) return copy.workedOne(childName, names[0])
-  return copy.workedMany(childName, joinNames(names))
+  return copy.workedMany(childName, joinNames(names, copy.and))
 }
 
 const familyDetails = (
@@ -191,17 +194,15 @@ const familyDetails = (
       ...(onTrack ? [copy.moreOnTrack(onTrack)] : []),
       ...(notEnough ? [copy.moreNotEnough(notEnough)] : []),
     ]
-    remainder = copy.moreMixed(joinNames(parts))
+    remainder = copy.moreMixed(joinNames(parts, copy.and))
   }
   return { visible, remainder }
 }
 
 export const ParentDashboard = () => {
   const [avatars, setAvatars] = useState<Record<string, string>>({})
-  const [language, setLanguage] = useState<Language>(() => {
-    if (typeof window === 'undefined') return 'en'
-    return localStorage.getItem('parent-report-language') === 'sw' ? 'sw' : 'en'
-  })
+  const [language, setLanguage] = useReportLanguage()
+  const parentName = useAuthStore((state) => state.user?.name)
   const [children, setChildren] = useState<ParentChild[]>([])
   const [reports, setReports] = useState<Record<string, ParentWeeklyReport>>({})
   const [reportErrors, setReportErrors] = useState<Record<string, boolean>>({})
@@ -210,10 +211,6 @@ export const ParentDashboard = () => {
   const [savingAction, setSavingAction] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const copy = COPY[language]
-
-  useEffect(() => {
-    localStorage.setItem('parent-report-language', language)
-  }, [language])
 
   const loadReports = async (linkedChildren: ParentChild[]) => {
     setLoadingReports(true)
@@ -291,6 +288,8 @@ export const ParentDashboard = () => {
     }
   }
 
+  const firstReport = children.map((child) => reports[child.id]).find(Boolean)
+  const weekRange = firstReport ? { start: firstReport.weekStart, end: firstReport.weekEnd } : null
   const showEmpty = !loading && children.length === 0 && !error
 
   return (
@@ -312,6 +311,13 @@ export const ParentDashboard = () => {
       </BandActions>
 
       <div className="gp-page space-y-5">
+        <header className="hidden items-center justify-between gap-4 border-b border-[#14111F] pb-4 print:flex">
+          <Logo variant="horizontal" tone="light" className="h-10 w-auto" />
+          <div className="text-right text-[14px]">
+            {parentName && <p className="font-semibold">{copy.printFor} {parentName.trim()}</p>}
+            {weekRange && <p>{copy.printWeek}: {formatDay(weekRange.start, language)} to {formatDay(weekRange.end, language)}</p>}
+          </div>
+        </header>
         <h2 className="gp-h hidden text-3xl print:block">{copy.heading}</h2>
 
         {error && (
@@ -444,7 +450,7 @@ export const ParentDashboard = () => {
                           </div>
                           <p className="gp-sunny-ask gp-hand">{report.action.text[language]}</p>
                           {!report.action.response ? (
-                            <div className="gp-sunny-actions">
+                            <div className="gp-sunny-actions print:hidden">
                               <button type="button" disabled={savingAction === child.id} onClick={() => void answerAction(child.id, 'we_did_it')} className="gp-btn gp-btn-white">
                                 {savingAction === child.id ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden />}
                                 {copy.weDidIt}

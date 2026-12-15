@@ -39,7 +39,7 @@
 
 /* fields: label sits inside the box, small */
 .gm-auth .ax-f{position:relative;display:block}
-.gm-auth .ax-f>label{position:absolute;left:18px;top:7px;font:600 11.5px/1 Lexend,sans-serif;pointer-events:none;letter-spacing:.01em}
+.gm-auth .ax-f>label{position:absolute;left:18px;top:7px;font:600 12px/1 Lexend,sans-serif;pointer-events:none;letter-spacing:.01em}
 .gm-auth .ax-in{width:100%;height:54px;border:2px solid var(--fline);border-radius:18px;padding:19px 16px 0;font:400 16px Lexend,sans-serif;color:var(--ink);background:var(--field);outline:none;transition:border-color .2s,box-shadow .2s}
 .gm-auth .ax-in::placeholder{color:var(--ink);opacity:.4}
 .gm-auth .ax-in:focus-visible{border-color:var(--acc);box-shadow:0 0 0 4px rgba(5,190,85,.28)}

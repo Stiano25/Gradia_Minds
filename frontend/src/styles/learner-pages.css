@@ -8,7 +8,7 @@
 
 .lp, .lp-root {
   --green: #05BE55; --deep: #038A43; --mint: #E7F9EE; --yellow: #FFC81E; --ink: #14111F;
-  --g100: #F2F1F6; --g200: #E2E0EC; --g500: #8A86A0; --g700: #4A465C;
+  --g100: #F2F1F6; --g200: #E2E0EC; --g500: #6A667E; --g700: #4A465C;
   font-family: 'Lexend', system-ui, sans-serif;
   color: var(--ink);
   line-height: 1.5;
@@ -41,7 +41,7 @@
 .lp-pill svg { width: 18px; height: 18px; flex: none; }
 .lp-pill .tx { display: none; }
 .lp-pill.cur { background: var(--ink); color: #fff; padding: 0 18px; cursor: default; font-weight: 700; }
-.lp-pill.cur em { font: 700 11px 'Lexend', sans-serif; font-style: normal; padding: 2px 9px; border-radius: 99px; background: var(--yellow); color: var(--ink); }
+.lp-pill.cur em { font: 700 12px 'Lexend', sans-serif; font-style: normal; padding: 2px 9px; border-radius: 99px; background: var(--yellow); color: var(--ink); }
 .lp-sum { margin: 0; flex-basis: 100%; font-size: 14px; color: var(--g700); }
 
 /* ---------- families and lesson cards ---------- */
@@ -84,7 +84,7 @@
 .lp-tag { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--g500); }
 .lp-tag svg { width: 13px; height: 13px; }
 .lp-les[data-s="done"] .lp-tag { color: var(--deep); }
-.lp-les[data-s="next"] .lp-tag { color: #8A6200; }
+.lp-les[data-s="next"] .lp-tag { color: #7A5C07; }
 
 .lp-go { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: var(--deep); transition: transform .15s cubic-bezier(.3, 1.6, .5, 1); }
 .lp-go::after { content: ''; position: absolute; inset: 0; border-radius: 20px; }
@@ -107,7 +107,7 @@
 .lp-btn, .lp-btn2 { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 16px; font: 700 16px 'Encode Sans', sans-serif; letter-spacing: -.01em; transition: transform .15s cubic-bezier(.3, 1.6, .5, 1); }
 .lp-btn { background: var(--ink); color: #fff; box-shadow: 0 5px 0 #000, 0 14px 24px rgba(20, 17, 31, .25); }
 .lp-btn svg { width: 19px; height: 19px; color: var(--yellow); }
-.lp-btn2 { background: linear-gradient(180deg, #09B556, #038A43); color: #fff; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .28), inset 0 -4px 0 rgba(0, 70, 30, .35), 0 14px 26px rgba(3, 138, 67, .32); }
+.lp-btn2 { background: linear-gradient(180deg, #09B556, #05A04A); color: var(--ink); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .28), inset 0 -4px 0 rgba(0, 70, 30, .35), 0 14px 26px rgba(3, 138, 67, .32); }
 .lp-btn2 svg { width: 19px; height: 19px; }
 .lp-btn:hover, .lp-btn2:hover { transform: translateY(-2px); }
 .lp-btn:active, .lp-btn2:active { transform: translateY(2px); }

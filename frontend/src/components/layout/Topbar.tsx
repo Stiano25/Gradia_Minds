@@ -36,7 +36,7 @@ export const Topbar = () => {
           <div className="flex items-center gap-2 pl-3 border-l border-gray-100">
             <div className="text-right">
               <p className="text-xs font-semibold text-primary-600">{user?.name}</p>
-              <p className="text-[10px] text-text-secondary">{user?.role === 'admin' ? 'Admin' : 'Learner'}</p>
+              <p className="text-xs text-ev-muted">{user?.role === 'admin' ? 'Admin' : 'Learner'}</p>
             </div>
             <div className="w-8 h-8 rounded-xl bg-gradia-green flex items-center justify-center shadow-soft hover:scale-110 transition-transform duration-200">
               <span className="text-gradia-ink font-bold text-xs">

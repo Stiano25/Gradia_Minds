@@ -1,4 +1,5 @@
 import { useEffect, useId, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { X } from 'lucide-react'
 
@@ -24,7 +25,8 @@ export const ParentModal = ({ title, subtitle, tone = 'default', onClose, childr
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  return (
+  // Rendered on the page root so the fixed bottom bar can never sit above it.
+  return createPortal(
     <motion.div
       className="gp-modal-wrap"
       initial={{ opacity: 0 }}
@@ -53,7 +55,8 @@ export const ParentModal = ({ title, subtitle, tone = 'default', onClose, childr
         </div>
         <div className="gp-modal-body">{children}</div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body,
   )
 }
 

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   compareActionPractice,
   isLowScore,
+  endedWithStepBack,
   nairobiDateKey,
   nairobiWeekWindow,
   parentFamilyStatus,
@@ -46,4 +47,11 @@ test('a score below 60% is low, 60% and above is not, and no answers is not', ()
   assert.equal(isLowScore({ correct: 3, total: 5 }), false);
   assert.equal(isLowScore({ correct: 0, total: 0 }), false);
   assert.equal(isLowScore(), false);
+});
+
+test('a step whose latest round ended with a step back is flagged, until a later round or finishing', () => {
+  assert.equal(endedWithStepBack({ stepBackAtRound: 3, rounds: [1, 2, 3] }), true);
+  assert.equal(endedWithStepBack({ stepBackAtRound: 3, rounds: [1, 2, 3, 4] }), false);
+  assert.equal(endedWithStepBack({ stepBackAtRound: 3, rounds: [1, 2, 3], status: 'finished' }), false);
+  assert.equal(endedWithStepBack({ rounds: [1] }), false);
 });

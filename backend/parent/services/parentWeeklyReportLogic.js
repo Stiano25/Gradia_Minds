@@ -38,6 +38,13 @@ export const parentFamilyStatus = ({ hasGap, hasOnTrackEvidence }) => {
   return hasOnTrackEvidence ? 'on_track' : 'not_enough_data';
 };
 
+/** True when the child's latest round on a step ended with a step back ("Let's look again") and no round has been done since. */
+export const endedWithStepBack = (state) => {
+  if (!state || state.status === 'finished') return false;
+  const at = Number(state.stepBackAtRound) || 0;
+  return at > 0 && (Array.isArray(state.rounds) ? state.rounds.length : 0) <= at;
+};
+
 export const summarizeAttemptAccuracy = (attempts = []) => {
   const evidence = attempts.filter((attempt) =>
     attempt?.twin_role !== 'twist' &&

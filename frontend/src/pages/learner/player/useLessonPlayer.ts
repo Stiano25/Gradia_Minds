@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { RESUME_VERSION, clearResume, resumeKey } from './resumeStore'
-import { usesOnlyKnownTokens } from './hint'
+import { softenNote } from './hint'
 import { markAnswer, sameValue } from './marking'
 import type { CloseSlip, SlipLine } from './marking'
 import { verifiedWorkedSteps } from './workedSteps'
@@ -859,9 +859,12 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     input: string,
     miss: ReturnType<typeof findMiss>,
     stepId: string | null,
-    n: PlayerNode = node
+    n: PlayerNode = node,
+    commonStepId?: string | null
   ): Feedback {
-    const did = miss?.did && usesOnlyKnownTokens(miss.did, q.prompt, input) ? miss.did : undefined
+    const did = softenNote(miss?.did, q.prompt, input)
+    const slipM = !miss && commonStepId ? n.mistakes.find((x) => x.stepId === commonStepId) : undefined
+    const commonSlip = softenNote(slipM?.did, q.prompt, input)
     const lead = firstMissLead({
       prompt: q.prompt,
       wrote: input,
@@ -871,6 +874,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       steps: n.steps,
       worked: verifiedWorkedSteps(q),
       answer: q.answer,
+      commonSlip,
     })
     return { kind: 'wrong', text: leadText(lead), wrote: input, lead }
   }
@@ -881,7 +885,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     let m = d ? n.mistakes.find((x) => x.id === d.mistakeId) : undefined
     const stepId = m?.stepId ?? d?.failingStep ?? fallbackStep
     if (!m && stepId) m = n.mistakes.find((x) => x.stepId === stepId)
-    const safe = (t?: string | null) => (t && usesOnlyKnownTokens(t, q.prompt, input) ? t : undefined)
+    const safe = (t?: string | null) => softenNote(t, q.prompt, input)
     const worked = verifiedWorkedSteps(q)
     const known = stepId && n.steps.some((x) => x.id === stepId) ? stepId : null
     return {
@@ -1209,8 +1213,12 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       const misses = s.weMisses + 1
       const stepMisses = counts ? bumpStep(item.stepId, s.stepMisses) : s.stepMisses
-      const fb = res.close ? closeFeedback(res.close, s.input) : missFeedback(item, s.input, null, item.stepId)
-      const wePlaced = res.close || fb.lead?.kind === 'sameValue' ? null : placeWrong(s.input, { prompt: item.prompt, answer: item.answer, accepted: item.accepted, form: node.youDoCheck.form }, node)
+      // Try-it questions have no distractors of their own: reuse the lesson's listed mistakes for the same step.
+      const wePlaced0 = res.close ? null : placeWrong(s.input, { prompt: item.prompt, answer: item.answer, accepted: item.accepted, form: node.youDoCheck.form }, node)
+      const weM = wePlaced0 ? node.mistakes.find((x) => x.id === wePlaced0.mistakeId) : undefined
+      const weMiss = weM ? { text: weM.feedback, did: weM.did, stepId: weM.stepId, prereq: weM.prereqNodeId } : null
+      const fb = res.close ? closeFeedback(res.close, s.input) : missFeedback(item, s.input, weMiss, weM?.stepId ?? item.stepId, node, item.stepId)
+      const wePlaced = res.close || fb.lead?.kind === 'sameValue' ? null : wePlaced0
       recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: res.close ? 'close' : fb.lead?.kind === 'sameValue' ? 'wrong_form' : 'wrong', slip: res.close?.slip ?? null, mistakeId: wePlaced?.mistakeId ?? null, failingStepId: wePlaced?.failingStepId ?? item.stepId, roundNumber: null, positionInRound: null })
       const weGentle = misses >= 2 ? pointRetry(res.close, qid, item.answer, s.input) : null
       if (weGentle) return set({ weMisses: 1, feedback: weGentle, activeStep: item.stepId, stepMisses, input: '' })

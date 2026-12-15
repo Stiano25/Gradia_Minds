@@ -49,7 +49,7 @@ export const AvailableQuizzes = ({ quizzes, onQuizClick }: AvailableQuizzesProps
                     <p className="text-xs md:text-sm font-semibold text-ev-ink mb-0.5 line-clamp-1">
                       {quiz.title}
                     </p>
-                    <div className="flex items-center gap-2 text-[10px] md:text-xs text-ev-muted">
+                    <div className="flex items-center gap-2 text-xs text-ev-muted">
                       <span>{quiz.questions} questions</span>
                       <span>•</span>
                       <span>{quiz.duration}m</span>

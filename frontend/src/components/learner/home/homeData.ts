@@ -167,7 +167,10 @@ export function toHomeLesson(
       siblings.length > 0 &&
       siblings.every((l) => !l.mastered && !l.inProgress && !l.started)
     // A saved stopping point on this phone means the lesson was started: resume it at its real step.
-    const saved = peekResume(data.nodeId) ?? (data.step ? { step: data.step } : null)
+    const local = peekResume(data.nodeId)
+    const saved = local ?? (data.step ? { step: data.step } : null)
+    // The server knows it was started (another phone), but the exact place is only on that phone.
+    const otherPhone = !local && (!!data.step || data.reason === 'continue')
     const status: HomeStatus =
       data.reason === 'continue' || saved ? 'half' : first ? 'first' : topicStart ? 'topic' : 'next'
     const kicker =
@@ -179,10 +182,10 @@ export function toHomeLesson(
     return {
       status,
       title: status === 'topic' && siblings[0] ? siblings[0].title : title,
-      href,
+      href: otherPhone ? `${href}${href.includes('?') ? '&' : '?'}other=1` : href,
       kicker,
       minutes: data.estimatedMinutes ?? null,
-      at: saved ? (saved.step - 1) * 4 : 0,
+      at: local ? (local.step - 1) * 4 : 0,
       ...copyFor(status, title, family),
     }
   }

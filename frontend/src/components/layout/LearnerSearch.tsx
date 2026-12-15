@@ -213,7 +213,7 @@ export const LearnerSearch = () => {
       >
         <Search size={16} className="shrink-0 text-[#6C727F]" aria-hidden />
         <span className="flex-1 font-lexend text-[14px] text-[#6C727F]">Search</span>
-        <kbd className="hidden rounded-md border border-[#E7E5E4] bg-[#F8F7F7] px-1.5 py-0.5 font-lexend text-[11px] font-semibold text-[#6C727F] lg:inline">Ctrl K</kbd>
+        <kbd className="hidden rounded-md border border-[#E7E5E4] bg-[#F8F7F7] px-1.5 py-0.5 font-lexend text-xs font-semibold text-[#6C727F] lg:inline">Ctrl K</kbd>
       </button>
       {isGrade1to3(grade) ? <EngineSearchModal isOpen={open} onClose={close} /> : createPortal(<GlobalSearchModal isOpen={open} onClose={close} />, document.body)}
     </>
