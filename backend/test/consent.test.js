@@ -163,9 +163,10 @@ test('child deletion records withdrawal and deletes all learning tables before t
       'skill_attempts',
       'skill_mastery',
       'lesson_progress',
-      'learner_model',
-      'session_reviews',
-      'twin_consistency',
+      'learner_step_state',
+      'question_bank_serves',
+      'prerequisite_edge_jobs',
+      'prerequisite_remediation_events',
       'parent_child_links'
     ]);
     assert.equal(childDeleted, true);

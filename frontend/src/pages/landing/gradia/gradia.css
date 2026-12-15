@@ -182,3 +182,11 @@
 .gm-landing .nextp span{display:block;font:500 14px Lexend,sans-serif;opacity:.62;margin-bottom:6px;letter-spacing:0}
 .gm-landing .nextp:hover{opacity:.75}
 @media (min-width:860px){.gm-landing .pg-top{padding:72px 40px 56px}.gm-landing .pg-top .lead{font-size:20px}.gm-landing .pg-end{padding-bottom:120px}.gm-landing .prose p{font-size:19px}}
+.gm-landing .legal .prose{margin-top:8px}
+.gm-landing .legal .prose h2{font:600 clamp(24px,6vw,32px)/1.15 Lexend,sans-serif;letter-spacing:-.04em;margin:52px 0 16px;scroll-margin-top:84px}
+.gm-landing .legal .prose ul{list-style:disc;margin:0 0 22px;padding-left:22px;font:400 18px/1.7 Lexend,sans-serif}
+.gm-landing .legal .prose .ref{font-size:14px;opacity:.62;margin-top:-10px}
+.gm-landing .legal .prose a{color:var(--ink);font-weight:600;text-underline-offset:4px}
+.gm-landing .legal-pic{margin:40px auto 0;max-width:340px}.gm-landing .legal-pic svg{width:100%;height:auto;overflow:visible}
+.gm-landing .legal .prose #ask{scroll-margin-top:84px}
+@media (min-width:860px){.gm-landing .legal .prose ul{font-size:19px}}
