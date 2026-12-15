@@ -18,6 +18,11 @@ export function take(answer, cands, n = 3) {
 
 // ---- text ----
 export const fmt = (n) => n.toLocaleString('en-US');
+// "a" or "an" before a number read aloud: 8, 80-89, 11, 18, 8,000, 11,000 ... take "an"; 180 and 1,100 do not.
+export const aAn = (n) => {
+  const d = String(Math.abs(Math.trunc(n)));
+  return d[0] === '8' || (/^1[18]/.test(d) && d.length % 3 === 2) ? 'an' : 'a';
+};
 export const listWords = (xs) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 export const timesTxt = (xs) => xs.join(' × ');
 export const ints = (lo, hi) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);

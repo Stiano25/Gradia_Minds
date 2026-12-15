@@ -51,6 +51,9 @@ export interface CorrectSheetProps {
   children?: ReactNode
 }
 
+/** Display only: put commas in whole numbers of 5 or more digits (10000000 shows as 10,000,000). */
+const withCommas = (t: string) => t.replace(/(?<![\d.,])\d{5,}/g, (d) => d.replace(/\B(?=(\d{3})+$)/g, ','))
+
 /**
  * The right-answer sheet (Teacher's mark): rises from the bottom in brand green, names the answer, draws a yellow underline,
  * then a handwritten line on what the learner understood. The status disc and tab on the answer box are the tick. Fixed to
@@ -61,7 +64,7 @@ export function CorrectSheet({ answer, why, children }: CorrectSheetProps) {
     const n = rotate++
     return { head: HEADLINES[n % HEADLINES.length], line: HAND_LINES[(n * 3 + 1) % HAND_LINES.length] }
   }, [])
-  const named = answer?.trim() && answer.trim().length <= 24 ? `Yes, it's ${pp(answer.trim())}!` : null
+  const named = answer?.trim() && answer.trim().length <= 24 ? `Yes, it's ${withCommas(pp(answer.trim()))}!` : null
   const title = named ?? head
   return (
     <>
@@ -77,7 +80,7 @@ export function CorrectSheet({ answer, why, children }: CorrectSheetProps) {
             <path d="M6 10 C50 4 110 4 164 9" />
           </svg>
           <p className="tl-yes-hand">
-            <Hand text={pp(why?.trim() || line)} />
+            <Hand text={withCommas(pp(why?.trim() || line))} />
           </p>
           {children && <div className="tl-yes-actions">{children}</div>}
         </div>

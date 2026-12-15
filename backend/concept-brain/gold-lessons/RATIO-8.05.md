@@ -14,7 +14,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.05 · Hard prer
 
 ## I do
 **Example A: "Mary and Peter share KES 500 in the ratio 2 : 3. How much does each get?"**
-- Marks one at a time: "how much does each get" circled (Asked), "KES 500" boxed (Total), "ratio 2 : 3" wavy underline (Connecting words), "Mary" and "Peter" greyed (Not useful).
+- What is asked: how much each person gets. The total is KSh 500. The ratio 2 : 3 tells us how to share it. The names Mary and Peter do not change the sum.
 1. Parts: 2 + 3 = 5
 2. One part: 500 ÷ 5 = 100
 3. Mary: 2 × 100 = 200. Peter: 3 × 100 = 300.

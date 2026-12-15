@@ -2,7 +2,7 @@
 // answer = the quantity the story asks for; check = the same value from the other prime route.
 import { rat, primes } from '../lib/answers.js';
 import {
-  fmt, take, listWords, indexTxt, timesTxt, factorise, factoriseSieve, sharedPrimes, lowestPower,
+  fmt, aAn, take, listWords, indexTxt, timesTxt, factorise, factoriseSieve, sharedPrimes, lowestPower,
   gcdByPrimes, gcdByList, lcmByPrimes, person,
 } from '../lib/whlkit.js';
 
@@ -201,7 +201,7 @@ export default {
         return {
           wording: 'Cutting two ribbons into equal pieces',
           context: 'ribbon',
-          stem: `Imagine ${name} has a ${fmt(xs[0])} m ribbon and a ${fmt(xs[1])} m ribbon. She cuts both into equal pieces, as long as possible, with none left over.`,
+          stem: `Imagine ${name} has ${aAn(xs[0])} ${fmt(xs[0])} m ribbon and ${aAn(xs[1])} ${fmt(xs[1])} m ribbon. She cuts both into equal pieces, as long as possible, with none left over.`,
           parts: [gcdStory(xs, { prompt: `How long is each piece, in m? Write the highest common factor of ${pickList(xs)}.` })],
         };
       },

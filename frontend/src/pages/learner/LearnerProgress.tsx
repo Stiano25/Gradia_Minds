@@ -12,7 +12,7 @@ import { SummaryStrip } from '@/components/learner/progress/SummaryStrip'
 import { FamilyCard } from '@/components/learner/progress/FamilyCard'
 import { ScoresChart, type ScorePoint } from '@/components/learner/progress/ScoresChart'
 import { ChildPicker, NoChildrenPanel, useParentChildren } from '@/components/learner/progress/useParentChild'
-import { groupFamilies, itemHref, type CatalogItem } from '@/components/learner/progress/progressData'
+import { groupFamilies, itemHref, itemsForGrade, type CatalogItem } from '@/components/learner/progress/progressData'
 import type { LearnerProgressReport } from '@/types/api'
 
 export const LearnerProgress = () => {
@@ -77,7 +77,7 @@ export const LearnerProgress = () => {
     void load()
   }, [load, isParent, parentKids.loading])
 
-  const items = (catalog?.lessons ?? []) as CatalogItem[]
+  const items = itemsForGrade((catalog?.lessons ?? []) as CatalogItem[], shownGrade)
   const families = groupFamilies(items)
   const mastered = catalog ? items.filter((it) => it.mastered).length : (report?.summary?.completed ?? 0)
   const practice = report?.skillsNeedingPractice ?? []

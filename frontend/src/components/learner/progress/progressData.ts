@@ -7,6 +7,8 @@ export interface CatalogItem {
   title: string
   familyId: string
   familyName: string
+  /** Grade the lesson belongs to, as the catalog sends it (for example "7"). */
+  grade?: string
   mastered: boolean
   inProgress: boolean
   /** Has any saved answers, including lessons already passed but not mastered. */
@@ -22,6 +24,22 @@ export interface TopicFamily {
   started: boolean
   done: boolean
   hasNext: boolean
+}
+
+const gradeKey = (grade: unknown) => {
+  const text = String(grade ?? '').trim()
+  const digits = text.match(/\d+/)
+  return digits ? digits[0] : text.toLowerCase()
+}
+
+/**
+ * Only the child's own grade, so topic counts match the lessons they can open.
+ * Topics with no lessons for that grade drop out. Unknown grade: keep every row.
+ */
+export const itemsForGrade = <T extends { grade?: string }>(items: T[], grade: string | null | undefined): T[] => {
+  const own = gradeKey(grade)
+  if (!own) return items
+  return items.filter((item) => gradeKey(item.grade) === own)
 }
 
 /** One card per topic family, in the order the catalog lists them. */

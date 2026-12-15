@@ -12,7 +12,7 @@ Family: Powers and roots (POW) · Level 9.06 · Hard prerequisites: POW-9.04 (mu
 ## I do
 **Example A (plain): (2³)²**
 1. The outside 2 says: write 2³ two times → 2³ × 2³
-2. Add the indices (9.04 law): 3 + 3 = 6. That is the same as 3 × 2 = 6.
+2. Add the indices: 3 + 3 = 6. That is the same as 3 × 2 = 6.
 3. 2⁶ = **64**
 4. Check: 2³ = 8 and 8² = 64. ✓
 5. ~~(a³)² = a⁵~~ (margin note: "a³ × a³ is six a's. 3 + 2 = 5 belongs to a³ × a², two different powers side by side, not a power of a power.")

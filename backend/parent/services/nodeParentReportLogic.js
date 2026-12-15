@@ -9,7 +9,7 @@
 // count it does carry is `slips` per lesson: how many "So close" answers were a
 // sign slip and how many a rounding slip.
 
-import { computeNodeSummaries, effectiveAnswerTime } from '../../learner/services/masteryLogic.js';
+import { computeNodeSummaries, effectiveAnswerTime, firstTryScores } from '../../learner/services/masteryLogic.js';
 import { getNode, getFamily } from '../../concept-brain/index.js';
 import { nairobiDateKey } from './parentWeeklyReportLogic.js';
 import { swahiliFamilyLabel } from './parentWeeklyReportShape.js';
@@ -74,6 +74,13 @@ export function buildNodeParentReport(
   const summaries = computeNodeSummaries(rows || [], { now, config: mastery });
   const hasData = Object.keys(summaries).length > 0;
   const slipsByNode = countSlipsByNode(rows || []);
+  const scoresByNode = firstTryScores(rows || []);
+  // Same percentage the learner's Recent scores chart shows for a lesson.
+  const isLowScore = (nodeId) => {
+    const score = scoresByNode.get(nodeId);
+    return Boolean(score && score.total > 0 &&
+      Math.round((score.correct / score.total) * 100) < config.lowScorePercent);
+  };
 
   // This week: any saved answer counts as a practice day; only node and review
   // answers mark a node as "worked on" (probes never do).
@@ -129,12 +136,16 @@ export function buildNodeParentReport(
   for (const family of familyMap.values()) {
     const entries = family.nodes;
     const latestMs = Math.max(...entries.map((entry) => entry.latestMs));
-    const hasGap = entries.some((entry) => entry.summary.stuck || entry.summary.needsRefresh);
+    // A low score only blocks "on track": a lesson that would have counted as on track
+    // becomes a gap instead. A lesson with too little evidence stays "not enough data".
+    const isGapEntry = (entry) => entry.summary.stuck || entry.summary.needsRefresh ||
+      ((entry.summary.level ?? 0) >= config.onTrackMinLevel && isLowScore(entry.node.id));
+    const hasGap = entries.some(isGapEntry);
     const hasOnTrack = entries.some((entry) => (entry.summary.level ?? 0) >= config.onTrackMinLevel);
     const status = hasGap ? 'likely_gap' : hasOnTrack ? 'on_track' : 'not_enough_data';
 
     const gapSkills = [];
-    const gapNodes = entries.filter((entry) => entry.summary.stuck || entry.summary.needsRefresh);
+    const gapNodes = entries.filter(isGapEntry);
     for (const entry of gapNodes) {
       if (gapSkills.length >= config.gapMaxListed) break;
       // Only a stuck lesson follows its gap target; a Needs-refresh lesson is

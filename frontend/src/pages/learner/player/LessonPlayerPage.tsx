@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
+import { GreenStage } from '@/components/learner/progress/GreenStage'
 import { LessonPlayer } from '@/components/learner/lessonplayer/LessonPlayer'
 import { ReadLogGate } from '@/components/learner/lessonplayer/ReadLogPanel'
-import { Arriving, Piece, ProblemPage } from '@/components/learner/states/States'
+import { Arriving, Piece } from '@/components/learner/states/States'
 import type { PlayerIndexEntry, PlayerNode } from './types'
 
 async function loadIndex(): Promise<PlayerIndexEntry[]> {
@@ -79,9 +81,17 @@ export function LessonPlayerPage() {
 
   if (error) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-6 font-sans text-[#14111F]">
-        <ProblemPage kind="notfound" text="That lesson could not be found. Let's get you back home." />
-      </div>
+      <GreenStage>
+        <span className="ls-stage-tag">404</span>
+        <h1>We can't find that page</h1>
+        <p>The link may have moved. Let us take you somewhere safe.</p>
+        <div className="ls-stage-acts">
+          <Link to="/learner" className="ls-yb">
+            Go to dashboard
+            <ArrowRight strokeWidth={2.25} aria-hidden />
+          </Link>
+        </div>
+      </GreenStage>
     )
   }
   if (!node)

@@ -8,7 +8,7 @@
    "big": [
     [
      {
-      "t": "Mary and Peter share KES 500 in the ratio 2 : 3."
+      "t": "Mary and Peter share KSh 500 in the ratio 2 : 3."
      }
     ]
    ]
@@ -18,7 +18,7 @@
    "big": [
     [
      {
-      "t": "Mary and Peter share KES "
+      "t": "Mary and Peter share KSh "
      },
      {
       "t": "500",
@@ -39,7 +39,7 @@
    "big": [
     [
      {
-      "t": "Mary and Peter share KES 500 in the ratio "
+      "t": "Mary and Peter share KSh 500 in the ratio "
      },
      {
       "t": "2",
@@ -65,7 +65,7 @@
   {
    "instruction": "Quick check.",
    "check": {
-    "question": "Does the ratio 2 : 3 mean Mary gets KES 2?",
+    "question": "Does the ratio 2 : 3 mean Mary gets KSh 2?",
     "choices": [
      {
       "t": "No. It means 2 parts.",
@@ -124,16 +124,16 @@
     "question": "500 shillings is shared into 5 equal parts. How much is one part?",
     "choices": [
      {
-      "t": "KES 100",
+      "t": "KSh 100",
       "ok": true,
       "why": "500 ÷ 5 = 100."
      },
      {
-      "t": "KES 250",
+      "t": "KSh 250",
       "why": "250 is 500 ÷ 2, which uses only 2 parts. We have 5 parts."
      },
      {
-      "t": "KES 5",
+      "t": "KSh 5",
       "why": "5 is the number of parts. One part is 500 ÷ 5."
      }
     ]
@@ -183,11 +183,11 @@
     "question": "Which pair of shares is right?",
     "choices": [
      {
-      "t": "Mary KES 2, Peter KES 3",
+      "t": "Mary KSh 2, Peter KSh 3",
       "why": "2 + 3 = 5, not 500. The ratio says how many parts, not how many shillings."
      },
      {
-      "t": "Mary KES 200, Peter KES 300",
+      "t": "Mary KSh 200, Peter KSh 300",
       "ok": true,
       "why": "Yes. They add up to 500."
      }

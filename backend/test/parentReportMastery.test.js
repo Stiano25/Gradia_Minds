@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildNodeParentReport } from '../parent/services/nodeParentReportLogic.js';
 import { getNodeParentReport } from '../parent/services/nodeParentReportService.js';
+import { parentReportMasteryConfig } from '../config/parentReportMastery.js';
 import { nairobiWeekWindow } from '../parent/services/parentWeeklyReportLogic.js';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -134,6 +135,24 @@ test('status: likely_gap, on_track and not_enough_data', () => {
   assert.equal(byId.FRAC.status, 'likely_gap');
   assert.equal(byId.WHL.status, 'on_track');
   assert.equal(byId.DEC.status, 'not_enough_data');
+});
+
+test('a family is not on track while a lesson score is below the low-score line', () => {
+  const rows = learnedRows('WHL-7.15', 'learn', 0); // 100% first try: on track
+  const normal = buildNodeParentReport(rows, { now: now(1), weekStart });
+  assert.equal(normal.families[0].status, 'on_track');
+
+  const strict = { ...parentReportMasteryConfig, lowScorePercent: 101 };
+  const report = buildNodeParentReport(rows, { now: now(1), weekStart, config: strict });
+  assert.equal(report.families[0].status, 'likely_gap');
+  assert.equal(report.families[0].gapSkills.length, 1);
+});
+
+test('a lesson scoring exactly the low-score line is still on track', () => {
+  const rows = learnedRows('WHL-7.15', 'learn', 0);
+  const exact = { ...parentReportMasteryConfig, lowScorePercent: 100 };
+  const report = buildNodeParentReport(rows, { now: now(1), weekStart, config: exact });
+  assert.equal(report.families[0].status, 'on_track');
 });
 
 test('gapSkills names the target lesson (findGapTarget result)', () => {

@@ -11,7 +11,8 @@ import {
   nairobiDateKey,
   nairobiWeekWindow,
   parentFamilyStatus,
-  summarizeAttemptAccuracy
+  summarizeAttemptAccuracy,
+  isLowScore
 } from './parentWeeklyReportLogic.js';
 import { parseGradeNumber } from '../../utils/complexityBands.js';
 import { getNodeParentReport } from './nodeParentReportService.js';
@@ -168,7 +169,7 @@ const getOrCreateWeeklyAction = async ({
   const focusName = focus.name || familyName;
   const isGap = focus.isGap;
   const actionEn = isGap
-    ? `Ask ${child.name} to explain how they got one ${focusName} answer.`
+    ? `Ask ${child.name} to talk you through one question from this lesson: ${focusName}`
     : `Ask ${child.name} to explain one answer from ${familyName}.`;
   const actionSw = isGap
     ? `Mwombe ${child.name} aeleze alivyopata jibu moja la ${swahiliSkillLabel(focusName)}.`
@@ -306,6 +307,12 @@ export const getChildWeeklyReport = async (parentId, childId) => {
   const practiceDays = new Set();
   const activityCandidates = [];
   const relevantAttempts = attempts.filter((attempt) => attempt.twin_role !== 'twist');
+  const attemptsByOutcome = new Map();
+  for (const attempt of relevantAttempts) {
+    const list = attemptsByOutcome.get(attempt.learning_outcome_key) || [];
+    list.push(attempt);
+    attemptsByOutcome.set(attempt.learning_outcome_key, list);
+  }
   for (const attempt of relevantAttempts) {
     const at = attempt.created_at;
     if (at) practiceDays.add(nairobiDateKey(at));
@@ -331,8 +338,11 @@ export const getChildWeeklyReport = async (parentId, childId) => {
     if (!familyId) continue;
     const family = addFamily(families, String(familyId), familyName, at);
     const mastery = masteryByOutcome.get(attempt.learning_outcome_key);
-    const isGap = ['struggling', 'scaffolding'].includes(mastery?.status);
-    const isOnTrack = ['mastered', 'developing'].includes(mastery?.status);
+    // A lesson that looks on track but scored below 60% is shown as needing practice instead.
+    const lowScore = isLowScore(summarizeAttemptAccuracy(attemptsByOutcome.get(attempt.learning_outcome_key)));
+    const isOnTrackStatus = ['mastered', 'developing'].includes(mastery?.status);
+    const isGap = ['struggling', 'scaffolding'].includes(mastery?.status) || (isOnTrackStatus && lowScore);
+    const isOnTrack = isOnTrackStatus && !lowScore;
     if (isGap) family.gapSkills.add(mastery.skillFocus || attempt.skill_focus || familyName);
     if (isOnTrack) family.hasOnTrackEvidence = true;
     family.activityKeys.add(attempt.learning_outcome_key);

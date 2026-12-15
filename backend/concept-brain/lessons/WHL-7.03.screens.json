@@ -85,7 +85,7 @@
   {
    "instruction": "Round from the original number.",
    "check": {
-    "question": "Imagine 74,596 people. To the nearest ten thousand?",
+    "question": "Imagine 74,596 people. What is that to the nearest ten thousand?",
     "choices": [
      { "t": "70,000", "ok": true, "why": "The ten thousands digit is 7 and the next digit is 4, so it stays." },
      { "t": "75,000", "why": "That is the nearest thousand, not the nearest ten thousand." },

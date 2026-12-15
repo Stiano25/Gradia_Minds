@@ -14,6 +14,19 @@ const digitsBigger = (o, a) => o.w > a.w || (o.w === a.w && o.n > a.n && o.d > a
 // Which is bigger / smaller. Wrong answers: the other fraction, the gap, the cross-multiplied product.
 // A fraction rewritten over L, or just the fraction when it is already on L (no "5/6 = 5/6").
 const conv = (o, n, L) => (show(o) === `${n}/${L}` ? show(o) : `${show(o)} = ${n}/${L}`);
+// "1/4 is the same as 2/8. " for a fraction that had to be rewritten over L; nothing when it is already on L.
+const sameAs = (o, n, L) => (show(o) === `${n}/${L}` ? '' : `${show(o)} is the same as ${n}/${L}. `);
+// "7 eighths", "1 quarter": a count of pieces of size 1/L, for learner-facing feedback.
+const SMALL = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = { 2: 'twent', 3: 'thirt', 4: 'fort', 5: 'fift', 6: 'sixt', 7: 'sevent', 8: 'eight', 9: 'ninet' };
+const LAST = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'];
+const PIECE = { 2: 'half', 3: 'third', 4: 'quarter', 5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth', 10: 'tenth', 11: 'eleventh', 12: 'twelfth' };
+const pieceWord = (L) => PIECE[L] || (L < 20 ? `${SMALL[L]}th` : L < 100 ? (L % 10 === 0 ? `${TENS[L / 10]}ieth` : `${TENS[Math.floor(L / 10)]}y-${LAST[L % 10]}`) : null);
+const unitsTxt = (n, L) => {
+  const w = pieceWord(L);
+  if (!w) return `${n}/${L}`;
+  return `${n} ${n === 1 ? w : w === 'half' ? 'halves' : `${w}s`}`;
+};
 
 function comparePart(x, y, pick, prompt, extra = {}) {
   const X = val(x), Y = val(y);
@@ -35,7 +48,7 @@ function comparePart(x, y, pick, prompt, extra = {}) {
     : `${ansRaw}/${L} is the same as ${mixedTxt(ans)}. Give it the way the question wrote it: ${mixedTxt(ans)}.`;
   const why = {
     [S(1)]: denomWhy([x, y]),
-    [S(3)]: `${conv(x, nx, L)} and ${conv(y, ny, L)}. ${winRaw} is the ${pick === 'bigger' ? 'bigger' : 'smaller'} top.`,
+    [S(3)]: `${sameAs(x, nx, L)}${sameAs(y, ny, L)}${unitsTxt(winRaw, L)} is ${pick === 'bigger' ? 'more' : 'less'} than ${unitsTxt(winRaw === nx ? ny : nx, L)}.`,
     [S(4)]: s4,
   };
   const cands = [

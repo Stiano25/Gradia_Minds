@@ -12,7 +12,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.1 · Hard prere
 
 ## I do
 **Example A (plain): Write 12 : 18 in simplest form.**
-1. Same unit already, so skip s1.
+1. The units are already the same, so there is nothing to convert.
 2. GCD of 12 and 18 is 6.
 3. 12 ÷ 6 = 2 and 18 ÷ 6 = 3, so **2 : 3**.
 4. Check: 2 and 3 share no factor except 1. Multiply back: 2 × 6 = 12 and 3 × 6 = 18.

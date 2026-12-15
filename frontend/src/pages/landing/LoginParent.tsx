@@ -92,7 +92,7 @@ export const LoginParent = () => {
         </div>
         <div className="ax-links">
           <span>
-            New to Gradia? <Link to="/signup" className="ax-link">Create an account</Link>
+            New to Gradia Minds? <Link to="/signup" className="ax-link">Create an account</Link>
           </span>
         </div>
       </form>

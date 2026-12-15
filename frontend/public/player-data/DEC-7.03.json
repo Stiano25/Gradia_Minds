@@ -377,12 +377,12 @@
     {
       "instruction": "A word question.",
       "check": {
-        "question": "Ribbon costs KES 12.50 per metre. Grace buys 0.4 m. Which sum finds the cost?",
+        "question": "Ribbon costs KSh 12.50 per metre. Grace buys 0.4 m. Which sum finds the cost?",
         "choices": [
           {
             "t": "12.5 × 0.4",
             "ok": true,
-            "why": "Yes. Cost per metre times the number of metres. 125 × 4 = 500, 2 places → 5.00, so KES 5."
+            "why": "Yes. Cost per metre times the number of metres. 125 × 4 = 500, 2 places → 5.00, so KSh 5."
           },
           {
             "t": "12.5 + 0.4",

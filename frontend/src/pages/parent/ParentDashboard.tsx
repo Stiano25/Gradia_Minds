@@ -23,7 +23,7 @@ const COPY = {
     onTrack: 'On track',
     likelyGap: 'Likely gap',
     notEnough: 'Not enough data yet',
-    needsPractice: (skills: string[]) => `needs practice with ${skills.join(' and ')}`,
+    needsPractice: 'Needs practice with:',
     moreAllOnTrack: (count: number) => `and ${count} more, all on track.`,
     moreMixed: (parts: string) => `and ${parts}.`,
     moreOnTrack: (count: number) => `${count} on track`,
@@ -38,6 +38,7 @@ const COPY = {
     notYetMessage: 'No problem, try it this week.',
     noAction: 'No action to do this week.',
     loadError: 'Could not load this child’s report.',
+    familyLoadError: 'We couldn’t load your family. Try again.',
     noChildren: 'Add a child in Family settings to see their weekly report.',
     noChildrenTitle: 'No children yet',
     addChild: 'Add a child',
@@ -60,7 +61,7 @@ const COPY = {
     onTrack: 'Inaendelea vizuri',
     likelyGap: 'Huenda kuna pengo',
     notEnough: 'Bado hakuna taarifa za kutosha',
-    needsPractice: (skills: string[]) => `anahitaji mazoezi ya ${skills.join(' na ')}`,
+    needsPractice: 'Anahitaji mazoezi ya:',
     moreAllOnTrack: (count: number) => `na mengine ${count}, yote yanaendelea vizuri.`,
     moreMixed: (parts: string) => `na mengine ${parts}.`,
     moreOnTrack: (count: number) => `${count} yanaendelea vizuri`,
@@ -75,6 +76,7 @@ const COPY = {
     notYetMessage: 'Hakuna shida, jaribu wiki hii.',
     noAction: 'Hakuna jambo la kufanya wiki hii.',
     loadError: 'Ripoti ya mtoto huyu haikuweza kupakiwa.',
+    familyLoadError: 'Hatukuweza kupakia familia yako. Jaribu tena.',
     noChildren: 'Ongeza mtoto katika Mipangilio ya familia kuona ripoti yake ya wiki.',
     noChildrenTitle: 'Bado hakuna mtoto',
     addChild: 'Ongeza mtoto',
@@ -144,7 +146,14 @@ const familyStatusText = (
     const skills = family.gapSkills.length
       ? family.gapSkills
       : [family.familyName]
-    return `${copy.likelyGap} · ${copy.needsPractice(skills)}.`
+    return (
+      <>
+        {copy.likelyGap} · {copy.needsPractice}
+        <ul className="mt-1 list-disc pl-5">
+          {skills.map((skill) => <li key={skill}>{skill}</li>)}
+        </ul>
+      </>
+    )
   }
   return family.status === 'on_track' ? copy.onTrack : copy.notEnough
 }
@@ -221,6 +230,17 @@ export const ParentDashboard = () => {
     setLoadingReports(false)
   }
 
+  const retryReport = async (childId: string) => {
+    setReportErrors((current) => ({ ...current, [childId]: false }))
+    try {
+      const report = await api.parent.getChildWeeklyReport(childId)
+      setReports((current) => ({ ...current, [childId]: report }))
+    } catch (reportError) {
+      console.error('Failed to load weekly parent report:', reportError)
+      setReportErrors((current) => ({ ...current, [childId]: true }))
+    }
+  }
+
   const loadChildren = async () => {
     setLoading(true)
     setError(null)
@@ -230,7 +250,8 @@ export const ParentDashboard = () => {
       setChildren(ordered)
       await loadReports(ordered)
     } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : 'Failed to load linked children')
+      console.error('Failed to load linked children:', loadError)
+      setError(copy.familyLoadError)
     } finally {
       setLoading(false)
     }
@@ -263,7 +284,8 @@ export const ParentDashboard = () => {
       const report = await api.parent.getChildWeeklyReport(childId)
       setReports((current) => ({ ...current, [childId]: report }))
     } catch (actionError) {
-      setError(actionError instanceof Error ? actionError.message : 'Could not save your answer')
+      console.error('Failed to save weekly action response:', actionError)
+      setError(copy.familyLoadError)
     } finally {
       setSavingAction(null)
     }
@@ -351,10 +373,13 @@ export const ParentDashboard = () => {
                       </div>
 
                       {reportErrors[child.id] ? (
-                        <p role="alert" className="gp-notice">
+                        <div role="alert" className="gp-notice">
                           <CircleAlert className="gp-notice-ico h-5 w-5" aria-hidden />
-                          {copy.loadError}
-                        </p>
+                          <span className="min-w-0 flex-1">{copy.loadError}</span>
+                          <button type="button" onClick={() => void retryReport(child.id)} className="gp-btn gp-btn-ink print:hidden">
+                            {copy.tryAgain}
+                          </button>
+                        </div>
                       ) : loadingReports && !report ? (
                         <div className="space-y-3" aria-busy="true">
                           <div className="gp-pulse h-6 w-2/3" />
@@ -391,10 +416,10 @@ export const ParentDashboard = () => {
                                     <span aria-hidden="true" className="gp-status-ico">
                                       <Icon className="h-5 w-5" strokeWidth={2.5} />
                                     </span>
-                                    <span className="gp-status-text">
+                                    <div className="gp-status-text">
                                       <b className="font-semibold">{language === 'sw' ? family.familyNameSw : family.familyName}:</b>{' '}
                                       {familyStatusText(family, language)}
-                                    </span>
+                                    </div>
                                   </li>
                                 )
                               })}

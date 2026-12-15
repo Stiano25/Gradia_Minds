@@ -268,7 +268,7 @@
     {
       "instruction": "Round from the original number.",
       "check": {
-        "question": "Imagine 74,596 people. To the nearest ten thousand?",
+        "question": "Imagine 74,596 people. What is that to the nearest ten thousand?",
         "choices": [
           {
             "t": "70,000",

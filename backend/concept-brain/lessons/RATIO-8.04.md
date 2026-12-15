@@ -12,7 +12,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.4 · Hard prere
 
 ## I do
 **Example A (plain): Imagine 5 kg of sugar cost KSh 600. Find the price per kg.**
-- Marks one at a time: "price per kg" circled (Asked), "5 kg" and "KSh 600" underlined (Given amount), "per kg" wavy underline (Connecting words).
+- What is asked: the price per kg. What we know: 5 kg and KSh 600. The words "per kg" tell us to find the price for one kg.
 1. "Per kg" means the kilograms go on the bottom. We divide the price by 5.
 2. 600 ÷ 5 = 120
 3. **KSh 120 per kg**

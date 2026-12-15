@@ -16,7 +16,7 @@ export const NotFound = () => {
   return (
     <GreenStage>
       <span className="ls-stage-tag">404</span>
-      <h1>We cannot find that page</h1>
+      <h1>We can't find that page</h1>
       <p>The link may have moved. Let us take you somewhere safe.</p>
       <div className="ls-stage-acts">
         <Link to={dashboardPath} className="ls-yb">

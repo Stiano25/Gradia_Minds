@@ -37,7 +37,7 @@
     "lines": [
       {
         "kind": "say",
-        "text": "Same unit already, so skip s1."
+        "text": "The units are already the same, so there is nothing to convert."
       },
       {
         "kind": "say",

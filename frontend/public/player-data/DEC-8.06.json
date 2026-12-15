@@ -27,7 +27,7 @@
     },
     {
       "id": "DEC-8.06/s4",
-      "label": "Write the number from s1, then x 10, then the power",
+      "label": "Write the number from step 1, then x 10, then the power",
       "prereq": "DEC-R.01",
       "why": "You wrote the number, then times 10, then the power."
     }

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { listNodeCatalog } from '../learner/services/nodeCatalogService.js';
 import { buildNodeParentReport } from '../parent/services/nodeParentReportLogic.js';
 import { nodeGapWeaknesses } from '../parent/services/parentDashboardService.js';
-import { groupFamilies } from '../../frontend/src/components/learner/progress/progressData.ts';
+import { groupFamilies, itemsForGrade } from '../../frontend/src/components/learner/progress/progressData.ts';
 import { pickRecommendations } from '../../frontend/src/components/learner/progress/recommendations.ts';
 
 const START = new Date('2026-11-30T08:00:00.000Z');
@@ -68,4 +68,19 @@ test('parent Home and the progress pages name the same gap lessons', () => {
     assert.ok(progress.every((row) => row.learningOutcomeKey));
   }
   assert.equal(nodeGapWeaknesses(wrongThreeTimes('DEC-7.03'), { now })[0].skillFocus, 'Multiply a decimal by a whole number');
+});
+
+test('progress counts only the learner\'s own grade and drops topics with no lessons there', () => {
+  const rows = [
+    { nodeId: 'a', title: 'A', grade: '7', familyId: 'FRAC', familyName: 'Fractions', mastered: true, inProgress: false, isRecommended: false },
+    { nodeId: 'b', title: 'B', grade: '8', familyId: 'FRAC', familyName: 'Fractions', mastered: false, inProgress: false, isRecommended: false },
+    { nodeId: 'c', title: 'C', grade: '8', familyId: 'POW', familyName: 'Powers', mastered: false, inProgress: false, isRecommended: false }
+  ];
+  const families = groupFamilies(itemsForGrade(rows, 'Grade 7'));
+  assert.equal(families.length, 1);
+  assert.equal(families[0].items.length, 1);
+  assert.equal(families[0].mastered, 1);
+  assert.equal(itemsForGrade(rows, '7').length, 1);
+  assert.equal(itemsForGrade(rows, null).length, 3);
+  assert.equal(itemsForGrade(rows, undefined).length, 3);
 });

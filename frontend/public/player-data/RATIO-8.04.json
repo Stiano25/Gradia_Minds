@@ -37,7 +37,7 @@
     "lines": [
       {
         "kind": "say",
-        "text": "Marks one at a time: \"price per kg\" circled (Asked), \"5 kg\" and \"KSh 600\" underlined (Given amount), \"per kg\" wavy underline (Connecting words)."
+        "text": "What is asked: the price per kg. What we know: 5 kg and KSh 600. The words \"per kg\" tell us to find the price for one kg."
       },
       {
         "kind": "say",

@@ -12,7 +12,7 @@ Family: Whole numbers and factors (WHL) · Level 7.16 · Hard prerequisites: WHL
 
 ## I do
 **Example A (GCD story): "Imagine Grace has 48 mangoes and 60 oranges. She packs them into identical bags with no fruit left over. She wants as many bags as possible. How many bags can she make?"**
-- Marks one at a time: "How many bags" circled (Asked), "48 mangoes" and "60 oranges" boxed (Given amount), "identical bags" and "no fruit left over" dotted underline (Condition), "as many bags as possible" wavy underline (Connecting words: it points to GCD), "Grace" greyed (Not useful).
+- What is asked: how many bags. What we know: 48 mangoes and 60 oranges. The conditions: identical bags and no fruit left over, and as many bags as possible, which points to the GCD. The name Grace does not change the sum.
 1. The fruit is shared into equal bags with none left: this is **GCD**. (Splitting into equal groups.)
 2. 48 = 2⁴ × 3 and 60 = 2² × 3 × 5
 3. Shared primes: 2 and 3. Lowest powers: 2² and 3. GCD = 4 × 3 = **12**

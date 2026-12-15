@@ -4,6 +4,7 @@
 // Hand-written (no `pending` flag), so concept-brain/lessons/build-modules.js skips it.
 import { rat, format } from '../lib/answers.js';
 import { money, take, whys, people } from '../lib/ratioq.js';
+import { aAn } from '../lib/whlkit.js';
 
 const N = 'RATIO-8.04';
 const M = (n) => `${N}/m${n}`;
@@ -275,7 +276,7 @@ export default {
         return {
           wording: 'Exam: km per litre on two trips',
           context: 'two-vehicles-on-a-trip',
-          stem: `Imagine a matatu used ${a.qty} litres of petrol on a ${a.amt} km trip and a lorry used ${b.qty} litres on a ${b.amt} km trip.`,
+          stem: `Imagine a matatu used ${a.qty} litres of petrol on ${aAn(a.amt)} ${a.amt} km trip and a lorry used ${b.qty} litres on ${aAn(b.amt)} ${b.amt} km trip.`,
           parts: [
             { label: '(a)', marks: 1, prompt: `How many km per litre did the matatu travel? ${NUM}`, ...rateKit(a.qty, a.amt, { top: 'km', per: 'litre' }) },
             { label: '(b)', marks: 2, prompt: `How many km per litre did the lorry travel? ${NUM}`, ...rateKit(b.qty, b.amt, { top: 'km', per: 'litre' }) },

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   compareActionPractice,
+  isLowScore,
   nairobiDateKey,
   nairobiWeekWindow,
   parentFamilyStatus,
@@ -38,4 +39,11 @@ test('parent action comparison ignores retry and guided attempts', () => {
   assert.equal(compareActionPractice(baseline, { correct: 0, total: 2 }), 'not_improved');
   assert.equal(compareActionPractice({ correct: 0, total: 0 }, { correct: 1, total: 1 }), 'not_enough_data');
   assert.equal(compareActionPractice(baseline, { correct: 0, total: 0 }), 'waiting');
+});
+
+test('a score below 60% is low, 60% and above is not, and no answers is not', () => {
+  assert.equal(isLowScore({ correct: 2, total: 5 }), true);
+  assert.equal(isLowScore({ correct: 3, total: 5 }), false);
+  assert.equal(isLowScore({ correct: 0, total: 0 }), false);
+  assert.equal(isLowScore(), false);
 });

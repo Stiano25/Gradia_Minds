@@ -94,9 +94,9 @@ button.tl-seg { cursor: pointer; }
 .tl-pad-btn.pow small { margin-top: 2px; font: 600 10px/1 var(--body); }
 .tl-pad-btn.let { background: var(--yellowSoft); }
 .tl-pad-btn.del { background: #F1F0F6; }
-.tl-enter { width: 100%; min-height: 54px; margin-top: 10px; border-radius: 10px; border: 2px solid var(--ink); background: var(--yellow); color: var(--ink); font: 700 1.1rem/1 var(--head); box-shadow: 0 4px 0 var(--ink); display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform .1s, box-shadow .1s; }
-.tl-enter:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 0 var(--ink); }
-.tl-enter:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.tl-enter { width: 100%; min-height: 54px; margin-top: 10px; border-radius: 10px; border: 2px solid var(--greenEdge); background: var(--green); color: var(--ink); font: 700 1.1rem/1 var(--head); box-shadow: 0 4px 0 var(--greenEdge); display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform .1s, box-shadow .1s; }
+.tl-enter:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 0 var(--greenEdge); }
+.tl-enter:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--greenEdge); }
 .tl-enter:disabled { background: #E7E5EF; border-color: #C9C6D6; color: #6E6A82; box-shadow: none; cursor: not-allowed; }
 .tl-enter.green { background: var(--green); color: var(--ink); border-color: var(--greenEdge); box-shadow: 0 4px 0 var(--greenEdge); margin-top: 0; }
 
@@ -171,9 +171,9 @@ button.tl-seg { cursor: pointer; }
 .tl-chain i + i::before { content: ''; position: absolute; right: 100%; top: 50%; width: 9px; height: 2px; background: rgba(255, 255, 255, .85); transform: translateY(-50%); }
 
 .tl-yes-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; animation: tl-fadeUp .4s .45s both; }
-.tl-yes-next { width: 100%; min-height: 62px; border: 0; border-radius: 10px; background: var(--yellow); color: var(--ink); font: 700 1.3rem/1 var(--head); display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 5px 0 var(--yellowEdge); cursor: pointer; transition: transform .12s, box-shadow .12s; }
-.tl-yes-next:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--yellowEdge); }
-.tl-yes-next:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--yellowEdge); }
+.tl-yes-next { width: 100%; min-height: 62px; border: 0; border-radius: 10px; background: var(--green); color: var(--ink); font: 700 1.3rem/1 var(--head); display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 5px 0 var(--greenEdge); cursor: pointer; transition: transform .12s, box-shadow .12s; }
+.tl-yes-next:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--greenEdge); }
+.tl-yes-next:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--greenEdge); }
 .tl-yes-ghost { width: 100%; min-height: 48px; padding: 0 16px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, .75); background: transparent; color: #fff; font: 600 1rem/1 var(--head); display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; }
 .tl-yes-ghost:hover { background: rgba(255, 255, 255, .14); }
 
@@ -276,7 +276,7 @@ button.tl-seg { cursor: pointer; }
 .tl-ckmark { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-style: normal; animation: tl-sdiscPop .5s cubic-bezier(.2, 1.9, .4, 1) .3s both; }
 .tl-ckbar.ok .tl-ckmark { color: var(--greenEdge); }
 .tl-ckbar.no .tl-ckmark { color: var(--sg-redE); }
-.tl-cknext { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--yellow); box-shadow: 0 4px 0 var(--yellowEdge); font: 800 1.25rem/1 var(--fun); color: var(--ink); cursor: pointer; animation: tl-fadeUp .35s .5s both; }
+.tl-cknext { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--green); box-shadow: 0 4px 0 var(--greenEdge); font: 800 1.25rem/1 var(--fun); color: var(--ink); cursor: pointer; animation: tl-fadeUp .35s .5s both; }
 .tl-cknext:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 @keyframes tl-barUp { from { transform: translateY(40%); opacity: 0; } }
 

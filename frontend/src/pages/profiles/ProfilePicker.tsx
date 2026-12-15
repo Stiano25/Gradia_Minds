@@ -72,7 +72,7 @@ export const ProfilePicker = () => {
       }
     } catch (err: any) {
       console.error('Failed to load family profiles:', err)
-      setError(err.message || 'Could not load family profiles. Please log in again.')
+      setError('We couldn’t load your family. Try again.')
     } finally {
       setLoading(false)
     }
@@ -227,7 +227,7 @@ export const ProfilePicker = () => {
   }
 
   const learners = profiles.filter((p) => p.role !== 'parent' && !isAdminProfile(p))
-  const noLearners = !loading && learners.length === 0
+  const noLearners = !loading && !error && learners.length === 0
   const canAddChild = profiles.filter((p) => p.role === 'learner').length < 6
   const adminProfile = isAdminProfile(parentProfile) ? parentProfile : null
   // Learners type their PIN on the new pad; parent and admin keep the PIN modal
@@ -307,7 +307,10 @@ export const ProfilePicker = () => {
           {error && (
             <div className="lg-err flex items-center gap-2" role="alert">
               <AlertCircle className="w-5 h-5 shrink-0" />
-              <span>{error}</span>
+              <span className="flex-1">{error}</span>
+              <button type="button" className="lg-chip" onClick={() => loadProfiles()}>
+                Try again
+              </button>
             </div>
           )}
 
@@ -317,7 +320,7 @@ export const ProfilePicker = () => {
                 <div key={i} className="lg-pc" style={{ background: '#F2F1F6', minHeight: 140 }} />
               ))}
             </div>
-          ) : (
+          ) : error ? null : (
             <div className="lg-pk">
               {adminProfile && renderTile(adminProfile)}
               {learners.map(renderTile)}

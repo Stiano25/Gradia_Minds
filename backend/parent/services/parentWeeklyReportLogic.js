@@ -50,6 +50,13 @@ export const summarizeAttemptAccuracy = (attempts = []) => {
   };
 };
 
+// Scores below this percentage are drawn black on the learner's chart; a topic with such a
+// score is never called "on track".
+export const LOW_SCORE_PERCENT = 60;
+
+export const isLowScore = ({ correct, total } = {}) =>
+  total > 0 && Math.round((correct / total) * 100) < LOW_SCORE_PERCENT;
+
 export const compareActionPractice = (baseline, followUp) => {
   if (!followUp?.total) return 'waiting';
   if (!baseline?.total) return 'not_enough_data';
