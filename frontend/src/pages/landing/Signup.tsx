@@ -153,7 +153,7 @@ export const Signup = () => {
           {step === 3 && (
             <div className="ax-grp">
               <AxPassword id="password" label="Password" shown={showPasswords} onToggle={() => setShowPasswords(!showPasswords)} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Create a password" autoComplete="new-password" autoFocus />
-              <AxField id="confirm" label="Confirm password" type={showPasswords ? 'text' : 'password'} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Repeat password" autoComplete="new-password" />
+              <AxPassword id="confirm" label="Confirm password" shown={showPasswords} onToggle={() => setShowPasswords(!showPasswords)} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Repeat password" autoComplete="new-password" />
             </div>
           )}
           {step === 4 && (
