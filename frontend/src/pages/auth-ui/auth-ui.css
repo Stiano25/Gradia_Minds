@@ -35,7 +35,7 @@
 .gm-auth .ax-f.big>label{left:0;right:0;text-align:center;top:9px;font-size:12.5px}
 .gm-auth .ax-in.txt{height:68px;padding:26px 18px 0;font:600 22px Lexend,sans-serif;letter-spacing:-.02em}
 .gm-auth .ax-f.txt>label{top:10px;font-size:12.5px}
-.gm-auth .ax-show{position:absolute;right:6px;top:6px;height:42px;padding:0 12px;border:0;background:none;font:600 14px Lexend,sans-serif;color:var(--link);cursor:pointer;border-radius:12px}
+.gm-auth .ax-show{position:absolute;right:4px;top:2px;width:44px;height:44px;padding:0;border:0;background:none;color:var(--mut);cursor:pointer;border-radius:12px;display:grid;place-items:center}
 .gm-auth .ax-show:focus-visible,.gm-auth .ax-back:focus-visible,.gm-auth .ax-link:focus-visible,.gm-auth a.ax-logo:focus-visible,.gm-auth .ax-chipbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 /* ticks */
@@ -185,7 +185,7 @@
 .gm-auth.ax-signup .ax-in::placeholder{color:var(--sg-ph);opacity:1}
 .gm-auth.ax-signup .ax-in:focus,.gm-auth.ax-signup .ax-in:focus-visible{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .gm-auth.ax-signup .ax-in.pw{padding-right:72px}
-.gm-auth.ax-signup .ax-show{font:500 13px Lexend,sans-serif;color:var(--sg-mut)}
+.gm-auth.ax-signup .ax-show{color:var(--sg-mut)}
 .gm-auth.ax-signup .ax-consent{display:flex;flex-direction:column;gap:10px}
 .gm-auth.ax-signup .ax-tick{font:400 13px/1.45 Lexend,sans-serif;color:var(--sg-mut)}
 .gm-auth.ax-signup .ax-tick+.ax-tick{margin-top:0}

@@ -135,7 +135,20 @@ export function AxPassword({
       type={on ? 'text' : 'password'}
       trailing={
         <button type="button" className="ax-show" onClick={toggle} aria-label={on ? 'Hide password' : 'Show password'}>
-          {on ? 'Hide' : 'Show'}
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            {on ? (
+              <>
+                <path d="M3 3l18 18" />
+                <path d="M10.6 6.2A9.7 9.7 0 0 1 12 6c5 0 8.5 4.2 9.5 6a11 11 0 0 1-2.6 3.1M6.4 7.5A11.5 11.5 0 0 0 2.5 12C3.5 13.8 7 18 12 18c1.4 0 2.7-.3 3.8-.9" />
+                <path d="M9.9 10A3 3 0 0 0 14 14" />
+              </>
+            ) : (
+              <>
+                <path d="M2.5 12C3.5 10.2 7 6 12 6s8.5 4.2 9.5 6c-1 1.8-4.5 6-9.5 6s-8.5-4.2-9.5-6z" />
+                <circle cx="12" cy="12" r="3" />
+              </>
+            )}
+          </svg>
         </button>
       }
     />
