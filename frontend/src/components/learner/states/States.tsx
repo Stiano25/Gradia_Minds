@@ -225,6 +225,24 @@ export interface ProblemProps {
 /** Couldn't load, page not found, signed out: a big drawing in a mint circle, one line, one ink button, a plain Go home link. */
 export function ProblemPage({ kind = 'load', title, text, onRetry, homeTo = '/learner', onSignIn, countdown }: ProblemProps) {
   const w = WP[kind]
+  const [offline, setOffline] = useState(() => typeof navigator !== 'undefined' && navigator.onLine === false)
+  const retryRef = useRef(onRetry)
+  retryRef.current = onRetry
+  useEffect(() => {
+    if (kind !== 'load') return
+    const goOnline = () => {
+      setOffline(false)
+      retryRef.current?.()
+    }
+    const goOffline = () => setOffline(true)
+    window.addEventListener('online', goOnline)
+    window.addEventListener('offline', goOffline)
+    return () => {
+      window.removeEventListener('online', goOnline)
+      window.removeEventListener('offline', goOffline)
+    }
+  }, [kind])
+  const showOffline = kind === 'load' && offline
   const auto = kind === 'load' && !!onRetry && countdown !== false
   const startedAuto = useRef(false)
   if (auto && !startedAuto.current) {
@@ -237,8 +255,8 @@ export function ProblemPage({ kind = 'load', title, text, onRetry, homeTo = '/le
       <div className="st-mc">
         <DrawnArt kind={w.art} size={160} />
       </div>
-      <h2>{title ?? w.title}</h2>
-      <p>{text ?? w.text}</p>
+      <h2>{showOffline ? "You're offline" : (title ?? w.title)}</h2>
+      <p>{showOffline ? "You're offline. Check your connection." : (text ?? w.text)}</p>
       {canAuto ? (
         <Countdown
           onDone={() => {

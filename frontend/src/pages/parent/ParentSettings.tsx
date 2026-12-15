@@ -590,8 +590,8 @@ export const ParentSettings = () => {
             <p className="mb-5 flex items-start gap-3 rounded-[10px] bg-[#FDE8EA] p-3.5 text-[14px] leading-relaxed text-[#A8232F]">
               <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
               <span>
-                All math progress, quiz answers and skill mastery evidence will be <strong>permanently purged</strong> from
-                our database, as the Kenya Data Protection Act requires.
+                All lesson progress and answers will be <strong>deleted for good</strong>, as the Kenya Data Protection Act
+                requires.
               </span>
             </p>
 

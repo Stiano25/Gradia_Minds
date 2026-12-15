@@ -27,6 +27,8 @@ import type { PlayerIndexEntry, PlayerNode, PlayerStep } from '@/pages/learner/p
 import { startAnswerQueue } from '@/pages/learner/player/answerQueue'
 import { startCheckinQueue } from '@/pages/learner/player/checkinQueue'
 import { LeaveSheet, PlayerStrip, useAnswerSaving, usePlayerStrip } from '@/components/learner/states/States'
+import { useAuthStore } from '@/store/useAuthStore'
+import { isGrade7to9 } from '@/lib/complexityBands'
 
 interface Props {
   node: PlayerNode
@@ -34,6 +36,9 @@ interface Props {
   /** How long the lesson file took to load (ms). Slow loads make the review log ignore timings. */
   loadMs?: number | null
 }
+
+// Same place as the Learn tab in the learner bar.
+const learnTabPath = () => (isGrade7to9(useAuthStore.getState().user?.grade) ? '/learner/lessons' : '/learner/learn')
 
 const primary = 'tl-btn'
 const secondary = 'tl-btn alt'
@@ -289,7 +294,7 @@ export function SummaryView({
       onPrimary={onAnother}
       // The lesson opens at its start again when the page is reloaded after a finished round.
       onShowAgain={() => window.location.reload()}
-      onBack={() => navigate('/learner/player')}
+      onBack={() => navigate(learnTabPath())}
     />
   )
 }
@@ -463,7 +468,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               <span className="tl-sheet-grain" />
             </span>
             <div className="tl-band-in">
-              <Link to="/learner/player" className="tl-exit on-band" aria-label="Exit lesson" title="Exit">
+              <Link to={learnTabPath()} className="tl-exit on-band" aria-label="Exit lesson" title="Exit">
                 <X size={30} strokeWidth={3.6} aria-hidden="true" />
               </Link>
               <div className="tl-band-text">
@@ -821,7 +826,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
           onRate={p.submitRoundCheckin}
           onKeepPractising={p.another}
           onShowAgain={() => window.location.reload()}
-          onBack={() => navigateOut('/learner/player')}
+          onBack={() => navigateOut(learnTabPath())}
         />
       )}
 
@@ -851,7 +856,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         done={Math.max(0, node.steps.findIndex((x) => x.id === p.activeStep))}
         total={node.steps.length}
         onKeep={() => setLeaving(false)}
-        onLeave={() => navigateOut('/learner/player')}
+        onLeave={() => navigateOut(learnTabPath())}
       />
     )}
     </SignedMath.Provider>,

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { LessonPlayer } from '@/components/learner/lessonplayer/LessonPlayer'
 import { ReadLogGate } from '@/components/learner/lessonplayer/ReadLogPanel'
 import { Arriving, Piece, ProblemPage } from '@/components/learner/states/States'
@@ -16,43 +16,12 @@ async function loadIndex(): Promise<PlayerIndexEntry[]> {
   }
 }
 
-export function LessonPlayerIndex() {
-  const [index, setIndex] = useState<PlayerIndexEntry[] | null>(null)
-  useEffect(() => {
-    loadIndex().then(setIndex)
-  }, [])
-  return (
-    <div className="mx-auto w-full max-w-xl px-4 py-6 font-sans text-[#14111F]">
-      <ReadLogGate />
-      <h1 className="text-2xl font-semibold">Maths lessons</h1>
-      {index === null ? (
-        <p className="mt-4">Loading…</p>
-      ) : index.length === 0 ? (
-        <p className="mt-4">No lessons are available yet.</p>
-      ) : (
-        <ul className="mt-4 space-y-2">
-          {index.map((e) => (
-            <li key={e.nodeId}>
-              <Link
-                to={`/learner/player/${e.nodeId}`}
-                className="flex min-h-[44px] flex-col rounded-xl border border-gray-200 bg-white px-4 py-3 active:bg-[#E7F9EE]"
-              >
-                <span className="text-xs text-[#038A43]">{e.nodeId}</span>
-                <span className="text-base font-semibold">{e.title}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  )
-}
-
 export function LessonPlayerPage() {
   const { nodeId } = useParams<{ nodeId: string }>()
   const [node, setNode] = useState<PlayerNode | null>(null)
   const [index, setIndex] = useState<PlayerIndexEntry[]>([])
-  const [error, setError] = useState(false)
+  const [error, setError] = useState<false | 'missing' | 'network'>(false)
+  const [attempt, setAttempt] = useState(0)
   const [loadMs, setLoadMs] = useState<number | null>(null)
 
   useEffect(() => {
@@ -70,13 +39,20 @@ export function LessonPlayerPage() {
         setLoadMs(Math.round(performance.now() - t0))
         setNode(j)
       })
-      .catch(() => live && setError(true))
+      .catch((e: unknown) => live && setError(e instanceof Error && e.message === 'missing' ? 'missing' : 'network'))
     loadIndex().then((i) => live && setIndex(i))
     return () => {
       live = false
     }
-  }, [nodeId])
+  }, [nodeId, attempt])
 
+  if (error === 'network') {
+    return (
+      <div className="mx-auto max-w-xl px-4 py-6 font-sans text-[#14111F]">
+        <ProblemPage kind="load" countdown={false} onRetry={() => setAttempt((n) => n + 1)} />
+      </div>
+    )
+  }
   if (error) {
     return (
       <div className="mx-auto max-w-xl px-4 py-6 font-sans text-[#14111F]">

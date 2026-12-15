@@ -1,6 +1,7 @@
 /* Parent side (shell, dashboard, settings, plans). Class names start with gp- so they cannot clash with Tailwind. */
 
-.gp-root {
+.gp-root,
+.gp-modal-wrap {
   --gp-green: #05BE55;
   --gp-deep: #038A43;
   --gp-mint: #E7F9EE;
@@ -12,6 +13,8 @@
   --gp-red: #A8232F;
   --gp-red-soft: #FDE8EA;
   --gp-overlap: 28px;
+}
+.gp-root {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -502,7 +505,7 @@
 .gp-danger { padding: 22px; color: var(--gp-red); background: #FFF6F7; border-radius: 22px; box-shadow: 0 14px 26px -16px rgba(168, 35, 47, 0.45); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 
 /* Modals: bottom sheet on phone, centred panel on laptop */
-.gp-modal-wrap { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; background: rgba(20, 17, 31, 0.6); }
+.gp-modal-wrap { font-family: var(--font-body, 'Lexend', system-ui, sans-serif); position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; background: rgba(20, 17, 31, 0.6); }
 @media (min-width: 640px) { .gp-modal-wrap { align-items: center; padding: 24px; } }
 .gp-modal { box-sizing: border-box; width: 100%; max-height: 92dvh; display: flex; flex-direction: column; overflow: hidden; background: #fff; color: var(--gp-ink); border-radius: 20px 20px 0 0; }
 @media (min-width: 640px) { .gp-modal { max-width: 480px; max-height: 88dvh; border-radius: 10px; } }
