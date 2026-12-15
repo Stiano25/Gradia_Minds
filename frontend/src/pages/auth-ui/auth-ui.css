@@ -216,7 +216,7 @@
 .gm-auth.ax-signup .ax-q>.ax-f .ax-in:focus{box-shadow:inset 0 0 0 2px var(--acc),0 8px 24px rgba(20,17,31,.07)}
 .gm-auth.ax-signup .ax-consent{gap:16px}
 .gm-auth.ax-signup .ax-steps .ax-btns{margin-top:28px;display:flex;flex-direction:column;gap:12px}
-.gm-auth.ax-signup .ax-textbtn{border:0;background:none;color:var(--sg-mut);font:400 14px Lexend,sans-serif;min-height:44px;cursor:pointer}
+.gm-auth .ax-textbtn{border:0;background:none;color:var(--sg-mut);font:400 14px Lexend,sans-serif;min-height:44px;cursor:pointer}
 @keyframes axq{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.gm-auth.ax-signup .ax-q{animation:none}.gm-auth.ax-signup .ax-line i{transition:none}}
 .gm-auth.ax-signup .ax-body{justify-content:flex-start;padding-top:12px}
