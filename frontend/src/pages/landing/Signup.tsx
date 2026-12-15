@@ -62,18 +62,17 @@ export const Signup = () => {
   const emailNote: { text: string; state: AxNoteState } | null = !email.trim()
     ? null
     : emailOk
-      ? { text: 'Looks right.', state: 'ok' }
-      : { text: 'Add the @ and the ending, like mary@example.com.', state: 'bad' }
-  const pwNote: { text: string; state: AxNoteState } = !password
-    ? { text: 'At least 6 characters.', state: 'rule' }
-    : password.length < 6
-      ? { text: `${6 - password.length} more to go.`, state: 'rule' }
-      : { text: 'Long enough.', state: 'ok' }
+      ? { text: 'Valid email', state: 'ok' }
+      : { text: 'Enter a valid email, like mary@example.com', state: 'bad' }
+  const pwNote: { text: string; state: AxNoteState } = {
+    text: 'At least 6 characters',
+    state: password.length >= 6 ? 'ok' : 'rule',
+  }
   const confirmNote: { text: string; state: AxNoteState } | null = !confirmPassword
     ? null
     : confirmPassword === password
-      ? { text: 'They match.', state: 'ok' }
-      : { text: 'Not the same yet.', state: 'bad' }
+      ? { text: 'Passwords match', state: 'ok' }
+      : { text: "Passwords don't match", state: 'bad' }
 
   const check = (i: number): string => {
     if (i === 0 && !name.trim()) return 'Please enter your full name.'

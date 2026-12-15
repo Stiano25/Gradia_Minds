@@ -103,14 +103,33 @@ export function AuthFrame({ title, lead, side, back, overlay, className, heading
 }
 
 export type AxNoteState = 'rule' | 'ok' | 'bad'
+export type AxNoteItem = { text: string; state?: AxNoteState }
 
-/** Handwritten helper under a field: the rule before typing, then live status as the user types. Green = fine, ink = still to fix. */
-export function AxNote({ text, state = 'rule' }: { text?: string; state?: AxNoteState }) {
-  if (!text) return null
+const NoteIcon = ({ state }: { state: AxNoteState }) => (
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {state === 'ok' ? (
+      <path d="M2.5 7.5l3 3 6-7" />
+    ) : state === 'bad' ? (
+      <path d="M3.5 3.5l7 7M10.5 3.5l-7 7" />
+    ) : (
+      <circle cx="7" cy="7" r="4.5" />
+    )}
+  </svg>
+)
+
+/** Plain rule text under a field. Each rule is stated as it is and marked live: green tick = met, ink circle = not yet, ink cross = wrong. */
+export function AxNote({ text, state = 'rule', items }: { text?: string; state?: AxNoteState; items?: AxNoteItem[] }) {
+  const rows = items ?? (text ? [{ text, state }] : [])
+  if (!rows.length) return null
   return (
-    <p className={`ax-hint ${state}`} role="status" aria-live="polite">
-      {text}
-    </p>
+    <ul className="ax-hint-list" role="status" aria-live="polite">
+      {rows.map((r) => (
+        <li key={r.text} className={`ax-hint ${r.state ?? 'rule'}`}>
+          <NoteIcon state={r.state ?? 'rule'} />
+          <span>{r.text}</span>
+        </li>
+      ))}
+    </ul>
   )
 }
 

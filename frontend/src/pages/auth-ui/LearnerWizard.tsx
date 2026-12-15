@@ -3,37 +3,26 @@ import { PinBoxes } from '../../components/auth/PinBoxes'
 import { Link } from 'react-router-dom'
 import { AVATARS, Avatar, DEFAULT_AVATAR_ID } from '@/components/avatars'
 import { api } from '@/lib/api'
-import { AuthFrame, AxError, AxField, AxNote, AxTick, type AxNoteState, type SideStep } from './AuthFrame'
+import { AuthFrame, AxError, AxField, AxNote, AxTick, type AxNoteItem, type AxNoteState, type SideStep } from './AuthFrame'
 
 type IdCheck = 'idle' | 'checking' | 'free' | 'taken' | 'unknown'
 const GID_RE = /^[a-z][a-z0-9]{2,19}$/
 
-/** Live helper for the Gradia ID: first the rule that is still missing, then whether the ID is free. */
-const gidNote = (id: string, check: IdCheck): { text: string; state: AxNoteState } => {
-  if (!id) return { text: '3 to 20 characters. Start with a letter, then letters or numbers.', state: 'rule' }
-  if (!/^[a-z]/.test(id)) return { text: 'Start with a letter.', state: 'bad' }
-  if (/[^a-z0-9]/.test(id)) return { text: 'Letters and numbers only, no dots or dashes.', state: 'bad' }
-  if (id.length > 20) return { text: '20 characters at most.', state: 'bad' }
-  if (id.length < 3) return { text: `${3 - id.length} more character${3 - id.length === 1 ? '' : 's'} to go.`, state: 'rule' }
-  if (check === 'taken') return { text: 'That one is taken. Try another.', state: 'bad' }
-  if (check === 'free') return { text: 'Free to use.', state: 'ok' }
-  if (check === 'unknown') return { text: 'Looks fine. We check again when you continue.', state: 'rule' }
-  return { text: 'Checking...', state: 'rule' }
+/** Live rules for the Gradia ID, stated plainly, plus whether it is available once the rules are met. */
+const gidNotes = (id: string, check: IdCheck): AxNoteItem[] => {
+  const st = (met: boolean): AxNoteState => (!id ? 'rule' : met ? 'ok' : 'bad')
+  const items: AxNoteItem[] = [
+    { text: '3 to 20 characters', state: !id ? 'rule' : id.length >= 3 && id.length <= 20 ? 'ok' : id.length > 20 ? 'bad' : 'rule' },
+    { text: 'Start with a letter', state: st(/^[a-z]/.test(id)) },
+    { text: 'Letters and numbers only', state: st(/^[a-z0-9]*$/.test(id)) },
+  ]
+  if (GID_RE.test(id)) {
+    if (check === 'free') items.push({ text: 'Available', state: 'ok' })
+    else if (check === 'taken') items.push({ text: 'Already taken', state: 'bad' })
+    else if (check === 'checking') items.push({ text: 'Checking availability', state: 'rule' })
+  }
+  return items
 }
-
-const pinCountNote = (v: string): { text: string; state: AxNoteState } =>
-  v.length === 0
-    ? { text: '4 digits, numbers only.', state: 'rule' }
-    : v.length < 4
-      ? { text: `${4 - v.length} more digit${4 - v.length === 1 ? '' : 's'}.`, state: 'rule' }
-      : { text: 'That is 4 digits.', state: 'ok' }
-
-const pinMatchNote = (a: string, b: string): { text: string; state: AxNoteState } =>
-  b.length < 4
-    ? { text: `${4 - b.length} more digit${4 - b.length === 1 ? '' : 's'}.`, state: 'rule' }
-    : a === b
-      ? { text: 'They match.', state: 'ok' }
-      : { text: 'Not the same as the first one.', state: 'bad' }
 
 type Step = 'pin' | 'name' | 'gid' | 'lpin' | 'grade' | 'confirm' | 'done'
 
@@ -285,11 +274,6 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           ) : (
             <PinBoxes key="a" id="ob-pin" label="Your 4-digit PIN" value={parentPin} onChange={(v) => { setParentPin(v); setError('') }} autoFocus />
           )}
-          {!error && (!pinSaved && confirming ? (
-            <AxNote {...pinMatchNote(parentPin, parentPin2)} />
-          ) : (
-            <AxNote {...pinCountNote(parentPin)} />
-          ))}
           <AxError message={error} />
           <div className="ax-btns">
             <button type="submit" className="ax-btn" disabled={busy}>
@@ -357,7 +341,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
             spellCheck={false}
             autoFocus
           />
-          {error ? <AxError message={error} /> : <AxNote {...gidNote(gid.trim().toLowerCase(), idCheck)} />}
+          {error ? <AxError message={error} /> : <AxNote items={gidNotes(gid.trim().toLowerCase(), idCheck)} />}
           <div className="ax-btns">
             <button type="submit" className="ax-btn" disabled={busy}>
               {busy ? 'Checking...' : gid.trim() ? 'Next' : 'Skip for now'}
@@ -375,7 +359,6 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       children: (
         <form onSubmit={submitLpin} className="ax-form" noValidate>
           <PinBoxes id="cl-pin" label="Learner's 4-digit PIN" value={lpin} onChange={(v) => { setLpin(v); setError('') }} autoFocus />
-          {!error && <AxNote {...pinCountNote(lpin)} />}
           <AxError message={error} />
           <div className="ax-btns">
             <button type="submit" className="ax-btn">

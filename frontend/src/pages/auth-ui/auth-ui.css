@@ -221,12 +221,13 @@
 @media (prefers-reduced-motion:reduce){.gm-auth.ax-signup .ax-q{animation:none}.gm-auth.ax-signup .ax-line i{transition:none}}
 .gm-auth.ax-signup .ax-body{justify-content:flex-start;padding-top:12px}
 
-/* live helper notes under fields: Lexend, same voice as the rest of the form */
-.gm-auth .ax-hint{margin:8px 2px 0;font:500 14px/1.4 Lexend,sans-serif;color:#34313f;text-align:left}
+/* live rule notes under fields: plain Lexend, tick = met */
+.gm-auth .ax-hint-list{list-style:none;margin:8px 2px 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.gm-auth .ax-hint{display:flex;align-items:flex-start;gap:8px;font:500 14px/1.4 Lexend,sans-serif;color:#34313f;text-align:left}
+.gm-auth .ax-hint svg{flex:none;margin-top:3px}
 .gm-auth .ax-hint.ok{color:#02753a}
 .gm-auth .ax-hint.bad{color:var(--ink)}
 .gm-auth.dark .ax-hint{color:rgba(255,255,255,.88)}
 .gm-auth.dark .ax-hint.bad{color:#fff}
 .gm-auth.dark .ax-hint.ok{color:var(--acc)}
-.gm-auth .pbx+.ax-hint{text-align:center}
-.gm-auth .ax-grp .ax-hint{margin-top:-4px}
+.gm-auth .ax-grp .ax-hint-list{margin-top:-4px}
