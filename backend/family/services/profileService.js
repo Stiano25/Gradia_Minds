@@ -522,19 +522,22 @@ export const deleteChildProfile = async (
     userAgent: reqContext.userAgent
   });
 
-  // 2. Explicitly purge learning records across all tables
-  const tablesWithUserId = [
-    'skill_attempts',
-    'skill_mastery',
-    'lesson_progress',
-    'learner_model',
-    'session_reviews',
-    'twin_consistency'
+  // 2. Explicitly purge learning records across all tables that hold the child's data.
+  // learner_profiles cascades from users. Tables not yet created in a database are skipped.
+  const isMissingTable = (e) => e && (e.code === '42P01' || e.code === 'PGRST205');
+  const purgeTargets = [
+    ['skill_attempts', 'user_id'],
+    ['skill_mastery', 'user_id'],
+    ['lesson_progress', 'user_id'],
+    ['learner_step_state', 'learner_id'],
+    ['question_bank_serves', 'learner_id'],
+    ['prerequisite_edge_jobs', 'user_id'],
+    ['prerequisite_remediation_events', 'user_id']
   ];
 
-  for (const table of tablesWithUserId) {
-    const { error } = await db.from(table).delete().eq('user_id', childId);
-    if (error) throw error;
+  for (const [table, column] of purgeTargets) {
+    const { error } = await db.from(table).delete().eq(column, childId);
+    if (error && !isMissingTable(error)) throw error;
   }
 
   // 3. Remove parent_child_links
