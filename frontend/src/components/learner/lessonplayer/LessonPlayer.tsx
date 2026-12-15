@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useAutoFit } from './useAutoFit'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, Play, Star, X } from 'lucide-react'
 import { RoundDoneStage } from '@/components/learner/celebrations/Celebrations'
@@ -24,6 +24,7 @@ import { composePrompt } from '@/pages/learner/player/parts'
 import type { Feedback, Fix } from '@/pages/learner/player/useLessonPlayer'
 import { isHelping, setHelping, startSession } from '@/pages/learner/player/readLog'
 import type { PlayerIndexEntry, PlayerNode, PlayerStep } from '@/pages/learner/player/types'
+import { peekResume } from '@/pages/learner/player/resumeStore'
 import { startAnswerQueue } from '@/pages/learner/player/answerQueue'
 import { startCheckinQueue } from '@/pages/learner/player/checkinQueue'
 import { LeaveSheet, PlayerStrip, useAnswerSaving, usePlayerStrip } from '@/components/learner/states/States'
@@ -324,6 +325,8 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
   const strip = usePlayerStrip()
   const savingAnswer = useAnswerSaving()
   const navigateOut = useNavigate()
+  // Started on another phone: the server knows, but the exact place is saved only on that phone.
+  const startedElsewhere = new URLSearchParams(useLocation().search).get('other') === '1' && !peekResume(node.nodeId)
   const rootRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!dockEl || typeof ResizeObserver === 'undefined') return
@@ -480,6 +483,11 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             <div className="tl-open">
               {routeLine}
               <h2 className="tl-open-h">In this lesson</h2>
+              {startedElsewhere && (
+                <p className="mb-3 text-sm font-semibold" role="note">
+                  You started this on another phone. Start this lesson.
+                </p>
+              )}
               <ol className="tl-path" aria-label="Steps">
                 {node.steps.map((st, i) => (
                   <li key={st.id} aria-label={`Step ${i + 1}: ${pp(st.label)}`}>

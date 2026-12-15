@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { Check, CloudCheck, Lock, WifiOff, X } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
 import { useAuthStore } from '@/store/useAuthStore'
-import { getQueueStatus, subscribeQueueStatus } from '@/pages/learner/player/answerQueue'
+import { getQueueStatus, subscribeQueueStatus, flush as flushAnswers } from '@/pages/learner/player/answerQueue'
+import { LoginPinPad, type LoginPinResult } from '@/components/auth/LoginPinPad'
 import './states.css'
 
 /*
@@ -315,6 +316,40 @@ export function usePlayerStrip(): StripKind | null {
   return net ?? (queue.failed ? 'saving' : null)
 }
 
+/** Asks for the PIN again when the server says the login has ended. Queued answers are kept, then sent. */
+export function SessionPinSheet() {
+  const user = useAuthStore((s) => s.user)
+  const queue = useSyncExternalStore(subscribeQueueStatus, getQueueStatus)
+  if (!queue.authExpired || !user) return null
+  return <SessionPinSheetBody />
+}
+
+function SessionPinSheetBody() {
+  const user = useAuthStore((s) => s.user)
+  const submit = async (pin: string): Promise<LoginPinResult> => {
+    const { loginWithGradiaId, enterProfile } = useAuthStore.getState()
+    const gradiaId = (user as { gradiaId?: string | null } | null)?.gradiaId
+    const res = gradiaId ? await loginWithGradiaId(gradiaId, pin) : await enterProfile(user?.id ?? '', pin)
+    if (res.success) return { success: true }
+    const r = res as { message?: string; locked?: boolean; cooldown?: boolean; retryAfterSeconds?: number }
+    if (r.cooldown || r.locked) return { success: false, retryAfterSeconds: r.retryAfterSeconds ?? 30, locked: r.locked }
+    return { success: false }
+  }
+  return (
+    <>
+      <div className="st-dim" aria-hidden="true" />
+      <div className="st-root st-sheet lg-root" role="dialog" aria-modal="true" aria-label="Type your PIN">
+        <span className="st-av">
+          <Avatar id={user?.avatar} name={user?.name} size={96} />
+        </span>
+        <h2>Type your PIN</h2>
+        <p>Your answers are waiting. Type your PIN and we'll send them.</p>
+        <LoginPinPad onSubmit={submit} onSuccess={() => void flushAnswers()} />
+      </div>
+    </>
+  )
+}
+
 /** True while an answer is being sent to the server. */
 export function useAnswerSaving(): boolean {
   return useSyncExternalStore(subscribeQueueStatus, getQueueStatus).sending
@@ -412,6 +447,7 @@ export function Segments({ done, total, className = '' }: { done: number; total:
 export function LeaveSheet({ done, total, onKeep, onLeave }: { done: number; total: number; onKeep: () => void; onLeave: () => void }) {
   const user = useAuthStore((s) => s.user)
   const keepRef = useRef<HTMLButtonElement>(null)
+  const offline = useNetworkStrip() === 'offline'
   useEffect(() => {
     keepRef.current?.focus()
     const onKey = (e: KeyboardEvent) => {
@@ -428,7 +464,7 @@ export function LeaveSheet({ done, total, onKeep, onLeave }: { done: number; tot
           <Avatar id={user?.avatar} name={user?.name} size={96} />
         </span>
         <h2>Leave this lesson?</h2>
-        <p>Your answers so far are saved.</p>
+        <p>{offline ? "Saved on this phone. We'll send them when you're online." : 'Your answers so far are saved.'}</p>
         {total > 0 ? <Segments done={done} total={total} /> : <div style={{ height: 14 }} />}
         <button ref={keepRef} type="button" className="st-gb" onClick={onKeep}>
           Keep going
@@ -445,8 +481,8 @@ export function LeaveSheet({ done, total, onKeep, onLeave }: { done: number; tot
 export function ResumeBlock({ stopped, done, total, onStartAgain }: { stopped: number | null; done: number; total: number; onStartAgain?: () => void }) {
   return (
     <div className="st-resume">
-      <b>{stopped ? `You stopped at Step ${stopped}` : 'You stopped part way through'}</b>
-      <small>Pick up where you left off?</small>
+      <b>{stopped ? `You stopped at Step ${stopped}` : 'You started this lesson'}</b>
+      <small>{stopped ? 'Pick up where you left off?' : 'Carry on from the start of the lesson?'}</small>
       {stopped ? (
         <>
           <div className="st-sg5" aria-hidden="true">

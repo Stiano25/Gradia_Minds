@@ -50,6 +50,7 @@ export const ParentSettings = () => {
 
   // Reset PIN State
   const [pinResetTarget, setPinResetTarget] = useState<FamilyProfile | null>(null)
+  const [confirmNewPin, setConfirmNewPin] = useState('')
   const [accountPassword, setAccountPassword] = useState('')
   const [newPin, setNewPin] = useState('')
   const [savingPin, setSavingPin] = useState(false)
@@ -128,6 +129,7 @@ export const ParentSettings = () => {
   const handleResetPin = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!pinResetTarget) return
+    if (newPin !== confirmNewPin) return
     setSavingPin(true)
     setStatusMessage(null)
 
@@ -141,6 +143,7 @@ export const ParentSettings = () => {
       setPinResetTarget(null)
       setAccountPassword('')
       setNewPin('')
+      setConfirmNewPin('')
       await loadFamilyData()
     } catch (err: any) {
       setStatusMessage({ type: 'error', text: err.message || 'Failed to reset PIN' })
@@ -529,6 +532,7 @@ export const ParentSettings = () => {
               setPinResetTarget(null)
               setAccountPassword('')
               setNewPin('')
+              setConfirmNewPin('')
             }}
           >
             <form onSubmit={handleResetPin} className="space-y-5">
@@ -550,6 +554,14 @@ export const ParentSettings = () => {
                 <PinBoxes id="reset-pin" label="New 4-digit PIN" value={newPin} onChange={setNewPin} />
               </div>
 
+              <div>
+                <label htmlFor="reset-pin-again" className="gp-label">Type the new PIN again</label>
+                <PinBoxes id="reset-pin-again" label="Type the new 4-digit PIN again" value={confirmNewPin} onChange={setConfirmNewPin} />
+                {confirmNewPin.length === 4 && newPin.length === 4 && newPin !== confirmNewPin && (
+                  <p role="alert" className="mt-2 text-[14px] font-semibold text-[#B42318]">The two PINs do not match. Try again.</p>
+                )}
+              </div>
+
               <div className="gp-modal-actions">
                 <button
                   type="button"
@@ -557,6 +569,7 @@ export const ParentSettings = () => {
                     setPinResetTarget(null)
                     setAccountPassword('')
                     setNewPin('')
+                    setConfirmNewPin('')
                   }}
                   className="gp-btn gp-btn-quiet"
                 >
@@ -564,7 +577,7 @@ export const ParentSettings = () => {
                 </button>
                 <button
                   type="submit"
-                  disabled={savingPin || newPin.length !== 4 || !accountPassword}
+                  disabled={savingPin || newPin.length !== 4 || newPin !== confirmNewPin || !accountPassword}
                   className="gp-btn gp-btn-ink"
                 >
                   {savingPin ? 'Resetting...' : 'Reset PIN'}

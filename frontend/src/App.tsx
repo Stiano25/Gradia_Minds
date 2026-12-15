@@ -18,6 +18,8 @@ import { NotFound } from '@/pages/NotFound'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { ToastContainer } from '@/components/ui/ToastContainer'
 import { Logo } from '@/components/brand/Logo'
+import { startAnswerQueue } from '@/pages/learner/player/answerQueue'
+import { SessionPinSheet } from '@/components/learner/states/States'
 import { ChunkErrorBoundary } from '@/components/ui/ChunkErrorBoundary'
 
 // Heavy admin/learner pages load only when navigated to
@@ -201,6 +203,13 @@ const SubscriptionRedirectHandler = () => {
   return null
 }
 
+/** Sends waiting lesson answers from anywhere in the app, and asks for the PIN when the login has ended. */
+function AnswerQueueRoot() {
+  const userId = useAuthStore((s) => s.user?.id)
+  useEffect(() => startAnswerQueue(), [userId])
+  return <SessionPinSheet />
+}
+
 function App() {
   const { initializeAuth } = useAuthStore()
 
@@ -211,6 +220,7 @@ function App() {
   return (
     <BrowserRouter>
       <SubscriptionRedirectHandler />
+      <AnswerQueueRoot />
       <ToastContainer />
       <Routes>
         <Route path="/" element={<HomeRoute />} />
