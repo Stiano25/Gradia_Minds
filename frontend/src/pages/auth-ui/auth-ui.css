@@ -1,5 +1,5 @@
 /* Login, sign-up and onboarding screens. Scoped under .gm-auth; shares the landing page's language
-   (Lexend / Baloo 2 / Caveat, ink #14111F, green main action, toon career icons). Every screen fits one viewport. */
+   (Lexend / Baloo 2 / Caveat, ink #14111F, green main action). Every screen fits one viewport. */
 .gm-auth{color-scheme:light;--ink:#14111F;--bg:#fff;--acc:#05BE55;--deep:#038A43;--btnsh:#039a43;--line:#cfd8d2;--field:#fff;--fline:#b4b1c4;--fn:#c9c9c9;--mut:rgba(20,17,31,.62);--errbg:#FDE8EA;--err:#A8232F;--panel:#14111F;--chip:#E7F9EE;--link:#038A43;--yel:#FFC81E}
 .gm-auth.dark{color-scheme:dark;--ink:#fff;--bg:#14111F;--line:rgba(255,255,255,.28);--field:#1d1930;--fline:rgba(255,255,255,.38);--fn:rgba(255,255,255,.3);--mut:rgba(255,255,255,.68);--errbg:rgba(255,110,120,.16);--err:#ffb7bd;--panel:#0C0A14;--chip:#1d2a2a;--link:#05BE55}
 .gm-auth,.gm-auth *{box-sizing:border-box}
@@ -23,18 +23,6 @@
 .gm-auth .ax-note{font:700 21px/1.1 Caveat,cursive;color:var(--deep);transform:rotate(-1.5deg);transform-origin:left}
 .gm-auth.dark .ax-note{color:var(--acc)}
 .gm-auth .ax-hint{font:400 13.5px/1.4 Lexend,sans-serif}
-
-/* toon icons (career faces from the landing page) */
-.gm-auth .ico svg{width:100%;height:auto;display:block;overflow:visible}
-.gm-auth .ico svg>ellipse:first-of-type{display:none}
-.gm-auth .ico .ic .focus{opacity:0}.gm-auth .ico .ic .mark{opacity:1}
-.gm-auth .ico.play .ic .mark{opacity:1;stroke-dasharray:1;stroke-dashoffset:1;animation:ax-draw 4s infinite}
-.gm-auth .ico.play .ic .focus{animation:ax-f 4s infinite}.gm-auth .ico.play .ic .aha{animation:ax-a 4s infinite}
-.gm-auth .ico.play .ic .bl{transform-box:fill-box;transform-origin:center;animation:ax-bl 4s infinite}
-@keyframes ax-draw{0%,28%{stroke-dashoffset:1;opacity:1}55%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes ax-f{0%,56%{opacity:1}60%,96%{opacity:0}100%{opacity:1}}@keyframes ax-a{0%,56%{opacity:0}60%,96%{opacity:1}100%{opacity:0}}
-@keyframes ax-bl{0%,14%,20%,100%{transform:scaleY(1)}17%{transform:scaleY(.1)}}
-.gm-auth .ax-cluster{display:none}
 
 /* fields: label sits inside the box, small */
 .gm-auth .ax-f{position:relative;display:block}
@@ -132,19 +120,10 @@
  .gm-auth .ax-in{height:52px;font-size:17px;padding-top:20px}
  .gm-auth .ax-btn{height:54px;border-radius:27px;font-size:17px}
 }
-@media (min-width:600px) and (min-height:760px){
- .gm-auth .ax-cluster{display:flex;justify-content:center;align-items:flex-end;margin:0 auto clamp(6px,2vh,28px)}
- .gm-auth .ax-cluster .ico{width:clamp(92px,13vw,128px);flex:none}
- .gm-auth .ax-cluster .ico:nth-child(1){transform:rotate(-7deg) translateY(6px);margin-right:-10px}
- .gm-auth .ax-cluster .ico:nth-child(2){transform:scale(1.14);z-index:1}
- .gm-auth .ax-cluster .ico:nth-child(3){transform:rotate(7deg) translateY(6px);margin-left:-10px}
- .gm-auth .ax-form{gap:16px}
-}
 @media (min-width:600px) and (max-width:899px) and (min-height:900px){
  .gm-auth .ax-body{width:min(520px,100%)}
  .gm-auth .ax-h{font-size:52px}
  .gm-auth .ax-lead{font-size:19px}
- .gm-auth .ax-cluster .ico{width:150px}
  .gm-auth .ax-in{height:56px;font-size:19px;padding-top:22px;border-radius:14px}
  .gm-auth .ax-f>label{font-size:13px;top:9px}
  .gm-auth .ax-in.txt{height:76px}.gm-auth .ax-in.big{height:88px}
@@ -152,13 +131,6 @@
  .gm-auth .ax-form{gap:16px}
  .gm-auth .ax-tick{font-size:15px}
  .gm-auth .lg-k{height:64px}.gm-auth .lg-pad{width:340px}
-}
-@media (max-width:599px) and (min-height:760px){
- .gm-auth .ax-cluster{display:flex;justify-content:center;align-items:flex-end;margin:0 auto 10px}
- .gm-auth .ax-cluster .ico{width:84px;flex:none}
- .gm-auth .ax-cluster .ico:nth-child(1){transform:rotate(-7deg) translateY(4px);margin-right:-8px}
- .gm-auth .ax-cluster .ico:nth-child(2){transform:scale(1.14);z-index:1}
- .gm-auth .ax-cluster .ico:nth-child(3){transform:rotate(7deg) translateY(4px);margin-left:-8px}
 }
 @media (min-width:900px){
  .gm-auth{grid-template-columns:minmax(380px,5fr) minmax(480px,6fr)}
@@ -180,24 +152,15 @@
  .gm-auth .ax-lead,.gm-auth .ax-note{text-align:left}
  .gm-auth .ax-note{transform-origin:left}
  .gm-auth .ax-side>div:last-child{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
- .gm-auth .ax-pile{display:flex;align-items:flex-end;justify-content:center;margin-top:12px;min-height:0}
- .gm-auth .ax-pile .ico{flex:none;width:clamp(90px,7.6vw,124px)}
- .gm-auth .ax-pile .ico:nth-child(1){transform:rotate(-8deg) translateY(10px);margin-right:-6px}
- .gm-auth .ax-pile .ico:nth-child(2){transform:rotate(4deg) translateY(-8px);margin-right:-4px;z-index:1}
- .gm-auth .ax-pile .ico:nth-child(3){transform:scale(1.18);z-index:2}
- .gm-auth .ax-pile .ico:nth-child(4){transform:rotate(-5deg) translateY(-6px);margin-left:-4px;z-index:1}
- .gm-auth .ax-pile .ico:nth-child(5){transform:rotate(8deg) translateY(10px);margin-left:-6px}
  .gm-auth .ax-pile-note{font:700 25px/1 Caveat,cursive;color:var(--acc);text-align:center;margin-top:8px;transform:rotate(-2deg)}
  .gm-auth .ax-main{padding:0 48px 18px}
  .gm-auth .ax-top .ax-logo{visibility:hidden;pointer-events:none}
- .gm-auth .ax-cluster{display:none!important}
  .gm-auth .ax-h{font-size:clamp(34px,3.1vw,46px)}
  .gm-auth .ax-body{width:min(460px,100%)}
 }
 @media (min-width:900px) and (max-height:760px){
  .gm-auth .ax-side .ax-sh{font-size:34px;margin-top:12px}
  .gm-auth .ax-side .ax-st{font-size:15px;margin-top:8px}
- .gm-auth .ax-pile .ico{width:76px}
  .gm-auth .ax-pile-note{display:none}
 }
 @media (max-height:700px){
@@ -207,6 +170,32 @@
  .gm-auth .ax-btn{height:46px}
 }
 @media (prefers-reduced-motion:reduce){
- .gm-auth .ico.play .ic *{animation:none!important}.gm-auth .ico.play .ic .mark{stroke-dashoffset:0}
  .gm-auth .ax-btn,.gm-auth .ax-grade,.gm-auth .ax-dots i{transition:none}
+}
+
+/* sign-up: clear hierarchy (title, lead, grouped fields, consent, one green button) */
+.gm-auth.ax-signup{--sg-mut:#5b5f6b;--sg-line:#d6d9e0;--sg-ph:#9a9eab}
+.gm-auth.ax-signup.dark{--sg-mut:var(--mut);--sg-line:var(--fn);--sg-ph:rgba(255,255,255,.4)}
+.gm-auth.ax-signup .ax-h{font:700 28px/1.2 Lexend,sans-serif;letter-spacing:-.02em;color:var(--ink);justify-content:center;text-align:center}
+.gm-auth.ax-signup .ax-lead{font:400 16px/1.5 Lexend,sans-serif;color:var(--sg-mut);margin-top:8px;text-align:center}
+.gm-auth.ax-signup .ax-form{gap:24px;margin-top:24px}
+.gm-auth.ax-signup .ax-grp{display:flex;flex-direction:column;gap:12px}
+.gm-auth.ax-signup .ax-f>label{font:500 12px/1 Lexend,sans-serif;color:var(--sg-mut)}
+.gm-auth.ax-signup .ax-in{height:48px;border:1px solid var(--sg-line);border-radius:12px;padding:18px 16px 0;font:400 16px Lexend,sans-serif;color:var(--ink)}
+.gm-auth.ax-signup .ax-in::placeholder{color:var(--sg-ph);opacity:1}
+.gm-auth.ax-signup .ax-in:focus,.gm-auth.ax-signup .ax-in:focus-visible{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.gm-auth.ax-signup .ax-in.pw{padding-right:72px}
+.gm-auth.ax-signup .ax-show{font:500 13px Lexend,sans-serif;color:var(--sg-mut)}
+.gm-auth.ax-signup .ax-consent{display:flex;flex-direction:column;gap:10px}
+.gm-auth.ax-signup .ax-tick{font:400 13px/1.45 Lexend,sans-serif;color:var(--sg-mut)}
+.gm-auth.ax-signup .ax-tick+.ax-tick{margin-top:0}
+.gm-auth.ax-signup .ax-tick input{width:18px;height:18px}
+.gm-auth.ax-signup .ax-tick .bx{width:18px;height:18px}
+.gm-auth.ax-signup .ax-tick .bx svg{width:12px;height:12px}
+.gm-auth.ax-signup .ax-tick a{color:var(--ink);font-weight:400;text-decoration:underline}
+.gm-auth.ax-signup .ax-btns{margin-top:0}
+.gm-auth.ax-signup .ax-btn{height:52px;border-radius:26px;font:600 16px Lexend,sans-serif;box-shadow:0 2px 0 var(--btnsh)}
+.gm-auth.ax-signup .ax-btn:active:not(:disabled){box-shadow:none;transform:translateY(2px)}
+@media (min-width:900px){
+ .gm-auth.ax-signup .ax-h,.gm-auth.ax-signup .ax-lead{text-align:left;justify-content:flex-start}
 }

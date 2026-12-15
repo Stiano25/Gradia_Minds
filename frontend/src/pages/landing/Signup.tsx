@@ -63,8 +63,8 @@ export const Signup = () => {
   return (
     <AuthFrame
       title="Create your account"
+      className="ax-signup"
       lead="You can add your learners straight after."
-      cluster={[13, 3, 5]}
       back={{ label: 'Log in', to: '/login' }}
       side={{
         head: 'Set up Gradia for',
@@ -75,10 +75,10 @@ export const Signup = () => {
           { label: 'Set your PIN', state: 'next' },
           { label: 'Add your first learner', state: 'next' },
         ],
-        pile: [],
       }}
     >
       <form onSubmit={handleSubmit} className="ax-form">
+        <div className="ax-grp">
         <AxField
           id="name"
           label="Full name"
@@ -108,6 +108,8 @@ export const Signup = () => {
           autoComplete="tel"
           required
         />
+        </div>
+        <div className="ax-grp">
         <AxPassword
           id="password"
           label="Password"
@@ -129,6 +131,8 @@ export const Signup = () => {
           autoComplete="new-password"
           required
         />
+        </div>
+        <div className="ax-consent">
         <AxTick checked={isAdult} onChange={setIsAdult}>
           I am 18 or older, and I am the parent or guardian of the learners.
         </AxTick>
@@ -139,6 +143,7 @@ export const Signup = () => {
           </Link>
           .
         </AxTick>
+        </div>
         <AxError message={error} />
         <div className="ax-btns">
           <button type="submit" className="ax-btn" disabled={loading || done}>

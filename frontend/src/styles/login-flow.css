@@ -142,7 +142,7 @@
 .lg-pc small { font: 400 13px 'Lexend', sans-serif; color: var(--lg-mut); }
 .lg-pc .nm { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lg-pc .lock { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%; background: var(--lg-ink); color: #fff; display: flex; align-items: center; justify-content: center; }
-.lg-avsq { border-radius: 50%; overflow: hidden; display: block; line-height: 0; }
+.lg-init { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--lg-ink); background: transparent; color: var(--lg-ink); display: flex; align-items: center; justify-content: center; font: 600 24px/1 'Lexend', sans-serif; }
 .lg-gid { font: 400 12px 'Lexend', sans-serif; color: var(--lg-mut); }
 
 /* sheets and warnings */
@@ -185,8 +185,6 @@
     width: 208px; padding: 28px 12px 22px; gap: 14px; border-radius: 28px; font-size: 22px; background: #fff;
     transition: transform .25s cubic-bezier(.3,1.5,.45,1), border-color .2s, box-shadow .2s;
   }
-  .lg-pick .lg-pc .lg-avsq { width: 112px !important; height: 112px !important; }
-  .lg-pick .lg-pc .lg-avsq > * { width: 112px !important; height: 112px !important; }
   .lg-pick .lg-pc:hover { transform: translateY(-4px); border-color: var(--lg-g); box-shadow: 0 6px 0 var(--lg-dg), 0 14px 24px #0000001a; }
   .lg-pick .lg-pc:focus-visible { outline: 3px solid var(--lg-ink); outline-offset: 3px; }
   .lg-pick .lg-pc.add:hover { box-shadow: none; transform: none; border-color: var(--lg-g); background: var(--lg-mint); }

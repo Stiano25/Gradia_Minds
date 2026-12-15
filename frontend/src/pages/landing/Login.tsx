@@ -12,7 +12,6 @@ export const Login = () => {
     <AuthFrame
       title="Log in"
       lead="Learners log in with a Gradia ID and PIN. Parents log in with an email."
-      cluster={[0, 3, 2]}
       back={{ label: 'Back to home', to: '/' }}
       side={{
         head: 'Back to your',
