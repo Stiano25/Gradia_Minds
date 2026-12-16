@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Brain, Star, Users } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useRewardsStore } from '@/store/useRewardsStore'
+import { api as apiClient } from '@/lib/api'
 import { prefetchEngine } from '@/lib/learnerEngineCache'
 import { isGrade1to3, isGrade7to9, parseGradeNumber } from '@/lib/complexityBands'
 import { LearnerFrameContext, prefersReducedMotion, type LearnerFrameApi } from '@/components/learner/home/FrameContext'
@@ -141,6 +142,20 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (!loaded) void load()
   }, [loaded, load])
+
+  useEffect(() => {
+    let active = true
+    apiClient.payments.getSubscription()
+      .then((res) => {
+        if (active && res.access && !res.access.allowed) {
+          navigate('/subscription-required', { replace: true })
+        }
+      })
+      .catch(() => {
+        // Ignore transient network errors here; gated /learner/* requests handle 402.
+      })
+    return () => { active = false }
+  }, [navigate, pathname, user?.id])
 
   // Grades 1-3: start the engine reads in parallel right away.
   useEffect(() => {

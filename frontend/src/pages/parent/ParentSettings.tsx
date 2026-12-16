@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
   KeyRound,
+  Lock,
   Trash2,
   Plus,
   Pencil,
@@ -18,7 +19,7 @@ import {
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
 import type { FamilyProfile } from '@/types'
-import type { PaymentRecord, SubscriptionStatus } from '@/lib/api'
+import type { FamilyAccessSummary, PaymentRecord, SubscriptionStatus } from '@/lib/api'
 import { PinBoxes } from '@/components/auth/PinBoxes'
 import { AvatarPicker } from '@/components/auth/AvatarPicker'
 import { BandTitle } from '@/components/parent/BandSlots'
@@ -35,6 +36,7 @@ export const ParentSettings = () => {
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
   const [paymentHistory, setPaymentHistory] = useState<PaymentRecord[]>([])
   const [subscription, setSubscription] = useState<SubscriptionStatus | null>(null)
+  const [access, setAccess] = useState<FamilyAccessSummary | null>(null)
   const [billingLoading, setBillingLoading] = useState(true)
   const [billingError, setBillingError] = useState('')
 
@@ -93,6 +95,7 @@ export const ParentSettings = () => {
       ])
       setPaymentHistory(history)
       setSubscription(current.subscription)
+      setAccess(current.access ?? null)
     } catch (err) {
       setBillingError(err instanceof Error ? err.message : 'Failed to load payment information')
     } finally {
@@ -319,10 +322,23 @@ export const ParentSettings = () => {
                   ))}
 
                   {children.length < 6 && (
-                    <button type="button" onClick={() => navigate('/profiles')} className="gp-addtile">
-                      <span className="gp-addtile-plus"><Plus className="h-6 w-6" aria-hidden /></span>
-                      <span className="gp-h text-lg">{children.length === 0 ? 'Add your first child' : 'Add child'}</span>
-                    </button>
+                    access?.canAddChild && !access.canAddChild.allowed && access.canAddChild.code !== 'MAX_CHILDREN_REACHED' ? (
+                      <div className="gp-addtile !cursor-default flex-col items-start gap-2 text-left">
+                        <div className="flex items-center gap-3">
+                          <span className="gp-addtile-plus"><Lock className="h-5 w-5" aria-hidden /></span>
+                          <span className="gp-h text-lg">Adding children locked</span>
+                        </div>
+                        <p className="text-[14px] text-[#4A465C]">{access.canAddChild.message}</p>
+                        <button type="button" onClick={() => navigate('/parent/plans')} className="gp-btn gp-btn-ink mt-1">
+                          {access.canAddChild.code === 'CHILD_SLOT_LIMIT_REACHED' ? 'Upgrade or add child slot' : 'Resubscribe to add child'}
+                        </button>
+                      </div>
+                    ) : (
+                      <button type="button" onClick={() => navigate('/profiles')} className="gp-addtile">
+                        <span className="gp-addtile-plus"><Plus className="h-6 w-6" aria-hidden /></span>
+                        <span className="gp-h text-lg">{children.length === 0 ? 'Add your first child' : 'Add child'}</span>
+                      </button>
+                    )
                   )}
                 </div>
               )}
@@ -363,9 +379,15 @@ export const ParentSettings = () => {
                         {subscription.plan?.name || (subscription.is_trial ? 'Free trial' : 'Family plan')}
                       </p>
                       <p className="mt-1 text-[15px] text-white/80">
-                        <span className="capitalize">{subscription.status}</span>
-                        {' · '}{subscription.status === 'active' ? 'expires' : 'ended'}{' '}
-                        {new Date(subscription.ends_at).toLocaleDateString('en-KE')}
+                        {access?.inGracePeriod && access.graceEndsAt ? (
+                          <>Grace period · ends {new Date(access.graceEndsAt).toLocaleTimeString('en-KE', { timeStyle: 'short' })}</>
+                        ) : (
+                          <>
+                            <span className="capitalize">{subscription.status}</span>
+                            {' · '}{subscription.status === 'active' ? 'expires' : 'ended'}{' '}
+                            {new Date(subscription.ends_at).toLocaleDateString('en-KE')}
+                          </>
+                        )}
                       </p>
                     </>
                   ) : (
@@ -373,7 +395,7 @@ export const ParentSettings = () => {
                   )}
                 </div>
                 <button type="button" onClick={() => navigate('/parent/plans')} className="gp-btn gp-btn-yellow">
-                  {subscription?.status === 'active' ? 'Manage plan' : 'Choose a plan'}
+                  {subscription?.status === 'active' ? 'Manage plan' : subscription ? 'Resubscribe' : 'Choose a plan'}
                 </button>
               </div>
 

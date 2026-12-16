@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { api } from '@/lib/api'
 import { GreenStage } from '@/components/learner/progress/GreenStage'
 import { LessonPlayer } from '@/components/learner/lessonplayer/LessonPlayer'
 import { ReadLogGate } from '@/components/learner/lessonplayer/ReadLogPanel'
@@ -20,13 +21,39 @@ async function loadIndex(): Promise<PlayerIndexEntry[]> {
 
 export function LessonPlayerPage() {
   const { nodeId } = useParams<{ nodeId: string }>()
+  const navigate = useNavigate()
   const [node, setNode] = useState<PlayerNode | null>(null)
   const [index, setIndex] = useState<PlayerIndexEntry[]>([])
+  const [accessChecked, setAccessChecked] = useState(false)
   const [error, setError] = useState<false | 'missing' | 'network'>(false)
   const [attempt, setAttempt] = useState(0)
   const [loadMs, setLoadMs] = useState<number | null>(null)
 
   useEffect(() => {
+    let live = true
+    setAccessChecked(false)
+    api.payments.getSubscription()
+      .then((res) => {
+        if (!live) return
+        if (res.access && !res.access.allowed) {
+          navigate('/subscription-required', { replace: true })
+          return
+        }
+        setAccessChecked(true)
+      })
+      .catch((err: { status?: number }) => {
+        if (!live) return
+        if (err?.status === 402) {
+          navigate('/subscription-required', { replace: true })
+          return
+        }
+        setAccessChecked(true)
+      })
+    return () => { live = false }
+  }, [navigate, nodeId])
+
+  useEffect(() => {
+    if (!accessChecked) return
     let live = true
     const t0 = performance.now()
     setNode(null)
@@ -46,7 +73,7 @@ export function LessonPlayerPage() {
     return () => {
       live = false
     }
-  }, [nodeId, attempt])
+  }, [accessChecked, nodeId, attempt])
 
   if (error === 'network') {
     return (
