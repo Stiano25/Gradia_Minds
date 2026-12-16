@@ -1409,7 +1409,7 @@ SECTIONS.push({no:10,id:'empty',short:'Empty',title:'Empty and all done',pick:'B
 
 
 /* 11 Locked and unlocked */
-const WK2=[["Locked","Quick round","Opens after 1 lesson (0/1 bar). B: tap shows \"Finish Rounding whole numbers to open this\"",""],["Just unlocked","Quick round is open!","5 quick questions to keep it fresh. Toast: \"Quick round is open!\"","Try it"],["Plan needed","This needs a plan","Ask a parent to pick a plan to keep learning.","Ask a parent"]];
+const WK2=[["Locked","Quick round","Opens after 1 lesson (0/1 bar). B: tap shows \"Finish Rounding whole numbers to open this\"",""],["Just unlocked","Quick round is open!","5 quick questions to keep it fresh. Toast: \"Quick round is open!\"","Try it"],["Plan needed","This needs a plan","Ask your parent to pick a plan to keep learning.","Ask your parent"]];
 const lkRow=(cls,o)=>`<div class="lr lrA ${cls}"><div class="lr-in"><div class="row"><i class="ri ${o.k||''}">${o.ico}</i><div class="rtx"><div class="t1"><b>${o.t}</b><small>${o.s}</small>${o.bar?`<div class="mb"><i></i><em>0/1</em></div>`:''}</div>${o.t2?`<div class="t2"><b>${o.t2}</b><small>${o.s2}</small></div>`:''}</div></div></div><span class="lkb">${I.lockg}</span></div>`;
 const tapSp=()=>{const P=[[-90,-60,9,'#FFC81E'],[-40,-96,12,'#14111F'],[30,-90,9,'#05BE55'],[86,-56,12,'#FFC81E'],[-120,-10,8,'#05BE55'],[120,0,9,'#14111F'],[0,-120,8,'#FFC81E']];
  return `<span class="sp">${P.map(([x,y,s,c],i)=>`<i style="--x:${x}px;--y:${y}px;--s:${s}px;--c:${c};--d:${1.25+i*.03}s"></i>`).join('')}</span>`};

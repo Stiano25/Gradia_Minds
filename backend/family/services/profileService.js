@@ -253,7 +253,7 @@ export const enterProfile = async (
         success: false,
         subscriptionRequired: true,
         code: 'SUBSCRIPTION_REQUIRED',
-        message: 'Your family plan has ended. Ask a parent to renew.'
+        message: 'Your family plan has ended. Ask your parent to renew.'
       };
     }
   }
@@ -317,7 +317,7 @@ export const loginWithGradiaId = async (
         success: false,
         subscriptionRequired: true,
         code: 'SUBSCRIPTION_REQUIRED',
-        message: 'Your family plan has ended. Ask a parent to renew.'
+        message: 'Your family plan has ended. Ask your parent to renew.'
       };
     }
   }

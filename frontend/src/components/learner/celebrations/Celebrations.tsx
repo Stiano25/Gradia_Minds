@@ -403,9 +403,9 @@ export function PlanCard({ icon, title, sub, onAsk }: PlanCardProps) {
       <LockedRow icon={icon} title={title} sub={sub} />
       <div className="cel-lkn">
         <h2>This needs a plan</h2>
-        <p>Ask a parent to pick a plan to keep learning.</p>
+        <p>Ask your parent to pick a plan to keep learning.</p>
         <button type="button" className="cel-gb" onClick={onAsk}>
-          Ask a parent
+          Ask your parent
         </button>
       </div>
     </>

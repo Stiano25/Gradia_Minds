@@ -35,7 +35,7 @@ export const SubscriptionRequired = () => {
 
   return (
     <GreenStage>
-      <h1>Ask a parent to renew</h1>
+      <h1>Ask your parent to renew</h1>
       <p>Your family plan has ended. A parent can sign in to choose a plan.</p>
       {subscription && (
         <div className="ls-stage-plan">
