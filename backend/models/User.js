@@ -222,6 +222,7 @@ export class User {
       profileFailedPins: data.profile_failed_pins ?? data.profileFailedPins ?? 0,
       profileLockedUntil: data.profile_locked_until || data.profileLockedUntil || null,
       isPilot: data.is_pilot ?? data.isPilot ?? false,
+      pilotUntil: data.pilot_until || data.pilotUntil || null,
       hasUsedTrial: data.has_used_trial ?? data.hasUsedTrial ?? false,
       hasPin: Boolean(data.pin_hash || data.pinHash),
       createdAt: data.created_at || data.createdAt,

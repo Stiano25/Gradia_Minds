@@ -476,7 +476,11 @@ export const updatePilotAccess = async (req, res) => {
       .maybeSingle();
     if (error) throw error;
     if (!data) return res.status(404).json({ error: 'Parent account not found' });
-    return res.json(data);
+    return res.json({
+      ...data,
+      isPilot: data.is_pilot,
+      pilotUntil: data.pilot_until
+    });
   } catch (error) {
     return sendError(res, error, 'Unable to update pilot access');
   }

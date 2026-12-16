@@ -177,7 +177,12 @@ export const evaluateChildCreationAccess = (access, currentChildCount) => {
   };
 };
 
-export const subscriptionGate = async (req, res, next) => {
+export const subscriptionGate = async (
+  req,
+  res,
+  next,
+  { hasFamilyAccessFn = hasFamilyAccess } = {}
+) => {
   if (!isSubscriptionGateEnabled()) return next();
 
   const parentId = req.user?.role === 'parent' ? req.user.id : req.user?.parentId;
@@ -189,7 +194,7 @@ export const subscriptionGate = async (req, res, next) => {
   }
 
   try {
-    if (await hasFamilyAccess(parentId)) return next();
+    if (await hasFamilyAccessFn(parentId)) return next();
     return res.status(402).json({
       error: 'An active family subscription is required',
       code: 'SUBSCRIPTION_REQUIRED'

@@ -523,6 +523,14 @@ class ApiClient {
     getUsers: () => this.request<User[]>('/admin/users'),
     getUser: (id: string) => this.request<User>(`/admin/users/${id}`),
     getActiveLearners: () => this.request<User[]>('/admin/users/active-learners'),
+    updateUserPilot: (id: string, data: { is_pilot?: boolean; pilot_until?: string | null }) =>
+      this.request<{ id: string; name: string; email: string; is_pilot: boolean; pilot_until: string | null; isPilot: boolean; pilotUntil: string | null }>(
+        `/admin/users/${encodeURIComponent(id)}/pilot`,
+        {
+          method: 'PATCH',
+          body: JSON.stringify(data),
+        }
+      ),
 
     generateLearnerReports: (userIds: string[]) =>
       this.request<unknown>('/admin/reports/learners', {

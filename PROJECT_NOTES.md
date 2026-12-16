@@ -104,3 +104,9 @@ Open product decisions:
 - After `we_did_it`, the report compares eligible attempts after the tap with the saved baseline; retry, guided, and twist attempts are excluded. This is a practice comparison, not proof that the parent action caused a change.
 - Apply `backend/database/migration_parent_weekly_actions.sql` manually after `migration_parent_child_links.sql`. The report also reads existing `skill_attempts`, `skill_mastery`, and `learner_step_state` data; ensure their migrations, including attempt-evidence and twin-consistency columns, are applied.
 - Not verified against live Supabase data. English labels and common Kiswahili family/topic labels are provided locally; unrecognized stored skill names may still appear in English.
+
+## Subscription administration and reminders (16 Dec 2026)
+- Admin Users shows parent access as pilot, active, trial, grace, expired, or no plan; admins can grant/remove pilot access with `PATCH /api/admin/users/:id/pilot`.
+- Learner access, child creation, per-child plan slots, and Gradia ID login are covered by subscription enforcement tests. Set `SUBSCRIPTION_GATE_ENABLED=true` in the backend environment to enforce access.
+- Apply `backend/database/migration_subscription_reminders.sql` manually after `migration_payments.sql`. WhatsApp reminders are opt-in by default and have delivery tracking fields; no reminder sender or scheduled expiry job is configured yet. `expire_elapsed_subscriptions()` must be invoked by a trusted scheduler/service role.
+- Migration has not been applied or verified against live Supabase.

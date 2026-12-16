@@ -100,6 +100,7 @@ test('Middleware: account token cannot reach learner or parent routes without pr
 });
 
 test('Profile Service: PIN verification and growing cooldown security', async () => {
+  const previousSubscriptionGate = process.env.SUBSCRIPTION_GATE_ENABLED;
   const parentId = 'parent-lockout-test';
   const childId = 'child-lockout-test';
   const correctPin = '1234';
@@ -133,6 +134,7 @@ test('Profile Service: PIN verification and growing cooldown security', async ()
     return User.mapToModel(mockUser, { includePinHash: true });
   };
 
+  process.env.SUBSCRIPTION_GATE_ENABLED = 'true';
   try {
     // 1. First three wrong PINs are free
     const res1 = await enterProfile(parentId, childId, '0000');
@@ -198,10 +200,13 @@ test('Profile Service: PIN verification and growing cooldown security', async ()
   } finally {
     User.findById = originalFindById;
     User.updateById = originalUpdateById;
+    if (previousSubscriptionGate === undefined) delete process.env.SUBSCRIPTION_GATE_ENABLED;
+    else process.env.SUBSCRIPTION_GATE_ENABLED = previousSubscriptionGate;
   }
 });
 
 test('Profile Service: child creation enforces KDPA consent and pilot grade restriction', async () => {
+  const previousSubscriptionGate = process.env.SUBSCRIPTION_GATE_ENABLED;
   const parentId = 'parent-create-test';
 
   const originalCount = User.countChildrenByParentId;
@@ -233,6 +238,7 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
     }
   };
 
+  process.env.SUBSCRIPTION_GATE_ENABLED = 'true';
   try {
     // 1. Rejects if consent not granted
     await assert.rejects(
@@ -308,6 +314,8 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
     User.create = originalCreate;
     User.deleteById = originalDelete;
     User.findByGradiaId = originalFindByGradiaId;
+    if (previousSubscriptionGate === undefined) delete process.env.SUBSCRIPTION_GATE_ENABLED;
+    else process.env.SUBSCRIPTION_GATE_ENABLED = previousSubscriptionGate;
   }
 });
 
@@ -415,6 +423,7 @@ test('Gradia ID: growing cooldown math', () => {
 });
 
 test('Gradia ID: lookup returns only the first name; login success, failure and cooldown', async () => {
+  const previousSubscriptionGate = process.env.SUBSCRIPTION_GATE_ENABLED;
   const pinHash = await bcrypt.hash('4321', 10);
   let row = {
     id: 'kid-1',
@@ -436,6 +445,7 @@ test('Gradia ID: lookup returns only the first name; login success, failure and 
     return User.mapToModel(row);
   };
 
+  process.env.SUBSCRIPTION_GATE_ENABLED = 'true';
   try {
     // Lookup: first name only, nothing else
     const found = await lookupGradiaId('Amani7');
@@ -510,5 +520,7 @@ test('Gradia ID: lookup returns only the first name; login success, failure and 
   } finally {
     User.findByGradiaId = originalFind;
     User.updateById = originalUpdate;
+    if (previousSubscriptionGate === undefined) delete process.env.SUBSCRIPTION_GATE_ENABLED;
+    else process.env.SUBSCRIPTION_GATE_ENABLED = previousSubscriptionGate;
   }
 });
