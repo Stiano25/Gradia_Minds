@@ -171,7 +171,6 @@ interface S {
   prereqId: string | null
   practice: WeDoItem[] | null
   practiceIdx: number
-  auto: boolean
   fix: Fix | null
   /** Same walkthrough for the Together and Practise typed questions. */
   weFix: Fix | null
@@ -211,7 +210,7 @@ function nodeSig(node: PlayerNode): string {
   return [
     node.nodeId,
     node.steps.map((x) => x.id).join(','),
-    node.iDoScreens?.length ?? node.iDo.lines.length,
+    node.iDoScreens?.length ?? 0,
     node.weDo.length,
     BANDS.map((b) => (node.bands[b] ?? []).map((q) => q.id).join(',')).join('/'),
     node.youDoCheck.prompt,
@@ -285,7 +284,7 @@ function readResume(node: PlayerNode): Partial<S> | null {
     if (x.confirmVia !== 'check' && x.confirmVia !== 'weDo') return null
     const cur = x.cursors as Record<string, unknown> | null
     if (!cur || !nat(cur.easy) || !nat(cur.standard) || !nat(cur.exam)) return null
-    const iDoTotal = node.iDoScreens?.length ?? node.iDo.lines.length + (node.iDo.mistake ? 1 : 0)
+    const iDoTotal = node.iDoScreens?.length ?? 0
     if (x.iDoShown > iDoTotal || x.weIdx >= Math.max(1, node.weDo.length)) return null
 
     const fb = x.feedback as Feedback | null
@@ -367,7 +366,6 @@ function readResume(node: PlayerNode): Partial<S> | null {
       practiceIdx: x.practiceIdx,
       fix: x.fix as Fix | null,
       weFix: x.weFix as Fix | null,
-      auto: false,
       extraNodes: {},
       tappedLine: strOrNull(x.tappedLine) ? (x.tappedLine as string) : null,
       confidenceAsked: typeof x.confidenceAsked === 'boolean' ? x.confidenceAsked : false,
@@ -379,9 +377,6 @@ function readResume(node: PlayerNode): Partial<S> | null {
     return null
   }
 }
-
-const reducedMotion = () =>
-  typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 const randomCursors = (n: PlayerNode): Cursors => {
   const off = (b: Band) => {
@@ -420,7 +415,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       prereqId: null,
       practice: null,
       practiceIdx: 0,
-      auto: false,
       fix: null,
       weFix: null,
       extraNodes: {},
@@ -637,7 +631,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.round?.plan, s.extraNodes, s.phase])
 
-  const iDoTotal = node.iDoScreens?.length ?? node.iDo.lines.length + (node.iDo.mistake ? 1 : 0)
+  const iDoTotal = node.iDoScreens?.length ?? 0
   const set = (p: Partial<S>) => setS((prev) => ({ ...prev, ...p }))
 
   const [sessionId] = useState(() => makeUuid())
@@ -1097,33 +1091,24 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     return { ...base, ...clean, round: served.round, cursors: served.cursors }
   }
 
-  const begin = () => setS((p) => ({ ...p, phase: 'iDo', iDoShown: 1, auto: node.iDoScreens ? false : !reducedMotion() }))
+  const begin = () => setS((p) => ({ ...p, phase: 'iDo', iDoShown: 1 }))
   const skipToRounds = () => setS(newRound(s, s.lastBand))
   const continueFromConfirm = () => setS(newRound(s, s.lastBand))
   const startRound = () => setS(newRound(s, s.lastBand))
-  const advanceIDo = (from: number) => {
-    if (node.iDoScreens) return from + 1
-    const lines = node.iDo.lines
-    let n = from + 1
-    if (lines[from]?.kind === 'work') {
-      while (n < lines.length && lines[n].kind === 'work') n++
-    }
-    return n
-  }
+  const advanceIDo = (from: number) => from + 1
   const nextIDo = () => {
     if (s.iDoShown < iDoTotal) set({ iDoShown: advanceIDo(s.iDoShown) })
-    else set({ phase: 'hardestLine', auto: false, input: '', unitPick: null, feedback: null, locked: false, activeStep: null })
+    else set({ phase: 'hardestLine', input: '', unitPick: null, feedback: null, locked: false, activeStep: null })
   }
   const prevIDo = () => set({ iDoShown: Math.max(1, s.iDoShown - 1) })
   /** Dev-only review: jump straight to I do screen n (1-based). Never wired to learner controls. */
-  const jumpIDo = (n: number) => set({ iDoShown: Math.min(Math.max(1, n), iDoTotal), auto: false })
-  const showAllIDo = () => set({ iDoShown: iDoTotal, auto: false })
-  const replayIDo = () => set({ iDoShown: 1, auto: node.iDoScreens ? false : !reducedMotion() })
+  const jumpIDo = (n: number) => set({ iDoShown: Math.min(Math.max(1, n), iDoTotal) })
+  const replayIDo = () => set({ iDoShown: 1 })
 
   // ---- Check-in answers ----
   const tapHardestLine = (stepId: string | null) => {
     // stepId is a node.steps id, or null for "All clear".
-    set({ tappedLine: stepId ?? 'all_clear', phase: 'youDo', auto: false, input: '', unitPick: null, confirmUnit: null, feedback: null, locked: false, activeStep: null })
+    set({ tappedLine: stepId ?? 'all_clear', phase: 'youDo', input: '', unitPick: null, confirmUnit: null, feedback: null, locked: false, activeStep: null })
   }
   const finishYouDo = (pending: PendingYouDo, confidenceStars: number | null) => {
     recordTyped({
@@ -1160,19 +1145,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     set({ roundCheckinAsked: true })
     void recordRoundCheckin({ session_id: sessionId, lesson_node_id: node.nodeId, round_number: s.roundCount, rating })
   }
-
-  useEffect(() => {
-    if (s.phase !== 'iDo' || !s.auto || s.iDoShown >= iDoTotal) return
-    const lines = node.iDo.lines
-    const group = lines.slice(0, s.iDoShown).slice(-1)[0]
-    const text = group ? group.text : (node.iDo.mistake?.wrong ?? '')
-    const t = setTimeout(
-      () => setS((p) => (p.phase === 'iDo' && p.auto && p.iDoShown < iDoTotal ? { ...p, iDoShown: advanceIDo(p.iDoShown) } : p)),
-      1500 + (text.length > 40 ? 500 : 0)
-    )
-    return () => clearTimeout(t)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [s.phase, s.auto, s.iDoShown, iDoTotal])
 
   const setInput = (v: string) => setS((p) => ({ ...p, input: v, feedback: p.feedback?.kind === 'nudge' || p.feedback?.kind === 'wrong' ? null : p.feedback }))
   /** Tap a unit chip (tap again to clear it). A nudge hint clears as soon as the unit changes. */
@@ -1499,7 +1471,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     nextIDo,
     prevIDo,
     jumpIDo,
-    showAllIDo,
     setInput,
     setUnitPick,
     retry,

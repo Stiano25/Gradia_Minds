@@ -604,11 +604,8 @@ export function validateBundle(b, warnings = []) {
 }
 
 // ---------- main ----------
-// The lessons still teaching with one page of text (the 58 found on 15 Dec 2026, less every batch rebuilt since).
-// A lesson with a template and a pool must have <NODE>.screens.json; the export fails if it has none and its id
-// is not on this list. The list only shrinks: delete the id in the same commit that adds its screens file.
-// test/playerScreens.test.js holds the list to the lessons on disk.
-export const LEGACY_TEXT_ONLY = [];
+// Every lesson has <NODE>.screens.json (the 58 one-page lessons were rebuilt by 16 Dec 2026): the export fails
+// if a lesson with a template and a pool has no understand-first screens.
 
 function findLesson(nodeId) {
   for (const d of ['gold-lessons', 'lessons']) {
@@ -653,10 +650,8 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   if (sc) {
     if (sc.youDoInstruction) youDoCheck.instruction = sc.youDoInstruction;
     (sc.weDoInstructions || []).forEach((t, i) => { if (weDo[i]) weDo[i].instruction = t; });
-  } else if (LEGACY_TEXT_ONLY.includes(mod.nodeId)) {
-    warnings.push(`${mod.nodeId}: no understand-first screens yet (on the LEGACY_TEXT_ONLY rebuild list)`);
   } else {
-    throw new Error(`${mod.nodeId}: no <NODE>.screens.json. Write its understand-first screens; the rebuild list only shrinks.`);
+    throw new Error(`${mod.nodeId}: no <NODE>.screens.json. Write its understand-first screens.`);
   }
   const { bands, partners } = makeBands(mod, node);
   const bundle = {

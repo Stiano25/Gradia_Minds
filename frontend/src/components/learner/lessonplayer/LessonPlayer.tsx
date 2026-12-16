@@ -19,7 +19,6 @@ import { GlossLine } from './ReadAid'
 import './tile.css'
 import './player.css'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
-import { Fx } from './mathFraction'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
 import { powerParts } from '@/pages/learner/player/mathRuns'
 import { composePrompt } from '@/pages/learner/player/parts'
@@ -344,7 +343,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
 
   const prereqEntry = (id: string | null) => (id ? index.find((e) => e.nodeId === id) : undefined)
   const failedSteps = p.round?.failedSteps ?? []
-  const showSteps = p.phase !== 'intro' && !(p.phase === 'iDo' && node.iDoScreens)
+  const showSteps = p.phase !== 'intro' && p.phase !== 'iDo'
 
   const weItem = p.phase === 'practice' ? p.practice?.[p.practiceIdx] : node.weDo[p.weIdx]
   const weTotal = p.phase === 'practice' ? (p.practice?.length ?? 0) : node.weDo.length
@@ -358,7 +357,6 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
   const fixing = p.phase === 'round' && p.round?.status === 'revealed' && !!p.fix
   const fixDone = !!p.fix && p.fix.idx > p.fix.steps.length
   const collapseKeys = p.feedback?.kind === 'wrong' || p.feedback?.kind === 'reveal' || p.feedback?.kind === 'correct'
-  const idoLines = node.iDo.lines.slice(0, p.iDoShown)
   const nScreens = node.iDoScreens?.length ?? 0
   // Review-only step jump: dev builds, I do screens only. Learners never get clickable stops.
   const canJump = import.meta.env.DEV && p.phase === 'iDo' && nScreens > 0
@@ -369,14 +367,13 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       p.jumpIDo(nScreens)
     }
   }, [canJump, nScreens, p])
-  const mistakeVisible = node.iDo.mistake && p.iDoShown > node.iDo.lines.length
 
   // Lesson progress: 12 segments, 4 each for Show me (the I do screens), Try it (you do and we do) and On my own (the rounds).
   const grp = (g: number, t: number) => g * 4 + Math.max(0, Math.min(3, Math.floor(t * 4)))
   const segAt =
     p.phase === 'summary' ? 12
     : p.phase === 'intro' ? 0
-    : p.phase === 'iDo' ? grp(0, nScreens ? (p.iDoShown - 1) / nScreens : (p.iDoShown - 1) / Math.max(1, p.iDoTotal))
+    : p.phase === 'iDo' ? grp(0, (p.iDoShown - 1) / Math.max(1, nScreens))
     : p.phase === 'hardestLine' || p.phase === 'youDo' ? grp(1, 0)
     : p.phase === 'confirm' ? grp(1, 0.99)
     : p.phase === 'weDo' ? grp(1, 0.3 + 0.65 * (weTotal ? p.weIdx / weTotal : 0))
@@ -546,62 +543,6 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
           onBack={p.prevIDo}
           onAnswer={p.recordIDoAnswer}
         />
-      )}
-
-      {p.phase === 'iDo' && !node.iDoScreens && (
-        <section
-          onClick={(e) => {
-            if (p.auto && p.iDoShown < p.iDoTotal && !(e.target as HTMLElement).closest('button')) p.showAllIDo()
-          }}
-        >
-          <h2 className="text-xl font-semibold"><Fx text={pp(node.iDo.heading)} /></h2>
-          <ul className="mt-3 space-y-2">
-            {idoLines.map((l, i) => (
-              <li
-                key={i}
-                className={
-                  l.kind === 'say'
-                    ? 'text-base'
-                    : l.kind === 'work'
-                      ? 'rounded-md bg-gray-100 p-2 font-mono text-base'
-                      : 'rounded-md bg-[#E7F9EE] p-2 text-lg font-semibold text-[#038A43]'
-                }
-              >
-                <Fx text={pp(l.text)} />
-              </li>
-            ))}
-          </ul>
-          {mistakeVisible && node.iDo.mistake && (
-            <div className="mt-4 border-t-4 border-[#14111F] bg-[#FFF8E1] p-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#14111F]">A common mistake</p>
-              <p className="mt-1 text-lg line-through decoration-2"><Fx text={pp(node.iDo.mistake.wrong)} /></p>
-              <p className="mt-1 text-sm"><Fx text={pp(node.iDo.mistake.note)} /></p>
-            </div>
-          )}
-          <Dock el={dockEl}>
-            <button type="button" className={primary} onClick={p.nextIDo}>
-              {p.iDoShown >= p.iDoTotal ? 'Your turn' : 'Next'}
-            </button>
-            {p.iDoShown < p.iDoTotal && (
-              <button
-                type="button"
-                className="flex h-11 w-full items-center justify-center text-sm text-[#038A43] underline"
-                onClick={p.showAllIDo}
-              >
-                {p.auto ? 'Skip' : 'Show all'}
-              </button>
-            )}
-            {p.iDoShown >= p.iDoTotal && (
-              <button
-                type="button"
-                className="flex h-11 w-full items-center justify-center text-sm text-[#038A43] underline"
-                onClick={p.replayIDo}
-              >
-                Replay
-              </button>
-            )}
-          </Dock>
-        </section>
       )}
 
       {p.phase === 'hardestLine' && (
