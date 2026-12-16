@@ -61,6 +61,416 @@
       "note": "7/10 is exactly 0.7. But 0.(7) keeps going, so it is bigger than 0.7. 7/10 is too small."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the digit that repeats.",
+      "big": [
+        [
+          {
+            "t": "0.("
+          },
+          {
+            "t": "7",
+            "role": "repeat",
+            "id": "a-r"
+          },
+          {
+            "t": ")"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "repeat",
+        "done": "One digit repeats, so multiply by 10.",
+        "notes": [
+          "1 digit"
+        ],
+        "say": "Count the digits inside the bracket.",
+        "wrong": "Tap the 7 inside the bracket."
+      }
+    },
+    {
+      "instruction": "How many digits repeat in 0.(7)?",
+      "check": {
+        "choices": [
+          {
+            "t": "1",
+            "ok": true,
+            "why": "Yes. The 7 is inside the bracket."
+          },
+          {
+            "t": "2",
+            "why": "Only the 7 is in the bracket."
+          },
+          {
+            "t": "0",
+            "why": "0.777... goes on, so one digit repeats."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Change 0.(7) to a fraction. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "0.(7)"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Write x",
+          "rows": [
+            [
+              {
+                "t": "x = 0.777..."
+              }
+            ]
+          ]
+        },
+        {
+          "button": "One digit repeats: ×10",
+          "rows": [
+            [
+              {
+                "t": "10x = 7.777..."
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Subtract",
+          "rows": [
+            [
+              {
+                "t": "10x − x = 7, so 9x = 7"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "x = 7/9"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Why is 0.(7) not 7/10?",
+      "big": [
+        [
+          {
+            "t": "0.(7)"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "it keeps going past 0.7",
+            "ok": true,
+            "why": "Yes. 0.777... is bigger than 0.7."
+          },
+          {
+            "t": "7/10 is bigger",
+            "why": "7/10 is 0.7, which is less than 0.777..."
+          },
+          {
+            "t": "the 7 repeats twice",
+            "why": "It repeats for ever. Use 9 in the bottom."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Let x be the decimal.\nMultiply by 10 or 100.\nSubtract to cancel the tail.",
+        "say": "Subtract so the endless tail cancels."
+      }
+    },
+    {
+      "instruction": "Write 0.(4) as a fraction.",
+      "big": [
+        [
+          {
+            "t": "0.(4)"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "4/9",
+            "ok": true,
+            "why": "Yes. 10x = 4.(4), so 9x = 4."
+          },
+          {
+            "t": "4/10",
+            "why": "4/10 = 0.4 stops. 0.(4) goes on."
+          },
+          {
+            "t": "2/5",
+            "why": "2/5 = 0.4 exactly. 0.(4) is bigger."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Write 0.(63) as a fraction.",
+      "big": [
+        [
+          {
+            "t": "0.(63)"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "7/11",
+            "ok": true,
+            "why": "Yes. 99x = 63, and 63/99 = 7/11."
+          },
+          {
+            "t": "63/100",
+            "why": "0.63 stops; 0.(63) goes on."
+          },
+          {
+            "t": "63/99",
+            "why": "That is right. Now simplify by 9: 7/11."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Change 0.1(6) to a fraction. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "0.1(6)"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Write x",
+          "rows": [
+            [
+              {
+                "t": "x = 0.1666..."
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Move the repeat first",
+          "rows": [
+            [
+              {
+                "t": "10x = 1.666..."
+              }
+            ]
+          ]
+        },
+        {
+          "button": "One digit repeats: ×10 again",
+          "rows": [
+            [
+              {
+                "t": "100x = 16.666..."
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Subtract and simplify",
+          "rows": [
+            [
+              {
+                "t": "90x = 15, so x = 15/90 = 1/6"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Write 0.8(3) as a fraction.",
+      "big": [
+        [
+          {
+            "t": "0.8(3)"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "5/6",
+            "ok": true,
+            "why": "Yes. 100x − 10x = 75, so 90x = 75."
+          },
+          {
+            "t": "83/100",
+            "why": "0.83 stops; 0.8(3) goes on."
+          },
+          {
+            "t": "83/99",
+            "why": "That is 0.(83). The 8 does not repeat."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Write 0.(2) as a fraction.",
+      "big": [
+        [
+          {
+            "t": "0.(2)"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "2/9",
+            "ok": true,
+            "why": "Yes. 9x = 2, so x = 2/9."
+          },
+          {
+            "t": "2/10",
+            "why": "2/10 = 0.2 stops. 0.(2) keeps going."
+          },
+          {
+            "t": "1/5",
+            "why": "1/5 = 0.2 exactly. 0.(2) is bigger."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote 0.(45) = 9/20. What did she do?",
+        "choices": [
+          {
+            "t": "used 45/100 and simplified",
+            "ok": true,
+            "why": "Yes. That is 0.45, which stops."
+          },
+          {
+            "t": "divided 45 by 9",
+            "why": "That gives 5, not 9/20."
+          },
+          {
+            "t": "used three nines",
+            "why": "That gives 5/111, not 9/20."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "0.(45) = 9/20",
+        "note": "45/100 stops at 0.45. Multiply by 100 and subtract."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote 0.(45) = 45/99. What is still to do?",
+        "choices": [
+          {
+            "t": "simplify by 9 to 5/11",
+            "ok": true,
+            "why": "Yes. Divide top and bottom by 9."
+          },
+          {
+            "t": "multiply by 100 again",
+            "why": "45/99 is right. Now simplify it."
+          },
+          {
+            "t": "turn it upside down",
+            "why": "That gives 99/45 = 11/5, more than 1."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "0.(45) = 45/99",
+        "note": "The fraction is right but not simplified: 45/99 = 5/11."
+      }
+    },
+    {
+      "instruction": "Careful. Which block needs multiplying by 100?",
+      "check": {
+        "choices": [
+          {
+            "t": "two digits: 0.(27)",
+            "ok": true,
+            "why": "Yes. Two digits repeat, so ×100."
+          },
+          {
+            "t": "one digit: 0.(7)",
+            "why": "One digit repeats, so multiply by 10."
+          },
+          {
+            "t": "none: 0.5",
+            "why": "0.5 stops at one place. It is 1/2."
+          }
+        ],
+        "say": "Match the multiplier to the block size."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "0.(7) = 7/9",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "0.1(6) = 1/6",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "let x be the decimal",
+          "targets": [
+            "res"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "multiply by 10 or 100 to line the tail up",
+          "targets": [
+            "res",
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "subtract: the tail cancels. Then simplify",
+          "targets": [
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Write 0.(45) as a fraction in its simplest form.",
     "answer": "5/11",
@@ -99,7 +509,8 @@
         "mistakeId": "DEC-8.03/m6",
         "failingStep": "DEC-8.03/s1"
       }
-    ]
+    ],
+    "instruction": "Write 0.(45) as a fraction in its simplest form."
   },
   "weDo": [
     {
@@ -108,7 +519,8 @@
       "answer": "4/9",
       "accepted": [
         "4/9"
-      ]
+      ],
+      "instruction": "Write 0.(4) as a fraction. Type the fraction."
     },
     {
       "prompt": "0.(63) as a fraction",
@@ -116,7 +528,8 @@
       "answer": "7/11",
       "accepted": [
         "7/11"
-      ]
+      ],
+      "instruction": "Write 0.(63) as a fraction in simplest form."
     },
     {
       "prompt": "0.8(3) as a fraction",
@@ -124,7 +537,8 @@
       "answer": "5/6",
       "accepted": [
         "5/6"
-      ]
+      ],
+      "instruction": "Write 0.8(3) as a fraction. Type the fraction."
     }
   ],
   "mistakes": [

@@ -1,0 +1,126 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the bottom number.",
+      "big": [[{"t":"2/"},{"t":"3","role":"bottom","id":"a-b"}]],
+      "tap": {"role":"bottom","done":"3 is the number you divide by.","notes":["2 ÷ 3"],"say":"Divide the top by the bottom.","wrong":"That is the top. Tap the 3."}
+    },
+    {
+      "instruction": "Which division means 2/3?",
+      "check": {"choices": [
+        {"t":"2 ÷ 3","ok":true,"why":"Yes. Top divided by bottom."},
+        {"t":"3 ÷ 2","why":"That is 3/2, more than 1. 2/3 is less than 1."},
+        {"t":"2 × 3","why":"A fraction is a division, not a multiplication."}
+      ]}
+    },
+    {
+      "instruction": "Write 2/3 as a decimal. [[Press]] the buttons.",
+      "big": [[{"t":"2/3"}]],
+      "reveal": [
+        {"button":"Write 2 with zeros","rows":[[{"t":"2.000 ÷ 3"}]]},
+        {"button":"Divide","rows":[[{"t":"20 ÷ 3 = 6 remainder 2"}]]},
+        {"button":"The remainder 2 is back","rows":[[{"t":"so the 6 repeats for ever"}]]},
+        {"button":"Answer","rows":[[{"t":"2/3 = 0.(6)"}]]}
+      ]
+    },
+    {
+      "instruction": "The remainder 2 keeps coming back. What does that mean?",
+      "check": {"choices": [
+        {"t":"the 6 repeats for ever","ok":true,"why":"Yes. The same remainder gives the same digit."},
+        {"t":"the answer stops at 0.6","why":"0.6 × 3 = 1.8, not 2. There is more."},
+        {"t":"the 6 happens only once","why":"The remainder 2 returns, so 6 returns too."}
+      ]},
+      "rule": {"text":"Divide top by bottom.\nWhen a remainder repeats,\nthe digits repeat from there.","say":"Bracket only the digits that repeat."}
+    },
+    {
+      "instruction": "Write 5/6 as a recurring decimal.",
+      "big": [[{"t":"5/6"}]],
+      "check": {"choices": [
+        {"t":"0.8(3)","ok":true,"why":"Yes. 50 ÷ 6 = 8 r 2, then 20 ÷ 6 = 3 r 2."},
+        {"t":"0.83","why":"0.83 × 6 = 4.98. The 3 goes on for ever."},
+        {"t":"0.(83)","why":"Check the remainders: only the 3 repeats."}
+      ]}
+    },
+    {
+      "instruction": "Write 4/9 as a recurring decimal.",
+      "big": [[{"t":"4/9"}]],
+      "check": {"choices": [
+        {"t":"0.(4)","ok":true,"why":"Yes. 40 ÷ 9 = 4 r 4, the same remainder again."},
+        {"t":"0.4","why":"0.4 × 9 = 3.6, not 4. The 4 goes on."},
+        {"t":"0.44","why":"0.44 is a rounded copy. Show the repeat."}
+      ]}
+    },
+    {
+      "instruction": "Write 7/12 as a decimal. [[Press]] the buttons.",
+      "big": [[{"t":"7/12"}]],
+      "reveal": [
+        {"button":"Write 7 with zeros","rows":[[{"t":"7.000 ÷ 12"}]]},
+        {"button":"Divide","rows":[[{"t":"70 ÷ 12 = 5 r 10, 100 ÷ 12 = 8 r 4"}]]},
+        {"button":"The remainder 4 comes back","rows":[[{"t":"40 ÷ 12 = 3 r 4: only the 3 repeats"}]]},
+        {"button":"Answer","rows":[[{"t":"7/12 = 0.58(3)"}]]}
+      ]
+    },
+    {
+      "instruction": "Write 1/6 as a recurring decimal.",
+      "big": [[{"t":"1/6"}]],
+      "check": {"choices": [
+        {"t":"0.1(6)","ok":true,"why":"Yes. 10 ÷ 6 = 1 r 4, 40 ÷ 6 = 6 r 4."},
+        {"t":"0.(16)","why":"Only the 6 repeats; the 1 does not."},
+        {"t":"0.16","why":"The 6 goes on. Show it with a bracket."}
+      ]}
+    },
+    {
+      "instruction": "Write 3/11 as a recurring decimal.",
+      "big": [[{"t":"3/11"}]],
+      "check": {"choices": [
+        {"t":"0.(27)","ok":true,"why":"Yes. 30 ÷ 11 = 2 r 8, 80 ÷ 11 = 7 r 3."},
+        {"t":"0.27","why":"0.27 × 11 = 2.97, not 3. It keeps going."},
+        {"t":"0.(2)","why":"Two digits repeat: 2 and 7."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama wrote 5/6 = 0.(83). What did she do?","choices": [
+        {"t":"bracketed both digits","ok":true,"why":"Yes. 50 ÷ 6 = 8 r 2, then 20 ÷ 6 = 3 r 2."},
+        {"t":"stopped dividing","why":"That gives 0.83. She bracketed both digits."},
+        {"t":"divided the wrong way","why":"That gives 1.2, not 0.(83)."}
+      ]},
+      "mistake": {"wrong":"5/6 = 0.(83)","note":"The remainder 2 comes back after the 8 and after the 3: only the 3 repeats."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben wrote 5/6 = 0.83. What did he do?","choices": [
+        {"t":"stopped, with no bracket","ok":true,"why":"Yes. The 3 goes on for ever: 0.8(3)."},
+        {"t":"bracketed both digits","why":"That gives 0.(83). He wrote no bracket."},
+        {"t":"lost the 8","why":"That gives 0.(3). His answer starts 0.8."}
+      ]},
+      "mistake": {"wrong":"5/6 = 0.83","note":"0.83 × 6 = 4.98, not 5. Bracket the repeating 3."}
+    },
+    {
+      "instruction": "Careful. Does every fraction recur?",
+      "check": {"choices": [
+        {"t":"No: 3/4 = 0.75 stops","ok":true,"why":"Yes. Some fractions stop, some go on."},
+        {"t":"Yes: all fractions recur","why":"3/8 stops at 0.375. Not all recur."},
+        {"t":"Only if the bottom is 3","why":"Bottoms of 2s and 5s give stopping decimals."}
+      ],"say":"Some fractions stop; some go on for ever."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"2/3 = 0.(6)","id":"res"}],
+        [{"t":"7/12 = 0.58(3)","id":"res2"}]
+      ],
+      "recap": [
+        {"text":"divide the top by the bottom","targets":["res"],"side":"above","tilt":-3},
+        {"text":"a repeated remainder starts the repeat","targets":["res","res2"],"tone":"green","side":"below","tilt":2},
+        {"text":"bracket only the digits that repeat","targets":["res2"],"tone":"green","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "Write 5/6 as a recurring decimal. Use a bracket.",
+  "weDoInstructions": [
+    "Write 4/9 as a recurring decimal. Use a bracket.",
+    "Write 1/6 as a recurring decimal. Use a bracket.",
+    "Write 3/11 as a recurring decimal. Use a bracket."
+  ]
+}

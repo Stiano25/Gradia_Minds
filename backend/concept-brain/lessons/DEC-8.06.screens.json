@@ -1,0 +1,126 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] the first digit that is not zero.",
+      "big": [[{"t":"0.000"},{"t":"5","role":"first","id":"a-f"},{"t":"2","id":"a-2"}]],
+      "tap": {"role":"first","done":"The 5 is the first digit that is not zero.","notes":["start here"],"say":"The point goes just after the 5.","wrong":"Tap the 5, the first digit not zero."}
+    },
+    {
+      "instruction": "0.00052 = 5.2 × what power of 10?",
+      "big": [[{"t":"0.00052"}]],
+      "check": {"choices": [
+        {"t":"10^-4","ok":true,"why":"Yes. The point moves 4 places right."},
+        {"t":"10^4","why":"5.2 × 10^4 is 52000, far too big."},
+        {"t":"10^-5","why":"The point moves 4 places, not 5."}
+      ]}
+    },
+    {
+      "instruction": "Write 3200000 in standard form. [[Press]] the buttons.",
+      "big": [[{"t":"3200000"}]],
+      "reveal": [
+        {"button":"First digit not zero","rows":[[{"t":"3.2"}]]},
+        {"button":"Count the places moved","rows":[[{"t":"the point moved 6 places"}]]},
+        {"button":"Big number","rows":[[{"t":"so the power is positive"}]]},
+        {"button":"Answer","rows":[[{"t":"3.2 x 10^6"}]]}
+      ]
+    },
+    {
+      "instruction": "0.00052 is below 1. What sign is the power?",
+      "check": {"choices": [
+        {"t":"negative","ok":true,"why":"Yes. Small numbers below 1 get a negative power."},
+        {"t":"positive","why":"5.2 × 10^4 is 52000, far bigger than 0.00052."},
+        {"t":"zero","why":"10^0 = 1, so that gives 5.2, not 0.00052."}
+      ]},
+      "rule": {"text":"Point after the first digit not zero.\nCount the places it moved.\nBig: positive. Small: negative.","say":"A small number needs a negative power."}
+    },
+    {
+      "instruction": "Write 6400 in standard form.",
+      "big": [[{"t":"6400"}]],
+      "check": {"choices": [
+        {"t":"6.4 x 10^3","ok":true,"why":"Yes. The point moves 3 places, number is big."},
+        {"t":"64 x 10^2","why":"The first number must be from 1 up to 10."},
+        {"t":"6.4 x 10^-3","why":"6400 is big, so the power is positive."}
+      ]}
+    },
+    {
+      "instruction": "Write 0.0306 in standard form.",
+      "big": [[{"t":"0.0306"}]],
+      "check": {"choices": [
+        {"t":"3.06 x 10^-2","ok":true,"why":"Yes. 2 places right, number below 1."},
+        {"t":"3.06 x 10^2","why":"0.0306 is below 1, so the power is negative."},
+        {"t":"30.6 x 10^-3","why":"The first number must be less than 10."}
+      ]}
+    },
+    {
+      "instruction": "0.0000705 in standard form. [[Press]] the buttons.",
+      "big": [[{"t":"0.0000705"}]],
+      "reveal": [
+        {"button":"First digit not zero","rows":[[{"t":"7.05"}]]},
+        {"button":"Count the places","rows":[[{"t":"the point moved 5 places right"}]]},
+        {"button":"Small number","rows":[[{"t":"negative power: 7.05 x 10^-5"}]]},
+        {"button":"Back again","rows":[[{"t":"6.1 x 10^3 = 6100"}]]}
+      ]
+    },
+    {
+      "instruction": "Write 6.1 x 10^3 as an ordinary number.",
+      "big": [[{"t":"6.1 x 10^3"}]],
+      "check": {"choices": [
+        {"t":"6100","ok":true,"why":"Yes. 10^3 = 1000, so 6.1 × 1000 = 6100."},
+        {"t":"61000","why":"10^3 is 1000: move the point 3 places."},
+        {"t":"0.0061","why":"A positive power makes the number bigger."}
+      ]}
+    },
+    {
+      "instruction": "Write 72 x 10^5 in standard form.",
+      "big": [[{"t":"72 x 10^5"}]],
+      "check": {"choices": [
+        {"t":"7.2 x 10^6","ok":true,"why":"Yes. 72 = 7.2 × 10, so the power grows."},
+        {"t":"72 x 10^5","why":"72 is too big. The first number is under 10."},
+        {"t":"7.2 x 10^5","why":"72 = 7.2 × 10, so the power becomes 6."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama wrote 0.00052 = 5.2 x 10^4. What did she do?","choices": [
+        {"t":"wrong sign on the power","ok":true,"why":"Yes. A small number needs a negative power."},
+        {"t":"counted all the digits","why":"That gives 5.2 x 10^-5."},
+        {"t":"moved the point twice","why":"That gives 52 x 10^-4."}
+      ]},
+      "mistake": {"wrong":"0.00052 = 5.2 x 10^4","note":"5.2 x 10^4 is 52000. A small number needs a minus sign."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben wrote 0.00052 = 52 x 10^-4. What did he do?","choices": [
+        {"t":"first number not under 10","ok":true,"why":"Yes. 52 is too big. Move the point once more."},
+        {"t":"forgot the negative sign","why":"That gives 5.2 x 10^4."},
+        {"t":"counted the zeros only","why":"That gives 5.2 x 10^-3."}
+      ]},
+      "mistake": {"wrong":"0.00052 = 52 x 10^-4","note":"52 × 10^-4 is 0.0052. Move the point once more: 5.2 x 10^-4."}
+    },
+    {
+      "instruction": "Careful. Can 52 x 10^-4 be an answer?",
+      "check": {"choices": [
+        {"t":"No: the first number must be 1 to 10","ok":true,"why":"Yes. 52 is too big for standard form."},
+        {"t":"Yes: it equals 0.0052","why":"The value is fine, but the first number must be under 10."}
+      ],"say":"The first number must be from 1 up to 10."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"3200000 = 3.2 x 10^6","id":"res"}],
+        [{"t":"0.0000705 = 7.05 x 10^-5","id":"res2"}]
+      ],
+      "recap": [
+        {"text":"point after the first digit not zero","targets":["res"],"side":"above","tilt":-3},
+        {"text":"count the places moved","targets":["res","res2"],"tone":"green","side":"below","tilt":2},
+        {"text":"big: positive. small: negative","targets":["res2"],"tone":"green","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "Write 0.00052 in standard form. Use x 10^ notation.",
+  "weDoInstructions": [
+    "Write 6400 in standard form. Use x 10^ notation.",
+    "Write 0.0306 in standard form. Use x 10^ notation.",
+    "Rewrite 72 x 10^5 in standard form."
+  ]
+}

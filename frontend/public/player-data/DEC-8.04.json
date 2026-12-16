@@ -61,6 +61,427 @@
       "note": "Cut off without looking at the 6. 3.2468 is closer to 3.25, so the cut-off answer is further away."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Round 3.2468 to 2 d.p. [[Tap]] the last digit you keep.",
+      "big": [
+        [
+          {
+            "t": "3."
+          },
+          {
+            "t": "2"
+          },
+          {
+            "t": "4",
+            "role": "keep",
+            "id": "a-k"
+          },
+          {
+            "t": "68",
+            "id": "a-rest"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "keep",
+        "done": "Keep the 4. The next digit, 6, decides.",
+        "notes": [
+          "decider: 6"
+        ],
+        "say": "Look only at the next digit.",
+        "wrong": "Tap the 2nd digit after the point, the 4."
+      }
+    },
+    {
+      "instruction": "Round 3.2468 to 2 d.p. Which digit decides?",
+      "big": [
+        [
+          {
+            "t": "3.24"
+          },
+          {
+            "t": "6",
+            "id": "dec"
+          },
+          {
+            "t": "8"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "6",
+            "ok": true,
+            "why": "Yes. The digit just after the kept place decides."
+          },
+          {
+            "t": "8",
+            "why": "Only the next digit decides, not the ones after it."
+          },
+          {
+            "t": "4",
+            "why": "4 is the last digit kept. The next digit decides."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Round 3.2468 to 2 d.p. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "3.2468"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Keep 2 places",
+          "rows": [
+            [
+              {
+                "t": "keep 3.24, mark the 4"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Find the decider",
+          "rows": [
+            [
+              {
+                "t": "next digit is 6: 5 or more"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Round up",
+          "rows": [
+            [
+              {
+                "t": "4 becomes 5"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "3.2468 = 3.25 to 2 d.p."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Why is 3.24 not the answer for 3.2468?",
+      "check": {
+        "choices": [
+          {
+            "t": "3.2468 is nearer 3.25",
+            "ok": true,
+            "why": "Yes. The 6 rounds the 4 up."
+          },
+          {
+            "t": "the 8 rounds the 4 up",
+            "why": "Only the next digit, 6, decides."
+          },
+          {
+            "t": "even digits round down",
+            "why": "The rule is about the decider, which is 6."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Mark the last digit you keep.\nLook at the next digit only.\n5 or more rounds up. Drop the rest.",
+        "say": "The next digit decides: 5 or more rounds up."
+      }
+    },
+    {
+      "instruction": "Round 6.38 to 1 d.p.",
+      "big": [
+        [
+          {
+            "t": "6.38"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "6.4",
+            "ok": true,
+            "why": "Yes. The decider 8 is 5 or more."
+          },
+          {
+            "t": "6.3",
+            "why": "The decider is 8, so round up to 6.4."
+          },
+          {
+            "t": "6.38",
+            "why": "That is 2 d.p. Round to 1 place."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Round 4.6973 to 2 d.p.",
+      "big": [
+        [
+          {
+            "t": "4.6973"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "4.70",
+            "ok": true,
+            "why": "Yes. 9 + 1 = 10: write 0, carry 1 to the 6."
+          },
+          {
+            "t": "4.69",
+            "why": "The decider 7 rounds the 9 up to 10."
+          },
+          {
+            "t": "4.60",
+            "why": "9 + 1 = 10. Carry the 1 to the 6."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "7.0961 kWh. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "7.0961"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "1 d.p.",
+          "rows": [
+            [
+              {
+                "t": "keep 7.0, decider 9"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Round up",
+          "rows": [
+            [
+              {
+                "t": "0 becomes 1: 7.1"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Nearest hundredth is 2 d.p.",
+          "rows": [
+            [
+              {
+                "t": "keep 7.09, decider 6"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Round up and carry",
+          "rows": [
+            [
+              {
+                "t": "9 becomes 10: 7.10"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Round 7.0961 to the nearest hundredth.",
+      "big": [
+        [
+          {
+            "t": "7.0961"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "7.10",
+            "ok": true,
+            "why": "Yes. The decider 6 rounds the 9 up."
+          },
+          {
+            "t": "7.09",
+            "why": "The decider 6 rounds the 9 up to 10."
+          },
+          {
+            "t": "7.1",
+            "why": "7.1 is 1 d.p. Keep the zero for 2 d.p."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Round 0.0996 to 2 d.p.",
+      "big": [
+        [
+          {
+            "t": "0.0996"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "0.10",
+            "ok": true,
+            "why": "Yes. The decider 9 rounds the 9 up, with a carry."
+          },
+          {
+            "t": "0.09",
+            "why": "The decider is 9, so the 9 rounds up."
+          },
+          {
+            "t": "0.1",
+            "why": "Write the zero: 0.10 shows 2 d.p."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote 4.6973 to 2 d.p. = 4.69. What did she do?",
+        "choices": [
+          {
+            "t": "cut off without rounding",
+            "ok": true,
+            "why": "Yes. She dropped the 73 and did not look at the 7."
+          },
+          {
+            "t": "rounded to 1 d.p.",
+            "why": "That gives 4.7, not 4.69."
+          },
+          {
+            "t": "forgot to carry",
+            "why": "That gives 4.60, not 4.69."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "4.6973 to 2 d.p. = 4.69",
+        "note": "Look at the next digit, 7. It rounds the 9 up: 4.70."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote 4.6973 to 2 d.p. = 4.60. What did he do?",
+        "choices": [
+          {
+            "t": "wrote 0 for the 9, no carry",
+            "ok": true,
+            "why": "Yes. 9 + 1 = 10: carry the 1 to the 6."
+          },
+          {
+            "t": "cut off without rounding",
+            "why": "That gives 4.69, not 4.60."
+          },
+          {
+            "t": "rounded down",
+            "why": "The decider 7 rounds 6|9 up: 4.70."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "4.6973 to 2 d.p. = 4.60",
+        "note": "9 + 1 = 10. Write 0 and carry 1 to the 6: 4.70."
+      }
+    },
+    {
+      "instruction": "Careful. Is 4.7 right for 2 d.p.?",
+      "check": {
+        "choices": [
+          {
+            "t": "No: write 4.70 for 2 d.p.",
+            "ok": true,
+            "why": "Yes. Two decimal places needs two digits."
+          },
+          {
+            "t": "Yes: 4.7 is the same value",
+            "why": "Same value, but 2 d.p. must show both places."
+          },
+          {
+            "t": "Yes: drop the zero",
+            "why": "2 d.p. needs two digits after the point."
+          }
+        ],
+        "say": "Keep the zero to show the places."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "3.2468 = 3.25 to 2 d.p.",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "4.6973 = 4.70 to 2 d.p.",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "mark the last digit you keep",
+          "targets": [
+            "res"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "the next digit decides: 5 or more rounds up",
+          "targets": [
+            "res",
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "carry when a 9 rounds up: 4.70",
+          "targets": [
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Round 4.6973 to 2 decimal places.",
     "answer": "4.70",
@@ -97,7 +518,8 @@
         "mistakeId": "DEC-8.04/m5",
         "failingStep": "DEC-8.04/s1"
       }
-    ]
+    ],
+    "instruction": "Round 4.6973 to 2 decimal places. Type the answer."
   },
   "weDo": [
     {
@@ -109,7 +531,8 @@
         "47 9/10",
         "47.9",
         "47.90"
-      ]
+      ],
+      "instruction": "Round 47.86 to the nearest 10. Type the number."
     },
     {
       "prompt": "Round 0.0996 to 2 d.p",
@@ -119,7 +542,8 @@
         "1/10",
         "0.1",
         "0.10"
-      ]
+      ],
+      "instruction": "Round 0.0996 to 2 decimal places. Type the answer."
     },
     {
       "prompt": "Round 3.9996 to 3 d.p",
@@ -131,7 +555,8 @@
         "+4",
         "4.00",
         "4.000"
-      ]
+      ],
+      "instruction": "Round 3.9996 to 3 decimal places. Type the answer."
     }
   ],
   "mistakes": [

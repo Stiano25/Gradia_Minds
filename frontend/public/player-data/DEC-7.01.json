@@ -57,6 +57,454 @@
       "note": "0.02 is two hundredths. The 2 comes right after the point, so it is in the tenths place. Count from the point, not from the end."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the digit 2.",
+      "big": [
+        [
+          {
+            "t": "5."
+          },
+          {
+            "t": "2",
+            "role": "digit",
+            "id": "a-d"
+          },
+          {
+            "t": "8"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "digit",
+        "done": "The 2 sits one place after the point.",
+        "notes": [
+          "1st place after the point"
+        ],
+        "say": "Count places from the point, not the end.",
+        "wrong": "That is not the 2. Tap the 2."
+      }
+    },
+    {
+      "instruction": "What does the 2 in 5.28 stand for?",
+      "big": [
+        [
+          {
+            "t": "5."
+          },
+          {
+            "t": "2",
+            "id": "a-d"
+          },
+          {
+            "t": "8"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "2 tenths: 0.2",
+            "ok": true,
+            "why": "Yes. First place after the point is tenths."
+          },
+          {
+            "t": "2 hundredths: 0.02",
+            "why": "0.02 is the second place. The 2 is first."
+          },
+          {
+            "t": "2: the digit itself",
+            "why": "The digit is 2, but its column makes it worth 0.2."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Value the 2. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "5."
+          },
+          {
+            "t": "2",
+            "id": "a-d"
+          },
+          {
+            "t": "8"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Name the columns",
+          "rows": [
+            [
+              {
+                "t": "after the point: tenths, hundredths"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Count from the point",
+          "rows": [
+            [
+              {
+                "t": "2 is 1st place: tenths"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Digit × column value",
+          "rows": [
+            [
+              {
+                "t": "2 × 0.1 = 0.2"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "The 7 in 4.0753: what is it worth?",
+      "big": [
+        [
+          {
+            "t": "4.0"
+          },
+          {
+            "t": "7",
+            "id": "a-d"
+          },
+          {
+            "t": "53",
+            "id": "a-rest"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "0.07",
+            "ok": true,
+            "why": "Yes. The 0 is tenths, so the 7 is hundredths."
+          },
+          {
+            "t": "0.7",
+            "why": "The 0 is in tenths. Count it: the 7 is second."
+          },
+          {
+            "t": "0.007",
+            "why": "Count from the point: the 7 is 2nd place, 0.07."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Count from the point,\nzeros too.\nValue = digit × column.",
+        "say": "Count places from the point, zeros too."
+      }
+    },
+    {
+      "instruction": "Total value of 9 in 0.093?",
+      "big": [
+        [
+          {
+            "t": "0.0"
+          },
+          {
+            "t": "9",
+            "id": "a-d"
+          },
+          {
+            "t": "3"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "0.09",
+            "ok": true,
+            "why": "Yes. 0 tenths, then 9 hundredths: 9 × 0.01."
+          },
+          {
+            "t": "0.9",
+            "why": "0.9 is tenths. Skip the zero and count again."
+          },
+          {
+            "t": "0.009",
+            "why": "Two places in: hundredths, so 0.09."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Total value of 8 in 15.678?",
+      "big": [
+        [
+          {
+            "t": "15.67"
+          },
+          {
+            "t": "8",
+            "id": "a-d"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "0.008",
+            "ok": true,
+            "why": "Yes. 6 tenths, 7 hundredths, 8 thousandths."
+          },
+          {
+            "t": "0.08",
+            "why": "0.08 is hundredths. The 8 is third place."
+          },
+          {
+            "t": "8",
+            "why": "8 is only the digit. Its column makes it 0.008."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Write 3.406 as a sum. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "3.406"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Whole part",
+          "rows": [
+            [
+              {
+                "t": "3 ones: 3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "After the point",
+          "rows": [
+            [
+              {
+                "t": "4 tenths: 0.4"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "The zero holds a place",
+          "rows": [
+            [
+              {
+                "t": "0 hundredths: 0"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Last digit",
+          "rows": [
+            [
+              {
+                "t": "6 thousandths: 0.006"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Total",
+          "rows": [
+            [
+              {
+                "t": "3 + 0.4 + 0.006"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Write 2.35 as a sum of its digits.",
+      "check": {
+        "choices": [
+          {
+            "t": "2 + 0.3 + 0.05",
+            "ok": true,
+            "why": "Yes. 2 ones, 3 tenths, 5 hundredths."
+          },
+          {
+            "t": "2 + 3 + 5",
+            "why": "That is the digits, not their values."
+          },
+          {
+            "t": "2 + 0.3 + 0.5",
+            "why": "The 5 is hundredths: worth 0.05."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama says the 7 in 4.0753 is worth 0.7. What did she do?",
+        "choices": [
+          {
+            "t": "skipped the zero",
+            "ok": true,
+            "why": "Yes. The 0 is tenths, so the 7 is hundredths."
+          },
+          {
+            "t": "counted from the end",
+            "why": "Counting from the end gives 0.007, not 0.7."
+          },
+          {
+            "t": "gave the digit itself",
+            "why": "That would be 7, not 0.7."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "4.0753: the 7 is worth 0.7",
+        "note": "The 0 takes tenths. Count it: 7 is hundredths, 0.07."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben says the 3 in 4.0753 is worth 0.003. What did he do?",
+        "choices": [
+          {
+            "t": "counted from the right end",
+            "ok": true,
+            "why": "Yes. Start at the point: the 3 is fourth place."
+          },
+          {
+            "t": "skipped the zero",
+            "why": "Skipping the zero gives 0.07, not 0.003."
+          },
+          {
+            "t": "gave the digit itself",
+            "why": "That would be 3, not 0.003."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "4.0753: the 3 is worth 0.003",
+        "note": "Count from the point: tenths, hundredths, thousandths, ten-thousandths: 0.0003."
+      }
+    },
+    {
+      "instruction": "Careful. Which is worth more, the 0 or the 7?",
+      "big": [
+        [
+          {
+            "t": "4."
+          },
+          {
+            "t": "0",
+            "id": "a-0"
+          },
+          {
+            "t": "7",
+            "id": "a-7"
+          },
+          {
+            "t": "53"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "the 7: 0.07 beats 0",
+            "ok": true,
+            "why": "Yes. A later big digit can beat an earlier one."
+          },
+          {
+            "t": "the 0: it is nearer the point",
+            "why": "Nearer the point is not bigger. 0 is worth nothing."
+          },
+          {
+            "t": "they are equal",
+            "why": "0 × 0.1 = 0, but 7 × 0.01 = 0.07."
+          }
+        ],
+        "say": "A later digit can be worth more."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "5."
+          },
+          {
+            "t": "2",
+            "id": "b-d"
+          },
+          {
+            "t": "8"
+          },
+          {
+            "t": " : 2 × 0.1 = 0.2",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "4.0753",
+            "id": "q"
+          },
+          {
+            "t": " : 7 × 0.01 = 0.07",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "count from the point, zeros included",
+          "targets": [
+            "q"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "value = digit × column value",
+          "targets": [
+            "b-d",
+            "res"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "a later digit can be worth more",
+          "targets": [
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Write the total value of the digit 7 in 4.0753",
     "answer": "0.07",
@@ -87,7 +535,8 @@
         "mistakeId": "DEC-7.01/m4",
         "failingStep": "DEC-7.01/s1"
       }
-    ]
+    ],
+    "instruction": "Write the total value of the digit 7 in 4.0753. Type the decimal."
   },
   "weDo": [
     {
@@ -98,7 +547,8 @@
         "9/100",
         "0.09",
         "0.090"
-      ]
+      ],
+      "instruction": "Total value of 9 in 0.093. Type the decimal."
     },
     {
       "prompt": "Total value of 8 in 15.678",
@@ -108,7 +558,8 @@
         "1/125",
         "0.008",
         "0.0080"
-      ]
+      ],
+      "instruction": "Total value of 8 in 15.678. Type the decimal."
     },
     {
       "prompt": "Write 2.35 as a sum of the values of its digits",
@@ -119,7 +570,8 @@
         "2 7/20",
         "2.35",
         "2.350"
-      ]
+      ],
+      "instruction": "Write 2.35 as a sum: 2 + 0.3 + ... Type the last value."
     }
   ],
   "mistakes": [

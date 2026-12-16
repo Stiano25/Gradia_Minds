@@ -57,6 +57,410 @@
       "note": "That adds first. 15 is much too big: the sum is about 4 + 4 = 8, not 15. Divide before you add."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] the operation to do first.",
+      "big": [
+        [
+          {
+            "t": "3.6 + 2.4"
+          },
+          {
+            "t": " ÷ ",
+            "role": "sign",
+            "id": "a-s"
+          },
+          {
+            "t": "0.4",
+            "id": "a-d"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "sign",
+        "done": "Divide before you add.",
+        "notes": [
+          "÷ first"
+        ],
+        "say": "Multiply and divide come before add and subtract.",
+        "wrong": "Tap the ÷ sign. It goes first."
+      }
+    },
+    {
+      "instruction": "3.6 + 2.4 ÷ 0.4: what comes first?",
+      "big": [
+        [
+          {
+            "t": "3.6 + 2.4 ÷ 0.4"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "2.4 ÷ 0.4",
+            "ok": true,
+            "why": "Yes. Division comes before adding."
+          },
+          {
+            "t": "3.6 + 2.4",
+            "why": "Adding first gives 15, far too big."
+          },
+          {
+            "t": "0.4 + 3.6",
+            "why": "Only ÷ and × come before +."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 3.6 + 2.4 ÷ 0.4. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "3.6 + 2.4 ÷ 0.4"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Divide first",
+          "rows": [
+            [
+              {
+                "t": "2.4 ÷ 0.4"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Make both whole",
+          "rows": [
+            [
+              {
+                "t": "24 ÷ 4 = 6"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Now add",
+          "rows": [
+            [
+              {
+                "t": "3.6 + 6"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "3.6 + 2.4 ÷ 0.4 = 9.6"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Why is 8.4 − 0.6 × 2.5 not 19.5?",
+      "check": {
+        "choices": [
+          {
+            "t": "multiply comes before subtract",
+            "ok": true,
+            "why": "Yes. 0.6 × 2.5 goes first."
+          },
+          {
+            "t": "19.5 came from left to right",
+            "why": "Left to right gives 7.8 × 2.5, which is wrong here."
+          },
+          {
+            "t": "0.6 × 2.5 is 1.5",
+            "why": "True: 8.4 − 1.5 = 6.9, not 19.5."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Brackets first.\nThen × and ÷, left to right.\nThen + and −, left to right.",
+        "say": "Multiply and divide before you add and subtract."
+      }
+    },
+    {
+      "instruction": "Work out 2.5 × (4.2 − 1.7).",
+      "big": [
+        [
+          {
+            "t": "2.5 × (4.2 − 1.7)"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "6.25",
+            "ok": true,
+            "why": "Yes. 4.2 − 1.7 = 2.5, then 2.5 × 2.5."
+          },
+          {
+            "t": "8.8",
+            "why": "That ignores the brackets: do 4.2 − 1.7 first."
+          },
+          {
+            "t": "2.5",
+            "why": "4.2 − 1.7 = 2.5. Then multiply by 2.5."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 9.6 ÷ 0.3 − 0.8 × 5.",
+      "big": [
+        [
+          {
+            "t": "9.6 ÷ 0.3 − 0.8 × 5"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "28",
+            "ok": true,
+            "why": "Yes. 32 and 4, then 32 − 4 = 28."
+          },
+          {
+            "t": "32",
+            "why": "32 is just 9.6 ÷ 0.3. Still take away 4."
+          },
+          {
+            "t": "31.6",
+            "why": "0.8 × 5 = 4. So 32 − 4 = 28."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "4 pencils, 2 erasers, pay 100. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "100 − (4 × 12.5 + 2 × 8.75)"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Pencils",
+          "rows": [
+            [
+              {
+                "t": "4 × 12.5 = 50"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Erasers",
+          "rows": [
+            [
+              {
+                "t": "2 × 8.75 = 17.5"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Bracket total",
+          "rows": [
+            [
+              {
+                "t": "50 + 17.5 = 67.5"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Change",
+          "rows": [
+            [
+              {
+                "t": "100 − 67.5 = 32.50"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Change from KSh 100 after spending KSh 67.50?",
+      "check": {
+        "choices": [
+          {
+            "t": "KSh 32.50",
+            "ok": true,
+            "why": "Yes. 100 − 67.50 = 32.50."
+          },
+          {
+            "t": "KSh 33.50",
+            "why": "Check: 67.50 + 32.50 = 100."
+          },
+          {
+            "t": "KSh 67.50",
+            "why": "That is the cost, not the change."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 8.4 − 0.6 × 2.5.",
+      "big": [
+        [
+          {
+            "t": "8.4 − 0.6 × 2.5"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "6.9",
+            "ok": true,
+            "why": "Yes. 0.6 × 2.5 = 1.5, then 8.4 − 1.5."
+          },
+          {
+            "t": "19.5",
+            "why": "That works left to right. Multiply first."
+          },
+          {
+            "t": "-6.6",
+            "why": "0.6 × 2.5 = 1.5, not 15."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote 8.4 − 0.6 × 2.5 = 8.25. What did she do?",
+        "choices": [
+          {
+            "t": "used 0.15 for 0.6 × 2.5",
+            "ok": true,
+            "why": "Yes. 6 × 25 = 150, so 2 places: 1.50."
+          },
+          {
+            "t": "worked left to right",
+            "why": "That gives 19.5, not 8.25."
+          },
+          {
+            "t": "subtracted the wrong way",
+            "why": "That gives -6.9, not 8.25."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "8.4 − 0.6 × 2.5 = 8.25",
+        "note": "0.6 × 2.5 = 1.50. Two places: 6 × 25 = 150."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote 8.4 − 0.6 × 2.5 = 9.9. What did he do?",
+        "choices": [
+          {
+            "t": "added the product",
+            "ok": true,
+            "why": "Yes. The sign is minus: 8.4 − 1.5 = 6.9."
+          },
+          {
+            "t": "forgot the point",
+            "why": "That gives -6.6, not 9.9."
+          },
+          {
+            "t": "used 0.15 for the product",
+            "why": "That gives 8.25, not 9.9."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "8.4 − 0.6 × 2.5 = 9.9",
+        "note": "Read the sign: minus. 8.4 − 1.5 = 6.9."
+      }
+    },
+    {
+      "instruction": "Careful. Does left to right always work?",
+      "check": {
+        "choices": [
+          {
+            "t": "No: brackets and × come first",
+            "ok": true,
+            "why": "Yes. Order of operations comes before left to right."
+          },
+          {
+            "t": "Yes: just read left to right",
+            "why": "2.5 × (4.2 − 1.7) is not 2.5 × 4.2 − 1.7."
+          },
+          {
+            "t": "Only with decimals",
+            "why": "The order rule works for all numbers."
+          }
+        ],
+        "say": "Order first, then left to right."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "3.6 + 2.4 ÷ 0.4 = 9.6",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "8.4 − 0.6 × 2.5 = 6.9",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "brackets first",
+          "targets": [
+            "res"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "then × and ÷, then + and −",
+          "targets": [
+            "res",
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "round only at the end",
+          "targets": [
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "8.4 − 0.6 × 2.5",
     "answer": "6.9",
@@ -93,7 +497,8 @@
         "mistakeId": "DEC-8.07/m5",
         "failingStep": "DEC-8.07/s3"
       }
-    ]
+    ],
+    "instruction": "Work out 8.4 − 0.6 × 2.5. Type the answer."
   },
   "weDo": [
     {
@@ -105,7 +510,8 @@
         "6 1/4",
         "6.25",
         "6.250"
-      ]
+      ],
+      "instruction": "Work out 2.5 × (4.2 − 1.7). Type the answer."
     },
     {
       "prompt": "Find the value of 9.6 ÷ 0.3 − 0.8 × 5",
@@ -116,7 +522,8 @@
         "28.0",
         "+28",
         "28.00"
-      ]
+      ],
+      "instruction": "Work out 9.6 ÷ 0.3 − 0.8 × 5. Type the answer."
     },
     {
       "prompt": "Work out 3.14 × 2.6 − 1.2, correct to 3 significant figures",
@@ -127,7 +534,8 @@
         "6 24/25",
         "6.96",
         "6.960"
-      ]
+      ],
+      "instruction": "Work out 3.14 × 2.6 − 1.2 to 3 s.f."
     }
   ],
   "mistakes": [

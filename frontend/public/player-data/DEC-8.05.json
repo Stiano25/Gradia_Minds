@@ -61,6 +61,404 @@
       "note": "0.04 has only 1 significant figure, and 0.0456 is closer to 0.046 than to 0.04. The zeros at the front do not count."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] the first significant figure.",
+      "big": [
+        [
+          {
+            "t": "0.0",
+            "role": "lead",
+            "id": "a-lead"
+          },
+          {
+            "t": "4",
+            "role": "first",
+            "id": "a-first"
+          },
+          {
+            "t": "56",
+            "id": "a-rest"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "first",
+        "done": "4 is the first digit that is not zero.",
+        "notes": [
+          "start here"
+        ],
+        "say": "Leading zeros do not count as significant.",
+        "wrong": "Tap the 4, the first digit not zero."
+      }
+    },
+    {
+      "instruction": "Round 0.0456 to 2 s.f. Which digits do you keep?",
+      "big": [
+        [
+          {
+            "t": "0.0"
+          },
+          {
+            "t": "4",
+            "id": "a-first"
+          },
+          {
+            "t": "5",
+            "id": "a-second"
+          },
+          {
+            "t": "6",
+            "id": "a-rest"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "4 and 5",
+            "ok": true,
+            "why": "Yes. Count from the first non-zero digit."
+          },
+          {
+            "t": "0 and 4",
+            "why": "Leading zeros are place holders, not significant."
+          },
+          {
+            "t": "4, 5 and 6",
+            "why": "You were asked for 2 figures, not 3."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Round 0.0456 to 2 s.f. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "0.0456"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Start at the first non-zero digit",
+          "rows": [
+            [
+              {
+                "t": "the first figure is 4"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Keep 2 figures",
+          "rows": [
+            [
+              {
+                "t": "0.045 so far"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "The next digit is 6",
+          "rows": [
+            [
+              {
+                "t": "round the 5 up to 6"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "0.0456 = 0.046"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Why is 0.0456 not 0.04 to 2 s.f.?",
+      "check": {
+        "choices": [
+          {
+            "t": "0.04 has only 1 significant figure",
+            "ok": true,
+            "why": "Yes. The 4 counts; 0.04 is not 2 s.f."
+          },
+          {
+            "t": "0.0456 is below 0.045",
+            "why": "It is a little bigger: 0.0456."
+          },
+          {
+            "t": "zeros at the front count",
+            "why": "Leading zeros are place holders only."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Start at the first digit that is not zero.\nCount figures from there.\nNext digit: 5 or more rounds up.",
+        "say": "Start counting at the first non-zero digit."
+      }
+    },
+    {
+      "instruction": "Round 0.07382 to 2 s.f.",
+      "big": [
+        [
+          {
+            "t": "0.07382"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "0.074",
+            "ok": true,
+            "why": "Yes. Keep 7 and 3; the next digit 8 rounds up."
+          },
+          {
+            "t": "0.07",
+            "why": "Two figures are 7 and 3. The 8 rounds the 3 up."
+          },
+          {
+            "t": "0.0738",
+            "why": "That is 3 s.f. Keep only 2 figures."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Write 45962 to 3 s.f. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "45962"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "First figure is 4",
+          "rows": [
+            [
+              {
+                "t": "keep 4, 5 and 9"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Next digit is 6",
+          "rows": [
+            [
+              {
+                "t": "5 or more: round up"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "9 + 1 = 10",
+          "rows": [
+            [
+              {
+                "t": "write 0 and carry 1: 460"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Fill the places",
+          "rows": [
+            [
+              {
+                "t": "45962 = 46000"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Write 2394 to 2 s.f.",
+      "big": [
+        [
+          {
+            "t": "2394"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "2400",
+            "ok": true,
+            "why": "Yes. The 9 rounds the 3 up, then fill with zeros."
+          },
+          {
+            "t": "2300",
+            "why": "The next digit 9 rounds the 3 up to 4."
+          },
+          {
+            "t": "2394",
+            "why": "That is 4 s.f. Keep 2 figures and fill zeros."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Write 3.862 to 2 significant figures.",
+      "big": [
+        [
+          {
+            "t": "3.862"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "3.9",
+            "ok": true,
+            "why": "Yes. Keep 3 and 8; the next digit 6 rounds up."
+          },
+          {
+            "t": "3.8",
+            "why": "The next digit 6 rounds the 8 up to 9."
+          },
+          {
+            "t": "3.86",
+            "why": "That is 3 s.f. Keep 2 figures."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote 0.004068 to 2 s.f. = 0.0040. What did she do?",
+        "choices": [
+          {
+            "t": "cut off without rounding",
+            "ok": true,
+            "why": "Yes. The next digit 6 rounds the 0 up."
+          },
+          {
+            "t": "counted 2 decimal places",
+            "why": "That gives 0.00, not 0.0040."
+          },
+          {
+            "t": "kept 3 figures",
+            "why": "That gives 0.00407, not 0.0040."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "0.004068 to 2 s.f. = 0.0040",
+        "note": "Keep 4 and 0. The next digit 6 rounds the 0 up: 0.0041."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote 0.004068 to 2 s.f. = 0.041. What did he do?",
+        "choices": [
+          {
+            "t": "lost one zero at the front",
+            "ok": true,
+            "why": "Yes. 0.041 is ten times too big."
+          },
+          {
+            "t": "rounded up wrongly",
+            "why": "Rounding is right; the zeros changed the size."
+          },
+          {
+            "t": "kept only 1 figure",
+            "why": "That gives 0.004, not 0.041."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "0.004068 to 2 s.f. = 0.041",
+        "note": "Count the zeros after the point: 0.0041."
+      }
+    },
+    {
+      "instruction": "Careful. Do leading zeros count as significant figures?",
+      "check": {
+        "choices": [
+          {
+            "t": "No: start at the first non-zero digit",
+            "ok": true,
+            "why": "Yes. 0.0456 has 2 s.f., not 5."
+          },
+          {
+            "t": "Yes: every zero counts",
+            "why": "0.0456 has 2 s.f., not 5."
+          },
+          {
+            "t": "Only the last zero counts",
+            "why": "Leading zeros never count; zeros at the end do."
+          }
+        ],
+        "say": "Leading zeros are place holders, not significant."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "0.0456 = 0.046 to 2 s.f.",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "45962 = 46000 to 3 s.f.",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "start at the first digit not zero",
+          "targets": [
+            "res"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "count from there; the next digit decides",
+          "targets": [
+            "res",
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "fill the places so the size stays",
+          "targets": [
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Round 0.004068 to 2 significant figures.",
     "answer": "0.0041",
@@ -96,7 +494,8 @@
         "mistakeId": "DEC-8.05/m5",
         "failingStep": "DEC-8.05/s2"
       }
-    ]
+    ],
+    "instruction": "Round 0.004068 to 2 significant figures. Type the answer."
   },
   "weDo": [
     {
@@ -107,7 +506,8 @@
         "37/500",
         "0.074",
         "0.0740"
-      ]
+      ],
+      "instruction": "Round 0.07382 to 2 significant figures. Type the answer."
     },
     {
       "prompt": "Write 5.0472 correct to 3 significant figures",
@@ -118,7 +518,8 @@
         "5 1/20",
         "5.05",
         "5.050"
-      ]
+      ],
+      "instruction": "Write 5.0472 correct to 3 significant figures."
     },
     {
       "prompt": "Round 2394 to the nearest 100, then say it as 2 s.f",
@@ -129,7 +530,8 @@
         "2400.0",
         "+2400",
         "2400.00"
-      ]
+      ],
+      "instruction": "Round 2394 to 2 significant figures. Type the answer."
     }
   ],
   "mistakes": [

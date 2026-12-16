@@ -1,0 +1,127 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the number being divided.",
+      "big": [[{"t":"8.4","role":"decimal","id":"a-d"},{"t":" ÷ 3"}]],
+      "tap": {"role":"decimal","done":"8.4 is being divided into 3 equal parts.","notes":["8.4 ÷ 3"],"say":"The point in 8.4 goes straight up.","wrong":"Tap the decimal number, 8.4."}
+    },
+    {
+      "instruction": "Where does the point in the answer go?",
+      "big": [[{"t":"8.4","id":"a-d"},{"t":" ÷ 3"}]],
+      "check": {"choices": [
+        {"t":"straight above the point in 8.4","ok":true,"why":"Yes. The point in the answer lines up with the point."},
+        {"t":"at the end of the answer","why":"Then 2.8 would read 28. Check: 3 × 28 = 84."},
+        {"t":"one place to the left","why":"Straight above, not left. Check 3 × 0.28."}
+      ]}
+    },
+    {
+      "instruction": "Divide 8.4 by 3. [[Press]] the buttons.",
+      "big": [[{"t":"8.4 ÷ 3"}]],
+      "reveal": [
+        {"button":"Point straight up","rows":[[{"t":"8.4  ->  8.4"}]]},
+        {"button":"Divide digit by digit","rows":[[{"t":"8 ÷ 3 = 2 remainder 2"}]]},
+        {"button":"Bring down the 4","rows":[[{"t":"24 ÷ 3 = 8"}]]},
+        {"button":"Answer","rows":[[{"t":"8.4 ÷ 3 = 2.8"}]]}
+      ]
+    },
+    {
+      "instruction": "756 ÷ 4 = 189. So what is 7.56 ÷ 4?",
+      "big": [[{"t":"7.56 ÷ 4"}]],
+      "check": {"choices": [
+        {"t":"1.89","ok":true,"why":"Yes. 7.56 is about 8, and 8 ÷ 4 = 2."},
+        {"t":"189","why":"7.56 is about 8. Is 189 near 2? Put the point up."},
+        {"t":"18.9","why":"4 × 18.9 is far bigger than 7.56. Line the point up."}
+      ]},
+      "rule": {"text":"Point straight above the point.\nDivide digit by digit.\nBring down every digit.","say":"The point goes straight up into the answer."}
+    },
+    {
+      "instruction": "Work out 6.4 ÷ 2.",
+      "big": [[{"t":"6.4 ÷ 2"}]],
+      "check": {"choices": [
+        {"t":"3.2","ok":true,"why":"Yes. Point above the point, 64 ÷ 2 = 32."},
+        {"t":"32","why":"6.4 is about 6, and 6 ÷ 2 = 3. 32 is too big."},
+        {"t":"0.32","why":"2 × 0.32 is less than 1. 6.4 ÷ 2 is about 3."}
+      ]}
+    },
+    {
+      "instruction": "Work out 0.72 ÷ 8.",
+      "big": [[{"t":"0.72 ÷ 8"}]],
+      "check": {"choices": [
+        {"t":"0.09","ok":true,"why":"Yes. 72 ÷ 8 = 9, and the 0 in tenths stays."},
+        {"t":"0.9","why":"0.9 × 8 = 7.2, ten times too big."},
+        {"t":"9","why":"9 × 8 = 72, far bigger than 0.72. The point stays."}
+      ]}
+    },
+    {
+      "instruction": "9.3 litres into 6 jugs. [[Press]] the buttons.",
+      "big": [[{"t":"9.3 ÷ 6"}]],
+      "reveal": [
+        {"button":"Point straight up","rows":[[{"t":"9 ÷ 6 = 1 remainder 3"}]]},
+        {"button":"Bring down the 3","rows":[[{"t":"33 ÷ 6 = 5 remainder 3"}]]},
+        {"button":"Write a zero and carry on","rows":[[{"t":"30 ÷ 6 = 5"}]]},
+        {"button":"Answer","rows":[[{"t":"9.3 ÷ 6 = 1.55 litres"}]]}
+      ]
+    },
+    {
+      "instruction": "9.3 litres shared into 6 jugs. How much each?",
+      "check": {"choices": [
+        {"t":"1.55 litres","ok":true,"why":"Yes. 6 × 1.55 = 9.3."},
+        {"t":"15.5 litres","why":"6 × 15.5 = 93, far more than 9.3."},
+        {"t":"1.5 litres","why":"6 × 1.5 = 9.0. There is 0.3 still to share."}
+      ]}
+    },
+    {
+      "instruction": "Work out 7.5 ÷ 6.",
+      "big": [[{"t":"7.5 ÷ 6"}]],
+      "check": {"choices": [
+        {"t":"1.25","ok":true,"why":"Yes. 7.50 ÷ 6 = 1.25."},
+        {"t":"12.5","why":"7.5 is about 6, and 6 ÷ 6 = 1. 12.5 is too big."},
+        {"t":"1.2","why":"6 × 1.2 = 7.2. Write a zero and carry on: 1.25."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama wrote 7.56 ÷ 4 = 189. What did she do?","choices": [
+        {"t":"forgot the point","ok":true,"why":"Yes. 756 ÷ 4 = 189, but 7.56 is about 8."},
+        {"t":"put the point too far right","why":"That gives 18.9. Her answer has no point."},
+        {"t":"divided the parts separately","why":"That gives 1.14, not 189."}
+      ]},
+      "mistake": {"wrong":"7.56 ÷ 4 = 189","note":"7.56 is about 8, so the answer is about 2: 1.89."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben wrote 7.56 ÷ 4 = 1.14. What did he do?","choices": [
+        {"t":"divided 7 and 56 separately","ok":true,"why":"Yes. He did 7 ÷ 4 and 56 ÷ 4 apart."},
+        {"t":"forgot the point","why":"Forgetting the point gives 189. He split the parts."},
+        {"t":"misplaced the point","why":"That gives 18.9 or 0.189, not 1.14."}
+      ]},
+      "mistake": {"wrong":"7.56 ÷ 4 = 1.14","note":"7 ÷ 4 leaves 3. Bring down 5: 35 ÷ 4 = 8 r 3, then 36 ÷ 4 = 9."}
+    },
+    {
+      "instruction": "Careful. Does a remainder mean you stop?",
+      "check": {"choices": [
+        {"t":"No: add a zero and carry on","ok":true,"why":"Yes. 7.50 ÷ 6 keeps going to 1.25."},
+        {"t":"Yes: just write the remainder","why":"A decimal can have zeros after it. Keep dividing."},
+        {"t":"Yes: round it off","why":"There is an exact answer: add a zero and carry on."}
+      ],"say":"Add a zero and keep dividing."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"8.4 ÷ 3 = 2.8","id":"res"}],
+        [{"t":"7.56 ÷ 4 = 1.89","id":"res2"}]
+      ],
+      "recap": [
+        {"text":"point straight above the point","targets":["res"],"side":"above","tilt":-3},
+        {"text":"divide digit by digit, bring down all","targets":["res","res2"],"tone":"green","side":"below","tilt":2},
+        {"text":"left over? add a zero and carry on","targets":["res2"],"tone":"green","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "Work out 7.56 ÷ 4. Type the decimal.",
+  "weDoInstructions": [
+    "Work out 6.4 ÷ 2. Type the decimal.",
+    "Work out 0.72 ÷ 8. Type the decimal.",
+    "Work out 7.5 ÷ 6. Type the decimal."
+  ]
+}

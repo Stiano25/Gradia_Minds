@@ -57,6 +57,396 @@
       "note": "Dividing by a number less than 1 makes the answer bigger. 0.3 fits into 6 many times, so the answer must be bigger than 6."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the number you divide by.",
+      "big": [
+        [
+          {
+            "t": "6 ÷ "
+          },
+          {
+            "t": "0.3",
+            "role": "divisor",
+            "id": "a-div"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "divisor",
+        "done": "0.3 is the number you divide by. One place.",
+        "notes": [
+          "1 place"
+        ],
+        "say": "Make the number you divide by a whole number.",
+        "wrong": "That is the 6. Tap 0.3."
+      }
+    },
+    {
+      "instruction": "How many places to make 0.3 whole?",
+      "check": {
+        "choices": [
+          {
+            "t": "1 place",
+            "ok": true,
+            "why": "Yes. Move once: 0.3 becomes 3."
+          },
+          {
+            "t": "2 places",
+            "why": "Moving twice gives 30, not 3."
+          },
+          {
+            "t": "0 places",
+            "why": "0.3 is not whole yet. Move once."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work 6 ÷ 0.3. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "6 ÷ 0.3"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Count places in 0.3",
+          "rows": [
+            [
+              {
+                "t": "0.3 has 1 place: times 10"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Move both points",
+          "rows": [
+            [
+              {
+                "t": "6 becomes 60 and 0.3 becomes 3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Divide",
+          "rows": [
+            [
+              {
+                "t": "60 ÷ 3 = 20"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Is 6 ÷ 0.3 bigger or smaller than 6?",
+      "big": [
+        [
+          {
+            "t": "6 ÷ 0.3"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "bigger: 20",
+            "ok": true,
+            "why": "Yes. 0.3 is less than 1, so many fit into 6."
+          },
+          {
+            "t": "smaller: dividing shrinks it",
+            "why": "Dividing by 1 keeps it. Dividing by 0.3 makes it bigger."
+          },
+          {
+            "t": "the same: 6",
+            "why": "0.3 is not 1, so the answer is not 6."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Make the divisor whole.\nMove the point in both.\nThen divide as usual.",
+        "say": "Move the point in both numbers."
+      }
+    },
+    {
+      "instruction": "Work out 8 ÷ 0.4.",
+      "big": [
+        [
+          {
+            "t": "8 ÷ 0.4"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "20",
+            "ok": true,
+            "why": "Yes. 80 ÷ 4 = 20."
+          },
+          {
+            "t": "2",
+            "why": "0.4 × 2 = 0.8, ten times too small."
+          },
+          {
+            "t": "3.2",
+            "why": "3.2 is 8 × 0.4. The question says divide."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 0.9 ÷ 0.03.",
+      "big": [
+        [
+          {
+            "t": "0.9 ÷ 0.03"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "30",
+            "ok": true,
+            "why": "Yes. 2 places: 90 ÷ 3 = 30."
+          },
+          {
+            "t": "3",
+            "why": "0.03 × 3 = 0.09, ten times too small."
+          },
+          {
+            "t": "0.027",
+            "why": "0.027 is 0.9 × 0.03. The question says divide."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "4.5 L into 0.15 L cups. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "4.5 ÷ 0.15"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Count places in 0.15",
+          "rows": [
+            [
+              {
+                "t": "0.15 has 2 places: times 100"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Move both points",
+          "rows": [
+            [
+              {
+                "t": "4.5 becomes 450 and 0.15 becomes 15"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Divide",
+          "rows": [
+            [
+              {
+                "t": "450 ÷ 15 = 30"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "4.5 ÷ 0.15 = 30 cups"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "How many 0.15 L cups fill a 4.5 L jug?",
+      "check": {
+        "choices": [
+          {
+            "t": "30 cups",
+            "ok": true,
+            "why": "Yes. 30 × 0.15 = 4.5."
+          },
+          {
+            "t": "3 cups",
+            "why": "3 × 0.15 = 0.45, ten times too small."
+          },
+          {
+            "t": "300 cups",
+            "why": "300 × 0.15 = 45, too much for 4.5 L."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 1.5 ÷ 0.6.",
+      "big": [
+        [
+          {
+            "t": "1.5 ÷ 0.6"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "2.5",
+            "ok": true,
+            "why": "Yes. 1 place: 15 ÷ 6 = 2.5."
+          },
+          {
+            "t": "0.25",
+            "why": "0.6 × 0.25 = 0.15, ten times too small."
+          },
+          {
+            "t": "4",
+            "why": "0.6 × 4 = 2.4, more than 1.5."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote 7.2 ÷ 0.06 = 12. What did she do?",
+        "choices": [
+          {
+            "t": "moved 7.2 only 1 place",
+            "ok": true,
+            "why": "Yes. She did 72 ÷ 6. 7.2 must become 720."
+          },
+          {
+            "t": "moved the point left",
+            "why": "Moving left gives 0.12, not 12."
+          },
+          {
+            "t": "multiplied instead",
+            "why": "Multiplying gives 0.432, not 12."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "7.2 ÷ 0.06 = 12",
+        "note": "Both numbers move 2 places: 720 ÷ 6 = 120."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote 7.2 ÷ 0.06 = 0.432. What did he do?",
+        "choices": [
+          {
+            "t": "multiplied instead of dividing",
+            "ok": true,
+            "why": "Yes. 0.06 is tiny, so many fit into 7.2."
+          },
+          {
+            "t": "moved the point left",
+            "why": "Moving left gives 0.12, not 0.432."
+          },
+          {
+            "t": "moved only one number",
+            "why": "That gives 1.2. His answer is a product."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "7.2 ÷ 0.06 = 0.432",
+        "note": "How many 0.06 fit in 7.2? Many: 120."
+      }
+    },
+    {
+      "instruction": "Careful. Does dividing always make a number smaller?",
+      "check": {
+        "choices": [
+          {
+            "t": "No: 6 ÷ 0.3 = 20 is bigger",
+            "ok": true,
+            "why": "Yes. Dividing by less than 1 makes it bigger."
+          },
+          {
+            "t": "Yes: divide always means smaller",
+            "why": "0.3 is less than 1, so many 0.3s fit into 6."
+          },
+          {
+            "t": "Only with big numbers",
+            "why": "Any divisor below 1 makes the answer bigger."
+          }
+        ],
+        "say": "Dividing by less than 1 makes it bigger."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "6 ÷ 0.3 = 20",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "7.2 ÷ 0.06 = 120",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "make the number you divide by whole",
+          "targets": [
+            "res"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "move the point in both, same places",
+          "targets": [
+            "res",
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "dividing by less than 1 gives a bigger answer",
+          "targets": [
+            "res"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "7.2 ÷ 0.06",
     "answer": "120",
@@ -88,7 +478,8 @@
         "mistakeId": "DEC-7.05/m4",
         "failingStep": "DEC-7.05/s1"
       }
-    ]
+    ],
+    "instruction": "Work out 7.2 ÷ 0.06. Type the number."
   },
   "weDo": [
     {
@@ -100,7 +491,8 @@
         "20.0",
         "+20",
         "20.00"
-      ]
+      ],
+      "instruction": "Work out 8 ÷ 0.4. Type the number."
     },
     {
       "prompt": "0.9 ÷ 0.03",
@@ -111,7 +503,8 @@
         "30.0",
         "+30",
         "30.00"
-      ]
+      ],
+      "instruction": "Work out 0.9 ÷ 0.03. Type the number."
     },
     {
       "prompt": "1.5 ÷ 0.6",
@@ -122,7 +515,8 @@
         "2 1/2",
         "2.5",
         "2.50"
-      ]
+      ],
+      "instruction": "Work out 1.5 ÷ 0.6. Type the decimal."
     }
   ],
   "mistakes": [
