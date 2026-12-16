@@ -349,6 +349,15 @@
       "900.00"
     ],
     "form": null,
+    "unit": {
+      "want": "bags",
+      "choices": [
+        "bags",
+        "kg",
+        "days",
+        "KSh"
+      ]
+    },
     "distractors": [
       {
         "value": "81000",
@@ -389,6 +398,15 @@
         "+300",
         "300.00"
       ],
+      "unit": {
+        "want": "trays",
+        "choices": [
+          "trays",
+          "kg",
+          "KSh",
+          "hours"
+        ]
+      },
       "instruction": "Find the number of trays."
     },
     {
@@ -401,6 +419,15 @@
         "+257000",
         "257000.00"
       ],
+      "unit": {
+        "want": "KSh",
+        "choices": [
+          "KSh",
+          "kg",
+          "litres",
+          "hours"
+        ]
+      },
       "instruction": "How much is left? Type the number only."
     },
     {
@@ -413,6 +440,15 @@
         "+8",
         "8.00"
       ],
+      "unit": {
+        "want": "tanks",
+        "choices": [
+          "tanks",
+          "litres",
+          "kg",
+          "KSh"
+        ]
+      },
       "instruction": "How many tanks does one village fill?"
     }
   ],
@@ -468,6 +504,15 @@
           "40000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 160,000 and 4 and divided.",
           "WHL-7.04/s3": "You shared 160,000 into 4 groups: 40,000 in each."
@@ -517,6 +562,15 @@
           "35000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 245,000 and 7 and divided.",
           "WHL-7.04/s3": "You shared 245,000 into 7 groups: 35,000 in each."
@@ -566,6 +620,15 @@
           "152000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 8,000 and 19 and multiplied."
         },
@@ -614,6 +677,15 @@
           "55000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 5,000 and 11 and multiplied."
         },
@@ -758,6 +830,15 @@
           "112000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 8,000 and 14 and multiplied."
         },
@@ -806,6 +887,15 @@
           "15000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 90,000 and 6 and divided.",
           "WHL-7.04/s3": "You shared 90,000 into 6 groups: 15,000 in each."
@@ -1050,6 +1140,15 @@
           "35000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 210,000 and 6 and divided.",
           "WHL-7.04/s3": "You shared 210,000 into 6 groups: 35,000 in each."
@@ -1099,6 +1198,15 @@
           "24000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 72,000 and 3 and divided.",
           "WHL-7.04/s3": "You shared 72,000 into 3 groups: 24,000 in each."
@@ -1197,6 +1305,15 @@
           "24000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 2,000 and 12 and multiplied."
         },
@@ -1245,6 +1362,15 @@
           "55000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 330,000 and 6 and divided.",
           "WHL-7.04/s3": "You shared 330,000 into 6 groups: 55,000 in each."
@@ -1343,6 +1469,15 @@
           "15000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 45,000 and 3 and divided.",
           "WHL-7.04/s3": "You shared 45,000 into 3 groups: 15,000 in each."
@@ -1392,6 +1527,15 @@
           "12000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 72,000 and 6 and divided.",
           "WHL-7.04/s3": "You shared 72,000 into 6 groups: 12,000 in each."
@@ -1490,6 +1634,15 @@
           "48000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 8,000 and 6 and multiplied."
         },
@@ -1538,6 +1691,15 @@
           "35000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 140,000 and 4 and divided.",
           "WHL-7.04/s3": "You shared 140,000 into 4 groups: 35,000 in each."
@@ -1587,6 +1749,15 @@
           "42000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 6,000 and 7 and multiplied."
         },
@@ -1635,6 +1806,15 @@
           "32000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 4,000 and 8 and multiplied."
         },
@@ -1829,6 +2009,15 @@
           "12000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 2,000 and 6 and multiplied."
         },
@@ -1877,6 +2066,15 @@
           "15000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 120,000 and 8 and divided.",
           "WHL-7.04/s3": "You shared 120,000 into 8 groups: 15,000 in each."
@@ -1926,6 +2124,15 @@
           "12000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 84,000 and 7 and divided.",
           "WHL-7.04/s3": "You shared 84,000 into 7 groups: 12,000 in each."
@@ -2023,6 +2230,15 @@
           "15000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 135,000 and 9 and divided.",
           "WHL-7.04/s3": "You shared 135,000 into 9 groups: 15,000 in each."
@@ -2169,6 +2385,15 @@
           "100000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 5,000 and 20 and multiplied."
         },
@@ -2265,6 +2490,15 @@
           "34000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 2,000 and 17 and multiplied."
         },
@@ -2313,6 +2547,15 @@
           "12000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 48,000 and 4 and divided.",
           "WHL-7.04/s3": "You shared 48,000 into 4 groups: 12,000 in each."
@@ -2362,6 +2605,15 @@
           "24000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 144,000 and 6 and divided.",
           "WHL-7.04/s3": "You shared 144,000 into 6 groups: 24,000 in each."
@@ -2411,6 +2663,15 @@
           "114000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 6,000 and 19 and multiplied."
         },
@@ -2459,6 +2720,15 @@
           "84000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 6,000 and 14 and multiplied."
         },
@@ -2507,6 +2777,15 @@
           "21000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 3,000 and 7 and multiplied."
         },
@@ -2555,6 +2834,15 @@
           "96000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 6,000 and 16 and multiplied."
         },
@@ -2747,6 +3035,15 @@
           "28000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 4,000 and 7 and multiplied."
         },
@@ -2795,6 +3092,15 @@
           "40000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 360,000 and 9 and divided.",
           "WHL-7.04/s3": "You shared 360,000 into 9 groups: 40,000 in each."
@@ -2941,6 +3247,15 @@
           "44000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 4,000 and 11 and multiplied."
         },
@@ -3086,6 +3401,15 @@
           "36000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 6,000 and 6 and multiplied."
         },
@@ -3232,6 +3556,15 @@
           "66000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seats",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "seats"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 6,000 and 11 and multiplied."
         },
@@ -3329,6 +3662,15 @@
           "40000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 200,000 and 5 and divided.",
           "WHL-7.04/s3": "You shared 200,000 into 5 groups: 40,000 in each."
@@ -3380,6 +3722,15 @@
           "228000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 18,000 by 21, then took away 150,000.",
           "WHL-7.04/s3": "You did not stop at 378,000: the 150,000 for fuel and repairs came off."
@@ -3431,6 +3782,15 @@
           "400000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 16,000 by 30, then took away 80,000.",
           "WHL-7.04/s3": "You did not stop at 480,000: the 80,000 for fuel and repairs came off."
@@ -3482,6 +3842,15 @@
           "282000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 16,000 by 27, then took away 150,000.",
           "WHL-7.04/s3": "You did not stop at 432,000: the 150,000 for fuel and repairs came off."
@@ -3533,6 +3902,15 @@
           "383000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 21,000 by 23, then took away 100,000.",
           "WHL-7.04/s3": "You did not stop at 483,000: the 100,000 for fuel and repairs came off."
@@ -3584,6 +3962,15 @@
           "460.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "KSh",
+            "bags",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 800, 23 and 40.",
           "WHL-7.04/s3": "You multiplied 800 by 23 and divided by 40: 460."
@@ -3683,6 +4070,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cartons",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "cartons"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used the 1,400 learners, 12 books each and 13,560 in the store.",
           "WHL-7.04/s3": "You took 13,560 from 16,800 and divided by 120: 27 cartons."
@@ -3735,6 +4131,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tanks",
+          "choices": [
+            "tanks",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 32,000, 8 and 1,000.",
           "WHL-7.04/s3": "You shared 32,000 litres among 8 villages, then by 1,000: 4 tanks."
@@ -3786,6 +4191,15 @@
           "41.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cartons",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "cartons"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used the 950 learners, 8 books each and 5,550 in the store.",
           "WHL-7.04/s3": "You took 5,550 from 7,600 and divided by 50: 41 cartons."
@@ -3837,6 +4251,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tanks",
+          "choices": [
+            "tanks",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 52,800, 4 and 1,200.",
           "WHL-7.04/s3": "You shared 52,800 litres among 4 villages, then by 1,200: 11 tanks."
@@ -3888,6 +4311,15 @@
           "210000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 14,500 by 20, then took away 80,000.",
           "WHL-7.04/s3": "You did not stop at 290,000: the 80,000 for fuel and repairs came off."
@@ -4088,6 +4520,15 @@
           "600.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "KSh",
+            "bags",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 1,200, 20 and 40.",
           "WHL-7.04/s3": "You multiplied 1,200 by 20 and divided by 40: 600."
@@ -4138,6 +4579,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cartons",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "cartons"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used the 1,600 learners, 6 books each and 6,720 in the store.",
           "WHL-7.04/s3": "You took 6,720 from 9,600 and divided by 120: 24 cartons."
@@ -4190,6 +4640,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cartons",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "cartons"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used the 800 learners, 6 books each and 1,920 in the store.",
           "WHL-7.04/s3": "You took 1,920 from 4,800 and divided by 120: 24 cartons."
@@ -4339,6 +4798,15 @@
           "375000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 21,000 by 25, then took away 150,000.",
           "WHL-7.04/s3": "You did not stop at 525,000: the 150,000 for fuel and repairs came off."
@@ -4390,6 +4858,15 @@
           "348000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 16,000 by 28, then took away 100,000.",
           "WHL-7.04/s3": "You did not stop at 448,000: the 100,000 for fuel and repairs came off."
@@ -4441,6 +4918,15 @@
           "32.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cartons",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "cartons"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used the 1,600 learners, 9 books each and 10,560 in the store.",
           "WHL-7.04/s3": "You took 10,560 from 14,400 and divided by 120: 32 cartons."
@@ -4493,6 +4979,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tanks",
+          "choices": [
+            "tanks",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 40,000, 8 and 500.",
           "WHL-7.04/s3": "You shared 40,000 litres among 8 villages, then by 500: 10 tanks."
@@ -4592,6 +5087,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tanks",
+          "choices": [
+            "tanks",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 48,000, 8 and 1,500.",
           "WHL-7.04/s3": "You shared 48,000 litres among 8 villages, then by 1,500: 4 tanks."
@@ -4643,6 +5147,15 @@
           "234000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 16,000 by 24, then took away 150,000.",
           "WHL-7.04/s3": "You did not stop at 384,000: the 150,000 for fuel and repairs came off."
@@ -4744,6 +5257,15 @@
           "259000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 14,500 by 22, then took away 60,000.",
           "WHL-7.04/s3": "You did not stop at 319,000: the 60,000 for fuel and repairs came off."
@@ -4795,6 +5317,15 @@
           "420.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "KSh",
+            "bags",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 2,700, 14 and 90.",
           "WHL-7.04/s3": "You multiplied 2,700 by 14 and divided by 90: 420."
@@ -4845,6 +5376,15 @@
           "31.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cartons",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "cartons"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used the 1,400 learners, 9 books each and 11,050 in the store.",
           "WHL-7.04/s3": "You took 11,050 from 12,600 and divided by 50: 31 cartons."
@@ -4897,6 +5437,15 @@
           "240.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "KSh",
+            "bags",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 500, 12 and 25.",
           "WHL-7.04/s3": "You multiplied 500 by 12 and divided by 25: 240."
@@ -4996,6 +5545,15 @@
           "346000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 14,500 by 28, then took away 60,000.",
           "WHL-7.04/s3": "You did not stop at 406,000: the 60,000 for fuel and repairs came off."
@@ -5047,6 +5605,15 @@
           "640.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "KSh",
+            "bags",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 1,000, 16 and 25.",
           "WHL-7.04/s3": "You multiplied 1,000 by 16 and divided by 25: 640."
@@ -5097,6 +5664,15 @@
           "44.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cartons",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "cartons"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used the 1,400 learners, 6 books each and 4,000 in the store.",
           "WHL-7.04/s3": "You took 4,000 from 8,400 and divided by 100: 44 cartons."
@@ -5149,6 +5725,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tanks",
+          "choices": [
+            "tanks",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 20,000, 4 and 500.",
           "WHL-7.04/s3": "You shared 20,000 litres among 4 villages, then by 500: 10 tanks."
@@ -5199,6 +5784,15 @@
           "55.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cartons",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "cartons"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used the 950 learners, 9 books each and 1,950 in the store.",
           "WHL-7.04/s3": "You took 1,950 from 8,550 and divided by 120: 55 cartons."
@@ -5242,6 +5836,15 @@
           "232000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 16,000 by 22, then took away 120,000.",
           "WHL-7.04/s3": "You did not stop at 352,000: the 120,000 for fuel and repairs came off."
@@ -5293,6 +5896,15 @@
           "510.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "KSh",
+            "bags",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 1,500, 17 and 50.",
           "WHL-7.04/s3": "You multiplied 1,500 by 17 and divided by 50: 510."
@@ -5343,6 +5955,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tanks",
+          "choices": [
+            "tanks",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 17,500, 5 and 500.",
           "WHL-7.04/s3": "You shared 17,500 litres among 5 villages, then by 500: 7 tanks."
@@ -5393,6 +6014,15 @@
           "1080.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "KSh",
+            "bags",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 1,200, 18 and 20.",
           "WHL-7.04/s3": "You multiplied 1,200 by 18 and divided by 20: 1,080."
@@ -5443,6 +6073,15 @@
           "162500.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 12,500 by 21, then took away 100,000.",
           "WHL-7.04/s3": "You did not stop at 262,500: the 100,000 for fuel and repairs came off."
@@ -5494,6 +6133,15 @@
           "34.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cartons",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "cartons"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used the 1,600 learners, 9 books each and 11,000 in the store.",
           "WHL-7.04/s3": "You took 11,000 from 14,400 and divided by 100: 34 cartons."
@@ -5596,6 +6244,15 @@
           "750.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "KSh",
+            "bags",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 2,000, 15 and 40.",
           "WHL-7.04/s3": "You multiplied 2,000 by 15 and divided by 40: 750."
@@ -5646,6 +6303,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cartons",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "cartons"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used the 1,600 learners, 12 books each and 15,700 in the store.",
           "WHL-7.04/s3": "You took 15,700 from 19,200 and divided by 100: 35 cartons."
@@ -5698,6 +6364,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tanks",
+          "choices": [
+            "tanks",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 86,400, 6 and 1,200.",
           "WHL-7.04/s3": "You shared 86,400 litres among 6 villages, then by 1,200: 12 tanks."
@@ -5749,6 +6424,15 @@
           "336000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 18,000 by 22, then took away 60,000.",
           "WHL-7.04/s3": "You did not stop at 396,000: the 60,000 for fuel and repairs came off."
@@ -5900,6 +6584,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tanks",
+          "choices": [
+            "tanks",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 51,200, 8 and 800.",
           "WHL-7.04/s3": "You shared 51,200 litres among 8 villages, then by 800: 8 tanks."
@@ -5950,6 +6643,15 @@
           "600.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "KSh",
+            "bags",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 2,500, 12 and 50.",
           "WHL-7.04/s3": "You multiplied 2,500 by 12 and divided by 50: 600."
@@ -6000,6 +6702,15 @@
           "53.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cartons",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "cartons"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used the 1,600 learners, 12 books each and 12,840 in the store.",
           "WHL-7.04/s3": "You took 12,840 from 19,200 and divided by 120: 53 cartons."
@@ -6052,6 +6763,15 @@
           "390.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "KSh",
+            "bags",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 1,500, 13 and 50.",
           "WHL-7.04/s3": "You multiplied 1,500 by 13 and divided by 50: 390."
@@ -6102,6 +6822,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tanks",
+          "choices": [
+            "tanks",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 35,000, 5 and 1,000.",
           "WHL-7.04/s3": "You shared 35,000 litres among 5 villages, then by 1,000: 7 tanks."
@@ -6153,6 +6882,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tanks",
+          "choices": [
+            "tanks",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 60,000, 6 and 2,000.",
           "WHL-7.04/s3": "You shared 60,000 litres among 6 villages, then by 2,000: 5 tanks."
@@ -6253,6 +6991,15 @@
           "1200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "KSh",
+            "bags",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 2,500, 24 and 50.",
           "WHL-7.04/s3": "You multiplied 2,500 by 24 and divided by 50: 1,200."
@@ -6352,6 +7099,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tanks",
+          "choices": [
+            "tanks",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You used all three numbers: 18,000, 4 and 1,500.",
           "WHL-7.04/s3": "You shared 18,000 litres among 4 villages, then by 1,500: 3 tanks."
@@ -6409,6 +7165,15 @@
           "46200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kWh",
+          "choices": [
+            "kWh",
+            "km",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You took 300 from 2,400 and multiplied by 22: 46,200.",
           "WHL-7.04/s3": "You did not stop at 52,800 kWh: you took away the village's 300 each day."
@@ -6469,6 +7234,15 @@
           "231.00"
         ],
         "form": null,
+        "unit": {
+          "want": "batteries",
+          "choices": [
+            "days",
+            "kg",
+            "KSh",
+            "batteries"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 46,200 kWh and 200 kWh batteries and divided.",
           "WHL-7.04/s3": "You divided 46,200 kWh by 200: 231 batteries."
@@ -6524,6 +7298,15 @@
           "46800.00"
         ],
         "form": null,
+        "unit": {
+          "want": "passengers",
+          "choices": [
+            "KSh",
+            "days",
+            "kg",
+            "passengers"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 1,800 and 26 and multiplied."
         },
@@ -6583,6 +7366,15 @@
           "2340000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 46,800 passengers by KSh 50: KSh 2,340,000.",
           "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 26 days."
@@ -6648,6 +7440,15 @@
           "234000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined KSh 2,340,000 and the 10 buses and divided.",
           "WHL-7.04/s3": "You shared KSh 2,340,000 among 10 buses: KSh 234,000 each."
@@ -6704,6 +7505,15 @@
           "18000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kWh",
+          "choices": [
+            "kWh",
+            "km",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You took 300 from 1,800 and multiplied by 12: 18,000.",
           "WHL-7.04/s3": "You did not stop at 21,600 kWh: you took away the village's 300 each day."
@@ -6764,6 +7574,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "batteries",
+          "choices": [
+            "days",
+            "kg",
+            "KSh",
+            "batteries"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 18,000 kWh and 200 kWh batteries and divided.",
           "WHL-7.04/s3": "You divided 18,000 kWh by 200: 90 batteries."
@@ -6819,6 +7638,15 @@
           "93000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "passengers",
+          "choices": [
+            "KSh",
+            "days",
+            "kg",
+            "passengers"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 3,100 and 30 and multiplied."
         },
@@ -6878,6 +7706,15 @@
           "9300000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 93,000 passengers by KSh 100: KSh 9,300,000.",
           "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 30 days."
@@ -6943,6 +7780,15 @@
           "1550000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined KSh 9,300,000 and the 6 buses and divided.",
           "WHL-7.04/s3": "You shared KSh 9,300,000 among 6 buses: KSh 1,550,000 each."
@@ -6999,6 +7845,15 @@
           "25200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kWh",
+          "choices": [
+            "kWh",
+            "km",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You took 400 from 1,800 and multiplied by 18: 25,200.",
           "WHL-7.04/s3": "You did not stop at 32,400 kWh: you took away the village's 400 each day."
@@ -7059,6 +7914,15 @@
           "252.00"
         ],
         "form": null,
+        "unit": {
+          "want": "batteries",
+          "choices": [
+            "days",
+            "kg",
+            "KSh",
+            "batteries"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 25,200 kWh and 100 kWh batteries and divided.",
           "WHL-7.04/s3": "You divided 25,200 kWh by 100: 252 batteries."
@@ -7114,6 +7978,15 @@
           "54050.00"
         ],
         "form": null,
+        "unit": {
+          "want": "passengers",
+          "choices": [
+            "KSh",
+            "days",
+            "kg",
+            "passengers"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 2,350 and 23 and multiplied."
         },
@@ -7173,6 +8046,15 @@
           "4324000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 54,050 passengers by KSh 80: KSh 4,324,000.",
           "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 23 days."
@@ -7238,6 +8120,15 @@
           "432400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined KSh 4,324,000 and the 10 buses and divided.",
           "WHL-7.04/s3": "You shared KSh 4,324,000 among 10 buses: KSh 432,400 each."
@@ -7294,6 +8185,15 @@
           "46800.00"
         ],
         "form": null,
+        "unit": {
+          "want": "passengers",
+          "choices": [
+            "KSh",
+            "days",
+            "kg",
+            "passengers"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 1,800 and 26 and multiplied."
         },
@@ -7353,6 +8253,15 @@
           "2808000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 46,800 passengers by KSh 60: KSh 2,808,000.",
           "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 26 days."
@@ -7418,6 +8327,15 @@
           "561600.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined KSh 2,808,000 and the 5 buses and divided.",
           "WHL-7.04/s3": "You shared KSh 2,808,000 among 5 buses: KSh 561,600 each."
@@ -7474,6 +8392,15 @@
           "20000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seedlings",
+          "choices": [
+            "kg",
+            "hours",
+            "seedlings",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 800 and 25 and multiplied."
         },
@@ -7596,6 +8523,15 @@
           "280.00"
         ],
         "form": null,
+        "unit": {
+          "want": "rows",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "rows"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 14,000 and rows of 50 and divided.",
           "WHL-7.04/s3": "You shared 14,000 into rows of 50: 280 rows."
@@ -7651,6 +8587,15 @@
           "25500.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seedlings",
+          "choices": [
+            "kg",
+            "hours",
+            "seedlings",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 17 and multiplied."
         },
@@ -7775,6 +8720,15 @@
           "323.00"
         ],
         "form": null,
+        "unit": {
+          "want": "rows",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "rows"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 19,380 and rows of 60 and divided.",
           "WHL-7.04/s3": "You shared 19,380 into rows of 60: 323 rows."
@@ -7837,6 +8791,15 @@
           "168.00"
         ],
         "form": null,
+        "unit": {
+          "want": "batteries",
+          "choices": [
+            "days",
+            "kg",
+            "KSh",
+            "batteries"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 25,200 kWh and 150 kWh batteries and divided.",
           "WHL-7.04/s3": "You divided 25,200 kWh by 150: 168 batteries."
@@ -7892,6 +8855,15 @@
           "48400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "passengers",
+          "choices": [
+            "KSh",
+            "days",
+            "kg",
+            "passengers"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 2,200 and 22 and multiplied."
         },
@@ -7951,6 +8923,15 @@
           "2904000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 48,400 passengers by KSh 60: KSh 2,904,000.",
           "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 22 days."
@@ -8016,6 +8997,15 @@
           "484000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined KSh 2,904,000 and the 6 buses and divided.",
           "WHL-7.04/s3": "You shared KSh 2,904,000 among 6 buses: KSh 484,000 each."
@@ -8064,6 +9054,15 @@
           "30800.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kWh",
+          "choices": [
+            "kWh",
+            "km",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You took 200 from 3,000 and multiplied by 11: 30,800.",
           "WHL-7.04/s3": "You did not stop at 33,000 kWh: you took away the village's 200 each day."
@@ -8124,6 +9123,15 @@
           "308.00"
         ],
         "form": null,
+        "unit": {
+          "want": "batteries",
+          "choices": [
+            "days",
+            "kg",
+            "KSh",
+            "batteries"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 30,800 kWh and 100 kWh batteries and divided.",
           "WHL-7.04/s3": "You divided 30,800 kWh by 100: 308 batteries."
@@ -8179,6 +9187,15 @@
           "19500.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seedlings",
+          "choices": [
+            "kg",
+            "hours",
+            "seedlings",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 13 and multiplied."
         },
@@ -8303,6 +9320,15 @@
           "217.00"
         ],
         "form": null,
+        "unit": {
+          "want": "rows",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "rows"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 10,850 and rows of 50 and divided.",
           "WHL-7.04/s3": "You shared 10,850 into rows of 50: 217 rows."
@@ -8359,6 +9385,15 @@
           "62400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kWh",
+          "choices": [
+            "kWh",
+            "km",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You took 400 from 3,000 and multiplied by 24: 62,400.",
           "WHL-7.04/s3": "You did not stop at 72,000 kWh: you took away the village's 400 each day."
@@ -8419,6 +9454,15 @@
           "624.00"
         ],
         "form": null,
+        "unit": {
+          "want": "batteries",
+          "choices": [
+            "days",
+            "kg",
+            "KSh",
+            "batteries"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 62,400 kWh and 100 kWh batteries and divided.",
           "WHL-7.04/s3": "You divided 62,400 kWh by 100: 624 batteries."
@@ -8474,6 +9518,15 @@
           "33000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seedlings",
+          "choices": [
+            "kg",
+            "hours",
+            "seedlings",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 22 and multiplied."
         },
@@ -8598,6 +9651,15 @@
           "502.00"
         ],
         "form": null,
+        "unit": {
+          "want": "rows",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "rows"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 30,120 and rows of 60 and divided.",
           "WHL-7.04/s3": "You shared 30,120 into rows of 60: 502 rows."
@@ -8654,6 +9716,15 @@
           "19000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kWh",
+          "choices": [
+            "kWh",
+            "km",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You took 200 from 1,200 and multiplied by 19: 19,000.",
           "WHL-7.04/s3": "You did not stop at 22,800 kWh: you took away the village's 200 each day."
@@ -8714,6 +9785,15 @@
           "95.00"
         ],
         "form": null,
+        "unit": {
+          "want": "batteries",
+          "choices": [
+            "days",
+            "kg",
+            "KSh",
+            "batteries"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 19,000 kWh and 200 kWh batteries and divided.",
           "WHL-7.04/s3": "You divided 19,000 kWh by 200: 95 batteries."
@@ -8769,6 +9849,15 @@
           "30000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seedlings",
+          "choices": [
+            "kg",
+            "hours",
+            "seedlings",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 1,250 and 24 and multiplied."
         },
@@ -8893,6 +9982,15 @@
           "425.00"
         ],
         "form": null,
+        "unit": {
+          "want": "rows",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "rows"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 25,500 and rows of 60 and divided.",
           "WHL-7.04/s3": "You shared 25,500 into rows of 60: 425 rows."
@@ -8949,6 +10047,15 @@
           "1800.00"
         ],
         "form": null,
+        "unit": {
+          "want": "containers",
+          "choices": [
+            "KSh",
+            "hours",
+            "containers",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 200 and 9 and multiplied."
         },
@@ -9060,6 +10167,15 @@
           "62000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "passengers",
+          "choices": [
+            "KSh",
+            "days",
+            "kg",
+            "passengers"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 3,100 and 20 and multiplied."
         },
@@ -9119,6 +10235,15 @@
           "6200000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You multiplied 62,000 passengers by KSh 100: KSh 6,200,000.",
           "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 20 days."
@@ -9184,6 +10309,15 @@
           "1550000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined KSh 6,200,000 and the 4 buses and divided.",
           "WHL-7.04/s3": "You shared KSh 6,200,000 among 4 buses: KSh 1,550,000 each."
@@ -9240,6 +10374,15 @@
           "2100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "containers",
+          "choices": [
+            "KSh",
+            "hours",
+            "containers",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 150 and 14 and multiplied."
         },
@@ -9351,6 +10494,15 @@
           "59400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kWh",
+          "choices": [
+            "kWh",
+            "km",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You took 300 from 3,000 and multiplied by 22: 59,400.",
           "WHL-7.04/s3": "You did not stop at 66,000 kWh: you took away the village's 300 each day."
@@ -9411,6 +10563,15 @@
           "495.00"
         ],
         "form": null,
+        "unit": {
+          "want": "batteries",
+          "choices": [
+            "days",
+            "kg",
+            "KSh",
+            "batteries"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 59,400 kWh and 120 kWh batteries and divided.",
           "WHL-7.04/s3": "You divided 59,400 kWh by 120: 495 batteries."
@@ -9466,6 +10627,15 @@
           "30000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seedlings",
+          "choices": [
+            "kg",
+            "hours",
+            "seedlings",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 20 and multiplied."
         },
@@ -9590,6 +10760,15 @@
           "312.00"
         ],
         "form": null,
+        "unit": {
+          "want": "rows",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "rows"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 18,720 and rows of 60 and divided.",
           "WHL-7.04/s3": "You shared 18,720 into rows of 60: 312 rows."
@@ -9646,6 +10825,15 @@
           "58800.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kWh",
+          "choices": [
+            "kWh",
+            "km",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You took 200 from 3,000 and multiplied by 21: 58,800.",
           "WHL-7.04/s3": "You did not stop at 63,000 kWh: you took away the village's 200 each day."
@@ -9706,6 +10894,15 @@
           "980.00"
         ],
         "form": null,
+        "unit": {
+          "want": "batteries",
+          "choices": [
+            "days",
+            "kg",
+            "KSh",
+            "batteries"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 58,800 kWh and 60 kWh batteries and divided.",
           "WHL-7.04/s3": "You divided 58,800 kWh by 60: 980 batteries."
@@ -9761,6 +10958,15 @@
           "51000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seedlings",
+          "choices": [
+            "kg",
+            "hours",
+            "seedlings",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 34 and multiplied."
         },
@@ -9885,6 +11091,15 @@
           "679.00"
         ],
         "form": null,
+        "unit": {
+          "want": "rows",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "rows"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You underlined 33,950 and rows of 50 and divided.",
           "WHL-7.04/s3": "You shared 33,950 into rows of 50: 679 rows."
@@ -9947,6 +11162,15 @@
           "25200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kWh",
+          "choices": [
+            "kWh",
+            "km",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.04/s1": "You took 400 from 1,800 and multiplied by 18: 25,200.",
           "WHL-7.04/s3": "You did not stop at 32,400 kWh: you took away the village's 400 each day."

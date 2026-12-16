@@ -220,6 +220,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "litres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 8.1 ÷ 0.9 became 81 ÷ 9.",
@@ -270,6 +279,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "litres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 2.4 ÷ 0.3 became 24 ÷ 3.",
@@ -470,6 +488,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "litres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 5.6 ÷ 0.7 became 56 ÷ 7.",
@@ -820,6 +847,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "litres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 3.6 ÷ 0.2 became 36 ÷ 2.",
@@ -1070,6 +1106,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "litres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 6.4 ÷ 0.8 became 64 ÷ 8.",
@@ -1320,6 +1365,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "litres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.8 ÷ 0.9 became 18 ÷ 9.",
@@ -1520,6 +1574,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "litres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.6 ÷ 0.8 became 16 ÷ 8.",
@@ -1570,6 +1633,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "litres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 3.3 ÷ 0.3 became 33 ÷ 3.",
@@ -1720,6 +1792,15 @@
           "19.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "litres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 3.8 ÷ 0.2 became 38 ÷ 2.",
@@ -2470,6 +2551,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "litres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 4.8 ÷ 0.6 became 48 ÷ 6.",
@@ -2720,6 +2810,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "litres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 0.6 ÷ 0.3 became 6 ÷ 3.",
@@ -3172,6 +3271,15 @@
           "39.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.19 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 7.41 ÷ 0.19 became 741 ÷ 19.",
@@ -3222,6 +3330,15 @@
           "37.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.07 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 2.59 ÷ 0.07 became 259 ÷ 7.",
@@ -3522,6 +3639,15 @@
           "17.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.02 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.34 ÷ 0.02 became 34 ÷ 2.",
@@ -3572,6 +3698,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bottles",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "bottles"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.13 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 4.55 ÷ 0.13 became 455 ÷ 13.",
@@ -3622,6 +3757,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.03 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.36 ÷ 0.03 became 36 ÷ 3.",
@@ -3722,6 +3866,15 @@
           "17.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bottles",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "bottles"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 3.4 ÷ 0.2 became 34 ÷ 2.",
@@ -3772,6 +3925,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bottles",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "bottles"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.4 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 7.2 ÷ 0.4 became 72 ÷ 4.",
@@ -3922,6 +4084,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.02 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.2 ÷ 0.02 became 20 ÷ 2.",
@@ -3972,6 +4143,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bottles",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "bottles"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 7.2 ÷ 0.6 became 72 ÷ 6.",
@@ -4022,6 +4202,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.04 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.72 ÷ 0.04 became 72 ÷ 4.",
@@ -4072,6 +4261,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.12 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 1.32 ÷ 0.12 became 132 ÷ 12.",
@@ -4172,6 +4370,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bottles",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "bottles"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.2 ÷ 0.3 became 12 ÷ 3.",
@@ -4372,6 +4579,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bottles",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "bottles"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.06 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.72 ÷ 0.06 became 72 ÷ 6.",
@@ -4422,6 +4638,15 @@
           "33.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.15 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 4.95 ÷ 0.15 became 495 ÷ 15.",
@@ -4472,6 +4697,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.06 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.6 ÷ 0.06 became 60 ÷ 6.",
@@ -4522,6 +4756,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bottles",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "bottles"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.13 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 3.51 ÷ 0.13 became 351 ÷ 13.",
@@ -4622,6 +4865,15 @@
           "28.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.15 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 4.2 ÷ 0.15 became 420 ÷ 15.",
@@ -4772,6 +5024,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bottles",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "bottles"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.6 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 12.6 ÷ 0.6 became 126 ÷ 6.",
@@ -4822,6 +5083,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.24 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 6.48 ÷ 0.24 became 648 ÷ 24.",
@@ -4922,6 +5192,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bottles",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "bottles"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 9.8 ÷ 0.7 became 98 ÷ 7.",
@@ -5072,6 +5351,15 @@
           "13.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.17 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 2.21 ÷ 0.17 became 221 ÷ 17.",
@@ -5122,6 +5410,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bottles",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "bottles"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 1.4 ÷ 0.2 became 14 ÷ 2.",
@@ -5272,6 +5569,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bottles",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "bottles"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.5 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 13.5 ÷ 0.5 became 135 ÷ 5.",
@@ -5372,6 +5678,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.21 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.84 ÷ 0.21 became 84 ÷ 21.",
@@ -5522,6 +5837,15 @@
           "31.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bottles",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "bottles"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.2 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 6.2 ÷ 0.2 became 62 ÷ 2.",
@@ -5572,6 +5896,15 @@
           "39.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.21 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 8.19 ÷ 0.21 became 819 ÷ 21.",
@@ -5622,6 +5955,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bottles",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "bottles"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
           "DEC-7.05/s2": "You moved the point 1 place right: 22.5 ÷ 0.9 became 225 ÷ 9.",
@@ -5822,6 +6164,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.02 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.32 ÷ 0.02 became 32 ÷ 2.",
@@ -5922,6 +6273,15 @@
           "31.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "packets"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.12 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 3.72 ÷ 0.12 became 372 ÷ 12.",
@@ -6732,6 +7092,15 @@
           "26.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "cups"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.22 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 5.72 ÷ 0.22 became 572 ÷ 22.",
@@ -6793,6 +7162,15 @@
           "494.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "5.72",
@@ -7128,6 +7506,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "cups"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.25 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 7.5 ÷ 0.25 became 750 ÷ 25.",
@@ -7189,6 +7576,15 @@
           "210.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "7.5",
@@ -7632,6 +8028,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "cups"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.16 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 2.88 ÷ 0.16 became 288 ÷ 16.",
@@ -7693,6 +8098,15 @@
           "270.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "2.88",
@@ -7804,6 +8218,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "cups"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.18 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 7.2 ÷ 0.18 became 720 ÷ 18.",
@@ -7865,6 +8288,15 @@
           "320.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "7.2",
@@ -8198,6 +8630,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "kg",
+            "hours",
+            "tiles",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.18 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 1.26 ÷ 0.18 became 126 ÷ 18.",
@@ -8259,6 +8700,15 @@
           "259.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "templateId": "DEC-7.05/t-exam-tiles",
         "numbers": [
           "1.26",
@@ -8419,6 +8869,15 @@
           "13.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "cups"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.05 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 0.65 ÷ 0.05 became 65 ÷ 5.",
@@ -8480,6 +8939,15 @@
           "221.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "0.65",
@@ -8925,6 +9393,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "cups"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.18 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 2.16 ÷ 0.18 became 216 ÷ 18.",
@@ -8986,6 +9463,15 @@
           "72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "2.16",
@@ -9209,6 +9695,15 @@
           "28.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "kg",
+            "hours",
+            "tiles",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.18 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 5.04 ÷ 0.18 became 504 ÷ 18.",
@@ -9270,6 +9765,15 @@
           "2212.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "templateId": "DEC-7.05/t-exam-tiles",
         "numbers": [
           "5.04",
@@ -9320,6 +9824,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "kg",
+            "hours",
+            "tiles",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.24 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 5.76 ÷ 0.24 became 576 ÷ 24.",
@@ -9381,6 +9894,15 @@
           "624.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "templateId": "DEC-7.05/t-exam-tiles",
         "numbers": [
           "5.76",
@@ -9431,6 +9953,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "cups"
+          ]
+        },
         "whys": {
           "DEC-7.05/s1": "You counted the 2 decimal places in 0.17 first.",
           "DEC-7.05/s2": "You moved the point 2 places right: 3.74 ÷ 0.17 became 374 ÷ 17.",
@@ -9492,6 +10023,15 @@
           "198.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "3.74",

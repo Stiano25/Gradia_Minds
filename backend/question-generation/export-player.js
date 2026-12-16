@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { loadModules } from './build.js';
 import { freshQuestions } from './lib/engine.js';
 import { acceptedForms, parseRat, parseMono, parsePrimes } from './lib/answers.js';
+import { unitAnswerOk, unitErrors, unitFor } from './lib/units.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const BRAIN = path.join(DIR, '..', 'concept-brain');
@@ -177,7 +178,7 @@ function parseIDo(body) {
   return { heading: chosen.heading, lines, mistake, chosenIsA: chosen === blocks[0] };
 }
 
-function parseCheck(body) {
+function parseCheck(body, nodeId = '') {
   const prompt = /\*\*(.+?)\*\*/.exec(body);
   const ans = /Answer:\s*\*\*(.+?)\*\*/.exec(body);
   if (!prompt || !ans) throw new Error('You do (check): prompt or answer not found');
@@ -192,10 +193,12 @@ function parseCheck(body) {
   const nudges = [];
   const nm = /"([^"]+)" is not marked wrong: show a gentle nudge "([^"]+)"/.exec(body);
   if (nm) nudges.push({ match: nm[1], text: nm[2] });
-  return { youDoCheck: { prompt: unquote(strip(prompt[1])), answer, accepted, form }, nudges };
+  const text = unquote(strip(prompt[1]));
+  const unit = unitAnswerOk(answer) ? unitFor(`${nodeId}/check`, 0, { prompt: text, nodeId }) : null;
+  return { youDoCheck: { prompt: text, answer, accepted, form, ...(unit ? { unit } : {}) }, nudges };
 }
 
-function parseWeDo(body) {
+function parseWeDo(body, nodeId = '') {
   const out = [];
   for (const l of body.split('\n')) {
     const t = itemText(l);
@@ -213,7 +216,9 @@ function parseWeDo(body) {
     const accepted = ansRaw ? lessonAccepted(ansRaw) : null;
     let answer = null;
     if (accepted) { answer = ansRaw.replace(/^KES\s*/i, '').replace(/\s+more$/i, '').replace(/\.$/, '').split(/\s+or\s+/)[0].trim(); if (!accepted.includes(answer)) accepted.unshift(answer); }
-    out.push({ prompt, stepId: null, aimed: aimed ? aimed[1] : null, answer, accepted: accepted || [] });
+    const n = out.length + 1;
+    const unit = answer && unitAnswerOk(answer) ? unitFor(`${nodeId}/we${n}`, 0, { prompt, nodeId }) : null;
+    out.push({ prompt, stepId: null, aimed: aimed ? aimed[1] : null, answer, accepted: accepted || [], ...(unit ? { unit } : {}) });
   }
   return out;
 }
@@ -238,7 +243,7 @@ function parseCheckDistractors(body, mod, warnings) {
     if (/\(for\b|e\.g\.|≠/i.test(raw)) continue;
     // A bracketed recurring decimal keeps its brackets; any other trailing note is dropped.
     if (!typedAsWritten(raw)) raw = raw.replace(/\s*\([^)]*\)\s*$/, '').trim();
-    if (!raw || /[a-z]{3,}/i.test(raw.replace(/\band\b/g, '')) || !/^[\d\s.\-−+/^a-z⁰¹²³⁴⁵⁶⁷⁸⁹()]+$/i.test(raw)) continue;
+    if (!raw || /[a-z]{3,}/i.test(raw.replace(/\band\b/g, '')) || !/^[\d\s.\-−+/^a-z⁰¹²³⁴⁵⁶⁷⁸⁹(),]+$/i.test(raw)) continue;
     const steps = strip(cells[3]).split('/').map((x) => `${mod.nodeId}/${x.trim()}`);
     if (!steps.includes(m.step)) throw new Error(`${mod.nodeId}: Mistake map row ${row + 1} (${raw}) step ${cells[3]} does not match ${m.id} (${m.step})`);
     out.push({ value: raw, mistakeId: m.id, failingStep: m.step });
@@ -279,6 +284,7 @@ function flatten(q) {
       answer: p.answer.display,
       accepted,
       form: p.form ?? null,
+      ...(p.unit ? { unit: p.unit } : {}),
       ...(p.round ? { round: p.round, exact: p.exact } : {}),
       ...(p.why ? { whys: p.why } : {}),
       templateId: q.templateId ?? null,
@@ -317,6 +323,14 @@ function makeBands(mod, node) {
 // A band's questions plus the parts kept beside it.
 const allOf = (b, band) => [...(b.bands?.[band] || []), ...(b.partners?.[band] || [])];
 const MAX_PARTS = 5; // one round; the player never splits a question over two rounds
+
+// Unit chips: 2 to 4 distinct chips with the right one among them and named in the question.
+function validateUnit(spec, prompt, answer, at) {
+  if (spec === undefined) return;
+  must(unitAnswerOk(answer), `${at}: a unit needs a plain-number answer (got "${answer}")`);
+  const errs = unitErrors(spec, prompt);
+  must(errs.length === 0, `${at}: ${errs.join('; ')}`);
+}
 
 // Parts of one question: all present, in order, and no prompt gives an answer away.
 function validateParts(qs, id) {
@@ -454,17 +468,23 @@ function validateCounters(c, at) {
 }
 
 // Lesson-level rules. A lesson that uses the tile style must meet all of them; older screens only get warnings.
+// build, join and counters screens exist only for powers and integers. Other families use "tile-lite":
+// the read-and-tap core plus a handwritten rule and a final recap, under the same short-line rule.
+const HANDS_ON_FAMILIES = ['POW', 'INT'];
 function validateTileLesson(screens, id, warnings) {
   const tile = screens.some(usesTileStyle);
   const recaps = screens.map((s, i) => (s.recap ? i : -1)).filter((i) => i >= 0);
   const handsOn = screens.some((s) => s.build || s.join || s.counters);
   if (!tile) {
-    warnings.push(`${id}: screens are the older read-and-tap style (no build, join or counters, no recap)`);
+    warnings.push(`${id}: screens are the older read-and-tap style (no handwritten rule, no recap)`);
     return;
   }
+  must(screens.some((s) => s.rule), `${id}: needs a handwritten rule screen (sc.rule)`);
   must(recaps.length >= 1, `${id}: needs at least one recap screen`);
   must(recaps.at(-1) === screens.length - 1, `${id}: the last screen must be a recap`);
-  must(handsOn, `${id}: needs at least one build, join or counters screen`);
+  if (HANDS_ON_FAMILIES.includes(String(id).split('-')[0])) {
+    must(handsOn, `${id}: powers and integers lessons need at least one build, join or counters screen`);
+  }
 }
 
 // ---------- reading-first pilot: lure and twin screens (see UNDERSTAND-FIRST-SCREENS.md) ----------
@@ -549,6 +569,7 @@ export function validateBundle(b, warnings = []) {
   const c = b.youDoCheck;
   must(c && isStr(c.prompt) && isStr(c.answer) && Array.isArray(c.accepted) && c.accepted.includes(c.answer) && 'form' in c, `${id}: youDoCheck`);
   must(Array.isArray(c.distractors) && c.distractors.every((d) => isStr(d.value) && isStr(d.mistakeId) && isStr(d.failingStep)), `${id}: youDoCheck.distractors`);
+  validateUnit(c.unit, c.prompt, c.answer, `${id} youDoCheck`);
   must(Array.isArray(b.weDo) && b.weDo.length >= 2, `${id}: weDo`);
   must(b.nextNodeId === null || isStr(b.nextNodeId), `${id}: bad nextNodeId`);
   must(b.nextNodeTitle === null || isStr(b.nextNodeTitle), `${id}: bad nextNodeTitle`);
@@ -556,6 +577,7 @@ export function validateBundle(b, warnings = []) {
   const sids = new Set(b.steps.map((s) => s.id));
   b.weDo.forEach((w) => must(isStr(w.stepId) && sids.has(w.stepId), `${id}: weDo stepId ${w.stepId}`));
   b.weDo.forEach((w) => must(isStr(w.prompt) && Array.isArray(w.accepted) && (w.answer === null || w.accepted.includes(w.answer)), `${id}: weDo item`));
+  b.weDo.forEach((w) => validateUnit(w.unit, w.prompt, w.answer, `${id} weDo "${w.prompt.slice(0, 40)}"`));
   must(Array.isArray(b.mistakes) && b.mistakes.length > 0, `${id}: mistakes`);
   b.mistakes.forEach((m) => must(isStr(m.id) && isStr(m.did) && isStr(m.stepId) && isStr(m.feedback) && (m.prereqNodeId === null || isStr(m.prereqNodeId)), `${id}: bad mistake ${m.id}`));
   must(Array.isArray(b.nudges), `${id}: nudges`);
@@ -572,6 +594,7 @@ export function validateBundle(b, warnings = []) {
       must(q.accepted.includes(q.answer), `${id}: PQ ${q.id} answer "${q.answer}" not in accepted`);
       must(!ids.has(q.id), `${id}: duplicate PQ id ${q.id}`); ids.add(q.id);
       must(Array.isArray(q.numbers) && q.numbers.every(isStr), `${id}: PQ ${q.id} numbers`);
+      validateUnit(q.unit, q.prompt, q.answer, `${id} PQ ${q.id}`);
       const sig = `${q.templateId}|${[...q.numbers].sort().join(',')}`;
       must(beside.includes(q) || !sigs.has(sig), `${id}: near-duplicate PQ ${q.id} in ${band}`); sigs.add(sig);
       q.distractors.forEach((d) => must(isStr(d.value) && mids.has(d.mistakeId) && isStr(d.failingStep) && Array.isArray(d.reveals) && d.reveals.every(isStr), `${id}: bad distractor in ${q.id}`));
@@ -581,6 +604,18 @@ export function validateBundle(b, warnings = []) {
 }
 
 // ---------- main ----------
+// The lessons still teaching with one page of text (the 58 found on 15 Dec 2026, less every batch rebuilt since).
+// A lesson with a template and a pool must have <NODE>.screens.json; the export fails if it has none and its id
+// is not on this list. The list only shrinks: delete the id in the same commit that adds its screens file.
+// test/playerScreens.test.js holds the list to the lessons on disk.
+export const LEGACY_TEXT_ONLY = [
+  'DEC-7.01', 'DEC-7.02', 'DEC-7.04', 'DEC-7.05', 'DEC-8.01', 'DEC-8.02', 'DEC-8.03', 'DEC-8.04', 'DEC-8.05', 'DEC-8.06', 'DEC-8.07', 'DEC-R.01',
+  'FRAC-7.01', 'FRAC-7.03', 'FRAC-7.04', 'FRAC-7.05', 'FRAC-7.06', 'FRAC-7.07', 'FRAC-7.08', 'FRAC-7.09', 'FRAC-7.10', 'FRAC-7.11', 'FRAC-7.12', 'FRAC-8.03',
+  'POW-7.01', 'POW-7.02', 'POW-7.03', 'POW-7.04', 'POW-7.05', 'POW-8.01', 'POW-8.02', 'POW-9.05', 'POW-9.06', 'POW-9.07', 'POW-9.08', 'POW-9.09', 'POW-9.10',
+  'RATIO-8.01', 'RATIO-8.02', 'RATIO-8.03', 'RATIO-8.04', 'RATIO-8.06', 'RATIO-8.07', 'RATIO-8.08', 'RATIO-8.09', 'RATIO-9.02', 'RATIO-9.03', 'RATIO-R.01',
+  'WHL-7.07', 'WHL-7.08', 'WHL-7.09', 'WHL-7.10', 'WHL-7.11', 'WHL-7.12', 'WHL-7.13', 'WHL-7.14', 'WHL-7.16',
+];
+
 function findLesson(nodeId) {
   for (const d of ['gold-lessons', 'lessons']) {
     const p = path.join(BRAIN, d, `${nodeId}.md`);
@@ -604,9 +639,9 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   const prereq = edges.find((e) => e.type === 'hard' && e.to === mod.nodeId && byId.has(e.from))?.from ?? null;
   const steps = parseSteps(section(md, 'Step boxes') || '', mod.nodeId);
   const iDoParsed = parseIDo(section(md, 'I do') || '');
-  const { youDoCheck, nudges } = parseCheck(section(md, 'You do (check)') || '');
+  const { youDoCheck, nudges } = parseCheck(section(md, 'You do (check)') || '', mod.nodeId);
   youDoCheck.distractors = parseCheckDistractors(section(md, 'Mistake map'), mod, warnings);
-  const weDo = parseWeDo(section(md, 'We do') || '');
+  const weDo = parseWeDo(section(md, 'We do') || '', mod.nodeId);
   // gold lessons use the hand-set map; generated lessons mark each line "(aimed at sN)"
   const wsteps = WE_DO_STEPS[mod.nodeId] || (weDo.every((w) => w.aimed) ? weDo.map((w) => w.aimed) : null);
   if (!wsteps || wsteps.length !== weDo.length) throw new Error(`${mod.nodeId}: no We do step assignment for ${weDo.length} lines`);
@@ -624,7 +659,11 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   if (sc) {
     if (sc.youDoInstruction) youDoCheck.instruction = sc.youDoInstruction;
     (sc.weDoInstructions || []).forEach((t, i) => { if (weDo[i]) weDo[i].instruction = t; });
-  } else warnings.push(`${mod.nodeId}: no understand-first screens (legacy watch-only I do)`);
+  } else if (LEGACY_TEXT_ONLY.includes(mod.nodeId)) {
+    warnings.push(`${mod.nodeId}: no understand-first screens yet (on the LEGACY_TEXT_ONLY rebuild list)`);
+  } else {
+    throw new Error(`${mod.nodeId}: no <NODE>.screens.json. Write its understand-first screens; the rebuild list only shrinks.`);
+  }
   const { bands, partners } = makeBands(mod, node);
   const bundle = {
     nodeId: mod.nodeId,
@@ -656,13 +695,16 @@ export async function exportAll() {
   const edges = JSON.parse(fs.readFileSync(path.join(BRAIN, 'edges.json'), 'utf8'));
   const byId = new Map(nodes.map((n) => [n.id, n]));
   fs.mkdirSync(OUT, { recursive: true });
-  const index = [], warnings = [], mistakePrereqs = {};
+  const bundles = [], index = [], warnings = [], mistakePrereqs = {};
+  // Build and validate every bundle first: a broken lesson fails the export before any file is written.
   for (const mod of await loadModules()) {
     if (mod.pending) continue;
     if (!fs.existsSync(path.join(DIR, 'pools', `${mod.nodeId}.json`))) continue;
     const node = byId.get(mod.nodeId);
     if (!node) throw new Error(`${mod.nodeId} is not in nodes.json`);
-    const bundle = buildNode(mod, node, byId, edges, warnings, nodes);
+    bundles.push(buildNode(mod, node, byId, edges, warnings, nodes));
+  }
+  for (const bundle of bundles) {
     fs.writeFileSync(path.join(OUT, `${bundle.nodeId}.json`), JSON.stringify(bundle, null, 2) + '\n');
     index.push({ nodeId: bundle.nodeId, title: bundle.title, prereqNodeId: bundle.prereqNodeId, prereqTitle: bundle.prereqTitle });
     for (const mistake of bundle.mistakes) {

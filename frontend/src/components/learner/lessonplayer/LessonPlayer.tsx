@@ -78,7 +78,7 @@ export function FeedbackBox({ f, cta, answer, onRetry }: { f: Feedback | null; c
   if (f.kind === 'correct') {
     return (
       <div ref={ref}>
-        <CorrectSheet answer={f.answer ?? answer} why={f.why}>
+        <CorrectSheet answer={f.answer ?? answer} why={f.why} flag={f.unitNote}>
           {cta && <SheetNext label={cta.label} onClick={cta.onClick} />}
           {cta?.extra && (
             <button type="button" className="tl-yes-ghost" onClick={cta.extra.onClick}>
@@ -656,6 +656,9 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             dockEl={dockEl}
             status={answerStatus(p.feedback)}
             slip={p.feedback?.slip}
+            unit={node.youDoCheck.unit}
+            unitPick={p.unitPick}
+            onUnitPick={p.setUnitPick}
           />
           {p.locked && (
             <Dock el={dockEl}>
@@ -697,7 +700,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               </button>
             </Dock>
           ) : (
-            <CorrectSheet why={p.confirmWhy}>
+            <CorrectSheet why={p.confirmWhy} flag={p.confirmUnit ?? undefined}>
               <SheetNext label="Continue" onClick={p.continueFromConfirm} />
             </CorrectSheet>
           )}
@@ -739,6 +742,9 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
                 dockEl={dockEl}
                 status={answerStatus(p.feedback)}
                 slip={p.feedback?.slip}
+                unit={weItem.unit}
+                unitPick={p.unitPick}
+                onUnitPick={p.setUnitPick}
               />
               )}
               {p.locked && p.weFix && p.weFix.idx <= p.weFix.steps.length && (
@@ -785,6 +791,9 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               dockEl={dockEl}
               status={answerStatus(p.feedback)}
               slip={p.feedback?.slip}
+              unit={curQ.unit}
+              unitPick={p.unitPick}
+              onUnitPick={p.setUnitPick}
             />
           )}
           {p.locked && fixing && !fixDone && (

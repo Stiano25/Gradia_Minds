@@ -30,7 +30,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.8 · Hard prere
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. 6 pens cost KSh 90. Find the cost of 10 pens. (s2) → one pen 90 ÷ 6 = 15, then 15 × 10 = **KSh 150**.
+1. 6 pens cost KSh 90. Find the cost of 10 pens. (s2) → one pen 90 ÷ 6 = 15, then 15 × 10 = 150 → **150** (KSh 150).
 2. A bus travels 180 km in 3 hours at a steady speed. How far in 5 hours? (s3) → 180 ÷ 3 = 60 km per hour, 60 × 5 = **300 km**.
 3. "Imagine 9 oranges cost KSh 135. How many oranges can Grace buy with KSh 300?" (s2, s4) → one orange 135 ÷ 9 = 15, so 300 ÷ 15 = **20 oranges**. (Check: more money, more oranges. The Asked is a number of oranges, so you divide.)
 

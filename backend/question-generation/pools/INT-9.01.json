@@ -648,6 +648,15 @@
             "INT-9.01/s4": "Below zero: 28 + 53 = 81. Above zero: 17. 81 - 17 = 64, so -64.",
             "INT-9.01/s1": "Taking away a negative adds: - (-17) is + 17."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "kg",
+              "KSh",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -730,6 +739,15 @@
             "INT-9.01/s3": "Both are below zero: 6 + 6 = 12, so -12.",
             "INT-9.01/s4": "Both are below zero: 6 + 6 = 12, so -12."
           },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "hours",
+              "°C",
+              "KSh",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -781,6 +799,15 @@
             "INT-9.01/s2": "Below zero: 12. Above zero: 13. 13 - 12 = 1, so 1.",
             "INT-9.01/s3": "Below zero: 12. Above zero: 13. 13 - 12 = 1, so 1.",
             "INT-9.01/s4": "Below zero: 12. Above zero: 13. 13 - 12 = 1, so 1."
+          },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "m",
+              "KSh",
+              "°C",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -835,6 +862,15 @@
             "INT-9.01/s3": "Both are above zero: 1 + 6 = 7, so 7.",
             "INT-9.01/s4": "Both are above zero: 1 + 6 = 7, so 7.",
             "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
+          },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "KSh",
+              "m",
+              "hours",
+              "°C"
+            ]
           },
           "answer": {
             "value": {
@@ -920,6 +956,15 @@
             "INT-9.01/s3": "Below zero: 12. Above zero: 2. 12 - 2 = 10, so -10.",
             "INT-9.01/s4": "Below zero: 12. Above zero: 2. 12 - 2 = 10, so -10."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "mm",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -972,6 +1017,15 @@
             "INT-9.01/s3": "Below zero: 10. Above zero: 28. 28 - 10 = 18, so 18.",
             "INT-9.01/s4": "Below zero: 10. Above zero: 28. 28 - 10 = 18, so 18.",
             "INT-9.01/s1": "Taking away a negative adds: - (-28) is + 28."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "mm",
+              "km",
+              "cm"
+            ]
           },
           "answer": {
             "value": {

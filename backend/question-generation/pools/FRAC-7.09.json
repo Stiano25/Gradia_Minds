@@ -263,6 +263,15 @@
             "FRAC-7.09/s3": "You multiplied 5 by 2 to get 10, then divided by 1.",
             "FRAC-7.09/s4": "Your answer 10 is bigger than 5, as it must be when you divide by a piece smaller than 1."
           },
+          "unit": {
+            "want": "pieces",
+            "choices": [
+              "KSh",
+              "hours",
+              "kg",
+              "pieces"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -547,6 +556,15 @@
             "FRAC-7.09/s3": "You multiplied 12 by 2 to get 24, then divided by 1.",
             "FRAC-7.09/s4": "Your answer 24 is bigger than 12, as it must be when you divide by a piece smaller than 1."
           },
+          "unit": {
+            "want": "cups",
+            "choices": [
+              "litres",
+              "KSh",
+              "kg",
+              "cups"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -645,6 +663,15 @@
             "FRAC-7.09/s2": "You flipped 3/5 to 5/3 and changed ÷ to ×.",
             "FRAC-7.09/s3": "You multiplied 9 by 5 to get 45, then divided by 3.",
             "FRAC-7.09/s4": "Your answer 15 is bigger than 9, as it must be when you divide by a piece smaller than 1."
+          },
+          "unit": {
+            "want": "pieces",
+            "choices": [
+              "kg",
+              "KSh",
+              "pieces",
+              "m"
+            ]
           },
           "answer": {
             "value": {
@@ -947,6 +974,15 @@
             "FRAC-7.09/s3": "You multiplied 9 by 4 to get 36, then divided by 1.",
             "FRAC-7.09/s4": "Your answer 36 is bigger than 9, as it must be when you divide by a piece smaller than 1."
           },
+          "unit": {
+            "want": "pieces",
+            "choices": [
+              "kg",
+              "m",
+              "pieces",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1026,6 +1062,15 @@
             "FRAC-7.09/s2": "You flipped 1/5 to 5/1 and changed ÷ to ×.",
             "FRAC-7.09/s3": "You multiplied 9 by 5 to get 45, then divided by 1.",
             "FRAC-7.09/s4": "Your answer 45 is bigger than 9, as it must be when you divide by a piece smaller than 1."
+          },
+          "unit": {
+            "want": "pieces",
+            "choices": [
+              "KSh",
+              "pieces",
+              "m",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -1133,6 +1178,15 @@
             "FRAC-7.09/s3": "You multiplied 11 by 3 to get 33, then divided by 2.",
             "FRAC-7.09/s4": "Your answer 16 1/2 is bigger than 11, as it must be when you divide by a piece smaller than 1."
           },
+          "unit": {
+            "want": "cups",
+            "choices": [
+              "kg",
+              "KSh",
+              "litres",
+              "cups"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1212,6 +1266,15 @@
             "FRAC-7.09/s2": "You flipped 5/8 to 8/5 and changed ÷ to ×.",
             "FRAC-7.09/s3": "You multiplied 11 by 8 to get 88, then divided by 5.",
             "FRAC-7.09/s4": "Your answer 17 3/5 is bigger than 11, as it must be when you divide by a piece smaller than 1."
+          },
+          "unit": {
+            "want": "cups",
+            "choices": [
+              "kg",
+              "KSh",
+              "cups",
+              "litres"
+            ]
           },
           "answer": {
             "value": {
@@ -1319,6 +1382,15 @@
             "FRAC-7.09/s3": "You multiplied 3 by 3 to get 9, then divided by 2.",
             "FRAC-7.09/s4": "Your answer 4 1/2 is bigger than 3, as it must be when you divide by a piece smaller than 1."
           },
+          "unit": {
+            "want": "battery packs",
+            "choices": [
+              "KSh",
+              "kg",
+              "battery packs",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1398,6 +1470,15 @@
             "FRAC-7.09/s2": "You flipped 1/4 to 4/1 and changed ÷ to ×.",
             "FRAC-7.09/s3": "You multiplied 3 by 4 to get 12, then divided by 1.",
             "FRAC-7.09/s4": "Your answer 12 is bigger than 3, as it must be when you divide by a piece smaller than 1."
+          },
+          "unit": {
+            "want": "packs",
+            "choices": [
+              "hours",
+              "packs",
+              "kg",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -1505,6 +1586,15 @@
             "FRAC-7.09/s3": "You multiplied 2 by 4 to get 8, then divided by 3.",
             "FRAC-7.09/s4": "Your answer 2 2/3 is bigger than 2, as it must be when you divide by a piece smaller than 1."
           },
+          "unit": {
+            "want": "slices",
+            "choices": [
+              "kg",
+              "hours",
+              "slices",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1569,6 +1659,15 @@
             "FRAC-7.09/s2": "You flipped 5/6 to 6/5 and changed ÷ to ×.",
             "FRAC-7.09/s3": "You multiplied 2 by 6 to get 12, then divided by 5.",
             "FRAC-7.09/s4": "Your answer 2 2/5 is bigger than 2, as it must be when you divide by a piece smaller than 1."
+          },
+          "unit": {
+            "want": "slices",
+            "choices": [
+              "slices",
+              "kg",
+              "KSh",
+              "hours"
+            ]
           },
           "answer": {
             "value": {

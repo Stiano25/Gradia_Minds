@@ -1168,6 +1168,15 @@
             "FRAC-7.12/s3": "3/4 - 2/3 = 1/12, the jump to add to the last term.",
             "FRAC-7.12/s4": "3/4 - 2/3 = 1/12. That is the jump in its simplest form."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "mm",
+              "km",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1244,6 +1253,15 @@
             "FRAC-7.12/s2": "You checked that 5/6 minus 3/4 gives the same jump of 1/12.",
             "FRAC-7.12/s3": "The jump is 3/4 - 2/3 = 1/12. Add it 2 times to 5/6: 1.",
             "FRAC-7.12/s4": "Your answer came out as the whole number 1, so no mixed number was needed."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "km",
+              "mm",
+              "cm"
+            ]
           },
           "answer": {
             "value": {
@@ -1539,6 +1557,15 @@
             "FRAC-7.12/s3": "7/8 - 1/4 = 5/8, the jump to add to the last term.",
             "FRAC-7.12/s4": "7/8 - 1/4 = 5/8. That is the jump in its simplest form."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "m",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1617,6 +1644,15 @@
             "FRAC-7.12/s2": "You checked that 1 1/2 minus 7/8 gives the same jump of 5/8.",
             "FRAC-7.12/s3": "The jump is 7/8 - 1/4 = 5/8. Add it to 1 1/2: 2 1/8.",
             "FRAC-7.12/s4": "The term you want is 17/8, which is the mixed number 2 1/8."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "cm",
+              "mm",
+              "km"
+            ]
           },
           "answer": {
             "value": {

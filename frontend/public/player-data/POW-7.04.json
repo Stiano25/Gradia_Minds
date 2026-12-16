@@ -289,6 +289,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 100.",
           "POW-7.04/s2": "Split 100 into prime factors: 2 × 2 × 5 × 5.",
@@ -437,6 +446,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 25.",
           "POW-7.04/s2": "Split 25 into prime factors: 5 × 5.",
@@ -487,6 +505,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 36.",
           "POW-7.04/s2": "Split 36 into prime factors: 2 × 2 × 3 × 3.",
@@ -733,6 +760,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 49.",
           "POW-7.04/s2": "Split 49 into prime factors: 7 × 7.",
@@ -783,6 +819,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 81.",
           "POW-7.04/s2": "Split 81 into prime factors: 3 × 3 × 3 × 3.",
@@ -882,6 +927,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 64.",
           "POW-7.04/s2": "Split 64 into prime factors: 2 × 2 × 2 × 2 × 2 × 2.",
@@ -932,6 +986,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 16.",
           "POW-7.04/s2": "Split 16 into prime factors: 2 × 2 × 2 × 2.",
@@ -1870,6 +1933,15 @@
           "17.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 289.",
           "POW-7.04/s2": "Split 289 into prime factors: 17 × 17.",
@@ -1930,6 +2002,15 @@
           "68.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 17 m: 17 + 17 + 17 + 17 = 68."
         },
@@ -2080,6 +2161,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 324.",
           "POW-7.04/s2": "Split 324 into prime factors: 2 × 2 × 3 × 3 × 3 × 3.",
@@ -2140,6 +2230,15 @@
           "72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 18 m: 18 + 18 + 18 + 18 = 72."
         },
@@ -2241,6 +2340,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 256.",
           "POW-7.04/s2": "Split 256 into prime factors: 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2.",
@@ -2301,6 +2409,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 16 m: 16 + 16 + 16 + 16 = 64."
         },
@@ -2508,6 +2625,15 @@
           "17.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 289.",
           "POW-7.04/s2": "Split 289 into prime factors: 17 × 17.",
@@ -2562,6 +2688,15 @@
           "19.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 361.",
           "POW-7.04/s2": "Split 361 into prime factors: 19 × 19.",
@@ -2622,6 +2757,15 @@
           "76.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 19 m: 19 + 19 + 19 + 19 = 76."
         },
@@ -2780,6 +2924,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 256.",
           "POW-7.04/s2": "Split 256 into prime factors: 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2.",
@@ -2834,6 +2987,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 225.",
           "POW-7.04/s2": "Split 225 into prime factors: 3 × 3 × 5 × 5.",
@@ -2894,6 +3056,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 15 m: 15 + 15 + 15 + 15 = 60."
         },
@@ -2991,6 +3162,15 @@
           "19.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 361.",
           "POW-7.04/s2": "Split 361 into prime factors: 19 × 19.",
@@ -3041,6 +3221,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 225.",
           "POW-7.04/s2": "Split 225 into prime factors: 3 × 3 × 5 × 5.",
@@ -3560,6 +3749,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 196.",
           "POW-7.04/s2": "Split 196 into prime factors: 2 × 2 × 7 × 7.",
@@ -3620,6 +3818,15 @@
           "56.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 14 m: 14 + 14 + 14 + 14 = 56."
         },
@@ -3717,6 +3924,15 @@
           "13.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 169.",
           "POW-7.04/s2": "Split 169 into prime factors: 13 × 13.",
@@ -3767,6 +3983,15 @@
           "23.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 529.",
           "POW-7.04/s2": "Split 529 into prime factors: 23 × 23.",
@@ -3817,6 +4042,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 196.",
           "POW-7.04/s2": "Split 196 into prime factors: 2 × 2 × 7 × 7.",
@@ -4385,6 +4619,15 @@
           "13.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 169.",
           "POW-7.04/s2": "Split 169 into prime factors: 13 × 13.",
@@ -4445,6 +4688,15 @@
           "52.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 13 m: 13 + 13 + 13 + 13 = 52."
         },
@@ -4915,6 +5167,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 144.",
           "POW-7.04/s2": "Split 144 into prime factors: 2 × 2 × 2 × 2 × 3 × 3.",
@@ -4977,6 +5238,15 @@
           "17.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 289.",
           "POW-7.04/s2": "Split 289 into prime factors: 17 × 17.",
@@ -5044,6 +5314,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "The sides are 17 m and 12 m, so 17 − 12 = 5."
         },
@@ -5099,6 +5378,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 144.",
           "POW-7.04/s2": "Split 144 into prime factors: 2 × 2 × 2 × 2 × 3 × 3.",
@@ -5160,6 +5448,15 @@
           "48.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 12 m: 12 + 12 + 12 + 12 = 48."
         },
@@ -5223,6 +5520,15 @@
           "3840.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.04/s3": "48 m of fence at KSh 80 a metre: 48 × 80 = 3840."
         },
@@ -5277,6 +5583,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 256.",
           "POW-7.04/s2": "Split 256 into prime factors: 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2.",
@@ -5339,6 +5654,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 625.",
           "POW-7.04/s2": "Split 625 into prime factors: 5 × 5 × 5 × 5.",
@@ -5406,6 +5730,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "The sides are 25 m and 16 m, so 25 − 16 = 9."
         },
@@ -5510,6 +5843,15 @@
           "48.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 2304.",
           "POW-7.04/s2": "Split 2304 into prime factors: 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 3 × 3.",
@@ -5578,6 +5920,15 @@
           "192.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 48 m: 48 + 48 + 48 + 48 = 192."
         },
@@ -5683,6 +6034,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 1296.",
           "POW-7.04/s2": "Split 1296 into prime factors: 2 × 2 × 2 × 2 × 3 × 3 × 3 × 3.",
@@ -5751,6 +6111,15 @@
           "144.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 36 m: 36 + 36 + 36 + 36 = 144."
         },
@@ -5807,6 +6176,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 25.",
           "POW-7.04/s2": "Split 25 into prime factors: 5 × 5.",
@@ -5869,6 +6247,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "km",
+            "cm",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 400.",
           "POW-7.04/s2": "Split 400 into prime factors: 2 × 2 × 2 × 2 × 5 × 5.",
@@ -5936,6 +6323,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "tiles",
+            "kg",
+            "cm",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Each side of the floor takes 20 ÷ 5 = 4 tiles, so the floor takes 4 × 4 = 16."
         },
@@ -6040,6 +6436,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 900.",
           "POW-7.04/s2": "Split 900 into prime factors: 2 × 2 × 3 × 3 × 5 × 5.",
@@ -6110,6 +6515,15 @@
           "120.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 30 m: 30 + 30 + 30 + 30 = 120."
         },
@@ -6168,6 +6582,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 256.",
           "POW-7.04/s2": "Split 256 into prime factors: 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2.",
@@ -6230,6 +6653,15 @@
           "23.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 529.",
           "POW-7.04/s2": "Split 529 into prime factors: 23 × 23.",
@@ -6297,6 +6729,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "The sides are 23 m and 16 m, so 23 − 16 = 7."
         },
@@ -6352,6 +6793,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 144.",
           "POW-7.04/s2": "Split 144 into prime factors: 2 × 2 × 2 × 2 × 3 × 3.",
@@ -6413,6 +6863,15 @@
           "48.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 12 m: 12 + 12 + 12 + 12 = 48."
         },
@@ -6476,6 +6935,15 @@
           "2880.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.04/s3": "48 m of fence at KSh 60 a metre: 48 × 60 = 2880."
         },
@@ -6579,6 +7047,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 576.",
           "POW-7.04/s2": "Split 576 into prime factors: 2 × 2 × 2 × 2 × 2 × 2 × 3 × 3.",
@@ -6647,6 +7124,15 @@
           "96.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 24 m: 24 + 24 + 24 + 24 = 96."
         },
@@ -6703,6 +7189,15 @@
           "13.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 169.",
           "POW-7.04/s2": "Split 169 into prime factors: 13 × 13.",
@@ -6764,6 +7259,15 @@
           "52.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 13 m: 13 + 13 + 13 + 13 = 52."
         },
@@ -6827,6 +7331,15 @@
           "2080.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.04/s3": "52 m of fence at KSh 40 a metre: 52 × 40 = 2080."
         },
@@ -6930,6 +7443,15 @@
           "42.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 1764.",
           "POW-7.04/s2": "Split 1764 into prime factors: 2 × 2 × 3 × 3 × 7 × 7.",
@@ -7000,6 +7522,15 @@
           "168.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 42 m: 42 + 42 + 42 + 42 = 168."
         },
@@ -7058,6 +7589,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 225.",
           "POW-7.04/s2": "Split 225 into prime factors: 3 × 3 × 5 × 5.",
@@ -7119,6 +7659,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 15 m: 15 + 15 + 15 + 15 = 60."
         },
@@ -7182,6 +7731,15 @@
           "2400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.04/s3": "60 m of fence at KSh 40 a metre: 60 × 40 = 2400."
         },
@@ -7236,6 +7794,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 121.",
           "POW-7.04/s2": "Split 121 into prime factors: 11 × 11.",
@@ -7298,6 +7865,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 324.",
           "POW-7.04/s2": "Split 324 into prime factors: 2 × 2 × 3 × 3 × 3 × 3.",
@@ -7365,6 +7941,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "The sides are 18 m and 11 m, so 18 − 11 = 7."
         },
@@ -7469,6 +8054,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 324.",
           "POW-7.04/s2": "Split 324 into prime factors: 2 × 2 × 3 × 3 × 3 × 3.",
@@ -7537,6 +8131,15 @@
           "72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 18 m: 18 + 18 + 18 + 18 = 72."
         },
@@ -7593,6 +8196,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 196.",
           "POW-7.04/s2": "Split 196 into prime factors: 2 × 2 × 7 × 7.",
@@ -7655,6 +8267,15 @@
           "17.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 289.",
           "POW-7.04/s2": "Split 289 into prime factors: 17 × 17.",
@@ -7722,6 +8343,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "The sides are 17 m and 14 m, so 17 − 14 = 3."
         },
@@ -7777,6 +8407,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 9.",
           "POW-7.04/s2": "Split 9 into prime factors: 3 × 3.",
@@ -7839,6 +8478,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "km",
+            "cm",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 1296.",
           "POW-7.04/s2": "Split 1296 into prime factors: 2 × 2 × 2 × 2 × 3 × 3 × 3 × 3.",
@@ -7906,6 +8554,15 @@
           "144.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "tiles",
+            "kg",
+            "cm",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Each side of the floor takes 36 ÷ 3 = 12 tiles, so the floor takes 12 × 12 = 144."
         },
@@ -7961,6 +8618,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 225.",
           "POW-7.04/s2": "Split 225 into prime factors: 3 × 3 × 5 × 5.",
@@ -8023,6 +8689,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 324.",
           "POW-7.04/s2": "Split 324 into prime factors: 2 × 2 × 3 × 3 × 3 × 3.",
@@ -8090,6 +8765,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "The sides are 18 m and 15 m, so 18 − 15 = 3."
         },
@@ -8145,6 +8829,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 121.",
           "POW-7.04/s2": "Split 121 into prime factors: 11 × 11.",
@@ -8206,6 +8899,15 @@
           "44.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "Four sides of 11 m: 11 + 11 + 11 + 11 = 44."
         },
@@ -8269,6 +8971,15 @@
           "2200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.04/s3": "44 m of fence at KSh 50 a metre: 44 × 50 = 2200."
         },
@@ -8323,6 +9034,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 81.",
           "POW-7.04/s2": "Split 81 into prime factors: 3 × 3 × 3 × 3.",
@@ -8385,6 +9105,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.04/s1": "The root is the number that multiplies by itself to give 196.",
           "POW-7.04/s2": "Split 196 into prime factors: 2 × 2 × 7 × 7.",
@@ -8452,6 +9181,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.04/s4": "The sides are 14 m and 9 m, so 14 − 9 = 5."
         },

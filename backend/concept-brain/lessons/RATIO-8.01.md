@@ -30,9 +30,9 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.1 · Hard prere
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. Simplify 8 : 20 (s2, s3) → GCD 4 → **2 : 5**.
-2. Simplify 15 : 20 : 35 (s2, s3) → three parts, GCD 5 → **3 : 4 : 7**.
-3. Write 45 minutes : 2 hours in simplest form (s1) → 2 hours = 120 minutes, 45 : 120, GCD 15 → **3 : 8**.
+1. Simplify 8 : 20 (s2, s3) → GCD 4 → 2 : 5 → **2 and 5**.
+2. Simplify 15 : 20 : 35 (s2, s3) → three parts, GCD 5 → 3 : 4 : 7 → **3 and 4 and 7**.
+3. Write 45 minutes : 2 hours in simplest form (s1) → 2 hours = 120 minutes, 45 : 120, GCD 15 → 3 : 8 → **3 and 8**.
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
@@ -48,11 +48,11 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 600 g : 2 kg) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| RATIO-8.01/m1 | 300:1 | divided 600 and 2 by 2 without changing the units | s1 | ROOT-grams-and-kilograms | "One part is grams and one is kilograms. Write 2 kg in grams first." |
-| RATIO-8.01/m2 | 30:1 | changed 2 kg to 20 g instead of 2000 g | s1 | ROOT-grams-and-kilograms | "1 kg is 1000 g. So how many grams is 2 kg?" |
-| RATIO-8.01/m3 | 6:20 | divided both by 100, missing that they share a bigger factor | s2 | WHL-7.14 | "6 and 20 both divide by 2. Look for the GCD of 600 and 2000, not just any common factor." |
-| RATIO-8.01/m4 | 300:1000 | divided both by 2 once and stopped | s4 | WHL-7.14 | "300 and 1000 still share factors. Check the two numbers again." |
-| RATIO-8.01/m5 | 10:3 | wrote the parts in the wrong order | s3 | RATIO-8.01 | "The question says grams first. Which number goes first?" |
+| RATIO-8.01/m1 | 300 and 1 | divided 600 and 2 by 2 without changing the units | s1 | ROOT-grams-and-kilograms | "One part is grams and one is kilograms. Write 2 kg in grams first." |
+| RATIO-8.01/m2 | 30 and 1 | changed 2 kg to 20 g instead of 2000 g | s1 | ROOT-grams-and-kilograms | "1 kg is 1000 g. So how many grams is 2 kg?" |
+| RATIO-8.01/m3 | 6 and 20 | divided both by 100, missing that they share a bigger factor | s2 | WHL-7.14 | "6 and 20 both divide by 2. Look for the GCD of 600 and 2000, not just any common factor." |
+| RATIO-8.01/m4 | 300 and 1000 | divided both by 2 once and stopped | s4 | WHL-7.14 | "300 and 1000 still share factors. Check the two numbers again." |
+| RATIO-8.01/m5 | 10 and 3 | wrote the parts in the wrong order | s3 | RATIO-8.01 | "The question says grams first. Which number goes first?" |
 
 ## Wording variations
 "Write in simplest form", "Express as a ratio in its lowest terms", "Simplify the ratio", "Reduce the ratio ...", "Write the ratio of A to B in the form 1 : n" (later), "ratio of the length to the width", ratio written as 3:10, 3 to 10, or "for every 3 ... there are 10 ...".

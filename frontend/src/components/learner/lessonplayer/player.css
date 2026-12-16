@@ -85,6 +85,14 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-answer:focus { outline: none; border-color: var(--greenEdge); box-shadow: 0 4px 0 var(--green); }
 .tl-answer:disabled { background: #F6F5FA; box-shadow: none; }
 .tl-ksh { font: 600 1.4rem/1 var(--body); color: var(--greenEdge); }
+/* Unit chips: tap to choose the unit of the answer (never typed on a number keypad). */
+.tl-units { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 2px; }
+.tl-units-label { font: 600 .72rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.tl-unit { min-height: 40px; padding: 0 14px; border: 2px solid var(--lineEdge); border-radius: 999px; background: #fff; color: var(--ink); font: 600 .95rem/1 var(--body); cursor: pointer; transition: transform .14s, box-shadow .14s, border-color .14s, background .14s; }
+.tl-unit:hover:not(:disabled) { border-color: var(--ink); }
+.tl-unit[aria-pressed="true"] { background: var(--yellow); border-color: var(--ink); box-shadow: 0 2px 0 var(--ink); transform: translateY(2px); }
+.tl-unit:disabled { cursor: default; opacity: .7; }
+.tl-unit:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .tl-pad { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .tl-pad-btn { height: 48px; min-width: 44px; border-radius: 10px; border: 2px solid var(--line); background: #fff; color: var(--ink); font: 600 1.25rem/1 var(--body); box-shadow: 0 3px 0 var(--lineEdge); display: flex; align-items: center; justify-content: center; transition: transform .1s, box-shadow .1s, background-color .1s; cursor: pointer; }
 .tl-pad-btn:hover:not(:disabled) { border-color: var(--ink); }
@@ -129,6 +137,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 @keyframes tl-headIn { from { opacity: 0; transform: translateY(14px) scale(.9); } }
 .tl-yes-hand { margin: 8px auto 0; max-width: 30ch; font: 700 1.9rem/1.15 var(--hand); color: var(--yellowSoft); text-wrap: balance; animation: tl-fadeUp .45s .75s both; }
 .tl-yes-hand.sm { font-size: 1.2rem; margin-top: 2px; }
+.tl-unitflag { display: inline-block; margin: 10px auto 0; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); color: var(--ink); font: 700 .92rem/1.2 var(--body); animation: tl-fadeUp .45s .85s both; }
 .tl-yes-hand .tl-dg { color: #fff; }
 
 .tl-yes-avatar { position: absolute; right: 16px; top: -46px; width: 76px; height: 76px; border: 3px solid var(--ink); border-radius: 8px; background: #fff; overflow: hidden; z-index: 2; animation: tl-hop 1s cubic-bezier(.3, .7, .4, 1) .35s both; }

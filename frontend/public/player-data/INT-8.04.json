@@ -3349,6 +3349,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "°C",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
           "INT-8.04/s2": "You took away 9, a positive, so you moved left.",
@@ -3391,6 +3400,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 13, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −2, so you moved right.",
@@ -3435,6 +3453,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
@@ -3789,6 +3816,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 15, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
@@ -3991,6 +4027,15 @@
           "−3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "°C",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
           "INT-8.04/s2": "You took away 7, a positive, so you moved left.",
@@ -4135,6 +4180,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 5, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
@@ -4181,6 +4235,15 @@
           "−7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "°C",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
           "INT-8.04/s2": "You took away 10, a positive, so you moved left.",
@@ -4223,6 +4286,15 @@
           "23.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 14, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
@@ -4267,6 +4339,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 9, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
@@ -4365,6 +4446,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "°C",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
           "INT-8.04/s2": "You took away 7, a positive, so you moved left.",
@@ -4559,6 +4649,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 13, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
@@ -4603,6 +4702,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 11, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −7, so you moved right.",
@@ -4751,6 +4859,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
@@ -4847,6 +4964,15 @@
           "−3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "°C",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
           "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
@@ -5045,6 +5171,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 12, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
@@ -5193,6 +5328,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "°C",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
           "INT-8.04/s2": "You took away 9, a positive, so you moved left.",
@@ -5387,6 +5531,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 5, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
@@ -5533,6 +5686,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 8, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −8, so you moved right.",
@@ -5577,6 +5739,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −8, so you moved right.",
@@ -5621,6 +5792,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −8, so you moved right.",
@@ -5769,6 +5949,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "°C",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
           "INT-8.04/s2": "You took away 12, a positive, so you moved left.",
@@ -5811,6 +6000,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 10, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
@@ -5857,6 +6055,15 @@
           "−7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "°C",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
           "INT-8.04/s2": "You took away 11, a positive, so you moved left.",
@@ -5899,6 +6106,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 15, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −3, so you moved right.",
@@ -5945,6 +6161,15 @@
           "−8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "°C",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
           "INT-8.04/s2": "You took away 12, a positive, so you moved left.",
@@ -6143,6 +6368,15 @@
           "−2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "°C",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
           "INT-8.04/s2": "You took away 8, a positive, so you moved left.",
@@ -6191,6 +6425,15 @@
           "28.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 19, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
@@ -6247,6 +6490,15 @@
           "−37.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −9, on the left side of zero.",
           "INT-8.04/s2": "You took away 28, a positive, so you moved left.",
@@ -6302,6 +6554,15 @@
           "32.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 23, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
@@ -6358,6 +6619,15 @@
           "−41.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −9, on the left side of zero.",
           "INT-8.04/s2": "You took away 32, a positive, so you moved left.",
@@ -6413,6 +6683,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "floors",
+          "choices": [
+            "floors",
+            "KSh",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −3, so you moved right.",
@@ -6521,6 +6800,15 @@
           "−40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
@@ -6584,6 +6872,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −50, so you moved right.",
@@ -6642,6 +6939,15 @@
           "−40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −80, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
@@ -6704,6 +7010,15 @@
           "0.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
@@ -6762,6 +7077,15 @@
           "−11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −3, on the left side of zero.",
           "INT-8.04/s2": "You took away 8, a positive, so you moved left.",
@@ -6824,6 +7148,15 @@
           "23.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "KSh",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 12, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −11, so you moved right.",
@@ -6875,6 +7208,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −60, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
@@ -6938,6 +7280,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −20, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −60, so you moved right.",
@@ -6996,6 +7347,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
@@ -7058,6 +7418,15 @@
           "0.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −20, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
@@ -7116,6 +7485,15 @@
           "−9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
           "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
@@ -7178,6 +7556,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "KSh",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 11, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
@@ -7227,6 +7614,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 17, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
@@ -7283,6 +7679,15 @@
           "−25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −4, on the left side of zero.",
           "INT-8.04/s2": "You took away 21, a positive, so you moved left.",
@@ -7338,6 +7743,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 16, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
@@ -7394,6 +7808,15 @@
           "−34.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −9, on the left side of zero.",
           "INT-8.04/s2": "You took away 25, a positive, so you moved left.",
@@ -7449,6 +7872,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "floors",
+          "choices": [
+            "floors",
+            "KSh",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
@@ -7557,6 +7989,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 25, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −5, so you moved right.",
@@ -7613,6 +8054,15 @@
           "−35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
           "INT-8.04/s2": "You took away 30, a positive, so you moved left.",
@@ -7674,6 +8124,15 @@
           "17.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "KSh",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 8, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
@@ -7725,6 +8184,15 @@
           "−50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
@@ -7788,6 +8256,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −60, so you moved right.",
@@ -7844,6 +8321,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −80, so you moved right.",
@@ -7907,6 +8393,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 30, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −60, so you moved right.",
@@ -7957,6 +8452,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −60, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
@@ -8020,6 +8524,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −30, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −60, so you moved right.",
@@ -8076,6 +8589,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "floors",
+          "choices": [
+            "floors",
+            "KSh",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 8, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −2, so you moved right.",
@@ -8184,6 +8706,15 @@
           "31.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 23, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −8, so you moved right.",
@@ -8240,6 +8771,15 @@
           "−39.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −8, on the left side of zero.",
           "INT-8.04/s2": "You took away 31, a positive, so you moved left.",
@@ -8297,6 +8837,15 @@
           "−7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −4, on the left side of zero.",
           "INT-8.04/s2": "You took away 3, a positive, so you moved left.",
@@ -8359,6 +8908,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "KSh",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 5, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −7, so you moved right.",
@@ -8467,6 +9025,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −50, so you moved right.",
@@ -8529,6 +9096,15 @@
           "0.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −20, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
@@ -8587,6 +9163,15 @@
           "−50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −80, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
@@ -8652,6 +9237,15 @@
           "−40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
@@ -8714,6 +9308,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −20, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −50, so you moved right.",
@@ -8770,6 +9373,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "floors",
+          "choices": [
+            "floors",
+            "KSh",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −2, so you moved right.",
@@ -8880,6 +9492,15 @@
           "−11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
           "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
@@ -8942,6 +9563,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "KSh",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 7, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −11, so you moved right.",
@@ -8991,6 +9621,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "floors",
+          "choices": [
+            "floors",
+            "KSh",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −5, so you moved right.",
@@ -9101,6 +9740,15 @@
           "−50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −60, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
@@ -9166,6 +9814,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
@@ -9222,6 +9879,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "floors",
+          "choices": [
+            "floors",
+            "KSh",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −2, so you moved right.",
@@ -9332,6 +9998,15 @@
           "−40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
@@ -9394,6 +10069,15 @@
           "0.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
@@ -9452,6 +10136,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
@@ -9517,6 +10210,15 @@
           "−10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −30, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
@@ -9579,6 +10281,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "KSh",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 11, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −11, so you moved right.",
@@ -9636,6 +10347,15 @@
           "−9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
           "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
@@ -9692,6 +10412,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "floors",
+          "choices": [
+            "floors",
+            "KSh",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
           "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
@@ -9745,6 +10474,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −50, so you moved right.",
@@ -9804,6 +10542,15 @@
           "−11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.04/s1": "You put the dot at −3, on the left side of zero.",
           "INT-8.04/s2": "You took away 8, a positive, so you moved left.",

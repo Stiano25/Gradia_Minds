@@ -33,7 +33,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.4 · Hard prere
 
 ## We do
 1. A tap fills 90 litres in 6 minutes. How many litres per minute? (s1, s2) → litres on top, minutes after "per": 90 ÷ 6 = **15 litres per minute**.
-2. Imagine 12 eggs cost KSh 360. What is the price of one egg? (s2) → 360 ÷ 12 = **KSh 30 per egg**.
+2. Imagine 12 eggs cost KSh 360. What is the price of one egg? (s2) → 360 ÷ 12 = 30 → **30** (KSh 30 per egg).
 3. Imagine a car travels 15 km per litre. How far does it go on 6 litres? (s4) → 6 × 15 = **90 km**. (Using a rate is multiplying.)
 
 ## You do — rounds of 5 (illustration)

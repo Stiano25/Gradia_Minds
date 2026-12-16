@@ -638,6 +638,15 @@
             "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 11: 13 − 11 = 2.",
             "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 11 = 2. Then 2 + 9 = 11, a multiple of 11, so the remainder is 9."
           },
+          "unit": {
+            "want": "people",
+            "choices": [
+              "people",
+              "KSh",
+              "kg",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

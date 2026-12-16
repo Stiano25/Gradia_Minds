@@ -76,6 +76,15 @@
             "RATIO-8.08/s3": "You multiplied the value of one book by 7: 140 × 7 = 980 KSh.",
             "RATIO-8.08/s4": "You checked that 7 books is more than 3 books, so the answer is bigger than KSh 420."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "hours",
+              "KSh",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -159,6 +168,15 @@
             "RATIO-8.08/s2": "You divided 300 by 5: one kg is 300 ÷ 5 = KSh 60.",
             "RATIO-8.08/s3": "You multiplied the value of one kg by 6: 60 × 6 = 360 KSh.",
             "RATIO-8.08/s4": "You checked that 6 kg is more than 5 kg, so the answer is bigger than KSh 300."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "hours",
+              "litres",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -244,6 +262,15 @@
             "RATIO-8.08/s3": "The number of oranges is asked, so you divided KSh 660 by the value of one orange: 660 ÷ 20 = 33 oranges.",
             "RATIO-8.08/s4": "You checked that KSh 660 is more than KSh 220, so there are more than 11 oranges."
           },
+          "unit": {
+            "want": "oranges",
+            "choices": [
+              "KSh",
+              "hours",
+              "oranges",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -327,6 +354,15 @@
             "RATIO-8.08/s2": "You divided 210 by 2: one hour is 210 ÷ 2 = 105 km.",
             "RATIO-8.08/s3": "You multiplied the value of one hour by 7: 105 × 7 = 735 km.",
             "RATIO-8.08/s4": "You checked that 7 hours is more than 2 hours, so the answer is bigger than 210 km."
+          },
+          "unit": {
+            "want": "km",
+            "choices": [
+              "km",
+              "cm",
+              "hours",
+              "m"
+            ]
           },
           "answer": {
             "value": {
@@ -412,6 +448,15 @@
             "RATIO-8.08/s3": "You multiplied the value of one metre by 20: 450 × 20 = 9,000 KSh.",
             "RATIO-8.08/s4": "You checked that 20 metres is more than 8 metres, so the answer is bigger than KSh 3,600."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "hours",
+              "litres",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -495,6 +540,15 @@
             "RATIO-8.08/s2": "You divided 640 by 8: one minute is 640 ÷ 8 = 80 packets.",
             "RATIO-8.08/s3": "You multiplied the value of one minute by 32: 80 × 32 = 2,560 packets.",
             "RATIO-8.08/s4": "You checked that 32 minutes is more than 8 minutes, so the answer is bigger than 640 packets."
+          },
+          "unit": {
+            "want": "packets",
+            "choices": [
+              "packets",
+              "minutes",
+              "kg",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -580,6 +634,15 @@
             "RATIO-8.08/s3": "You multiplied the value of one litre by 15: 30 × 15 = 450 km.",
             "RATIO-8.08/s4": "You checked that 15 litres is more than 5 litres, so the answer is bigger than 150 km."
           },
+          "unit": {
+            "want": "km",
+            "choices": [
+              "hours",
+              "km",
+              "m",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -664,6 +727,15 @@
             "RATIO-8.08/s3": "The number of pens is asked, so you divided KSh 300 by the value of one pen: 300 ÷ 20 = 15 pens.",
             "RATIO-8.08/s4": "You checked that KSh 300 is more than KSh 100, so there are more than 5 pens."
           },
+          "unit": {
+            "want": "pens",
+            "choices": [
+              "KSh",
+              "pens",
+              "hours",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -747,6 +819,15 @@
             "RATIO-8.08/s2": "You divided 144 by 4: one metre is 144 ÷ 4 = 36 kg.",
             "RATIO-8.08/s3": "You multiplied the value of one metre by 12: 36 × 12 = 432 kg.",
             "RATIO-8.08/s4": "You checked that 12 metres is more than 4 metres, so the answer is bigger than 144 kg."
+          },
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "tonnes",
+              "g",
+              "kg",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -833,6 +914,15 @@
             "RATIO-8.08/s2": "You divided 150 by 5 to find the value of one minute: 150 ÷ 5 = 30.",
             "RATIO-8.08/s4": "You checked it back: 5 minutes at 30 litres each makes 150 litres again."
           },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "kg",
+              "KSh",
+              "ml",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -886,6 +976,15 @@
             "RATIO-8.08/s2": "You divided 150 by 5: one minute is 150 ÷ 5 = 30 litres.",
             "RATIO-8.08/s3": "You multiplied the value of one minute by 10: 30 × 10 = 300 litres.",
             "RATIO-8.08/s4": "You checked that 10 minutes is more than 5 minutes, so the answer is bigger than 150 litres."
+          },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "kg",
+              "KSh",
+              "litres",
+              "ml"
+            ]
           },
           "answer": {
             "value": {
@@ -953,6 +1052,15 @@
             "RATIO-8.08/s2": "You divided 150 by 5: one minute is 150 ÷ 5 = 30 litres.",
             "RATIO-8.08/s3": "The number of minutes is asked, so you divided 600 litres by the value of one minute: 600 ÷ 30 = 20 minutes.",
             "RATIO-8.08/s4": "You checked that 600 litres is more than 150 litres, so there are more than 5 minutes."
+          },
+          "unit": {
+            "want": "minutes",
+            "choices": [
+              "seconds",
+              "minutes",
+              "days",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -1040,6 +1148,15 @@
             "RATIO-8.08/s2": "You divided 40 by 4 to find the value of one acre: 40 ÷ 4 = 10.",
             "RATIO-8.08/s4": "You checked it back: 4 acres at 10 bags each makes 40 bags again."
           },
+          "unit": {
+            "want": "bags",
+            "choices": [
+              "kg",
+              "bags",
+              "hours",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1093,6 +1210,15 @@
             "RATIO-8.08/s2": "You divided 40 by 4: one acre is 40 ÷ 4 = 10 bags.",
             "RATIO-8.08/s3": "You multiplied the value of one acre by 5: 10 × 5 = 50 bags.",
             "RATIO-8.08/s4": "You checked that 5 acres is more than 4 acres, so the answer is bigger than 40 bags."
+          },
+          "unit": {
+            "want": "bags",
+            "choices": [
+              "bags",
+              "kg",
+              "KSh",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -1160,6 +1286,15 @@
             "RATIO-8.08/s2": "You divided 40 by 4: one acre is 40 ÷ 4 = 10 bags.",
             "RATIO-8.08/s3": "The number of acres is asked, so you divided 120 bags by the value of one acre: 120 ÷ 10 = 12 acres.",
             "RATIO-8.08/s4": "You checked that 120 bags is more than 40 bags, so there are more than 4 acres."
+          },
+          "unit": {
+            "want": "acres",
+            "choices": [
+              "KSh",
+              "hours",
+              "kg",
+              "acres"
+            ]
           },
           "answer": {
             "value": {
@@ -1247,6 +1382,15 @@
             "RATIO-8.08/s2": "You divided 135 by 3 to find the value of one kg: 135 ÷ 3 = 45.",
             "RATIO-8.08/s4": "You checked it back: 3 kg at 45 KSh each makes KSh 135 again."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "KSh",
+              "hours",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1300,6 +1444,15 @@
             "RATIO-8.08/s2": "You divided 135 by 3: one kg is 135 ÷ 3 = KSh 45.",
             "RATIO-8.08/s3": "You multiplied the value of one kg by 9: 45 × 9 = 405 KSh.",
             "RATIO-8.08/s4": "You checked that 9 kg is more than 3 kg, so the answer is bigger than KSh 135."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "kg",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -1367,6 +1520,15 @@
             "RATIO-8.08/s2": "You divided 135 by 3: one kg is 135 ÷ 3 = KSh 45.",
             "RATIO-8.08/s3": "The number of kg is asked, so you divided KSh 270 by the value of one kg: 270 ÷ 45 = 6 kg.",
             "RATIO-8.08/s4": "You checked that KSh 270 is more than KSh 135, so there are more than 3 kg."
+          },
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "tonnes",
+              "KSh",
+              "g",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -1454,6 +1616,15 @@
             "RATIO-8.08/s2": "You divided 120 by 12 to find the value of one litre: 120 ÷ 12 = 10.",
             "RATIO-8.08/s4": "You checked it back: 12 litres at 10 km each makes 120 km again."
           },
+          "unit": {
+            "want": "km",
+            "choices": [
+              "m",
+              "hours",
+              "cm",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1507,6 +1678,15 @@
             "RATIO-8.08/s2": "You divided 120 by 12: one litre is 120 ÷ 12 = 10 km.",
             "RATIO-8.08/s3": "You multiplied the value of one litre by 15: 10 × 15 = 150 km.",
             "RATIO-8.08/s4": "You checked that 15 litres is more than 12 litres, so the answer is bigger than 120 km."
+          },
+          "unit": {
+            "want": "km",
+            "choices": [
+              "km",
+              "hours",
+              "cm",
+              "m"
+            ]
           },
           "answer": {
             "value": {
@@ -1574,6 +1754,15 @@
             "RATIO-8.08/s2": "You divided 120 by 12: one litre is 120 ÷ 12 = 10 km.",
             "RATIO-8.08/s3": "The number of litres is asked, so you divided 480 km by the value of one litre: 480 ÷ 10 = 48 litres.",
             "RATIO-8.08/s4": "You checked that 480 km is more than 120 km, so there are more than 12 litres."
+          },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "KSh",
+              "litres",
+              "ml",
+              "kg"
+            ]
           },
           "answer": {
             "value": {

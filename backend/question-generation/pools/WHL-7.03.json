@@ -757,6 +757,15 @@
             "nearest": 100000
           },
           "exact": "35771473",
+          "unit": {
+            "want": "km",
+            "choices": [
+              "cm",
+              "m",
+              "km",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

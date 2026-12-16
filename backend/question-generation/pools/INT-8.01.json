@@ -82,6 +82,15 @@
             "INT-8.01/s2": "You took the smaller amount from the bigger: 70 − 60 = 10.",
             "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "hours",
+              "KSh",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -240,6 +249,15 @@
             "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 4 = 1.",
             "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −1."
           },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "°C",
+              "m",
+              "KSh",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -320,6 +338,15 @@
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 60 = 30.",
             "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 30."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "litres",
+              "hours",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -481,6 +508,15 @@
             "INT-8.01/s2": "You took the smaller amount from the bigger: 380 − 280 = 100.",
             "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −100."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "hours",
+              "KSh",
+              "kg",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -561,6 +597,15 @@
             "INT-8.01/s2": "You took the smaller amount from the bigger: 13 − 3 = 10.",
             "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "m",
+              "km",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -639,6 +684,15 @@
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 12 − 5 = 7.",
             "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −7."
+          },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "°C",
+              "hours",
+              "m",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -719,6 +773,15 @@
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 50 = 40.",
             "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "hours",
+              "litres",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -803,6 +866,15 @@
             "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 70 = 70.",
             "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "hours",
+              "litres",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -867,6 +939,15 @@
             "INT-8.01/s2": "You took the smaller amount from the bigger: 60 − 0 = 60.",
             "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "hours",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -917,6 +998,15 @@
           "why": {
             "INT-8.01/s2": "You found the gap between the two positions: 70 − 60 = 10.",
             "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "hours",
+              "KSh",
+              "litres"
+            ]
           },
           "answer": {
             "value": {
@@ -1002,6 +1092,15 @@
             "INT-8.01/s2": "You took the smaller amount from the bigger: 170 − 90 = 80.",
             "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "kg",
+              "litres",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1065,6 +1164,15 @@
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 80 = 10.",
             "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 10."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "hours",
+              "KSh",
+              "litres"
+            ]
           },
           "answer": {
             "value": {
@@ -1149,6 +1257,15 @@
             "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 4 = 5.",
             "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
           },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "KSh",
+              "m",
+              "hours",
+              "°C"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1212,6 +1329,15 @@
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 8 − 5 = 3.",
             "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 3."
+          },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "°C",
+              "hours",
+              "m",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {

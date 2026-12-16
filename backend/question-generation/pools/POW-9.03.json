@@ -829,6 +829,15 @@
             "POW-9.03/s2": "The index 4 says to use 4 of the 2s.",
             "POW-9.03/s3": "You multiplied 4 of the 2s: 2^4 = 16."
           },
+          "unit": {
+            "want": "robots",
+            "choices": [
+              "kg",
+              "KSh",
+              "robots",
+              "minutes"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

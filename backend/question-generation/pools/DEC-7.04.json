@@ -325,6 +325,15 @@
             "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
             "DEC-7.04/s4": "You checked 0.7 × 4 = 2.8."
           },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "ml",
+              "litres",
+              "KSh",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -655,6 +664,15 @@
             "DEC-7.04/s3": "You divided until the answer had 2 decimal places.",
             "DEC-7.04/s4": "You checked 5.58 × 3 = 16.74."
           },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "kg",
+              "ml",
+              "litres",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -737,6 +755,15 @@
             "DEC-7.04/s2": "You divided 22.1 by 5 one digit at a time, bringing down each digit.",
             "DEC-7.04/s3": "You divided until the answer had 2 decimal places.",
             "DEC-7.04/s4": "You checked 4.42 × 5 = 22.1."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "km",
+              "cm",
+              "m"
+            ]
           },
           "answer": {
             "value": {
@@ -821,6 +848,15 @@
             "DEC-7.04/s2": "You divided 11.8 by 5 one digit at a time, bringing down each digit.",
             "DEC-7.04/s3": "You divided until the answer had 2 decimal places.",
             "DEC-7.04/s4": "You checked 2.36 × 5 = 11.8."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "m",
+              "km",
+              "mm"
+            ]
           },
           "answer": {
             "value": {

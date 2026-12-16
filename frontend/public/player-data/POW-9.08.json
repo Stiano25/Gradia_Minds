@@ -3560,6 +3560,15 @@
           "0.010"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-9.08/s1": "The minus index belongs to the 10.",
           "POW-9.08/s2": "Flip it: 10^-2 = 1/10^2.",
@@ -3817,6 +3826,15 @@
           "0.0010"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-9.08/s1": "The minus index belongs to the 10.",
           "POW-9.08/s2": "Flip it: 10^-3 = 1/10^3.",
@@ -5144,6 +5162,15 @@
           "0.0010"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "kg",
+            "g"
+          ]
+        },
         "whys": {
           "POW-9.08/s1": "The minus index belongs to the 10.",
           "POW-9.08/s2": "Flip it: 10^-3 = 1/10^3.",
@@ -5202,6 +5229,15 @@
           "0.40"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-9.08/s2": "Each grain is 1/1000 g.",
           "POW-9.08/s3": "Multiply: 400 × 1/1000.",
@@ -5340,6 +5376,15 @@
           "0.010"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "kg",
+            "g"
+          ]
+        },
         "whys": {
           "POW-9.08/s1": "The minus index belongs to the 10.",
           "POW-9.08/s2": "Flip it: 10^-2 = 1/10^2.",
@@ -5399,6 +5444,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-9.08/s2": "Each grain is 1/100 g.",
           "POW-9.08/s3": "Multiply: 500 × 1/100.",
@@ -6052,6 +6106,15 @@
           "0.50"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-9.08/s2": "Each grain is 1/1000 g.",
           "POW-9.08/s3": "Multiply: 500 × 1/1000.",
@@ -6855,6 +6918,15 @@
           "0.250"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-9.08/s2": "Each grain is 1/1000 g.",
           "POW-9.08/s3": "Multiply: 250 × 1/1000.",
@@ -6909,6 +6981,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-9.08/s2": "Each grain is 1/100 g.",
           "POW-9.08/s3": "Multiply: 400 × 1/100.",
@@ -8251,6 +8332,15 @@
           "2.50"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-9.08/s2": "Each grain is 1/100 g.",
           "POW-9.08/s3": "Multiply: 250 × 1/100.",
@@ -8362,6 +8452,15 @@
           "0.0010"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "kg",
+            "g"
+          ]
+        },
         "whys": {
           "POW-9.08/s1": "The minus index belongs to the 10.",
           "POW-9.08/s2": "Flip it: 10^-3 = 1/10^3.",
@@ -8538,6 +8637,15 @@
           "0.0010"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "kg",
+            "g"
+          ]
+        },
         "whys": {
           "POW-9.08/s1": "The minus index belongs to the 10.",
           "POW-9.08/s2": "Flip it: 10^-3 = 1/10^3.",
@@ -8590,6 +8698,15 @@
           "0.010"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "kg",
+            "g"
+          ]
+        },
         "whys": {
           "POW-9.08/s1": "The minus index belongs to the 10.",
           "POW-9.08/s2": "Flip it: 10^-2 = 1/10^2.",
@@ -8886,6 +9003,15 @@
           "0.010"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "kg",
+            "g"
+          ]
+        },
         "whys": {
           "POW-9.08/s1": "The minus index belongs to the 10.",
           "POW-9.08/s2": "Flip it: 10^-2 = 1/10^2.",

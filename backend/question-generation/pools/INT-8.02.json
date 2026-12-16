@@ -1474,6 +1474,15 @@
           "why": {
             "INT-8.02/s3": "You counted the steps from −80 up to 60: 140."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "hours",
+              "kg",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1717,6 +1726,15 @@
           "marks": 2,
           "why": {
             "INT-8.02/s3": "You counted the steps from −9 up to 10: 19."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "km",
+              "cm",
+              "m"
+            ]
           },
           "answer": {
             "value": {

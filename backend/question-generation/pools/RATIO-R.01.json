@@ -75,6 +75,15 @@
             "RATIO-R.01/s3": "104 ÷ 2 = 52. You only need 1 part out of 2, so the answer is 52.",
             "RATIO-R.01/s4": "You checked it the other way: 104 × 50 ÷ 100 = 52, a part of 104 and smaller than the whole."
           },
+          "unit": {
+            "want": "learners",
+            "choices": [
+              "kg",
+              "KSh",
+              "learners",
+              "%"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -157,6 +166,15 @@
             "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 44 ÷ 2 = 22.",
             "RATIO-R.01/s3": "44 ÷ 2 = 22. You only need 1 part out of 2, so the answer is 22.",
             "RATIO-R.01/s4": "You checked it the other way: 44 × 50 ÷ 100 = 22, a part of 44 and smaller than the whole."
+          },
+          "unit": {
+            "want": "learners",
+            "choices": [
+              "%",
+              "KSh",
+              "learners",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -241,6 +259,15 @@
             "RATIO-R.01/s3": "50 ÷ 5 = 10. You only need 1 part out of 5, so the answer is 10.",
             "RATIO-R.01/s4": "You checked it the other way: 50 × 20 ÷ 100 = 10, a part of 50 and smaller than the whole."
           },
+          "unit": {
+            "want": "mangoes",
+            "choices": [
+              "kg",
+              "%",
+              "mangoes",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -323,6 +350,15 @@
             "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 472 ÷ 4 = 118.",
             "RATIO-R.01/s3": "472 ÷ 4 = 118. You only need 1 part out of 4, so the answer is 118.",
             "RATIO-R.01/s4": "You checked it the other way: 472 × 25 ÷ 100 = 118, a part of 472 and smaller than the whole."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "hours",
+              "KSh",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -407,6 +443,15 @@
             "RATIO-R.01/s3": "220 ÷ 20 = 11, then multiply by the top number: 11 × 7 = 77.",
             "RATIO-R.01/s4": "You checked it the other way: 220 × 35 ÷ 100 = 77, a part of 220 and smaller than the whole."
           },
+          "unit": {
+            "want": "bags",
+            "choices": [
+              "%",
+              "bags",
+              "KSh",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -489,6 +534,15 @@
             "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 180 ÷ 10 = 18.",
             "RATIO-R.01/s3": "180 ÷ 10 = 18, then multiply by the top number: 18 × 3 = 54.",
             "RATIO-R.01/s4": "You checked it the other way: 180 × 30 ÷ 100 = 54, a part of 180 and smaller than the whole."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "hours",
+              "kg",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -573,6 +627,15 @@
             "RATIO-R.01/s3": "980 ÷ 20 = 49, then multiply by the top number: 49 × 13 = 637.",
             "RATIO-R.01/s4": "You checked it the other way: 980 × 65 ÷ 100 = 637, a part of 980 and smaller than the whole."
           },
+          "unit": {
+            "want": "MB",
+            "choices": [
+              "kg",
+              "KSh",
+              "%",
+              "MB"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -655,6 +718,15 @@
             "RATIO-R.01/s2": "75% = 3/4, so divide by the bottom number: 48 ÷ 4 = 12.",
             "RATIO-R.01/s3": "48 ÷ 4 = 12, then multiply by the top number: 12 × 3 = 36.",
             "RATIO-R.01/s4": "You checked it the other way: 48 × 75 ÷ 100 = 36, a part of 48 and smaller than the whole."
+          },
+          "unit": {
+            "want": "marks",
+            "choices": [
+              "kg",
+              "%",
+              "marks",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -741,6 +813,15 @@
             "RATIO-R.01/s3": "195 ÷ 5 = 39. You only need 1 part out of 5, so the answer is 39.",
             "RATIO-R.01/s4": "You checked it the other way: 195 × 20 ÷ 100 = 39, a part of 195 and smaller than the whole."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "hours",
+              "litres",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -806,6 +887,15 @@
             "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 440 ÷ 5 = 88.",
             "RATIO-R.01/s3": "440 ÷ 5 = 88. You only need 1 part out of 5, so the answer is 88.",
             "RATIO-R.01/s4": "You checked it the other way: 440 × 20 ÷ 100 = 88, a part of 440 and smaller than the whole."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "hours",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -896,6 +986,15 @@
             "RATIO-R.01/s3": "130 ÷ 5 = 26, then multiply by the top number: 26 × 2 = 52.",
             "RATIO-R.01/s4": "You checked it the other way: 130 × 40 ÷ 100 = 52, a part of 130 and smaller than the whole."
           },
+          "unit": {
+            "want": "learners",
+            "choices": [
+              "kg",
+              "KSh",
+              "%",
+              "learners"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -963,6 +1062,15 @@
             "RATIO-R.01/s3": "52 ÷ 2 = 26. You only need 1 part out of 2, so the answer is 26.",
             "RATIO-R.01/s4": "You checked it the other way: 52 × 50 ÷ 100 = 26, a part of 52 and smaller than the whole."
           },
+          "unit": {
+            "want": "learners",
+            "choices": [
+              "kg",
+              "KSh",
+              "learners",
+              "%"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1029,6 +1137,15 @@
             "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 275 ÷ 5 = 55.",
             "RATIO-R.01/s3": "275 ÷ 5 = 55, then multiply by the top number: 55 × 2 = 110.",
             "RATIO-R.01/s4": "You checked it the other way: 275 × 40 ÷ 100 = 110, a part of 275 and smaller than the whole."
+          },
+          "unit": {
+            "want": "learners",
+            "choices": [
+              "years",
+              "learners",
+              "kg",
+              "%"
+            ]
           },
           "answer": {
             "value": {
@@ -1117,6 +1234,15 @@
             "RATIO-R.01/s3": "560 ÷ 10 = 56. You only need 1 part out of 10, so the answer is 56.",
             "RATIO-R.01/s4": "You checked it the other way: 560 × 10 ÷ 100 = 56, a part of 560 and smaller than the whole."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "hours",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1184,6 +1310,15 @@
             "RATIO-R.01/s3": "You took that share away from the whole: 560 − 56 = 504.",
             "RATIO-R.01/s4": "You checked it back: 504 + 56 = 560, the whole amount."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "hours",
+              "litres",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1250,6 +1385,15 @@
             "RATIO-R.01/s2": "You found the 10% share first: 300 ÷ 10 × 1 = 30.",
             "RATIO-R.01/s3": "You took that share away from the whole: 300 − 30 = 270.",
             "RATIO-R.01/s4": "You checked it back: 270 + 30 = 300, the whole amount."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "kg",
+              "KSh",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -1338,6 +1482,15 @@
             "RATIO-R.01/s3": "210 ÷ 10 = 21. You only need 1 part out of 10, so the answer is 21.",
             "RATIO-R.01/s4": "You checked it the other way: 210 × 10 ÷ 100 = 21, a part of 210 and smaller than the whole."
           },
+          "unit": {
+            "want": "tins",
+            "choices": [
+              "tins",
+              "KSh",
+              "kg",
+              "%"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1405,6 +1558,15 @@
             "RATIO-R.01/s3": "You took that share away from the whole: 210 − 21 = 189.",
             "RATIO-R.01/s4": "You checked it back: 189 + 21 = 210, the whole amount."
           },
+          "unit": {
+            "want": "tins",
+            "choices": [
+              "%",
+              "kg",
+              "KSh",
+              "tins"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1471,6 +1633,15 @@
             "RATIO-R.01/s2": "You found the 10% share first: 60 ÷ 10 × 1 = 6.",
             "RATIO-R.01/s3": "You took that share away from the whole: 60 − 6 = 54.",
             "RATIO-R.01/s4": "You checked it back: 54 + 6 = 60, the whole amount."
+          },
+          "unit": {
+            "want": "tins",
+            "choices": [
+              "tins",
+              "%",
+              "weeks",
+              "kg"
+            ]
           },
           "answer": {
             "value": {

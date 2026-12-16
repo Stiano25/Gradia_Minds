@@ -3079,6 +3079,15 @@
           "0.050"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.05/s1": "You multiplied the tops: 1 × 1 = 1.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 5 × 4 = 20, so the new pieces are 20ths of a whole.",
@@ -3545,6 +3554,15 @@
           "0.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.05/s1": "You multiplied the tops: 1 × 3 = 3.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 5 = 15, so the new pieces are 15ths of a whole.",
@@ -3659,6 +3677,15 @@
           "5/24"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.05/s1": "You multiplied the tops: 1 × 5 = 5.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 4 × 6 = 24, so the new pieces are 24ths of a whole.",
@@ -4644,6 +4671,15 @@
           "1/12"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.05/s1": "You multiplied the tops: 1 × 1 = 1.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 4 = 12, so the new pieces are 12ths of a whole.",
@@ -4933,6 +4969,15 @@
           "0.10"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.05/s1": "You multiplied the tops: 3 × 1 = 3.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 5 × 6 = 30, so the new pieces are 30ths of a whole.",
@@ -5393,6 +5438,15 @@
           "5/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.05/s1": "You multiplied the tops: 2 × 5 = 10.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 6 = 18, so the new pieces are 18ths of a whole.",
@@ -5623,6 +5677,15 @@
           "4/15"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.05/s1": "You multiplied the tops: 1 × 4 = 4.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 5 = 15, so the new pieces are 15ths of a whole.",

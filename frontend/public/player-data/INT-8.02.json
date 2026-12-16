@@ -13030,6 +13030,15 @@
           "23.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "INT-8.02/s3": "You counted the steps from −11 up to 12: 23."
         },
@@ -13241,6 +13250,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "INT-8.02/s3": "You counted the steps from −9 up to 6: 15."
         },
@@ -13732,6 +13750,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "INT-8.02/s3": "You counted the steps from −12 up to 12: 24."
         },
@@ -14605,6 +14632,15 @@
           "100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.02/s3": "You counted the steps from −50 up to 50: 100."
         },
@@ -15085,6 +15121,15 @@
           "26.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "INT-8.02/s3": "You counted the steps from −15 up to 11: 26."
         },
@@ -15694,6 +15739,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.02/s3": "You counted the steps from −70 up to 20: 90."
         },
@@ -16564,6 +16618,15 @@
           "100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.02/s3": "You counted the steps from −80 up to 20: 100."
         },
@@ -17324,6 +17387,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "INT-8.02/s3": "You counted the steps from −10 up to 11: 21."
         },
@@ -18026,6 +18098,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "INT-8.02/s3": "You counted the steps from −11 up to 7: 18."
         },
@@ -19568,6 +19649,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "INT-8.02/s3": "You counted the steps from −9 up to 5: 14."
         },

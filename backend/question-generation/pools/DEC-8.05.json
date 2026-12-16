@@ -357,6 +357,15 @@
           },
           "exact": "0.00619",
           "dp": 4,
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "cm",
+              "m",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -626,6 +635,15 @@
           },
           "exact": "286136",
           "dp": -4,
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "hours",
+              "litres",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -716,6 +734,15 @@
           },
           "exact": "0.040568",
           "dp": 4,
+          "unit": {
+            "want": "seconds",
+            "choices": [
+              "minutes",
+              "days",
+              "seconds",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -805,6 +832,15 @@
           },
           "exact": "9.89636",
           "dp": 1,
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "KSh",
+              "litres",
+              "ml",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -882,6 +918,15 @@
           },
           "exact": "5.6478",
           "dp": 2,
+          "unit": {
+            "want": "cm",
+            "choices": [
+              "cm",
+              "mm",
+              "m",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -947,6 +992,15 @@
           "prompt": "Hence work out the area of the rectangle.",
           "marks": 1,
           "dp": 2,
+          "unit": {
+            "want": "cm²",
+            "choices": [
+              "mm²",
+              "m²",
+              "cm²",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1022,6 +1076,15 @@
           },
           "exact": "11.3",
           "dp": 0,
+          "unit": {
+            "want": "cm²",
+            "choices": [
+              "mm²",
+              "cm²",
+              "cm",
+              "m²"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1267,6 +1330,15 @@
           },
           "exact": "778523",
           "dp": -3,
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "hours",
+              "KSh",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1342,6 +1414,15 @@
           },
           "exact": "779000",
           "dp": -5,
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "hours",
+              "kg",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

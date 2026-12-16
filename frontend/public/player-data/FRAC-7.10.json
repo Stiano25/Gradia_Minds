@@ -166,6 +166,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 2/3 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/3 to 3/1 and changed ÷ to ×.",
@@ -226,6 +235,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 7/8 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
@@ -338,6 +356,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/8 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
@@ -398,6 +425,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/4 to 4/1 and changed ÷ to ×.",
@@ -867,6 +903,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/2 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/2 to 2/1 and changed ÷ to ×.",
@@ -979,6 +1024,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/4 to 4/1 and changed ÷ to ×.",
@@ -1039,6 +1093,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 4/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/5 to 5/1 and changed ÷ to ×.",
@@ -1099,6 +1162,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/8 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
@@ -1151,6 +1223,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
@@ -1568,6 +1649,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/3 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/3 to 3/1 and changed ÷ to ×.",
@@ -1620,6 +1710,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/8 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
@@ -2193,6 +2292,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/5 to 5/1 and changed ÷ to ×.",
@@ -2534,6 +2642,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/5 to 5/1 and changed ÷ to ×.",
@@ -2706,6 +2823,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 2/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/5 to 5/1 and changed ÷ to ×.",
@@ -2884,6 +3010,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "pieces",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
@@ -3167,6 +3302,15 @@
           "5 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "hours",
+            "bags",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 2/3 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
@@ -3987,6 +4131,15 @@
           "6 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "hours",
+            "bags",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
@@ -4160,6 +4313,15 @@
           "1 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "hours",
+            "bags",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/10 to 10/1 and changed ÷ to ×.",
@@ -4220,6 +4382,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "hours",
+            "bags",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/12 to 12/1 and changed ÷ to ×.",
@@ -4458,6 +4629,15 @@
           "1 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "hours",
+            "bags",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
@@ -4756,6 +4936,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "hours",
+            "bags",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/12 to 12/1 and changed ÷ to ×.",
@@ -4929,6 +5118,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "hours",
+            "bags",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
@@ -6222,6 +6420,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "hours",
+            "bags",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/10 to 10/1 and changed ÷ to ×.",
@@ -6396,6 +6603,15 @@
           "6 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "hours",
+            "bags",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 2/3 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/10 to 10/1 and changed ÷ to ×.",
@@ -6522,6 +6738,15 @@
           "1.60"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "kg",
+            "portions",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 2/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/4 to 4/1 and changed ÷ to ×.",
@@ -6592,6 +6817,15 @@
           "2.40"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "portions",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 2/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
@@ -6661,6 +6895,15 @@
           "4.80"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "bags",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
@@ -6731,6 +6974,15 @@
           "2.40"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/4 to 4/1 and changed ÷ to ×.",
@@ -6931,6 +7183,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "bags",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
@@ -7001,6 +7262,15 @@
           "1.250"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/5 to 5/1 and changed ÷ to ×.",
@@ -7068,6 +7338,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "kg",
+            "portions",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 2/3 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
@@ -7136,6 +7415,15 @@
           "3 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "portions",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 2/3 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/5 to 5/1 and changed ÷ to ×.",
@@ -7203,6 +7491,15 @@
           "3.60"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "kg",
+            "portions",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
@@ -7273,6 +7570,15 @@
           "1.080"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "portions",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 5/9 to 9/5 and changed ÷ to ×.",
@@ -7340,6 +7646,15 @@
           "5 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "bags",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 2/3 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
@@ -7408,6 +7723,15 @@
           "1 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 2/3 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 2/5 to 5/2 and changed ÷ to ×.",
@@ -7612,6 +7936,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "kg",
+            "portions",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/4 to 4/1 and changed ÷ to ×.",
@@ -7680,6 +8013,15 @@
           "1 1/14"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "portions",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 7/10 to 10/7 and changed ÷ to ×.",
@@ -7747,6 +8089,15 @@
           "1.50"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "kg",
+            "portions",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
@@ -7817,6 +8168,15 @@
           "1.50"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "portions",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 1/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
@@ -7886,6 +8246,15 @@
           "1.80"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "kg",
+            "portions",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/3 to 3/1 and changed ÷ to ×.",
@@ -7956,6 +8325,15 @@
           "3.60"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "portions",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
@@ -8023,6 +8401,15 @@
           "5 1/7"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "kg",
+            "portions",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 6/7 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
@@ -8091,6 +8478,15 @@
           "7 5/7"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "portions",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 6/7 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/9 to 9/1 and changed ÷ to ×.",
@@ -8160,6 +8556,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "KSh",
+            "cups",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/5 to 5/1 and changed ÷ to ×.",
@@ -8230,6 +8635,15 @@
           "1.080"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "kg",
+            "litres",
+            "cups",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 5/9 to 9/5 and changed ÷ to ×.",
@@ -8575,6 +8989,15 @@
           "1.250"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "KSh",
+            "cups",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 2/3 to 3/2 and changed ÷ to ×.",
@@ -8645,6 +9068,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "kg",
+            "litres",
+            "cups",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
@@ -8988,6 +9420,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "bags",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/12 to 12/1 and changed ÷ to ×.",
@@ -9058,6 +9499,15 @@
           "1.1250"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 2/3 to 3/2 and changed ÷ to ×.",
@@ -9129,6 +9579,15 @@
           "1 4/21"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "kg",
+            "litres",
+            "cups",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 7/10 to 10/7 and changed ÷ to ×.",
@@ -9198,6 +9657,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "kg",
+            "portions",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
@@ -9268,6 +9736,15 @@
           "7.50"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "portions",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/10 to 10/1 and changed ÷ to ×.",
@@ -9333,6 +9810,15 @@
           "8 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "bags",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/10 to 10/1 and changed ÷ to ×.",
@@ -9403,6 +9889,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
@@ -9470,6 +9965,15 @@
           "2 6/7"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "kg",
+            "portions",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/7 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/4 to 4/1 and changed ÷ to ×.",
@@ -9538,6 +10042,15 @@
           "7 1/7"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "portions",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/7 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/10 to 10/1 and changed ÷ to ×.",
@@ -9819,6 +10332,15 @@
           "1 1/15"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "kg",
+            "portions",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 4/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 3/4 to 4/3 and changed ÷ to ×.",
@@ -9889,6 +10411,15 @@
           "3.60"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "portions",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 4/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 2/9 to 9/2 and changed ÷ to ×.",
@@ -9958,6 +10489,15 @@
           "7.50"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "bags",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/10 to 10/1 and changed ÷ to ×.",
@@ -10028,6 +10568,15 @@
           "1.1250"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 2/3 to 3/2 and changed ÷ to ×.",
@@ -10097,6 +10646,15 @@
           "6.40"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "bags",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 4/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",
@@ -10167,6 +10725,15 @@
           "4.80"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 4/5 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/6 to 6/1 and changed ÷ to ×.",
@@ -10242,6 +10809,15 @@
           "1.250"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "portions",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 3/5 to 5/3 and changed ÷ to ×.",
@@ -10575,6 +11151,15 @@
           "1 7/18"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "KSh",
+            "cups",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 3/5 to 5/3 and changed ÷ to ×.",
@@ -10645,6 +11230,15 @@
           "1.250"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "KSh",
+            "cups",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 2/3 to 3/2 and changed ÷ to ×.",
@@ -10773,6 +11367,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "portions",
+          "choices": [
+            "kg",
+            "portions",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 3/4 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/4 to 4/1 and changed ÷ to ×.",
@@ -10841,6 +11444,15 @@
           "6 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "kg",
+            "litres",
+            "cups",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.10/s1": "You kept 5/6 exactly as it was.",
           "FRAC-7.10/s2": "You flipped only 1/8 to 8/1 and changed ÷ to ×.",

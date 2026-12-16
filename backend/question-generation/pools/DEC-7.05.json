@@ -329,6 +329,15 @@
             "DEC-7.05/s3": "You divided 81 by 9 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 8.1, because 0.9 is less than 1."
           },
+          "unit": {
+            "want": "cups",
+            "choices": [
+              "cups",
+              "litres",
+              "kg",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -665,6 +674,15 @@
             "DEC-7.05/s3": "You divided 288 by 18 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 2.88, because 0.18 is less than 1."
           },
+          "unit": {
+            "want": "packets",
+            "choices": [
+              "kg",
+              "KSh",
+              "hours",
+              "packets"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -748,6 +766,15 @@
             "DEC-7.05/s2": "You moved the point 1 place right: 8.4 ÷ 0.3 became 84 ÷ 3.",
             "DEC-7.05/s3": "You divided 84 by 3 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 8.4, because 0.3 is less than 1."
+          },
+          "unit": {
+            "want": "bottles",
+            "choices": [
+              "litres",
+              "kg",
+              "KSh",
+              "bottles"
+            ]
           },
           "answer": {
             "value": {
@@ -835,6 +862,15 @@
             "DEC-7.05/s3": "You divided 168 by 6 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 1.68, because 0.06 is less than 1."
           },
+          "unit": {
+            "want": "cups",
+            "choices": [
+              "KSh",
+              "litres",
+              "kg",
+              "cups"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -896,6 +932,15 @@
           "label": "(b)",
           "prompt": "Hence, find the money from selling all the cups in (a), in KSh.",
           "marks": 1,
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "hours",
+              "litres",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1338,6 +1383,15 @@
             "DEC-7.05/s3": "You divided 850 by 25 one digit at a time.",
             "DEC-7.05/s4": "You checked the answer is bigger than 8.5, because 0.25 is less than 1."
           },
+          "unit": {
+            "want": "tiles",
+            "choices": [
+              "kg",
+              "hours",
+              "tiles",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1399,6 +1453,15 @@
           "label": "(b)",
           "prompt": "Hence, find the total cost of the tiles, in KSh.",
           "marks": 1,
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "hours",
+              "kg",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

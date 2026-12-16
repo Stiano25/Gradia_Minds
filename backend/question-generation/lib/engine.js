@@ -1,6 +1,7 @@
 // Builds one node's pool from its template module, and re-builds a question from stored params.
 import { makeRng, seedFromString } from './rng.js';
 import { equal, format, acceptedForms, inferForm, padDp } from './answers.js';
+import { orderChoices, unitAnswerOk, unitFor } from './units.js';
 
 export const BANDS = ['easy', 'standard', 'exam'];
 const pad = (n) => String(n).padStart(2, '0');
@@ -8,11 +9,20 @@ const pad = (n) => String(n).padStart(2, '0');
 // Turn a template's build() output into the stored question record.
 export function assemble(mod, tpl, params, index) { // index: number, or a full id string for fresh instances
   const built = tpl.build(params);
-  const parts = built.parts.map((p, i) => {
+  const parts = [];
+  let prevUnit = null;
+  built.parts.forEach((p, i) => {
     const form = inferForm(p.prompt);
     const st = { style: form === 'improper' ? 'fraction' : mod.displayStyle };
     if (!equal(p.answer, p.check)) throw new Error(`${tpl.id}: answer and independent check disagree for ${JSON.stringify(params)} part ${i}`);
-    return {
+    const display = padDp(format(p.answer, st), p.dp);
+    // Unit chips: only for a pure-number answer; the right chip order is shuffled the same way every time.
+    let unit = null;
+    if (unitAnswerOk(display)) {
+      const spec = unitFor(tpl.id, i, { prompt: p.prompt, stem: built.stem ?? '', nodeId: mod.nodeId, unit: p.unit ?? null, prev: prevUnit });
+      if (spec) { unit = orderChoices(spec, `${mod.nodeId}|${tpl.id}|${i}`); prevUnit = unit; }
+    }
+    parts.push({
       label: p.label ?? null,
       prompt: p.prompt,
       ...(inferForm(p.prompt) ? { form: inferForm(p.prompt) } : {}),
@@ -21,7 +31,8 @@ export function assemble(mod, tpl, params, index) { // index: number, or a full 
       ...(p.why ? { why: p.why } : {}),
       ...(p.round ? { round: p.round, exact: String(p.exact) } : {}),
       ...(p.dp !== undefined ? { dp: p.dp } : {}),
-      answer: { value: p.answer, display: padDp(format(p.answer, st), p.dp), display_sup: padDp(format(p.answer, { ...st, sup: true }), p.dp) },
+      ...(unit ? { unit } : {}),
+      answer: { value: p.answer, display, display_sup: padDp(format(p.answer, { ...st, sup: true }), p.dp) },
       accepted: acceptedForms(p.answer),
       distractors: (p.distractors || []).map((d) => ({
         value: d.value,
@@ -31,7 +42,7 @@ export function assemble(mod, tpl, params, index) { // index: number, or a full 
         reveals: mod.mistakes[d.mistake].reveals,
         failingStep: mod.mistakes[d.mistake].step,
       })),
-    };
+    });
   });
   const marksTotal = parts.reduce((s, p) => s + (p.marks || 0), 0);
   return {

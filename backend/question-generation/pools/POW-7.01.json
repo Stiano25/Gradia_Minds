@@ -309,6 +309,15 @@
             "POW-7.01/s1": "7 rows of 7 is 7 × 7, not 7 + 7.",
             "POW-7.01/s3": "7 × 7 = 49."
           },
+          "unit": {
+            "want": "dots",
+            "choices": [
+              "kg",
+              "KSh",
+              "hours",
+              "dots"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -387,6 +396,15 @@
           "why": {
             "POW-7.01/s1": "A square has the same length and width, so the area is 6 × 6.",
             "POW-7.01/s3": "6 × 6 = 36."
+          },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "m²",
+              "cm",
+              "m",
+              "cm²"
+            ]
           },
           "answer": {
             "value": {
@@ -624,6 +642,15 @@
           "why": {
             "POW-7.01/s1": "19 rows of 19 is 19 × 19, not 19 + 19.",
             "POW-7.01/s3": "19 × 19 = 361."
+          },
+          "unit": {
+            "want": "panels",
+            "choices": [
+              "panels",
+              "kg",
+              "KSh",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -929,6 +956,15 @@
           "why": {
             "POW-7.01/s3": "The floor is a square, so the area is 14 × 14 = 196."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "m²",
+              "cm",
+              "m",
+              "cm²"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -992,6 +1028,15 @@
           "marks": 1,
           "why": {
             "POW-7.01/s3": "Every square metre costs KSh 20, so 196 × 20 = 3920."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "KSh",
+              "hours",
+              "litres"
+            ]
           },
           "answer": {
             "value": {
@@ -1286,6 +1331,15 @@
             "POW-7.01/s1": "The small 2 means two copies of 30: 30 × 30, not 30 × 2.",
             "POW-7.01/s3": "30 × 30 = 900."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm²",
+              "cm",
+              "m²",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1351,6 +1405,15 @@
             "POW-7.01/s1": "The small 2 means two copies of 32: 32 × 32, not 32 × 2.",
             "POW-7.01/s3": "32 × 32 = 1024."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "m²",
+              "cm²",
+              "m",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1414,6 +1477,15 @@
           "marks": 1,
           "why": {
             "POW-7.01/s3": "1024 − 900 = 124."
+          },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm²",
+              "cm",
+              "m",
+              "m²"
+            ]
           },
           "answer": {
             "value": {
@@ -1497,6 +1569,15 @@
             "POW-7.01/s1": "A square has the same length and width, so the area is 9 × 9.",
             "POW-7.01/s3": "9 × 9 = 81."
           },
+          "unit": {
+            "want": "cm²",
+            "choices": [
+              "mm²",
+              "cm",
+              "m²",
+              "cm²"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1561,6 +1642,15 @@
           "why": {
             "POW-7.01/s1": "A square has the same length and width, so the area is 18 × 18.",
             "POW-7.01/s3": "18 × 18 = 324."
+          },
+          "unit": {
+            "want": "cm²",
+            "choices": [
+              "cm²",
+              "m²",
+              "cm",
+              "mm²"
+            ]
           },
           "answer": {
             "value": {

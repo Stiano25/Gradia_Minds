@@ -558,6 +558,15 @@
             "WHL-7.09/s1": "You added the digits: 1 + 5 + 2 + 8 = 16.",
             "WHL-7.09/s3": "You divided the digit sum by 9: 16 = 9 × 1 + 7, so the remainder is 7."
           },
+          "unit": {
+            "want": "books",
+            "choices": [
+              "kg",
+              "hours",
+              "books",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

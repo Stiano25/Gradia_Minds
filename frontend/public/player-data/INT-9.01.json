@@ -3719,6 +3719,15 @@
           "−32.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 21 + 29 = 50. Above zero: 18. 50 - 18 = 32, so -32.",
           "INT-9.01/s3": "Below zero: 21 + 29 = 50. Above zero: 18. 50 - 18 = 32, so -32.",
@@ -3865,6 +3874,15 @@
           "−57.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 26 + 47 = 73. Above zero: 16. 73 - 16 = 57, so -57.",
           "INT-9.01/s3": "Below zero: 26 + 47 = 73. Above zero: 16. 73 - 16 = 57, so -57.",
@@ -4306,6 +4324,15 @@
           "−61.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 29 + 41 = 70. Above zero: 9. 70 - 9 = 61, so -61.",
           "INT-9.01/s3": "Below zero: 29 + 41 = 70. Above zero: 9. 70 - 9 = 61, so -61.",
@@ -4364,6 +4391,15 @@
           "−36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 25 + 29 = 54. Above zero: 18. 54 - 18 = 36, so -36.",
           "INT-9.01/s3": "Below zero: 25 + 29 = 54. Above zero: 18. 54 - 18 = 36, so -36.",
@@ -4612,6 +4648,15 @@
           "−81.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 38 + 55 = 93. Above zero: 12. 93 - 12 = 81, so -81.",
           "INT-9.01/s3": "Below zero: 38 + 55 = 93. Above zero: 12. 93 - 12 = 81, so -81.",
@@ -4670,6 +4715,15 @@
           "−91.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 45 + 54 = 99. Above zero: 8. 99 - 8 = 91, so -91.",
           "INT-9.01/s3": "Below zero: 45 + 54 = 99. Above zero: 8. 99 - 8 = 91, so -91.",
@@ -4824,6 +4878,15 @@
           "−35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 27 + 17 = 44. Above zero: 9. 44 - 9 = 35, so -35.",
           "INT-9.01/s3": "Below zero: 27 + 17 = 44. Above zero: 9. 44 - 9 = 35, so -35.",
@@ -4882,6 +4945,15 @@
           "−100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 45 + 63 = 108. Above zero: 8. 108 - 8 = 100, so -100.",
           "INT-9.01/s3": "Below zero: 45 + 63 = 108. Above zero: 8. 108 - 8 = 100, so -100.",
@@ -5043,6 +5115,15 @@
           "−82.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 44 + 45 = 89. Above zero: 7. 89 - 7 = 82, so -82.",
           "INT-9.01/s3": "Below zero: 44 + 45 = 89. Above zero: 7. 89 - 7 = 82, so -82.",
@@ -5101,6 +5182,15 @@
           "−71.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 39 + 50 = 89. Above zero: 18. 89 - 18 = 71, so -71.",
           "INT-9.01/s3": "Below zero: 39 + 50 = 89. Above zero: 18. 89 - 18 = 71, so -71.",
@@ -5298,6 +5388,15 @@
           "−50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 26 + 37 = 63. Above zero: 13. 63 - 13 = 50, so -50.",
           "INT-9.01/s3": "Below zero: 26 + 37 = 63. Above zero: 13. 63 - 13 = 50, so -50.",
@@ -5461,6 +5560,15 @@
           "−51.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 34 + 33 = 67. Above zero: 16. 67 - 16 = 51, so -51.",
           "INT-9.01/s3": "Below zero: 34 + 33 = 67. Above zero: 16. 67 - 16 = 51, so -51.",
@@ -5806,6 +5914,15 @@
           "−47.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 25 + 29 = 54. Above zero: 7. 54 - 7 = 47, so -47.",
           "INT-9.01/s3": "Below zero: 25 + 29 = 54. Above zero: 7. 54 - 7 = 47, so -47.",
@@ -5960,6 +6077,15 @@
           "−54.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 31 + 31 = 62. Above zero: 8. 62 - 8 = 54, so -54.",
           "INT-9.01/s3": "Below zero: 31 + 31 = 62. Above zero: 8. 62 - 8 = 54, so -54.",
@@ -6018,6 +6144,15 @@
           "−76.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 33 + 56 = 89. Above zero: 13. 89 - 13 = 76, so -76.",
           "INT-9.01/s3": "Below zero: 33 + 56 = 89. Above zero: 13. 89 - 13 = 76, so -76.",
@@ -6076,6 +6211,15 @@
           "−76.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 45 + 36 = 81. Above zero: 5. 81 - 5 = 76, so -76.",
           "INT-9.01/s3": "Below zero: 45 + 36 = 81. Above zero: 5. 81 - 5 = 76, so -76.",
@@ -6289,6 +6433,15 @@
           "−87.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 39 + 59 = 98. Above zero: 11. 98 - 11 = 87, so -87.",
           "INT-9.01/s3": "Below zero: 39 + 59 = 98. Above zero: 11. 98 - 11 = 87, so -87.",
@@ -6347,6 +6500,15 @@
           "−78.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 36 + 56 = 92. Above zero: 14. 92 - 14 = 78, so -78.",
           "INT-9.01/s3": "Below zero: 36 + 56 = 92. Above zero: 14. 92 - 14 = 78, so -78.",
@@ -6405,6 +6567,15 @@
           "−44.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 23 + 29 = 52. Above zero: 8. 52 - 8 = 44, so -44.",
           "INT-9.01/s3": "Below zero: 23 + 29 = 52. Above zero: 8. 52 - 8 = 44, so -44.",
@@ -6507,6 +6678,15 @@
           "−74.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 29 + 50 = 79. Above zero: 5. 79 - 5 = 74, so -74.",
           "INT-9.01/s3": "Below zero: 29 + 50 = 79. Above zero: 5. 79 - 5 = 74, so -74.",
@@ -6571,6 +6751,15 @@
           "−13.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are below zero: 7 + 6 = 13, so -13.",
           "INT-9.01/s3": "Both are below zero: 7 + 6 = 13, so -13.",
@@ -6624,6 +6813,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 13. Above zero: 14. 14 - 13 = 1, so 1.",
           "INT-9.01/s3": "Below zero: 13. Above zero: 14. 14 - 13 = 1, so 1.",
@@ -6680,6 +6878,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are above zero: 1 + 7 = 8, so 8.",
           "INT-9.01/s3": "Both are above zero: 1 + 7 = 8, so 8.",
@@ -6844,6 +7051,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 10. Above zero: 5. 10 - 5 = 5, so -5.",
           "INT-9.01/s3": "Below zero: 10. Above zero: 5. 10 - 5 = 5, so -5.",
@@ -6892,6 +7108,15 @@
           "−9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are below zero: 3 + 6 = 9, so -9.",
           "INT-9.01/s3": "Both are below zero: 3 + 6 = 9, so -9.",
@@ -6945,6 +7170,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 9. Above zero: 13. 13 - 9 = 4, so 4.",
           "INT-9.01/s3": "Below zero: 9. Above zero: 13. 13 - 9 = 4, so 4.",
@@ -7001,6 +7235,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are above zero: 4 + 3 = 7, so 7.",
           "INT-9.01/s3": "Both are above zero: 4 + 3 = 7, so 7.",
@@ -7050,6 +7293,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 9. Above zero: 5. 9 - 5 = 4, so -4.",
           "INT-9.01/s3": "Below zero: 9. Above zero: 5. 9 - 5 = 4, so -4.",
@@ -7102,6 +7354,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 4. Above zero: 22. 22 - 4 = 18, so 18.",
           "INT-9.01/s3": "Below zero: 4. Above zero: 22. 22 - 4 = 18, so 18.",
@@ -7269,6 +7530,15 @@
           "−8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are below zero: 3 + 5 = 8, so -8.",
           "INT-9.01/s3": "Both are below zero: 3 + 5 = 8, so -8.",
@@ -7322,6 +7592,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 8. Above zero: 14. 14 - 8 = 6, so 6.",
           "INT-9.01/s3": "Below zero: 8. Above zero: 14. 14 - 8 = 6, so 6.",
@@ -7378,6 +7657,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are above zero: 6 + 3 = 9, so 9.",
           "INT-9.01/s3": "Both are above zero: 6 + 3 = 9, so 9.",
@@ -7783,6 +8071,15 @@
           "−7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are below zero: 4 + 3 = 7, so -7.",
           "INT-9.01/s3": "Both are below zero: 4 + 3 = 7, so -7.",
@@ -7836,6 +8133,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 7. Above zero: 14. 14 - 7 = 7, so 7.",
           "INT-9.01/s3": "Below zero: 7. Above zero: 14. 14 - 7 = 7, so 7.",
@@ -7892,6 +8198,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are above zero: 7 + 4 = 11, so 11.",
           "INT-9.01/s3": "Both are above zero: 7 + 4 = 11, so 11.",
@@ -7941,6 +8256,15 @@
           "−13.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 15. Above zero: 2. 15 - 2 = 13, so -13.",
           "INT-9.01/s3": "Below zero: 15. Above zero: 2. 15 - 2 = 13, so -13.",
@@ -7993,6 +8317,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 13. Above zero: 25. 25 - 13 = 12, so 12.",
           "INT-9.01/s3": "Below zero: 13. Above zero: 25. 25 - 13 = 12, so 12.",
@@ -8273,6 +8606,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 8. Above zero: 11. 11 - 8 = 3, so 3.",
           "INT-9.01/s3": "Below zero: 8. Above zero: 11. 11 - 8 = 3, so 3.",
@@ -8329,6 +8671,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are above zero: 3 + 3 = 6, so 6.",
           "INT-9.01/s3": "Both are above zero: 3 + 3 = 6, so 6.",
@@ -8498,6 +8849,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are below zero: 2 + 2 = 4, so -4.",
           "INT-9.01/s3": "Both are below zero: 2 + 2 = 4, so -4.",
@@ -8551,6 +8911,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 4. Above zero: 12. 12 - 4 = 8, so 8.",
           "INT-9.01/s3": "Below zero: 4. Above zero: 12. 12 - 4 = 8, so 8.",
@@ -8607,6 +8976,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are above zero: 8 + 2 = 10, so 10.",
           "INT-9.01/s3": "Both are above zero: 8 + 2 = 10, so 10.",
@@ -9097,6 +9475,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 9. Above zero: 4. 9 - 4 = 5, so -5.",
           "INT-9.01/s3": "Below zero: 9. Above zero: 4. 9 - 4 = 5, so -5.",
@@ -9149,6 +9536,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 5. Above zero: 14. 14 - 5 = 9, so 9.",
           "INT-9.01/s3": "Below zero: 5. Above zero: 14. 14 - 5 = 9, so 9.",
@@ -9198,6 +9594,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 15. Above zero: 9. 15 - 9 = 6, so -6.",
           "INT-9.01/s3": "Below zero: 15. Above zero: 9. 15 - 9 = 6, so -6.",
@@ -9250,6 +9655,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 6. Above zero: 24. 24 - 6 = 18, so 18.",
           "INT-9.01/s3": "Below zero: 6. Above zero: 24. 24 - 6 = 18, so 18.",
@@ -9412,6 +9826,15 @@
           "−1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 8. Above zero: 7. 8 - 7 = 1, so -1.",
           "INT-9.01/s3": "Below zero: 8. Above zero: 7. 8 - 7 = 1, so -1.",
@@ -9476,6 +9899,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 1. Above zero: 5. 5 - 1 = 4, so 4.",
           "INT-9.01/s3": "Below zero: 1. Above zero: 5. 5 - 1 = 4, so 4.",
@@ -9655,6 +10087,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 4. Above zero: 9. 9 - 4 = 5, so 5.",
           "INT-9.01/s3": "Below zero: 4. Above zero: 9. 9 - 4 = 5, so 5.",
@@ -9711,6 +10152,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are above zero: 5 + 2 = 7, so 7.",
           "INT-9.01/s3": "Both are above zero: 5 + 2 = 7, so 7.",
@@ -9764,6 +10214,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 7. Above zero: 11. 11 - 7 = 4, so 4.",
           "INT-9.01/s3": "Below zero: 7. Above zero: 11. 11 - 7 = 4, so 4.",
@@ -9820,6 +10279,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are above zero: 4 + 4 = 8, so 8.",
           "INT-9.01/s3": "Both are above zero: 4 + 4 = 8, so 8.",
@@ -9879,6 +10347,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Below zero: 5. Above zero: 17. 17 - 5 = 12, so 12.",
           "INT-9.01/s3": "Below zero: 5. Above zero: 17. 17 - 5 = 12, so 12.",
@@ -9928,6 +10405,15 @@
           "−8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are below zero: 3 + 5 = 8, so -8.",
           "INT-9.01/s3": "Both are below zero: 3 + 5 = 8, so -8.",
@@ -9977,6 +10463,15 @@
           "−8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are below zero: 5 + 3 = 8, so -8.",
           "INT-9.01/s3": "Both are below zero: 5 + 3 = 8, so -8.",
@@ -10026,6 +10521,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are below zero: 2 + 2 = 4, so -4.",
           "INT-9.01/s3": "Both are below zero: 2 + 2 = 4, so -4.",
@@ -10075,6 +10579,15 @@
           "−7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
         "whys": {
           "INT-9.01/s2": "Both are below zero: 4 + 3 = 7, so -7.",
           "INT-9.01/s3": "Both are below zero: 4 + 3 = 7, so -7.",

@@ -271,6 +271,15 @@
           "58.830"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 7.67 × 7.67. The table number is 7.67 itself.",
           "POW-8.01/s2": "Row 7.6, column 7: 7.67² = 58.83.",
@@ -320,6 +329,15 @@
           "11.630"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 3.41 × 3.41. The table number is 3.41 itself.",
           "POW-8.01/s2": "Row 3.4, column 1: 3.41² = 11.63.",
@@ -369,6 +387,15 @@
           "2.7390"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 7.50, which is between 1 and 100, so the table number is 7.50.",
           "POW-8.01/s2": "Row 7.5, column 0: √7.50 = 2.739.",
@@ -515,6 +542,15 @@
           "5.290"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 2.30 × 2.30. The table number is 2.30 itself.",
           "POW-8.01/s2": "Row 2.3, column 0: 2.30² = 5.290.",
@@ -613,6 +649,15 @@
           "2.8740"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 8.26, which is between 1 and 100, so the table number is 8.26.",
           "POW-8.01/s2": "Row 8.2, column 6: √8.26 = 2.874.",
@@ -710,6 +755,15 @@
           "35.880"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 5.99 × 5.99. The table number is 5.99 itself.",
           "POW-8.01/s2": "Row 5.9, column 9: 5.99² = 35.88.",
@@ -751,6 +805,15 @@
           "44.760"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 6.69 × 6.69. The table number is 6.69 itself.",
           "POW-8.01/s2": "Row 6.6, column 9: 6.69² = 44.76.",
@@ -898,6 +961,15 @@
           "16.480"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 4.06 × 4.06. The table number is 4.06 itself.",
           "POW-8.01/s2": "Row 4.0, column 6: 4.06² = 16.48.",
@@ -947,6 +1019,15 @@
           "1.5650"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 2.45, which is between 1 and 100, so the table number is 2.45.",
           "POW-8.01/s2": "Row 2.4, column 5: √2.45 = 1.565.",
@@ -996,6 +1077,15 @@
           "30.580"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 5.53 × 5.53. The table number is 5.53 itself.",
           "POW-8.01/s2": "Row 5.5, column 3: 5.53² = 30.58.",
@@ -1045,6 +1135,15 @@
           "2.0450"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 4.18, which is between 1 and 100, so the table number is 4.18.",
           "POW-8.01/s2": "Row 4.1, column 8: √4.18 = 2.045.",
@@ -1094,6 +1193,15 @@
           "20.610"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 4.54 × 4.54. The table number is 4.54 itself.",
           "POW-8.01/s2": "Row 4.5, column 4: 4.54² = 20.61.",
@@ -1143,6 +1251,15 @@
           "35.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 5.97 × 5.97. The table number is 5.97 itself.",
           "POW-8.01/s2": "Row 5.9, column 7: 5.97² = 35.64.",
@@ -1289,6 +1406,15 @@
           "7.0230"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 2.65 × 2.65. The table number is 2.65 itself.",
           "POW-8.01/s2": "Row 2.6, column 5: 2.65² = 7.023.",
@@ -1338,6 +1464,15 @@
           "36.360"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 6.03 × 6.03. The table number is 6.03 itself.",
           "POW-8.01/s2": "Row 6.0, column 3: 6.03² = 36.36.",
@@ -1533,6 +1668,15 @@
           "94.280"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 9.71 × 9.71. The table number is 9.71 itself.",
           "POW-8.01/s2": "Row 9.7, column 1: 9.71² = 94.28.",
@@ -1582,6 +1726,15 @@
           "2.680"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 7.18, which is between 1 and 100, so the table number is 7.18.",
           "POW-8.01/s2": "Row 7.1, column 8: √7.18 = 2.680.",
@@ -1631,6 +1784,15 @@
           "1.7350"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 3.01, which is between 1 and 100, so the table number is 3.01.",
           "POW-8.01/s2": "Row 3.0, column 1: √3.01 = 1.735.",
@@ -1825,6 +1987,15 @@
           "2.8710"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 8.24, which is between 1 and 100, so the table number is 8.24.",
           "POW-8.01/s2": "Row 8.2, column 4: √8.24 = 2.871.",
@@ -1874,6 +2045,15 @@
           "2.3240"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 5.40, which is between 1 and 100, so the table number is 5.40.",
           "POW-8.01/s2": "Row 5.4, column 0: √5.40 = 2.324.",
@@ -1971,6 +2151,15 @@
           "2.9970"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 8.98, which is between 1 and 100, so the table number is 8.98.",
           "POW-8.01/s2": "Row 8.9, column 8: √8.98 = 2.997.",
@@ -2069,6 +2258,15 @@
           "2.0220"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 4.09, which is between 1 and 100, so the table number is 4.09.",
           "POW-8.01/s2": "Row 4.0, column 9: √4.09 = 2.022.",
@@ -2158,6 +2356,15 @@
           "1.4460"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 2.09, which is between 1 and 100, so the table number is 2.09.",
           "POW-8.01/s2": "Row 2.0, column 9: √2.09 = 1.446.",
@@ -2305,6 +2512,15 @@
           "77.440"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 8.80 × 8.80. The table number is 8.80 itself.",
           "POW-8.01/s2": "Row 8.8, column 0: 8.80² = 77.44.",
@@ -2354,6 +2570,15 @@
           "3.1050"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 9.64, which is between 1 and 100, so the table number is 9.64.",
           "POW-8.01/s2": "Row 9.6, column 4: √9.64 = 3.105.",
@@ -2403,6 +2628,15 @@
           "1.6850"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 2.84, which is between 1 and 100, so the table number is 2.84.",
           "POW-8.01/s2": "Row 2.8, column 4: √2.84 = 1.685.",
@@ -2452,6 +2686,15 @@
           "2.090"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side times itself gives 4.37, which is between 1 and 100, so the table number is 4.37.",
           "POW-8.01/s2": "Row 4.3, column 7: √4.37 = 2.090.",
@@ -2549,6 +2792,15 @@
           "47.470"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 6.89 × 6.89. The table number is 6.89 itself.",
           "POW-8.01/s2": "Row 6.8, column 9: 6.89² = 47.47.",
@@ -2598,6 +2850,15 @@
           "92.740"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 9.63 × 9.63. The table number is 9.63 itself.",
           "POW-8.01/s2": "Row 9.6, column 3: 9.63² = 92.74.",
@@ -2647,6 +2908,15 @@
           "17.390"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 4.17 × 4.17. The table number is 4.17 itself.",
           "POW-8.01/s2": "Row 4.1, column 7: 4.17² = 17.39.",
@@ -2696,6 +2966,15 @@
           "87.610"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 9.36 × 9.36. The table number is 9.36 itself.",
           "POW-8.01/s2": "Row 9.3, column 6: 9.36² = 87.61.",
@@ -2793,6 +3072,15 @@
           "23.140"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 4.81 × 4.81. The table number is 4.81 itself.",
           "POW-8.01/s2": "Row 4.8, column 1: 4.81² = 23.14.",
@@ -2986,6 +3274,15 @@
           "79.030"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 8.89 × 8.89. The table number is 8.89 itself.",
           "POW-8.01/s2": "Row 8.8, column 9: 8.89² = 79.03.",
@@ -3084,6 +3381,15 @@
           "46.240"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 6.80 × 6.80. The table number is 6.80 itself.",
           "POW-8.01/s2": "Row 6.8, column 0: 6.80² = 46.24.",
@@ -6181,6 +6487,15 @@
           "24.270"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side multiplies by itself to give the area 589, and 589 = 5.89 × 100.",
           "POW-8.01/s2": "Row 5.8, column 9: √5.89 = 2.427.",
@@ -6241,6 +6556,15 @@
           "2427.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "Fencing goes right round the square, so it needs four sides.",
           "POW-8.01/s2": "Four sides: 4 × 24.27 = 97.08 m of fencing.",
@@ -6296,6 +6620,15 @@
           "20.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side multiplies by itself to give the area 426, and 426 = 4.26 × 100.",
           "POW-8.01/s2": "Row 4.2, column 6: √4.26 = 2.064.",
@@ -6356,6 +6689,15 @@
           "1651.20"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "Fencing goes right round the square, so it needs four sides.",
           "POW-8.01/s2": "Four sides: 4 × 20.64 = 82.56 m of fencing.",
@@ -6411,6 +6753,15 @@
           "2788.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm²",
+            "m²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 52.8 × 52.8, and 52.8 = 5.28 × 10.",
           "POW-8.01/s2": "Row 5.2, column 8: 5.28² = 27.88.",
@@ -6471,6 +6822,15 @@
           "5280.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "Fencing goes right round the square, so it needs four sides.",
           "POW-8.01/s2": "Four sides: 4 × 52.8 = 211.2 m of fencing.",
@@ -6525,6 +6885,15 @@
           "9254.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm²",
+            "m²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 96.2 × 96.2, and 96.2 = 9.62 × 10.",
           "POW-8.01/s2": "Row 9.6, column 2: 9.62² = 92.54.",
@@ -6585,6 +6954,15 @@
           "15392.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "Fencing goes right round the square, so it needs four sides.",
           "POW-8.01/s2": "Four sides: 4 × 96.2 = 384.8 m of fencing.",
@@ -6639,6 +7017,15 @@
           "29.160"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "5.40 is already between 1 and 10, so the table number is 5.40.",
           "POW-8.01/s2": "Row 5.4, column 0: 5.40² = 29.16.",
@@ -6699,6 +7086,15 @@
           "2916.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "54.0 = 5.40 × 10, so the table number is 5.40.",
           "POW-8.01/s2": "Row 5.4, column 0: 5.40² = 29.16.",
@@ -6811,6 +7207,15 @@
           "5580.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm²",
+            "m²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The area of a square is a side times itself: 74.7 × 74.7, and 74.7 = 7.47 × 10.",
           "POW-8.01/s2": "Row 7.4, column 7: 7.47² = 55.80.",
@@ -6871,6 +7276,15 @@
           "14940.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "Fencing goes right round the square, so it needs four sides.",
           "POW-8.01/s2": "Four sides: 4 × 74.7 = 298.8 m of fencing.",
@@ -6925,6 +7339,15 @@
           "13.760"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "3.71 is already between 1 and 10, so the table number is 3.71.",
           "POW-8.01/s2": "Row 3.7, column 1: 3.71² = 13.76.",
@@ -6985,6 +7408,15 @@
           "1376.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "37.1 = 3.71 × 10, so the table number is 3.71.",
           "POW-8.01/s2": "Row 3.7, column 1: 3.71² = 13.76.",
@@ -7097,6 +7529,15 @@
           "48.160"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "6.94 is already between 1 and 10, so the table number is 6.94.",
           "POW-8.01/s2": "Row 6.9, column 4: 6.94² = 48.16.",
@@ -7157,6 +7598,15 @@
           "4816.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "69.4 = 6.94 × 10, so the table number is 6.94.",
           "POW-8.01/s2": "Row 6.9, column 4: 6.94² = 48.16.",
@@ -7269,6 +7719,15 @@
           "20.930"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side multiplies by itself to give the area 438, and 438 = 4.38 × 100.",
           "POW-8.01/s2": "Row 4.3, column 8: √4.38 = 2.093.",
@@ -7329,6 +7788,15 @@
           "2093.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "Fencing goes right round the square, so it needs four sides.",
           "POW-8.01/s2": "Four sides: 4 × 20.93 = 83.72 m of fencing.",
@@ -7716,6 +8184,15 @@
           "90.440"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "9.51 is already between 1 and 10, so the table number is 9.51.",
           "POW-8.01/s2": "Row 9.5, column 1: 9.51² = 90.44.",
@@ -7776,6 +8253,15 @@
           "9044.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "95.1 = 9.51 × 10, so the table number is 9.51.",
           "POW-8.01/s2": "Row 9.5, column 1: 9.51² = 90.44.",
@@ -7888,6 +8374,15 @@
           "11.360"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "3.37 is already between 1 and 10, so the table number is 3.37.",
           "POW-8.01/s2": "Row 3.3, column 7: 3.37² = 11.36.",
@@ -7948,6 +8443,15 @@
           "1136.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "33.7 = 3.37 × 10, so the table number is 3.37.",
           "POW-8.01/s2": "Row 3.3, column 7: 3.37² = 11.36.",
@@ -8060,6 +8564,15 @@
           "49.980"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "7.07 is already between 1 and 10, so the table number is 7.07.",
           "POW-8.01/s2": "Row 7.0, column 7: 7.07² = 49.98.",
@@ -8120,6 +8633,15 @@
           "4998.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "70.7 = 7.07 × 10, so the table number is 7.07.",
           "POW-8.01/s2": "Row 7.0, column 7: 7.07² = 49.98.",
@@ -8232,6 +8754,15 @@
           "40.070"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "6.33 is already between 1 and 10, so the table number is 6.33.",
           "POW-8.01/s2": "Row 6.3, column 3: 6.33² = 40.07.",
@@ -8284,6 +8815,15 @@
           "4007.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "63.3 = 6.33 × 10, so the table number is 6.33.",
           "POW-8.01/s2": "Row 6.3, column 3: 6.33² = 40.07.",
@@ -8894,6 +9434,15 @@
           "30.680"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side multiplies by itself to give the area 941, and 941 = 9.41 × 100.",
           "POW-8.01/s2": "Row 9.4, column 1: √9.41 = 3.068.",
@@ -8954,6 +9503,15 @@
           "2454.40"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "Fencing goes right round the square, so it needs four sides.",
           "POW-8.01/s2": "Four sides: 4 × 30.68 = 122.72 m of fencing.",
@@ -9183,6 +9741,15 @@
           "25.670"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "The side multiplies by itself to give the area 659, and 659 = 6.59 × 100.",
           "POW-8.01/s2": "Row 6.5, column 9: √6.59 = 2.567.",
@@ -9243,6 +9810,15 @@
           "2567.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "Fencing goes right round the square, so it needs four sides.",
           "POW-8.01/s2": "Four sides: 4 × 25.67 = 102.68 m of fencing.",
@@ -9298,6 +9874,15 @@
           "98.210"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "9.91 is already between 1 and 10, so the table number is 9.91.",
           "POW-8.01/s2": "Row 9.9, column 1: 9.91² = 98.21.",
@@ -9358,6 +9943,15 @@
           "9821.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.01/s1": "99.1 = 9.91 × 10, so the table number is 9.91.",
           "POW-8.01/s2": "Row 9.9, column 1: 9.91² = 98.21.",

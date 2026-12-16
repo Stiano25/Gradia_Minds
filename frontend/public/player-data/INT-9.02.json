@@ -4153,6 +4153,15 @@
           "−35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 5 x 7 = 35.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -4204,6 +4213,15 @@
           "−21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 3 x 7 = 21.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -4255,6 +4273,15 @@
           "−42.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 3 x 14 = 42.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -4358,6 +4385,15 @@
           "−75.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 5 x 15 = 75.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -4707,6 +4743,15 @@
           "−76.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 4 x 19 = 76.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -4761,6 +4806,15 @@
           "−70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 5 x 14 = 70.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -4815,6 +4869,15 @@
           "−54.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 3 x 18 = 54.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -4920,6 +4983,15 @@
           "−68.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 4 x 17 = 68.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -5071,6 +5143,15 @@
           "−48.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 6 x 8 = 48.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -5122,6 +5203,15 @@
           "−110.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 5 x 22 = 110.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -5176,6 +5266,15 @@
           "−32.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 4 x 8 = 32.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -5227,6 +5326,15 @@
           "−12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 2 x 6 = 12.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -5571,6 +5679,15 @@
           "−48.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 4 x 12 = 48.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -5625,6 +5742,15 @@
           "−51.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 3 x 17 = 51.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -5679,6 +5805,15 @@
           "−18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 2 x 9 = 18.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -5778,6 +5913,15 @@
           "−15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 5 x 3 = 15.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -5878,6 +6022,15 @@
           "−90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 5 x 18 = 90.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -5932,6 +6085,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 4 x 5 = 20.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -5983,6 +6145,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 6 x 5 = 30.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -6083,6 +6254,15 @@
           "−84.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 6 x 14 = 84.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -6234,6 +6414,15 @@
           "−115.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 5 x 23 = 115.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -6339,6 +6528,15 @@
           "−100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 5 x 20 = 100.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -6393,6 +6591,15 @@
           "−57.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 3 x 19 = 57.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -6544,6 +6751,15 @@
           "−54.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 6 x 9 = 54.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -6746,6 +6962,15 @@
           "−64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 4 x 16 = 64.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -6900,6 +7125,15 @@
           "−69.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 3 x 23 = 69.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -7152,6 +7386,15 @@
           "−36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 6 x 6 = 36.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -7209,6 +7452,15 @@
           "−70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 14 x 5 = 70.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -7268,6 +7520,15 @@
           "76.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "14",
@@ -7321,6 +7582,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 6 x 5 = 30.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -7384,6 +7654,15 @@
           "−34.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
           "4",
@@ -7438,6 +7717,15 @@
           "−54.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 9 x 6 = 54.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -7497,6 +7785,15 @@
           "33.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "9",
@@ -7646,6 +7943,15 @@
           "−24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 6 x 4 = 24.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -7709,6 +8015,15 @@
           "−29.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
           "5",
@@ -7921,6 +8236,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 5 x 4 = 20.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -7980,6 +8304,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "5",
@@ -8033,6 +8366,15 @@
           "−72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 9 x 8 = 72.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -8092,6 +8434,15 @@
           "23.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "9",
@@ -8145,6 +8496,15 @@
           "−84.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 12 x 7 = 84.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -8204,6 +8564,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "12",
@@ -8477,6 +8846,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 6 x 5 = 30.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -8536,6 +8914,15 @@
           "73.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "6",
@@ -8589,6 +8976,15 @@
           "−24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 6 x 4 = 24.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -8648,6 +9044,15 @@
           "74.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "6",
@@ -8701,6 +9106,15 @@
           "−25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 5 x 5 = 25.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -8764,6 +9178,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
           "5",
@@ -8986,6 +9409,15 @@
           "−60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 10 x 6 = 60.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -9045,6 +9477,15 @@
           "49.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "10",
@@ -9256,6 +9697,15 @@
           "−56.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 7 x 8 = 56.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -9315,6 +9765,15 @@
           "17.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "7",
@@ -9698,6 +10157,15 @@
           "−96.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 12 x 8 = 96.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -9757,6 +10225,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "12",
@@ -9920,6 +10397,15 @@
           "−52.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 13 x 4 = 52.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -9979,6 +10465,15 @@
           "63.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "13",
@@ -10142,6 +10637,15 @@
           "−15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 5 x 3 = 15.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -10205,6 +10709,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
           "5",
@@ -10307,6 +10820,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 10 x 3 = 30.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -10366,6 +10888,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "10",
@@ -10419,6 +10950,15 @@
           "−55.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.02/s1": "Multiply without the signs first: 11 x 5 = 55.",
           "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -10478,6 +11018,15 @@
           "72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "11",

@@ -4481,6 +4481,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "robots",
+          "choices": [
+            "kg",
+            "KSh",
+            "robots",
+            "minutes"
+          ]
+        },
         "whys": {
           "POW-9.03/s2": "The index 3 says to use 3 of the 2s.",
           "POW-9.03/s3": "You multiplied 3 of the 2s: 2^3 = 8."
@@ -4687,6 +4696,15 @@
           "81.00"
         ],
         "form": null,
+        "unit": {
+          "want": "robots",
+          "choices": [
+            "kg",
+            "KSh",
+            "robots",
+            "minutes"
+          ]
+        },
         "whys": {
           "POW-9.03/s2": "The index 4 says to use 4 of the 3s.",
           "POW-9.03/s3": "You multiplied 4 of the 3s: 3^4 = 81."
@@ -5274,6 +5292,15 @@
           "32.00"
         ],
         "form": null,
+        "unit": {
+          "want": "robots",
+          "choices": [
+            "kg",
+            "KSh",
+            "robots",
+            "minutes"
+          ]
+        },
         "whys": {
           "POW-9.03/s2": "The index 5 says to use 5 of the 2s.",
           "POW-9.03/s3": "You multiplied 5 of the 2s: 2^5 = 32."
@@ -5328,6 +5355,15 @@
           "729.00"
         ],
         "form": null,
+        "unit": {
+          "want": "robots",
+          "choices": [
+            "kg",
+            "KSh",
+            "robots",
+            "minutes"
+          ]
+        },
         "whys": {
           "POW-9.03/s2": "The index 6 says to use 6 of the 3s.",
           "POW-9.03/s3": "You multiplied 6 of the 3s: 3^6 = 729."
@@ -5980,6 +6016,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "robots",
+          "choices": [
+            "kg",
+            "KSh",
+            "robots",
+            "minutes"
+          ]
+        },
         "whys": {
           "POW-9.03/s2": "The index 3 says to use 3 of the 3s.",
           "POW-9.03/s3": "You multiplied 3 of the 3s: 3^3 = 27."
@@ -6274,6 +6319,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "robots",
+          "choices": [
+            "kg",
+            "KSh",
+            "robots",
+            "minutes"
+          ]
+        },
         "whys": {
           "POW-9.03/s2": "The index 6 says to use 6 of the 2s.",
           "POW-9.03/s3": "You multiplied 6 of the 2s: 2^6 = 64."
@@ -7087,6 +7141,15 @@
           "243.00"
         ],
         "form": null,
+        "unit": {
+          "want": "robots",
+          "choices": [
+            "kg",
+            "KSh",
+            "robots",
+            "minutes"
+          ]
+        },
         "whys": {
           "POW-9.03/s2": "The index 5 says to use 5 of the 3s.",
           "POW-9.03/s3": "You multiplied 5 of the 3s: 3^5 = 243."
@@ -7203,6 +7266,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "robots",
+          "choices": [
+            "kg",
+            "KSh",
+            "robots",
+            "minutes"
+          ]
+        },
         "whys": {
           "POW-9.03/s2": "The index 4 says to use 4 of the 2s.",
           "POW-9.03/s3": "You multiplied 4 of the 2s: 2^4 = 16."

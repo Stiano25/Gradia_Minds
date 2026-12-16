@@ -47,6 +47,8 @@ export interface CorrectSheetProps {
   answer?: string
   /** One line on what the learner understood. Missing: the effort lines. */
   why?: string
+  /** Unit reminder flag: the right answer came without a unit chip (never a wrong answer). */
+  flag?: string
   /** The buttons that go inside the sheet (a big Next first). */
   children?: ReactNode
 }
@@ -59,7 +61,7 @@ const withCommas = (t: string) => t.replace(/(?<![\d.,])\d{5,}/g, (d) => d.repla
  * then a handwritten line on what the learner understood. The status disc and tab on the answer box are the tick. Fixed to
  * the bottom, so it comes with a spacer that lets the page scroll clear of it.
  */
-export function CorrectSheet({ answer, why, children }: CorrectSheetProps) {
+export function CorrectSheet({ answer, why, flag, children }: CorrectSheetProps) {
   const { head, line } = useMemo(() => {
     const n = rotate++
     return { head: HEADLINES[n % HEADLINES.length], line: HAND_LINES[(n * 3 + 1) % HAND_LINES.length] }
@@ -82,6 +84,7 @@ export function CorrectSheet({ answer, why, children }: CorrectSheetProps) {
           <p className="tl-yes-hand">
             <Hand text={withCommas(pp(why?.trim() || line))} />
           </p>
+          {flag && <p className="tl-unitflag">{flag}</p>}
           {children && <div className="tl-yes-actions">{children}</div>}
         </div>
       </div>

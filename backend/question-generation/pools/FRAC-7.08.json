@@ -819,6 +819,15 @@
             "FRAC-7.08/s3": "1 3/4 ÷ 3 = 7/4 × 1/3 = 7/12.",
             "FRAC-7.08/s4": "1 3/4 ÷ 3 = 7/12. Nothing cancels, so it is already simplest."
           },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "kg",
+              "KSh",
+              "ml",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -917,6 +926,15 @@
             "FRAC-7.08/s3": "1/4 ÷ 6 = 1/4 × 1/6 = 1/24.",
             "FRAC-7.08/s4": "1/4 ÷ 6 = 1/24. Nothing cancels, so it is already simplest."
           },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "litres",
+              "ml",
+              "kg",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -993,6 +1011,15 @@
             "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
             "FRAC-7.08/s3": "1/4 ÷ 11 = 1/4 × 1/11 = 1/44.",
             "FRAC-7.08/s4": "1/4 ÷ 11 = 1/44. Nothing cancels, so it is already simplest."
+          },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "ml",
+              "KSh",
+              "litres",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -1093,6 +1120,15 @@
             "FRAC-7.08/s3": "1/3 ÷ 3 = 1/3 × 1/3 = 1/9.",
             "FRAC-7.08/s4": "1/3 ÷ 3 = 1/9. Nothing cancels, so it is already simplest."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "m",
+              "km",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1156,6 +1192,15 @@
             "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 12/1 to 1/12, and ÷ became ×.",
             "FRAC-7.08/s3": "1/3 ÷ 12 = 1/3 × 1/12 = 1/36.",
             "FRAC-7.08/s4": "1/3 ÷ 12 = 1/36. Nothing cancels, so it is already simplest."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "mm",
+              "cm",
+              "km"
+            ]
           },
           "answer": {
             "value": {
@@ -1256,6 +1301,15 @@
             "FRAC-7.08/s3": "1 1/2 ÷ 4 = 3/2 × 1/4 = 3/8.",
             "FRAC-7.08/s4": "1 1/2 ÷ 4 = 3/8. Nothing cancels, so it is already simplest."
           },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "ml",
+              "kg",
+              "KSh",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1334,6 +1388,15 @@
             "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 5/1 to 1/5, and change ÷ to ×.",
             "FRAC-7.08/s3": "1 1/2 ÷ 5 = 3/2 × 1/5 = 3/10.",
             "FRAC-7.08/s4": "1 1/2 ÷ 5 = 3/10. Nothing cancels, so it is already simplest."
+          },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "litres",
+              "KSh",
+              "kg",
+              "ml"
+            ]
           },
           "answer": {
             "value": {

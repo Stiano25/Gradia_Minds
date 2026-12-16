@@ -107,8 +107,13 @@
     {
       "prompt": "(2½)²",
       "stepId": "POW-7.02/s1",
-      "answer": null,
-      "accepted": []
+      "answer": "25/4",
+      "accepted": [
+        "25/4",
+        "6 1/4",
+        "6.25",
+        "6.250"
+      ]
     }
   ],
   "mistakes": [
@@ -272,6 +277,15 @@
           "1/49"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/7 is already one fraction: 1 on top and 7 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -421,6 +435,15 @@
           "0.0156250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/8 is already one fraction: 1 on top and 8 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -1102,6 +1125,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/5 is already one fraction: 1 on top and 5 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -1394,6 +1426,15 @@
           "1/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/3 is already one fraction: 1 on top and 3 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -1484,6 +1525,15 @@
           "1/36"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/6 is already one fraction: 1 on top and 6 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -2105,6 +2155,15 @@
           "0.06250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/4 is already one fraction: 1 on top and 4 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -3213,6 +3272,15 @@
           "0.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "4/5 is already one fraction: 4 on top and 5 on the bottom.",
           "POW-7.02/s2": "You squared the top: 4 × 4 = 16.",
@@ -3409,6 +3477,15 @@
           "4/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "2/3 is already one fraction: 2 on top and 3 on the bottom.",
           "POW-7.02/s2": "You squared the top: 2 × 2 = 4.",
@@ -3507,6 +3584,15 @@
           "25/36"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "5/6 is already one fraction: 5 on top and 6 on the bottom.",
           "POW-7.02/s2": "You squared the top: 5 × 5 = 25.",
@@ -3813,6 +3899,15 @@
           "0.3906250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "5/8 is already one fraction: 5 on top and 8 on the bottom.",
           "POW-7.02/s2": "You squared the top: 5 × 5 = 25.",
@@ -4165,6 +4260,15 @@
           "0.56250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "3/4 is already one fraction: 3 on top and 4 on the bottom.",
           "POW-7.02/s2": "You squared the top: 3 × 3 = 9.",
@@ -4971,6 +5075,15 @@
           "0.160"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "2/5 is already one fraction: 2 on top and 5 on the bottom.",
           "POW-7.02/s2": "You squared the top: 2 × 2 = 4.",
@@ -5373,6 +5486,15 @@
           "0.7656250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "7/8 is already one fraction: 7 on top and 8 on the bottom.",
           "POW-7.02/s2": "You squared the top: 7 × 7 = 49.",
@@ -6193,6 +6315,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each cloth is 1/9 m^2, and there are 9 of them: 9 × 1/9 = 1."
         },
@@ -6248,6 +6379,15 @@
           "0.160"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "2/5 is already one fraction: 2 on top and 5 on the bottom.",
           "POW-7.02/s2": "You squared the top: 2 × 2 = 4.",
@@ -6310,6 +6450,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each tile is 4/25 m^2, and there are 25 of them: 25 × 4/25 = 4."
         },
@@ -6375,6 +6524,15 @@
           "80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "The floor is 4 m^2, and each square metre costs KSh 20: 4 × 20 = 80."
         },
@@ -6428,6 +6586,15 @@
           "1/36"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m²",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/6 is already one fraction: 1 on top and 6 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -6490,6 +6657,15 @@
           "0.06250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/4 is already one fraction: 1 on top and 4 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -6556,6 +6732,15 @@
           "13/144"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "1/36 + 1/16 = 13/144."
         },
@@ -6613,6 +6798,15 @@
           "0.360"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "3/5 is already one fraction: 3 on top and 5 on the bottom.",
           "POW-7.02/s2": "You squared the top: 3 × 3 = 9.",
@@ -6675,6 +6869,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each tile is 9/25 m^2, and there are 25 of them: 25 × 9/25 = 9."
         },
@@ -6740,6 +6943,15 @@
           "360.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "The floor is 9 m^2, and each square metre costs KSh 40: 9 × 40 = 360."
         },
@@ -6920,6 +7132,15 @@
           "6.250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Doubling every side gives four squares the size of this one, so the area is 4 × 1 9/16 = 6 1/4."
         },
@@ -7110,6 +7331,15 @@
           "20.250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Doubling every side gives four squares the size of this one, so the area is 4 × 5 1/16 = 20 1/4."
         },
@@ -7167,6 +7397,15 @@
           "0.56250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "3/4 is already one fraction: 3 on top and 4 on the bottom.",
           "POW-7.02/s2": "You squared the top: 3 × 3 = 9.",
@@ -7229,6 +7468,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each tile is 9/16 m^2, and there are 16 of them: 16 × 9/16 = 9."
         },
@@ -7294,6 +7542,15 @@
           "540.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "The floor is 9 m^2, and each square metre costs KSh 60: 9 × 60 = 540."
         },
@@ -7347,6 +7604,15 @@
           "1/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m²",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/3 is already one fraction: 1 on top and 3 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -7409,6 +7675,15 @@
           "0.06250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/4 is already one fraction: 1 on top and 4 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -7475,6 +7750,15 @@
           "25/144"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "1/9 + 1/16 = 25/144."
         },
@@ -7659,6 +7943,15 @@
           "28 4/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Doubling every side gives four squares the size of this one, so the area is 4 × 7 1/9 = 28 4/9."
         },
@@ -7841,6 +8134,15 @@
           "12.250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Doubling every side gives four squares the size of this one, so the area is 4 × 3 1/16 = 12 1/4."
         },
@@ -7909,6 +8211,15 @@
           "180.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "The floor is 9 m^2, and each square metre costs KSh 20: 9 × 20 = 180."
         },
@@ -8091,6 +8402,15 @@
           "21 7/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Doubling every side gives four squares the size of this one, so the area is 4 × 5 4/9 = 21 7/9."
         },
@@ -8273,6 +8593,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Doubling every side gives four squares the size of this one, so the area is 4 × 6 1/4 = 25."
         },
@@ -8394,6 +8723,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each cloth is 9/16 m^2, and there are 16 of them: 16 × 9/16 = 9."
         },
@@ -8449,6 +8787,15 @@
           "0.06250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/4 is already one fraction: 1 on top and 4 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -8511,6 +8858,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each tile is 1/16 m^2, and there are 16 of them: 16 × 1/16 = 1."
         },
@@ -8576,6 +8932,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "The floor is 1 m^2, and each square metre costs KSh 40: 1 × 40 = 40."
         },
@@ -8642,6 +9007,15 @@
           "240.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "The floor is 4 m^2, and each square metre costs KSh 60: 4 × 60 = 240."
         },
@@ -8697,6 +9071,15 @@
           "0.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "4/5 is already one fraction: 4 on top and 5 on the bottom.",
           "POW-7.02/s2": "You squared the top: 4 × 4 = 16.",
@@ -8759,6 +9142,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each tile is 16/25 m^2, and there are 25 of them: 25 × 16/25 = 16."
         },
@@ -8824,6 +9216,15 @@
           "320.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "The floor is 16 m^2, and each square metre costs KSh 20: 16 × 20 = 320."
         },
@@ -8890,6 +9291,15 @@
           "540.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "The floor is 9 m^2, and each square metre costs KSh 60: 9 × 60 = 540."
         },
@@ -9009,6 +9419,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each cloth is 1/25 m^2, and there are 25 of them: 25 × 1/25 = 1."
         },
@@ -9064,6 +9483,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/5 is already one fraction: 1 on top and 5 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -9126,6 +9554,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each tile is 1/25 m^2, and there are 25 of them: 25 × 1/25 = 1."
         },
@@ -9191,6 +9628,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "The floor is 1 m^2, and each square metre costs KSh 60: 1 × 60 = 60."
         },
@@ -9257,6 +9703,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "The floor is 1 m^2, and each square metre costs KSh 20: 1 × 20 = 20."
         },
@@ -9316,6 +9771,15 @@
           "1/36"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/6 is already one fraction: 1 on top and 6 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -9372,6 +9836,15 @@
           "1/36"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m²",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/6 is already one fraction: 1 on top and 6 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -9432,6 +9905,15 @@
           "1/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/3 is already one fraction: 1 on top and 3 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -9498,6 +9980,15 @@
           "5/36"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "1/36 + 1/9 = 5/36."
         },
@@ -9555,6 +10046,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m²",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/5 is already one fraction: 1 on top and 5 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -9615,6 +10115,15 @@
           "1/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/3 is already one fraction: 1 on top and 3 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -9681,6 +10190,15 @@
           "34/225"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "1/25 + 1/9 = 34/225."
         },
@@ -9749,6 +10267,15 @@
           "640.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "The floor is 16 m^2, and each square metre costs KSh 40: 16 × 40 = 640."
         },
@@ -9810,6 +10337,15 @@
           "0.56250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "3/4 is already one fraction: 3 on top and 4 on the bottom.",
           "POW-7.02/s2": "You squared the top: 3 × 3 = 9.",
@@ -9872,6 +10408,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each tile is 9/16 m^2, and there are 16 of them: 16 × 9/16 = 9."
         },
@@ -9926,6 +10471,15 @@
           "0.160"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "2/5 is already one fraction: 2 on top and 5 on the bottom.",
           "POW-7.02/s2": "You squared the top: 2 × 2 = 4.",
@@ -9988,6 +10542,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each tile is 4/25 m^2, and there are 25 of them: 25 × 4/25 = 4."
         },
@@ -10042,6 +10605,15 @@
           "0.360"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "3/5 is already one fraction: 3 on top and 5 on the bottom.",
           "POW-7.02/s2": "You squared the top: 3 × 3 = 9.",
@@ -10104,6 +10676,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each tile is 9/25 m^2, and there are 25 of them: 25 × 9/25 = 9."
         },
@@ -10158,6 +10739,15 @@
           "0.06250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/4 is already one fraction: 1 on top and 4 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -10220,6 +10810,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each tile is 1/16 m^2, and there are 16 of them: 16 × 1/16 = 1."
         },
@@ -10274,6 +10873,15 @@
           "0.06250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m²",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "1/4 is already one fraction: 1 on top and 4 on the bottom.",
           "POW-7.02/s2": "You squared the top: 1 × 1 = 1.",
@@ -10338,6 +10946,15 @@
           "13/144"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "1/16 + 1/36 = 13/144."
         },
@@ -10395,6 +11012,15 @@
           "0.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.02/s1": "4/5 is already one fraction: 4 on top and 5 on the bottom.",
           "POW-7.02/s2": "You squared the top: 4 × 4 = 16.",
@@ -10457,6 +11083,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.02/s3": "Each tile is 16/25 m^2, and there are 25 of them: 25 × 16/25 = 16."
         },

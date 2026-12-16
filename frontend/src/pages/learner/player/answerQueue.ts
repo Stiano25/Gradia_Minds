@@ -20,6 +20,8 @@ export interface AnswerRecord {
   is_word_question: null
   typed_answer: string
   result: AnswerResult
+  /** The unit chip picked when the learner pressed Check, or null when none was picked. */
+  unit_pick: string | null
   /** Only with result 'close': which slip (sign, rounding, places). */
   slip?: string | null
   attempt_number: number

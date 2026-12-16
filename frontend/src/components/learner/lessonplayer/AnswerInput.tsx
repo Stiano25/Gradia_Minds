@@ -38,6 +38,12 @@ interface Props {
   slip?: { start: number; end: number }
   /** The answer is being saved: a green line runs once round the box, then a tick inside it. */
   saving?: boolean
+  /** Unit chips: the unit the answer is in and the wrong chips to pick from. */
+  unit?: { want: string; choices: string[] } | null
+  /** The unit chip the learner picked (null: none yet). */
+  unitPick?: string | null
+  /** Tap a unit chip; tapping the picked one again clears it. */
+  onUnitPick?: (u: string | null) => void
 }
 
 /** What is shown for a typed answer: ^ and a raised number as a raised number, x and spaced hyphen as times and minus. The typed string itself is never changed. */
@@ -86,7 +92,7 @@ function SlipView({ value, slip, kept }: { value: string; slip?: { start: number
   )
 }
 
-export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, submitLabel = 'Check', prompt, feedback, collapse, onRetry, dockEl = null, hideKeys = false, status = null, slip, saving = false, needs, wrote }: Props) {
+export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, submitLabel = 'Check', prompt, feedback, collapse, onRetry, dockEl = null, hideKeys = false, status = null, slip, saving = false, needs, wrote, unit = null, unitPick = null, onUnitPick }: Props) {
   const money = isMoneyForm(form)
   // Some answers are cleared from the input once marked; keep showing them over the empty box.
   const pretty = status !== 'close' && shownDiffers(value)
@@ -138,6 +144,23 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
           {saving && !status && <SavingMark />}
         </div>
       </div>
+      {unit && unit.choices.length >= 2 && (
+        <div className="tl-units" role="group" aria-label="Choose the unit">
+          <span className="tl-units-label">Unit</span>
+          {unit.choices.map((u) => (
+            <button
+              key={u}
+              type="button"
+              className="tl-unit"
+              aria-pressed={unitPick === u}
+              disabled={disabled}
+              onClick={() => onUnitPick?.(unitPick === u ? null : u)}
+            >
+              {u}
+            </button>
+          ))}
+        </div>
+      )}
       {feedback}
       <Dock el={dockEl}>
         {collapse && onRetry && !disabled && (

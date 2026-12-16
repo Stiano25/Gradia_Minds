@@ -404,6 +404,15 @@
             "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
             "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
           },
+          "unit": {
+            "want": "cm³",
+            "choices": [
+              "cm³",
+              "m³",
+              "cm²",
+              "mm³"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -775,6 +784,15 @@
             "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
             "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
           },
+          "unit": {
+            "want": "m³",
+            "choices": [
+              "m³",
+              "m²",
+              "cm³",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -937,6 +955,15 @@
             "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
             "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
           },
+          "unit": {
+            "want": "cm³",
+            "choices": [
+              "cm²",
+              "m³",
+              "mm³",
+              "cm³"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1001,6 +1028,15 @@
           "why": {
             "POW-9.01/s1": "You kept the edge 4 the same: one box is still 4 × 4 × 4 = 64.",
             "POW-9.01/s3": "You used the volume of one box 5 times: 64 × 5 = 320."
+          },
+          "unit": {
+            "want": "cm³",
+            "choices": [
+              "cm²",
+              "m³",
+              "cm³",
+              "mm³"
+            ]
           },
           "answer": {
             "value": {
@@ -1083,6 +1119,15 @@
             "POW-9.01/s1": "The floor uses 5 twice: 5 × 5 = 25, not 5 × 2.",
             "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm",
+              "m²",
+              "cm²",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1134,6 +1179,15 @@
           "why": {
             "POW-9.01/s1": "You did not write the edges out again: the floor area 25 already used two of the 5s.",
             "POW-9.01/s3": "You multiplied 25 by 5 once more: 25 × 5 = 125."
+          },
+          "unit": {
+            "want": "m³",
+            "choices": [
+              "m²",
+              "cm³",
+              "m³",
+              "litres"
+            ]
           },
           "answer": {
             "value": {
@@ -1217,6 +1271,15 @@
             "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
             "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
             "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+          },
+          "unit": {
+            "want": "cm³",
+            "choices": [
+              "cm²",
+              "m³",
+              "mm³",
+              "cm³"
+            ]
           },
           "answer": {
             "value": {

@@ -908,6 +908,15 @@
           "why": {
             "FRAC-7.02/s1": "The common denominator of 4 and 3 is 12."
           },
+          "unit": {
+            "want": "km",
+            "choices": [
+              "cm",
+              "hours",
+              "m",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

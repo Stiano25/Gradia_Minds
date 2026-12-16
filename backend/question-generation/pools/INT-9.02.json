@@ -643,6 +643,15 @@
             "INT-9.02/s1": "Multiply without the signs first: 2 x 4 = 8.",
             "INT-9.02/s2": "The signs were different, so the answer is negative."
           },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "KSh",
+              "m",
+              "hours",
+              "°C"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -723,6 +732,15 @@
           "why": {
             "INT-9.02/s1": "Multiply without the signs first: 3 x 22 = 66.",
             "INT-9.02/s2": "The signs were different, so the answer is negative."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "hours",
+              "litres",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -807,6 +825,15 @@
             "INT-9.02/s1": "Multiply without the signs first: 4 x 4 = 16.",
             "INT-9.02/s2": "The signs were different, so the answer is negative."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "km",
+              "m",
+              "cm",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -868,6 +895,15 @@
           "label": "(b)",
           "prompt": "Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
           "marks": 2,
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "cm",
+              "m",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1179,6 +1215,15 @@
             "INT-9.02/s1": "Multiply without the signs first: 15 x 6 = 90.",
             "INT-9.02/s2": "The signs were different, so the answer is negative."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "kg",
+              "KSh",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1240,6 +1285,15 @@
           "label": "(b)",
           "prompt": "Her balance was KSh 106 before the transfers. Find her balance after the fees. Leave out the units when you type.",
           "marks": 2,
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "hours",
+              "KSh",
+              "kg",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

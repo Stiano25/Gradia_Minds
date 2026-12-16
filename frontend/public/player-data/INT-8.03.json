@@ -3659,6 +3659,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −3, on the left side of zero.",
           "INT-8.03/s2": "Adding 4 moved you right, because a plus moves right.",
@@ -3712,6 +3721,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
           "INT-8.03/s2": "Adding 3 moved you right, because a plus moves right.",
@@ -3765,6 +3783,15 @@
           "−2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
           "INT-8.03/s2": "Adding 5 moved you right, because a plus moves right.",
@@ -3969,6 +3996,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −9, on the left side of zero.",
           "INT-8.03/s2": "Adding 10 moved you right, because a plus moves right.",
@@ -4022,6 +4058,15 @@
           "−3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −13, on the left side of zero.",
           "INT-8.03/s2": "Adding 10 moved you right, because a plus moves right.",
@@ -4125,6 +4170,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
           "INT-8.03/s2": "Adding 11 moved you right, because a plus moves right.",
@@ -4334,6 +4388,15 @@
           "−2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
           "INT-8.03/s2": "Adding 2 moved you right, because a plus moves right.",
@@ -4539,6 +4602,15 @@
           "13.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −39, on the left side of zero.",
           "INT-8.03/s2": "Adding 52 moved you right, because a plus moves right.",
@@ -4748,6 +4820,15 @@
           "−34.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −39, on the left side of zero.",
           "INT-8.03/s2": "Adding 5 moved you right, because a plus moves right.",
@@ -4952,6 +5033,15 @@
           "−1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −9, on the left side of zero.",
           "INT-8.03/s2": "Adding 8 moved you right, because a plus moves right.",
@@ -5055,6 +5145,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −21, on the left side of zero.",
           "INT-8.03/s2": "Adding 26 moved you right, because a plus moves right.",
@@ -5156,6 +5255,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
           "INT-8.03/s2": "Adding 12 moved you right, because a plus moves right.",
@@ -5207,6 +5315,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −20, on the left side of zero.",
           "INT-8.03/s2": "Adding 23 moved you right, because a plus moves right.",
@@ -5310,6 +5427,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −28, on the left side of zero.",
           "INT-8.03/s2": "Adding 42 moved you right, because a plus moves right.",
@@ -5413,6 +5539,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
           "INT-8.03/s2": "Adding 11 moved you right, because a plus moves right.",
@@ -5464,6 +5599,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −4, on the left side of zero.",
           "INT-8.03/s2": "Adding 6 moved you right, because a plus moves right.",
@@ -5569,6 +5713,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −8, on the left side of zero.",
           "INT-8.03/s2": "Adding 3 moved you right, because a plus moves right.",
@@ -5620,6 +5773,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −8, on the left side of zero.",
           "INT-8.03/s2": "Adding 9 moved you right, because a plus moves right.",
@@ -5721,6 +5883,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −38, on the left side of zero.",
           "INT-8.03/s2": "Adding 53 moved you right, because a plus moves right.",
@@ -5878,6 +6049,15 @@
           "−3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
           "INT-8.03/s2": "Adding 2 moved you right, because a plus moves right.",
@@ -6033,6 +6213,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
           "INT-8.03/s2": "Adding 8 moved you right, because a plus moves right.",
@@ -6186,6 +6375,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −32, on the left side of zero.",
           "INT-8.03/s2": "Adding 33 moved you right, because a plus moves right.",
@@ -6239,6 +6437,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −16, on the left side of zero.",
           "INT-8.03/s2": "Adding 10 moved you right, because a plus moves right.",
@@ -6292,6 +6499,15 @@
           "−9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −31, on the left side of zero.",
           "INT-8.03/s2": "Adding 22 moved you right, because a plus moves right.",
@@ -6343,6 +6559,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
           "INT-8.03/s2": "Adding 9 moved you right, because a plus moves right.",
@@ -6448,6 +6673,15 @@
           "−1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
           "INT-8.03/s2": "Adding 5 moved you right, because a plus moves right.",
@@ -6651,6 +6885,15 @@
           "0.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −11, on the left side of zero.",
           "INT-8.03/s2": "Adding 11 moved you right, because a plus moves right.",
@@ -6984,6 +7227,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −8, on the left side of zero.",
           "INT-8.03/s2": "Adding 14 moved you right, because a plus moves right.",
@@ -7047,6 +7299,15 @@
           "−1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 6, on the right side of zero.",
           "INT-8.03/s2": "Adding −7 moved you left, because a minus moves left.",
@@ -7113,6 +7374,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 14, on the right side of zero.",
           "INT-8.03/s2": "Adding −7 moved you left, because a minus moves left.",
@@ -7283,6 +7553,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −17, on the left side of zero.",
           "INT-8.03/s2": "Adding 11 moved you right, because a plus moves right.",
@@ -7346,6 +7625,15 @@
           "−2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
           "INT-8.03/s2": "Adding 4 moved you right, because a plus moves right.",
@@ -7402,6 +7690,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
           "INT-8.03/s2": "Adding 7 moved you right, because a plus moves right.",
@@ -7462,6 +7759,15 @@
           "0.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 2, on the right side of zero.",
           "INT-8.03/s2": "Adding −2 moved you left, because a minus moves left.",
@@ -7520,6 +7826,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 7, on the right side of zero.",
           "INT-8.03/s2": "Adding −2 moved you left, because a minus moves left.",
@@ -7688,6 +8003,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −6, on the left side of zero.",
           "INT-8.03/s2": "Adding 11 moved you right, because a plus moves right.",
@@ -7749,6 +8073,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 5, on the right side of zero.",
           "INT-8.03/s2": "Adding −4 moved you left, because a minus moves left.",
@@ -7807,6 +8140,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 11, on the right side of zero.",
           "INT-8.03/s2": "Adding −4 moved you left, because a minus moves left.",
@@ -7975,6 +8317,15 @@
           "70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −70, on the left side of zero.",
           "INT-8.03/s2": "Adding 140 moved you right, because a plus moves right.",
@@ -8035,6 +8386,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 70, on the right side of zero.",
           "INT-8.03/s2": "Adding −50 moved you left, because a minus moves left.",
@@ -8202,6 +8562,15 @@
           "−15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −23, on the left side of zero.",
           "INT-8.03/s2": "Adding 8 moved you right, because a plus moves right.",
@@ -8265,6 +8634,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −15, on the left side of zero.",
           "INT-8.03/s2": "Adding 11 moved you right, because a plus moves right.",
@@ -8321,6 +8699,15 @@
           "70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −80, on the left side of zero.",
           "INT-8.03/s2": "Adding 150 moved you right, because a plus moves right.",
@@ -8381,6 +8768,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 70, on the right side of zero.",
           "INT-8.03/s2": "Adding −20 moved you left, because a minus moves left.",
@@ -8429,6 +8825,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −8, on the left side of zero.",
           "INT-8.03/s2": "Adding 12 moved you right, because a plus moves right.",
@@ -8492,6 +8897,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 4, on the right side of zero.",
           "INT-8.03/s2": "Adding −9 moved you left, because a minus moves left.",
@@ -8558,6 +8972,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 12, on the right side of zero.",
           "INT-8.03/s2": "Adding −9 moved you left, because a minus moves left.",
@@ -8885,6 +9308,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −30, on the left side of zero.",
           "INT-8.03/s2": "Adding 60 moved you right, because a plus moves right.",
@@ -8945,6 +9377,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 30, on the right side of zero.",
           "INT-8.03/s2": "Adding −20 moved you left, because a minus moves left.",
@@ -9056,6 +9497,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
           "INT-8.03/s2": "Adding 13 moved you right, because a plus moves right.",
@@ -9117,6 +9567,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 6, on the right side of zero.",
           "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
@@ -9175,6 +9634,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 13, on the right side of zero.",
           "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
@@ -9226,6 +9694,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −7, on the left side of zero.",
           "INT-8.03/s2": "Adding 12 moved you right, because a plus moves right.",
@@ -9287,6 +9764,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 5, on the right side of zero.",
           "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
@@ -9345,6 +9831,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 12, on the right side of zero.",
           "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
@@ -9396,6 +9891,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −70, on the left side of zero.",
           "INT-8.03/s2": "Adding 110 moved you right, because a plus moves right.",
@@ -9458,6 +9962,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 40, on the right side of zero.",
           "INT-8.03/s2": "Adding −60 moved you left, because a minus moves left.",
@@ -9514,6 +10027,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −80, on the left side of zero.",
           "INT-8.03/s2": "Adding 140 moved you right, because a plus moves right.",
@@ -9574,6 +10096,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 60, on the right side of zero.",
           "INT-8.03/s2": "Adding −30 moved you left, because a minus moves left.",
@@ -9792,6 +10323,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −30, on the left side of zero.",
           "INT-8.03/s2": "Adding 40 moved you right, because a plus moves right.",
@@ -9854,6 +10394,15 @@
           "−80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 10, on the right side of zero.",
           "INT-8.03/s2": "Adding −90 moved you left, because a minus moves left.",
@@ -10027,6 +10576,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at −5, on the left side of zero.",
           "INT-8.03/s2": "Adding 12 moved you right, because a plus moves right.",
@@ -10088,6 +10646,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 7, on the right side of zero.",
           "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",
@@ -10146,6 +10713,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.03/s1": "You put the dot at 12, on the right side of zero.",
           "INT-8.03/s2": "Adding −5 moved you left, because a minus moves left.",

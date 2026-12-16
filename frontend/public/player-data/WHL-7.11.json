@@ -3096,6 +3096,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mandazi",
+          "choices": [
+            "KSh",
+            "hours",
+            "mandazi",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 2, so 6,592 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 22.",
@@ -4153,6 +4162,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mandazi",
+          "choices": [
+            "KSh",
+            "hours",
+            "mandazi",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 4,826 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 20.",
@@ -4206,6 +4224,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mandazi",
+          "choices": [
+            "KSh",
+            "hours",
+            "mandazi",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 5,936 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 23.",
@@ -4365,6 +4392,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mandazi",
+          "choices": [
+            "KSh",
+            "hours",
+            "mandazi",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 1, so 6,951 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 21.",
@@ -4478,6 +4514,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mandazi",
+          "choices": [
+            "KSh",
+            "hours",
+            "mandazi",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 2, so 6,142 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
@@ -4532,6 +4577,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mandazi",
+          "choices": [
+            "KSh",
+            "hours",
+            "mandazi",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 3,394 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 19.",
@@ -4698,6 +4752,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mandazi",
+          "choices": [
+            "KSh",
+            "hours",
+            "mandazi",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 3,524 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 14.",
@@ -4939,6 +5002,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mandazi",
+          "choices": [
+            "KSh",
+            "hours",
+            "mandazi",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 4,216 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
@@ -5085,6 +5157,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mandazi",
+          "choices": [
+            "KSh",
+            "hours",
+            "mandazi",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 8, so 3,698 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 26.",
@@ -5138,6 +5219,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mandazi",
+          "choices": [
+            "KSh",
+            "hours",
+            "mandazi",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 3,614 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 14.",
@@ -5244,6 +5334,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mandazi",
+          "choices": [
+            "KSh",
+            "hours",
+            "mandazi",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 1,234 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 10.",
@@ -6388,6 +6487,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "eggs",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "eggs"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 1, so 6,951 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 21.",
@@ -6730,6 +6838,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "eggs",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "eggs"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 7, so 2,187 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 18.",
@@ -6854,6 +6971,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "eggs",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "eggs"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 3,614 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 14.",
@@ -7089,6 +7215,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "eggs",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "eggs"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 0, so 5,530 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
@@ -7437,6 +7572,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "eggs",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "eggs"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 1,234 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 10.",
@@ -8441,6 +8585,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "eggs",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "eggs"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 0, so 1,750 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
@@ -8621,6 +8774,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "eggs",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "eggs"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 3, so 8,673 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 24.",
@@ -8858,6 +9020,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "eggs",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "eggs"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 6, so 1,816 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 16.",
@@ -8982,6 +9153,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "eggs",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "eggs"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 1, so 6,951 is odd and fails the test for 2.",
           "WHL-7.11/s2": "Its digits add to 21.",
@@ -9330,6 +9510,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "eggs",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "eggs"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 0, so 1,750 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 13.",
@@ -9510,6 +9699,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "eggs",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "eggs"
+          ]
+        },
         "whys": {
           "WHL-7.11/s1": "The last digit is 4, so 9,164 is even and passes the test for 2.",
           "WHL-7.11/s2": "Its digits add to 20.",

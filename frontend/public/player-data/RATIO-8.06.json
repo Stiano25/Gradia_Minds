@@ -183,6 +183,15 @@
           "100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 9.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/9.",
@@ -285,6 +294,15 @@
           "108.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 11.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/11.",
@@ -336,6 +354,15 @@
           "150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "years",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -438,6 +465,15 @@
           "196.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 7 and old = 9.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 7/9.",
@@ -489,6 +525,15 @@
           "81.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "years",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 2.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/2.",
@@ -540,6 +585,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 9.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/9.",
@@ -693,6 +747,15 @@
           "80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "years",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
@@ -795,6 +858,15 @@
           "175.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "years",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -846,6 +918,15 @@
           "147.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 7 and old = 9.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 7/9.",
@@ -999,6 +1080,15 @@
           "63.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "years",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 2.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/2.",
@@ -1152,6 +1242,15 @@
           "225.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "years",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -1254,6 +1353,15 @@
           "128.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "years",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
@@ -1458,6 +1566,15 @@
           "112.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "years",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
@@ -1509,6 +1626,15 @@
           "54.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "years",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 2.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/2.",
@@ -1611,6 +1737,15 @@
           "144.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 11.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/11.",
@@ -2019,6 +2154,15 @@
           "72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 11.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/11.",
@@ -2121,6 +2265,15 @@
           "147.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 7 and old = 11.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 7/11.",
@@ -2325,6 +2478,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 8.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/8.",
@@ -2631,6 +2793,15 @@
           "147.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 7 and old = 10.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 7/10.",
@@ -2682,6 +2853,15 @@
           "144.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "years",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
@@ -2733,6 +2913,15 @@
           "98.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 7 and old = 10.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 7/10.",
@@ -2937,6 +3126,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "years",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
@@ -3090,6 +3288,15 @@
           "196.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 7 and old = 11.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 7/11.",
@@ -3141,6 +3348,15 @@
           "45.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "years",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 2.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/2.",
@@ -3192,6 +3408,15 @@
           "100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "years",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -3296,6 +3521,15 @@
           "175.00"
         ],
         "form": null,
+        "unit": {
+          "want": "guests",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "guests"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 4.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/4.",
@@ -3347,6 +3581,15 @@
           "468.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "learners",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/5.",
@@ -3398,6 +3641,15 @@
           "112.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
@@ -3500,6 +3752,15 @@
           "250.00"
         ],
         "form": null,
+        "unit": {
+          "want": "guests",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "guests"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -3551,6 +3812,15 @@
           "72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 2.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/2.",
@@ -3602,6 +3872,15 @@
           "144.00"
         ],
         "form": null,
+        "unit": {
+          "want": "guests",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "guests"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
@@ -3653,6 +3932,15 @@
           "81.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 4.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/4.",
@@ -3704,6 +3992,15 @@
           "1458.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "learners",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 9 and old = 8.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 9/8.",
@@ -3755,6 +4052,15 @@
           "972.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "learners",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 9 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 9/7.",
@@ -3806,6 +4112,15 @@
           "175.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -3857,6 +4172,15 @@
           "490.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "learners",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 7 and old = 6.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 7/6.",
@@ -3908,6 +4232,15 @@
           "288.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/5.",
@@ -3959,6 +4292,15 @@
           "80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/5.",
@@ -4010,6 +4352,15 @@
           "125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 4.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/4.",
@@ -4061,6 +4412,15 @@
           "216.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/5.",
@@ -4112,6 +4472,15 @@
           "324.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/5.",
@@ -4163,6 +4532,15 @@
           "200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "guests",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "guests"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 4.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/4.",
@@ -4214,6 +4592,15 @@
           "729.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "learners",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 9 and old = 8.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 9/8.",
@@ -4265,6 +4652,15 @@
           "250.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -4367,6 +4763,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "guests",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "guests"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
@@ -4418,6 +4823,15 @@
           "225.00"
         ],
         "form": null,
+        "unit": {
+          "want": "guests",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "guests"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -4469,6 +4883,15 @@
           "175.00"
         ],
         "form": null,
+        "unit": {
+          "want": "guests",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "guests"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -4520,6 +4943,15 @@
           "54.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 2.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/2.",
@@ -4571,6 +5003,15 @@
           "1377.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "learners",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 9 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 9/7.",
@@ -4622,6 +5063,15 @@
           "100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -4673,6 +5123,15 @@
           "225.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -4775,6 +5234,15 @@
           "225.00"
         ],
         "form": null,
+        "unit": {
+          "want": "guests",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "guests"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 4.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/4.",
@@ -4826,6 +5294,15 @@
           "160.00"
         ],
         "form": null,
+        "unit": {
+          "want": "guests",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "guests"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
@@ -4877,6 +5354,15 @@
           "360.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/5.",
@@ -4928,6 +5414,15 @@
           "144.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/5.",
@@ -4979,6 +5474,15 @@
           "175.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 2.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/2.",
@@ -5081,6 +5585,15 @@
           "1053.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "learners",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 9 and old = 8.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 9/8.",
@@ -5132,6 +5645,15 @@
           "96.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/5.",
@@ -5234,6 +5756,15 @@
           "980.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "learners",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 7 and old = 6.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 7/6.",
@@ -5285,6 +5816,15 @@
           "125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -5387,6 +5927,15 @@
           "252.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/5.",
@@ -5489,6 +6038,15 @@
           "150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "guests",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "guests"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 4.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/4.",
@@ -5591,6 +6149,15 @@
           "144.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
@@ -5642,6 +6209,15 @@
           "96.00"
         ],
         "form": null,
+        "unit": {
+          "want": "guests",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "guests"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
@@ -5693,6 +6269,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
@@ -5744,6 +6329,15 @@
           "1216.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "learners",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 8 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 8/7.",
@@ -5795,6 +6389,15 @@
           "896.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "learners",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 8 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 8/7.",
@@ -5897,6 +6500,15 @@
           "175.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 4.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/4.",
@@ -5948,6 +6560,15 @@
           "576.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "learners",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 8 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 8/7.",
@@ -5999,6 +6620,15 @@
           "150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 4.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/4.",
@@ -6050,6 +6680,15 @@
           "250.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -6101,6 +6740,15 @@
           "833.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "learners",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 7 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 7/5.",
@@ -6152,6 +6800,15 @@
           "200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 4.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/4.",
@@ -6203,6 +6860,15 @@
           "96.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
@@ -6254,6 +6920,15 @@
           "150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/3.",
@@ -6464,6 +7139,15 @@
           "7744.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/7.",
@@ -6526,6 +7210,15 @@
           "5632.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 8 and old = 11.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 8/11.",
@@ -6579,6 +7272,15 @@
           "112.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "KSh",
+            "litres",
+            "ml",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/7.",
@@ -6634,6 +7336,15 @@
           "1400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 2 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 2/5.",
@@ -6696,6 +7407,15 @@
           "1120.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/5.",
@@ -6749,6 +7469,15 @@
           "175.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "KSh",
+            "litres",
+            "ml",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/7.",
@@ -6804,6 +7533,15 @@
           "5360.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/5.",
@@ -6866,6 +7604,15 @@
           "3350.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 8.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/8.",
@@ -6919,6 +7666,15 @@
           "54.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "KSh",
+            "litres",
+            "ml",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/7.",
@@ -6970,6 +7726,15 @@
           "225.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "KSh",
+            "litres",
+            "ml",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 6.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/6.",
@@ -7540,6 +8305,15 @@
           "100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "KSh",
+            "litres",
+            "ml",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/7.",
@@ -7591,6 +8365,15 @@
           "54.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "KSh",
+            "litres",
+            "ml",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 8.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/8.",
@@ -7646,6 +8429,15 @@
           "6944.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/7.",
@@ -7708,6 +8500,15 @@
           "1984.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 2 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 2/7.",
@@ -7765,6 +8566,15 @@
           "8320.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/7.",
@@ -7827,6 +8637,15 @@
           "3328.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 2 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 2/5.",
@@ -7880,6 +8699,15 @@
           "150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "KSh",
+            "litres",
+            "ml",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 6.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/6.",
@@ -8103,6 +8931,15 @@
           "2160.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 2 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 2/5.",
@@ -8165,6 +9002,15 @@
           "1440.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 2 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 2/3.",
@@ -8218,6 +9064,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "KSh",
+            "litres",
+            "ml",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 9.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/9.",
@@ -8441,6 +9296,15 @@
           "8960.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/5.",
@@ -8503,6 +9367,15 @@
           "2560.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 2 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 2/7.",
@@ -8790,6 +9663,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "KSh",
+            "litres",
+            "ml",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/7.",
@@ -8841,6 +9723,15 @@
           "63.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "KSh",
+            "litres",
+            "ml",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 7.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/7.",
@@ -9016,6 +9907,15 @@
           "128.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "KSh",
+            "litres",
+            "ml",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 9.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/9.",
@@ -9071,6 +9971,15 @@
           "5400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/5.",
@@ -9133,6 +10042,15 @@
           "3240.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/5.",
@@ -9186,6 +10104,15 @@
           "200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "KSh",
+            "litres",
+            "ml",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 8.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/8.",
@@ -9409,6 +10336,15 @@
           "2388.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 2 and old = 5.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 2/5.",
@@ -9471,6 +10407,15 @@
           "1592.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 2 and old = 3.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 2/3.",
@@ -9641,6 +10586,15 @@
           "200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "KSh",
+            "litres",
+            "ml",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 9.",
           "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/9.",

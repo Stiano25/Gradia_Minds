@@ -3915,6 +3915,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do (-20) ÷ 4 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: (-20) ÷ 4 = (-5).",
@@ -4070,6 +4079,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do (-21) ÷ 3 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: (-21) ÷ 3 = (-7).",
@@ -4123,6 +4141,15 @@
           "−3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do (-28) ÷ 4 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: (-28) ÷ 4 = (-7).",
@@ -4583,6 +4610,15 @@
           "13.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do (-12) ÷ 4 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: (-12) ÷ 4 = (-3).",
@@ -4839,6 +4875,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do (-15) ÷ 3 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: (-15) ÷ 3 = (-5).",
@@ -4987,6 +5032,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do (-32) ÷ 4 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: (-32) ÷ 4 = (-8).",
@@ -5248,6 +5302,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do (-9) ÷ 3 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: (-9) ÷ 3 = (-3).",
@@ -5855,6 +5918,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do (-32) ÷ 4 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: (-32) ÷ 4 = (-8).",
@@ -5906,6 +5978,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do (-12) ÷ 2 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: (-12) ÷ 2 = (-6).",
@@ -6651,6 +6732,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do (-18) ÷ 3 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: (-18) ÷ 3 = (-6).",
@@ -6862,6 +6952,15 @@
           "−2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 3 × 3 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 3 × 3 = 9.",
@@ -6926,6 +7025,15 @@
           "−8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-2).",
           "INT-9.04/s2": "Just one step: he went 6 m further down, so take 6 away.",
@@ -6985,6 +7093,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 5 × (-5) first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 5 × (-5) = (-25).",
@@ -7050,6 +7167,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-20).",
           "INT-9.04/s2": "Just one step: it fell 10 more, so take 10 away from (-20).",
@@ -7117,6 +7243,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "KSh",
+            "m",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: compare 5 with the new temperature, (-30).",
           "INT-9.04/s2": "Just one step: find how far (-30) is from 5.",
@@ -7177,6 +7312,15 @@
           "−10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 6 × (-3) first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 6 × (-3) = (-18).",
@@ -7242,6 +7386,15 @@
           "−18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-10).",
           "INT-9.04/s2": "Just one step: it fell 8 more, so take 8 away from (-10).",
@@ -7309,6 +7462,15 @@
           "26.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "KSh",
+            "m",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: compare 8 with the new temperature, (-18).",
           "INT-9.04/s2": "Just one step: find how far (-18) is from 8.",
@@ -7369,6 +7531,15 @@
           "−405.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "You did the × and the ÷ before the +.",
           "INT-9.04/s2": "Different signs: 3 × (-120) = (-360). Different signs: (-135) ÷ 3 = (-45).",
@@ -7424,6 +7595,15 @@
           "75.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: you already have the change, (-405).",
           "INT-9.04/s2": "Just one step: add the change to 480.",
@@ -7475,6 +7655,15 @@
           "−360.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "You did the × and the ÷ before the +.",
           "INT-9.04/s2": "Different signs: 4 × (-80) = (-320). Different signs: (-160) ÷ 4 = (-40).",
@@ -7530,6 +7719,15 @@
           "65.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: you already have the change, (-360).",
           "INT-9.04/s2": "Just one step: add the change to 425.",
@@ -7581,6 +7779,15 @@
           "−3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 4 × (-3) first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 4 × (-3) = (-12).",
@@ -7646,6 +7853,15 @@
           "−15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-3).",
           "INT-9.04/s2": "Just one step: it fell 12 more, so take 12 away from (-3).",
@@ -7713,6 +7929,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "KSh",
+            "m",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: compare 9 with the new temperature, (-15).",
           "INT-9.04/s2": "Just one step: find how far (-15) is from 9.",
@@ -7773,6 +7998,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 3 × 2 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 3 × 2 = 6.",
@@ -7829,6 +8063,15 @@
           "−12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-6).",
           "INT-9.04/s2": "Just one step: he went 6 m further down, so take 6 away.",
@@ -7978,6 +8221,15 @@
           "−21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 6 × (-5) first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 6 × (-5) = (-30).",
@@ -8043,6 +8295,15 @@
           "−32.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-21).",
           "INT-9.04/s2": "Just one step: it fell 11 more, so take 11 away from (-21).",
@@ -8110,6 +8371,15 @@
           "41.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "KSh",
+            "m",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: compare 9 with the new temperature, (-32).",
           "INT-9.04/s2": "Just one step: find how far (-32) is from 9.",
@@ -8268,6 +8538,15 @@
           "−165.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "You did the × and the ÷ before the +.",
           "INT-9.04/s2": "Different signs: 2 × (-70) = (-140). Different signs: (-50) ÷ 2 = (-25).",
@@ -8323,6 +8602,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: you already have the change, (-165).",
           "INT-9.04/s2": "Just one step: add the change to 215.",
@@ -8374,6 +8662,15 @@
           "−260.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "You did the × and the ÷ before the +.",
           "INT-9.04/s2": "Different signs: 4 × (-60) = (-240). Different signs: (-80) ÷ 4 = (-20).",
@@ -8429,6 +8726,15 @@
           "23.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: you already have the change, (-260).",
           "INT-9.04/s2": "Just one step: add the change to 283.",
@@ -8480,6 +8786,15 @@
           "−1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 3 × 2 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 3 × 2 = 6.",
@@ -8544,6 +8859,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-1).",
           "INT-9.04/s2": "Just one step: he went 4 m further down, so take 4 away.",
@@ -8701,6 +9025,15 @@
           "−3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 3 × 2 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 3 × 2 = 6.",
@@ -8765,6 +9098,15 @@
           "−8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-3).",
           "INT-9.04/s2": "Just one step: he went 5 m further down, so take 5 away.",
@@ -8824,6 +9166,15 @@
           "−3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 3 × 3 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 3 × 3 = 9.",
@@ -8888,6 +9239,15 @@
           "−8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-3).",
           "INT-9.04/s2": "Just one step: he went 5 m further down, so take 5 away.",
@@ -8947,6 +9307,15 @@
           "−12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 5 × (-4) first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 5 × (-4) = (-20).",
@@ -9012,6 +9381,15 @@
           "−31.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-12).",
           "INT-9.04/s2": "Just one step: it fell 19 more, so take 19 away from (-12).",
@@ -9079,6 +9457,15 @@
           "39.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "KSh",
+            "m",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: compare 8 with the new temperature, (-31).",
           "INT-9.04/s2": "Just one step: find how far (-31) is from 8.",
@@ -9139,6 +9526,15 @@
           "−11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 3 × (-5) first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 3 × (-5) = (-15).",
@@ -9204,6 +9600,15 @@
           "−25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-11).",
           "INT-9.04/s2": "Just one step: it fell 14 more, so take 14 away from (-11).",
@@ -9271,6 +9676,15 @@
           "29.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "KSh",
+            "m",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: compare 4 with the new temperature, (-25).",
           "INT-9.04/s2": "Just one step: find how far (-25) is from 4.",
@@ -9527,6 +9941,15 @@
           "−10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 5 × (-3) first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 5 × (-3) = (-15).",
@@ -9592,6 +10015,15 @@
           "−23.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-10).",
           "INT-9.04/s2": "Just one step: it fell 13 more, so take 13 away from (-10).",
@@ -9659,6 +10091,15 @@
           "28.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "KSh",
+            "m",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: compare 5 with the new temperature, (-23).",
           "INT-9.04/s2": "Just one step: find how far (-23) is from 5.",
@@ -9823,6 +10264,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-3).",
           "INT-9.04/s2": "Just one step: he went 3 m further down, so take 3 away.",
@@ -9980,6 +10430,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 4 × (-3) first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 4 × (-3) = (-12).",
@@ -10045,6 +10504,15 @@
           "−17.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "hours",
+            "m",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-4).",
           "INT-9.04/s2": "Just one step: it fell 13 more, so take 13 away from (-4).",
@@ -10112,6 +10580,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "KSh",
+            "m",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: compare 8 with the new temperature, (-17).",
           "INT-9.04/s2": "Just one step: find how far (-17) is from 8.",
@@ -10222,6 +10699,15 @@
           "−3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-9.04/s1": "Do 3 × 3 first, before the last + or -.",
           "INT-9.04/s2": "Work out the signs: 3 × 3 = 9.",

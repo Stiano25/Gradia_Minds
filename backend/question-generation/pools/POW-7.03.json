@@ -323,6 +323,15 @@
             "POW-7.03/s2": "0.6 has 1 decimal place, so the answer has 2 decimal places.",
             "POW-7.03/s3": "Wrote 36 with 2 decimal places, filling in zeros in front: 0.36."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "m²",
+              "m",
+              "cm²",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -724,6 +733,15 @@
             "POW-7.03/s2": "0.65 has 2 decimal places, so the answer has 4 decimal places.",
             "POW-7.03/s3": "Wrote 4225 with 4 decimal places, filling in zeros in front: 0.4225."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm",
+              "m²",
+              "cm²",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -950,6 +968,15 @@
           "why": {
             "POW-7.03/s3": "Each mat is 0.25 m^2, and there are 4 of them: 4 × 0.25 = 1."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm²",
+              "m",
+              "cm",
+              "m²"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1034,6 +1061,15 @@
             "POW-7.03/s2": "0.6 has 1 decimal place, so the answer has 2 decimal places.",
             "POW-7.03/s3": "Wrote 36 with 2 decimal places, filling in zeros in front: 0.36."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm²",
+              "m",
+              "cm",
+              "m²"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1099,6 +1135,15 @@
             "POW-7.03/s2": "0.9 has 1 decimal place, so the answer has 2 decimal places.",
             "POW-7.03/s3": "Wrote 81 with 2 decimal places, filling in zeros in front: 0.81."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "m²",
+              "cm",
+              "m",
+              "cm²"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1161,6 +1206,15 @@
           "marks": 1,
           "why": {
             "POW-7.03/s3": "0.36 + 0.81 = 1.17."
+          },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm",
+              "m²",
+              "cm²",
+              "m"
+            ]
           },
           "answer": {
             "value": {
@@ -1309,6 +1363,15 @@
           "why": {
             "POW-7.03/s3": "The longer side is 4.2 m, and 4.2 × 4.2 = 17.64."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "m²",
+              "cm",
+              "m",
+              "cm²"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1394,6 +1457,15 @@
             "POW-7.03/s2": "0.4 has 1 decimal place, so the answer has 2 decimal places.",
             "POW-7.03/s3": "Wrote 16 with 2 decimal places, filling in zeros in front: 0.16."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm²",
+              "cm",
+              "m",
+              "m²"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1456,6 +1528,15 @@
           "marks": 2,
           "why": {
             "POW-7.03/s3": "Each tile is 0.16 m^2, and there are 25 of them: 25 × 0.16 = 4."
+          },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "m²",
+              "m",
+              "cm",
+              "cm²"
+            ]
           },
           "answer": {
             "value": {
@@ -1520,6 +1601,15 @@
           "marks": 2,
           "why": {
             "POW-7.03/s3": "The floor is 4 m^2, and each square metre costs KSh 40: 4 × 40 = 160."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "hours",
+              "KSh",
+              "litres"
+            ]
           },
           "answer": {
             "value": {

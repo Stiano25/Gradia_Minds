@@ -235,6 +235,15 @@
           "1.690"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 13 × 13 = 169.",
           "POW-7.03/s2": "1.3 has 1 decimal place, so the answer has 2 decimal places.",
@@ -617,6 +626,15 @@
           "0.250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 5 × 5 = 25.",
           "POW-7.03/s2": "0.5 has 1 decimal place, so the answer has 2 decimal places.",
@@ -713,6 +731,15 @@
           "0.090"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 3 × 3 = 9.",
           "POW-7.03/s2": "0.3 has 1 decimal place, so the answer has 2 decimal places.",
@@ -1271,6 +1298,15 @@
           "0.810"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 9 × 9 = 81.",
           "POW-7.03/s2": "0.9 has 1 decimal place, so the answer has 2 decimal places.",
@@ -1415,6 +1451,15 @@
           "0.160"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 4 × 4 = 16.",
           "POW-7.03/s2": "0.4 has 1 decimal place, so the answer has 2 decimal places.",
@@ -1510,6 +1555,15 @@
           "0.490"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 7 × 7 = 49.",
           "POW-7.03/s2": "0.7 has 1 decimal place, so the answer has 2 decimal places.",
@@ -1799,6 +1853,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 2 × 2 = 4.",
           "POW-7.03/s2": "0.2 has 1 decimal place, so the answer has 2 decimal places.",
@@ -1983,6 +2046,15 @@
           "1.210"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 11 × 11 = 121.",
           "POW-7.03/s2": "1.1 has 1 decimal place, so the answer has 2 decimal places.",
@@ -2031,6 +2103,15 @@
           "0.360"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 6 × 6 = 36.",
           "POW-7.03/s2": "0.6 has 1 decimal place, so the answer has 2 decimal places.",
@@ -2079,6 +2160,15 @@
           "0.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm²",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 8 × 8 = 64.",
           "POW-7.03/s2": "0.8 has 1 decimal place, so the answer has 2 decimal places.",
@@ -2371,6 +2461,15 @@
           "0.06250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 25 × 25 = 625.",
           "POW-7.03/s2": "0.25 has 2 decimal places, so the answer has 4 decimal places.",
@@ -2555,6 +2654,15 @@
           "0.12250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 35 × 35 = 1225.",
           "POW-7.03/s2": "0.35 has 2 decimal places, so the answer has 4 decimal places.",
@@ -2992,6 +3100,15 @@
           "0.02250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 15 × 15 = 225.",
           "POW-7.03/s2": "0.15 has 2 decimal places, so the answer has 4 decimal places.",
@@ -3089,6 +3206,15 @@
           "0.30250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 55 × 55 = 3025.",
           "POW-7.03/s2": "0.55 has 2 decimal places, so the answer has 4 decimal places.",
@@ -3381,6 +3507,15 @@
           "0.20250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 45 × 45 = 2025.",
           "POW-7.03/s2": "0.45 has 2 decimal places, so the answer has 4 decimal places.",
@@ -3573,6 +3708,15 @@
           "0.42250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 65 × 65 = 4225.",
           "POW-7.03/s2": "0.65 has 2 decimal places, so the answer has 4 decimal places.",
@@ -4111,6 +4255,15 @@
           "0.250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 5 × 5 = 25.",
           "POW-7.03/s2": "0.5 has 1 decimal place, so the answer has 2 decimal places.",
@@ -4171,6 +4324,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "Each tile is 0.25 m^2, and there are 4 of them: 4 × 0.25 = 1."
         },
@@ -4234,6 +4396,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The floor is 1 m^2, and each square metre costs KSh 40: 1 × 40 = 40."
         },
@@ -4348,6 +4519,15 @@
           "5.760"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The longer side is 2.4 m, and 2.4 × 2.4 = 5.76."
         },
@@ -4460,6 +4640,15 @@
           "4.840"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The longer side is 2.2 m, and 2.2 × 2.2 = 4.84."
         },
@@ -4511,6 +4700,15 @@
           "0.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 8 × 8 = 64.",
           "POW-7.03/s2": "0.8 has 1 decimal place, so the answer has 2 decimal places.",
@@ -4570,6 +4768,15 @@
           "0.160"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 4 × 4 = 16.",
           "POW-7.03/s2": "0.4 has 1 decimal place, so the answer has 2 decimal places.",
@@ -4634,6 +4841,15 @@
           "0.80"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "0.64 + 0.16 = 0.8."
         },
@@ -4748,6 +4964,15 @@
           "17.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The longer side is 4.2 m, and 4.2 × 4.2 = 17.64."
         },
@@ -4799,6 +5024,15 @@
           "0.810"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 9 × 9 = 81.",
           "POW-7.03/s2": "0.9 has 1 decimal place, so the answer has 2 decimal places.",
@@ -4858,6 +5092,15 @@
           "0.360"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 6 × 6 = 36.",
           "POW-7.03/s2": "0.6 has 1 decimal place, so the answer has 2 decimal places.",
@@ -4923,6 +5166,15 @@
           "1.170"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "0.81 + 0.36 = 1.17."
         },
@@ -5037,6 +5289,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "Each mat is 0.16 m^2, and there are 25 of them: 25 × 0.16 = 4."
         },
@@ -5151,6 +5412,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "Each mat is 0.64 m^2, and there are 25 of them: 25 × 0.64 = 16."
         },
@@ -5204,6 +5474,15 @@
           "0.490"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 7 × 7 = 49.",
           "POW-7.03/s2": "0.7 has 1 decimal place, so the answer has 2 decimal places.",
@@ -5263,6 +5542,15 @@
           "0.090"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 3 × 3 = 9.",
           "POW-7.03/s2": "0.3 has 1 decimal place, so the answer has 2 decimal places.",
@@ -5327,6 +5615,15 @@
           "0.580"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "0.49 + 0.09 = 0.58."
         },
@@ -5378,6 +5675,15 @@
           "0.810"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 9 × 9 = 81.",
           "POW-7.03/s2": "0.9 has 1 decimal place, so the answer has 2 decimal places.",
@@ -5493,6 +5799,15 @@
           "7.840"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The longer side is 2.8 m, and 2.8 × 2.8 = 7.84."
         },
@@ -5544,6 +5859,15 @@
           "0.090"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 3 × 3 = 9.",
           "POW-7.03/s2": "0.3 has 1 decimal place, so the answer has 2 decimal places.",
@@ -5603,6 +5927,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 2 × 2 = 4.",
           "POW-7.03/s2": "0.2 has 1 decimal place, so the answer has 2 decimal places.",
@@ -5659,6 +5992,15 @@
           "0.130"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "0.09 + 0.04 = 0.13."
         },
@@ -5773,6 +6115,15 @@
           "6.760"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The longer side is 2.6 m, and 2.6 × 2.6 = 6.76."
         },
@@ -5835,6 +6186,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The floor is 1 m^2, and each square metre costs KSh 50: 1 × 50 = 50."
         },
@@ -5888,6 +6248,15 @@
           "0.490"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 7 × 7 = 49.",
           "POW-7.03/s2": "0.7 has 1 decimal place, so the answer has 2 decimal places.",
@@ -5947,6 +6316,15 @@
           "0.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 8 × 8 = 64.",
           "POW-7.03/s2": "0.8 has 1 decimal place, so the answer has 2 decimal places.",
@@ -6012,6 +6390,15 @@
           "1.130"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "0.49 + 0.64 = 1.13."
         },
@@ -6071,6 +6458,15 @@
           "0.090"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 3 × 3 = 9.",
           "POW-7.03/s2": "0.3 has 1 decimal place, so the answer has 2 decimal places.",
@@ -6125,6 +6521,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 2 × 2 = 4.",
           "POW-7.03/s2": "0.2 has 1 decimal place, so the answer has 2 decimal places.",
@@ -6185,6 +6590,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "Each tile is 0.04 m^2, and there are 25 of them: 25 × 0.04 = 1."
         },
@@ -6248,6 +6662,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The floor is 1 m^2, and each square metre costs KSh 30: 1 × 30 = 30."
         },
@@ -6362,6 +6785,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "Each mat is 0.25 m^2, and there are 4 of them: 4 × 0.25 = 1."
         },
@@ -6426,6 +6858,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The floor is 1 m^2, and each square metre costs KSh 30: 1 × 30 = 30."
         },
@@ -6540,6 +6981,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The longer side is 3.0 m, and 3.0 × 3.0 = 9."
         },
@@ -6591,6 +7041,15 @@
           "0.360"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 6 × 6 = 36.",
           "POW-7.03/s2": "0.6 has 1 decimal place, so the answer has 2 decimal places.",
@@ -6651,6 +7110,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "Each tile is 0.36 m^2, and there are 25 of them: 25 × 0.36 = 9."
         },
@@ -6714,6 +7182,15 @@
           "450.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The floor is 9 m^2, and each square metre costs KSh 50: 9 × 50 = 450."
         },
@@ -6828,6 +7305,15 @@
           "10.240"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The longer side is 3.2 m, and 3.2 × 3.2 = 10.24."
         },
@@ -6879,6 +7365,15 @@
           "0.490"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 7 × 7 = 49.",
           "POW-7.03/s2": "0.7 has 1 decimal place, so the answer has 2 decimal places.",
@@ -6938,6 +7433,15 @@
           "0.160"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 4 × 4 = 16.",
           "POW-7.03/s2": "0.4 has 1 decimal place, so the answer has 2 decimal places.",
@@ -7002,6 +7506,15 @@
           "0.650"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "0.49 + 0.16 = 0.65."
         },
@@ -7055,6 +7568,15 @@
           "0.360"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 6 × 6 = 36.",
           "POW-7.03/s2": "0.6 has 1 decimal place, so the answer has 2 decimal places.",
@@ -7114,6 +7636,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 2 × 2 = 4.",
           "POW-7.03/s2": "0.2 has 1 decimal place, so the answer has 2 decimal places.",
@@ -7170,6 +7701,15 @@
           "0.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "0.36 + 0.04 = 0.4."
         },
@@ -7234,6 +7774,15 @@
           "360.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The floor is 9 m^2, and each square metre costs KSh 40: 9 × 40 = 360."
         },
@@ -7298,6 +7847,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The floor is 1 m^2, and each square metre costs KSh 50: 1 × 50 = 50."
         },
@@ -7351,6 +7909,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 2 × 2 = 4.",
           "POW-7.03/s2": "0.2 has 1 decimal place, so the answer has 2 decimal places.",
@@ -7402,6 +7969,15 @@
           "0.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 8 × 8 = 64.",
           "POW-7.03/s2": "0.8 has 1 decimal place, so the answer has 2 decimal places.",
@@ -7466,6 +8042,15 @@
           "0.680"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "0.04 + 0.64 = 0.68."
         },
@@ -7511,6 +8096,15 @@
           "0.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 8 × 8 = 64.",
           "POW-7.03/s2": "0.8 has 1 decimal place, so the answer has 2 decimal places.",
@@ -7570,6 +8164,15 @@
           "0.360"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 6 × 6 = 36.",
           "POW-7.03/s2": "0.6 has 1 decimal place, so the answer has 2 decimal places.",
@@ -7634,6 +8237,15 @@
           "1.170"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "0.36 + 0.81 = 1.17."
         },
@@ -7687,6 +8299,15 @@
           "0.250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 5 × 5 = 25.",
           "POW-7.03/s2": "0.5 has 1 decimal place, so the answer has 2 decimal places.",
@@ -7747,6 +8368,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "Each tile is 0.25 m^2, and there are 4 of them: 4 × 0.25 = 1."
         },
@@ -7799,6 +8429,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "m",
+            "cm",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 2 × 2 = 4.",
           "POW-7.03/s2": "0.2 has 1 decimal place, so the answer has 2 decimal places.",
@@ -7854,6 +8493,15 @@
           "0.130"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "0.04 + 0.09 = 0.13."
         },
@@ -7907,6 +8555,15 @@
           "0.250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 5 × 5 = 25.",
           "POW-7.03/s2": "0.5 has 1 decimal place, so the answer has 2 decimal places.",
@@ -7967,6 +8624,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "Each tile is 0.25 m^2, and there are 4 of them: 4 × 0.25 = 1."
         },
@@ -8019,6 +8685,15 @@
           "0.360"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 6 × 6 = 36.",
           "POW-7.03/s2": "0.6 has 1 decimal place, so the answer has 2 decimal places.",
@@ -8079,6 +8754,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "Each tile is 0.36 m^2, and there are 25 of them: 25 × 0.36 = 9."
         },
@@ -8131,6 +8815,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.03/s1": "Put the point aside and squared the digits: 2 × 2 = 4.",
           "POW-7.03/s2": "0.2 has 1 decimal place, so the answer has 2 decimal places.",
@@ -8191,6 +8884,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "Each tile is 0.04 m^2, and there are 25 of them: 25 × 0.04 = 1."
         },
@@ -8250,6 +8952,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "m",
+            "cm",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "Each tile is 0.64 m^2, and there are 25 of them: 25 × 0.64 = 16."
         },
@@ -8313,6 +9024,15 @@
           "640.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.03/s3": "The floor is 16 m^2, and each square metre costs KSh 40: 16 × 40 = 640."
         },

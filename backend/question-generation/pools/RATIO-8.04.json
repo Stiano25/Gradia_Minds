@@ -82,6 +82,15 @@
             "RATIO-8.04/s2": "You divided 160 by 2: 160 ÷ 2 = 80.",
             "RATIO-8.04/s3": "You wrote both units: KSh 80 per kilogram."
           },
+          "unit": {
+            "want": "KSh per kg",
+            "choices": [
+              "KSh",
+              "kg per KSh",
+              "KSh per kg",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -162,6 +171,15 @@
             "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 5.",
             "RATIO-8.04/s2": "You divided 150 by 5: 150 ÷ 5 = 30.",
             "RATIO-8.04/s3": "You wrote both units: KSh 30 per egg."
+          },
+          "unit": {
+            "want": "KSh per egg",
+            "choices": [
+              "KSh",
+              "egg",
+              "KSh per egg",
+              "egg per KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -244,6 +262,15 @@
             "RATIO-8.04/s2": "You divided 42 by 7: 42 ÷ 7 = 6.",
             "RATIO-8.04/s3": "You wrote both units: 6 litres per minute."
           },
+          "unit": {
+            "want": "litres per minute",
+            "choices": [
+              "litres",
+              "minutes",
+              "minutes per litre",
+              "litres per minute"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -324,6 +351,15 @@
             "RATIO-8.04/s1": "You found the word per: the litres go on the bottom, so you divided by 5.",
             "RATIO-8.04/s2": "You divided 60 by 5: 60 ÷ 5 = 12.",
             "RATIO-8.04/s3": "You wrote both units: 12 km per litre."
+          },
+          "unit": {
+            "want": "km per litre",
+            "choices": [
+              "km per litre",
+              "km",
+              "litres per km",
+              "litres"
+            ]
           },
           "answer": {
             "value": {
@@ -406,6 +442,15 @@
             "RATIO-8.04/s2": "You divided 900 by 6: 900 ÷ 6 = 150.",
             "RATIO-8.04/s3": "You wrote both units: KSh 150 per metre."
           },
+          "unit": {
+            "want": "KSh per m",
+            "choices": [
+              "KSh",
+              "m",
+              "m per KSh",
+              "KSh per m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -486,6 +531,15 @@
             "RATIO-8.04/s1": "You found the word per: the litres go on the bottom, so you divided by 6.",
             "RATIO-8.04/s2": "You divided 57 by 6: 57 ÷ 6 = 9.5.",
             "RATIO-8.04/s3": "You wrote both units: 9.5 km per litre."
+          },
+          "unit": {
+            "want": "km per litre",
+            "choices": [
+              "litres per km",
+              "km",
+              "litres",
+              "km per litre"
+            ]
           },
           "answer": {
             "value": {
@@ -581,6 +635,15 @@
             "RATIO-8.04/s2": "You divided 78 by 3: 78 ÷ 3 = 26.",
             "RATIO-8.04/s3": "You wrote both units: 26 km per unit."
           },
+          "unit": {
+            "want": "km per unit",
+            "choices": [
+              "unit per km",
+              "km per unit",
+              "unit",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -662,6 +725,15 @@
             "RATIO-8.04/s2": "You divided 1520 by 8: 1520 ÷ 8 = 190.",
             "RATIO-8.04/s3": "You wrote both units: 190 GB per month."
           },
+          "unit": {
+            "want": "GB per month",
+            "choices": [
+              "months",
+              "GB per month",
+              "months per GB",
+              "GB"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -742,6 +814,15 @@
             "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 8.",
             "RATIO-8.04/s2": "You divided 1162 by 8: 1162 ÷ 8 = 145.25.",
             "RATIO-8.04/s3": "You wrote both units: KSh 145.25 per kilogram."
+          },
+          "unit": {
+            "want": "KSh per kg",
+            "choices": [
+              "KSh per kg",
+              "kg per KSh",
+              "KSh",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -844,6 +925,15 @@
             "RATIO-8.04/s2": "You divided 240 by 3: 240 ÷ 3 = 80.",
             "RATIO-8.04/s3": "You wrote both units: KSh 80 per kilogram."
           },
+          "unit": {
+            "want": "KSh per kg",
+            "choices": [
+              "KSh",
+              "kg per KSh",
+              "KSh per kg",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -909,6 +999,15 @@
             "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 7.",
             "RATIO-8.04/s2": "You divided 210 by 7: 210 ÷ 7 = 30.",
             "RATIO-8.04/s3": "You wrote both units: KSh 30 per kilogram."
+          },
+          "unit": {
+            "want": "KSh per kg",
+            "choices": [
+              "kg per KSh",
+              "kg",
+              "KSh per kg",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -999,6 +1098,15 @@
             "RATIO-8.04/s2": "You divided 68 by 8: 68 ÷ 8 = 8.5.",
             "RATIO-8.04/s3": "You wrote both units: 8.5 km per litre."
           },
+          "unit": {
+            "want": "km per litre",
+            "choices": [
+              "litres per km",
+              "km",
+              "litres",
+              "km per litre"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1077,6 +1185,15 @@
             "RATIO-8.04/s1": "You found the word per: the litres go on the bottom, so you divided by 9.",
             "RATIO-8.04/s2": "You divided 54 by 9: 54 ÷ 9 = 6.",
             "RATIO-8.04/s3": "You wrote both units: 6 km per litre."
+          },
+          "unit": {
+            "want": "km per litre",
+            "choices": [
+              "km per litre",
+              "litres",
+              "km",
+              "litres per km"
+            ]
           },
           "answer": {
             "value": {
@@ -1167,6 +1284,15 @@
             "RATIO-8.04/s2": "You divided 1250 by 5: 1250 ÷ 5 = 250.",
             "RATIO-8.04/s3": "You wrote both units: KSh 250 per metre."
           },
+          "unit": {
+            "want": "KSh per m",
+            "choices": [
+              "KSh",
+              "m",
+              "m per KSh",
+              "KSh per m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1232,6 +1358,15 @@
             "RATIO-8.04/s1": "You found the word per: the metres go on the bottom, so you divided by 7.",
             "RATIO-8.04/s2": "You divided 2100 by 7: 2100 ÷ 7 = 300.",
             "RATIO-8.04/s3": "You wrote both units: KSh 300 per metre."
+          },
+          "unit": {
+            "want": "KSh per m",
+            "choices": [
+              "KSh",
+              "m",
+              "KSh per m",
+              "m per KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -1322,6 +1457,15 @@
             "RATIO-8.04/s2": "You divided 115 by 5: 115 ÷ 5 = 23.",
             "RATIO-8.04/s3": "You wrote both units: 23 litres per minute."
           },
+          "unit": {
+            "want": "litres per minute",
+            "choices": [
+              "litres",
+              "minutes",
+              "minutes per litre",
+              "litres per minute"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1387,6 +1531,15 @@
             "RATIO-8.04/s1": "You found the word per: the minutes go on the bottom, so you divided by 8.",
             "RATIO-8.04/s2": "You divided 68 by 8: 68 ÷ 8 = 8.5.",
             "RATIO-8.04/s3": "You wrote both units: 8.5 litres per minute."
+          },
+          "unit": {
+            "want": "litres per minute",
+            "choices": [
+              "litres",
+              "minutes",
+              "litres per minute",
+              "minutes per litre"
+            ]
           },
           "answer": {
             "value": {

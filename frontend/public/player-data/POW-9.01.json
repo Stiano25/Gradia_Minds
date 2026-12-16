@@ -770,6 +770,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm³",
+            "m³",
+            "cm²",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
@@ -989,6 +998,15 @@
           "216.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm³",
+            "m³",
+            "cm²",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 6 three times: 6 × 6 × 6, not 6 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36.",
@@ -1038,6 +1056,15 @@
           "512.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm³",
+            "m³",
+            "cm²",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 8 three times: 8 × 8 × 8, not 8 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 8 × 8 = 64.",
@@ -1087,6 +1114,15 @@
           "343.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm³",
+            "m³",
+            "cm²",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 7 three times: 7 × 7 × 7, not 7 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 7 × 7 = 49.",
@@ -1251,6 +1287,15 @@
           "1000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm³",
+            "m³",
+            "cm²",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 10 three times: 10 × 10 × 10, not 10 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 10 × 10 = 100.",
@@ -1684,6 +1729,15 @@
           "125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm³",
+            "m³",
+            "cm²",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
@@ -1895,6 +1949,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm³",
+            "m³",
+            "cm²",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
           "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
@@ -2048,6 +2111,15 @@
           "729.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm³",
+            "m³",
+            "cm²",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 9 three times: 9 × 9 × 9, not 9 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 9 × 9 = 81.",
@@ -2438,6 +2510,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm³",
+            "m³",
+            "cm²",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
@@ -2547,6 +2628,15 @@
           "125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m³",
+            "m²",
+            "cm³",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
@@ -3012,6 +3102,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m³",
+            "m²",
+            "cm³",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
@@ -3117,6 +3216,15 @@
           "216.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m³",
+            "m²",
+            "cm³",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 6 three times: 6 × 6 × 6, not 6 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36.",
@@ -3509,6 +3617,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m³",
+            "m²",
+            "cm³",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
           "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
@@ -3780,6 +3897,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m³",
+            "m²",
+            "cm³",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
@@ -4390,6 +4516,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
           "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
@@ -4496,6 +4631,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "The floor uses 3 twice: 3 × 3 = 9, not 3 × 2.",
           "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9."
@@ -4546,6 +4690,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m²",
+            "cm³",
+            "m³",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You did not write the edges out again: the floor area 9 already used two of the 3s.",
           "POW-9.01/s3": "You multiplied 9 by 3 once more: 9 × 3 = 27."
@@ -4591,6 +4744,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
@@ -4816,6 +4978,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
           "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
@@ -4922,6 +5093,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
@@ -5036,6 +5216,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "The floor uses 4 twice: 4 × 4 = 16, not 4 × 2.",
           "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16."
@@ -5086,6 +5275,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m²",
+            "cm³",
+            "m³",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You did not write the edges out again: the floor area 16 already used two of the 4s.",
           "POW-9.01/s3": "You multiplied 16 by 4 once more: 16 × 4 = 64."
@@ -5139,6 +5337,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
@@ -5198,6 +5405,15 @@
           "128.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "cm³",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You kept the edge 4 the same: one box is still 4 × 4 × 4 = 64.",
           "POW-9.01/s3": "You used the volume of one box 2 times: 64 × 2 = 128."
@@ -5370,6 +5586,15 @@
           "320.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "cm³",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You kept the edge 4 the same: one box is still 4 × 4 × 4 = 64.",
           "POW-9.01/s3": "You used the volume of one box 5 times: 64 × 5 = 320."
@@ -5431,6 +5656,15 @@
           "256.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "cm³",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You kept the edge 4 the same: one box is still 4 × 4 × 4 = 64.",
           "POW-9.01/s3": "You used the volume of one box 4 times: 64 × 4 = 256."
@@ -5486,6 +5720,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
@@ -5754,6 +5997,15 @@
           "49.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "The floor uses 7 twice: 7 × 7 = 49, not 7 × 2.",
           "POW-9.01/s2": "You multiplied the first two: 7 × 7 = 49."
@@ -5804,6 +6056,15 @@
           "343.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m²",
+            "cm³",
+            "m³",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You did not write the edges out again: the floor area 49 already used two of the 7s.",
           "POW-9.01/s3": "You multiplied 49 by 7 once more: 49 × 7 = 343."
@@ -5968,6 +6229,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
@@ -6027,6 +6297,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "cm³",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You kept the edge 2 the same: one box is still 2 × 2 × 2 = 8.",
           "POW-9.01/s3": "You used the volume of one box 2 times: 8 × 2 = 16."
@@ -6082,6 +6361,15 @@
           "216.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 6 three times: 6 × 6 × 6, not 6 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36.",
@@ -6196,6 +6484,15 @@
           "125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
@@ -6369,6 +6666,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
@@ -6483,6 +6789,15 @@
           "125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
@@ -6542,6 +6857,15 @@
           "375.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "cm³",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You kept the edge 5 the same: one box is still 5 × 5 × 5 = 125.",
           "POW-9.01/s3": "You used the volume of one box 3 times: 125 × 3 = 375."
@@ -6597,6 +6921,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "The floor uses 6 twice: 6 × 6 = 36, not 6 × 2.",
           "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36."
@@ -6647,6 +6980,15 @@
           "216.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m²",
+            "cm³",
+            "m³",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You did not write the edges out again: the floor area 36 already used two of the 6s.",
           "POW-9.01/s3": "You multiplied 36 by 6 once more: 36 × 6 = 216."
@@ -6706,6 +7048,15 @@
           "250.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "cm³",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You kept the edge 5 the same: one box is still 5 × 5 × 5 = 125.",
           "POW-9.01/s3": "You used the volume of one box 2 times: 125 × 2 = 250."
@@ -6761,6 +7112,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
@@ -6875,6 +7235,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
           "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
@@ -6926,6 +7295,15 @@
           "135.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "cm³",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You kept the edge 3 the same: one box is still 3 × 3 × 3 = 27.",
           "POW-9.01/s3": "You used the volume of one box 5 times: 27 × 5 = 135."
@@ -6981,6 +7359,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
@@ -7101,6 +7488,15 @@
           "81.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "cm³",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You kept the edge 3 the same: one box is still 3 × 3 × 3 = 27.",
           "POW-9.01/s3": "You used the volume of one box 3 times: 27 × 3 = 81."
@@ -7162,6 +7558,15 @@
           "625.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "cm³",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You kept the edge 5 the same: one box is still 5 × 5 × 5 = 125.",
           "POW-9.01/s3": "You used the volume of one box 5 times: 125 × 5 = 625."
@@ -7282,6 +7687,15 @@
           "500.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "cm³",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You kept the edge 5 the same: one box is still 5 × 5 × 5 = 125.",
           "POW-9.01/s3": "You used the volume of one box 4 times: 125 × 4 = 500."
@@ -7388,6 +7802,15 @@
           "125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
@@ -7502,6 +7925,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
           "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
@@ -7614,6 +8046,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "cm³",
+            "mm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You kept the edge 2 the same: one box is still 2 × 2 × 2 = 8.",
           "POW-9.01/s3": "You used the volume of one box 3 times: 8 × 3 = 24."
@@ -7669,6 +8110,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm",
+            "m²",
+            "cm²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "The floor uses 5 twice: 5 × 5 = 25, not 5 × 2.",
           "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25."
@@ -7719,6 +8169,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
@@ -7772,6 +8231,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
@@ -7929,6 +8397,15 @@
           "125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
@@ -7982,6 +8459,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
           "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
@@ -8027,6 +8513,15 @@
           "125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
@@ -8132,6 +8627,15 @@
           "125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
@@ -8229,6 +8733,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm³",
+          "choices": [
+            "cm²",
+            "m³",
+            "mm³",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
           "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
@@ -8288,6 +8801,15 @@
           "125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m²",
+            "cm³",
+            "m³",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-9.01/s1": "You did not write the edges out again: the floor area 25 already used two of the 5s.",
           "POW-9.01/s3": "You multiplied 25 by 5 once more: 25 × 5 = 125."

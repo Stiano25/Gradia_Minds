@@ -648,6 +648,15 @@
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
             "INT-9.03/s3": "You multiplied back: (-9) × 5 = (-45)."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "kg",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -727,6 +736,15 @@
             "INT-9.03/s1": "Divide without the signs first: 24 ÷ 3 = 8.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
             "INT-9.03/s3": "You multiplied back: 8 × (-3) = (-24)."
+          },
+          "unit": {
+            "want": "hours",
+            "choices": [
+              "minutes",
+              "hours",
+              "days",
+              "seconds"
+            ]
           },
           "answer": {
             "value": {
@@ -811,6 +829,15 @@
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
             "INT-9.03/s3": "You multiplied back: (-4) × 8 = (-32)."
           },
+          "unit": {
+            "want": "°C per hour",
+            "choices": [
+              "°C per hour",
+              "hours",
+              "°C",
+              "hours per °C"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -875,6 +902,15 @@
             "INT-9.03/s1": "Divide without the signs first: 16 ÷ 4 = 4.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
             "INT-9.03/s3": "You multiplied back: 4 × (-4) = (-16)."
+          },
+          "unit": {
+            "want": "hours",
+            "choices": [
+              "minutes",
+              "seconds",
+              "days",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -961,6 +997,15 @@
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
             "INT-9.03/s3": "You multiplied back: (-10) × 5 = (-50)."
           },
+          "unit": {
+            "want": "KSh per month",
+            "choices": [
+              "KSh",
+              "months",
+              "KSh per month",
+              "months per KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1025,6 +1070,15 @@
             "INT-9.03/s1": "Divide without the signs first: 40 ÷ 10 = 4.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
             "INT-9.03/s3": "You multiplied back: 4 × (-10) = (-40)."
+          },
+          "unit": {
+            "want": "months",
+            "choices": [
+              "weeks",
+              "years",
+              "days",
+              "months"
+            ]
           },
           "answer": {
             "value": {

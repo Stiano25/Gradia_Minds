@@ -856,6 +856,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 1000 in index form: 2^3 × 5^3.",
           "POW-9.02/s2": "1000 = 2^3 × 5^3. Divide each index by 3 to get 2 × 5.",
@@ -1419,6 +1428,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
           "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
@@ -1468,6 +1486,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
           "POW-9.02/s2": "2744 = 2^3 × 7^3. Divide each index by 3 to get 2 × 7.",
@@ -1551,6 +1578,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
           "POW-9.02/s2": "729 = 3^6. Divide each index by 3 to get 3^2.",
@@ -2110,6 +2146,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 64 in index form: 2^6.",
           "POW-9.02/s2": "64 = 2^6. Divide each index by 3 to get 2^2.",
@@ -2151,6 +2196,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 1728 in index form: 2^6 × 3^3.",
           "POW-9.02/s2": "1728 = 2^6 × 3^3. Divide each index by 3 to get 2^2 × 3.",
@@ -2208,6 +2262,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 216 in index form: 2^3 × 3^3.",
           "POW-9.02/s2": "216 = 2^3 × 3^3. Divide each index by 3 to get 2 × 3.",
@@ -2449,6 +2512,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
           "POW-9.02/s2": "512 = 2^9. Divide each index by 3 to get 2^3.",
@@ -2500,6 +2572,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
           "POW-9.02/s2": "8000 = 2^6 × 5^3. Divide each index by 3 to get 2^2 × 5.",
@@ -2711,6 +2792,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 10648 in index form: 2^3 × 11^3.",
           "POW-9.02/s2": "10648 = 2^3 × 11^3. Divide each index by 3 to get 2 × 11.",
@@ -2906,6 +2996,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
           "POW-9.02/s2": "5832 = 2^3 × 3^6. Divide each index by 3 to get 2 × 3^2.",
@@ -3077,6 +3176,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
           "POW-9.02/s2": "2744 = 2^3 × 7^3. Divide each index by 3 to get 2 × 7.",
@@ -3118,6 +3226,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 13824 in index form: 2^9 × 3^3.",
           "POW-9.02/s2": "13824 = 2^9 × 3^3. Divide each index by 3 to get 2^3 × 3.",
@@ -3175,6 +3292,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 10648 in index form: 2^3 × 11^3.",
           "POW-9.02/s2": "10648 = 2^3 × 11^3. Divide each index by 3 to get 2 × 11.",
@@ -3216,6 +3342,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 13824 in index form: 2^9 × 3^3.",
           "POW-9.02/s2": "13824 = 2^9 × 3^3. Divide each index by 3 to get 2^3 × 3.",
@@ -3273,6 +3408,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
           "POW-9.02/s2": "5832 = 2^3 × 3^6. Divide each index by 3 to get 2 × 3^2.",
@@ -3538,6 +3682,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
           "POW-9.02/s2": "4096 = 2^12. Divide each index by 3 to get 2^4.",
@@ -3813,6 +3966,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
           "POW-9.02/s2": "8000 = 2^6 × 5^3. Divide each index by 3 to get 2^2 × 5.",
@@ -3910,6 +4072,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
           "POW-9.02/s2": "2744 = 2^3 × 7^3. Divide each index by 3 to get 2 × 7.",
@@ -3951,6 +4122,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
           "POW-9.02/s2": "9261 = 3^3 × 7^3. Divide each index by 3 to get 3 × 7.",
@@ -4116,6 +4296,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
           "POW-9.02/s2": "9261 = 3^3 × 7^3. Divide each index by 3 to get 3 × 7.",
@@ -4165,6 +4354,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
           "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
@@ -4318,6 +4516,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
           "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
@@ -4417,6 +4624,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
           "POW-9.02/s2": "4096 = 2^12. Divide each index by 3 to get 2^4.",
@@ -5062,6 +5278,15 @@
           "140.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s2": "∛2744 = 14 and ∛1000 = 10, so multiply them: 14 × 10 = 140.",
           "POW-9.02/s3": "∛2744 = 14 and ∛1000 = 10, so the answer is 14 × 10 = 140."
@@ -5112,6 +5337,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
           "POW-9.02/s2": "3375 = 3^3 × 5^3. Divide each index by 3 to get 3 × 5.",
@@ -5171,6 +5405,15 @@
           "4096.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m³",
+            "litres",
+            "m²",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.02/s3": "You cubed the new edge 16: 16 × 16 × 16 = 4096."
         },
@@ -5342,6 +5585,15 @@
           "160.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s2": "∛4096 = 16 and ∛1000 = 10, so multiply them: 16 × 10 = 160.",
           "POW-9.02/s3": "∛4096 = 16 and ∛1000 = 10, so the answer is 16 × 10 = 160."
@@ -5390,6 +5642,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 216 in index form: 2^3 × 3^3.",
           "POW-9.02/s2": "216 = 2^3 × 3^3. Divide each index by 3 to get 2 × 3.",
@@ -5449,6 +5710,15 @@
           "343.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m³",
+            "litres",
+            "m²",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.02/s3": "You cubed the new edge 7: 7 × 7 × 7 = 343."
         },
@@ -5733,6 +6003,15 @@
           "220.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s2": "∛10648 = 22 and ∛1000 = 10, so multiply them: 22 × 10 = 220.",
           "POW-9.02/s3": "∛10648 = 22 and ∛1000 = 10, so the answer is 22 × 10 = 220."
@@ -5783,6 +6062,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 1728 in index form: 2^6 × 3^3.",
           "POW-9.02/s2": "1728 = 2^6 × 3^3. Divide each index by 3 to get 2^2 × 3.",
@@ -5850,6 +6138,15 @@
           "2197.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m³",
+            "litres",
+            "m²",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.02/s3": "You cubed the new edge 13: 13 × 13 × 13 = 2197."
         },
@@ -6369,6 +6666,15 @@
           "200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s2": "∛8000 = 20 and ∛1000 = 10, so multiply them: 20 × 10 = 200.",
           "POW-9.02/s3": "∛8000 = 20 and ∛1000 = 10, so the answer is 20 × 10 = 200."
@@ -6741,6 +7047,15 @@
           "240.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s2": "∛13824 = 24 and ∛1000 = 10, so multiply them: 24 × 10 = 240.",
           "POW-9.02/s3": "∛13824 = 24 and ∛1000 = 10, so the answer is 24 × 10 = 240."
@@ -6892,6 +7207,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
           "POW-9.02/s2": "2744 = 2^3 × 7^3. Divide each index by 3 to get 2 × 7.",
@@ -6943,6 +7267,15 @@
           "3375.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m³",
+            "litres",
+            "m²",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.02/s3": "You cubed the new edge 15: 15 × 15 × 15 = 3375."
         },
@@ -7117,6 +7450,15 @@
           "210.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s2": "∛9261 = 21 and ∛1000 = 10, so multiply them: 21 × 10 = 210.",
           "POW-9.02/s3": "∛9261 = 21 and ∛1000 = 10, so the answer is 21 × 10 = 210."
@@ -7276,6 +7618,15 @@
           "250.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s2": "∛15625 = 25 and ∛1000 = 10, so multiply them: 25 × 10 = 250.",
           "POW-9.02/s3": "∛15625 = 25 and ∛1000 = 10, so the answer is 25 × 10 = 250."
@@ -7324,6 +7675,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
           "POW-9.02/s2": "729 = 3^6. Divide each index by 3 to get 3^2.",
@@ -7383,6 +7743,15 @@
           "1000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m³",
+            "litres",
+            "m²",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.02/s3": "You cubed the new edge 10: 10 × 10 × 10 = 1000."
         },
@@ -7437,6 +7806,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 64 in index form: 2^6.",
           "POW-9.02/s2": "64 = 2^6. Divide each index by 3 to get 2^2.",
@@ -7488,6 +7866,15 @@
           "125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m³",
+            "litres",
+            "m²",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.02/s3": "You cubed the new edge 5: 5 × 5 × 5 = 125."
         },
@@ -7542,6 +7929,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
           "POW-9.02/s2": "512 = 2^9. Divide each index by 3 to get 2^3.",
@@ -7601,6 +7997,15 @@
           "729.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m³",
+          "choices": [
+            "m³",
+            "litres",
+            "m²",
+            "cm³"
+          ]
+        },
         "whys": {
           "POW-9.02/s3": "You cubed the new edge 9: 9 × 9 × 9 = 729."
         },
@@ -7882,6 +8287,15 @@
           "150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-9.02/s2": "∛3375 = 15 and ∛1000 = 10, so multiply them: 15 × 10 = 150.",
           "POW-9.02/s3": "∛3375 = 15 and ∛1000 = 10, so the answer is 15 × 10 = 150."

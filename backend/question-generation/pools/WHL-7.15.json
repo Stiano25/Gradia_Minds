@@ -659,6 +659,15 @@
           "why": {
             "WHL-7.15/s4": "The LCM of 14 and 12 is 84."
           },
+          "unit": {
+            "want": "minutes",
+            "choices": [
+              "hours",
+              "seconds",
+              "minutes",
+              "days"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

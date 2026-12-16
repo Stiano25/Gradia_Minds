@@ -5853,6 +5853,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dresses",
+          "choices": [
+            "m",
+            "KSh",
+            "dresses",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-8.01/s1": "You turned 2 2/3 into 8/3 before flipping it.",
           "FRAC-8.01/s4": "You flipped only 2 2/3 and multiplied: 8 × 3/8 = 3."
@@ -6248,6 +6257,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dresses",
+          "choices": [
+            "m",
+            "KSh",
+            "dresses",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-8.01/s1": "You turned 2 2/3 into 8/3 before flipping it.",
           "FRAC-8.01/s4": "You flipped only 2 2/3 and multiplied: 16 × 3/8 = 6."
@@ -6743,6 +6761,15 @@
           "0.80"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "FRAC-8.01/s1": "You changed 1 1/4 into 5/4 before flipping it.",
           "FRAC-8.01/s2": "1 1/4 = 5/4. Flip it the right way up: 4/5."
@@ -6803,6 +6830,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "minutes",
+            "days",
+            "seconds",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-8.01/s1": "You turned 1 1/4 into 5/4 before flipping it.",
           "FRAC-8.01/s4": "You flipped only 1 1/4 and multiplied: 5 × 4/5 = 4."
@@ -6921,6 +6957,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dresses",
+          "choices": [
+            "m",
+            "KSh",
+            "dresses",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-8.01/s1": "You turned 1 1/4 into 5/4 before flipping it.",
           "FRAC-8.01/s4": "You flipped only 1 1/4 and multiplied: 10 × 4/5 = 8."
@@ -7211,6 +7256,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dresses",
+          "choices": [
+            "m",
+            "KSh",
+            "dresses",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-8.01/s1": "You turned 1 1/4 into 5/4 before flipping it.",
           "FRAC-8.01/s4": "You flipped only 1 1/4 and multiplied: 5 × 4/5 = 4."
@@ -7264,6 +7318,15 @@
           "4/7"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "FRAC-8.01/s1": "You changed 1 3/4 into 7/4 before flipping it.",
           "FRAC-8.01/s2": "1 3/4 = 7/4. Flip it the right way up: 4/7."
@@ -7324,6 +7387,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "minutes",
+            "days",
+            "seconds",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-8.01/s1": "You turned 1 3/4 into 7/4 before flipping it.",
           "FRAC-8.01/s4": "You flipped only 1 3/4 and multiplied: 14 × 4/7 = 8."
@@ -7554,6 +7626,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dresses",
+          "choices": [
+            "m",
+            "KSh",
+            "dresses",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-8.01/s1": "You turned 1 1/3 into 4/3 before flipping it.",
           "FRAC-8.01/s4": "You flipped only 1 1/3 and multiplied: 8 × 3/4 = 6."
@@ -7888,6 +7969,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dresses",
+          "choices": [
+            "m",
+            "KSh",
+            "dresses",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-8.01/s1": "You turned 1 2/3 into 5/3 before flipping it.",
           "FRAC-8.01/s4": "You flipped only 1 2/3 and multiplied: 5 × 3/5 = 3."
@@ -8271,6 +8361,15 @@
           "0.60"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "FRAC-8.01/s1": "You changed 1 2/3 into 5/3 before flipping it.",
           "FRAC-8.01/s2": "1 2/3 = 5/3. Flip it the right way up: 3/5."
@@ -8331,6 +8430,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "minutes",
+            "days",
+            "seconds",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-8.01/s1": "You turned 1 2/3 into 5/3 before flipping it.",
           "FRAC-8.01/s4": "You flipped only 1 2/3 and multiplied: 5 × 3/5 = 3."
@@ -8885,6 +8993,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dresses",
+          "choices": [
+            "m",
+            "KSh",
+            "dresses",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-8.01/s1": "You turned 2 1/2 into 5/2 before flipping it.",
           "FRAC-8.01/s4": "You flipped only 2 1/2 and multiplied: 5 × 2/5 = 2."

@@ -382,6 +382,15 @@
           "161.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 13 x 3 = 39.",
           "DEC-8.07/s3": "13 x 3 = 39, then 200 - 39 = 161.",
@@ -424,6 +433,15 @@
           "164.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 18 x 2 = 36.",
           "DEC-8.07/s3": "18 x 2 = 36, then 200 - 36 = 164.",
@@ -516,6 +534,15 @@
           "43.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 19 x 3 = 57.",
           "DEC-8.07/s3": "19 x 3 = 57, then 100 - 57 = 43.",
@@ -558,6 +585,15 @@
           "105.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 19 x 5 = 95.",
           "DEC-8.07/s3": "19 x 5 = 95, then 200 - 95 = 105.",
@@ -850,6 +886,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 14 x 2 = 28.",
           "DEC-8.07/s3": "14 x 2 = 28, then 50 - 28 = 22.",
@@ -1142,6 +1187,15 @@
           "136.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 16 x 4 = 64.",
           "DEC-8.07/s3": "16 x 4 = 64, then 200 - 64 = 136.",
@@ -1234,6 +1288,15 @@
           "149.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 17 x 3 = 51.",
           "DEC-8.07/s3": "17 x 3 = 51, then 200 - 51 = 149.",
@@ -1575,6 +1638,15 @@
           "110.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 18 x 5 = 90.",
           "DEC-8.07/s3": "18 x 5 = 90, then 200 - 90 = 110.",
@@ -1617,6 +1689,15 @@
           "55.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 15 x 3 = 45.",
           "DEC-8.07/s3": "15 x 3 = 45, then 100 - 45 = 55.",
@@ -1809,6 +1890,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 19 x 2 = 38.",
           "DEC-8.07/s3": "19 x 2 = 38, then 50 - 38 = 12.",
@@ -2201,6 +2291,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 13 x 3 = 39.",
           "DEC-8.07/s3": "13 x 3 = 39, then 50 - 39 = 11.",
@@ -2543,6 +2642,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 15 x 5 = 75.",
           "DEC-8.07/s3": "15 x 5 = 75, then 100 - 75 = 25.",
@@ -2885,6 +2993,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 14 x 5 = 70.",
           "DEC-8.07/s3": "14 x 5 = 70, then 100 - 70 = 30.",
@@ -2977,6 +3094,15 @@
           "143.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 19 x 3 = 57.",
           "DEC-8.07/s3": "19 x 3 = 57, then 200 - 57 = 143.",
@@ -3019,6 +3145,15 @@
           "172.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 14 x 2 = 28.",
           "DEC-8.07/s3": "14 x 2 = 28, then 200 - 28 = 172.",
@@ -3375,6 +3510,15 @@
           "168.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 28 x 5 = 140 and 7 x 4 = 28.",
           "DEC-8.07/s3": "28 x 5 = 140, 7 x 4 = 28, and 140 + 28 = 168.",
@@ -3426,6 +3570,15 @@
           "105.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 13 x 5 = 65 and 8 x 5 = 40.",
           "DEC-8.07/s3": "13 x 5 = 65, 8 x 5 = 40, and 65 + 40 = 105.",
@@ -3839,6 +3992,15 @@
           "56.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 14 x 2 = 28 and 7 x 4 = 28.",
           "DEC-8.07/s3": "14 x 2 = 28, 7 x 4 = 28, and 28 + 28 = 56.",
@@ -3890,6 +4052,15 @@
           "72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 12 x 3 = 36 and 9 x 4 = 36.",
           "DEC-8.07/s3": "12 x 3 = 36, 9 x 4 = 36, and 36 + 36 = 72.",
@@ -4243,6 +4414,15 @@
           "124.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 28 x 3 = 84 and 10 x 4 = 40.",
           "DEC-8.07/s3": "28 x 3 = 84, 10 x 4 = 40, and 84 + 40 = 124.",
@@ -4594,6 +4774,15 @@
           "74.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 25 x 2 = 50 and 12 x 2 = 24.",
           "DEC-8.07/s3": "25 x 2 = 50, 12 x 2 = 24, and 50 + 24 = 74.",
@@ -4695,6 +4884,15 @@
           "205.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 29 x 5 = 145 and 10 x 6 = 60.",
           "DEC-8.07/s3": "29 x 5 = 145, 10 x 6 = 60, and 145 + 60 = 205.",
@@ -4851,6 +5049,15 @@
           "98.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 16 x 3 = 48 and 10 x 5 = 50.",
           "DEC-8.07/s3": "16 x 3 = 48, 10 x 5 = 50, and 48 + 50 = 98.",
@@ -4902,6 +5109,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 12 x 3 = 36 and 8 x 3 = 24.",
           "DEC-8.07/s3": "12 x 3 = 36, 8 x 3 = 24, and 36 + 24 = 60.",
@@ -4953,6 +5169,15 @@
           "70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 11 x 4 = 44 and 13 x 2 = 26.",
           "DEC-8.07/s3": "11 x 4 = 44, 13 x 2 = 26, and 44 + 26 = 70.",
@@ -5155,6 +5380,15 @@
           "77.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 21 x 3 = 63 and 7 x 2 = 14.",
           "DEC-8.07/s3": "21 x 3 = 63, 7 x 2 = 14, and 63 + 14 = 77.",
@@ -5256,6 +5490,15 @@
           "72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 11 x 2 = 22 and 10 x 5 = 50.",
           "DEC-8.07/s3": "11 x 2 = 22, 10 x 5 = 50, and 22 + 50 = 72.",
@@ -5673,6 +5916,15 @@
           "86.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 25 x 2 = 50 and 6 x 6 = 36.",
           "DEC-8.07/s3": "25 x 2 = 50, 6 x 6 = 36, and 50 + 36 = 86.",
@@ -5724,6 +5976,15 @@
           "80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 19 x 2 = 38 and 7 x 6 = 42.",
           "DEC-8.07/s3": "19 x 2 = 38, 7 x 6 = 42, and 38 + 42 = 80.",
@@ -6117,6 +6378,15 @@
           "61.50"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 4.1 x 15 = 61.5.",
           "DEC-8.07/s4": "Check: 61.5 ÷ 15 gives back 4.1."
@@ -6175,6 +6445,15 @@
           "38.50"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 61.5 = 38.5.",
           "DEC-8.07/s4": "Check: 38.5 + 61.5 = 100, so the subtraction is right."
@@ -6239,6 +6518,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 10
         },
@@ -6297,6 +6585,15 @@
           "5.70"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.095 x 60 = 5.7.",
           "DEC-8.07/s4": "Check: 5.7 ÷ 60 gives back 0.095."
@@ -6354,6 +6651,15 @@
           "136.80"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 5.7 x 24 = 136.8.",
           "DEC-8.07/s4": "Check: 136.8 ÷ 24 gives back 5.7."
@@ -6406,6 +6712,15 @@
           "78.30"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 4.5 x 17.4 = 78.3.",
           "DEC-8.07/s4": "Check: 17.4 is about 17, and 4.5 x 17 = 76.5, close to 78.3."
@@ -6464,6 +6779,15 @@
           "21.70"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 78.3 = 21.7.",
           "DEC-8.07/s4": "Check: 21.7 + 78.3 = 100, so the subtraction is right."
@@ -6528,6 +6852,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 10
         },
@@ -6691,6 +7024,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 16 x 3 = 48 and 7 x 6 = 42.",
           "DEC-8.07/s3": "16 x 3 = 48, 7 x 6 = 42, and 48 + 42 = 90.",
@@ -6752,6 +7094,15 @@
           "410.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 90 = 410.",
           "DEC-8.07/s4": "Check: 410 + 90 = 500, so the subtraction is right."
@@ -6808,6 +7159,15 @@
           "55.50"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 3.7 x 15 = 55.5.",
           "DEC-8.07/s4": "Check: 55.5 ÷ 15 gives back 3.7."
@@ -6866,6 +7226,15 @@
           "44.50"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 55.5 = 44.5.",
           "DEC-8.07/s4": "Check: 44.5 + 55.5 = 100, so the subtraction is right."
@@ -6930,6 +7299,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 10
         },
@@ -6988,6 +7366,15 @@
           "5.10"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.085 x 60 = 5.1.",
           "DEC-8.07/s4": "Check: 5.1 ÷ 60 gives back 0.085."
@@ -7045,6 +7432,15 @@
           "122.40"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 5.1 x 24 = 122.4.",
           "DEC-8.07/s4": "Check: 122.4 ÷ 24 gives back 5.1."
@@ -7307,6 +7703,15 @@
           "108.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 12 x 4 = 48 and 10 x 6 = 60.",
           "DEC-8.07/s3": "12 x 4 = 48, 10 x 6 = 60, and 48 + 60 = 108.",
@@ -7368,6 +7773,15 @@
           "392.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 108 = 392.",
           "DEC-8.07/s4": "Check: 392 + 108 = 500, so the subtraction is right."
@@ -7424,6 +7838,15 @@
           "2.70"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.045 x 60 = 2.7.",
           "DEC-8.07/s4": "Check: 2.7 ÷ 60 gives back 0.045."
@@ -7481,6 +7904,15 @@
           "64.80"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 2.7 x 24 = 64.8.",
           "DEC-8.07/s4": "Check: 64.8 ÷ 24 gives back 2.7."
@@ -7533,6 +7965,15 @@
           "53.340"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 4.2 x 12.7 = 53.34.",
           "DEC-8.07/s4": "Check: 12.7 is about 13, and 4.2 x 13 = 54.6, close to 53.34."
@@ -7591,6 +8032,15 @@
           "46.660"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 53.34 = 46.66.",
           "DEC-8.07/s4": "Check: 46.66 + 53.34 = 100, so the subtraction is right."
@@ -7655,6 +8105,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 10
         },
@@ -7713,6 +8172,15 @@
           "3.360"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.056 x 60 = 3.36.",
           "DEC-8.07/s4": "Check: 3.36 ÷ 60 gives back 0.056."
@@ -7770,6 +8238,15 @@
           "80.640"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 3.36 x 24 = 80.64.",
           "DEC-8.07/s4": "Check: 80.64 ÷ 24 gives back 3.36."
@@ -7927,6 +8404,15 @@
           "50.690"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 3.7 x 13.7 = 50.69.",
           "DEC-8.07/s4": "Check: 13.7 is about 14, and 3.7 x 14 = 51.8, close to 50.69."
@@ -7985,6 +8471,15 @@
           "49.310"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 50.69 = 49.31.",
           "DEC-8.07/s4": "Check: 49.31 + 50.69 = 100, so the subtraction is right."
@@ -8049,6 +8544,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 10
         },
@@ -8107,6 +8611,15 @@
           "70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 23 x 2 = 46 and 8 x 3 = 24.",
           "DEC-8.07/s3": "23 x 2 = 46, 8 x 3 = 24, and 46 + 24 = 70.",
@@ -8168,6 +8681,15 @@
           "430.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 70 = 430.",
           "DEC-8.07/s4": "Check: 430 + 70 = 500, so the subtraction is right."
@@ -8224,6 +8746,15 @@
           "5.220"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.087 x 60 = 5.22.",
           "DEC-8.07/s4": "Check: 5.22 ÷ 60 gives back 0.087."
@@ -8281,6 +8812,15 @@
           "125.280"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 5.22 x 24 = 125.28.",
           "DEC-8.07/s4": "Check: 125.28 ÷ 24 gives back 5.22."
@@ -8333,6 +8873,15 @@
           "111.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 18 x 2 = 36 and 15 x 5 = 75.",
           "DEC-8.07/s3": "18 x 2 = 36, 15 x 5 = 75, and 36 + 75 = 111.",
@@ -8394,6 +8943,15 @@
           "389.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 111 = 389.",
           "DEC-8.07/s4": "Check: 389 + 111 = 500, so the subtraction is right."
@@ -8450,6 +9008,15 @@
           "2.760"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.046 x 60 = 2.76.",
           "DEC-8.07/s4": "Check: 2.76 ÷ 60 gives back 0.046."
@@ -8507,6 +9074,15 @@
           "66.240"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 2.76 x 24 = 66.24.",
           "DEC-8.07/s4": "Check: 66.24 ÷ 24 gives back 2.76."
@@ -8559,6 +9135,15 @@
           "104.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 23 x 4 = 92 and 6 x 2 = 12.",
           "DEC-8.07/s3": "23 x 4 = 92, 6 x 2 = 12, and 92 + 12 = 104.",
@@ -8620,6 +9205,15 @@
           "396.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 104 = 396.",
           "DEC-8.07/s4": "Check: 396 + 104 = 500, so the subtraction is right."
@@ -8676,6 +9270,15 @@
           "56.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 4 x 14 = 56.",
           "DEC-8.07/s4": "Check: 56 ÷ 14 gives back 4."
@@ -8734,6 +9337,15 @@
           "44.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 56 = 44.",
           "DEC-8.07/s4": "Check: 44 + 56 = 100, so the subtraction is right."
@@ -8798,6 +9410,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 10
         },
@@ -8856,6 +9477,15 @@
           "57.60"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 3.2 x 18 = 57.6.",
           "DEC-8.07/s4": "Check: 57.6 ÷ 18 gives back 3.2."
@@ -8914,6 +9544,15 @@
           "42.40"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 57.6 = 42.4.",
           "DEC-8.07/s4": "Check: 42.4 + 57.6 = 100, so the subtraction is right."
@@ -8978,6 +9617,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 10
         },
@@ -9036,6 +9684,15 @@
           "145.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 19 x 5 = 95 and 10 x 5 = 50.",
           "DEC-8.07/s3": "19 x 5 = 95, 10 x 5 = 50, and 95 + 50 = 145.",
@@ -9097,6 +9754,15 @@
           "355.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 145 = 355.",
           "DEC-8.07/s4": "Check: 355 + 145 = 500, so the subtraction is right."
@@ -9153,6 +9819,15 @@
           "2.940"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 0.049 x 60 = 2.94.",
           "DEC-8.07/s4": "Check: 2.94 ÷ 60 gives back 0.049."
@@ -9210,6 +9885,15 @@
           "70.560"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 2.94 x 24 = 70.56.",
           "DEC-8.07/s4": "Check: 70.56 ÷ 24 gives back 2.94."
@@ -9262,6 +9946,15 @@
           "215.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You did both products: 25 x 5 = 125 and 15 x 6 = 90.",
           "DEC-8.07/s3": "25 x 5 = 125, 15 x 6 = 90, and 125 + 90 = 215.",
@@ -9323,6 +10016,15 @@
           "285.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 500 - 215 = 285.",
           "DEC-8.07/s4": "Check: 285 + 215 = 500, so the subtraction is right."
@@ -9379,6 +10081,15 @@
           "22.950"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-8.07/s2": "You multiplied: 1.7 x 13.5 = 22.95.",
           "DEC-8.07/s4": "Check: 13.5 is about 14, and 1.7 x 14 = 23.8, close to 22.95."
@@ -9437,6 +10148,15 @@
           "77.050"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.07/s3": "You subtracted: 100 - 22.95 = 77.05.",
           "DEC-8.07/s4": "Check: 77.05 + 22.95 = 100, so the subtraction is right."
@@ -9501,6 +10221,15 @@
           "80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 10
         },

@@ -3798,6 +3798,15 @@
           "7300000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -3908,6 +3917,15 @@
           "6900000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -4293,6 +4311,15 @@
           "89900000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -4623,6 +4650,15 @@
           "3700000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -4678,6 +4714,15 @@
           "81900000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -4733,6 +4778,15 @@
           "29700000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -4788,6 +4842,15 @@
           "29800000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -4843,6 +4906,15 @@
           "8700000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -5330,6 +5402,15 @@
           "65500000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -5385,6 +5466,15 @@
           "28600000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -5990,6 +6080,15 @@
           "1900000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -6210,6 +6309,15 @@
           "34900000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -6485,6 +6593,15 @@
           "8500000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -6540,6 +6657,15 @@
           "2200000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },
@@ -6760,6 +6886,15 @@
           "55500000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "round": {
           "nearest": 100000
         },

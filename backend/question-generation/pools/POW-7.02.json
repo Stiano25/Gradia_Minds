@@ -322,6 +322,15 @@
             "POW-7.02/s3": "You squared the bottom too: 6 × 6 = 36, so the answer is 1/36.",
             "POW-7.02/s4": "The top 1 and the bottom 36 share no factor, so 1/36 is already simplest."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm²",
+              "cm",
+              "m²",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -732,6 +741,15 @@
             "POW-7.02/s3": "You squared the bottom too: 8 × 8 = 64, so the answer is 25/64.",
             "POW-7.02/s4": "The top 25 and the bottom 64 share no factor, so 25/64 is already simplest."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm",
+              "m²",
+              "cm²",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -967,6 +985,15 @@
           "why": {
             "POW-7.02/s3": "Each cloth is 16/25 m^2, and there are 25 of them: 25 × 16/25 = 16."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm²",
+              "cm",
+              "m",
+              "m²"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1051,6 +1078,15 @@
             "POW-7.02/s3": "You squared the bottom too: 5 × 5 = 25, so the answer is 1/25.",
             "POW-7.02/s4": "The top 1 and the bottom 25 share no factor, so 1/25 is already simplest."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm²",
+              "m²",
+              "cm",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1117,6 +1153,15 @@
             "POW-7.02/s3": "You squared the bottom too: 6 × 6 = 36, so the answer is 1/36.",
             "POW-7.02/s4": "The top 1 and the bottom 36 share no factor, so 1/36 is already simplest."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "m²",
+              "m",
+              "cm²",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1177,6 +1222,15 @@
           "marks": 1,
           "why": {
             "POW-7.02/s3": "1/25 + 1/36 = 61/900."
+          },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "m",
+              "cm",
+              "cm²",
+              "m²"
+            ]
           },
           "answer": {
             "value": {
@@ -1374,6 +1428,15 @@
           "why": {
             "POW-7.02/s3": "Doubling every side gives four squares the size of this one, so the area is 4 × 2 7/9 = 11 1/9."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm",
+              "m²",
+              "cm²",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1461,6 +1524,15 @@
             "POW-7.02/s3": "You squared the bottom too: 5 × 5 = 25, so the answer is 1/25.",
             "POW-7.02/s4": "The top 1 and the bottom 25 share no factor, so 1/25 is already simplest."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "m²",
+              "cm²",
+              "m",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1523,6 +1595,15 @@
           "marks": 2,
           "why": {
             "POW-7.02/s3": "Each tile is 1/25 m^2, and there are 25 of them: 25 × 1/25 = 1."
+          },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm²",
+              "cm",
+              "m²",
+              "m"
+            ]
           },
           "answer": {
             "value": {
@@ -1587,6 +1668,15 @@
           "marks": 2,
           "why": {
             "POW-7.02/s3": "The floor is 1 m^2, and each square metre costs KSh 60: 1 × 60 = 60."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "hours",
+              "kg"
+            ]
           },
           "answer": {
             "value": {

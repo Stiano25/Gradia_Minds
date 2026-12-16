@@ -749,6 +749,15 @@
             "WHL-7.14/s3": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3. Lowest shared powers: 2^2 × 3^2.",
             "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
           },
+          "unit": {
+            "want": "cm",
+            "choices": [
+              "cm",
+              "m",
+              "km",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1146,6 +1155,15 @@
             "WHL-7.14/s3": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Lowest shared powers: 2^2 × 3^2.",
             "WHL-7.14/s4": "2^2 × 3^2 = 36, so the GCD is 36. ✓"
           },
+          "unit": {
+            "want": "baskets",
+            "choices": [
+              "KSh",
+              "hours",
+              "kg",
+              "baskets"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1211,6 +1229,15 @@
           "why": {
             "WHL-7.14/s3": "The biggest number that divides them all is 36. 216 ÷ 36 = 6.",
             "WHL-7.14/s4": "36 × 6 = 216, so nothing is left over. ✓"
+          },
+          "unit": {
+            "want": "tomatoes",
+            "choices": [
+              "KSh",
+              "hours",
+              "tomatoes",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -1299,6 +1326,15 @@
             "WHL-7.14/s3": "84 = 2^2 × 3 × 7 and 120 = 2^3 × 3 × 5. Lowest shared powers: 2^2 × 3.",
             "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
           },
+          "unit": {
+            "want": "cm",
+            "choices": [
+              "km",
+              "cm",
+              "mm",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1364,6 +1400,15 @@
           "why": {
             "WHL-7.14/s3": "Biggest tile side: 12 cm. 84 ÷ 12 = 7 and 120 ÷ 12 = 10 tiles.",
             "WHL-7.14/s4": "Biggest tile side 12 cm: (84 ÷ 12) × (120 ÷ 12) = 70 tiles. ✓"
+          },
+          "unit": {
+            "want": "tiles",
+            "choices": [
+              "kg",
+              "cm",
+              "tiles",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {

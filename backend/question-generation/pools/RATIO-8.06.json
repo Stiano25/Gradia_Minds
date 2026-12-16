@@ -250,6 +250,15 @@
             "RATIO-8.06/s3": "You multiplied 30 by 3/2: 30 ÷ 2 = 15, then 15 × 3 = 45.",
             "RATIO-8.06/s4": "You checked that 45 is bigger than 30, and 45 ÷ 30 = 3/2."
           },
+          "unit": {
+            "want": "bags",
+            "choices": [
+              "years",
+              "bags",
+              "KSh",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -332,6 +341,15 @@
             "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/11.",
             "RATIO-8.06/s3": "You multiplied 110 by 5/11: 110 ÷ 11 = 10, then 10 × 5 = 50.",
             "RATIO-8.06/s4": "You checked that 50 is smaller than 110, and 50 ÷ 110 = 5/11."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "kg",
+              "litres",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -416,6 +434,15 @@
             "RATIO-8.06/s3": "You multiplied 80 by 5/2: 80 ÷ 2 = 40, then 40 × 5 = 200.",
             "RATIO-8.06/s4": "You checked that 200 is bigger than 80, and 200 ÷ 80 = 5/2."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "kg",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -498,6 +525,15 @@
             "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/5.",
             "RATIO-8.06/s3": "You multiplied 420 by 6/5: 420 ÷ 5 = 84, then 84 × 6 = 504.",
             "RATIO-8.06/s4": "You checked that 504 is bigger than 420, and 504 ÷ 420 = 6/5."
+          },
+          "unit": {
+            "want": "learners",
+            "choices": [
+              "learners",
+              "kg",
+              "KSh",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -665,6 +701,15 @@
             "RATIO-8.06/s3": "You multiplied 160 by 5/4: 160 ÷ 4 = 40, then 40 × 5 = 200.",
             "RATIO-8.06/s4": "You checked that 200 is bigger than 160, and 200 ÷ 160 = 5/4."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "KSh",
+              "hours",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -747,6 +792,15 @@
             "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
             "RATIO-8.06/s3": "You multiplied 120 by 4/3: 120 ÷ 3 = 40, then 40 × 4 = 160.",
             "RATIO-8.06/s4": "You checked that 160 is bigger than 120, and 160 ÷ 120 = 4/3."
+          },
+          "unit": {
+            "want": "guests",
+            "choices": [
+              "kg",
+              "KSh",
+              "hours",
+              "guests"
+            ]
           },
           "answer": {
             "value": {
@@ -996,6 +1050,15 @@
             "RATIO-8.06/s3": "You multiplied 8910 by 3/5: 8910 ÷ 5 = 1782, then 1782 × 3 = 5346.",
             "RATIO-8.06/s4": "You checked that 5346 is smaller than 8910, and 5346 ÷ 8910 = 3/5."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "litres",
+              "hours",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1062,6 +1125,15 @@
             "RATIO-8.06/s2": "You wrote the multiplier as the fraction 2/3.",
             "RATIO-8.06/s3": "You multiplied 5346 by 2/3: 5346 ÷ 3 = 1782, then 1782 × 2 = 3564.",
             "RATIO-8.06/s4": "You checked that 3564 is smaller than 5346, and 3564 ÷ 5346 = 2/3."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "hours",
+              "KSh",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -1232,6 +1304,15 @@
             "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/6.",
             "RATIO-8.06/s3": "You multiplied 150 by 5/6: 150 ÷ 6 = 25, then 25 × 5 = 125.",
             "RATIO-8.06/s4": "You checked that 125 is smaller than 150, and 125 ÷ 150 = 5/6."
+          },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "KSh",
+              "litres",
+              "ml",
+              "kg"
+            ]
           },
           "answer": {
             "value": {

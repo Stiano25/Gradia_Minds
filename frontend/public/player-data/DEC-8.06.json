@@ -6425,6 +6425,15 @@
           "220.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "templateId": "x-fund",
         "numbers": [
           "220000000",
@@ -6947,6 +6956,15 @@
           "288.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "templateId": "x-fund",
         "numbers": [
           "288000000",
@@ -7212,6 +7230,15 @@
           "394.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "templateId": "x-fund",
         "numbers": [
           "394000000",
@@ -7312,6 +7339,15 @@
           "2.470"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "templateId": "x-fund",
         "numbers": [
           "2470000",
@@ -7412,6 +7448,15 @@
           "7.20"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "templateId": "x-fund",
         "numbers": [
           "7200000",
@@ -8135,6 +8180,15 @@
           "530.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "templateId": "x-fund",
         "numbers": [
           "530000000",

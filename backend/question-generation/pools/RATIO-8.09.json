@@ -86,6 +86,15 @@
             "RATIO-8.09/s3": "3 × 6 = 18, and 18 ÷ 9 = 2 days.",
             "RATIO-8.09/s4": "Check: 9 is more men than 3, so 2 days is fewer than 6."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "weeks",
+              "months",
+              "days",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -170,6 +179,15 @@
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 2 × 14 = 28 tap-hours.",
             "RATIO-8.09/s3": "2 × 14 = 28, and 28 ÷ 4 = 7 hours.",
             "RATIO-8.09/s4": "Check: 4 is more taps than 2, so 7 hours is fewer than 14."
+          },
+          "unit": {
+            "want": "hours",
+            "choices": [
+              "seconds",
+              "minutes",
+              "hours",
+              "days"
+            ]
           },
           "answer": {
             "value": {
@@ -256,6 +274,15 @@
             "RATIO-8.09/s3": "8 × 10 = 80, and 80 ÷ 16 = 5 days.",
             "RATIO-8.09/s4": "Check: 16 is more learners than 8, so 5 days is fewer than 10."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "days",
+              "weeks",
+              "hours",
+              "months"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -340,6 +367,15 @@
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 4 × 10 = 40 pump-hours.",
             "RATIO-8.09/s3": "4 × 10 = 40, and 40 ÷ 5 = 8 pumps.",
             "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer hours needs more pumps (8 is more than 4)."
+          },
+          "unit": {
+            "want": "pumps",
+            "choices": [
+              "hours",
+              "kg",
+              "KSh",
+              "pumps"
+            ]
           },
           "answer": {
             "value": {
@@ -426,6 +462,15 @@
             "RATIO-8.09/s3": "10 × 15 = 150, and 150 ÷ 30 = 5 days.",
             "RATIO-8.09/s4": "Check: 30 is more workers than 10, so 5 days is fewer than 15."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "weeks",
+              "hours",
+              "days",
+              "months"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -511,6 +556,15 @@
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 24 × 12 = 288 learner-days.",
             "RATIO-8.09/s3": "24 × 12 = 288, and 288 ÷ 36 = 8 days.",
             "RATIO-8.09/s4": "Check: 12 more learners, so the food lasts fewer days (8 is less than 12)."
+          },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "hours",
+              "weeks",
+              "months",
+              "days"
+            ]
           },
           "answer": {
             "value": {
@@ -599,6 +653,15 @@
             "RATIO-8.09/s3": "40 × 4 = 160, and 160 ÷ 80 = 2 hours.",
             "RATIO-8.09/s4": "Check: 80 km/h is faster than 40 km/h, so fewer than 4 hours."
           },
+          "unit": {
+            "want": "hours",
+            "choices": [
+              "seconds",
+              "minutes",
+              "hours",
+              "days"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -684,6 +747,15 @@
             "RATIO-8.09/s3": "8 × 12 = 96, and 96 ÷ 3 = 32 workers.",
             "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer days needs more workers (32 is more than 8)."
           },
+          "unit": {
+            "want": "workers",
+            "choices": [
+              "workers",
+              "kg",
+              "days",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -768,6 +840,15 @@
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 7 × 15 = 105 machine-days.",
             "RATIO-8.09/s3": "7 × 15 = 105, and 105 ÷ 21 = 5 days.",
             "RATIO-8.09/s4": "Check: 21 is more machines than 7, so 5 days is fewer than 15."
+          },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "hours",
+              "months",
+              "days",
+              "weeks"
+            ]
           },
           "answer": {
             "value": {
@@ -859,6 +940,15 @@
             "RATIO-8.09/s3": "16 × 30 = 480, and 480 ÷ 48 = 10 days.",
             "RATIO-8.09/s4": "Check: 48 is more builders than 16, so 10 days is fewer than 30."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "weeks",
+              "months",
+              "hours",
+              "days"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -926,6 +1016,15 @@
             "RATIO-8.09/s3": "16 × 30 = 480, and 480 ÷ 32 = 15 days.",
             "RATIO-8.09/s4": "Check: 32 is more builders than 16, so 15 days is fewer than 30."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "days",
+              "weeks",
+              "months",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -991,6 +1090,15 @@
             "RATIO-8.09/s2": "16 × 30 = 480. Take off 16 × 5 = 80: 400 builder-days left.",
             "RATIO-8.09/s3": "16 × 30 − 16 × 5 = 400 left, and 400 ÷ 8 = 50 builders.",
             "RATIO-8.09/s4": "You checked that more builders than the original 16 are needed, because the rest of the job must be done in fewer days."
+          },
+          "unit": {
+            "want": "builders",
+            "choices": [
+              "days",
+              "KSh",
+              "builders",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -1067,6 +1175,15 @@
             "RATIO-8.09/s3": "5 × 15 = 75, and 75 ÷ 15 = 5 hours.",
             "RATIO-8.09/s4": "Check: 15 is more pumps than 5, so 5 hours is fewer than 15."
           },
+          "unit": {
+            "want": "hours",
+            "choices": [
+              "hours",
+              "minutes",
+              "seconds",
+              "days"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1134,6 +1251,15 @@
             "RATIO-8.09/s3": "5 × 15 = 75, and 75 ÷ 3 = 25 pumps.",
             "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer hours needs more pumps (25 is more than 5)."
           },
+          "unit": {
+            "want": "pumps",
+            "choices": [
+              "hours",
+              "KSh",
+              "pumps",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1200,6 +1326,15 @@
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 5 × 15 = 75 pump-hours.",
             "RATIO-8.09/s3": "5 × 15 = 75, and 75 ÷ 4 = about 18.75 hours.",
             "RATIO-8.09/s4": "Check: 4 is fewer pumps than 5, so about 18.75 hours is more than 15."
+          },
+          "unit": {
+            "want": "hours",
+            "choices": [
+              "seconds",
+              "days",
+              "hours",
+              "minutes"
+            ]
           },
           "answer": {
             "value": {
@@ -1289,6 +1424,15 @@
             "RATIO-8.09/s3": "24 × 14 = 336, and 336 ÷ 84 = 4 days.",
             "RATIO-8.09/s4": "Check: 84 is more learners than 24, so 4 days is fewer than 14."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "hours",
+              "weeks",
+              "months",
+              "days"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1356,6 +1500,15 @@
             "RATIO-8.09/s3": "24 × 14 = 336, and 336 ÷ 7 = 48 learners.",
             "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer days needs more learners (48 is more than 24)."
           },
+          "unit": {
+            "want": "learners",
+            "choices": [
+              "learners",
+              "KSh",
+              "kg",
+              "days"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1422,6 +1575,15 @@
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 24 × 14 = 336 learner-days.",
             "RATIO-8.09/s3": "24 × 14 = 336, and 336 ÷ 22 = about 15.27 days.",
             "RATIO-8.09/s4": "Check: 22 is fewer learners than 24, so about 15.27 days is more than 14."
+          },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "months",
+              "days",
+              "hours",
+              "weeks"
+            ]
           },
           "answer": {
             "value": {
@@ -1507,6 +1669,15 @@
             "RATIO-8.09/s3": "40 × 8 = 320, and 320 ÷ 160 = 2 hours.",
             "RATIO-8.09/s4": "Check: 160 is more km/h than 40, so 2 hours is fewer than 8."
           },
+          "unit": {
+            "want": "hours",
+            "choices": [
+              "hours",
+              "minutes",
+              "seconds",
+              "days"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1573,6 +1744,15 @@
             "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 40 × 8 = 320 km.",
             "RATIO-8.09/s3": "40 × 8 = 320, and 320 ÷ 4 = 80 km/h.",
             "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer hours needs more km/h (80 is more than 40)."
+          },
+          "unit": {
+            "want": "km/h",
+            "choices": [
+              "km",
+              "kg",
+              "km/h",
+              "hours"
+            ]
           },
           "answer": {
             "value": {

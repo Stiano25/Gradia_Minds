@@ -3025,6 +3025,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 12 and 8 is 24."
         },
@@ -3121,6 +3130,15 @@
           "45.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 9 and 15 is 45."
         },
@@ -3265,6 +3283,15 @@
           "140.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 20 and 14 is 140."
         },
@@ -3314,6 +3341,15 @@
           "72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 8 and 18 is 72."
         },
@@ -3363,6 +3399,15 @@
           "80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 16 and 10 is 80."
         },
@@ -3735,6 +3780,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 6 and 20 is 60."
         },
@@ -4243,6 +4297,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 15 and 20 is 60."
         },
@@ -4292,6 +4355,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 15 and 12 is 60."
         },
@@ -4812,6 +4884,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 8 and 6 is 24."
         },
@@ -4949,6 +5030,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 12 and 20 is 60."
         },
@@ -5046,6 +5136,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 6 and 9 is 18."
         },
@@ -5326,6 +5425,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 10 and 12 is 60."
         },
@@ -5518,6 +5626,15 @@
           "80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 16 and 20 is 80."
         },
@@ -5607,6 +5724,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 18 and 15 is 90."
         },
@@ -5799,6 +5925,15 @@
           "180.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "hours",
+            "seconds",
+            "minutes",
+            "days"
+          ]
+        },
         "whys": {
           "WHL-7.15/s4": "The LCM of 18 and 20 is 180."
         },

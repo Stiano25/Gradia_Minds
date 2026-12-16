@@ -6499,6 +6499,15 @@
           "41166017.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.02/s1": "You kept the groups in place and added 100,000: 41,166,017.",
           "WHL-7.02/s2": "You added 100,000 to 41,066,017: 41,166,017."
@@ -6899,6 +6908,15 @@
           "57184007.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.02/s1": "You kept the groups in place and added 100,000: 57,184,007.",
           "WHL-7.02/s2": "You added 100,000 to 57,084,007: 57,184,007."
@@ -7017,6 +7035,15 @@
           "43147050.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.02/s1": "You kept the groups in place and added 100,000: 43,147,050.",
           "WHL-7.02/s2": "You added 100,000 to 43,047,050: 43,147,050."
@@ -7964,6 +7991,15 @@
           "31184058.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.02/s1": "You kept the groups in place and added 100,000: 31,184,058.",
           "WHL-7.02/s2": "You added 100,000 to 31,084,058: 31,184,058."
@@ -8203,6 +8239,15 @@
           "37158012.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.02/s1": "You kept the groups in place and added 100,000: 37,158,012.",
           "WHL-7.02/s2": "You added 100,000 to 37,058,012: 37,158,012."
@@ -8262,6 +8307,15 @@
           "16112097.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.02/s1": "You kept the groups in place and added 100,000: 16,112,097.",
           "WHL-7.02/s2": "You added 100,000 to 16,012,097: 16,112,097."
@@ -8681,6 +8735,15 @@
           "75181067.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.02/s1": "You kept the groups in place and added 100,000: 75,181,067.",
           "WHL-7.02/s2": "You added 100,000 to 75,081,067: 75,181,067."
@@ -9918,6 +9981,15 @@
           "36163019.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.02/s1": "You kept the groups in place and added 100,000: 36,163,019.",
           "WHL-7.02/s2": "You added 100,000 to 36,063,019: 36,163,019."

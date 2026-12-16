@@ -38,6 +38,23 @@ export interface MarkTarget {
   exact?: string | null
 }
 
+/** What the unit chips say about an answer: no chips, right chip, wrong chip, or none picked. */
+export type UnitVerdict = 'none' | 'right' | 'wrong' | 'missed'
+
+/**
+ * Compare the picked unit chip with the unit the answer is in. No chip picked is "missed":
+ * a reminder to look at the unit, never a wrong answer.
+ */
+export function unitVerdict(picked: string | null | undefined, unit?: { want: string } | null): UnitVerdict {
+  if (!unit) return 'none'
+  const p = (picked ?? '').trim()
+  if (!p) return 'missed'
+  return p.toLowerCase() === unit.want.trim().toLowerCase() ? 'right' : 'wrong'
+}
+
+/** The flag shown (and never marked wrong) when the right number came without a unit chip. */
+export const unitReminder = (unit: { want: string }) => `Remember the unit: ${unit.want}.`
+
 const SUP: Record<string, string> = {
   '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
   '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-',

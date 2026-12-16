@@ -29,9 +29,9 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.7 · Hard prere
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. A mass goes from 60 kg to 75 kg (s2) → change 15, 15 ÷ 60 = 1/4, × 100 = **25% increase**.
-2. A bus fare goes from 250 to 200 (s1, s3) → change 250 − 200 = 50, 50 ÷ 250 = 1/5, × 100 = **20% decrease**.
-3. "Imagine a phone costs KSh 12,000 and is sold at KSh 10,200. Find the percentage discount." (s2) → change 1,800, 1,800 ÷ 12,000 × 100 = **15%**. (The original price is the marked price, 12,000.)
+1. A mass goes from 60 kg to 75 kg. Find the percentage increase. (s2) → change 15, 15 ÷ 60 = 1/4, × 100 = 25 → **25** (25% increase).
+2. A bus fare goes from 250 to 200. Find the percentage decrease. (s1, s3) → change 250 − 200 = 50, 50 ÷ 250 = 1/5, × 100 = 20 → **20** (20% decrease).
+3. "Imagine a phone costs KSh 12,000 and is sold at KSh 10,200. Find the percentage discount." (s2) → change 1,800, 1,800 ÷ 12,000 × 100 = 15 → **15**. (The original price is the marked price, 12,000.)
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.

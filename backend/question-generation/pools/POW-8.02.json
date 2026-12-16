@@ -425,6 +425,15 @@
           },
           "exact": "15.16575089",
           "dp": 2,
+          "unit": {
+            "want": "m",
+            "choices": [
+              "km",
+              "m",
+              "cm",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -769,6 +778,15 @@
           },
           "exact": "121.5935854",
           "dp": 2,
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "mm",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -851,6 +869,15 @@
             "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
             "POW-8.02/s2": "Key the whole number with its point: 46.0 x² = .",
             "POW-8.02/s3": "The display shows 2116.00, so the area is 2116.00 cm^2."
+          },
+          "unit": {
+            "want": "cm²",
+            "choices": [
+              "cm",
+              "m²",
+              "mm²",
+              "cm²"
+            ]
           },
           "answer": {
             "value": {
@@ -939,6 +966,15 @@
           },
           "exact": "8.544003745",
           "dp": 1,
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "mm",
+              "km",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1007,6 +1043,15 @@
             "POW-8.02/s2": "Key the whole side with its point: 12.8 x² = .",
             "POW-8.02/s3": "The display shows 163.84, so the area is 163.84 m^2."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "m²",
+              "cm",
+              "m",
+              "cm²"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1072,6 +1117,15 @@
             "POW-8.02/s1": "\"How much longer\" compares two lengths, so it is the longer side take away the shorter side.",
             "POW-8.02/s2": "Use the side you wrote down in the first part, 8.5 m, and not the whole display.",
             "POW-8.02/s3": "12.8 − 8.5 = 4.3 m."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "m",
+              "km",
+              "mm"
+            ]
           },
           "answer": {
             "value": {
@@ -1368,6 +1422,15 @@
           },
           "exact": "13.74772708",
           "dp": 2,
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "mm",
+              "km",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1436,6 +1499,15 @@
             "POW-8.02/s2": "Use the side you wrote down, 13.75 m, and not the whole display.",
             "POW-8.02/s3": "4 × 13.75 = 55.00 m."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "mm",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1503,6 +1575,15 @@
             "POW-8.02/s1": "Cost is the distance right round times the cost of each metre.",
             "POW-8.02/s2": "Use the 55.00 m from the last part, not the whole display.",
             "POW-8.02/s3": "55.00 × 300 = 16500 KSh."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "kg",
+              "KSh",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -1593,6 +1674,15 @@
           },
           "exact": "6.066300355",
           "dp": 2,
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "mm",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1666,6 +1756,15 @@
           },
           "exact": "6.256996084",
           "dp": 2,
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "km",
+              "mm",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1735,6 +1834,15 @@
             "POW-8.02/s3": "6.26 − 6.07 = 0.19 m."
           },
           "dp": 2,
+          "unit": {
+            "want": "m",
+            "choices": [
+              "km",
+              "m",
+              "cm",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

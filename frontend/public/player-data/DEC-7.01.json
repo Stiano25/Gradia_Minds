@@ -215,6 +215,15 @@
           "0.60"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 6.",
@@ -803,6 +812,15 @@
           "0.40"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 4.",
@@ -1146,6 +1164,15 @@
           "0.60"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 6.",
@@ -1489,6 +1516,15 @@
           "0.060"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
@@ -1587,6 +1623,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
@@ -1734,6 +1779,15 @@
           "0.80"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 8.",
@@ -1979,6 +2033,15 @@
           "0.30"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 3.",
@@ -2322,6 +2385,15 @@
           "0.10"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 1.",
@@ -2420,6 +2492,15 @@
           "0.60"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 6.",
@@ -2469,6 +2550,15 @@
           "0.010"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 1.",
@@ -2616,6 +2706,15 @@
           "0.060"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
@@ -2714,6 +2813,15 @@
           "0.010"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 1.",
@@ -2812,6 +2920,15 @@
           "0.20"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 2.",
@@ -3057,6 +3174,15 @@
           "0.40"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 4.",
@@ -3108,6 +3234,15 @@
           "0.090"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 9.",
@@ -3206,6 +3341,15 @@
           "0.0020"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 2.",
@@ -3304,6 +3448,15 @@
           "0.080"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 8.",
@@ -3353,6 +3506,15 @@
           "0.0080"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 8.",
@@ -3500,6 +3662,15 @@
           "0.050"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 5.",
@@ -3647,6 +3818,15 @@
           "0.70"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 7.",
@@ -3696,6 +3876,15 @@
           "0.60"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 6.",
@@ -3745,6 +3934,15 @@
           "0.0030"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 3.",
@@ -3892,6 +4090,15 @@
           "0.40"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 4.",
@@ -3941,6 +4148,15 @@
           "0.020"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 2.",
@@ -3990,6 +4206,15 @@
           "0.060"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
@@ -4039,6 +4264,15 @@
           "0.80"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 8.",
@@ -4137,6 +4371,15 @@
           "0.0040"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 4.",
@@ -4284,6 +4527,15 @@
           "0.050"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 5.",
@@ -4627,6 +4879,15 @@
           "0.090"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 9.",
@@ -4872,6 +5133,15 @@
           "0.0040"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 4.",
@@ -4970,6 +5240,15 @@
           "0.090"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 9.",
@@ -5068,6 +5347,15 @@
           "0.0040"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 4.",
@@ -5117,6 +5405,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
@@ -5166,6 +5463,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
@@ -5460,6 +5766,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
@@ -5509,6 +5824,15 @@
           "0.0020"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 2.",
@@ -5607,6 +5931,15 @@
           "0.020"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 2.",
@@ -5656,6 +5989,15 @@
           "0.40"
         ],
         "form": null,
+        "unit": {
+          "want": "seconds",
+          "choices": [
+            "hours",
+            "minutes",
+            "seconds",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the tenths column.",
           "DEC-7.01/s2": "You counted 1 place from the point to the 4.",
@@ -6225,6 +6567,15 @@
           "0.0080"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 8.",
@@ -6284,6 +6635,15 @@
           "0.030"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 3.",
@@ -6348,6 +6708,15 @@
           "0.0220"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "4.9385",
@@ -6888,6 +7257,15 @@
           "0.0010"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 1.",
@@ -6947,6 +7325,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
@@ -7011,6 +7398,15 @@
           "0.0390"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "2.3417",
@@ -7230,6 +7626,15 @@
           "0.0010"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 1.",
@@ -7289,6 +7694,15 @@
           "0.060"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 6.",
@@ -7353,6 +7767,15 @@
           "0.0590"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "8.9618",
@@ -7615,6 +8038,15 @@
           "0.0060"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 6.",
@@ -7674,6 +8106,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 4.",
@@ -7738,6 +8179,15 @@
           "0.0340"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "7.1462",
@@ -8385,6 +8835,15 @@
           "0.010"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the hundredths column.",
           "DEC-7.01/s2": "You counted 2 places from the point to the 1.",
@@ -8444,6 +8903,15 @@
           "0.0090"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-7.01/s1": "You named the columns after the point, up to the thousandths column.",
           "DEC-7.01/s2": "You counted 3 places from the point to the 9.",
@@ -8508,6 +8976,15 @@
           "0.0010"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "2.6194",

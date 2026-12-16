@@ -4,6 +4,12 @@ export type KeyName = 'minus' | 'caret' | 'dot' | 'recurring' | 'times10' | 'fra
 export type Band = 'easy' | 'standard' | 'exam'
 export const BANDS: Band[] = ['easy', 'standard', 'exam']
 
+/** Unit chips for a typed answer: the right unit and 2-3 wrong ones to pick from. */
+export interface QuestionUnit {
+  want: string
+  choices: string[]
+}
+
 export interface PlayerStep {
   id: string
   label: string
@@ -188,6 +194,8 @@ export interface PQ {
   /** Rounding questions: how it rounds and the exact value before rounding, so a rounding slip can be spotted. */
   round?: { places?: number; nearest?: number } | null
   exact?: string | null
+  /** Unit chips: the unit the answer is in and the wrong chips to pick from. */
+  unit?: QuestionUnit
   /** Why-lines written for this exact question, by step id (numbers already filled in). */
   whys?: Record<string, string> | null
   distractors: Distractor[]
@@ -210,6 +218,8 @@ export interface WeDoItem {
   /** Rounding questions only: how it rounds and the value before rounding (lets the marker spot a rounding slip). */
   round?: RoundSpec | null
   exact?: string | null
+  /** Unit chips: the unit the answer is in and the wrong chips to pick from. */
+  unit?: QuestionUnit
 }
 
 export interface PlayerNode {
@@ -228,7 +238,7 @@ export interface PlayerNode {
   }
   /** Understand-first I do. When present it replaces the watch-only iDo lines. */
   iDoScreens?: IDoScreen[]
-  youDoCheck: { instruction?: string; prompt: string; answer: string; accepted: string[]; form: string; distractors?: Distractor[] }
+  youDoCheck: { instruction?: string; prompt: string; answer: string; accepted: string[]; form: string; distractors?: Distractor[]; unit?: QuestionUnit }
   weDo: WeDoItem[]
   mistakes: PlayerMistake[]
   nudges: { match: string; text: string }[]

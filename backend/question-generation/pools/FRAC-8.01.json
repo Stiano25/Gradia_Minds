@@ -1122,6 +1122,15 @@
             "FRAC-8.01/s1": "You changed 1 1/4 into 5/4 before flipping it.",
             "FRAC-8.01/s2": "1 1/4 = 5/4. Flip it the right way up: 4/5."
           },
+          "unit": {
+            "want": "seconds",
+            "choices": [
+              "hours",
+              "minutes",
+              "seconds",
+              "days"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1185,6 +1194,15 @@
           "why": {
             "FRAC-8.01/s1": "You turned 1 1/4 into 5/4 before flipping it.",
             "FRAC-8.01/s4": "You flipped only 1 1/4 and multiplied: 5 × 4/5 = 4."
+          },
+          "unit": {
+            "want": "seconds",
+            "choices": [
+              "minutes",
+              "days",
+              "seconds",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -1336,6 +1354,15 @@
           "why": {
             "FRAC-8.01/s1": "You turned 1 2/3 into 5/3 before flipping it.",
             "FRAC-8.01/s4": "You flipped only 1 2/3 and multiplied: 10 × 3/5 = 6."
+          },
+          "unit": {
+            "want": "dresses",
+            "choices": [
+              "m",
+              "KSh",
+              "dresses",
+              "kg"
+            ]
           },
           "answer": {
             "value": {

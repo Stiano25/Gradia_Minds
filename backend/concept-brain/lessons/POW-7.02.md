@@ -32,7 +32,7 @@ Family: Powers and roots (POW) · Level 7.02 · Hard prerequisites: FRAC-7.05 (m
 ## We do
 1. (5/6)² (s2, s3) → top 5² = 25, bottom 6² = 36 → **25/36**.
 2. (4/6)² (s4) → top 16, bottom 36 → 16/36. Both divide by 4 → **4/9**.
-3. (2½)² (s1) → 2½ = 5/2 → top 25, bottom 4 → 25/4 = **6¼**.
+3. (2½)² (s1) → 2½ = 5/2 → top 25, bottom 4 → **25/4** (6¼).
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.

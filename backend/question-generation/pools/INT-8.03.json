@@ -562,6 +562,15 @@
             "INT-8.03/s3": "You counted 6 jumps along the line.",
             "INT-8.03/s4": "You landed on −2 and read its sign there."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "kg",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -642,6 +651,15 @@
             "INT-8.03/s2": "Adding 26 moved you right, because a plus moves right.",
             "INT-8.03/s3": "You counted 26 jumps along the line.",
             "INT-8.03/s4": "You landed on 1 and read its sign there."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "m",
+              "km",
+              "mm"
+            ]
           },
           "answer": {
             "value": {
@@ -948,6 +966,15 @@
             "INT-8.03/s3": "You counted 12 jumps along the line.",
             "INT-8.03/s4": "You landed on 4 and read its sign there."
           },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "°C",
+              "m",
+              "hours",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1015,6 +1042,15 @@
             "INT-8.03/s3": "You counted 3 jumps along the line.",
             "INT-8.03/s4": "You landed on 1 and read its sign there."
           },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "KSh",
+              "hours",
+              "m",
+              "°C"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1068,6 +1104,15 @@
             "INT-8.03/s2": "Adding −3 moved you left, because a minus moves left.",
             "INT-8.03/s3": "You counted 3 jumps along the line.",
             "INT-8.03/s4": "You landed on 9 and read its sign there."
+          },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "m",
+              "KSh",
+              "°C",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -1142,6 +1187,15 @@
             "INT-8.03/s3": "You counted 150 jumps along the line.",
             "INT-8.03/s4": "You landed on 80 and read its sign there."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "hours",
+              "litres",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1208,6 +1262,15 @@
             "INT-8.03/s2": "Adding −90 moved you left, because a minus moves left.",
             "INT-8.03/s3": "You counted 90 jumps along the line.",
             "INT-8.03/s4": "You landed on −10 and read its sign there."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "hours",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -1293,6 +1356,15 @@
             "INT-8.03/s3": "You counted 10 jumps along the line.",
             "INT-8.03/s4": "You landed on −20 and read its sign there."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "km",
+              "m",
+              "cm",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1358,6 +1430,15 @@
             "INT-8.03/s2": "Adding 10 moved you right, because a plus moves right.",
             "INT-8.03/s3": "You counted 10 jumps along the line.",
             "INT-8.03/s4": "You landed on −10 and read its sign there."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "cm",
+              "m",
+              "km"
+            ]
           },
           "answer": {
             "value": {

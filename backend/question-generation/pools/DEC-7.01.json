@@ -321,6 +321,15 @@
             "DEC-7.01/s3": "The 6 is in the tenths column, so it is worth 6 × 0.1 = 0.6.",
             "DEC-7.01/s4": "You checked 0.6 is right for the tenths column."
           },
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "kg",
+              "g",
+              "tonnes",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -649,6 +658,15 @@
             "DEC-7.01/s3": "The 3 is in the thousandths column, so it is worth 3 × 0.001 = 0.003.",
             "DEC-7.01/s4": "You checked 0.003 is right for the thousandths column."
           },
+          "unit": {
+            "want": "g",
+            "choices": [
+              "kg",
+              "KSh",
+              "tonnes",
+              "g"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -730,6 +748,15 @@
             "DEC-7.01/s2": "You counted 1 place from the point to the 3.",
             "DEC-7.01/s3": "The 3 is in the tenths column, so it is worth 3 × 0.1 = 0.3.",
             "DEC-7.01/s4": "You checked 0.3 is right for the tenths column."
+          },
+          "unit": {
+            "want": "seconds",
+            "choices": [
+              "hours",
+              "minutes",
+              "seconds",
+              "days"
+            ]
           },
           "answer": {
             "value": {
@@ -1170,6 +1197,15 @@
             "DEC-7.01/s3": "The 5 is in the tenths column, so it is worth 5 × 0.1 = 0.5.",
             "DEC-7.01/s4": "You checked 0.5 is right for the tenths column."
           },
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "g",
+              "tonnes",
+              "KSh",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1236,6 +1272,15 @@
             "DEC-7.01/s3": "The 6 is in the hundredths column, so it is worth 6 × 0.01 = 0.06.",
             "DEC-7.01/s4": "You checked 0.06 is right for the hundredths column."
           },
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "kg",
+              "KSh",
+              "tonnes",
+              "g"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1296,6 +1341,15 @@
           "label": "(c)",
           "prompt": "Hence, find how much bigger your first total value is than your second.",
           "marks": 2,
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "g",
+              "kg",
+              "KSh",
+              "tonnes"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

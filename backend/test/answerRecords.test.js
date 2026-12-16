@@ -181,3 +181,34 @@ test('close answers need a known slip; other results must not carry one', () => 
   const plain = validateAnswer('u1', goodItem());
   assert.equal('slip' in plain.row, false);
 });
+
+test('a picked unit chip is logged with the answer; items without one do not mention the column', () => {
+  const picked = validateAnswer('u1', goodItem({ typed_answer: '24', result: 'wrong_form', unit_pick: 'kg' }));
+  assert.equal(picked.ok, true);
+  assert.equal(picked.row.result, 'wrong_form');
+  assert.equal(picked.row.unit_pick, 'kg');
+  assert.equal(validateAnswer('u1', goodItem({ unit_pick: 'battery packs' })).row.unit_pick, 'battery packs');
+  const plain = validateAnswer('u1', goodItem());
+  assert.equal('unit_pick' in plain.row, false);
+  for (const bad of ['', 'x'.repeat(61), 7, true, 'kg\u0000']) {
+    const r = validateAnswer('u1', goodItem({ unit_pick: bad }));
+    assert.equal(r.ok, false, `unit_pick ${JSON.stringify(bad)} should be rejected`);
+    assert.equal(r.reason, 'invalid unit_pick');
+  }
+});
+
+test('the handler passes the picked unit chip through to the writer', async () => {
+  let saved = null;
+  const handler = createAnswerHandler(async (rows) => {
+    saved = rows;
+  });
+
+  const { statusCode } = await run(handler, {
+    user: { id: 'learner-1' },
+    body: { answers: [goodItem({ unit_pick: 'bags' })] },
+  });
+
+  assert.equal(statusCode, 200);
+  assert.equal(saved.length, 1);
+  assert.equal(saved[0].unit_pick, 'bags');
+});

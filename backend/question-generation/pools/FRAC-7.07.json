@@ -329,6 +329,15 @@
             "FRAC-7.07/s3": "You checked by multiplying: 1/5 × 5 = 1.",
             "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
           },
+          "unit": {
+            "want": "jugs",
+            "choices": [
+              "litres",
+              "KSh",
+              "kg",
+              "jugs"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -987,6 +996,15 @@
             "FRAC-7.07/s3": "You checked by multiplying: 1/5 × 5 = 1.",
             "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
           },
+          "unit": {
+            "want": "jugs",
+            "choices": [
+              "jugs",
+              "KSh",
+              "kg",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1053,6 +1071,15 @@
             "FRAC-7.07/s2": "You wrote the whole number 6 over 1 first, then swapped.",
             "FRAC-7.07/s3": "You checked by multiplying: 6 × 1/6 = 1.",
             "FRAC-7.07/s4": "You wrote the reciprocal as 1/6."
+          },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "ml",
+              "KSh",
+              "kg",
+              "litres"
+            ]
           },
           "answer": {
             "value": {

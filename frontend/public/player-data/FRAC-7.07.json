@@ -205,6 +205,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "jugs"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 2 to get 2.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -552,6 +561,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "jugs"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 3 to get 3.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -605,6 +623,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "jugs"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 5 to get 5.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -1194,6 +1221,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "jugs"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 4 to get 4.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -1541,6 +1577,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "jugs"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -4521,6 +4566,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "jugs",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -4581,6 +4635,15 @@
           "0.1250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped 8 written over 1: the 1 went to the top and 8 went to the bottom.",
           "FRAC-7.07/s2": "You wrote the whole number 8 over 1 first, then swapped.",
@@ -4638,6 +4701,15 @@
           "1.50"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "jugs",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 2 and the bottom 3 to get 3/2.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -4698,6 +4770,15 @@
           "0.20"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped 5 written over 1: the 1 went to the top and 5 went to the bottom.",
           "FRAC-7.07/s2": "You wrote the whole number 5 over 1 first, then swapped.",
@@ -4993,6 +5074,15 @@
           "1 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "jugs",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 3 and the bottom 5 to get 5/3.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -5051,6 +5141,15 @@
           "1/6"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped 6 written over 1: the 1 went to the top and 6 went to the bottom.",
           "FRAC-7.07/s2": "You wrote the whole number 6 over 1 first, then swapped.",
@@ -5469,6 +5568,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "jugs",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 3 to get 3.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -5529,6 +5637,15 @@
           "0.20"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped 5 written over 1: the 1 went to the top and 5 went to the bottom.",
           "FRAC-7.07/s2": "You wrote the whole number 5 over 1 first, then swapped.",
@@ -5824,6 +5941,15 @@
           "1.20"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "jugs",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 5 and the bottom 6 to get 6/5.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -5884,6 +6010,15 @@
           "0.20"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped 5 written over 1: the 1 went to the top and 5 went to the bottom.",
           "FRAC-7.07/s2": "You wrote the whole number 5 over 1 first, then swapped.",
@@ -6186,6 +6321,15 @@
           "1/6"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped 6 written over 1: the 1 went to the top and 6 went to the bottom.",
           "FRAC-7.07/s2": "You wrote the whole number 6 over 1 first, then swapped.",
@@ -6364,6 +6508,15 @@
           "1.250"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "jugs",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 4 and the bottom 5 to get 5/4.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -6424,6 +6577,15 @@
           "0.250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped 4 written over 1: the 1 went to the top and 4 went to the bottom.",
           "FRAC-7.07/s2": "You wrote the whole number 4 over 1 first, then swapped.",
@@ -6602,6 +6764,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "jugs",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 4 to get 4.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -6662,6 +6833,15 @@
           "0.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped 2 written over 1: the 1 went to the top and 2 went to the bottom.",
           "FRAC-7.07/s2": "You wrote the whole number 2 over 1 first, then swapped.",
@@ -6724,6 +6904,15 @@
           "0.250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped 4 written over 1: the 1 went to the top and 4 went to the bottom.",
           "FRAC-7.07/s2": "You wrote the whole number 4 over 1 first, then swapped.",
@@ -7138,6 +7327,15 @@
           "1 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "jugs",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 3 and the bottom 4 to get 4/3.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -7196,6 +7394,15 @@
           "1/9"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped 9 written over 1: the 1 went to the top and 9 went to the bottom.",
           "FRAC-7.07/s2": "You wrote the whole number 9 over 1 first, then swapped.",
@@ -7500,6 +7707,15 @@
           "0.250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped 4 written over 1: the 1 went to the top and 4 went to the bottom.",
           "FRAC-7.07/s2": "You wrote the whole number 4 over 1 first, then swapped.",
@@ -7562,6 +7778,15 @@
           "1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped 3 written over 1: the 1 went to the top and 3 went to the bottom.",
           "FRAC-7.07/s2": "You wrote the whole number 3 over 1 first, then swapped.",
@@ -8101,6 +8326,15 @@
           "1.50"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "jugs",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 2 and the bottom 3 to get 3/2.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -8156,6 +8390,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "jugs",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 4 to get 4.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -8209,6 +8452,15 @@
           "1 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "jugs",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 3 and the bottom 4 to get 4/3.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -8262,6 +8514,15 @@
           "1 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "jugs",
+          "choices": [
+            "jugs",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 3 and the bottom 4 to get 4/3.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",

@@ -325,6 +325,15 @@
             "POW-7.04/s3": "16 = 2^4. Take one from each pair: 2 × 2 = 4.",
             "POW-7.04/s4": "Squared it back: 4 × 4 = 16. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "mm",
+              "km",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -718,6 +727,15 @@
             "POW-7.04/s3": "361 = 19 × 19. Take one 19 from the pair, so the root is 19.",
             "POW-7.04/s4": "Squared it back: 19 × 19 = 361. ✓"
           },
+          "unit": {
+            "want": "cm",
+            "choices": [
+              "mm",
+              "km",
+              "cm",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -880,6 +898,15 @@
             "POW-7.04/s3": "225 = 3^2 × 5^2. Take one from each pair: 3 × 5 = 15.",
             "POW-7.04/s4": "Squared it back: 15 × 15 = 225. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "mm",
+              "km",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -942,6 +969,15 @@
           "prompt": "Find the distance once round the garden in m. (Leave out the units when you type.)",
           "why": {
             "POW-7.04/s4": "Four sides of 15 m: 15 + 15 + 15 + 15 = 60."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "mm",
+              "m"
+            ]
           },
           "answer": {
             "value": {
@@ -1080,6 +1116,15 @@
             "POW-7.04/s3": "324 = 2^2 × 3^4. Take one from each pair: 2 × 3 × 3 = 18.",
             "POW-7.04/s4": "Squared it back: 18 × 18 = 324. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "km",
+              "m",
+              "cm",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1143,6 +1188,15 @@
           "marks": 1,
           "why": {
             "POW-7.04/s4": "Four sides of 18 m: 18 + 18 + 18 + 18 = 72."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "km",
+              "mm",
+              "cm"
+            ]
           },
           "answer": {
             "value": {
@@ -1228,6 +1282,15 @@
             "POW-7.04/s3": "81 = 3^4. Take one from each pair: 3 × 3 = 9.",
             "POW-7.04/s4": "Squared it back: 9 × 9 = 81. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "mm",
+              "km",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1295,6 +1358,15 @@
             "POW-7.04/s3": "324 = 2^2 × 3^4. Take one from each pair: 2 × 3 × 3 = 18.",
             "POW-7.04/s4": "Squared it back: 18 × 18 = 324. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "mm",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1358,6 +1430,15 @@
           "marks": 2,
           "why": {
             "POW-7.04/s4": "The sides are 18 m and 9 m, so 18 − 9 = 9."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "cm",
+              "m",
+              "km"
+            ]
           },
           "answer": {
             "value": {
@@ -1443,6 +1524,15 @@
             "POW-7.04/s3": "36 = 2^2 × 3^2. Take one from each pair: 2 × 3 = 6.",
             "POW-7.04/s4": "Squared it back: 6 × 6 = 36. ✓"
           },
+          "unit": {
+            "want": "cm",
+            "choices": [
+              "m",
+              "mm",
+              "cm",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1510,6 +1600,15 @@
             "POW-7.04/s3": "3600 = 2^4 × 3^2 × 5^2. Take one from each pair: 2 × 2 × 3 × 5 = 60.",
             "POW-7.04/s4": "Squared it back: 60 × 60 = 3600. ✓"
           },
+          "unit": {
+            "want": "cm",
+            "choices": [
+              "km",
+              "cm",
+              "mm",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1573,6 +1672,15 @@
           "marks": 2,
           "why": {
             "POW-7.04/s4": "Each side of the floor takes 60 ÷ 6 = 10 tiles, so the floor takes 10 × 10 = 100."
+          },
+          "unit": {
+            "want": "tiles",
+            "choices": [
+              "tiles",
+              "kg",
+              "cm",
+              "cm²"
+            ]
           },
           "answer": {
             "value": {
@@ -1658,6 +1766,15 @@
             "POW-7.04/s3": "169 = 13 × 13. Take one 13 from the pair, so the root is 13.",
             "POW-7.04/s4": "Squared it back: 13 × 13 = 169. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "mm",
+              "km",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1722,6 +1839,15 @@
           "why": {
             "POW-7.04/s4": "Four sides of 13 m: 13 + 13 + 13 + 13 = 52."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "mm",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1785,6 +1911,15 @@
           "marks": 2,
           "why": {
             "POW-7.04/s3": "52 m of fence at KSh 60 a metre: 52 × 60 = 3120."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "kg",
+              "litres",
+              "hours"
+            ]
           },
           "answer": {
             "value": {

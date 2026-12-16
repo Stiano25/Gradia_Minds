@@ -716,6 +716,15 @@
             "POW-9.08/s2": "Flip it: 10^-2 = 1/10^2.",
             "POW-9.08/s3": "10^2 = 100, so the length is 1/100 m."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "cm",
+              "m",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1354,6 +1363,15 @@
             "POW-9.08/s2": "Flip it: 10^-2 = 1/10^2.",
             "POW-9.08/s3": "10^2 = 100, so one grain is 1/100 g."
           },
+          "unit": {
+            "want": "g",
+            "choices": [
+              "tonnes",
+              "KSh",
+              "kg",
+              "g"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1418,6 +1436,15 @@
             "POW-9.08/s2": "Each grain is 1/100 g.",
             "POW-9.08/s3": "Multiply: 500 × 1/100.",
             "POW-9.08/s4": "500 ÷ 100 = 5 g."
+          },
+          "unit": {
+            "want": "g",
+            "choices": [
+              "tonnes",
+              "KSh",
+              "g",
+              "kg"
+            ]
           },
           "answer": {
             "value": {

@@ -685,6 +685,15 @@
             "INT-9.04/s3": "(-32) ÷ 4 = (-8). Put it back: 20 + (-8).",
             "INT-9.04/s4": "(-32) ÷ 4 = (-8), then 20 + (-8) = 12."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "hours",
+              "KSh",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -770,6 +779,15 @@
             "INT-9.04/s3": "6 × (-3) = (-18). Put it back: 5 + (-18).",
             "INT-9.04/s4": "6 × (-3) = (-18), then 5 + (-18) = -13."
           },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "°C",
+              "m",
+              "hours",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -835,6 +853,15 @@
             "INT-9.04/s2": "Just one step: it fell 19 more, so take 19 away from (-13).",
             "INT-9.04/s4": "You took 19 away from (-13): (-13) - 19 = (-32)."
           },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "KSh",
+              "hours",
+              "m",
+              "°C"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -899,6 +926,15 @@
             "INT-9.04/s1": "No × or ÷ here: compare 5 with the new temperature, (-32).",
             "INT-9.04/s2": "Just one step: find how far (-32) is from 5.",
             "INT-9.04/s4": "You took the colder temperature from 5: 5 - (-32) = 37."
+          },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "°C",
+              "KSh",
+              "m",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -988,6 +1024,15 @@
             "INT-9.04/s3": "4 × (-40) = (-160) and (-70) ÷ 2 = (-35). Add them: (-160) + (-35).",
             "INT-9.04/s4": "4 × (-40) = (-160), (-70) ÷ 2 = (-35), and (-160) + (-35) = (-195)."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "kg",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1039,6 +1084,15 @@
             "INT-9.04/s1": "No × or ÷ here: you already have the change, (-195).",
             "INT-9.04/s2": "Just one step: add the change to 256.",
             "INT-9.04/s4": "Add the change to 256: 256 + (-195) = 61."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "hours",
+              "KSh",
+              "kg",
+              "litres"
+            ]
           },
           "answer": {
             "value": {
@@ -1239,6 +1293,15 @@
             "INT-9.04/s3": "2 × 3 = 6. Put it back: (-12) + 6.",
             "INT-9.04/s4": "2 × 3 = 6, then (-12) + 6 = -6."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "m",
+              "km",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1303,6 +1366,15 @@
             "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-6).",
             "INT-9.04/s2": "Just one step: he went 2 m further down, so take 2 away.",
             "INT-9.04/s4": "You dived 2 m further down: (-6) - 2 = (-8)."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "mm",
+              "cm",
+              "km"
+            ]
           },
           "answer": {
             "value": {

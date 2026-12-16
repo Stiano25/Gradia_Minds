@@ -227,6 +227,15 @@
           "100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dots",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "dots"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "10 rows of 10 is 10 × 10, not 10 + 10.",
           "POW-7.01/s3": "10 × 10 = 100."
@@ -322,6 +331,15 @@
           "81.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dots",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "dots"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "9 rows of 9 is 9 × 9, not 9 + 9.",
           "POW-7.01/s3": "9 × 9 = 81."
@@ -457,6 +475,15 @@
           "144.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dots",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "dots"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "12 rows of 12 is 12 × 12, not 12 + 12.",
           "POW-7.01/s3": "12 × 12 = 144."
@@ -553,6 +580,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 4 × 4.",
           "POW-7.01/s3": "4 × 4 = 16."
@@ -695,6 +731,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 3 × 3.",
           "POW-7.01/s3": "3 × 3 = 9."
@@ -743,6 +788,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dots",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "dots"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "8 rows of 8 is 8 × 8, not 8 + 8.",
           "POW-7.01/s3": "8 × 8 = 64."
@@ -791,6 +845,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dots",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "dots"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "5 rows of 5 is 5 × 5, not 5 + 5.",
           "POW-7.01/s3": "5 × 5 = 25."
@@ -935,6 +998,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 6 × 6.",
           "POW-7.01/s3": "6 × 6 = 36."
@@ -1030,6 +1102,15 @@
           "121.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 11 × 11.",
           "POW-7.01/s3": "11 × 11 = 121."
@@ -1078,6 +1159,15 @@
           "100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 10 × 10.",
           "POW-7.01/s3": "10 × 10 = 100."
@@ -1126,6 +1216,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 5 × 5.",
           "POW-7.01/s3": "5 × 5 = 25."
@@ -1222,6 +1321,15 @@
           "49.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dots",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "dots"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "7 rows of 7 is 7 × 7, not 7 + 7.",
           "POW-7.01/s3": "7 × 7 = 49."
@@ -1411,6 +1519,15 @@
           "49.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 7 × 7.",
           "POW-7.01/s3": "7 × 7 = 49."
@@ -1459,6 +1576,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 2 × 2.",
           "POW-7.01/s3": "2 × 2 = 4."
@@ -1499,6 +1625,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dots",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "dots"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "3 rows of 3 is 3 × 3, not 3 + 3.",
           "POW-7.01/s3": "3 × 3 = 9."
@@ -1595,6 +1730,15 @@
           "81.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 9 × 9.",
           "POW-7.01/s3": "9 × 9 = 81."
@@ -1643,6 +1787,15 @@
           "144.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 12 × 12.",
           "POW-7.01/s3": "12 × 12 = 144."
@@ -1691,6 +1844,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dots",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "dots"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "2 rows of 2 is 2 × 2, not 2 + 2.",
           "POW-7.01/s3": "2 × 2 = 4."
@@ -1778,6 +1940,15 @@
           "121.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dots",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "dots"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "11 rows of 11 is 11 × 11, not 11 + 11.",
           "POW-7.01/s3": "11 × 11 = 121."
@@ -1961,6 +2132,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dots",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "dots"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "6 rows of 6 is 6 × 6, not 6 + 6.",
           "POW-7.01/s3": "6 × 6 = 36."
@@ -2009,6 +2189,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 8 × 8.",
           "POW-7.01/s3": "8 × 8 = 64."
@@ -2105,6 +2294,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "dots",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "dots"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "4 rows of 4 is 4 × 4, not 4 + 4.",
           "POW-7.01/s3": "4 × 4 = 16."
@@ -2638,6 +2836,15 @@
           "225.00"
         ],
         "form": null,
+        "unit": {
+          "want": "panels",
+          "choices": [
+            "panels",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "15 rows of 15 is 15 × 15, not 15 + 15.",
           "POW-7.01/s3": "15 × 15 = 225."
@@ -2734,6 +2941,15 @@
           "676.00"
         ],
         "form": null,
+        "unit": {
+          "want": "panels",
+          "choices": [
+            "panels",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "26 rows of 26 is 26 × 26, not 26 + 26.",
           "POW-7.01/s3": "26 × 26 = 676."
@@ -3024,6 +3240,15 @@
           "625.00"
         ],
         "form": null,
+        "unit": {
+          "want": "panels",
+          "choices": [
+            "panels",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "25 rows of 25 is 25 × 25, not 25 + 25.",
           "POW-7.01/s3": "25 × 25 = 625."
@@ -3270,6 +3495,15 @@
           "400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "panels",
+          "choices": [
+            "panels",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "20 rows of 20 is 20 × 20, not 20 + 20.",
           "POW-7.01/s3": "20 × 20 = 400."
@@ -3656,6 +3890,15 @@
           "576.00"
         ],
         "form": null,
+        "unit": {
+          "want": "panels",
+          "choices": [
+            "panels",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "24 rows of 24 is 24 × 24, not 24 + 24.",
           "POW-7.01/s3": "24 × 24 = 576."
@@ -3992,6 +4235,15 @@
           "441.00"
         ],
         "form": null,
+        "unit": {
+          "want": "panels",
+          "choices": [
+            "panels",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "21 rows of 21 is 21 × 21, not 21 + 21.",
           "POW-7.01/s3": "21 × 21 = 441."
@@ -4082,6 +4334,15 @@
           "529.00"
         ],
         "form": null,
+        "unit": {
+          "want": "panels",
+          "choices": [
+            "panels",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "23 rows of 23 is 23 × 23, not 23 + 23.",
           "POW-7.01/s3": "23 × 23 = 529."
@@ -4230,6 +4491,15 @@
           "196.00"
         ],
         "form": null,
+        "unit": {
+          "want": "panels",
+          "choices": [
+            "panels",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "14 rows of 14 is 14 × 14, not 14 + 14.",
           "POW-7.01/s3": "14 × 14 = 196."
@@ -4278,6 +4548,15 @@
           "729.00"
         ],
         "form": null,
+        "unit": {
+          "want": "panels",
+          "choices": [
+            "panels",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "27 rows of 27 is 27 × 27, not 27 + 27.",
           "POW-7.01/s3": "27 × 27 = 729."
@@ -4620,6 +4899,15 @@
           "324.00"
         ],
         "form": null,
+        "unit": {
+          "want": "panels",
+          "choices": [
+            "panels",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "18 rows of 18 is 18 × 18, not 18 + 18.",
           "POW-7.01/s3": "18 × 18 = 324."
@@ -4668,6 +4956,15 @@
           "784.00"
         ],
         "form": null,
+        "unit": {
+          "want": "panels",
+          "choices": [
+            "panels",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "28 rows of 28 is 28 × 28, not 28 + 28.",
           "POW-7.01/s3": "28 × 28 = 784."
@@ -5160,6 +5457,15 @@
           "289.00"
         ],
         "form": null,
+        "unit": {
+          "want": "panels",
+          "choices": [
+            "panels",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "17 rows of 17 is 17 × 17, not 17 + 17.",
           "POW-7.01/s3": "17 × 17 = 289."
@@ -5214,6 +5520,15 @@
           "196.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 14 × 14.",
           "POW-7.01/s3": "14 × 14 = 196."
@@ -5275,6 +5590,15 @@
           "784.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm²",
+            "m²",
+            "cm",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 28 × 28.",
           "POW-7.01/s3": "28 × 28 = 784."
@@ -5396,6 +5720,15 @@
           "169.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 13 × 13.",
           "POW-7.01/s3": "13 × 13 = 169."
@@ -5457,6 +5790,15 @@
           "676.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm²",
+            "m²",
+            "cm",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 26 × 26.",
           "POW-7.01/s3": "26 × 26 = 676."
@@ -5637,6 +5979,15 @@
           "256.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "The floor is a square, so the area is 16 × 16 = 256."
         },
@@ -5699,6 +6050,15 @@
           "6400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "Every square metre costs KSh 25, so 256 × 25 = 6400."
         },
@@ -5752,6 +6112,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 6 × 6.",
           "POW-7.01/s3": "6 × 6 = 36."
@@ -5813,6 +6182,15 @@
           "144.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm²",
+            "m²",
+            "cm",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 12 × 12.",
           "POW-7.01/s3": "12 × 12 = 144."
@@ -5944,6 +6322,15 @@
           "5120.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "Every square metre costs KSh 20, so 256 × 20 = 5120."
         },
@@ -6170,6 +6557,15 @@
           "49.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 7 × 7.",
           "POW-7.01/s3": "7 × 7 = 49."
@@ -6231,6 +6627,15 @@
           "196.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm²",
+            "m²",
+            "cm",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 14 × 14.",
           "POW-7.01/s3": "14 × 14 = 196."
@@ -6352,6 +6757,15 @@
           "900.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 30: 30 × 30, not 30 × 2.",
           "POW-7.01/s3": "30 × 30 = 900."
@@ -6414,6 +6828,15 @@
           "625.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 25: 25 × 25, not 25 × 2.",
           "POW-7.01/s3": "25 × 25 = 625."
@@ -6479,6 +6902,15 @@
           "−275.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "625 − 900 = -275."
         },
@@ -6826,6 +7258,15 @@
           "1600.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 40: 40 × 40, not 40 × 2.",
           "POW-7.01/s3": "40 × 40 = 1600."
@@ -6888,6 +7329,15 @@
           "1296.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 36: 36 × 36, not 36 × 2.",
           "POW-7.01/s3": "36 × 36 = 1296."
@@ -6953,6 +7403,15 @@
           "−304.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "1296 − 1600 = -304."
         },
@@ -7064,6 +7523,15 @@
           "121.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "The floor is a square, so the area is 11 × 11 = 121."
         },
@@ -7126,6 +7594,15 @@
           "1210.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "Every square metre costs KSh 10, so 121 × 10 = 1210."
         },
@@ -7189,6 +7666,15 @@
           "1280.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "Every square metre costs KSh 5, so 256 × 5 = 1280."
         },
@@ -7301,6 +7787,15 @@
           "225.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "The floor is a square, so the area is 15 × 15 = 225."
         },
@@ -7363,6 +7858,15 @@
           "2250.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "Every square metre costs KSh 10, so 225 × 10 = 2250."
         },
@@ -7426,6 +7930,15 @@
           "605.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "Every square metre costs KSh 5, so 121 × 5 = 605."
         },
@@ -7479,6 +7992,15 @@
           "1600.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 40: 40 × 40, not 40 × 2.",
           "POW-7.01/s3": "40 × 40 = 1600."
@@ -7541,6 +8063,15 @@
           "1225.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 35: 35 × 35, not 35 × 2.",
           "POW-7.01/s3": "35 × 35 = 1225."
@@ -7606,6 +8137,15 @@
           "−375.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "1225 − 1600 = -375."
         },
@@ -7717,6 +8257,15 @@
           "196.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "The floor is a square, so the area is 14 × 14 = 196."
         },
@@ -7779,6 +8328,15 @@
           "3920.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "Every square metre costs KSh 20, so 196 × 20 = 3920."
         },
@@ -8005,6 +8563,15 @@
           "144.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 12 × 12.",
           "POW-7.01/s3": "12 × 12 = 144."
@@ -8066,6 +8633,15 @@
           "576.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm²",
+            "m²",
+            "cm",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 24 × 24.",
           "POW-7.01/s3": "24 × 24 = 576."
@@ -8187,6 +8763,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "mm²",
+            "cm",
+            "m²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 8 × 8.",
           "POW-7.01/s3": "8 × 8 = 64."
@@ -8248,6 +8833,15 @@
           "256.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm²",
+            "m²",
+            "cm",
+            "mm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 16 × 16.",
           "POW-7.01/s3": "16 × 16 = 256."
@@ -8379,6 +8973,15 @@
           "4900.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "Every square metre costs KSh 25, so 196 × 25 = 4900."
         },
@@ -8615,6 +9218,15 @@
           "5625.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "Every square metre costs KSh 25, so 225 × 25 = 5625."
         },
@@ -8668,6 +9280,15 @@
           "900.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m²",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 30: 30 × 30, not 30 × 2.",
           "POW-7.01/s3": "30 × 30 = 900."
@@ -8730,6 +9351,15 @@
           "1156.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm²",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 34: 34 × 34, not 34 × 2.",
           "POW-7.01/s3": "34 × 34 = 1156."
@@ -8848,6 +9478,15 @@
           "256.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "The floor is a square, so the area is 16 × 16 = 256."
         },
@@ -9010,6 +9649,15 @@
           "256.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "The floor is a square, so the area is 16 × 16 = 256."
         },
@@ -9121,6 +9769,15 @@
           "121.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "The floor is a square, so the area is 11 × 11 = 121."
         },
@@ -9232,6 +9889,15 @@
           "196.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "The floor is a square, so the area is 14 × 14 = 196."
         },
@@ -9343,6 +10009,15 @@
           "225.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "The floor is a square, so the area is 15 × 15 = 225."
         },
@@ -9405,6 +10080,15 @@
           "256.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.01/s3": "1156 − 900 = 256."
         },

@@ -164,6 +164,15 @@
           "0.0460"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -213,6 +222,15 @@
           "0.0790"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -262,6 +280,15 @@
           "0.0580"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -360,6 +387,15 @@
           "0.0480"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -507,6 +543,15 @@
           "0.0730"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -556,6 +601,15 @@
           "0.0280"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -703,6 +757,15 @@
           "0.0630"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -850,6 +913,15 @@
           "0.0950"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -1046,6 +1118,15 @@
           "0.0860"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -1095,6 +1176,15 @@
           "0.0570"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -1291,6 +1381,15 @@
           "0.0340"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -1732,6 +1831,15 @@
           "0.020"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -2026,6 +2134,15 @@
           "0.0830"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -2467,6 +2584,15 @@
           "0.0740"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -2565,6 +2691,15 @@
           "0.0310"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -2663,6 +2798,15 @@
           "0.0840"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -2810,6 +2954,15 @@
           "0.0920"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
@@ -3156,6 +3309,15 @@
           "717.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -3352,6 +3514,15 @@
           "4700.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -3450,6 +3621,15 @@
           "446.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -3548,6 +3728,15 @@
           "669.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -3598,6 +3787,15 @@
           "714.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -3745,6 +3943,15 @@
           "8500.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -4135,6 +4342,15 @@
           "481.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -4281,6 +4497,15 @@
           "440.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -4477,6 +4702,15 @@
           "507.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -4575,6 +4809,15 @@
           "910.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -4721,6 +4964,15 @@
           "5200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -4964,6 +5216,15 @@
           "5300.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -5014,6 +5275,15 @@
           "226.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -5161,6 +5431,15 @@
           "795.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -5211,6 +5490,15 @@
           "5900.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -5261,6 +5549,15 @@
           "362.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -5311,6 +5608,15 @@
           "8400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -5409,6 +5715,15 @@
           "3800.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -5459,6 +5774,15 @@
           "360.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -5606,6 +5930,15 @@
           "2400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -5656,6 +5989,15 @@
           "7800.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -5706,6 +6048,15 @@
           "9800.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -5853,6 +6204,15 @@
           "1400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -5952,6 +6312,15 @@
           "4900.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -6002,6 +6371,15 @@
           "5600.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -6058,6 +6436,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "m",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -6116,6 +6503,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -6170,6 +6566,15 @@
           "79.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "m",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -6228,6 +6633,15 @@
           "79.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -6282,6 +6696,15 @@
           "2500.00"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "tonnes",
+            "KSh",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -6342,6 +6765,15 @@
           "250.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -6396,6 +6828,15 @@
           "91.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "m",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -6454,6 +6895,15 @@
           "91.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -6508,6 +6958,15 @@
           "29.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -6568,6 +7027,15 @@
           "2900.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -6632,6 +7100,15 @@
           "29.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
@@ -6686,6 +7163,15 @@
           "28.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "m",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -6744,6 +7230,15 @@
           "28.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -6798,6 +7293,15 @@
           "2100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "tonnes",
+            "KSh",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -6858,6 +7362,15 @@
           "210.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -6912,6 +7425,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -6972,6 +7494,15 @@
           "2400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -7036,6 +7567,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
@@ -7090,6 +7630,15 @@
           "2200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "tonnes",
+            "KSh",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -7150,6 +7699,15 @@
           "220.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -7204,6 +7762,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "m",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -7262,6 +7829,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -7316,6 +7892,15 @@
           "62.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -7376,6 +7961,15 @@
           "6200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -7440,6 +8034,15 @@
           "62.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
@@ -7494,6 +8097,15 @@
           "26.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -7554,6 +8166,15 @@
           "2600.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -7618,6 +8239,15 @@
           "26.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
@@ -7672,6 +8302,15 @@
           "61.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -7732,6 +8371,15 @@
           "6100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -7796,6 +8444,15 @@
           "61.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
@@ -7850,6 +8507,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "m",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -7908,6 +8574,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -7962,6 +8637,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -8022,6 +8706,15 @@
           "2700.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -8086,6 +8779,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
@@ -8140,6 +8842,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "m",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -8198,6 +8909,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -8252,6 +8972,15 @@
           "55.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -8312,6 +9041,15 @@
           "5500.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -8376,6 +9114,15 @@
           "55.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
@@ -8430,6 +9177,15 @@
           "41.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -8490,6 +9246,15 @@
           "4100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -8554,6 +9319,15 @@
           "41.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
@@ -8608,6 +9382,15 @@
           "53.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "m",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -8666,6 +9449,15 @@
           "53.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -8720,6 +9512,15 @@
           "28.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -8780,6 +9581,15 @@
           "2800.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -8844,6 +9654,15 @@
           "28.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
@@ -8898,6 +9717,15 @@
           "61.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "m",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -8956,6 +9784,15 @@
           "61.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -9010,6 +9847,15 @@
           "39.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -9070,6 +9916,15 @@
           "3900.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -9134,6 +9989,15 @@
           "39.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
@@ -9188,6 +10052,15 @@
           "3400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "g",
+          "choices": [
+            "kg",
+            "tonnes",
+            "KSh",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
@@ -9248,6 +10121,15 @@
           "340.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -9302,6 +10184,15 @@
           "58.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "m",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -9360,6 +10251,15 @@
           "58.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -9414,6 +10314,15 @@
           "31.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "mm",
+            "m",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
@@ -9472,6 +10381,15 @@
           "31.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",

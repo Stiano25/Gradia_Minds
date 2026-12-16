@@ -786,6 +786,15 @@
             "FRAC-7.05/s3": "4/5 × 3/4 = 12/20. Cancel 4 to get 3/5.",
             "FRAC-7.05/s4": "The answer 3/5 is smaller than both 4/5 and 3/4, which is what a part of a part must be."
           },
+          "unit": {
+            "want": "m²",
+            "choices": [
+              "cm²",
+              "m",
+              "cm",
+              "m²"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

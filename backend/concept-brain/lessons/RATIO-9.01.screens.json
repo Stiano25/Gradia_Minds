@@ -1,0 +1,251 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "Here is today's question. Don't solve it yet. Just look.",
+      "lines": ["How many days do 9 workers need?"],
+      "big": [
+        [{ "t": "6 workers pack 120 boxes in 4 days." }],
+        [{ "t": "How many days do 9 workers need to pack 360 boxes?" }]
+      ]
+    },
+    {
+      "instruction": "@tap [[Tap]] the quantities that change.",
+      "big": [
+        [
+          { "t": "workers " }, { "t": "6", "role": "change", "id": "w1" }, { "t": " → " }, { "t": "9", "role": "change", "id": "w2" },
+          { "t": "    boxes " }, { "t": "120", "role": "change", "id": "b1" }, { "t": " → " }, { "t": "360", "role": "change", "id": "b2" }
+        ]
+      ],
+      "tap": {
+        "role": "change",
+        "say": "Both quantities change: workers and boxes.",
+        "done": "Workers 6 → 9 and boxes 120 → 360 both change. Those are the two quantities."
+      }
+    },
+    {
+      "instruction": "@tap [[Tap]] the days. They start at 4.",
+      "big": [
+        [
+          { "t": "workers " }, { "t": "6 → 9" }, { "t": "    boxes " }, { "t": "120 → 360" },
+          { "t": "    days " }, { "t": "4", "role": "want", "id": "d" }, { "t": " → ?" }
+        ]
+      ],
+      "tap": {
+        "role": "want",
+        "done": "The days are what you want. Start at 4 and scale it with the factors."
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "6 workers become 9 workers. Do the days go up or down?",
+        "choices": [
+          { "t": "Down: fewer days", "ok": true, "why": "More workers share the same job, so it finishes sooner." },
+          { "t": "Up: more days", "why": "More workers finish sooner. The days go down, not up." },
+          { "t": "It stays 4 days", "why": "Then the three extra workers would do no work at all." }
+        ]
+      }
+    },
+    {
+      "instruction": "@tap [[Press]] the button. More workers, fewer days.",
+      "reveal": [
+        {
+          "button": "Workers: 6 → 9",
+          "rows": [
+            [{ "t": "More workers: days go down." }],
+            [{ "t": "indirect: factor = old ÷ new = 6/9" }]
+          ],
+          "lines": ["Indirect means the two quantities pull opposite ways. The factor is less than 1."]
+        }
+      ]
+    },
+    {
+      "instruction": "@tap [[Press]] the button. More boxes, more days.",
+      "reveal": [
+        {
+          "button": "Boxes: 120 → 360",
+          "rows": [
+            [{ "t": "More boxes: days go up." }],
+            [{ "t": "direct: factor = new ÷ old = 360/120 = 3" }]
+          ],
+          "lines": ["Direct means the two quantities pull the same way. The factor is more than 1."]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "big": [
+        [{ "t": "days = " }, { "t": "4", "id": "start" }, { "t": " × " }, { "t": "6/9", "id": "fw" }, { "t": " × " }, { "t": "3", "id": "fb" }]
+      ],
+      "check": {
+        "question": "Days start at 4. What do the two factors do to the 4?",
+        "choices": [
+          { "t": "Multiply 4 by both factors", "ok": true, "why": "Yes. 4 × 6/9 × 3 = 8 days." },
+          { "t": "Add the factors to 4", "why": "A factor scales the start value. Scaling means multiply." },
+          { "t": "Multiply only the two factors", "why": "6/9 × 3 = 2, not 8. The factors scale the 4 days." }
+        ]
+      },
+      "rule": {
+        "text": "Each quantity gets its own factor:\nindirect old ÷ new, direct new ÷ old.\nStart value × every factor.",
+        "say": "Every quantity gets its own factor."
+      }
+    },
+    {
+      "instruction": "@tap [[Press]] the buttons. Cancel before you multiply.",
+      "reveal": [
+        {
+          "button": "Write the factors",
+          "rows": [[{ "t": "workers 6/9    boxes 360/120 = 3" }]]
+        },
+        {
+          "button": "Cancel first",
+          "rows": [[{ "t": "6/9 = 2/3" }]],
+          "lines": ["The 3 from the boxes cancels the 9: 6/9 × 3 = 2."]
+        },
+        {
+          "button": "Multiply",
+          "rows": [[{ "t": "days = 4 × 2 = 8" }]],
+          "lines": ["4 × 6/9 × 3 = 8 days."]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "Check with worker-days: 6 workers × 4 days = 24 worker-days for 120 boxes. How many worker-days for 360 boxes?",
+        "choices": [
+          { "t": "72 worker-days", "ok": true, "why": "360 ÷ 120 = 3, so 24 × 3 = 72 worker-days. 72 ÷ 9 = 8 days." },
+          { "t": "24 worker-days", "why": "24 worker-days only packs 120 boxes. We have 360 boxes." },
+          { "t": "8 worker-days", "why": "8 is the answer in days. A worker-day counts workers times days." }
+        ]
+      }
+    },
+    {
+      "instruction": "@point [[Think]]: when is every quantity direct?",
+      "check": {
+        "question": "Which job has MORE of both quantities and gets more of the answer?",
+        "choices": [
+          { "t": "80 chairs: 4 workers in 5 days to 6 workers in 10 days", "ok": true, "why": "More workers and more days both push the chairs up. Both direct." },
+          { "t": "120 boxes: 6 workers in 4 days to 9 workers packing 360 boxes", "why": "More workers shorten the days. That quantity is indirect." },
+          { "t": "A tank: 8 taps to 12 taps", "why": "More taps shorten the time. That quantity is indirect." }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "A learner wrote days = 4 × 9/6 × 3 = 18. What went wrong?",
+        "choices": [
+          { "t": "The workers factor is upside down", "ok": true, "why": "Yes. More workers means fewer days, so the factor is 6/9." },
+          { "t": "The boxes factor is upside down", "why": "More boxes need more days, so 360/120 = 3 is right." },
+          { "t": "The 4 days should not be there", "why": "The factors scale the 4 days. Without 4 there are no days." }
+        ]
+      },
+      "mistake": {
+        "wrong": "Days = 4 × 9/6 × 3 = 18",
+        "note": "With 6 workers, 3 times the boxes takes 12 days. Adding workers must give fewer than 12, not 18."
+      }
+    },
+    {
+      "instruction": "@tap [[Tap]] what changes in the tractors question.",
+      "big": [
+        [
+          { "t": "5", "role": "change", "id": "t1" }, { "t": " tractors ploughing " },
+          { "t": "8", "role": "change", "id": "h1" }, { "t": " hours a day take " },
+          { "t": "12", "id": "d" }, { "t": " days." }
+        ],
+        [
+          { "t": "6", "role": "change", "id": "t2" }, { "t": " tractors ploughing " },
+          { "t": "10", "role": "change", "id": "h2" }, { "t": " hours a day take ? days" }
+        ]
+      ],
+      "tap": {
+        "role": "change",
+        "done": "Tractors 5 → 6 and hours 8 → 10. The days start at 12."
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "More tractors than 5 plough the same field. Which way do the days go?",
+        "choices": [
+          { "t": "Down: indirect, factor 5/6", "ok": true, "why": "More tractors finish sooner, so the days go down." },
+          { "t": "Up: direct, factor 6/5", "why": "More tractors cannot take longer. 18 days is the all-direct slip." },
+          { "t": "Same: 12 days", "why": "Then the extra tractor would do no work." }
+        ]
+      }
+    },
+    {
+      "instruction": "@point [[Pick]] the factor for the hours.",
+      "check": {
+        "question": "Hours go from 8 to 10 every day. What does that do to the days?",
+        "choices": [
+          { "t": "Fewer days: factor 8/10", "ok": true, "why": "More hours each day finish sooner, so indirect: old ÷ new." },
+          { "t": "More days: factor 10/8", "why": "Longer days finish sooner. That factor turns the days up." },
+          { "t": "No change: factor 1", "why": "8 hours to 10 hours is a real change." }
+        ]
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "Days = 12 × 5/6 × 8/10. What is the answer?",
+        "choices": [
+          { "t": "8 days", "ok": true, "why": "12 × 5/6 = 10, then 10 × 8/10 = 8 days." },
+          { "t": "18 days", "why": "That treats both as direct: 12 × 6/5 × 10/8 = 18." },
+          { "t": "12.5 days", "why": "That treats the hours as direct: 12 × 5/6 × 10/8." },
+          { "t": "2/3 day", "why": "2/3 is only the factors. Scale the 12 days too." }
+        ]
+      }
+    },
+    {
+      "instruction": "@tap [[Press]] the buttons for the full working.",
+      "reveal": [
+        {
+          "button": "Tractors",
+          "rows": [[{ "t": "5 → 6 tractors: 5/6" }]],
+          "lines": ["More tractors, fewer days: indirect, old ÷ new."]
+        },
+        {
+          "button": "Hours",
+          "rows": [[{ "t": "8 → 10 hours: 8/10" }]],
+          "lines": ["Longer days, fewer days needed: indirect, old ÷ new."]
+        },
+        {
+          "button": "Cancel",
+          "rows": [[{ "t": "5/6 × 8/10 = 40/60 = 2/3" }]],
+          "lines": ["Cancel first: 5 × 8 over 6 × 10."]
+        },
+        {
+          "button": "Answer",
+          "rows": [[{ "t": "12 × 2/3 = 8 days" }]],
+          "lines": ["Check: 5 × 8 × 12 = 480 tractor-hours. 6 × 10 × 8 = 480."]
+        }
+      ]
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          { "t": "days = " }, { "t": "4", "id": "s0" }, { "t": " × " }, { "t": "6/9", "id": "f1" }, { "t": " × " },
+          { "t": "3", "id": "f2" }, { "t": " = " }, { "t": "8", "id": "a0", "tone": "green" }
+        ],
+        [
+          { "t": "days = " }, { "t": "12", "id": "s1" }, { "t": " × " }, { "t": "5/6", "id": "f3" }, { "t": " × " },
+          { "t": "8/10", "id": "f4" }, { "t": " = " }, { "t": "8", "id": "a1", "tone": "green" }
+        ]
+      ],
+      "recap": [
+        { "text": "start at the value you are given", "targets": ["s0", "s1"], "side": "above", "tilt": -3 },
+        { "text": "indirect turns the days down: old ÷ new", "targets": ["f1", "f3"], "tone": "green", "side": "below", "tilt": 2 },
+        { "text": "direct turns them up: new ÷ old", "targets": ["f2", "f4"], "side": "above", "tilt": -2 }
+      ]
+    }
+  ],
+  "youDoInstruction": "Work out. Type the number of days.",
+  "weDoInstructions": [
+    "Work out. One quantity changes: the taps.",
+    "Work out. Both quantities change.",
+    "Work out. Cancel the fractions first."
+  ]
+}

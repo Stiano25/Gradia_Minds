@@ -545,6 +545,15 @@
       "−150.00"
     ],
     "form": null,
+    "unit": {
+      "want": "KSh",
+      "choices": [
+        "KSh",
+        "kg",
+        "litres",
+        "hours"
+      ]
+    },
     "distractors": [
       {
         "value": "150",
@@ -601,6 +610,15 @@
         "-300.00",
         "−300.00"
       ],
+      "unit": {
+        "want": "KSh",
+        "choices": [
+          "KSh",
+          "kg",
+          "litres",
+          "hours"
+        ]
+      },
       "instruction": "Write his money position as an integer."
     },
     {
@@ -670,6 +688,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 6 − 2 = 4.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
@@ -771,6 +798,15 @@
           "−1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 3 − 2 = 1.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −1."
@@ -821,6 +857,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 4 = 6.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
@@ -871,6 +916,15 @@
           "−70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 30 = 70.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
@@ -921,6 +975,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 12 − 6 = 6.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
@@ -969,6 +1032,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 60 = 30.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 30."
@@ -1019,6 +1091,15 @@
           "−2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 5 = 2.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −2."
@@ -1067,6 +1148,15 @@
           "80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 40 = 80.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 80."
@@ -1117,6 +1207,15 @@
           "−60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 80 = 60.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
@@ -1167,6 +1266,15 @@
           "−80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 130 − 50 = 80.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
@@ -1217,6 +1325,15 @@
           "−70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 50 = 70.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
@@ -1318,6 +1435,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 6 − 1 = 5.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
@@ -1417,6 +1543,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 60 − 10 = 50.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 50."
@@ -1516,6 +1651,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 60 − 40 = 20.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 20."
@@ -1564,6 +1708,15 @@
           "70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 10 = 70.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 70."
@@ -1614,6 +1767,15 @@
           "−1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 2 − 1 = 1.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −1."
@@ -1664,6 +1826,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 50 − 20 = 30.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
@@ -1714,6 +1885,15 @@
           "−50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 30 = 50.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −50."
@@ -1764,6 +1944,15 @@
           "−80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 10 = 80.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
@@ -1814,6 +2003,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 8 − 4 = 4.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
@@ -1915,6 +2113,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 2 = 5.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
@@ -2016,6 +2223,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 70 = 30.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
@@ -2064,6 +2280,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 40 − 30 = 10.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 10."
@@ -2214,6 +2439,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 70 − 60 = 10.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 10."
@@ -2262,6 +2496,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 60 − 20 = 40.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 40."
@@ -2310,6 +2553,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 110 − 60 = 50.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 50."
@@ -2411,6 +2663,15 @@
           "−80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 40 = 80.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
@@ -2461,6 +2722,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 30 − 10 = 20.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −20."
@@ -2511,6 +2781,15 @@
           "−3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 2 = 3.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −3."
@@ -2612,6 +2891,15 @@
           "−10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 20 − 10 = 10.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
@@ -2662,6 +2950,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 80 = 20.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −20."
@@ -2712,6 +3009,15 @@
           "−70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 10 = 70.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
@@ -2762,6 +3068,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 3 = 4.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
@@ -2812,6 +3127,15 @@
           "−2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 3 = 2.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −2."
@@ -2860,6 +3184,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 40 = 40.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 40."
@@ -2910,6 +3243,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 3 = 6.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
@@ -2958,6 +3300,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 20 = 60.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 60."
@@ -3008,6 +3359,15 @@
           "−50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 70 = 50.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −50."
@@ -3107,6 +3467,15 @@
           "70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 130 − 60 = 70.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 70."
@@ -3155,6 +3524,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 40 − 10 = 30.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 30."
@@ -3254,6 +3632,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 50 − 40 = 10.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 10."
@@ -3304,6 +3691,15 @@
           "−1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 6 − 5 = 1.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −1."
@@ -3354,6 +3750,15 @@
           "−50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 130 − 80 = 50.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −50."
@@ -3404,6 +3809,15 @@
           "−40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 60 = 40.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
@@ -3454,6 +3868,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 40 − 10 = 30.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
@@ -3502,6 +3925,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 50 = 40.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 40."
@@ -3552,6 +3984,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 1 = 6.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
@@ -3602,6 +4043,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 1 = 4.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
@@ -3652,6 +4102,15 @@
           "180.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 300 − 120 = 180.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 180."
@@ -3702,6 +4161,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 5 = 5.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
@@ -3752,6 +4220,15 @@
           "−60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 250 − 190 = 60.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
@@ -3802,6 +4279,15 @@
           "−140.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 280 − 140 = 140.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −140."
@@ -3852,6 +4338,15 @@
           "−9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 15 − 6 = 9.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −9."
@@ -3902,6 +4397,15 @@
           "−110.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 270 − 160 = 110.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −110."
@@ -3950,6 +4454,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 450 − 360 = 90.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 90."
@@ -4000,6 +4513,15 @@
           "−9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 16 − 7 = 9.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −9."
@@ -4050,6 +4572,15 @@
           "−80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 260 − 180 = 80.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
@@ -4100,6 +4631,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 3 = 4.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
@@ -4150,6 +4690,15 @@
           "−140.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 210 − 70 = 140.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −140."
@@ -4200,6 +4749,15 @@
           "−9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 2 = 9.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −9."
@@ -4250,6 +4808,15 @@
           "−130.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 270 − 140 = 130.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −130."
@@ -4300,6 +4867,15 @@
           "−70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 170 − 100 = 70.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
@@ -4450,6 +5026,15 @@
           "270.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 370 − 100 = 270.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 270."
@@ -4498,6 +5083,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 170 − 130 = 40.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 40."
@@ -4548,6 +5142,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 4 = 6.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
@@ -4598,6 +5201,15 @@
           "−13.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 18 − 5 = 13.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −13."
@@ -4646,6 +5258,15 @@
           "110.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 220 − 110 = 110.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 110."
@@ -4696,6 +5317,15 @@
           "−12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 16 − 4 = 12.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −12."
@@ -4746,6 +5376,15 @@
           "−130.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 180 − 50 = 130.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −130."
@@ -4794,6 +5433,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 180 − 150 = 30.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 30."
@@ -4844,6 +5492,15 @@
           "−60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 40 = 60.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
@@ -4894,6 +5551,15 @@
           "−40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 130 − 90 = 40.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
@@ -4944,6 +5610,15 @@
           "−14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 19 − 5 = 14.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −14."
@@ -4994,6 +5669,15 @@
           "−180.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 250 − 70 = 180.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −180."
@@ -5044,6 +5728,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 5 = 6.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
@@ -5094,6 +5787,15 @@
           "−340.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 440 − 100 = 340.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −340."
@@ -5195,6 +5897,15 @@
           "−10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 80 = 10.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
@@ -5243,6 +5954,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 300 − 280 = 20.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 20."
@@ -5395,6 +6115,15 @@
           "−14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 17 − 3 = 14.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −14."
@@ -5445,6 +6174,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 8 − 2 = 6.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
@@ -5493,6 +6231,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 330 − 320 = 10.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 10."
@@ -5543,6 +6290,15 @@
           "−11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 20 − 9 = 11.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −11."
@@ -5593,6 +6349,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 60 = 30.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
@@ -5694,6 +6459,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 6 = 5.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
@@ -5744,6 +6518,15 @@
           "−80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 60 = 80.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
@@ -5794,6 +6577,15 @@
           "−360.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 440 − 80 = 360.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −360."
@@ -5844,6 +6636,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 5 = 5.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
@@ -5894,6 +6695,15 @@
           "−8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 15 − 7 = 8.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −8."
@@ -5995,6 +6805,15 @@
           "−60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 390 − 330 = 60.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
@@ -6045,6 +6864,15 @@
           "−10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 190 − 180 = 10.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
@@ -6095,6 +6923,15 @@
           "−10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 360 − 350 = 10.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
@@ -6145,6 +6982,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 6 = 5.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
@@ -6195,6 +7041,15 @@
           "−140.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 300 − 160 = 140.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −140."
@@ -6245,6 +7100,15 @@
           "−13.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 20 − 7 = 13.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −13."
@@ -6295,6 +7159,15 @@
           "−7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 2 = 7.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −7."
@@ -6345,6 +7218,15 @@
           "−3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 6 = 3.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −3."
@@ -6395,6 +7277,15 @@
           "−11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 14 − 3 = 11.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −11."
@@ -6445,6 +7336,15 @@
           "−10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 170 − 160 = 10.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
@@ -6495,6 +7395,15 @@
           "−12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 18 − 6 = 12.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −12."
@@ -6594,6 +7503,15 @@
           "170.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "hours",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 400 − 230 = 170.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 170."
@@ -6766,6 +7684,15 @@
           "−100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 210 − 110 = 100.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −100."
@@ -6824,6 +7751,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 150 − 100 = 50.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 50."
@@ -6880,6 +7816,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 6 − 1 = 5.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
@@ -6941,6 +7886,15 @@
           "−3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 2 = 3.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −3."
@@ -6998,6 +7952,15 @@
           "−40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 160 − 120 = 40.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
@@ -7058,6 +8021,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 40 − 20 = 20.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −20."
@@ -7114,6 +8086,15 @@
           "−70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 150 − 80 = 70.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
@@ -7172,6 +8153,15 @@
           "70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 70 = 70.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 70."
@@ -7228,6 +8218,15 @@
           "−40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 60 = 40.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
@@ -7286,6 +8285,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 70 − 40 = 30.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 30."
@@ -7342,6 +8350,15 @@
           "−60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 80 = 60.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
@@ -7400,6 +8417,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 110 − 60 = 50.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 50."
@@ -7456,6 +8482,15 @@
           "−9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 2 = 9.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −9."
@@ -7517,6 +8552,15 @@
           "−7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 2 = 7.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −7."
@@ -7574,6 +8618,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 6 = 4.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −4."
@@ -7635,6 +8688,15 @@
           "−2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 4 − 2 = 2.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −2."
@@ -7692,6 +8754,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 3 = 6.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −6."
@@ -7751,6 +8822,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 6 = 5.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 5."
@@ -7808,6 +8888,15 @@
           "−40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 130 − 90 = 40.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
@@ -7868,6 +8957,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 30 − 0 = 30.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
@@ -7916,6 +9014,15 @@
           "−60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 160 − 100 = 60.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −60."
@@ -7976,6 +9083,15 @@
           "−10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 60 − 50 = 10.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
@@ -8032,6 +9148,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 70 − 40 = 30.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
@@ -8092,6 +9217,15 @@
           "−10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 0 = 10.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
@@ -8140,6 +9274,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 50 = 30.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
@@ -8200,6 +9343,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 20 − 0 = 20.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −20."
@@ -8370,6 +9522,15 @@
           "−50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 100 − 50 = 50.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −50."
@@ -8542,6 +9703,15 @@
           "−50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 150 − 100 = 50.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −50."
@@ -8602,6 +9772,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 20 − 0 = 20.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −20."
@@ -8650,6 +9829,15 @@
           "−8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 14 − 6 = 8.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −8."
@@ -8709,6 +9897,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 12 − 8 = 4.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 4."
@@ -8884,6 +10081,15 @@
           "−50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 30 = 50.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −50."
@@ -8944,6 +10150,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 30 − 0 = 30.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −30."
@@ -8992,6 +10207,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 6 = 5.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −5."
@@ -9051,6 +10275,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 5 = 4.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 4."
@@ -9108,6 +10341,15 @@
           "−7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 4 = 7.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −7."
@@ -9169,6 +10411,15 @@
           "−2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 5 = 2.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −2."
@@ -9226,6 +10477,15 @@
           "−8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "KSh",
+            "m",
+            "hours",
+            "°C"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 13 − 5 = 8.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −8."
@@ -9285,6 +10545,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "hours",
+            "m",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 12 − 8 = 4.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 4."
@@ -9342,6 +10611,15 @@
           "−70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 180 − 110 = 70.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
@@ -9400,6 +10678,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 70 = 50.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 50."
@@ -9456,6 +10743,15 @@
           "−40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 160 − 120 = 40.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
@@ -9516,6 +10812,15 @@
           "−10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 10 − 0 = 10.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −10."
@@ -9564,6 +10869,15 @@
           "−80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 160 − 80 = 80.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −80."
@@ -9622,6 +10936,15 @@
           "140.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 220 − 80 = 140.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 140."
@@ -9678,6 +11001,15 @@
           "−40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 80 = 40.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
@@ -9736,6 +11068,15 @@
           "80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 120 − 40 = 80.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 80."
@@ -9792,6 +11133,15 @@
           "−40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 110 − 70 = 40.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −40."
@@ -9852,6 +11202,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 20 − 0 = 20.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −20."
@@ -9900,6 +11259,15 @@
           "−70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 70 = 70.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −70."
@@ -9958,6 +11326,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 80 − 70 = 10.",
           "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 10."
@@ -10083,6 +11460,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You found the gap between the two positions: 40 − 30 = 10.",
           "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
@@ -10147,6 +11533,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You found the gap between the two positions: 30 − 10 = 20.",
           "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
@@ -10211,6 +11606,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You found the gap between the two positions: 30 − 20 = 10.",
           "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
@@ -10267,6 +11671,15 @@
           "−100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "kg",
+            "litres",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You took the smaller amount from the bigger: 210 − 110 = 100.",
           "INT-8.01/s3": "It was below zero, so you gave the number a minus sign: −100."
@@ -10329,6 +11742,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You found the gap between the two positions: 50 − 20 = 30.",
           "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
@@ -10393,6 +11815,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You found the gap between the two positions: 50 − 30 = 20.",
           "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
@@ -10457,6 +11888,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You found the gap between the two positions: 40 − 10 = 30.",
           "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
@@ -10521,6 +11961,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "INT-8.01/s2": "You found the gap between the two positions: 40 − 20 = 20.",
           "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."

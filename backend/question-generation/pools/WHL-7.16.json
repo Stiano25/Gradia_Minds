@@ -87,6 +87,15 @@
             "WHL-7.16/s3": "108 = 2^2 × 3^3 and 162 = 2 × 3^4. Shared primes 2 × 3, lowest powers 2 × 3^3.",
             "WHL-7.16/s4": "2 × 3^3 = 54, so there are 54 groups: 108 ÷ 54 = 2 and 162 ÷ 54 = 3. ✓"
           },
+          "unit": {
+            "want": "bracelets",
+            "choices": [
+              "kg",
+              "hours",
+              "KSh",
+              "bracelets"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -170,6 +179,15 @@
             "WHL-7.16/s2": "\"Together again\" needs a time that both gaps fit into: the LCM, not the GCD.",
             "WHL-7.16/s3": "18 = 2 × 3^2 and 24 = 2^3 × 3. Highest powers 2^3 × 3^2.",
             "WHL-7.16/s4": "2^3 × 3^2 = 72; 72 ÷ 18 = 4 and 72 ÷ 24 = 3, both exact, and nothing smaller works. ✓"
+          },
+          "unit": {
+            "want": "minutes",
+            "choices": [
+              "hours",
+              "days",
+              "minutes",
+              "seconds"
+            ]
           },
           "answer": {
             "value": {
@@ -342,6 +360,15 @@
             "WHL-7.16/s3": "12 = 2^2 × 3 and 18 = 2 × 3^2. Shared primes 2 × 3, lowest powers 2 × 3.",
             "WHL-7.16/s4": "2 × 3 = 6, so there are 6 groups: 12 ÷ 6 = 2 and 18 ÷ 6 = 3. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "cm",
+              "mm",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -511,6 +538,15 @@
             "WHL-7.16/s3": "10 = 2 × 5 and 18 = 2 × 3^2. Highest powers 2 × 3^2 × 5.",
             "WHL-7.16/s4": "2 × 3^2 × 5 = 90; 90 ÷ 10 = 9 and 90 ÷ 18 = 5, both exact, and nothing smaller works. ✓"
           },
+          "unit": {
+            "want": "minutes",
+            "choices": [
+              "days",
+              "minutes",
+              "seconds",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -596,6 +632,15 @@
             "WHL-7.16/s3": "The LCM of 24 and 40 is 120.",
             "WHL-7.16/s4": "The LCM of 24 and 40 is 120, and 120 ÷ 24 = 5. ✓"
           },
+          "unit": {
+            "want": "laps",
+            "choices": [
+              "kg",
+              "KSh",
+              "laps",
+              "seconds"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -680,6 +725,15 @@
           "why": {
             "WHL-7.16/s3": "The biggest number that divides 120 and 180 is 60, so make 60 groups.",
             "WHL-7.16/s4": "The biggest number that divides both is 60. 120 ÷ 60 = 2 in each group. ✓"
+          },
+          "unit": {
+            "want": "bananas",
+            "choices": [
+              "hours",
+              "bananas",
+              "kg",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -1063,6 +1117,15 @@
             "WHL-7.16/s3": "The biggest number that divides 84 and 126 is 42, so make 42 groups.",
             "WHL-7.16/s4": "The biggest number that divides both is 42. 84 ÷ 42 = 2 in each group. ✓"
           },
+          "unit": {
+            "want": "bananas",
+            "choices": [
+              "KSh",
+              "kg",
+              "bananas",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1148,6 +1211,15 @@
             "WHL-7.16/s2": "\"Together again\" needs a time that both gaps fit into: the LCM, not the GCD.",
             "WHL-7.16/s3": "8 = 2^3 and 12 = 2^2 × 3. Highest powers 2^3 × 3.",
             "WHL-7.16/s4": "2^3 × 3 = 24; 24 ÷ 8 = 3 and 24 ÷ 12 = 2, both exact, and nothing smaller works. ✓"
+          },
+          "unit": {
+            "want": "minutes",
+            "choices": [
+              "minutes",
+              "hours",
+              "days",
+              "seconds"
+            ]
           },
           "answer": {
             "value": {
@@ -1304,6 +1376,15 @@
             "WHL-7.16/s3": "108 = 2^2 × 3^3 and 180 = 2^2 × 3^2 × 5. Shared primes 2 × 3, lowest powers 2^2 × 3^2.",
             "WHL-7.16/s4": "2^2 × 3^2 = 36, so there are 36 groups: 108 ÷ 36 = 3 and 180 ÷ 36 = 5. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "km",
+              "mm",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1369,6 +1450,15 @@
           "why": {
             "WHL-7.16/s3": "The longest piece that fits both lengths exactly is 36, their GCD.",
             "WHL-7.16/s4": "108 ÷ 36 = 3 pieces and 180 ÷ 36 = 5 pieces, so 8 pieces altogether. ✓"
+          },
+          "unit": {
+            "want": "pieces",
+            "choices": [
+              "kg",
+              "KSh",
+              "hours",
+              "pieces"
+            ]
           },
           "answer": {
             "value": {

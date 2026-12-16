@@ -332,6 +332,15 @@
             "FRAC-7.03/s3": "Then 3/4 - 1/4 = 2/4.",
             "FRAC-7.03/s4": "3/4 - 1/4 = 2/4, which simplifies to 1/2."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "m",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -854,6 +863,15 @@
             "FRAC-7.03/s3": "6 1/4 = 25/4. 2 1/2 = 10/4. Then 25/4 - 10/4 = 15/4.",
             "FRAC-7.03/s4": "25/4 - 10/4 = 15/4, which simplifies to 3 3/4."
           },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "litres",
+              "kg",
+              "KSh",
+              "ml"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -920,6 +938,15 @@
             "FRAC-7.03/s2": "You rewrote 15/4 as 45/12 and 1 2/3 as 20/12.",
             "FRAC-7.03/s3": "15/4 = 45/12. 1 2/3 = 20/12. Then 45/12 - 20/12 = 25/12.",
             "FRAC-7.03/s4": "45/12 - 20/12 = 25/12, which simplifies to 2 1/12."
+          },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "kg",
+              "KSh",
+              "ml",
+              "litres"
+            ]
           },
           "answer": {
             "value": {

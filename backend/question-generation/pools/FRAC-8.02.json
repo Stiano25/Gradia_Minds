@@ -1325,6 +1325,15 @@
             "FRAC-8.02/s2": "3 ÷ 3/5 = 3 × 5/3 = 5.",
             "FRAC-8.02/s4": "You saw the answer came out as the whole number 5."
           },
+          "unit": {
+            "want": "batches",
+            "choices": [
+              "kg",
+              "hours",
+              "batches",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1378,6 +1387,15 @@
             "FRAC-8.02/s2": "You worked the × part first: 5 × 2/5 = 2.",
             "FRAC-8.02/s3": "5 × 2/5 = 2, then 1 1/4 + 2 = 13/4.",
             "FRAC-8.02/s4": "You wrote 13/4 as the mixed number 3 1/4."
+          },
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "tonnes",
+              "g",
+              "kg",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -1475,6 +1493,15 @@
             "FRAC-8.02/s2": "10 ÷ 5/6 = 10 × 6/5 = 12.",
             "FRAC-8.02/s4": "You saw the answer came out as the whole number 12."
           },
+          "unit": {
+            "want": "bracelets",
+            "choices": [
+              "kg",
+              "hours",
+              "bracelets",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1528,6 +1555,15 @@
             "FRAC-8.02/s2": "You worked the × part first: 12 × 1/4 = 3.",
             "FRAC-8.02/s3": "12 × 1/4 = 3, then 7 1/4 - 3 = 17/4.",
             "FRAC-8.02/s4": "You wrote 17/4 as the mixed number 4 1/4."
+          },
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "kg",
+              "g",
+              "tonnes",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {

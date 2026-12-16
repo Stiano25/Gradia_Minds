@@ -370,6 +370,15 @@
             "POW-9.02/s2": "1000 = 2^3 × 5^3. Divide each index by 3 to get 2 × 5.",
             "POW-9.02/s3": "1000 = 2^3 × 5^3. The cube root is 2 × 5 = 10."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "cm",
+              "mm",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -705,6 +714,15 @@
             "POW-9.02/s2": "9261 = 3^3 × 7^3. Divide each index by 3 to get 3 × 7.",
             "POW-9.02/s3": "9261 = 3^3 × 7^3. The cube root is 3 × 7 = 21."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "mm",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -784,6 +802,15 @@
             "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
             "POW-9.02/s2": "4096 = 2^12. Divide each index by 3 to get 2^4.",
             "POW-9.02/s3": "16 × 16 × 16 = 4096, so the cube root is 16."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "km",
+              "m",
+              "cm"
+            ]
           },
           "answer": {
             "value": {
@@ -1001,6 +1028,15 @@
             "POW-9.02/s2": "∛5832 = 18 and ∛1000 = 10, so multiply them: 18 × 10 = 180.",
             "POW-9.02/s3": "∛5832 = 18 and ∛1000 = 10, so the answer is 18 × 10 = 180."
           },
+          "unit": {
+            "want": "cm",
+            "choices": [
+              "mm",
+              "km",
+              "cm",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1204,6 +1240,15 @@
             "POW-9.02/s2": "729 = 3^6. Divide each index by 3 to get 3^2.",
             "POW-9.02/s3": "9 × 9 × 9 = 729, so the cube root is 9."
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "mm",
+              "km",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1267,6 +1312,15 @@
           "marks": 2,
           "why": {
             "POW-9.02/s3": "You cubed the new edge 10: 10 × 10 × 10 = 1000."
+          },
+          "unit": {
+            "want": "m³",
+            "choices": [
+              "m³",
+              "litres",
+              "m²",
+              "cm³"
+            ]
           },
           "answer": {
             "value": {

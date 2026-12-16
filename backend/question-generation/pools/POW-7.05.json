@@ -263,6 +263,15 @@
             "POW-7.05/s3": "One side is 5/9 m, because √(25/81) = 5/9.",
             "POW-7.05/s4": "Check: 5/9 m × 5/9 m = 25/81 m^2. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "mm",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -745,6 +754,15 @@
             "POW-7.05/s3": "0.49 has 2 decimal places, so the side has 1: 0.7 m.",
             "POW-7.05/s4": "Check: 0.7 m × 0.7 m = 0.49 m^2. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "m",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -826,6 +844,15 @@
             "POW-7.05/s3": "0.09 has 2 decimal places, so the side has 1: 0.3 m.",
             "POW-7.05/s4": "Check: 0.3 × 0.3 = 0.09. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "mm",
+              "km",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -890,6 +917,15 @@
             "POW-7.05/s2": "One side is 0.3 m, so the distance round is 4 × 0.3.",
             "POW-7.05/s3": "4 × 0.3 = 1.2 m.",
             "POW-7.05/s4": "Check: 1.2 ÷ 4 = 0.3 m, the side. ✓"
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "mm",
+              "m"
+            ]
           },
           "answer": {
             "value": {
@@ -974,6 +1010,15 @@
             "POW-7.05/s3": "2.89 has 2 decimal places, so the side has 1: 1.7 m.",
             "POW-7.05/s4": "Check: 1.7 × 1.7 = 2.89. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "km",
+              "mm",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1041,6 +1086,15 @@
             "POW-7.05/s3": "4 × 1.7 = 6.8 m.",
             "POW-7.05/s4": "Check: 6.8 ÷ 4 = 1.7 m, the side. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "mm",
+              "km",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1107,6 +1161,15 @@
             "POW-7.05/s2": "The distance round is 6.8 m.",
             "POW-7.05/s3": "6.8 m at KSh 300 a metre: 6.8 × 300 = 2040.",
             "POW-7.05/s4": "Check: 2040 ÷ 300 = 6.8 m, the distance round. ✓"
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "kg",
+              "KSh",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -1192,6 +1255,15 @@
             "POW-7.05/s3": "2.25 has 2 decimal places, so the side has 1: 1.5 m.",
             "POW-7.05/s4": "Check: 1.5 × 1.5 = 2.25. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "cm",
+              "m",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1259,6 +1331,15 @@
             "POW-7.05/s3": "0.09 has 2 decimal places, so the side has 1: 0.3 m.",
             "POW-7.05/s4": "Check: 0.3 × 0.3 = 0.09. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "km",
+              "m",
+              "cm",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1325,6 +1406,15 @@
             "POW-7.05/s3": "1.5 ÷ 0.3 = 5 tiles.",
             "POW-7.05/s4": "Check: 5 tiles × 0.3 m = 1.5 m, the whole side. ✓"
           },
+          "unit": {
+            "want": "tiles",
+            "choices": [
+              "tiles",
+              "kg",
+              "KSh",
+              "m²"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1378,6 +1468,15 @@
             "POW-7.05/s2": "The bed is a square, so it has 5 rows of 5 tiles.",
             "POW-7.05/s3": "5 rows of 5 is 5 × 5 = 25 tiles.",
             "POW-7.05/s4": "Check: 25 tiles of 0.09 m^2 each cover 25 × 0.09 = 2.25 m^2. ✓"
+          },
+          "unit": {
+            "want": "tiles",
+            "choices": [
+              "m²",
+              "KSh",
+              "kg",
+              "tiles"
+            ]
           },
           "answer": {
             "value": {
@@ -1450,6 +1549,15 @@
             "POW-7.05/s3": "0.36 has 2 decimal places, so the side has 1: 0.6 m.",
             "POW-7.05/s4": "Check: 0.6 × 0.6 = 0.36. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "cm",
+              "km",
+              "m",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1502,6 +1610,15 @@
             "POW-7.05/s2": "Root of the digits: √121 = 11.",
             "POW-7.05/s3": "1.21 has 2 decimal places, so the side has 1: 1.1 m.",
             "POW-7.05/s4": "Check: 1.1 × 1.1 = 1.21. ✓"
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "cm",
+              "mm",
+              "km"
+            ]
           },
           "answer": {
             "value": {
@@ -1556,6 +1673,15 @@
             "POW-7.05/s2": "\"How much longer\" asks for the difference of the two sides.",
             "POW-7.05/s3": "1.1 − 0.6 = 0.5 m.",
             "POW-7.05/s4": "Check: 0.5 + 0.6 = 1.1 m, the longer side. ✓"
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "km",
+              "cm",
+              "m"
+            ]
           },
           "answer": {
             "value": {
@@ -1627,6 +1753,15 @@
             "POW-7.05/s3": "So √(9/49) = 3/7.",
             "POW-7.05/s4": "Check: 3/7 × 3/7 = 9/49. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "km",
+              "m",
+              "cm",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1691,6 +1826,15 @@
             "POW-7.05/s3": "One side of a tile is 1/7 m.",
             "POW-7.05/s4": "Check: 1/7 × 1/7 = 1/49. ✓"
           },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "cm",
+              "m",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1741,6 +1885,15 @@
             "POW-7.05/s2": "One side of the bed is 3/7 m and one side of a tile is 1/7 m.",
             "POW-7.05/s3": "3/7 ÷ 1/7 = 3 tiles, because 3/7 × 7 = 3.",
             "POW-7.05/s4": "Check: 3 tiles of 1/7 m each give 3/7 m, the whole side. ✓"
+          },
+          "unit": {
+            "want": "tiles",
+            "choices": [
+              "m²",
+              "KSh",
+              "kg",
+              "tiles"
+            ]
           },
           "answer": {
             "value": {
@@ -1795,6 +1948,15 @@
             "POW-7.05/s2": "The bed is a square, so it has 3 rows of 3 tiles.",
             "POW-7.05/s3": "3 rows of 3 is 3 × 3 = 9 tiles.",
             "POW-7.05/s4": "Check: 9 tiles of 1/49 m^2 each cover 9/49 m^2, the whole bed. ✓"
+          },
+          "unit": {
+            "want": "tiles",
+            "choices": [
+              "tiles",
+              "KSh",
+              "kg",
+              "m²"
+            ]
           },
           "answer": {
             "value": {

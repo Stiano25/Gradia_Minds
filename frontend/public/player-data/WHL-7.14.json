@@ -2538,6 +2538,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5.",
           "WHL-7.14/s2": "216 = 2^3 × 3^3 and 180 = 2^2 × 3^2 × 5. Every number has 2 and 3.",
@@ -2680,6 +2689,15 @@
           "55.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "165 = 3 × 5 × 11 and 275 = 5^2 × 11.",
           "WHL-7.14/s2": "165 = 3 × 5 × 11 and 275 = 5^2 × 11. Every number has 5 and 11.",
@@ -2834,6 +2852,15 @@
           "105.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7.",
           "WHL-7.14/s2": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7. Every number has 3, 5 and 7.",
@@ -2987,6 +3014,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3.",
           "WHL-7.14/s2": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3. Every number has 2 and 3.",
@@ -3233,6 +3269,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "120 = 2^3 × 3 × 5 and 180 = 2^2 × 3^2 × 5.",
           "WHL-7.14/s2": "120 = 2^3 × 3 × 5 and 180 = 2^2 × 3^2 × 5. Every number has 2, 3 and 5.",
@@ -3489,6 +3534,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2.",
           "WHL-7.14/s2": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Every number has 2 and 3.",
@@ -3641,6 +3695,15 @@
           "28.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7.",
           "WHL-7.14/s2": "196 = 2^2 × 7^2 and 84 = 2^2 × 3 × 7. Every number has 2 and 7.",
@@ -3930,6 +3993,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "175 = 5^2 × 7 and 245 = 5 × 7^2.",
           "WHL-7.14/s2": "175 = 5^2 × 7 and 245 = 5 × 7^2. Every number has 5 and 7.",
@@ -3983,6 +4055,15 @@
           "45.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "90 = 2 × 3^2 × 5 and 135 = 3^3 × 5.",
           "WHL-7.14/s2": "90 = 2 × 3^2 × 5 and 135 = 3^3 × 5. Every number has 3 and 5.",
@@ -4387,6 +4468,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "242 = 2 × 11^2 and 88 = 2^3 × 11.",
           "WHL-7.14/s2": "242 = 2 × 11^2 and 88 = 2^3 × 11. Every number has 2 and 11.",
@@ -4667,6 +4757,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "144 = 2^4 × 3^2 and 180 = 2^2 × 3^2 × 5.",
           "WHL-7.14/s2": "144 = 2^4 × 3^2 and 180 = 2^2 × 3^2 × 5. Every number has 2 and 3.",
@@ -4894,6 +4993,15 @@
           "210.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "420 = 2^2 × 3 × 5 × 7 and 630 = 2 × 3^2 × 5 × 7.",
           "WHL-7.14/s2": "420 = 2^2 × 3 × 5 × 7 and 630 = 2 × 3^2 × 5 × 7. Every number has 2, 3, 5 and 7.",
@@ -4998,6 +5106,15 @@
           "84.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7.",
           "WHL-7.14/s2": "252 = 2^2 × 3^2 × 7 and 168 = 2^3 × 3 × 7. Every number has 2, 3 and 7.",
@@ -5203,6 +5320,15 @@
           "48.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "96 = 2^5 × 3 and 144 = 2^4 × 3^2.",
           "WHL-7.14/s2": "96 = 2^5 × 3 and 144 = 2^4 × 3^2. Every number has 2 and 3.",
@@ -5310,6 +5436,15 @@
           "48.00"
         ],
         "form": null,
+        "unit": {
+          "want": "baskets",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "baskets"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "96 = 2^5 × 3 and 144 = 2^4 × 3^2.",
           "WHL-7.14/s2": "96 = 2^5 × 3 and 144 = 2^4 × 3^2. Every number has 2 and 3.",
@@ -5373,6 +5508,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tomatoes",
+          "choices": [
+            "KSh",
+            "hours",
+            "tomatoes",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "The biggest number that divides them all is 48. 96 ÷ 48 = 2.",
           "WHL-7.14/s4": "48 × 2 = 96, so nothing is left over. ✓"
@@ -5542,6 +5686,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "km",
+            "cm",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "242 = 2 × 11^2 and 88 = 2^3 × 11.",
           "WHL-7.14/s2": "242 = 2 × 11^2 and 88 = 2^3 × 11. Every number has 2 and 11.",
@@ -5603,6 +5756,15 @@
           "44.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "kg",
+            "cm",
+            "tiles",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "Biggest tile side: 22 cm. 242 ÷ 22 = 11 and 88 ÷ 22 = 4 tiles.",
           "WHL-7.14/s4": "Biggest tile side 22 cm: (242 ÷ 22) × (88 ÷ 22) = 44 tiles. ✓"
@@ -5657,6 +5819,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "baskets",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "baskets"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "175 = 5^2 × 7 and 245 = 5 × 7^2.",
           "WHL-7.14/s2": "175 = 5^2 × 7 and 245 = 5 × 7^2. Every number has 5 and 7.",
@@ -5720,6 +5891,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tomatoes",
+          "choices": [
+            "KSh",
+            "hours",
+            "tomatoes",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "The biggest number that divides them all is 35. 175 ÷ 35 = 5.",
           "WHL-7.14/s4": "35 × 5 = 175, so nothing is left over. ✓"
@@ -6007,6 +6187,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "km",
+            "cm",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "175 = 5^2 × 7 and 245 = 5 × 7^2.",
           "WHL-7.14/s2": "175 = 5^2 × 7 and 245 = 5 × 7^2. Every number has 5 and 7.",
@@ -6068,6 +6257,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "kg",
+            "cm",
+            "tiles",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "Biggest tile side: 35 cm. 175 ÷ 35 = 5 and 245 ÷ 35 = 7 tiles.",
           "WHL-7.14/s4": "Biggest tile side 35 cm: (175 ÷ 35) × (245 ÷ 35) = 35 tiles. ✓"
@@ -6114,6 +6312,15 @@
           "105.00"
         ],
         "form": null,
+        "unit": {
+          "want": "baskets",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "baskets"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7.",
           "WHL-7.14/s2": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7. Every number has 3, 5 and 7.",
@@ -6177,6 +6384,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tomatoes",
+          "choices": [
+            "KSh",
+            "hours",
+            "tomatoes",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "The biggest number that divides them all is 105. 315 ÷ 105 = 3.",
           "WHL-7.14/s4": "105 × 3 = 315, so nothing is left over. ✓"
@@ -6337,6 +6553,15 @@
           "105.00"
         ],
         "form": null,
+        "unit": {
+          "want": "baskets",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "baskets"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7.",
           "WHL-7.14/s2": "210 = 2 × 3 × 5 × 7 and 315 = 3^2 × 5 × 7. Every number has 3, 5 and 7.",
@@ -6400,6 +6625,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tomatoes",
+          "choices": [
+            "KSh",
+            "hours",
+            "tomatoes",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "The biggest number that divides them all is 105. 210 ÷ 105 = 2.",
           "WHL-7.14/s4": "105 × 2 = 210, so nothing is left over. ✓"
@@ -6498,6 +6732,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "baskets",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "baskets"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "120 = 2^3 × 3 × 5 and 180 = 2^2 × 3^2 × 5.",
           "WHL-7.14/s2": "120 = 2^3 × 3 × 5 and 180 = 2^2 × 3^2 × 5. Every number has 2, 3 and 5.",
@@ -6561,6 +6804,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tomatoes",
+          "choices": [
+            "KSh",
+            "hours",
+            "tomatoes",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "The biggest number that divides them all is 60. 120 ÷ 60 = 2.",
           "WHL-7.14/s4": "60 × 2 = 120, so nothing is left over. ✓"
@@ -6956,6 +7208,15 @@
           "360.00"
         ],
         "form": null,
+        "unit": {
+          "want": "baskets",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "baskets"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5.",
           "WHL-7.14/s2": "720 = 2^4 × 3^2 × 5 and 1,080 = 2^3 × 3^3 × 5. Every number has 2, 3 and 5.",
@@ -7021,6 +7282,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tomatoes",
+          "choices": [
+            "KSh",
+            "hours",
+            "tomatoes",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "The biggest number that divides them all is 360. 720 ÷ 360 = 2.",
           "WHL-7.14/s4": "360 × 2 = 720, so nothing is left over. ✓"
@@ -7129,6 +7399,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "baskets",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "baskets"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2.",
           "WHL-7.14/s2": "108 = 2^2 × 3^3 and 144 = 2^4 × 3^2. Every number has 2 and 3.",
@@ -7192,6 +7471,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tomatoes",
+          "choices": [
+            "KSh",
+            "hours",
+            "tomatoes",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "The biggest number that divides them all is 36. 108 ÷ 36 = 3.",
           "WHL-7.14/s4": "36 × 3 = 108, so nothing is left over. ✓"
@@ -7577,6 +7865,15 @@
           "48.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "km",
+            "cm",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "96 = 2^5 × 3 and 144 = 2^4 × 3^2.",
           "WHL-7.14/s2": "96 = 2^5 × 3 and 144 = 2^4 × 3^2. Every number has 2 and 3.",
@@ -7638,6 +7935,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "kg",
+            "cm",
+            "tiles",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "Biggest tile side: 48 cm. 96 ÷ 48 = 2 and 144 ÷ 48 = 3 tiles.",
           "WHL-7.14/s4": "Biggest tile side 48 cm: (96 ÷ 48) × (144 ÷ 48) = 6 tiles. ✓"
@@ -7920,6 +8226,15 @@
           "75.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "km",
+            "cm",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2.",
           "WHL-7.14/s2": "150 = 2 × 3 × 5^2 and 225 = 3^2 × 5^2. Every number has 3 and 5.",
@@ -7981,6 +8296,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "kg",
+            "cm",
+            "tiles",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "Biggest tile side: 75 cm. 150 ÷ 75 = 2 and 225 ÷ 75 = 3 tiles.",
           "WHL-7.14/s4": "Biggest tile side 75 cm: (150 ÷ 75) × (225 ÷ 75) = 6 tiles. ✓"
@@ -8139,6 +8463,15 @@
           "66.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "km",
+            "cm",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "132 = 2^2 × 3 × 11 and 198 = 2 × 3^2 × 11.",
           "WHL-7.14/s2": "132 = 2^2 × 3 × 11 and 198 = 2 × 3^2 × 11. Every number has 2, 3 and 11.",
@@ -8200,6 +8533,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "kg",
+            "cm",
+            "tiles",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "Biggest tile side: 66 cm. 132 ÷ 66 = 2 and 198 ÷ 66 = 3 tiles.",
           "WHL-7.14/s4": "Biggest tile side 66 cm: (132 ÷ 66) × (198 ÷ 66) = 6 tiles. ✓"
@@ -8254,6 +8596,15 @@
           "105.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "km",
+            "cm",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7.",
           "WHL-7.14/s2": "315 = 3^2 × 5 × 7 and 105 = 3 × 5 × 7. Every number has 3, 5 and 7.",
@@ -8315,6 +8666,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "kg",
+            "cm",
+            "tiles",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "Biggest tile side: 105 cm. 315 ÷ 105 = 3 and 105 ÷ 105 = 1 tiles.",
           "WHL-7.14/s4": "Biggest tile side 105 cm: (315 ÷ 105) × (105 ÷ 105) = 3 tiles. ✓"
@@ -8413,6 +8773,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "km",
+            "cm",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3.",
           "WHL-7.14/s2": "72 = 2^3 × 3^2 and 108 = 2^2 × 3^3. Every number has 2 and 3.",
@@ -8474,6 +8843,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "kg",
+            "cm",
+            "tiles",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "Biggest tile side: 36 cm. 72 ÷ 36 = 2 and 108 ÷ 36 = 3 tiles.",
           "WHL-7.14/s4": "Biggest tile side 36 cm: (72 ÷ 36) × (108 ÷ 36) = 6 tiles. ✓"
@@ -8642,6 +9020,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cm",
+          "choices": [
+            "km",
+            "cm",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "WHL-7.14/s1": "90 = 2 × 3^2 × 5 and 126 = 2 × 3^2 × 7.",
           "WHL-7.14/s2": "90 = 2 × 3^2 × 5 and 126 = 2 × 3^2 × 7. Every number has 2 and 3.",
@@ -8892,6 +9279,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "kg",
+            "cm",
+            "tiles",
+            "KSh"
+          ]
+        },
         "whys": {
           "WHL-7.14/s3": "Biggest tile side: 18 cm. 90 ÷ 18 = 5 and 126 ÷ 18 = 7 tiles.",
           "WHL-7.14/s4": "Biggest tile side 18 cm: (90 ÷ 18) × (126 ÷ 18) = 35 tiles. ✓"

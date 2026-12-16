@@ -29,9 +29,9 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.3 · Hard prere
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. Which is bigger, 3 : 4 or 4 : 5? (s2, s3) → 15/20 and 16/20 → **4 : 5**.
-2. Are 2 : 3 and 6 : 9 the same ratio? (s3) → 2/3 = 6/9 → **yes, equal**.
-3. Write 1 : 2, 2 : 5 and 3 : 4 in order, smallest first. (s4) → LCM 20: 10/20, 8/20, 15/20 → **2 : 5, 1 : 2, 3 : 4**.
+1. Which is bigger, 3 : 4 or 4 : 5? (s2, s3) → 15/20 and 16/20 → 4 : 5 → **4 and 5**.
+2. Are 2 : 3 and 6 : 9 the same ratio? Multiply both parts of 2 : 3 by what? (s3) → 6 ÷ 2 = 3 → **3**.
+3. Write 1 : 2, 2 : 5 and 3 : 4 in order, smallest first. (s4) → LCM 20: 10/20, 8/20, 15/20 → 2 : 5, 1 : 2, 3 : 4 → **2, 5, 1, 2, 3, 4**.
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
@@ -47,10 +47,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 3 : 4, 5 : 6, 4 : 7) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| RATIO-8.03/m1 | 3:4, 4:7, 5:6 | ordered by the first number only | s2 | FRAC-7.01 | "Bigger numbers do not mean a bigger ratio. Put all three over 84 and compare." |
-| RATIO-8.03/m2 | 3:4, 5:6, 4:7 | ordered by the second number only | s2 | FRAC-7.01 | "4 : 7 has the biggest second number, but 4/7 is smaller than 3/4. Same bottom first." |
-| RATIO-8.03/m3 | 5:6, 3:4, 4:7 | found the right order but listed biggest first | s4 | RATIO-8.03 | "The question says smallest first. Read it again." |
-| RATIO-8.03/m4 | 4:7, 5:6, 3:4 | wrote 3 : 4 as 4/3 but the others the right way up | s1 | ROOT-fractions-write-one-number-as-a-fraction-of-another | "3 : 4 is 3/4, not 4/3. Write every ratio as first over second." |
+| RATIO-8.03/m1 | 3, 4, 4, 7, 5, 6 | ordered by the first number only | s2 | FRAC-7.01 | "Bigger numbers do not mean a bigger ratio. Put all three over 84 and compare." |
+| RATIO-8.03/m2 | 3, 4, 5, 6, 4, 7 | ordered by the second number only | s2 | FRAC-7.01 | "4 : 7 has the biggest second number, but 4/7 is smaller than 3/4. Same bottom first." |
+| RATIO-8.03/m3 | 5, 6, 3, 4, 4, 7 | found the right order but listed biggest first | s4 | RATIO-8.03 | "The question says smallest first. Read it again." |
+| RATIO-8.03/m4 | 4, 7, 5, 6, 3, 4 | wrote 3 : 4 as 4/3 but the others the right way up | s1 | ROOT-fractions-write-one-number-as-a-fraction-of-another | "3 : 4 is 3/4, not 4/3. Write every ratio as first over second." |
 
 ## Wording variations
 "Which is bigger?", "Which ratio is greater?", "Arrange in ascending order", "Arrange in order, starting with the smallest", "Which mix is stronger / thicker / richer?", "Are these ratios equal?", "Which has more ... for its ...?".

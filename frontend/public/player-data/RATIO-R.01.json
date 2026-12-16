@@ -169,6 +169,15 @@
           "43.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "%",
+            "KSh",
+            "learners",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 172 ÷ 4 = 43.",
@@ -219,6 +228,15 @@
           "55.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "%",
+            "KSh",
+            "learners",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 110 ÷ 2 = 55.",
@@ -269,6 +287,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "%",
+            "KSh",
+            "learners",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 140 ÷ 4 = 35.",
@@ -319,6 +346,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 32 ÷ 2 = 16.",
@@ -361,6 +397,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 180 ÷ 10 = 18.",
@@ -411,6 +456,15 @@
           "29.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 145 ÷ 5 = 29.",
@@ -461,6 +515,15 @@
           "29.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 290 ÷ 10 = 29.",
@@ -511,6 +574,15 @@
           "52.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "%",
+            "KSh",
+            "learners",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 104 ÷ 2 = 52.",
@@ -561,6 +633,15 @@
           "53.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 106 ÷ 2 = 53.",
@@ -613,6 +694,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 20 ÷ 5 = 4.",
@@ -663,6 +753,15 @@
           "58.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "%",
+            "KSh",
+            "learners",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 116 ÷ 2 = 58.",
@@ -713,6 +812,15 @@
           "117.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 468 ÷ 4 = 117.",
@@ -763,6 +871,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 12 ÷ 2 = 6.",
@@ -805,6 +922,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 72 ÷ 2 = 36.",
@@ -857,6 +983,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 90 ÷ 10 = 9.",
@@ -907,6 +1042,15 @@
           "49.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "%",
+            "KSh",
+            "learners",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 98 ÷ 2 = 49.",
@@ -957,6 +1101,15 @@
           "118.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 472 ÷ 4 = 118.",
@@ -1007,6 +1160,15 @@
           "82.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 164 ÷ 2 = 82.",
@@ -1057,6 +1219,15 @@
           "34.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 340 ÷ 10 = 34.",
@@ -1107,6 +1278,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 16 ÷ 2 = 8.",
@@ -1149,6 +1329,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 44 ÷ 2 = 22.",
@@ -1201,6 +1390,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 210 ÷ 10 = 21.",
@@ -1251,6 +1449,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 60 ÷ 2 = 30.",
@@ -1301,6 +1508,15 @@
           "117.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 234 ÷ 2 = 117.",
@@ -1351,6 +1567,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 200 ÷ 10 = 20.",
@@ -1401,6 +1626,15 @@
           "37.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 185 ÷ 5 = 37.",
@@ -1453,6 +1687,15 @@
           "78.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 312 ÷ 4 = 78.",
@@ -1503,6 +1746,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 240 ÷ 10 = 24.",
@@ -1553,6 +1805,15 @@
           "81.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 162 ÷ 2 = 81.",
@@ -1603,6 +1864,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 300 ÷ 10 = 30.",
@@ -1655,6 +1925,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 120 ÷ 10 = 12.",
@@ -1705,6 +1984,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 100 ÷ 10 = 10.",
@@ -1755,6 +2043,15 @@
           "85.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 340 ÷ 4 = 85.",
@@ -1805,6 +2102,15 @@
           "54.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "%",
+            "KSh",
+            "learners",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 108 ÷ 2 = 54.",
@@ -1855,6 +2161,15 @@
           "100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 1000 ÷ 10 = 100.",
@@ -1906,6 +2221,15 @@
           "57.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "%",
+            "KSh",
+            "learners",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 228 ÷ 4 = 57.",
@@ -1956,6 +2280,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 50 ÷ 2 = 25.",
@@ -2006,6 +2339,15 @@
           "58.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 116 ÷ 2 = 58.",
@@ -2056,6 +2398,15 @@
           "56.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 280 ÷ 5 = 56.",
@@ -2108,6 +2459,15 @@
           "46.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "%",
+            "KSh",
+            "learners",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 184 ÷ 4 = 46.",
@@ -2158,6 +2518,15 @@
           "26.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 260 ÷ 10 = 26.",
@@ -2208,6 +2577,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 160 ÷ 4 = 40.",
@@ -2258,6 +2636,15 @@
           "45.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "%",
+            "KSh",
+            "learners",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 180 ÷ 4 = 45.",
@@ -2308,6 +2695,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 30 ÷ 5 = 6.",
@@ -2358,6 +2754,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "%",
+            "KSh",
+            "learners",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 54 ÷ 2 = 27.",
@@ -2408,6 +2813,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 54 ÷ 2 = 27.",
@@ -2460,6 +2874,15 @@
           "13.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 130 ÷ 10 = 13.",
@@ -2510,6 +2933,15 @@
           "57.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "%",
+            "KSh",
+            "learners",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 114 ÷ 2 = 57.",
@@ -2560,6 +2992,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 90 ÷ 5 = 18.",
@@ -2610,6 +3051,15 @@
           "37.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 370 ÷ 10 = 37.",
@@ -2660,6 +3110,15 @@
           "118.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 236 ÷ 2 = 118.",
@@ -2710,6 +3169,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 50 ÷ 2 = 25.",
@@ -2760,6 +3228,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 42 ÷ 2 = 21.",
@@ -2802,6 +3279,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 110 ÷ 10 = 11.",
@@ -2852,6 +3338,15 @@
           "43.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 86 ÷ 2 = 43.",
@@ -2904,6 +3399,15 @@
           "38.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 190 ÷ 5 = 38.",
@@ -2956,6 +3460,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "%",
+            "KSh",
+            "learners",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 44 ÷ 2 = 22.",
@@ -3006,6 +3519,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 210 ÷ 10 = 21.",
@@ -3058,6 +3580,15 @@
           "28.00"
         ],
         "form": null,
+        "unit": {
+          "want": "mangoes",
+          "choices": [
+            "kg",
+            "%",
+            "mangoes",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 280 ÷ 10 = 28.",
@@ -3108,6 +3639,15 @@
           "69.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 276 ÷ 4 = 69.",
@@ -3160,6 +3700,15 @@
           "126.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "%",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 45% as a fraction out of 100 and simplified it: 45/100 = 9/20.",
           "RATIO-R.01/s2": "45% = 9/20, so divide by the bottom number: 280 ÷ 20 = 14.",
@@ -3214,6 +3763,15 @@
           "130.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 325 ÷ 5 = 65.",
@@ -3274,6 +3832,15 @@
           "140.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 350 ÷ 5 = 70.",
@@ -3325,6 +3892,15 @@
           "123.00"
         ],
         "form": null,
+        "unit": {
+          "want": "MB",
+          "choices": [
+            "kg",
+            "KSh",
+            "%",
+            "MB"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 15% as a fraction out of 100 and simplified it: 15/100 = 3/20.",
           "RATIO-R.01/s2": "15% = 3/20, so divide by the bottom number: 820 ÷ 20 = 41.",
@@ -3379,6 +3955,15 @@
           "106.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 265 ÷ 5 = 53.",
@@ -3439,6 +4024,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 100 ÷ 5 = 20.",
@@ -3494,6 +4088,15 @@
           "153.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 510 ÷ 10 = 51.",
@@ -3554,6 +4157,15 @@
           "180.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 600 ÷ 10 = 60.",
@@ -3605,6 +4217,15 @@
           "77.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "%",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 35% as a fraction out of 100 and simplified it: 35/100 = 7/20.",
           "RATIO-R.01/s2": "35% = 7/20, so divide by the bottom number: 220 ÷ 20 = 11.",
@@ -3659,6 +4280,15 @@
           "80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 400 ÷ 5 = 80.",
@@ -3719,6 +4349,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 200 ÷ 5 = 40.",
@@ -3770,6 +4409,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "marks",
+          "choices": [
+            "kg",
+            "%",
+            "marks",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 80% as a fraction out of 100 and simplified it: 80/100 = 4/5.",
           "RATIO-R.01/s2": "80% = 4/5, so divide by the bottom number: 15 ÷ 5 = 3.",
@@ -3816,6 +4464,15 @@
           "66.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 330 ÷ 5 = 66.",
@@ -3876,6 +4533,15 @@
           "51.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 255 ÷ 5 = 51.",
@@ -3927,6 +4593,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 180 ÷ 5 = 36.",
@@ -3977,6 +4652,15 @@
           "84.00"
         ],
         "form": null,
+        "unit": {
+          "want": "MB",
+          "choices": [
+            "kg",
+            "KSh",
+            "%",
+            "MB"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 35% as a fraction out of 100 and simplified it: 35/100 = 7/20.",
           "RATIO-R.01/s2": "35% = 7/20, so divide by the bottom number: 240 ÷ 20 = 12.",
@@ -4027,6 +4711,15 @@
           "48.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "%",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 160 ÷ 10 = 16.",
@@ -4077,6 +4770,15 @@
           "42.00"
         ],
         "form": null,
+        "unit": {
+          "want": "marks",
+          "choices": [
+            "kg",
+            "%",
+            "marks",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 75% as a fraction out of 100 and simplified it: 75/100 = 3/4.",
           "RATIO-R.01/s2": "75% = 3/4, so divide by the bottom number: 56 ÷ 4 = 14.",
@@ -4131,6 +4833,15 @@
           "86.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 215 ÷ 5 = 43.",
@@ -4191,6 +4902,15 @@
           "112.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 280 ÷ 5 = 56.",
@@ -4246,6 +4966,15 @@
           "99.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 330 ÷ 10 = 33.",
@@ -4306,6 +5035,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 80 ÷ 10 = 8.",
@@ -4361,6 +5099,15 @@
           "96.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 320 ÷ 10 = 32.",
@@ -4421,6 +5168,15 @@
           "117.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 390 ÷ 10 = 39.",
@@ -4472,6 +5228,15 @@
           "45.00"
         ],
         "form": null,
+        "unit": {
+          "want": "marks",
+          "choices": [
+            "kg",
+            "%",
+            "marks",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 90% as a fraction out of 100 and simplified it: 90/100 = 9/10.",
           "RATIO-R.01/s2": "90% = 9/10, so divide by the bottom number: 50 ÷ 10 = 5.",
@@ -4522,6 +5287,15 @@
           "117.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "%",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 45% as a fraction out of 100 and simplified it: 45/100 = 9/20.",
           "RATIO-R.01/s2": "45% = 9/20, so divide by the bottom number: 260 ÷ 20 = 13.",
@@ -4572,6 +5346,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "marks",
+          "choices": [
+            "kg",
+            "%",
+            "marks",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 90% as a fraction out of 100 and simplified it: 90/100 = 9/10.",
           "RATIO-R.01/s2": "90% = 9/10, so divide by the bottom number: 30 ÷ 10 = 3.",
@@ -4626,6 +5409,15 @@
           "118.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 295 ÷ 5 = 59.",
@@ -4686,6 +5478,15 @@
           "276.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 690 ÷ 5 = 138.",
@@ -4737,6 +5538,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "%",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 30 ÷ 10 = 3.",
@@ -4787,6 +5597,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "marks",
+          "choices": [
+            "kg",
+            "%",
+            "marks",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 70% as a fraction out of 100 and simplified it: 70/100 = 7/10.",
           "RATIO-R.01/s2": "70% = 7/10, so divide by the bottom number: 30 ÷ 10 = 3.",
@@ -4841,6 +5660,15 @@
           "93.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 310 ÷ 10 = 31.",
@@ -4901,6 +5729,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 100 ÷ 10 = 10.",
@@ -4952,6 +5789,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "marks",
+          "choices": [
+            "kg",
+            "%",
+            "marks",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 75% as a fraction out of 100 and simplified it: 75/100 = 3/4.",
           "RATIO-R.01/s2": "75% = 3/4, so divide by the bottom number: 20 ÷ 4 = 5.",
@@ -5002,6 +5848,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "MB",
+          "choices": [
+            "kg",
+            "KSh",
+            "%",
+            "MB"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 45% as a fraction out of 100 and simplified it: 45/100 = 9/20.",
           "RATIO-R.01/s2": "45% = 9/20, so divide by the bottom number: 200 ÷ 20 = 10.",
@@ -5052,6 +5907,15 @@
           "39.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "%",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 130 ÷ 10 = 13.",
@@ -5102,6 +5966,15 @@
           "84.00"
         ],
         "form": null,
+        "unit": {
+          "want": "marks",
+          "choices": [
+            "kg",
+            "%",
+            "marks",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 70% as a fraction out of 100 and simplified it: 70/100 = 7/10.",
           "RATIO-R.01/s2": "70% = 7/10, so divide by the bottom number: 120 ÷ 10 = 12.",
@@ -5152,6 +6025,15 @@
           "135.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 450 ÷ 10 = 45.",
@@ -5206,6 +6088,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 120 ÷ 5 = 24.",
@@ -5266,6 +6157,15 @@
           "66.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 330 ÷ 5 = 66.",
@@ -5317,6 +6217,15 @@
           "108.00"
         ],
         "form": null,
+        "unit": {
+          "want": "MB",
+          "choices": [
+            "kg",
+            "KSh",
+            "%",
+            "MB"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 45% as a fraction out of 100 and simplified it: 45/100 = 9/20.",
           "RATIO-R.01/s2": "45% = 9/20, so divide by the bottom number: 240 ÷ 20 = 12.",
@@ -5367,6 +6276,15 @@
           "135.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "%",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 45% as a fraction out of 100 and simplified it: 45/100 = 9/20.",
           "RATIO-R.01/s2": "45% = 9/20, so divide by the bottom number: 300 ÷ 20 = 15.",
@@ -5417,6 +6335,15 @@
           "51.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 255 ÷ 5 = 51.",
@@ -5471,6 +6398,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 50 ÷ 5 = 10.",
@@ -5531,6 +6467,15 @@
           "136.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 340 ÷ 5 = 68.",
@@ -5582,6 +6527,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "marks",
+          "choices": [
+            "kg",
+            "%",
+            "marks",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 70% as a fraction out of 100 and simplified it: 70/100 = 7/10.",
           "RATIO-R.01/s2": "70% = 7/10, so divide by the bottom number: 50 ÷ 10 = 5.",
@@ -5632,6 +6586,15 @@
           "56.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "%",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 35% as a fraction out of 100 and simplified it: 35/100 = 7/20.",
           "RATIO-R.01/s2": "35% = 7/20, so divide by the bottom number: 160 ÷ 20 = 8.",
@@ -5682,6 +6645,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "%",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 40 ÷ 10 = 4.",
@@ -5732,6 +6704,15 @@
           "169.00"
         ],
         "form": null,
+        "unit": {
+          "want": "MB",
+          "choices": [
+            "kg",
+            "KSh",
+            "%",
+            "MB"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 65% as a fraction out of 100 and simplified it: 65/100 = 13/20.",
           "RATIO-R.01/s2": "65% = 13/20, so divide by the bottom number: 260 ÷ 20 = 13.",
@@ -5782,6 +6763,15 @@
           "105.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 350 ÷ 10 = 35.",
@@ -5836,6 +6826,15 @@
           "58.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 145 ÷ 5 = 29.",
@@ -5896,6 +6895,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 50 ÷ 5 = 10.",
@@ -5951,6 +6959,15 @@
           "74.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 370 ÷ 5 = 74.",
@@ -6011,6 +7028,15 @@
           "62.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 310 ÷ 5 = 62.",
@@ -6066,6 +7092,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 80 ÷ 5 = 16.",
@@ -6126,6 +7161,15 @@
           "51.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 255 ÷ 5 = 51.",
@@ -6177,6 +7221,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "%",
+            "bags",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 45% as a fraction out of 100 and simplified it: 45/100 = 9/20.",
           "RATIO-R.01/s2": "45% = 9/20, so divide by the bottom number: 200 ÷ 20 = 10.",
@@ -6227,6 +7280,15 @@
           "369.00"
         ],
         "form": null,
+        "unit": {
+          "want": "MB",
+          "choices": [
+            "kg",
+            "KSh",
+            "%",
+            "MB"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 45% as a fraction out of 100 and simplified it: 45/100 = 9/20.",
           "RATIO-R.01/s2": "45% = 9/20, so divide by the bottom number: 820 ÷ 20 = 41.",
@@ -6277,6 +7339,15 @@
           "99.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 60% as a fraction out of 100 and simplified it: 60/100 = 3/5.",
           "RATIO-R.01/s2": "60% = 3/5, so divide by the bottom number: 165 ÷ 5 = 33.",
@@ -6331,6 +7402,15 @@
           "47.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 235 ÷ 5 = 47.",
@@ -6387,6 +7467,15 @@
           "76.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 380 ÷ 5 = 76.",
@@ -6447,6 +7536,15 @@
           "304.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "You found the 20% share first: 380 ÷ 5 × 1 = 76.",
@@ -6512,6 +7610,15 @@
           "328.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "You found the 20% share first: 410 ÷ 5 × 1 = 82.",
@@ -6570,6 +7677,15 @@
           "280.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "KSh",
+            "kg",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 70% as a fraction out of 100 and simplified it: 70/100 = 7/10.",
           "RATIO-R.01/s2": "70% = 7/10, so divide by the bottom number: 400 ÷ 10 = 40.",
@@ -6630,6 +7746,15 @@
           "120.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "%",
+            "kg",
+            "KSh",
+            "tins"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 70% as a fraction out of 100 and simplified it: 70/100 = 7/10.",
           "RATIO-R.01/s2": "You found the 70% share first: 400 ÷ 10 × 7 = 280.",
@@ -6695,6 +7820,15 @@
           "33.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "%",
+            "weeks",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 70% as a fraction out of 100 and simplified it: 70/100 = 7/10.",
           "RATIO-R.01/s2": "You found the 70% share first: 110 ÷ 10 × 7 = 77.",
@@ -6753,6 +7887,15 @@
           "28.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "KSh",
+            "kg",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 112 ÷ 4 = 28.",
@@ -6813,6 +7956,15 @@
           "84.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "%",
+            "kg",
+            "KSh",
+            "tins"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "You found the 25% share first: 112 ÷ 4 × 1 = 28.",
@@ -6878,6 +8030,15 @@
           "195.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "%",
+            "weeks",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "You found the 25% share first: 260 ÷ 4 × 1 = 65.",
@@ -6936,6 +8097,15 @@
           "225.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "%",
+            "learners"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 45% as a fraction out of 100 and simplified it: 45/100 = 9/20.",
           "RATIO-R.01/s2": "45% = 9/20, so divide by the bottom number: 500 ÷ 20 = 25.",
@@ -6998,6 +8168,15 @@
           "45.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 225 ÷ 5 = 45.",
@@ -7067,6 +8246,15 @@
           "513.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "years",
+            "learners",
+            "kg",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 45% as a fraction out of 100 and simplified it: 45/100 = 9/20.",
           "RATIO-R.01/s2": "45% = 9/20, so divide by the bottom number: 1140 ÷ 20 = 57.",
@@ -7129,6 +8317,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "KSh",
+            "kg",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 100 ÷ 10 = 10.",
@@ -7189,6 +8386,15 @@
           "70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "%",
+            "kg",
+            "KSh",
+            "tins"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "You found the 30% share first: 100 ÷ 10 × 3 = 30.",
@@ -7254,6 +8460,15 @@
           "189.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "%",
+            "weeks",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "You found the 30% share first: 270 ÷ 10 × 3 = 81.",
@@ -7312,6 +8527,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "%",
+            "learners"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 75% as a fraction out of 100 and simplified it: 75/100 = 3/4.",
           "RATIO-R.01/s2": "75% = 3/4, so divide by the bottom number: 120 ÷ 4 = 30.",
@@ -7374,6 +8598,15 @@
           "45.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 90 ÷ 2 = 45.",
@@ -7443,6 +8676,15 @@
           "75.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "years",
+            "learners",
+            "kg",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 75% as a fraction out of 100 and simplified it: 75/100 = 3/4.",
           "RATIO-R.01/s2": "75% = 3/4, so divide by the bottom number: 100 ÷ 4 = 25.",
@@ -7504,6 +8746,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 225 ÷ 5 = 45.",
@@ -7564,6 +8815,15 @@
           "135.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "You found the 40% share first: 225 ÷ 5 × 2 = 90.",
@@ -7629,6 +8889,15 @@
           "378.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "You found the 40% share first: 630 ÷ 5 × 2 = 252.",
@@ -7687,6 +8956,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "KSh",
+            "kg",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 110 ÷ 10 = 11.",
@@ -7747,6 +9025,15 @@
           "99.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "%",
+            "kg",
+            "KSh",
+            "tins"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "You found the 10% share first: 110 ÷ 10 × 1 = 11.",
@@ -7812,6 +9099,15 @@
           "153.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "%",
+            "weeks",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "You found the 10% share first: 170 ÷ 10 × 1 = 17.",
@@ -7870,6 +9166,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "KSh",
+            "kg",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 80 ÷ 10 = 8.",
@@ -7930,6 +9235,15 @@
           "56.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "%",
+            "kg",
+            "KSh",
+            "tins"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "You found the 30% share first: 80 ÷ 10 × 3 = 24.",
@@ -7995,6 +9309,15 @@
           "273.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "%",
+            "weeks",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "You found the 30% share first: 390 ÷ 10 × 3 = 117.",
@@ -8053,6 +9376,15 @@
           "45.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "KSh",
+            "kg",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 60% as a fraction out of 100 and simplified it: 60/100 = 3/5.",
           "RATIO-R.01/s2": "60% = 3/5, so divide by the bottom number: 75 ÷ 5 = 15.",
@@ -8113,6 +9445,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "%",
+            "kg",
+            "KSh",
+            "tins"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 60% as a fraction out of 100 and simplified it: 60/100 = 3/5.",
           "RATIO-R.01/s2": "You found the 60% share first: 75 ÷ 5 × 3 = 45.",
@@ -8178,6 +9519,15 @@
           "48.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "%",
+            "weeks",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 60% as a fraction out of 100 and simplified it: 60/100 = 3/5.",
           "RATIO-R.01/s2": "You found the 60% share first: 120 ÷ 5 × 3 = 72.",
@@ -8236,6 +9586,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 200 ÷ 10 = 20.",
@@ -8296,6 +9655,15 @@
           "180.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "You found the 10% share first: 200 ÷ 10 × 1 = 20.",
@@ -8361,6 +9729,15 @@
           "315.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "You found the 10% share first: 350 ÷ 10 × 1 = 35.",
@@ -8419,6 +9796,15 @@
           "108.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 360 ÷ 10 = 36.",
@@ -8479,6 +9865,15 @@
           "252.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "You found the 30% share first: 360 ÷ 10 × 3 = 108.",
@@ -8544,6 +9939,15 @@
           "413.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "You found the 30% share first: 590 ÷ 10 × 3 = 177.",
@@ -8602,6 +10006,15 @@
           "150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "%",
+            "learners"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 500 ÷ 10 = 50.",
@@ -8664,6 +10077,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
           "RATIO-R.01/s2": "10% = 1/10, so divide by the bottom number: 150 ÷ 10 = 15.",
@@ -8733,6 +10155,15 @@
           "114.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "years",
+            "learners",
+            "kg",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
           "RATIO-R.01/s2": "30% = 3/10, so divide by the bottom number: 380 ÷ 10 = 38.",
@@ -8794,6 +10225,15 @@
           "180.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "%",
+            "learners"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 45% as a fraction out of 100 and simplified it: 45/100 = 9/20.",
           "RATIO-R.01/s2": "45% = 9/20, so divide by the bottom number: 400 ÷ 20 = 20.",
@@ -8856,6 +10296,15 @@
           "45.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
           "RATIO-R.01/s2": "25% = 1/4, so divide by the bottom number: 180 ÷ 4 = 45.",
@@ -8925,6 +10374,15 @@
           "387.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "years",
+            "learners",
+            "kg",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 45% as a fraction out of 100 and simplified it: 45/100 = 9/20.",
           "RATIO-R.01/s2": "45% = 9/20, so divide by the bottom number: 860 ÷ 20 = 43.",
@@ -8986,6 +10444,15 @@
           "84.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "%",
+            "learners"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 75% as a fraction out of 100 and simplified it: 75/100 = 3/4.",
           "RATIO-R.01/s2": "75% = 3/4, so divide by the bottom number: 112 ÷ 4 = 28.",
@@ -9048,6 +10515,15 @@
           "42.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "kg",
+            "KSh",
+            "learners",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 84 ÷ 2 = 42.",
@@ -9117,6 +10593,15 @@
           "162.00"
         ],
         "form": null,
+        "unit": {
+          "want": "learners",
+          "choices": [
+            "years",
+            "learners",
+            "kg",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 75% as a fraction out of 100 and simplified it: 75/100 = 3/4.",
           "RATIO-R.01/s2": "75% = 3/4, so divide by the bottom number: 216 ÷ 4 = 54.",
@@ -9178,6 +10663,15 @@
           "44.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 110 ÷ 5 = 22.",
@@ -9238,6 +10732,15 @@
           "66.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "You found the 40% share first: 110 ÷ 5 × 2 = 44.",
@@ -9303,6 +10806,15 @@
           "108.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "You found the 40% share first: 180 ÷ 5 × 2 = 72.",
@@ -9361,6 +10873,15 @@
           "34.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 68 ÷ 2 = 34.",
@@ -9421,6 +10942,15 @@
           "34.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "You found the 50% share first: 68 ÷ 2 × 1 = 34.",
@@ -9486,6 +11016,15 @@
           "23.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "You found the 50% share first: 46 ÷ 2 × 1 = 23.",
@@ -9536,6 +11075,15 @@
           "75.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 375 ÷ 5 = 75.",
@@ -9596,6 +11144,15 @@
           "300.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "You found the 20% share first: 375 ÷ 5 × 1 = 75.",
@@ -9661,6 +11218,15 @@
           "344.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "You found the 20% share first: 430 ÷ 5 × 1 = 86.",
@@ -9719,6 +11285,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "KSh",
+            "kg",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "50% = 1/2, so divide by the bottom number: 42 ÷ 2 = 21.",
@@ -9771,6 +11346,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "%",
+            "kg",
+            "KSh",
+            "tins"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "You found the 50% share first: 42 ÷ 2 × 1 = 21.",
@@ -9828,6 +11412,15 @@
           "68.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "%",
+            "weeks",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
           "RATIO-R.01/s2": "You found the 50% share first: 136 ÷ 2 × 1 = 68.",
@@ -9886,6 +11479,15 @@
           "38.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "KSh",
+            "kg",
+            "%"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "40% = 2/5, so divide by the bottom number: 95 ÷ 5 = 19.",
@@ -9946,6 +11548,15 @@
           "57.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "%",
+            "kg",
+            "KSh",
+            "tins"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "You found the 40% share first: 95 ÷ 5 × 2 = 38.",
@@ -10011,6 +11622,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tins",
+          "choices": [
+            "tins",
+            "%",
+            "weeks",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
           "RATIO-R.01/s2": "You found the 40% share first: 20 ÷ 5 × 2 = 8.",
@@ -10080,6 +11700,15 @@
           "44.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
           "RATIO-R.01/s2": "20% = 1/5, so divide by the bottom number: 220 ÷ 5 = 44.",

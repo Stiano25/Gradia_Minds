@@ -33,7 +33,7 @@
     }
   ],
   "iDo": {
-    "heading": "Example A: \"Mary and Peter share KSh 500 in the ratio 2 : 3. How much does each get?\"",
+    "heading": "Example A: \"Mary and Peter share KES 500 in the ratio 2 : 3. How much does each get?\"",
     "lines": [
       {
         "kind": "say",
@@ -463,7 +463,7 @@
       "instruction": "Share the amount. Type your answers with a comma between them."
     },
     {
-      "prompt": "Share KSh 1,200 in the ratio 1 : 2 : 5",
+      "prompt": "Share KES 1,200 in the ratio 1 : 2 : 5",
       "stepId": "RATIO-8.05/s3",
       "answer": "150, 300 and 750",
       "accepted": [
@@ -496,7 +496,7 @@
       "instruction": "Share the amount. Type your answers with a comma between them."
     },
     {
-      "prompt": "Grace and David share a profit of KSh 4,500 in the ratio 5 : 4. How much more does Grace get?",
+      "prompt": "Grace and David share a profit of KES 4,500 in the ratio 5 : 4. How much more does Grace get?",
       "stepId": "RATIO-8.05/s4",
       "answer": "500",
       "accepted": [
@@ -505,6 +505,15 @@
         "+500",
         "500.00"
       ],
+      "unit": {
+        "want": "KSh",
+        "choices": [
+          "KSh",
+          "kg",
+          "litres",
+          "hours"
+        ]
+      },
       "instruction": "Share the amount. Type your answer, and read what is asked again."
     }
   ],
@@ -6207,6 +6216,15 @@
           "340.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 7 + 5 = 12 parts.",
           "RATIO-8.05/s2": "7 + 5 = 12 parts, so one part is 2040 ÷ 12 = 170."
@@ -6257,6 +6275,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 2 = 7 parts.",
           "RATIO-8.05/s2": "5 + 2 = 7 parts, so one part is 56 ÷ 7 = 8."
@@ -6377,6 +6404,15 @@
           "28.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 2 = 5 parts.",
           "RATIO-8.05/s2": "3 + 2 = 5 parts, so one part is 70 ÷ 5 = 14."
@@ -6426,6 +6462,15 @@
           "42.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 4 + 3 = 7 parts.",
           "RATIO-8.05/s2": "4 + 3 = 7 parts, so one part is 98 ÷ 7 = 14."
@@ -6475,6 +6520,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 5 = 8 parts.",
           "RATIO-8.05/s2": "3 + 5 = 8 parts, so one part is 96 ÷ 8 = 12."
@@ -6737,6 +6791,15 @@
           "1560.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 7 + 3 = 10 parts.",
           "RATIO-8.05/s2": "7 + 3 = 10 parts, so one part is 3900 ÷ 10 = 390."
@@ -6787,6 +6850,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 6 + 1 = 7 parts.",
           "RATIO-8.05/s2": "6 + 1 = 7 parts, so one part is 70 ÷ 7 = 10."
@@ -6836,6 +6908,15 @@
           "2280.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 7 = 8 parts.",
           "RATIO-8.05/s2": "1 + 7 = 8 parts, so one part is 3040 ÷ 8 = 380."
@@ -7099,6 +7180,15 @@
           "860.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 4 = 7 parts.",
           "RATIO-8.05/s2": "3 + 4 = 7 parts, so one part is 1505 ÷ 7 = 215."
@@ -7220,6 +7310,15 @@
           "1150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 7 + 2 = 9 parts.",
           "RATIO-8.05/s2": "7 + 2 = 9 parts, so one part is 2070 ÷ 9 = 230."
@@ -7341,6 +7440,15 @@
           "1400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 3 = 8 parts.",
           "RATIO-8.05/s2": "5 + 3 = 8 parts, so one part is 2240 ÷ 8 = 280."
@@ -7391,6 +7499,15 @@
           "280.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 1 = 4 parts.",
           "RATIO-8.05/s2": "3 + 1 = 4 parts, so one part is 560 ÷ 4 = 140."
@@ -7511,6 +7628,15 @@
           "550.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 1 = 6 parts.",
           "RATIO-8.05/s2": "5 + 1 = 6 parts, so one part is 660 ÷ 6 = 110."
@@ -7631,6 +7757,15 @@
           "1450.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 6 + 1 = 7 parts.",
           "RATIO-8.05/s2": "6 + 1 = 7 parts, so one part is 2030 ÷ 7 = 290."
@@ -7681,6 +7816,15 @@
           "675.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 2 + 5 = 7 parts.",
           "RATIO-8.05/s2": "2 + 5 = 7 parts, so one part is 945 ÷ 7 = 135."
@@ -7730,6 +7874,15 @@
           "780.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 2 + 5 = 7 parts.",
           "RATIO-8.05/s2": "2 + 5 = 7 parts, so one part is 1820 ÷ 7 = 260."
@@ -7851,6 +8004,15 @@
           "110.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 6 + 5 = 11 parts.",
           "RATIO-8.05/s2": "6 + 5 = 11 parts, so one part is 242 ÷ 11 = 22."
@@ -7971,6 +8133,15 @@
           "1500.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 7 = 8 parts.",
           "RATIO-8.05/s2": "1 + 7 = 8 parts, so one part is 2000 ÷ 8 = 250."
@@ -8021,6 +8192,15 @@
           "1150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 6 = 7 parts.",
           "RATIO-8.05/s2": "1 + 6 = 7 parts, so one part is 1610 ÷ 7 = 230."
@@ -8071,6 +8251,15 @@
           "2040.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 7 + 1 = 8 parts.",
           "RATIO-8.05/s2": "7 + 1 = 8 parts, so one part is 2720 ÷ 8 = 340."
@@ -8263,6 +8452,15 @@
           "880.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 1 = 6 parts.",
           "RATIO-8.05/s2": "5 + 1 = 6 parts, so one part is 1320 ÷ 6 = 220."
@@ -8526,6 +8724,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 4 + 5 = 9 parts.",
           "RATIO-8.05/s2": "4 + 5 = 9 parts, so one part is 108 ÷ 9 = 12."
@@ -8788,6 +8995,15 @@
           "1600.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 7 = 10 parts.",
           "RATIO-8.05/s2": "3 + 7 = 10 parts, so one part is 4000 ÷ 10 = 400."
@@ -8909,6 +9125,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 4 = 7 parts.",
           "RATIO-8.05/s2": "3 + 4 = 7 parts, so one part is 112 ÷ 7 = 16."
@@ -8958,6 +9183,15 @@
           "1610.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 7 + 5 = 12 parts.",
           "RATIO-8.05/s2": "7 + 5 = 12 parts, so one part is 2760 ÷ 12 = 230."
@@ -9008,6 +9242,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 4 = 9 parts.",
           "RATIO-8.05/s2": "5 + 4 = 9 parts, so one part is 144 ÷ 9 = 16."
@@ -9057,6 +9300,15 @@
           "460.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 4 = 7 parts.",
           "RATIO-8.05/s2": "3 + 4 = 7 parts, so one part is 805 ÷ 7 = 115."
@@ -9106,6 +9358,15 @@
           "170.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 4 + 5 = 9 parts.",
           "RATIO-8.05/s2": "4 + 5 = 9 parts, so one part is 1530 ÷ 9 = 170."
@@ -9219,6 +9480,15 @@
           "775.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 2 = 7 parts.",
           "RATIO-8.05/s2": "5 + 2 = 7 parts, so one part is 1085 ÷ 7 = 155."
@@ -9269,6 +9539,15 @@
           "400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 2 = 3 parts.",
           "RATIO-8.05/s2": "1 + 2 = 3 parts, so one part is 600 ÷ 3 = 200."
@@ -9318,6 +9597,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 2 = 3 parts.",
           "RATIO-8.05/s2": "1 + 2 = 3 parts, so one part is 24 ÷ 3 = 8."
@@ -9367,6 +9655,15 @@
           "32.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 2 = 3 parts.",
           "RATIO-8.05/s2": "1 + 2 = 3 parts, so one part is 48 ÷ 3 = 16."
@@ -9416,6 +9713,15 @@
           "120.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 4 + 5 = 9 parts.",
           "RATIO-8.05/s2": "4 + 5 = 9 parts, so one part is 1080 ÷ 9 = 120."
@@ -9608,6 +9914,15 @@
           "600.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "litres",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 2 = 7 parts.",
           "RATIO-8.05/s2": "5 + 2 = 7 parts, so one part is 1400 ÷ 7 = 200."
@@ -9658,6 +9973,15 @@
           "420.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 3 = 4 parts.",
           "RATIO-8.05/s2": "1 + 3 = 4 parts, so one part is 560 ÷ 4 = 140."
@@ -9817,6 +10141,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "100",
@@ -9927,6 +10260,15 @@
           "96.00"
         ],
         "form": null,
+        "unit": {
+          "want": "girls",
+          "choices": [
+            "kg",
+            "KSh",
+            "girls",
+            "%"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
           "800",
@@ -10100,6 +10442,15 @@
           "140.00"
         ],
         "form": null,
+        "unit": {
+          "want": "girls",
+          "choices": [
+            "kg",
+            "KSh",
+            "girls",
+            "%"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
           "500",
@@ -10143,6 +10494,15 @@
           "196.00"
         ],
         "form": null,
+        "unit": {
+          "want": "sheep",
+          "choices": [
+            "hours",
+            "sheep",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 7 = 10 parts.",
           "RATIO-8.05/s2": "3 + 7 = 10 parts, so one part is 280 ÷ 10 = 28."
@@ -10202,6 +10562,15 @@
           "112.00"
         ],
         "form": null,
+        "unit": {
+          "want": "sheep",
+          "choices": [
+            "sheep",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
           "3",
@@ -10356,6 +10725,15 @@
           "120.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "720",
@@ -10511,6 +10889,15 @@
           "100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "600",
@@ -10621,6 +11008,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "girls",
+          "choices": [
+            "kg",
+            "KSh",
+            "girls",
+            "%"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
           "180",
@@ -10672,6 +11068,15 @@
           "210.00"
         ],
         "form": null,
+        "unit": {
+          "want": "sheep",
+          "choices": [
+            "hours",
+            "sheep",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 4 + 7 = 11 parts.",
           "RATIO-8.05/s2": "4 + 7 = 11 parts, so one part is 330 ÷ 11 = 30."
@@ -10731,6 +11136,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "sheep",
+          "choices": [
+            "sheep",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
           "4",
@@ -10911,6 +11325,15 @@
           "72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "girls",
+          "choices": [
+            "kg",
+            "KSh",
+            "girls",
+            "%"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
           "320",
@@ -11345,6 +11768,15 @@
           "390.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "520",
@@ -11572,6 +12004,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "315",
@@ -11615,6 +12056,15 @@
           "150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "sheep",
+          "choices": [
+            "hours",
+            "sheep",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 2 + 5 = 7 parts.",
           "RATIO-8.05/s2": "2 + 5 = 7 parts, so one part is 210 ÷ 7 = 30."
@@ -11674,6 +12124,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "sheep",
+          "choices": [
+            "sheep",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
           "2",
@@ -11783,6 +12242,15 @@
           "144.00"
         ],
         "form": null,
+        "unit": {
+          "want": "girls",
+          "choices": [
+            "kg",
+            "KSh",
+            "girls",
+            "%"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
           "780",
@@ -11930,6 +12398,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "140",
@@ -12157,6 +12634,15 @@
           "70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "420",
@@ -12208,6 +12694,15 @@
           "210.00"
         ],
         "form": null,
+        "unit": {
+          "want": "sheep",
+          "choices": [
+            "hours",
+            "sheep",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 7 = 12 parts.",
           "RATIO-8.05/s2": "5 + 7 = 12 parts, so one part is 360 ÷ 12 = 30."
@@ -12267,6 +12762,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "sheep",
+          "choices": [
+            "sheep",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
           "5",
@@ -12317,6 +12821,15 @@
           "96.00"
         ],
         "form": null,
+        "unit": {
+          "want": "sheep",
+          "choices": [
+            "hours",
+            "sheep",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 4 = 7 parts.",
           "RATIO-8.05/s2": "3 + 4 = 7 parts, so one part is 168 ÷ 7 = 24."
@@ -12376,6 +12889,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "sheep",
+          "choices": [
+            "sheep",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
           "3",
@@ -12485,6 +13007,15 @@
           "56.00"
         ],
         "form": null,
+        "unit": {
+          "want": "girls",
+          "choices": [
+            "kg",
+            "KSh",
+            "girls",
+            "%"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
           "350",
@@ -12704,6 +13235,15 @@
           "375.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "525",
@@ -12859,6 +13399,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "550",
@@ -12961,6 +13510,15 @@
           "32.00"
         ],
         "form": null,
+        "unit": {
+          "want": "girls",
+          "choices": [
+            "kg",
+            "KSh",
+            "girls",
+            "%"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
           "120",
@@ -13252,6 +13810,15 @@
           "140.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "g",
+            "tonnes",
+            "KSh"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "840",
@@ -13303,6 +13870,15 @@
           "112.00"
         ],
         "form": null,
+        "unit": {
+          "want": "sheep",
+          "choices": [
+            "hours",
+            "sheep",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 7 = 12 parts.",
           "RATIO-8.05/s2": "5 + 7 = 12 parts, so one part is 192 ÷ 12 = 16."
@@ -13362,6 +13938,15 @@
           "32.00"
         ],
         "form": null,
+        "unit": {
+          "want": "sheep",
+          "choices": [
+            "sheep",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
           "5",

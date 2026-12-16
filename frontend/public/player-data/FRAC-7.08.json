@@ -3483,6 +3483,15 @@
           "0.6250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 2 1/2 into 5/2, then wrote 4 as 4/1.",
           "FRAC-7.08/s2": "2 1/2 = 5/2. Keep it, flip 4/1 to 1/4, and change ÷ to ×.",
@@ -4062,6 +4071,15 @@
           "0.43750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 4 as 4/1.",
           "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 4/1 to 1/4, and change ÷ to ×.",
@@ -5034,6 +5052,15 @@
           "1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 2/3 into 5/3, then wrote 5 as 5/1.",
           "FRAC-7.08/s2": "1 2/3 = 5/3. Keep it, flip 5/1 to 1/5, and change ÷ to ×.",
@@ -5146,6 +5173,15 @@
           "0.750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 2 1/4 into 9/4, then wrote 3 as 3/1.",
           "FRAC-7.08/s2": "2 1/4 = 9/4. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
@@ -5557,6 +5593,15 @@
           "5/9"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 2/3 into 5/3, then wrote 3 as 3/1.",
           "FRAC-7.08/s2": "1 2/3 = 5/3. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
@@ -5903,6 +5948,15 @@
           "0.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 3 as 3/1.",
           "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
@@ -6192,6 +6246,15 @@
           "8/9"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 2 2/3 into 8/3, then wrote 3 as 3/1.",
           "FRAC-7.08/s2": "2 2/3 = 8/3. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
@@ -6832,6 +6895,15 @@
           "0.3750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 4 as 4/1.",
           "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 4/1 to 1/4, and change ÷ to ×.",
@@ -6891,6 +6963,15 @@
           "0.31250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/4 into 5/4, then wrote 4 as 4/1.",
           "FRAC-7.08/s2": "1 1/4 = 5/4. Keep it, flip 4/1 to 1/4, and change ÷ to ×.",
@@ -7089,6 +7170,15 @@
           "0.18750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
@@ -7155,6 +7245,15 @@
           "1/12"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
@@ -7218,6 +7317,15 @@
           "1/12"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
@@ -7286,6 +7394,15 @@
           "0.031250"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 8 as 8/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
@@ -7351,6 +7468,15 @@
           "0.31250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "kg",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/4 into 5/4, then wrote 4 as 4/1.",
           "FRAC-7.08/s2": "1 1/4 = 5/4. Keep it, flip 4/1 to 1/4, and change ÷ to ×.",
@@ -7420,6 +7546,15 @@
           "0.156250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "ml"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/4 into 5/4, then wrote 8 as 8/1.",
           "FRAC-7.08/s2": "1 1/4 = 5/4. Keep it, flip 8/1 to 1/8, and change ÷ to ×.",
@@ -7615,6 +7750,15 @@
           "3/28"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 7 as 7/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 7/1 to 1/7, and ÷ became ×.",
@@ -7683,6 +7827,15 @@
           "0.093750"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 8 as 8/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
@@ -7875,6 +8028,15 @@
           "4/15"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
@@ -7941,6 +8103,15 @@
           "1/15"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 12 as 12/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 12/1 to 1/12, and ÷ became ×.",
@@ -8127,6 +8298,15 @@
           "0.750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "kg",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 2 as 2/1.",
           "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
@@ -8196,6 +8376,15 @@
           "0.250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "ml"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 6 as 6/1.",
           "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 6/1 to 1/6, and change ÷ to ×.",
@@ -8262,6 +8451,15 @@
           "0.160"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
@@ -8330,6 +8528,15 @@
           "0.080"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 10 as 10/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 10/1 to 1/10, and ÷ became ×.",
@@ -8399,6 +8606,15 @@
           "1/44"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 11 as 11/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
@@ -8464,6 +8680,15 @@
           "0.10"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
@@ -8530,6 +8755,15 @@
           "1/18"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
@@ -8726,6 +8960,15 @@
           "1/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
@@ -8792,6 +9035,15 @@
           "1/18"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 12 as 12/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 12/1 to 1/12, and ÷ became ×.",
@@ -8855,6 +9107,15 @@
           "1/30"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
@@ -8921,6 +9182,15 @@
           "1/60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 12 as 12/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 12/1 to 1/12, and ÷ became ×.",
@@ -8986,6 +9256,15 @@
           "0.06250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
@@ -9046,6 +9325,15 @@
           "0.0250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 10 as 10/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 10/1 to 1/10, and ÷ became ×.",
@@ -9115,6 +9403,15 @@
           "1/36"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
@@ -9178,6 +9475,15 @@
           "1/28"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 7 as 7/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 7/1 to 1/7, and ÷ became ×.",
@@ -9246,6 +9552,15 @@
           "0.031250"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 8 as 8/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
@@ -9315,6 +9630,15 @@
           "1/44"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 11 as 11/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
@@ -9384,6 +9708,15 @@
           "3/14"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "ml"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 7 as 7/1.",
           "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 7/1 to 1/7, and change ÷ to ×.",
@@ -9450,6 +9783,15 @@
           "0.8750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "kg",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 2 as 2/1.",
           "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
@@ -9511,6 +9853,15 @@
           "0.350"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "ml"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 5 as 5/1.",
           "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 5/1 to 1/5, and change ÷ to ×.",
@@ -9583,6 +9934,15 @@
           "0.18750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "ml"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 8 as 8/1.",
           "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 8/1 to 1/8, and change ÷ to ×.",
@@ -9655,6 +10015,15 @@
           "0.250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "ml"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 7 as 7/1.",
           "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 7/1 to 1/7, and change ÷ to ×.",
@@ -9721,6 +10090,15 @@
           "0.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "kg",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 3 as 3/1.",
           "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
@@ -9790,6 +10168,15 @@
           "0.18750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "ml"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 8 as 8/1.",
           "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 8/1 to 1/8, and change ÷ to ×.",
@@ -9854,6 +10241,15 @@
           "1/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
@@ -9912,6 +10308,15 @@
           "1/30"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 10 as 10/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 10/1 to 1/10, and ÷ became ×.",
@@ -9981,6 +10386,15 @@
           "1/15"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
@@ -10046,6 +10460,15 @@
           "0.10"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
@@ -10112,6 +10535,15 @@
           "2/55"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 11 as 11/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
@@ -10181,6 +10613,15 @@
           "1/22"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 11 as 11/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
@@ -10250,6 +10691,15 @@
           "4/55"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 11 as 11/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
@@ -10384,6 +10834,15 @@
           "0.06250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 8 as 8/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 8/1 to 1/8, and ÷ became ×.",
@@ -10450,6 +10909,15 @@
           "1/18"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
@@ -10513,6 +10981,15 @@
           "7/12"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "kg",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 3 as 3/1.",
           "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
@@ -10580,6 +11057,15 @@
           "7/24"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "ml"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 6 as 6/1.",
           "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 6/1 to 1/6, and change ÷ to ×.",
@@ -10646,6 +11132,15 @@
           "0.040"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
@@ -10706,6 +11201,15 @@
           "0.020"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 10 as 10/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/5 as it was and flipped 10/1 to 1/10, and ÷ became ×.",
@@ -10775,6 +11279,15 @@
           "1/33"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 11 as 11/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 11/1 to 1/11, and ÷ became ×.",
@@ -10838,6 +11351,15 @@
           "5/12"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "kg",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/4 into 5/4, then wrote 3 as 3/1.",
           "FRAC-7.08/s2": "1 1/4 = 5/4. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
@@ -10905,6 +11427,15 @@
           "1/12"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
@@ -10965,6 +11496,15 @@
           "1/12"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
@@ -11025,6 +11565,15 @@
           "1/28"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 7 as 7/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/4 as it was and flipped 7/1 to 1/7, and ÷ became ×.",
@@ -11087,6 +11636,15 @@
           "0.750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "kg",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 2 as 2/1.",
           "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
@@ -11150,6 +11708,15 @@
           "0.750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "kg",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 2 as 2/1.",
           "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
@@ -11213,6 +11780,15 @@
           "0.8750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "kg",
+            "KSh",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 2 as 2/1.",
           "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 2/1 to 1/2, and change ÷ to ×.",
@@ -11268,6 +11844,15 @@
           "0.150"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
@@ -11330,6 +11915,15 @@
           "0.10"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "ml",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/2 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
@@ -11390,6 +11984,15 @@
           "4/15"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
@@ -11502,6 +12105,15 @@
           "1/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 1/3 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
@@ -11562,6 +12174,15 @@
           "0.156250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "KSh",
+            "kg",
+            "ml"
+          ]
+        },
         "whys": {
           "FRAC-7.08/s1": "You turned 1 1/4 into 5/4, then wrote 8 as 8/1.",
           "FRAC-7.08/s2": "1 1/4 = 5/4. Keep it, flip 8/1 to 1/8, and change ÷ to ×.",

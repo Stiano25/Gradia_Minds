@@ -1,7 +1,7 @@
 # Understand-first I do: screen format and rules for the generator (28 Nov 2026)
 
 Decision: handover/decision-g9-11-node-generation.md ("teach for understanding"). Model: handover/player-test/understand-first-storyboard.md.
-Each lesson has `<NODE>.screens.json` beside its `<NODE>.md`. `npm run player:export` (backend/) copies it into the player bundle and **fails the export** if the rules below are broken. A lesson without this file still plays the old watch-only I do and the export prints a warning.
+Each lesson has `<NODE>.screens.json` beside its `<NODE>.md`. `npm run player:export` (backend/) copies it into the player bundle and **fails the export** if the rules below are broken. A lesson with a template and a pool also **fails the export** when it has no screens file at all, unless its id is still on the rebuild list `LEGACY_TEXT_ONLY` in `export-player.js` (57 ids left on 16 Dec 2026, after RATIO-9.01; only shrinks). Delete the id from that list in the same change that adds its screens file. `test/playerScreens.test.js` fails if a listed id has screens, or if an exported lesson without screens is not listed.
 
 ## File
 ```
@@ -46,8 +46,9 @@ Each lesson has `<NODE>.screens.json` beside its `<NODE>.md`. `npm run player:ex
 A lesson is "tile style" once any screen uses `build`, `join`, `counters`, `notes`, `highlights`, `rule`, `result` or `recap`. For those lessons `npm run player:export` **fails** unless:
 7. Every `note`, `highlight` and `recap` target is a part id on the same screen (reserved: `tiles`, `tile-last` on build, join and counters screens).
 8. There is at least one `recap` screen, the last screen is a recap, and each recap screen has 1 to 3 checkpoints.
-9. There is at least one `build`, `join` or `counters` screen.
+9. There is at least one handwritten `rule` screen. Powers and integers lessons (POW, INT) also have at least one `build`, `join` or `counters` screen. Other families use **tile-lite**: the read-and-tap core plus the `rule` and the final `recap`, held to rule 10, with no hands-on screen required.
 10. No instruction line (or other on-screen line such as `build.done`, `join.right`, `counters.done`, `rule.say`) is over 12 words. Older screens only get a warning.
+Tile-lite reference lesson: RATIO-9.01 (`lessons/RATIO-9.01.screens.json`, 17 screens).
 Also: worked examples use single digits only (ask Stiano first if a topic truly needs more); at least 4 examples (the lesson example, one the learner builds alone, one with letters, one where the rule breaks); predict before every reveal; include spot-the-mistake; wrong choices come from the mistake map and each says why. Fonts: Lexend instruction, Baloo 2 exercise, Caveat notes and rule, Encode Sans buttons.
 
 ## Reading-first pilot: lure and twin screens (28 Nov 2026)

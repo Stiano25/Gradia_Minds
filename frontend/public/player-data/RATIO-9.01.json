@@ -61,6 +61,602 @@
       "note": "With the same 6 workers, 3 times the boxes takes 12 days. Adding workers must make it less than 12, not 18. Workers and days pull opposite ways."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Here is today's question. Don't solve it yet. Just look.",
+      "lines": [
+        "How many days do 9 workers need?"
+      ],
+      "big": [
+        [
+          {
+            "t": "6 workers pack 120 boxes in 4 days."
+          }
+        ],
+        [
+          {
+            "t": "How many days do 9 workers need to pack 360 boxes?"
+          }
+        ]
+      ]
+    },
+    {
+      "instruction": "@tap [[Tap]] the quantities that change.",
+      "big": [
+        [
+          {
+            "t": "workers "
+          },
+          {
+            "t": "6",
+            "role": "change",
+            "id": "w1"
+          },
+          {
+            "t": " → "
+          },
+          {
+            "t": "9",
+            "role": "change",
+            "id": "w2"
+          },
+          {
+            "t": "    boxes "
+          },
+          {
+            "t": "120",
+            "role": "change",
+            "id": "b1"
+          },
+          {
+            "t": " → "
+          },
+          {
+            "t": "360",
+            "role": "change",
+            "id": "b2"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "change",
+        "say": "Both quantities change: workers and boxes.",
+        "done": "Workers 6 → 9 and boxes 120 → 360 both change. Those are the two quantities."
+      }
+    },
+    {
+      "instruction": "@tap [[Tap]] the days. They start at 4.",
+      "big": [
+        [
+          {
+            "t": "workers "
+          },
+          {
+            "t": "6 → 9"
+          },
+          {
+            "t": "    boxes "
+          },
+          {
+            "t": "120 → 360"
+          },
+          {
+            "t": "    days "
+          },
+          {
+            "t": "4",
+            "role": "want",
+            "id": "d"
+          },
+          {
+            "t": " → ?"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "want",
+        "done": "The days are what you want. Start at 4 and scale it with the factors."
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "6 workers become 9 workers. Do the days go up or down?",
+        "choices": [
+          {
+            "t": "Down: fewer days",
+            "ok": true,
+            "why": "More workers share the same job, so it finishes sooner."
+          },
+          {
+            "t": "Up: more days",
+            "why": "More workers finish sooner. The days go down, not up."
+          },
+          {
+            "t": "It stays 4 days",
+            "why": "Then the three extra workers would do no work at all."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@tap [[Press]] the button. More workers, fewer days.",
+      "reveal": [
+        {
+          "button": "Workers: 6 → 9",
+          "rows": [
+            [
+              {
+                "t": "More workers: days go down."
+              }
+            ],
+            [
+              {
+                "t": "indirect: factor = old ÷ new = 6/9"
+              }
+            ]
+          ],
+          "lines": [
+            "Indirect means the two quantities pull opposite ways. The factor is less than 1."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "@tap [[Press]] the button. More boxes, more days.",
+      "reveal": [
+        {
+          "button": "Boxes: 120 → 360",
+          "rows": [
+            [
+              {
+                "t": "More boxes: days go up."
+              }
+            ],
+            [
+              {
+                "t": "direct: factor = new ÷ old = 360/120 = 3"
+              }
+            ]
+          ],
+          "lines": [
+            "Direct means the two quantities pull the same way. The factor is more than 1."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "big": [
+        [
+          {
+            "t": "days = "
+          },
+          {
+            "t": "4",
+            "id": "start"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "6/9",
+            "id": "fw"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "3",
+            "id": "fb"
+          }
+        ]
+      ],
+      "check": {
+        "question": "Days start at 4. What do the two factors do to the 4?",
+        "choices": [
+          {
+            "t": "Multiply 4 by both factors",
+            "ok": true,
+            "why": "Yes. 4 × 6/9 × 3 = 8 days."
+          },
+          {
+            "t": "Add the factors to 4",
+            "why": "A factor scales the start value. Scaling means multiply."
+          },
+          {
+            "t": "Multiply only the two factors",
+            "why": "6/9 × 3 = 2, not 8. The factors scale the 4 days."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Each quantity gets its own factor:\nindirect old ÷ new, direct new ÷ old.\nStart value × every factor.",
+        "say": "Every quantity gets its own factor."
+      }
+    },
+    {
+      "instruction": "@tap [[Press]] the buttons. Cancel before you multiply.",
+      "reveal": [
+        {
+          "button": "Write the factors",
+          "rows": [
+            [
+              {
+                "t": "workers 6/9    boxes 360/120 = 3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Cancel first",
+          "rows": [
+            [
+              {
+                "t": "6/9 = 2/3"
+              }
+            ]
+          ],
+          "lines": [
+            "The 3 from the boxes cancels the 9: 6/9 × 3 = 2."
+          ]
+        },
+        {
+          "button": "Multiply",
+          "rows": [
+            [
+              {
+                "t": "days = 4 × 2 = 8"
+              }
+            ]
+          ],
+          "lines": [
+            "4 × 6/9 × 3 = 8 days."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "Check with worker-days: 6 workers × 4 days = 24 worker-days for 120 boxes. How many worker-days for 360 boxes?",
+        "choices": [
+          {
+            "t": "72 worker-days",
+            "ok": true,
+            "why": "360 ÷ 120 = 3, so 24 × 3 = 72 worker-days. 72 ÷ 9 = 8 days."
+          },
+          {
+            "t": "24 worker-days",
+            "why": "24 worker-days only packs 120 boxes. We have 360 boxes."
+          },
+          {
+            "t": "8 worker-days",
+            "why": "8 is the answer in days. A worker-day counts workers times days."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@point [[Think]]: when is every quantity direct?",
+      "check": {
+        "question": "Which job has MORE of both quantities and gets more of the answer?",
+        "choices": [
+          {
+            "t": "80 chairs: 4 workers in 5 days to 6 workers in 10 days",
+            "ok": true,
+            "why": "More workers and more days both push the chairs up. Both direct."
+          },
+          {
+            "t": "120 boxes: 6 workers in 4 days to 9 workers packing 360 boxes",
+            "why": "More workers shorten the days. That quantity is indirect."
+          },
+          {
+            "t": "A tank: 8 taps to 12 taps",
+            "why": "More taps shorten the time. That quantity is indirect."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "A learner wrote days = 4 × 9/6 × 3 = 18. What went wrong?",
+        "choices": [
+          {
+            "t": "The workers factor is upside down",
+            "ok": true,
+            "why": "Yes. More workers means fewer days, so the factor is 6/9."
+          },
+          {
+            "t": "The boxes factor is upside down",
+            "why": "More boxes need more days, so 360/120 = 3 is right."
+          },
+          {
+            "t": "The 4 days should not be there",
+            "why": "The factors scale the 4 days. Without 4 there are no days."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "Days = 4 × 9/6 × 3 = 18",
+        "note": "With 6 workers, 3 times the boxes takes 12 days. Adding workers must give fewer than 12, not 18."
+      }
+    },
+    {
+      "instruction": "@tap [[Tap]] what changes in the tractors question.",
+      "big": [
+        [
+          {
+            "t": "5",
+            "role": "change",
+            "id": "t1"
+          },
+          {
+            "t": " tractors ploughing "
+          },
+          {
+            "t": "8",
+            "role": "change",
+            "id": "h1"
+          },
+          {
+            "t": " hours a day take "
+          },
+          {
+            "t": "12",
+            "id": "d"
+          },
+          {
+            "t": " days."
+          }
+        ],
+        [
+          {
+            "t": "6",
+            "role": "change",
+            "id": "t2"
+          },
+          {
+            "t": " tractors ploughing "
+          },
+          {
+            "t": "10",
+            "role": "change",
+            "id": "h2"
+          },
+          {
+            "t": " hours a day take ? days"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "change",
+        "done": "Tractors 5 → 6 and hours 8 → 10. The days start at 12."
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "More tractors than 5 plough the same field. Which way do the days go?",
+        "choices": [
+          {
+            "t": "Down: indirect, factor 5/6",
+            "ok": true,
+            "why": "More tractors finish sooner, so the days go down."
+          },
+          {
+            "t": "Up: direct, factor 6/5",
+            "why": "More tractors cannot take longer. 18 days is the all-direct slip."
+          },
+          {
+            "t": "Same: 12 days",
+            "why": "Then the extra tractor would do no work."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@point [[Pick]] the factor for the hours.",
+      "check": {
+        "question": "Hours go from 8 to 10 every day. What does that do to the days?",
+        "choices": [
+          {
+            "t": "Fewer days: factor 8/10",
+            "ok": true,
+            "why": "More hours each day finish sooner, so indirect: old ÷ new."
+          },
+          {
+            "t": "More days: factor 10/8",
+            "why": "Longer days finish sooner. That factor turns the days up."
+          },
+          {
+            "t": "No change: factor 1",
+            "why": "8 hours to 10 hours is a real change."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "Days = 12 × 5/6 × 8/10. What is the answer?",
+        "choices": [
+          {
+            "t": "8 days",
+            "ok": true,
+            "why": "12 × 5/6 = 10, then 10 × 8/10 = 8 days."
+          },
+          {
+            "t": "18 days",
+            "why": "That treats both as direct: 12 × 6/5 × 10/8 = 18."
+          },
+          {
+            "t": "12.5 days",
+            "why": "That treats the hours as direct: 12 × 5/6 × 10/8."
+          },
+          {
+            "t": "2/3 day",
+            "why": "2/3 is only the factors. Scale the 12 days too."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@tap [[Press]] the buttons for the full working.",
+      "reveal": [
+        {
+          "button": "Tractors",
+          "rows": [
+            [
+              {
+                "t": "5 → 6 tractors: 5/6"
+              }
+            ]
+          ],
+          "lines": [
+            "More tractors, fewer days: indirect, old ÷ new."
+          ]
+        },
+        {
+          "button": "Hours",
+          "rows": [
+            [
+              {
+                "t": "8 → 10 hours: 8/10"
+              }
+            ]
+          ],
+          "lines": [
+            "Longer days, fewer days needed: indirect, old ÷ new."
+          ]
+        },
+        {
+          "button": "Cancel",
+          "rows": [
+            [
+              {
+                "t": "5/6 × 8/10 = 40/60 = 2/3"
+              }
+            ]
+          ],
+          "lines": [
+            "Cancel first: 5 × 8 over 6 × 10."
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "12 × 2/3 = 8 days"
+              }
+            ]
+          ],
+          "lines": [
+            "Check: 5 × 8 × 12 = 480 tractor-hours. 6 × 10 × 8 = 480."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "days = "
+          },
+          {
+            "t": "4",
+            "id": "s0"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "6/9",
+            "id": "f1"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "3",
+            "id": "f2"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "8",
+            "id": "a0",
+            "tone": "green"
+          }
+        ],
+        [
+          {
+            "t": "days = "
+          },
+          {
+            "t": "12",
+            "id": "s1"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "5/6",
+            "id": "f3"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "8/10",
+            "id": "f4"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "8",
+            "id": "a1",
+            "tone": "green"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "start at the value you are given",
+          "targets": [
+            "s0",
+            "s1"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "indirect turns the days down: old ÷ new",
+          "targets": [
+            "f1",
+            "f3"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "direct turns them up: new ÷ old",
+          "targets": [
+            "f2",
+            "f4"
+          ],
+          "side": "above",
+          "tilt": -2
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "5 tractors ploughing 8 hours a day take 12 days to plough a field. How many days do 6 tractors ploughing 10 hours a day take?",
     "answer": "8",
@@ -71,6 +667,15 @@
       "8.00"
     ],
     "form": null,
+    "unit": {
+      "want": "days",
+      "choices": [
+        "days",
+        "hours",
+        "weeks",
+        "months"
+      ]
+    },
     "distractors": [
       {
         "value": "18",
@@ -102,7 +707,8 @@
         "mistakeId": "RATIO-9.01/m6",
         "failingStep": "RATIO-9.01/s4"
       }
-    ]
+    ],
+    "instruction": "Work out. Type the number of days."
   },
   "weDo": [
     {
@@ -115,7 +721,8 @@
         "+4",
         "4.00",
         "4 hours"
-      ]
+      ],
+      "instruction": "Work out. One quantity changes: the taps."
     },
     {
       "prompt": "4 workers make 80 chairs in 5 days. How many chairs do 6 workers make in 10 days?",
@@ -127,7 +734,8 @@
         "+240",
         "240.00",
         "240 chairs"
-      ]
+      ],
+      "instruction": "Work out. Both quantities change."
     },
     {
       "prompt": "9 men working 6 hours a day finish a job in 10 days. How many days do 15 men working 4 hours a day need?",
@@ -139,7 +747,8 @@
         "+9",
         "9.00",
         "9 days"
-      ]
+      ],
+      "instruction": "Work out. Cancel the fractions first."
     }
   ],
   "mistakes": [
@@ -201,6 +810,15 @@
           "48.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 6 to 2 and the hours a day 8 to 5; you want the days (start 10).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -254,6 +872,15 @@
           "300.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 3 to 5 and the trips 5 to 6; you want the bags (start 150).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -307,6 +934,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 4 to 8 and the hours a day 7 to 6; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -360,6 +996,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 6 to 7 and the hours a day 6 to 9; you want the days (start 14).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -413,6 +1058,15 @@
           "390.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 2 to 5 and the hours 2 to 3; you want the bricks (start 104).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -466,6 +1120,15 @@
           "27.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 6 to 2 and the hours a day 9 to 8; you want the days (start 8).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -519,6 +1182,15 @@
           "35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 5 to 3 and the hours a day 7 to 4; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -572,6 +1244,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 6 to 7 and the hours a day 10 to 6; you want the days (start 14).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -625,6 +1306,15 @@
           "336.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 2 to 3 and the trips 5 to 4; you want the bags (start 280).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -678,6 +1368,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 5 to 4 and the hours a day 6 to 9; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -731,6 +1430,15 @@
           "108.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 5 to 3 and the trips 6 to 4; you want the bags (start 270).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -784,6 +1492,15 @@
           "96.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 2 to 3 and the hours 3 to 4; you want the bricks (start 48).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -837,6 +1554,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 4 to 5 and the hours a day 8 to 6; you want the days (start 15).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -890,6 +1616,15 @@
           "220.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 2 to 4 and the trips 6 to 5; you want the bags (start 132).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -943,6 +1678,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 5 to 3 and the hours 4 to 3; you want the bricks (start 40).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -996,6 +1740,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 8 to 7 and the hours a day 7 to 6; you want the days (start 15).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -1049,6 +1802,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 4 to 8 and the hours a day 8 to 10; you want the days (start 10).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -1102,6 +1864,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 4 to 8 and the hours a day 10 to 8; you want the days (start 16).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -1155,6 +1926,15 @@
           "324.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 2 to 4 and the hours 2 to 3; you want the bricks (start 108).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -1208,6 +1988,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 2 to 5 and the hours 4 to 2; you want the bricks (start 72).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -1261,6 +2050,15 @@
           "240.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 3 to 2 and the trips 5 to 6; you want the bags (start 300).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -1314,6 +2112,15 @@
           "54.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 6 to 2 and the hours a day 9 to 7; you want the days (start 14).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -1367,6 +2174,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 8 to 5 and the hours a day 10 to 8; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -1420,6 +2236,15 @@
           "150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 4 to 2 and the trips 3 to 5; you want the bags (start 180).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -1473,6 +2298,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 3 to 5 and the hours a day 4 to 8; you want the days (start 10).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -1526,6 +2360,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 4 to 8 and the hours a day 7 to 8; you want the days (start 16).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -1579,6 +2422,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 6 to 3 and the hours a day 9 to 7; you want the days (start 14).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -1632,6 +2484,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 2 to 6 and the hours a day 4 to 6; you want the days (start 9).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -1685,6 +2546,15 @@
           "88.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 3 to 2 and the hours 3 to 4; you want the bricks (start 99).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -1738,6 +2608,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 6 to 4 and the hours a day 8 to 7; you want the days (start 14).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -1791,6 +2670,15 @@
           "72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 5 to 4 and the hours 4 to 3; you want the bricks (start 120).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -1844,6 +2732,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 7 to 4 and the hours a day 8 to 7; you want the days (start 10).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -1897,6 +2794,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 5 to 8 and the hours a day 8 to 6; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -1950,6 +2856,15 @@
           "260.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 4 to 5 and the hours 2 to 4; you want the bricks (start 104).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -2003,6 +2918,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 5 to 7 and the hours a day 8 to 10; you want the days (start 14).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -2056,6 +2980,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 5 to 3 and the hours 3 to 2; you want the bricks (start 75).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -2109,6 +3042,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 6 to 7 and the hours a day 7 to 9; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -2162,6 +3104,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 7 to 5 and the hours a day 8 to 7; you want the days (start 10).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -2215,6 +3166,15 @@
           "150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 3 to 5 and the trips 4 to 3; you want the bags (start 120).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -2268,6 +3228,15 @@
           "575.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 3 to 5 and the trips 3 to 5; you want the bags (start 207).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -2321,6 +3290,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 5 to 2 and the trips 6 to 3; you want the bags (start 180).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -2374,6 +3352,15 @@
           "80.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 3 to 4 and the hours 3 to 2; you want the bricks (start 90).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -2427,6 +3414,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 4 to 6 and the hours a day 9 to 4; you want the days (start 8).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -2480,6 +3476,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 5 to 3 and the hours 3 to 2; you want the bricks (start 60).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -2533,6 +3538,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 5 to 2 and the hours 2 to 4; you want the bricks (start 50).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -2586,6 +3600,15 @@
           "150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 5 to 3 and the trips 4 to 5; you want the bags (start 200).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -2639,6 +3662,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 5 to 2 and the hours 4 to 2; you want the bricks (start 40).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -2692,6 +3724,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 6 to 5 and the hours a day 10 to 7; you want the days (start 14).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -2745,6 +3786,15 @@
           "100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 4 to 5 and the hours 3 to 2; you want the bricks (start 120).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -2798,6 +3848,15 @@
           "738.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 2 to 3 and the trips 3 to 6; you want the bags (start 246).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -2851,6 +3910,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 5 to 2 and the hours a day 8 to 4; you want the days (start 8).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -2904,6 +3972,15 @@
           "255.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 4 to 3 and the trips 4 to 5; you want the bags (start 272).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -2957,6 +4034,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "hours",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 4 to 6 and the hours a day 6 to 8; you want the days (start 14).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -3010,6 +4096,15 @@
           "120.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 4 to 2 and the trips 5 to 4; you want the bags (start 300).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -3063,6 +4158,15 @@
           "180.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bricks",
+          "choices": [
+            "kg",
+            "KSh",
+            "bricks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 4 to 5 and the hours 2 to 3; you want the bricks (start 96).",
           "RATIO-9.01/s2": "For the bricks, the workers are direct and the hours are direct.",
@@ -3116,6 +4220,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 5 to 3 and the hours a day 9 to 8; you want the days (start 8).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -3169,6 +4282,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 6 to 2 and the hours a day 6 to 9; you want the days (start 10).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -3222,6 +4344,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 6 to 3 and the hours a day 9 to 4; you want the days (start 8).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -3275,6 +4406,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 2 to 4 and the hours a day 4 to 7; you want the days (start 7).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -3328,6 +4468,15 @@
           "360.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The lorries go 5 to 4 and the trips 3 to 5; you want the bags (start 270).",
           "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
@@ -3383,6 +4532,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "months",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 6 to 5 and the hours a day 7 to 9; you want the days (start 15).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -3436,6 +4594,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "months",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The households go 60 to 40 and the litres 500 to 200; you want the days (start 10).",
           "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
@@ -3489,6 +4656,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "chairs",
+          "choices": [
+            "kg",
+            "KSh",
+            "days",
+            "chairs"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The carpenters go 7 to 3 and the days 7 to 3; you want the chairs (start 98).",
           "RATIO-9.01/s2": "For the chairs, the carpenters are direct and the days are direct.",
@@ -3542,6 +4718,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "months",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 6 to 9 and the hours a day 8 to 10; you want the days (start 15).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -3595,6 +4780,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "months",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 6 to 7 and the hours a day 6 to 8; you want the days (start 14).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -3648,6 +4842,15 @@
           "45.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "months",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The households go 40 to 20 and the litres 200 to 450; you want the days (start 10).",
           "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
@@ -3701,6 +4904,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "chairs",
+          "choices": [
+            "kg",
+            "KSh",
+            "days",
+            "chairs"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The carpenters go 7 to 3 and the days 4 to 3; you want the chairs (start 112).",
           "RATIO-9.01/s2": "For the chairs, the carpenters are direct and the days are direct.",
@@ -3754,6 +4966,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 11 to 10 and the boxes 120 to 240; you want the days (start 5).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -3807,6 +5028,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "months",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 6 to 4 and the hours a day 6 to 8; you want the days (start 16).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -3860,6 +5090,15 @@
           "240.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 5 to 3 and the hours 6 to 5; you want the newspapers (start 480).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -3913,6 +5152,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 11 to 6 and the boxes 160 to 320; you want the days (start 3).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -3966,6 +5214,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "chairs",
+          "choices": [
+            "kg",
+            "KSh",
+            "days",
+            "chairs"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The carpenters go 7 to 4 and the days 6 to 5; you want the chairs (start 84).",
           "RATIO-9.01/s2": "For the chairs, the carpenters are direct and the days are direct.",
@@ -4019,6 +5276,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 9 to 10 and the boxes 120 to 200; you want the days (start 4).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -4072,6 +5338,15 @@
           "580.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 3 to 5 and the hours 5 to 4; you want the newspapers (start 435).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -4125,6 +5400,15 @@
           "585.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 4 to 5 and the hours 5 to 3; you want the newspapers (start 780).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -4178,6 +5462,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "months",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The households go 20 to 40 and the litres 300 to 200; you want the days (start 9).",
           "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
@@ -4231,6 +5524,15 @@
           "425.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 3 to 5 and the hours 6 to 5; you want the newspapers (start 306).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -4284,6 +5586,15 @@
           "435.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 5 to 3 and the hours 6 to 5; you want the newspapers (start 870).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -4337,6 +5648,15 @@
           "196.00"
         ],
         "form": null,
+        "unit": {
+          "want": "chairs",
+          "choices": [
+            "kg",
+            "KSh",
+            "days",
+            "chairs"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The carpenters go 5 to 7 and the days 3 to 4; you want the chairs (start 105).",
           "RATIO-9.01/s2": "For the chairs, the carpenters are direct and the days are direct.",
@@ -4390,6 +5710,15 @@
           "510.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 3 to 5 and the hours 6 to 3; you want the newspapers (start 612).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -4443,6 +5772,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 10 to 12 and the boxes 200 to 120; you want the days (start 4).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -4496,6 +5834,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 5 to 12 and the boxes 160 to 320; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -4549,6 +5896,15 @@
           "440.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 6 to 4 and the hours 6 to 5; you want the newspapers (start 792).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -4602,6 +5958,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "months",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The households go 50 to 40 and the litres 500 to 350; you want the days (start 8).",
           "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
@@ -4655,6 +6020,15 @@
           "75.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "months",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The households go 50 to 20 and the litres 150 to 500; you want the days (start 9).",
           "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
@@ -4708,6 +6082,15 @@
           "390.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 5 to 3 and the hours 6 to 5; you want the newspapers (start 780).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -4761,6 +6144,15 @@
           "225.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 4 to 3 and the hours 6 to 5; you want the newspapers (start 360).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -4814,6 +6206,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "months",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The households go 20 to 30 and the litres 150 to 350; you want the days (start 9).",
           "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
@@ -4867,6 +6268,15 @@
           "735.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 6 to 3 and the hours 3 to 5; you want the newspapers (start 882).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -4920,6 +6330,15 @@
           "300.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 6 to 4 and the hours 4 to 5; you want the newspapers (start 360).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -4973,6 +6392,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "months",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 7 to 8 and the hours a day 8 to 9; you want the days (start 9).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -5026,6 +6454,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "months",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The households go 50 to 30 and the litres 150 to 500; you want the days (start 9).",
           "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
@@ -5079,6 +6516,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 9 to 4 and the boxes 240 to 80; you want the days (start 4).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -5132,6 +6578,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 8 to 5 and the boxes 80 to 240; you want the days (start 5).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -5185,6 +6640,15 @@
           "1875.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 4 to 5 and the hours 3 to 5; you want the newspapers (start 900).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -5238,6 +6702,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 10 to 6 and the boxes 120 to 240; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -5291,6 +6764,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "months",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The households go 20 to 40 and the litres 150 to 350; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
@@ -5344,6 +6826,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "months",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 4 to 7 and the hours a day 9 to 6; you want the days (start 14).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -5397,6 +6888,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "months",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 4 to 6 and the hours a day 7 to 8; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -5450,6 +6950,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "months",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The households go 40 to 20 and the litres 500 to 400; you want the days (start 10).",
           "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
@@ -5503,6 +7012,15 @@
           "600.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 5 to 4 and the hours 3 to 5; you want the newspapers (start 450).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -5556,6 +7074,15 @@
           "325.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 6 to 5 and the hours 6 to 5; you want the newspapers (start 468).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -5609,6 +7136,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 4 to 12 and the boxes 160 to 120; you want the days (start 4).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -5662,6 +7198,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 6 to 9 and the boxes 200 to 120; you want the days (start 5).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -5715,6 +7260,15 @@
           "44.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 11 to 6 and the boxes 80 to 320; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -5768,6 +7322,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "months",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 8 to 4 and the hours a day 10 to 8; you want the days (start 10).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -5821,6 +7384,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "months",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The men go 9 to 4 and the hours a day 10 to 9; you want the days (start 10).",
           "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
@@ -5874,6 +7446,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "months",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The households go 50 to 60 and the litres 450 to 300; you want the days (start 9).",
           "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
@@ -5927,6 +7508,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 10 to 5 and the boxes 120 to 200; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -5980,6 +7570,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 6 to 4 and the boxes 240 to 320; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -6033,6 +7632,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "months",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The households go 60 to 50 and the litres 200 to 500; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
@@ -6086,6 +7694,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 4 to 5 and the boxes 120 to 240; you want the days (start 5).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -6139,6 +7756,15 @@
           "150.00"
         ],
         "form": null,
+        "unit": {
+          "want": "chairs",
+          "choices": [
+            "kg",
+            "KSh",
+            "days",
+            "chairs"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The carpenters go 4 to 5 and the days 6 to 5; you want the chairs (start 144).",
           "RATIO-9.01/s2": "For the chairs, the carpenters are direct and the days are direct.",
@@ -6192,6 +7818,15 @@
           "120.00"
         ],
         "form": null,
+        "unit": {
+          "want": "chairs",
+          "choices": [
+            "kg",
+            "KSh",
+            "days",
+            "chairs"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The carpenters go 5 to 6 and the days 6 to 4; you want the chairs (start 150).",
           "RATIO-9.01/s2": "For the chairs, the carpenters are direct and the days are direct.",
@@ -6245,6 +7880,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "weeks",
+            "months",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The households go 40 to 30 and the litres 100 to 300; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
@@ -6298,6 +7942,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 9 to 8 and the boxes 240 to 320; you want the days (start 4).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -6351,6 +8004,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 8 to 7 and the boxes 120 to 280; you want the days (start 3).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -6404,6 +8066,15 @@
           "279.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 5 to 3 and the hours 5 to 3; you want the newspapers (start 775).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -6457,6 +8128,15 @@
           "540.00"
         ],
         "form": null,
+        "unit": {
+          "want": "newspapers",
+          "choices": [
+            "kg",
+            "KSh",
+            "newspapers",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The machines go 4 to 5 and the hours 5 to 3; you want the newspapers (start 720).",
           "RATIO-9.01/s2": "For the newspapers, the machines are direct and the hours are direct.",
@@ -6510,6 +8190,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "chairs",
+          "choices": [
+            "kg",
+            "KSh",
+            "days",
+            "chairs"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The carpenters go 5 to 4 and the days 6 to 5; you want the chairs (start 90).",
           "RATIO-9.01/s2": "For the chairs, the carpenters are direct and the days are direct.",
@@ -6569,6 +8258,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "weeks",
+            "months",
+            "days"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the workers go from 12 to 18, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More workers means fewer days, so this quantity is indirectly proportional.",
@@ -6632,6 +8330,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "months",
+            "weeks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 6 to 8, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
@@ -6700,6 +8407,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "days",
+            "months",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 12 to 18 and the hours a day 6 to 8; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the hours a day are indirect.",
@@ -6759,6 +8475,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "days",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the tractors go from 8 to 4, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More tractors means fewer days, so this quantity is indirectly proportional.",
@@ -6822,6 +8547,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 6 to 8, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
@@ -6890,6 +8624,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "weeks",
+            "days"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 8 to 4 and the hours a day 6 to 8; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -6949,6 +8692,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "days",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the tractors go from 8 to 4, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More tractors means fewer days, so this quantity is indirectly proportional.",
@@ -7012,6 +8764,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 9 to 6, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
@@ -7080,6 +8841,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "weeks",
+            "days"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 8 to 4 and the hours a day 9 to 6; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -7139,6 +8909,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "days",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the tractors go from 4 to 8, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More tractors means fewer days, so this quantity is indirectly proportional.",
@@ -7202,6 +8981,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 8 to 6, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
@@ -7270,6 +9058,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "weeks",
+            "days"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 4 to 8 and the hours a day 8 to 6; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -7329,6 +9126,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "days",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the tractors go from 4 to 6, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More tractors means fewer days, so this quantity is indirectly proportional.",
@@ -7392,6 +9198,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 6 to 8, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
@@ -7460,6 +9275,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "weeks",
+            "days"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 4 to 6 and the hours a day 6 to 8; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -7519,6 +9343,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "weeks",
+            "months",
+            "days"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the workers go from 16 to 24, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More workers means fewer days, so this quantity is indirectly proportional.",
@@ -7582,6 +9415,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "months",
+            "weeks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 6 to 8, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
@@ -7650,6 +9492,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "days",
+            "months",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 16 to 24 and the hours a day 6 to 8; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the hours a day are indirect.",
@@ -7709,6 +9560,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "days",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the tractors go from 8 to 6, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More tractors means fewer days, so this quantity is indirectly proportional.",
@@ -7772,6 +9632,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 9 to 6, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
@@ -7840,6 +9709,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "weeks",
+            "days"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 8 to 6 and the hours a day 9 to 6; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -7899,6 +9777,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "weeks",
+            "months",
+            "days"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the workers go from 10 to 20, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More workers means fewer days, so this quantity is indirectly proportional.",
@@ -7962,6 +9849,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "months",
+            "weeks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 8 to 6, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
@@ -8030,6 +9926,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "days",
+            "months",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 10 to 20 and the hours a day 8 to 6; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the hours a day are indirect.",
@@ -8089,6 +9994,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "weeks",
+            "months",
+            "days"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the workers go from 24 to 12, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More workers means fewer days, so this quantity is indirectly proportional.",
@@ -8152,6 +10066,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "months",
+            "weeks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 8 to 6, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
@@ -8220,6 +10143,15 @@
           "32.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "days",
+            "months",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 24 to 12 and the hours a day 8 to 6; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the hours a day are indirect.",
@@ -8279,6 +10211,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the workers go from 9 to 6, and you want the days (start at 6).",
           "RATIO-9.01/s2": "More workers means fewer days, so this quantity is indirectly proportional.",
@@ -8342,6 +10283,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "days",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the boxes go from 240 to 80, and you want the days (start at 6).",
           "RATIO-9.01/s2": "More boxes means more days, so this quantity is directly proportional.",
@@ -8410,6 +10360,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "months",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 9 to 6 and the boxes 240 to 80; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -8469,6 +10428,15 @@
           "72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the learners go from 20 to 30, and you want the kg (start at 48).",
           "RATIO-9.01/s2": "More learners means more kg, so this quantity is directly proportional.",
@@ -8532,6 +10500,15 @@
           "108.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the days go from 6 to 9, and you want the kg (start at 72).",
           "RATIO-9.01/s2": "More days means more kg, so this quantity is directly proportional.",
@@ -8600,6 +10577,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The learners go 20 to 30 and the kg of rice 48 to 96; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the learners are indirect and the kg of rice are direct.",
@@ -8659,6 +10645,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the workers go from 4 to 8, and you want the days (start at 6).",
           "RATIO-9.01/s2": "More workers means fewer days, so this quantity is indirectly proportional.",
@@ -8722,6 +10717,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "days",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the boxes go from 80 to 240, and you want the days (start at 6).",
           "RATIO-9.01/s2": "More boxes means more days, so this quantity is directly proportional.",
@@ -8790,6 +10794,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "months",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 4 to 8 and the boxes 80 to 240; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -8849,6 +10862,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the workers go from 5 to 10, and you want the days (start at 6).",
           "RATIO-9.01/s2": "More workers means fewer days, so this quantity is indirectly proportional.",
@@ -8912,6 +10934,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "days",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the boxes go from 240 to 80, and you want the days (start at 6).",
           "RATIO-9.01/s2": "More boxes means more days, so this quantity is directly proportional.",
@@ -8980,6 +11011,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "months",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 5 to 10 and the boxes 240 to 80; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -9039,6 +11079,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "days",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the tractors go from 6 to 4, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More tractors means fewer days, so this quantity is indirectly proportional.",
@@ -9102,6 +11151,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 8 to 6, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
@@ -9170,6 +11228,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "weeks",
+            "days"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The tractors go 6 to 4 and the hours a day 8 to 6; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
@@ -9229,6 +11296,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "hours",
+            "weeks",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the workers go from 6 to 9, and you want the days (start at 6).",
           "RATIO-9.01/s2": "More workers means fewer days, so this quantity is indirectly proportional.",
@@ -9292,6 +11368,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "months",
+            "days",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the boxes go from 80 to 160, and you want the days (start at 6).",
           "RATIO-9.01/s2": "More boxes means more days, so this quantity is directly proportional.",
@@ -9360,6 +11445,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "months",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 6 to 9 and the boxes 80 to 160; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
@@ -9429,6 +11523,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The learners go 20 to 30 and the kg of rice 48 to 120; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the learners are indirect and the kg of rice are direct.",
@@ -9488,6 +11591,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the learners go from 20 to 30, and you want the kg (start at 60).",
           "RATIO-9.01/s2": "More learners means more kg, so this quantity is directly proportional.",
@@ -9551,6 +11663,15 @@
           "135.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the days go from 6 to 9, and you want the kg (start at 90).",
           "RATIO-9.01/s2": "More days means more kg, so this quantity is directly proportional.",
@@ -9619,6 +11740,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The learners go 20 to 30 and the kg of rice 60 to 210; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the learners are indirect and the kg of rice are direct.",
@@ -9688,6 +11818,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The learners go 20 to 30 and the kg of rice 60 to 150; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the learners are indirect and the kg of rice are direct.",
@@ -9747,6 +11886,15 @@
           "96.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the learners go from 30 to 40, and you want the kg (start at 72).",
           "RATIO-9.01/s2": "More learners means more kg, so this quantity is directly proportional.",
@@ -9810,6 +11958,15 @@
           "144.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the days go from 6 to 9, and you want the kg (start at 96).",
           "RATIO-9.01/s2": "More days means more kg, so this quantity is directly proportional.",
@@ -9878,6 +12035,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The learners go 30 to 40 and the kg of rice 72 to 192; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the learners are indirect and the kg of rice are direct.",
@@ -9937,6 +12103,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "weeks",
+            "months",
+            "days"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the workers go from 30 to 20, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More workers means fewer days, so this quantity is indirectly proportional.",
@@ -10000,6 +12175,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "months",
+            "weeks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 8 to 6, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
@@ -10068,6 +12252,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "days",
+            "months",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 30 to 20 and the hours a day 8 to 6; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the hours a day are indirect.",
@@ -10127,6 +12320,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "weeks",
+            "months",
+            "days"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the workers go from 24 to 16, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More workers means fewer days, so this quantity is indirectly proportional.",
@@ -10190,6 +12392,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "months",
+            "weeks",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the hours a day go from 8 to 6, and you want the days (start at 12).",
           "RATIO-9.01/s2": "More hours a day means fewer days, so this quantity is indirectly proportional.",
@@ -10258,6 +12469,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "hours",
+            "days",
+            "months",
+            "weeks"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The workers go 24 to 16 and the hours a day 8 to 6; you want the days (start 12).",
           "RATIO-9.01/s2": "For the days, the workers are indirect and the hours a day are indirect.",
@@ -10317,6 +12537,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the learners go from 40 to 30, and you want the kg (start at 120).",
           "RATIO-9.01/s2": "More learners means more kg, so this quantity is directly proportional.",
@@ -10380,6 +12609,15 @@
           "72.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the learners go from 20 to 30, and you want the kg (start at 48).",
           "RATIO-9.01/s2": "More learners means more kg, so this quantity is directly proportional.",
@@ -10443,6 +12681,15 @@
           "108.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the days go from 6 to 9, and you want the kg (start at 72).",
           "RATIO-9.01/s2": "More days means more kg, so this quantity is directly proportional.",
@@ -10501,6 +12748,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "KSh",
+            "tonnes",
+            "g"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the learners go from 20 to 30, and you want the kg (start at 60).",
           "RATIO-9.01/s2": "More learners means more kg, so this quantity is directly proportional.",
@@ -10564,6 +12820,15 @@
           "135.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the days go from 6 to 9, and you want the kg (start at 90).",
           "RATIO-9.01/s2": "More days means more kg, so this quantity is directly proportional.",
@@ -10628,6 +12893,15 @@
           "135.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "You listed what changes here: the days go from 6 to 9, and you want the kg (start at 90).",
           "RATIO-9.01/s2": "More days means more kg, so this quantity is directly proportional.",
@@ -10696,6 +12970,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "days",
+          "choices": [
+            "days",
+            "weeks",
+            "hours",
+            "months"
+          ]
+        },
         "whys": {
           "RATIO-9.01/s1": "The learners go 40 to 30 and the kg of rice 120 to 120; you want the days (start 6).",
           "RATIO-9.01/s2": "For the days, the learners are indirect and the kg of rice are direct.",

@@ -1129,6 +1129,15 @@
           "label": null,
           "prompt": "(b) Write the amount in millions of shillings.",
           "marks": 1,
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "hours",
+              "kg",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

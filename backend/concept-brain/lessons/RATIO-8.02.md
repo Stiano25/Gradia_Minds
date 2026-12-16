@@ -30,7 +30,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.2 · Hard prere
 
 ## We do
 1. Cats to dogs is 4 : 5. What fraction are cats? (s1, s2) → 4 + 5 = 9 → **4/9**.
-2. 5/12 of a farm is maize and the rest is beans. Write maize : beans. (s3) → beans = 12 − 5 = 7 → **5 : 7**.
+2. 5/12 of a farm is maize and the rest is beans. Write maize : beans. (s3) → beans = 12 − 5 = 7 → **5 and 7**.
 3. Red : blue : green = 1 : 2 : 3. What fraction is green, in simplest form? (s1, s2, s4) → 1 + 2 + 3 = 6; green is 3/6 → **1/2**.
 
 ## You do — rounds of 5 (illustration)

@@ -268,6 +268,15 @@
         {
           "label": null,
           "prompt": "Grace saves KSh 120 in week 1, KSh 140 in week 2 and KSh 160 in week 3, and keeps the same pattern. How much does she save in week 4? (Leave out the units when you type.)",
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "KSh",
+              "hours",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -650,6 +659,15 @@
         {
           "label": null,
           "prompt": "A rover travels 13 km on day 1, 17 km on day 2 and 21 km on day 3. It keeps the same pattern. How many kilometres does it travel on day 8? (Leave out the units when you type.)",
+          "unit": {
+            "want": "km",
+            "choices": [
+              "cm",
+              "hours",
+              "m",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1040,6 +1058,15 @@
           "label": "(a)",
           "prompt": "How many seats are in row 4?",
           "marks": 1,
+          "unit": {
+            "want": "seats",
+            "choices": [
+              "hours",
+              "seats",
+              "kg",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1101,6 +1128,15 @@
           "label": "(b)",
           "prompt": "Hence find how many seats are in row 12.",
           "marks": 2,
+          "unit": {
+            "want": "seats",
+            "choices": [
+              "KSh",
+              "kg",
+              "seats",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1490,6 +1526,15 @@
           "label": "(b)",
           "prompt": "Hence find the reading at the end of hour 8. (Leave out the % sign when you type.)",
           "marks": 2,
+          "unit": {
+            "want": "%",
+            "choices": [
+              "kg",
+              "%",
+              "cm",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

@@ -67,6 +67,15 @@
       "960.00"
     ],
     "form": null,
+    "unit": {
+      "want": "KSh",
+      "choices": [
+        "KSh",
+        "kg",
+        "litres",
+        "hours"
+      ]
+    },
     "distractors": [
       {
         "value": "375",
@@ -94,8 +103,22 @@
     {
       "prompt": "6 pens cost KSh 90. Find the cost of 10 pens",
       "stepId": "RATIO-8.08/s2",
-      "answer": null,
-      "accepted": []
+      "answer": "150",
+      "accepted": [
+        "150",
+        "150.0",
+        "+150",
+        "150.00"
+      ],
+      "unit": {
+        "want": "KSh",
+        "choices": [
+          "KSh",
+          "kg",
+          "litres",
+          "hours"
+        ]
+      }
     },
     {
       "prompt": "A bus travels 180 km in 3 hours at a steady speed. How far in 5 hours?",
@@ -167,6 +190,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "oranges",
+          "choices": [
+            "KSh",
+            "hours",
+            "oranges",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 oranges ↔ KSh 200.",
           "RATIO-8.08/s2": "You divided 200 by 5: one orange is 200 ÷ 5 = KSh 40.",
@@ -218,6 +250,15 @@
           "1100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 kg ↔ KSh 660.",
           "RATIO-8.08/s2": "You divided 660 by 6: one kg is 660 ÷ 6 = KSh 110.",
@@ -269,6 +310,15 @@
           "40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "oranges",
+          "choices": [
+            "KSh",
+            "hours",
+            "oranges",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 10 oranges ↔ KSh 250.",
           "RATIO-8.08/s2": "You divided 250 by 10: one orange is 250 ÷ 10 = KSh 25.",
@@ -321,6 +371,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "oranges",
+          "choices": [
+            "KSh",
+            "hours",
+            "oranges",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 9 oranges ↔ KSh 405.",
           "RATIO-8.08/s2": "You divided 405 by 9: one orange is 405 ÷ 9 = KSh 45.",
@@ -372,6 +431,15 @@
           "1280.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 books ↔ KSh 480.",
           "RATIO-8.08/s2": "You divided 480 by 3: one book is 480 ÷ 3 = KSh 160.",
@@ -423,6 +491,15 @@
           "1760.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 kg ↔ KSh 440.",
           "RATIO-8.08/s2": "You divided 440 by 4: one kg is 440 ÷ 4 = KSh 110.",
@@ -474,6 +551,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "oranges",
+          "choices": [
+            "KSh",
+            "hours",
+            "oranges",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 9 oranges ↔ KSh 180.",
           "RATIO-8.08/s2": "You divided 180 by 9: one orange is 180 ÷ 9 = KSh 20.",
@@ -525,6 +611,15 @@
           "750.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 hours ↔ 600 km.",
           "RATIO-8.08/s2": "You divided 600 by 4: one hour is 600 ÷ 4 = 150 km.",
@@ -576,6 +671,15 @@
           "630.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 2 hours ↔ 210 km.",
           "RATIO-8.08/s2": "You divided 210 by 2: one hour is 210 ÷ 2 = 105 km.",
@@ -627,6 +731,15 @@
           "1200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 2 hours ↔ 300 km.",
           "RATIO-8.08/s2": "You divided 300 by 2: one hour is 300 ÷ 2 = 150 km.",
@@ -678,6 +791,15 @@
           "960.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 hours ↔ 480 km.",
           "RATIO-8.08/s2": "You divided 480 by 4: one hour is 480 ÷ 4 = 120 km.",
@@ -729,6 +851,15 @@
           "990.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 books ↔ KSh 330.",
           "RATIO-8.08/s2": "You divided 330 by 3: one book is 330 ÷ 3 = KSh 110.",
@@ -780,6 +911,15 @@
           "3200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 hours ↔ 800 km.",
           "RATIO-8.08/s2": "You divided 800 by 4: one hour is 800 ÷ 4 = 200 km.",
@@ -831,6 +971,15 @@
           "630.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 hours ↔ 420 km.",
           "RATIO-8.08/s2": "You divided 420 by 4: one hour is 420 ÷ 4 = 105 km.",
@@ -882,6 +1031,15 @@
           "630.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 2 kg ↔ KSh 210.",
           "RATIO-8.08/s2": "You divided 210 by 2: one kg is 210 ÷ 2 = KSh 105.",
@@ -933,6 +1091,15 @@
           "725.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 hours ↔ 435 km.",
           "RATIO-8.08/s2": "You divided 435 by 3: one hour is 435 ÷ 3 = 145 km.",
@@ -984,6 +1151,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "oranges",
+          "choices": [
+            "KSh",
+            "hours",
+            "oranges",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 11 oranges ↔ KSh 495.",
           "RATIO-8.08/s2": "You divided 495 by 11: one orange is 495 ÷ 11 = KSh 45.",
@@ -1035,6 +1211,15 @@
           "810.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 2 hours ↔ 270 km.",
           "RATIO-8.08/s2": "You divided 270 by 2: one hour is 270 ÷ 2 = 135 km.",
@@ -1086,6 +1271,15 @@
           "780.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 kg ↔ KSh 390.",
           "RATIO-8.08/s2": "You divided 390 by 3: one kg is 390 ÷ 3 = KSh 130.",
@@ -1137,6 +1331,15 @@
           "400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 books ↔ KSh 320.",
           "RATIO-8.08/s2": "You divided 320 by 4: one book is 320 ÷ 4 = KSh 80.",
@@ -1188,6 +1391,15 @@
           "1125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 hours ↔ 375 km.",
           "RATIO-8.08/s2": "You divided 375 by 5: one hour is 375 ÷ 5 = 75 km.",
@@ -1239,6 +1451,15 @@
           "360.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 hours ↔ 240 km.",
           "RATIO-8.08/s2": "You divided 240 by 4: one hour is 240 ÷ 4 = 60 km.",
@@ -1290,6 +1511,15 @@
           "625.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 2 hours ↔ 250 km.",
           "RATIO-8.08/s2": "You divided 250 by 2: one hour is 250 ÷ 2 = 125 km.",
@@ -1341,6 +1571,15 @@
           "33.00"
         ],
         "form": null,
+        "unit": {
+          "want": "oranges",
+          "choices": [
+            "KSh",
+            "hours",
+            "oranges",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 11 oranges ↔ KSh 165.",
           "RATIO-8.08/s2": "You divided 165 by 11: one orange is 165 ÷ 11 = KSh 15.",
@@ -1392,6 +1631,15 @@
           "1530.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 hours ↔ 510 km.",
           "RATIO-8.08/s2": "You divided 510 by 3: one hour is 510 ÷ 3 = 170 km.",
@@ -1443,6 +1691,15 @@
           "1210.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 kg ↔ KSh 330.",
           "RATIO-8.08/s2": "You divided 330 by 6: one kg is 330 ÷ 6 = KSh 55.",
@@ -1494,6 +1751,15 @@
           "2250.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 books ↔ KSh 600.",
           "RATIO-8.08/s2": "You divided 600 by 4: one book is 600 ÷ 4 = KSh 150.",
@@ -1545,6 +1811,15 @@
           "2475.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 hours ↔ 825 km.",
           "RATIO-8.08/s2": "You divided 825 by 5: one hour is 825 ÷ 5 = 165 km.",
@@ -1596,6 +1871,15 @@
           "2025.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 kg ↔ KSh 810.",
           "RATIO-8.08/s2": "You divided 810 by 6: one kg is 810 ÷ 6 = KSh 135.",
@@ -1647,6 +1931,15 @@
           "400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 2 kg ↔ KSh 200.",
           "RATIO-8.08/s2": "You divided 200 by 2: one kg is 200 ÷ 2 = KSh 100.",
@@ -1698,6 +1991,15 @@
           "750.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 kg ↔ KSh 450.",
           "RATIO-8.08/s2": "You divided 450 by 6: one kg is 450 ÷ 6 = KSh 75.",
@@ -1749,6 +2051,15 @@
           "425.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 kg ↔ KSh 255.",
           "RATIO-8.08/s2": "You divided 255 by 3: one kg is 255 ÷ 3 = KSh 85.",
@@ -1800,6 +2111,15 @@
           "425.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 kg ↔ KSh 340.",
           "RATIO-8.08/s2": "You divided 340 by 4: one kg is 340 ÷ 4 = KSh 85.",
@@ -1851,6 +2171,15 @@
           "1035.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 kg ↔ KSh 345.",
           "RATIO-8.08/s2": "You divided 345 by 3: one kg is 345 ÷ 3 = KSh 115.",
@@ -1902,6 +2231,15 @@
           "360.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 2 hours ↔ 240 km.",
           "RATIO-8.08/s2": "You divided 240 by 2: one hour is 240 ÷ 2 = 120 km.",
@@ -1953,6 +2291,15 @@
           "900.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 books ↔ KSh 450.",
           "RATIO-8.08/s2": "You divided 450 by 3: one book is 450 ÷ 3 = KSh 150.",
@@ -2004,6 +2351,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "oranges",
+          "choices": [
+            "KSh",
+            "hours",
+            "oranges",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 oranges ↔ KSh 225.",
           "RATIO-8.08/s2": "You divided 225 by 5: one orange is 225 ÷ 5 = KSh 45.",
@@ -2055,6 +2411,15 @@
           "1575.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 hours ↔ 525 km.",
           "RATIO-8.08/s2": "You divided 525 by 5: one hour is 525 ÷ 5 = 105 km.",
@@ -2106,6 +2471,15 @@
           "845.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 hours ↔ 325 km.",
           "RATIO-8.08/s2": "You divided 325 by 5: one hour is 325 ÷ 5 = 65 km.",
@@ -2157,6 +2531,15 @@
           "625.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 kg ↔ KSh 375.",
           "RATIO-8.08/s2": "You divided 375 by 3: one kg is 375 ÷ 3 = KSh 125.",
@@ -2208,6 +2591,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "oranges",
+          "choices": [
+            "KSh",
+            "hours",
+            "oranges",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 oranges ↔ KSh 240.",
           "RATIO-8.08/s2": "You divided 240 by 8: one orange is 240 ÷ 8 = KSh 30.",
@@ -2259,6 +2651,15 @@
           "48.00"
         ],
         "form": null,
+        "unit": {
+          "want": "oranges",
+          "choices": [
+            "KSh",
+            "hours",
+            "oranges",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 12 oranges ↔ KSh 300.",
           "RATIO-8.08/s2": "You divided 300 by 12: one orange is 300 ÷ 12 = KSh 25.",
@@ -2311,6 +2712,15 @@
           "900.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 books ↔ KSh 270.",
           "RATIO-8.08/s2": "You divided 270 by 3: one book is 270 ÷ 3 = KSh 90.",
@@ -2362,6 +2772,15 @@
           "650.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 books ↔ KSh 390.",
           "RATIO-8.08/s2": "You divided 390 by 3: one book is 390 ÷ 3 = KSh 130.",
@@ -2413,6 +2832,15 @@
           "800.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 hours ↔ 320 km.",
           "RATIO-8.08/s2": "You divided 320 by 4: one hour is 320 ÷ 4 = 80 km.",
@@ -2464,6 +2892,15 @@
           "2880.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 books ↔ KSh 720.",
           "RATIO-8.08/s2": "You divided 720 by 4: one book is 720 ÷ 4 = KSh 180.",
@@ -2515,6 +2952,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "oranges",
+          "choices": [
+            "KSh",
+            "hours",
+            "oranges",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 oranges ↔ KSh 105.",
           "RATIO-8.08/s2": "You divided 105 by 7: one orange is 105 ÷ 7 = KSh 15.",
@@ -2566,6 +3012,15 @@
           "32.00"
         ],
         "form": null,
+        "unit": {
+          "want": "oranges",
+          "choices": [
+            "KSh",
+            "hours",
+            "oranges",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 oranges ↔ KSh 360.",
           "RATIO-8.08/s2": "You divided 360 by 8: one orange is 360 ÷ 8 = KSh 45.",
@@ -2618,6 +3073,15 @@
           "250.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 kg ↔ KSh 200.",
           "RATIO-8.08/s2": "You divided 200 by 4: one kg is 200 ÷ 4 = KSh 50.",
@@ -2669,6 +3133,15 @@
           "475.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 hours ↔ 285 km.",
           "RATIO-8.08/s2": "You divided 285 by 3: one hour is 285 ÷ 3 = 95 km.",
@@ -2720,6 +3193,15 @@
           "450.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 books ↔ KSh 270.",
           "RATIO-8.08/s2": "You divided 270 by 3: one book is 270 ÷ 3 = KSh 90.",
@@ -2771,6 +3253,15 @@
           "880.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 2 kg ↔ KSh 220.",
           "RATIO-8.08/s2": "You divided 220 by 2: one kg is 220 ÷ 2 = KSh 110.",
@@ -2822,6 +3313,15 @@
           "810.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 hours ↔ 450 km.",
           "RATIO-8.08/s2": "You divided 450 by 5: one hour is 450 ÷ 5 = 90 km.",
@@ -2873,6 +3373,15 @@
           "875.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 hours ↔ 700 km.",
           "RATIO-8.08/s2": "You divided 700 by 4: one hour is 700 ÷ 4 = 175 km.",
@@ -2924,6 +3433,15 @@
           "1170.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 2 hours ↔ 390 km.",
           "RATIO-8.08/s2": "You divided 390 by 2: one hour is 390 ÷ 2 = 195 km.",
@@ -2975,6 +3493,15 @@
           "15.00"
         ],
         "form": null,
+        "unit": {
+          "want": "oranges",
+          "choices": [
+            "KSh",
+            "hours",
+            "oranges",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 oranges ↔ KSh 100.",
           "RATIO-8.08/s2": "You divided 100 by 5: one orange is 100 ÷ 5 = KSh 20.",
@@ -3026,6 +3553,15 @@
           "1100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 kg ↔ KSh 440.",
           "RATIO-8.08/s2": "You divided 440 by 4: one kg is 440 ÷ 4 = KSh 110.",
@@ -3077,6 +3613,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "oranges",
+          "choices": [
+            "KSh",
+            "hours",
+            "oranges",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 oranges ↔ KSh 225.",
           "RATIO-8.08/s2": "You divided 225 by 5: one orange is 225 ÷ 5 = KSh 45.",
@@ -3128,6 +3673,15 @@
           "1200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "hours",
+            "litres",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 kg ↔ KSh 900.",
           "RATIO-8.08/s2": "You divided 900 by 6: one kg is 900 ÷ 6 = KSh 150.",
@@ -3179,6 +3733,15 @@
           "440.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "km",
+            "cm",
+            "hours",
+            "m"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 2 hours ↔ 220 km.",
           "RATIO-8.08/s2": "You divided 220 by 2: one hour is 220 ÷ 2 = 110 km.",
@@ -3232,6 +3795,15 @@
           "220.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 11 litres ↔ 110 km.",
           "RATIO-8.08/s2": "You divided 110 by 11: one litre is 110 ÷ 11 = 10 km.",
@@ -3283,6 +3855,15 @@
           "440.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 11 litres ↔ 220 km.",
           "RATIO-8.08/s2": "You divided 220 by 11: one litre is 220 ÷ 11 = 20 km.",
@@ -3334,6 +3915,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pens",
+          "choices": [
+            "KSh",
+            "pens",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 10 pens ↔ KSh 250.",
           "RATIO-8.08/s2": "You divided 250 by 10: one pen is 250 ÷ 10 = KSh 25.",
@@ -3385,6 +3975,15 @@
           "1520.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "packets",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 minutes ↔ 760 packets.",
           "RATIO-8.08/s2": "You divided 760 by 8: one minute is 760 ÷ 8 = 95 packets.",
@@ -3436,6 +4035,15 @@
           "225.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 10 litres ↔ 150 km.",
           "RATIO-8.08/s2": "You divided 150 by 10: one litre is 150 ÷ 10 = 15 km.",
@@ -3487,6 +4095,15 @@
           "605.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "packets",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 minutes ↔ 385 packets.",
           "RATIO-8.08/s2": "You divided 385 by 7: one minute is 385 ÷ 7 = 55 packets.",
@@ -3538,6 +4155,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pens",
+          "choices": [
+            "KSh",
+            "pens",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 pens ↔ KSh 125.",
           "RATIO-8.08/s2": "You divided 125 by 5: one pen is 125 ÷ 5 = KSh 25.",
@@ -3581,6 +4207,15 @@
           "4080.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 metres ↔ KSh 3,060.",
           "RATIO-8.08/s2": "You divided 3,060 by 6: one metre is 3,060 ÷ 6 = KSh 510.",
@@ -3633,6 +4268,15 @@
           "880.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "packets",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 minutes ↔ 440 packets.",
           "RATIO-8.08/s2": "You divided 440 by 8: one minute is 440 ÷ 8 = 55 packets.",
@@ -3684,6 +4328,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pens",
+          "choices": [
+            "KSh",
+            "pens",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 10 pens ↔ KSh 200.",
           "RATIO-8.08/s2": "You divided 200 by 10: one pen is 200 ÷ 10 = KSh 20.",
@@ -3736,6 +4389,15 @@
           "600.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "packets",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 minutes ↔ 180 packets.",
           "RATIO-8.08/s2": "You divided 180 by 3: one minute is 180 ÷ 3 = 60 packets.",
@@ -3787,6 +4449,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pens",
+          "choices": [
+            "KSh",
+            "pens",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 pens ↔ KSh 200.",
           "RATIO-8.08/s2": "You divided 200 by 8: one pen is 200 ÷ 8 = KSh 25.",
@@ -3838,6 +4509,15 @@
           "5760.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 metres ↔ KSh 3,840.",
           "RATIO-8.08/s2": "You divided 3,840 by 8: one metre is 3,840 ÷ 8 = KSh 480.",
@@ -3890,6 +4570,15 @@
           "252.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "g",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 metres ↔ 168 kg.",
           "RATIO-8.08/s2": "You divided 168 by 4: one metre is 168 ÷ 4 = 42 kg.",
@@ -3941,6 +4630,15 @@
           "200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 litres ↔ 100 km.",
           "RATIO-8.08/s2": "You divided 100 by 5: one litre is 100 ÷ 5 = 20 km.",
@@ -3992,6 +4690,15 @@
           "300.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 litres ↔ 210 km.",
           "RATIO-8.08/s2": "You divided 210 by 7: one litre is 210 ÷ 7 = 30 km.",
@@ -4043,6 +4750,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pens",
+          "choices": [
+            "KSh",
+            "pens",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 pens ↔ KSh 240.",
           "RATIO-8.08/s2": "You divided 240 by 8: one pen is 240 ÷ 8 = KSh 30.",
@@ -4094,6 +4810,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pens",
+          "choices": [
+            "KSh",
+            "pens",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 pens ↔ KSh 150.",
           "RATIO-8.08/s2": "You divided 150 by 5: one pen is 150 ÷ 5 = KSh 30.",
@@ -4145,6 +4870,15 @@
           "600.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "g",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 metres ↔ 240 kg.",
           "RATIO-8.08/s2": "You divided 240 by 4: one metre is 240 ÷ 4 = 60 kg.",
@@ -4196,6 +4930,15 @@
           "400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 litres ↔ 100 km.",
           "RATIO-8.08/s2": "You divided 100 by 5: one litre is 100 ÷ 5 = 20 km.",
@@ -4247,6 +4990,15 @@
           "3400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 metres ↔ KSh 2,380.",
           "RATIO-8.08/s2": "You divided 2,380 by 7: one metre is 2,380 ÷ 7 = KSh 340.",
@@ -4299,6 +5051,15 @@
           "28.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pens",
+          "choices": [
+            "KSh",
+            "pens",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 pens ↔ KSh 140.",
           "RATIO-8.08/s2": "You divided 140 by 7: one pen is 140 ÷ 7 = KSh 20.",
@@ -4350,6 +5111,15 @@
           "6860.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 metres ↔ KSh 2,940.",
           "RATIO-8.08/s2": "You divided 2,940 by 6: one metre is 2,940 ÷ 6 = KSh 490.",
@@ -4402,6 +5172,15 @@
           "300.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "g",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 metres ↔ 210 kg.",
           "RATIO-8.08/s2": "You divided 210 by 7: one metre is 210 ÷ 7 = 30 kg.",
@@ -4453,6 +5232,15 @@
           "528.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "g",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 metres ↔ 396 kg.",
           "RATIO-8.08/s2": "You divided 396 by 6: one metre is 396 ÷ 6 = 66 kg.",
@@ -4504,6 +5292,15 @@
           "8670.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 metres ↔ KSh 2,550.",
           "RATIO-8.08/s2": "You divided 2,550 by 5: one metre is 2,550 ÷ 5 = KSh 510.",
@@ -4556,6 +5353,15 @@
           "225.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 9 litres ↔ 135 km.",
           "RATIO-8.08/s2": "You divided 135 by 9: one litre is 135 ÷ 9 = 15 km.",
@@ -4607,6 +5413,15 @@
           "528.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "g",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 metres ↔ 264 kg.",
           "RATIO-8.08/s2": "You divided 264 by 4: one metre is 264 ÷ 4 = 66 kg.",
@@ -4658,6 +5473,15 @@
           "400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 12 litres ↔ 120 km.",
           "RATIO-8.08/s2": "You divided 120 by 12: one litre is 120 ÷ 12 = 10 km.",
@@ -4709,6 +5533,15 @@
           "1470.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "packets",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 minutes ↔ 420 packets.",
           "RATIO-8.08/s2": "You divided 420 by 6: one minute is 420 ÷ 6 = 70 packets.",
@@ -4760,6 +5593,15 @@
           "1000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "packets",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 minutes ↔ 300 packets.",
           "RATIO-8.08/s2": "You divided 300 by 6: one minute is 300 ÷ 6 = 50 packets.",
@@ -4811,6 +5653,15 @@
           "400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "packets",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 minutes ↔ 200 packets.",
           "RATIO-8.08/s2": "You divided 200 by 5: one minute is 200 ÷ 5 = 40 packets.",
@@ -4862,6 +5713,15 @@
           "10140.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 9 metres ↔ KSh 3,510.",
           "RATIO-8.08/s2": "You divided 3,510 by 9: one metre is 3,510 ÷ 9 = KSh 390.",
@@ -4914,6 +5774,15 @@
           "315.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 litres ↔ 105 km.",
           "RATIO-8.08/s2": "You divided 105 by 7: one litre is 105 ÷ 7 = 15 km.",
@@ -4965,6 +5834,15 @@
           "540.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 9 litres ↔ 180 km.",
           "RATIO-8.08/s2": "You divided 180 by 9: one litre is 180 ÷ 9 = 20 km.",
@@ -5016,6 +5894,15 @@
           "240.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "g",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 metres ↔ 180 kg.",
           "RATIO-8.08/s2": "You divided 180 by 6: one metre is 180 ÷ 6 = 30 kg.",
@@ -5067,6 +5954,15 @@
           "32.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pens",
+          "choices": [
+            "KSh",
+            "pens",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 pens ↔ KSh 200.",
           "RATIO-8.08/s2": "You divided 200 by 8: one pen is 200 ÷ 8 = KSh 25.",
@@ -5118,6 +6014,15 @@
           "2000.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "packets",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 minutes ↔ 700 packets.",
           "RATIO-8.08/s2": "You divided 700 by 7: one minute is 700 ÷ 7 = 100 packets.",
@@ -5169,6 +6074,15 @@
           "180.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 litres ↔ 150 km.",
           "RATIO-8.08/s2": "You divided 150 by 5: one litre is 150 ÷ 5 = 30 km.",
@@ -5220,6 +6134,15 @@
           "1445.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "packets",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 minutes ↔ 595 packets.",
           "RATIO-8.08/s2": "You divided 595 by 7: one minute is 595 ÷ 7 = 85 packets.",
@@ -5271,6 +6194,15 @@
           "1440.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "g",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 metres ↔ 360 kg.",
           "RATIO-8.08/s2": "You divided 360 by 5: one metre is 360 ÷ 5 = 72 kg.",
@@ -5322,6 +6254,15 @@
           "3680.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 metres ↔ KSh 2,760.",
           "RATIO-8.08/s2": "You divided 2,760 by 6: one metre is 2,760 ÷ 6 = KSh 460.",
@@ -5374,6 +6315,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pens",
+          "choices": [
+            "KSh",
+            "pens",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 pens ↔ KSh 125.",
           "RATIO-8.08/s2": "You divided 125 by 5: one pen is 125 ÷ 5 = KSh 25.",
@@ -5425,6 +6375,15 @@
           "400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 11 litres ↔ 220 km.",
           "RATIO-8.08/s2": "You divided 220 by 11: one litre is 220 ÷ 11 = 20 km.",
@@ -5476,6 +6435,15 @@
           "10260.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 9 metres ↔ KSh 5,130.",
           "RATIO-8.08/s2": "You divided 5,130 by 9: one metre is 5,130 ÷ 9 = KSh 570.",
@@ -5528,6 +6496,15 @@
           "660.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 11 litres ↔ 330 km.",
           "RATIO-8.08/s2": "You divided 330 by 11: one litre is 330 ÷ 11 = 30 km.",
@@ -5579,6 +6556,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pens",
+          "choices": [
+            "KSh",
+            "pens",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 9 pens ↔ KSh 360.",
           "RATIO-8.08/s2": "You divided 360 by 9: one pen is 360 ÷ 9 = KSh 40.",
@@ -5631,6 +6617,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pens",
+          "choices": [
+            "KSh",
+            "pens",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 pens ↔ KSh 120.",
           "RATIO-8.08/s2": "You divided 120 by 6: one pen is 120 ÷ 6 = KSh 20.",
@@ -5682,6 +6677,15 @@
           "630.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "packets",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 minutes ↔ 210 packets.",
           "RATIO-8.08/s2": "You divided 210 by 3: one minute is 210 ÷ 3 = 70 packets.",
@@ -5733,6 +6737,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pens",
+          "choices": [
+            "KSh",
+            "pens",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 pens ↔ KSh 210.",
           "RATIO-8.08/s2": "You divided 210 by 6: one pen is 210 ÷ 6 = KSh 35.",
@@ -5785,6 +6798,15 @@
           "792.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "g",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 metres ↔ 396 kg.",
           "RATIO-8.08/s2": "You divided 396 by 6: one metre is 396 ÷ 6 = 66 kg.",
@@ -5836,6 +6858,15 @@
           "990.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "g",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 metres ↔ 330 kg.",
           "RATIO-8.08/s2": "You divided 330 by 5: one metre is 330 ÷ 5 = 66 kg.",
@@ -5887,6 +6918,15 @@
           "10800.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 metres ↔ KSh 2,700.",
           "RATIO-8.08/s2": "You divided 2,700 by 5: one metre is 2,700 ÷ 5 = KSh 540.",
@@ -5939,6 +6979,15 @@
           "8400.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 metres ↔ KSh 2,100.",
           "RATIO-8.08/s2": "You divided 2,100 by 5: one metre is 2,100 ÷ 5 = KSh 420.",
@@ -5991,6 +7040,15 @@
           "180.00"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 litres ↔ 60 km.",
           "RATIO-8.08/s2": "You divided 60 by 4: one litre is 60 ÷ 4 = 15 km.",
@@ -6042,6 +7100,15 @@
           "3300.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "hours",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 metres ↔ KSh 1,650.",
           "RATIO-8.08/s2": "You divided 1,650 by 5: one metre is 1,650 ÷ 5 = KSh 330.",
@@ -6094,6 +7161,15 @@
           "30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "pens",
+          "choices": [
+            "KSh",
+            "pens",
+            "hours",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 pens ↔ KSh 180.",
           "RATIO-8.08/s2": "You divided 180 by 6: one pen is 180 ÷ 6 = KSh 30.",
@@ -6145,6 +7221,15 @@
           "336.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "g",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 metres ↔ 252 kg.",
           "RATIO-8.08/s2": "You divided 252 by 6: one metre is 252 ÷ 6 = 42 kg.",
@@ -6196,6 +7281,15 @@
           "450.00"
         ],
         "form": null,
+        "unit": {
+          "want": "packets",
+          "choices": [
+            "packets",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 2 minutes ↔ 150 packets.",
           "RATIO-8.08/s2": "You divided 150 by 2: one minute is 150 ÷ 2 = 75 packets.",
@@ -6247,6 +7341,15 @@
           "540.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "g",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 metres ↔ 360 kg.",
           "RATIO-8.08/s2": "You divided 360 by 6: one metre is 360 ÷ 6 = 60 kg.",
@@ -6304,6 +7407,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 5 minutes ↔ 300 litres.",
           "RATIO-8.08/s2": "You divided 300 by 5 to find the value of one minute: 300 ÷ 5 = 60.",
@@ -6355,6 +7467,15 @@
           "360.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "litres",
+            "ml"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 minutes ↔ 300 litres.",
           "RATIO-8.08/s2": "You divided 300 by 5: one minute is 300 ÷ 5 = 60 litres.",
@@ -6421,6 +7542,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "seconds",
+            "minutes",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 minutes ↔ 300 litres.",
           "RATIO-8.08/s2": "You divided 300 by 5: one minute is 300 ÷ 5 = 60 litres.",
@@ -6479,6 +7609,15 @@
           "20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 4 minutes ↔ 80 litres.",
           "RATIO-8.08/s2": "You divided 80 by 4 to find the value of one minute: 80 ÷ 4 = 20.",
@@ -6530,6 +7669,15 @@
           "200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "litres",
+            "ml"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 minutes ↔ 80 litres.",
           "RATIO-8.08/s2": "You divided 80 by 4: one minute is 80 ÷ 4 = 20 litres.",
@@ -6596,6 +7744,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "seconds",
+            "minutes",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 minutes ↔ 80 litres.",
           "RATIO-8.08/s2": "You divided 80 by 4: one minute is 80 ÷ 4 = 20 litres.",
@@ -6653,6 +7810,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "bags",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 5 acres ↔ 120 bags.",
           "RATIO-8.08/s2": "You divided 120 by 5 to find the value of one acre: 120 ÷ 5 = 24.",
@@ -6704,6 +7870,15 @@
           "192.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 acres ↔ 120 bags.",
           "RATIO-8.08/s2": "You divided 120 by 5: one acre is 120 ÷ 5 = 24 bags.",
@@ -6770,6 +7945,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "acres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 acres ↔ 120 bags.",
           "RATIO-8.08/s2": "You divided 120 by 5: one acre is 120 ÷ 5 = 24 bags.",
@@ -6827,6 +8011,15 @@
           "75.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 5 kg ↔ KSh 375.",
           "RATIO-8.08/s2": "You divided 375 by 5 to find the value of one kg: 375 ÷ 5 = 75.",
@@ -6878,6 +8071,15 @@
           "1125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 kg ↔ KSh 375.",
           "RATIO-8.08/s2": "You divided 375 by 5: one kg is 375 ÷ 5 = KSh 75.",
@@ -6944,6 +8146,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 kg ↔ KSh 375.",
           "RATIO-8.08/s2": "You divided 375 by 5: one kg is 375 ÷ 5 = KSh 75.",
@@ -7001,6 +8212,15 @@
           "65.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 7 kg ↔ KSh 455.",
           "RATIO-8.08/s2": "You divided 455 by 7 to find the value of one kg: 455 ÷ 7 = 65.",
@@ -7052,6 +8272,15 @@
           "845.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 kg ↔ KSh 455.",
           "RATIO-8.08/s2": "You divided 455 by 7: one kg is 455 ÷ 7 = KSh 65.",
@@ -7118,6 +8347,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 kg ↔ KSh 455.",
           "RATIO-8.08/s2": "You divided 455 by 7: one kg is 455 ÷ 7 = KSh 65.",
@@ -7176,6 +8414,15 @@
           "75.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 6 kg ↔ KSh 450.",
           "RATIO-8.08/s2": "You divided 450 by 6 to find the value of one kg: 450 ÷ 6 = 75.",
@@ -7227,6 +8474,15 @@
           "1500.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 kg ↔ KSh 450.",
           "RATIO-8.08/s2": "You divided 450 by 6: one kg is 450 ÷ 6 = KSh 75.",
@@ -7293,6 +8549,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 kg ↔ KSh 450.",
           "RATIO-8.08/s2": "You divided 450 by 6: one kg is 450 ÷ 6 = KSh 75.",
@@ -7351,6 +8616,15 @@
           "55.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 8 minutes ↔ 440 litres.",
           "RATIO-8.08/s2": "You divided 440 by 8 to find the value of one minute: 440 ÷ 8 = 55.",
@@ -7402,6 +8676,15 @@
           "605.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "litres",
+            "ml"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 minutes ↔ 440 litres.",
           "RATIO-8.08/s2": "You divided 440 by 8: one minute is 440 ÷ 8 = 55 litres.",
@@ -7468,6 +8751,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "seconds",
+            "minutes",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 minutes ↔ 440 litres.",
           "RATIO-8.08/s2": "You divided 440 by 8: one minute is 440 ÷ 8 = 55 litres.",
@@ -7526,6 +8818,15 @@
           "105.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 7 kg ↔ KSh 735.",
           "RATIO-8.08/s2": "You divided 735 by 7 to find the value of one kg: 735 ÷ 7 = 105.",
@@ -7577,6 +8878,15 @@
           "2205.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 kg ↔ KSh 735.",
           "RATIO-8.08/s2": "You divided 735 by 7: one kg is 735 ÷ 7 = KSh 105.",
@@ -7643,6 +8953,15 @@
           "21.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 kg ↔ KSh 735.",
           "RATIO-8.08/s2": "You divided 735 by 7: one kg is 735 ÷ 7 = KSh 105.",
@@ -7701,6 +9020,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "bags",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 8 acres ↔ 176 bags.",
           "RATIO-8.08/s2": "You divided 176 by 8 to find the value of one acre: 176 ÷ 8 = 22.",
@@ -7752,6 +9080,15 @@
           "242.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 acres ↔ 176 bags.",
           "RATIO-8.08/s2": "You divided 176 by 8: one acre is 176 ÷ 8 = 22 bags.",
@@ -7818,6 +9155,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "acres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 acres ↔ 176 bags.",
           "RATIO-8.08/s2": "You divided 176 by 8: one acre is 176 ÷ 8 = 22 bags.",
@@ -7875,6 +9221,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 8 minutes ↔ 480 litres.",
           "RATIO-8.08/s2": "You divided 480 by 8 to find the value of one minute: 480 ÷ 8 = 60.",
@@ -7926,6 +9281,15 @@
           "1440.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "litres",
+            "ml"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 minutes ↔ 480 litres.",
           "RATIO-8.08/s2": "You divided 480 by 8: one minute is 480 ÷ 8 = 60 litres.",
@@ -7992,6 +9356,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "seconds",
+            "minutes",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 minutes ↔ 480 litres.",
           "RATIO-8.08/s2": "You divided 480 by 8: one minute is 480 ÷ 8 = 60 litres.",
@@ -8049,6 +9422,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "bags",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 7 acres ↔ 168 bags.",
           "RATIO-8.08/s2": "You divided 168 by 7 to find the value of one acre: 168 ÷ 7 = 24.",
@@ -8100,6 +9482,15 @@
           "336.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 acres ↔ 168 bags.",
           "RATIO-8.08/s2": "You divided 168 by 7: one acre is 168 ÷ 7 = 24 bags.",
@@ -8166,6 +9557,15 @@
           "14.00"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "acres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 7 acres ↔ 168 bags.",
           "RATIO-8.08/s2": "You divided 168 by 7: one acre is 168 ÷ 7 = 24 bags.",
@@ -8223,6 +9623,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "bags",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 4 acres ↔ 72 bags.",
           "RATIO-8.08/s2": "You divided 72 by 4 to find the value of one acre: 72 ÷ 4 = 18.",
@@ -8274,6 +9683,15 @@
           "216.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 acres ↔ 72 bags.",
           "RATIO-8.08/s2": "You divided 72 by 4: one acre is 72 ÷ 4 = 18 bags.",
@@ -8340,6 +9758,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "acres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 acres ↔ 72 bags.",
           "RATIO-8.08/s2": "You divided 72 by 4: one acre is 72 ÷ 4 = 18 bags.",
@@ -8397,6 +9824,15 @@
           "50.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 6 kg ↔ KSh 300.",
           "RATIO-8.08/s2": "You divided 300 by 6 to find the value of one kg: 300 ÷ 6 = 50.",
@@ -8448,6 +9884,15 @@
           "600.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 kg ↔ KSh 300.",
           "RATIO-8.08/s2": "You divided 300 by 6: one kg is 300 ÷ 6 = KSh 50.",
@@ -8514,6 +9959,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 kg ↔ KSh 300.",
           "RATIO-8.08/s2": "You divided 300 by 6: one kg is 300 ÷ 6 = KSh 50.",
@@ -8571,6 +10025,15 @@
           "70.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 6 kg ↔ KSh 420.",
           "RATIO-8.08/s2": "You divided 420 by 6 to find the value of one kg: 420 ÷ 6 = 70.",
@@ -8622,6 +10085,15 @@
           "1680.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 kg ↔ KSh 420.",
           "RATIO-8.08/s2": "You divided 420 by 6: one kg is 420 ÷ 6 = KSh 70.",
@@ -8688,6 +10160,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 kg ↔ KSh 420.",
           "RATIO-8.08/s2": "You divided 420 by 6: one kg is 420 ÷ 6 = KSh 70.",
@@ -8746,6 +10227,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 6 minutes ↔ 360 litres.",
           "RATIO-8.08/s2": "You divided 360 by 6 to find the value of one minute: 360 ÷ 6 = 60.",
@@ -8797,6 +10287,15 @@
           "540.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "litres",
+            "ml"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 minutes ↔ 360 litres.",
           "RATIO-8.08/s2": "You divided 360 by 6: one minute is 360 ÷ 6 = 60 litres.",
@@ -8863,6 +10362,15 @@
           "24.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "seconds",
+            "minutes",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 minutes ↔ 360 litres.",
           "RATIO-8.08/s2": "You divided 360 by 6: one minute is 360 ÷ 6 = 60 litres.",
@@ -8921,6 +10429,15 @@
           "105.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 6 kg ↔ KSh 630.",
           "RATIO-8.08/s2": "You divided 630 by 6 to find the value of one kg: 630 ÷ 6 = 105.",
@@ -8972,6 +10489,15 @@
           "2205.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 kg ↔ KSh 630.",
           "RATIO-8.08/s2": "You divided 630 by 6: one kg is 630 ÷ 6 = KSh 105.",
@@ -9038,6 +10564,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 kg ↔ KSh 630.",
           "RATIO-8.08/s2": "You divided 630 by 6: one kg is 630 ÷ 6 = KSh 105.",
@@ -9102,6 +10637,15 @@
           "352.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "bags",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 acres ↔ 176 bags.",
           "RATIO-8.08/s2": "You divided 176 by 8: one acre is 176 ÷ 8 = 22 bags.",
@@ -9168,6 +10712,15 @@
           "32.00"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "KSh",
+            "hours",
+            "kg",
+            "acres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 acres ↔ 176 bags.",
           "RATIO-8.08/s2": "You divided 176 by 8: one acre is 176 ÷ 8 = 22 bags.",
@@ -9225,6 +10778,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 3 minutes ↔ 75 litres.",
           "RATIO-8.08/s2": "You divided 75 by 3 to find the value of one minute: 75 ÷ 3 = 25.",
@@ -9276,6 +10838,15 @@
           "125.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "litres",
+            "ml"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 minutes ↔ 75 litres.",
           "RATIO-8.08/s2": "You divided 75 by 3: one minute is 75 ÷ 3 = 25 litres.",
@@ -9342,6 +10913,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "seconds",
+            "minutes",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 minutes ↔ 75 litres.",
           "RATIO-8.08/s2": "You divided 75 by 3: one minute is 75 ÷ 3 = 25 litres.",
@@ -9399,6 +10979,15 @@
           "105.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 3 kg ↔ KSh 315.",
           "RATIO-8.08/s2": "You divided 315 by 3 to find the value of one kg: 315 ÷ 3 = 105.",
@@ -9450,6 +11039,15 @@
           "945.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 kg ↔ KSh 315.",
           "RATIO-8.08/s2": "You divided 315 by 3: one kg is 315 ÷ 3 = KSh 105.",
@@ -9516,6 +11114,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "tonnes",
+            "KSh",
+            "g",
+            "kg"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 kg ↔ KSh 315.",
           "RATIO-8.08/s2": "You divided 315 by 3: one kg is 315 ÷ 3 = KSh 105.",
@@ -9573,6 +11180,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 4 minutes ↔ 240 litres.",
           "RATIO-8.08/s2": "You divided 240 by 4 to find the value of one minute: 240 ÷ 4 = 60.",
@@ -9624,6 +11240,15 @@
           "480.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "litres",
+            "ml"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 minutes ↔ 240 litres.",
           "RATIO-8.08/s2": "You divided 240 by 4: one minute is 240 ÷ 4 = 60 litres.",
@@ -9690,6 +11315,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "seconds",
+            "minutes",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 minutes ↔ 240 litres.",
           "RATIO-8.08/s2": "You divided 240 by 4: one minute is 240 ÷ 4 = 60 litres.",
@@ -9753,6 +11387,15 @@
           "1200.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "litres",
+            "ml"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 minutes ↔ 360 litres.",
           "RATIO-8.08/s2": "You divided 360 by 6: one minute is 360 ÷ 6 = 60 litres.",
@@ -9815,6 +11458,15 @@
           "22.00"
         ],
         "form": null,
+        "unit": {
+          "want": "bags",
+          "choices": [
+            "kg",
+            "bags",
+            "hours",
+            "KSh"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 8 acres ↔ 176 bags.",
           "RATIO-8.08/s2": "You divided 176 by 8 to find the value of one acre: 176 ÷ 8 = 22.",
@@ -9860,6 +11512,15 @@
           "60.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "KSh",
+            "ml",
+            "litres"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair with its labels: 6 minutes ↔ 360 litres.",
           "RATIO-8.08/s2": "You divided 360 by 6 to find the value of one minute: 360 ÷ 6 = 60.",
@@ -9915,6 +11576,15 @@
           "12.00"
         ],
         "form": null,
+        "unit": {
+          "want": "minutes",
+          "choices": [
+            "seconds",
+            "minutes",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 6 minutes ↔ 360 litres.",
           "RATIO-8.08/s2": "You divided 360 by 6: one minute is 360 ÷ 6 = 60 litres.",

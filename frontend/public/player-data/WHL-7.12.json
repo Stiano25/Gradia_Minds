@@ -2862,6 +2862,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "people",
+          "choices": [
+            "people",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 6: 13 − 6 = 7.",
           "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 6 = 7. Then 7 + 4 = 11, a multiple of 11, so the remainder is 4."
@@ -3603,6 +3612,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "people",
+          "choices": [
+            "people",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 9: 13 − 9 = 4.",
           "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 9 = 4. Then 4 − 4 = 0, a multiple of 11, so the remainder is 4."
@@ -3952,6 +3970,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "people",
+          "choices": [
+            "people",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.12/s3": "The plus digits add to 16 and the minus digits to 1: 16 − 1 = 15.",
           "WHL-7.12/s4": "Plus digits take away minus digits: 16 − 1 = 15. Then 15 − 4 = 11, a multiple of 11, so the remainder is 4."
@@ -4149,6 +4176,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "people",
+          "choices": [
+            "people",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.12/s3": "The plus digits add to 10 and the minus digits to 6: 10 − 6 = 4.",
           "WHL-7.12/s4": "Plus digits take away minus digits: 10 − 6 = 4. Then 4 + 7 = 11, a multiple of 11, so the remainder is 7."
@@ -4343,6 +4379,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "people",
+          "choices": [
+            "people",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.12/s3": "The plus digits add to 14 and the minus digits to 0: 14 − 0 = 14.",
           "WHL-7.12/s4": "Plus digits take away minus digits: 14 − 0 = 14. Then 14 + 8 = 22, a multiple of 11, so the remainder is 8."
@@ -4530,6 +4575,15 @@
           "1.00"
         ],
         "form": null,
+        "unit": {
+          "want": "people",
+          "choices": [
+            "people",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.12/s3": "The plus digits add to 10 and the minus digits to 11: 10 − 11 = -1.",
           "WHL-7.12/s4": "Plus digits take away minus digits: 10 − 11 = -1. Then -1 + 1 = 0, a multiple of 11, so the remainder is 1."
@@ -4725,6 +4779,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "people",
+          "choices": [
+            "people",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.12/s3": "The plus digits add to 7 and the minus digits to 12: 7 − 12 = -5.",
           "WHL-7.12/s4": "Plus digits take away minus digits: 7 − 12 = -5. Then -5 + 5 = 0, a multiple of 11, so the remainder is 5."
@@ -4882,6 +4945,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "people",
+          "choices": [
+            "people",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.12/s3": "The plus digits add to 14 and the minus digits to 5: 14 − 5 = 9.",
           "WHL-7.12/s4": "Plus digits take away minus digits: 14 − 5 = 9. Then 9 + 2 = 11, a multiple of 11, so the remainder is 2."
@@ -4935,6 +5007,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "people",
+          "choices": [
+            "people",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 9: 13 − 9 = 4.",
           "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 9 = 4. Then 4 + 7 = 11, a multiple of 11, so the remainder is 7."
@@ -5088,6 +5169,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "people",
+          "choices": [
+            "people",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.12/s3": "The plus digits add to 10 and the minus digits to 2: 10 − 2 = 8.",
           "WHL-7.12/s4": "Plus digits take away minus digits: 10 − 2 = 8. Then 8 − 8 = 0, a multiple of 11, so the remainder is 8."
@@ -5240,6 +5330,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "people",
+          "choices": [
+            "people",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 10: 13 − 10 = 3.",
           "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 10 = 3. Then 3 + 8 = 11, a multiple of 11, so the remainder is 8."
@@ -5717,6 +5816,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "people",
+          "choices": [
+            "people",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 5: 13 − 5 = 8.",
           "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 5 = 8. Then 8 + 3 = 11, a multiple of 11, so the remainder is 3."

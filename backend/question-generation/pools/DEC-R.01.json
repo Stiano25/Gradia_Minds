@@ -312,6 +312,15 @@
             "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
             "DEC-R.01/s4": "You checked it shrank: 95 ÷ 1000 is 0.095, which is smaller."
           },
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "g",
+              "tonnes",
+              "KSh",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -629,6 +638,15 @@
             "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 9.4 x 100 is 940, which is bigger."
           },
+          "unit": {
+            "want": "cm",
+            "choices": [
+              "m",
+              "mm",
+              "cm",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -708,6 +726,15 @@
             "DEC-R.01/s1": "You counted 3 zeros in 1000.",
             "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 7.5 x 1000 is 7500, which is bigger."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "cm",
+              "m",
+              "km"
+            ]
           },
           "answer": {
             "value": {
@@ -790,6 +817,15 @@
             "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 0.58 x 100 is 58, which is bigger."
           },
+          "unit": {
+            "want": "cm",
+            "choices": [
+              "cm",
+              "m",
+              "km",
+              "mm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -856,6 +892,15 @@
             "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 58 x 100 is 5800, which is bigger."
           },
+          "unit": {
+            "want": "cm",
+            "choices": [
+              "mm",
+              "km",
+              "m",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -921,6 +966,15 @@
             "DEC-R.01/s1": "You counted 2 zeros in 100.",
             "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
             "DEC-R.01/s4": "You checked it shrank: 5800 ÷ 100 is 58, which is smaller."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "cm",
+              "m",
+              "km"
+            ]
           },
           "answer": {
             "value": {
@@ -1004,6 +1058,15 @@
             "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 9.4 x 1000 is 9400, which is bigger."
           },
+          "unit": {
+            "want": "g",
+            "choices": [
+              "kg",
+              "tonnes",
+              "KSh",
+              "g"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1069,6 +1132,15 @@
             "DEC-R.01/s1": "You counted 2 zeros in 100.",
             "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 9.4 x 100 is 940, which is bigger."
+          },
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "kg",
+              "KSh",
+              "tonnes",
+              "g"
+            ]
           },
           "answer": {
             "value": {
@@ -1152,6 +1224,15 @@
             "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 0.03 x 100 is 3, which is bigger."
           },
+          "unit": {
+            "want": "cm",
+            "choices": [
+              "mm",
+              "m",
+              "km",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1217,6 +1298,15 @@
             "DEC-R.01/s1": "You counted 2 zeros in 100.",
             "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 0.03 x 100 is 3, which is bigger."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "mm",
+              "km",
+              "m",
+              "cm"
+            ]
           },
           "answer": {
             "value": {

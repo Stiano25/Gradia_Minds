@@ -241,6 +241,15 @@
           "6.160"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -295,6 +304,15 @@
           "12.120"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -451,6 +469,15 @@
           "4.690"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -497,6 +524,15 @@
           "14.280"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -839,6 +875,15 @@
           "17.230"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -1048,6 +1093,15 @@
           "16.430"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -1206,6 +1260,15 @@
           "16.790"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -1605,6 +1668,15 @@
           "11.580"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -1814,6 +1886,15 @@
           "13.040"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -1868,6 +1949,15 @@
           "15.560"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -2234,6 +2324,15 @@
           "8.490"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -2541,6 +2640,15 @@
           "9.060"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -2595,6 +2703,15 @@
           "12.850"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -2649,6 +2766,15 @@
           "4.120"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -2744,6 +2870,15 @@
           "8.120"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -2896,6 +3031,15 @@
           "11.790"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -3193,6 +3337,15 @@
           "9.750"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -3354,6 +3507,15 @@
           "114.240"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -3408,6 +3570,15 @@
           "9139.360"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 95.6 x² = .",
@@ -3508,6 +3679,15 @@
           "102.340"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -3613,6 +3793,15 @@
           "93.020"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -3776,6 +3965,15 @@
           "1317.690"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 36.3 x² = .",
@@ -3825,6 +4023,15 @@
           "428.490"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 20.7 x² = .",
@@ -3925,6 +4132,15 @@
           "3906.250"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 62.5 x² = .",
@@ -4072,6 +4288,15 @@
           "4044.960"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 63.6 x² = .",
@@ -4121,6 +4346,15 @@
           "137.930"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -4175,6 +4409,15 @@
           "104.790"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -4229,6 +4472,15 @@
           "124.330"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -4283,6 +4535,15 @@
           "4303.360"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 65.6 x² = .",
@@ -4385,6 +4646,15 @@
           "100.650"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -4543,6 +4813,15 @@
           "5745.640"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 75.8 x² = .",
@@ -4592,6 +4871,15 @@
           "131.230"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -4646,6 +4934,15 @@
           "133.840"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -4807,6 +5104,15 @@
           "1421.290"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 37.7 x² = .",
@@ -4909,6 +5215,15 @@
           "101.240"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -4963,6 +5278,15 @@
           "8760.960"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 93.6 x² = .",
@@ -5012,6 +5336,15 @@
           "4596.840"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 67.8 x² = .",
@@ -5061,6 +5394,15 @@
           "2043.040"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 45.2 x² = .",
@@ -5435,6 +5777,15 @@
           "5898.240"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 76.8 x² = .",
@@ -5639,6 +5990,15 @@
           "1428.840"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 37.8 x² = .",
@@ -5792,6 +6152,15 @@
           "4872.040"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 69.8 x² = .",
@@ -6045,6 +6414,15 @@
           "7603.840"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 87.2 x² = .",
@@ -6094,6 +6472,15 @@
           "7310.250"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 85.5 x² = .",
@@ -6143,6 +6530,15 @@
           "2959.360"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 54.4 x² = .",
@@ -6192,6 +6588,15 @@
           "5821.690"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 76.3 x² = .",
@@ -6241,6 +6646,15 @@
           "3271.840"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 57.2 x² = .",
@@ -6290,6 +6704,15 @@
           "8519.290"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 92.3 x² = .",
@@ -6339,6 +6762,15 @@
           "7832.250"
         ],
         "form": null,
+        "unit": {
+          "want": "cm²",
+          "choices": [
+            "cm",
+            "m²",
+            "mm²",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Area of a square is side × side, so the key is x², and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole number with its point: 88.5 x² = .",
@@ -6394,6 +6826,15 @@
           "9.70"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -6458,6 +6899,15 @@
           "9.830"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -6527,6 +6977,15 @@
           "0.130"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Both heights were already rounded, so the difference is the new height take away the old one.",
           "POW-8.02/s2": "Use the two answers you wrote down: 9.83 m and 9.70 m.",
@@ -7008,6 +7467,15 @@
           "10.90"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "round": {
           "places": 1
         },
@@ -7073,6 +7541,15 @@
           "158.760"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "The area of a square is side × side, so press the x² key and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole side with its point: 12.6 x² = .",
@@ -7139,6 +7616,15 @@
           "1.70"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "\"How much longer\" compares two lengths, so it is the longer side take away the shorter side.",
           "POW-8.02/s2": "Use the side you wrote down in the first part, 10.9 m, and not the whole display.",
@@ -7313,6 +7799,15 @@
           "4.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -7377,6 +7872,15 @@
           "5.010"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -7446,6 +7950,15 @@
           "0.370"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Both heights were already rounded, so the difference is the new height take away the old one.",
           "POW-8.02/s2": "Use the two answers you wrote down: 5.01 m and 4.64 m.",
@@ -7621,6 +8134,15 @@
           "10.340"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -7685,6 +8207,15 @@
           "10.420"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -7754,6 +8285,15 @@
           "0.080"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Both heights were already rounded, so the difference is the new height take away the old one.",
           "POW-8.02/s2": "Use the two answers you wrote down: 10.42 m and 10.34 m.",
@@ -7942,6 +8482,15 @@
           "10.250"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -8006,6 +8555,15 @@
           "10.420"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -8067,6 +8625,15 @@
           "0.170"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Both heights were already rounded, so the difference is the new height take away the old one.",
           "POW-8.02/s2": "Use the two answers you wrote down: 10.42 m and 10.25 m.",
@@ -8115,6 +8682,15 @@
           "5.480"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -8180,6 +8756,15 @@
           "21.920"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "A square has four equal sides, so the distance right round is 4 × side.",
           "POW-8.02/s2": "Use the side you wrote down, 5.48 m, and not the whole display.",
@@ -8245,6 +8830,15 @@
           "10960.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Cost is the distance right round times the cost of each metre.",
           "POW-8.02/s2": "Use the 21.92 m from the last part, not the whole display.",
@@ -8301,6 +8895,15 @@
           "7.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "round": {
           "places": 1
         },
@@ -8366,6 +8969,15 @@
           "179.560"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "The area of a square is side × side, so press the x² key and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole side with its point: 13.4 x² = .",
@@ -8432,6 +9044,15 @@
           "5.80"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "\"How much longer\" compares two lengths, so it is the longer side take away the shorter side.",
           "POW-8.02/s2": "Use the side you wrote down in the first part, 7.6 m, and not the whole display.",
@@ -8480,6 +9101,15 @@
           "12.270"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -8544,6 +9174,15 @@
           "12.330"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -8613,6 +9252,15 @@
           "0.060"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Both heights were already rounded, so the difference is the new height take away the old one.",
           "POW-8.02/s2": "Use the two answers you wrote down: 12.33 m and 12.27 m.",
@@ -8661,6 +9309,15 @@
           "6.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -8725,6 +9382,15 @@
           "6.630"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -8794,6 +9460,15 @@
           "0.130"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Both heights were already rounded, so the difference is the new height take away the old one.",
           "POW-8.02/s2": "Use the two answers you wrote down: 6.63 m and 6.50 m.",
@@ -8842,6 +9517,15 @@
           "11.660"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -8907,6 +9591,15 @@
           "46.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "A square has four equal sides, so the distance right round is 4 × side.",
           "POW-8.02/s2": "Use the side you wrote down, 11.66 m, and not the whole display.",
@@ -8972,6 +9665,15 @@
           "18656.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Cost is the distance right round times the cost of each metre.",
           "POW-8.02/s2": "Use the 46.64 m from the last part, not the whole display.",
@@ -9028,6 +9730,15 @@
           "17.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -9085,6 +9796,15 @@
           "68.80"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "A square has four equal sides, so the distance right round is 4 × side.",
           "POW-8.02/s2": "Use the side you wrote down, 17.20 m, and not the whole display.",
@@ -9150,6 +9870,15 @@
           "24080.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Cost is the distance right round times the cost of each metre.",
           "POW-8.02/s2": "Use the 68.80 m from the last part, not the whole display.",
@@ -9206,6 +9935,15 @@
           "5.90"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "round": {
           "places": 1
         },
@@ -9271,6 +10009,15 @@
           "372.490"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "The area of a square is side × side, so press the x² key and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole side with its point: 19.3 x² = .",
@@ -9337,6 +10084,15 @@
           "13.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "\"How much longer\" compares two lengths, so it is the longer side take away the shorter side.",
           "POW-8.02/s2": "Use the side you wrote down in the first part, 5.9 m, and not the whole display.",
@@ -9385,6 +10141,15 @@
           "7.10"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "round": {
           "places": 1
         },
@@ -9450,6 +10215,15 @@
           "275.560"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "The area of a square is side × side, so press the x² key and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole side with its point: 16.6 x² = .",
@@ -9516,6 +10290,15 @@
           "9.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "\"How much longer\" compares two lengths, so it is the longer side take away the shorter side.",
           "POW-8.02/s2": "Use the side you wrote down in the first part, 7.1 m, and not the whole display.",
@@ -9564,6 +10347,15 @@
           "13.780"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -9629,6 +10421,15 @@
           "55.120"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "A square has four equal sides, so the distance right round is 4 × side.",
           "POW-8.02/s2": "Use the side you wrote down, 13.78 m, and not the whole display.",
@@ -9694,6 +10495,15 @@
           "27560.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Cost is the distance right round times the cost of each metre.",
           "POW-8.02/s2": "Use the 55.12 m from the last part, not the whole display.",
@@ -9750,6 +10560,15 @@
           "8.70"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "round": {
           "places": 1
         },
@@ -9815,6 +10634,15 @@
           "349.690"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "The area of a square is side × side, so press the x² key and the answer is bigger than the side.",
           "POW-8.02/s2": "Key the whole side with its point: 18.7 x² = .",
@@ -9881,6 +10709,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "\"How much longer\" compares two lengths, so it is the longer side take away the shorter side.",
           "POW-8.02/s2": "Use the side you wrote down in the first part, 8.7 m, and not the whole display.",
@@ -9929,6 +10766,15 @@
           "16.940"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "round": {
           "places": 2
         },
@@ -9994,6 +10840,15 @@
           "67.760"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "A square has four equal sides, so the distance right round is 4 × side.",
           "POW-8.02/s2": "Use the side you wrote down, 16.94 m, and not the whole display.",
@@ -10503,6 +11358,15 @@
           "23716.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-8.02/s1": "Cost is the distance right round times the cost of each metre.",
           "POW-8.02/s2": "Use the 67.76 m from the last part, not the whole display.",

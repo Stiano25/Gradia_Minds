@@ -2908,6 +2908,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "buns",
+          "choices": [
+            "buns",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.10/s1": "You cut off the end: 573.",
           "WHL-7.10/s3": "573 = 8 × 71 + 5, so the remainder is 5."
@@ -2951,6 +2960,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "buns",
+          "choices": [
+            "buns",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.10/s1": "You cut off the end: 575.",
           "WHL-7.10/s3": "575 = 8 × 71 + 7, so the remainder is 7."
@@ -3121,6 +3139,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "buns",
+          "choices": [
+            "buns",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.10/s1": "You cut off the end: 991.",
           "WHL-7.10/s3": "991 = 8 × 123 + 7, so the remainder is 7."
@@ -3213,6 +3240,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "buns",
+          "choices": [
+            "buns",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.10/s1": "You cut off the end: 758.",
           "WHL-7.10/s3": "758 = 8 × 94 + 6, so the remainder is 6."
@@ -3355,6 +3391,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "buns",
+          "choices": [
+            "buns",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.10/s1": "You cut off the end: 111.",
           "WHL-7.10/s3": "111 = 8 × 13 + 7, so the remainder is 7."
@@ -3918,6 +3963,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "buns",
+          "choices": [
+            "buns",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.10/s1": "You cut off the end: 518.",
           "WHL-7.10/s3": "518 = 8 × 64 + 6, so the remainder is 6."
@@ -4830,6 +4884,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "buns",
+          "choices": [
+            "buns",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.10/s1": "You cut off the end: 557.",
           "WHL-7.10/s3": "557 = 8 × 69 + 5, so the remainder is 5."
@@ -4913,6 +4976,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "buns",
+          "choices": [
+            "buns",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.10/s1": "You cut off the end: 917.",
           "WHL-7.10/s3": "917 = 8 × 114 + 5, so the remainder is 5."
@@ -5226,6 +5298,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "buns",
+          "choices": [
+            "buns",
+            "hours",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "WHL-7.10/s1": "You cut off the end: 989.",
           "WHL-7.10/s3": "989 = 8 × 123 + 5, so the remainder is 5."

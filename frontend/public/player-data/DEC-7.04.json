@@ -169,6 +169,15 @@
           "5.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 38.5.",
           "DEC-7.04/s2": "You divided 38.5 by 7 one digit at a time, bringing down each digit.",
@@ -410,6 +419,15 @@
           "5.90"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 17.7.",
           "DEC-7.04/s2": "You divided 17.7 by 3 one digit at a time, bringing down each digit.",
@@ -460,6 +478,15 @@
           "7.90"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 31.6.",
           "DEC-7.04/s2": "You divided 31.6 by 4 one digit at a time, bringing down each digit.",
@@ -709,6 +736,15 @@
           "4.10"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 12.3.",
           "DEC-7.04/s2": "You divided 12.3 by 3 one digit at a time, bringing down each digit.",
@@ -793,6 +829,15 @@
           "9.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 76.",
           "DEC-7.04/s2": "You divided 76 by 8 one digit at a time, bringing down each digit.",
@@ -984,6 +1029,15 @@
           "3.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 21.",
           "DEC-7.04/s2": "You divided 21 by 6 one digit at a time, bringing down each digit.",
@@ -1459,6 +1513,15 @@
           "1.70"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 11.9.",
           "DEC-7.04/s2": "You divided 11.9 by 7 one digit at a time, bringing down each digit.",
@@ -1559,6 +1622,15 @@
           "5.80"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 17.4.",
           "DEC-7.04/s2": "You divided 17.4 by 3 one digit at a time, bringing down each digit.",
@@ -1891,6 +1963,15 @@
           "5.40"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 21.6.",
           "DEC-7.04/s2": "You divided 21.6 by 4 one digit at a time, bringing down each digit.",
@@ -1991,6 +2072,15 @@
           "5.10"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 25.5.",
           "DEC-7.04/s2": "You divided 25.5 by 5 one digit at a time, bringing down each digit.",
@@ -2333,6 +2423,15 @@
           "7.30"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 29.2.",
           "DEC-7.04/s2": "You divided 29.2 by 4 one digit at a time, bringing down each digit.",
@@ -2667,6 +2766,15 @@
           "6.60"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 46.2.",
           "DEC-7.04/s2": "You divided 46.2 by 7 one digit at a time, bringing down each digit.",
@@ -2766,6 +2874,15 @@
           "0.20"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 1.4.",
           "DEC-7.04/s2": "You divided 1.4 by 7 one digit at a time, bringing down each digit.",
@@ -3016,6 +3133,15 @@
           "7.70"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 53.9.",
           "DEC-7.04/s2": "You divided 53.9 by 7 one digit at a time, bringing down each digit.",
@@ -3068,6 +3194,15 @@
           "8.790"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "ml",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 35.16.",
           "DEC-7.04/s2": "You divided 35.16 by 4 one digit at a time, bringing down each digit.",
@@ -3118,6 +3253,15 @@
           "7.550"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 30.2.",
           "DEC-7.04/s2": "You divided 30.2 by 4 one digit at a time, bringing down each digit.",
@@ -3267,6 +3411,15 @@
           "7.050"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 28.2.",
           "DEC-7.04/s2": "You divided 28.2 by 4 one digit at a time, bringing down each digit.",
@@ -3367,6 +3520,15 @@
           "2.50"
         ],
         "form": null,
+        "unit": {
+          "want": "km per day",
+          "choices": [
+            "km per day",
+            "km",
+            "days per km",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 10.",
           "DEC-7.04/s2": "You divided 10 by 4 one digit at a time, bringing down each digit.",
@@ -3467,6 +3629,15 @@
           "1.850"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 14.8.",
           "DEC-7.04/s2": "You divided 14.8 by 8 one digit at a time, bringing down each digit.",
@@ -3567,6 +3738,15 @@
           "6.320"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "ml",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 18.96.",
           "DEC-7.04/s2": "You divided 18.96 by 3 one digit at a time, bringing down each digit.",
@@ -3667,6 +3847,15 @@
           "6.650"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "ml",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 46.55.",
           "DEC-7.04/s2": "You divided 46.55 by 7 one digit at a time, bringing down each digit.",
@@ -3717,6 +3906,15 @@
           "3.150"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 25.2.",
           "DEC-7.04/s2": "You divided 25.2 by 8 one digit at a time, bringing down each digit.",
@@ -3817,6 +4015,15 @@
           "5.750"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 46.",
           "DEC-7.04/s2": "You divided 46 by 8 one digit at a time, bringing down each digit.",
@@ -3867,6 +4074,15 @@
           "8.90"
         ],
         "form": null,
+        "unit": {
+          "want": "km per day",
+          "choices": [
+            "km per day",
+            "km",
+            "days per km",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 62.3.",
           "DEC-7.04/s2": "You divided 62.3 by 7 one digit at a time, bringing down each digit.",
@@ -3916,6 +4132,15 @@
           "0.550"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 4.4.",
           "DEC-7.04/s2": "You divided 4.4 by 8 one digit at a time, bringing down each digit.",
@@ -4016,6 +4241,15 @@
           "1.520"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 7.6.",
           "DEC-7.04/s2": "You divided 7.6 by 5 one digit at a time, bringing down each digit.",
@@ -4066,6 +4300,15 @@
           "5.850"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "ml",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 29.25.",
           "DEC-7.04/s2": "You divided 29.25 by 5 one digit at a time, bringing down each digit.",
@@ -4165,6 +4408,15 @@
           "4.990"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "ml",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 29.94.",
           "DEC-7.04/s2": "You divided 29.94 by 6 one digit at a time, bringing down each digit.",
@@ -4365,6 +4617,15 @@
           "1.860"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 9.3.",
           "DEC-7.04/s2": "You divided 9.3 by 5 one digit at a time, bringing down each digit.",
@@ -4465,6 +4726,15 @@
           "2.640"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "ml",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 13.2.",
           "DEC-7.04/s2": "You divided 13.2 by 5 one digit at a time, bringing down each digit.",
@@ -4565,6 +4835,15 @@
           "4.120"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "ml",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 12.36.",
           "DEC-7.04/s2": "You divided 12.36 by 3 one digit at a time, bringing down each digit.",
@@ -4665,6 +4944,15 @@
           "1.910"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "ml",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 9.55.",
           "DEC-7.04/s2": "You divided 9.55 by 5 one digit at a time, bringing down each digit.",
@@ -4815,6 +5103,15 @@
           "3.60"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "ml",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 10.8.",
           "DEC-7.04/s2": "You divided 10.8 by 3 one digit at a time, bringing down each digit.",
@@ -4915,6 +5212,15 @@
           "6.150"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 24.6.",
           "DEC-7.04/s2": "You divided 24.6 by 4 one digit at a time, bringing down each digit.",
@@ -4965,6 +5271,15 @@
           "8.450"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 67.6.",
           "DEC-7.04/s2": "You divided 67.6 by 8 one digit at a time, bringing down each digit.",
@@ -5065,6 +5380,15 @@
           "1.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 9.",
           "DEC-7.04/s2": "You divided 9 by 6 one digit at a time, bringing down each digit.",
@@ -5165,6 +5489,15 @@
           "8.10"
         ],
         "form": null,
+        "unit": {
+          "want": "km per day",
+          "choices": [
+            "km per day",
+            "km",
+            "days per km",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 72.9.",
           "DEC-7.04/s2": "You divided 72.9 by 9 one digit at a time, bringing down each digit.",
@@ -5207,6 +5540,15 @@
           "2.930"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "ml",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 17.58.",
           "DEC-7.04/s2": "You divided 17.58 by 6 one digit at a time, bringing down each digit.",
@@ -5257,6 +5599,15 @@
           "6.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 39.",
           "DEC-7.04/s2": "You divided 39 by 6 one digit at a time, bringing down each digit.",
@@ -5357,6 +5708,15 @@
           "5.270"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "ml",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 21.08.",
           "DEC-7.04/s2": "You divided 21.08 by 4 one digit at a time, bringing down each digit.",
@@ -5457,6 +5817,15 @@
           "6.880"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "ml",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 27.52.",
           "DEC-7.04/s2": "You divided 27.52 by 4 one digit at a time, bringing down each digit.",
@@ -5507,6 +5876,15 @@
           "8.890"
         ],
         "form": null,
+        "unit": {
+          "want": "km per day",
+          "choices": [
+            "km per day",
+            "km",
+            "days per km",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 44.45.",
           "DEC-7.04/s2": "You divided 44.45 by 5 one digit at a time, bringing down each digit.",
@@ -5557,6 +5935,15 @@
           "6.720"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "kg",
+            "ml",
+            "litres",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 47.04.",
           "DEC-7.04/s2": "You divided 47.04 by 7 one digit at a time, bringing down each digit.",
@@ -5656,6 +6043,15 @@
           "0.250"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 1.5.",
           "DEC-7.04/s2": "You divided 1.5 by 6 one digit at a time, bringing down each digit.",
@@ -5755,6 +6151,15 @@
           "0.50"
         ],
         "form": null,
+        "unit": {
+          "want": "km per day",
+          "choices": [
+            "km per day",
+            "km",
+            "days per km",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 2.5.",
           "DEC-7.04/s2": "You divided 2.5 by 5 one digit at a time, bringing down each digit.",
@@ -5805,6 +6210,15 @@
           "7.90"
         ],
         "form": null,
+        "unit": {
+          "want": "km per day",
+          "choices": [
+            "km per day",
+            "km",
+            "days per km",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 31.6.",
           "DEC-7.04/s2": "You divided 31.6 by 4 one digit at a time, bringing down each digit.",
@@ -5905,6 +6319,15 @@
           "2.660"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 13.3.",
           "DEC-7.04/s2": "You divided 13.3 by 5 one digit at a time, bringing down each digit.",
@@ -5955,6 +6378,15 @@
           "6.560"
         ],
         "form": null,
+        "unit": {
+          "want": "km per day",
+          "choices": [
+            "km per day",
+            "km",
+            "days per km",
+            "days"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 45.92.",
           "DEC-7.04/s2": "You divided 45.92 by 7 one digit at a time, bringing down each digit.",
@@ -7159,6 +7591,15 @@
           "5.290"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 31.74.",
           "DEC-7.04/s2": "You divided 31.74 by 6 one digit at a time, bringing down each digit.",
@@ -9248,6 +9689,15 @@
           "2.160"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.04/s1": "You put the point in the answer straight above the point in 10.8.",
           "DEC-7.04/s2": "You divided 10.8 by 5 one digit at a time, bringing down each digit.",

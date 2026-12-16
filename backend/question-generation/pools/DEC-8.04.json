@@ -358,6 +358,15 @@
           },
           "exact": "160.5534",
           "dp": 2,
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "litres",
+              "hours",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -538,6 +547,15 @@
           },
           "exact": "2.6898",
           "dp": 1,
+          "unit": {
+            "want": "seconds",
+            "choices": [
+              "seconds",
+              "hours",
+              "minutes",
+              "days"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -808,6 +826,15 @@
           },
           "exact": "87.7358",
           "dp": 1,
+          "unit": {
+            "want": "km",
+            "choices": [
+              "m",
+              "cm",
+              "hours",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -885,6 +912,15 @@
           },
           "exact": "92.2389",
           "dp": 2,
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "kg",
+              "litres",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -950,6 +986,15 @@
           "prompt": "Hence estimate the cost of 3 kg.",
           "marks": 2,
           "dp": 2,
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "hours",
+              "KSh",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1018,6 +1063,15 @@
             "nearest": 10
           },
           "exact": "276.72",
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "hours",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1267,6 +1321,15 @@
           },
           "exact": "866.2423",
           "dp": 2,
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "kg",
+              "KSh",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1424,6 +1487,15 @@
           },
           "exact": "43.6989",
           "dp": 2,
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "g",
+              "KSh",
+              "tonnes",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1489,6 +1561,15 @@
           "prompt": "Hence work out the mass of 5 such bags.",
           "marks": 2,
           "dp": 2,
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "kg",
+              "tonnes",
+              "KSh",
+              "g"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { RESUME_VERSION, clearResume, resumeKey } from './resumeStore'
 import { softenNote } from './hint'
-import { markAnswer, sameValue } from './marking'
+import { markAnswer, sameValue, unitReminder, unitVerdict } from './marking'
 import type { CloseSlip, SlipLine } from './marking'
 import { verifiedWorkedSteps } from './workedSteps'
 import { firstMissLead, leadText } from './firstMissLead'
@@ -40,6 +40,8 @@ export interface Feedback {
   wrote?: string
   /** First miss in a typed question: the handwritten teacher's note (kind 'wrong' only). */
   lead?: Lead
+  /** Right answer with no unit chip picked: the reminder flag (never a wrong answer). */
+  unitNote?: string
 }
 
 /** The "Let's fix it" walkthrough shown instead of a plain reveal. idx = screens shown; one past the last step is the answer screen. */
@@ -100,6 +102,8 @@ interface Saved {
 }
 
 const ROUND_SIZE = 5
+/** Gentle nudge when the number is right but a wrong unit chip was picked: not a wrong answer. */
+const UNIT_NUDGE = 'Your number is right. Check the unit.'
 
 /** Add a question's mark when it counts toward the score (first try only). */
 function addMark(marks: ('right' | 'wrong' | 'close')[] | undefined, sc: { score: number; total: number }, close = false): ('right' | 'wrong' | 'close')[] {
@@ -144,6 +148,8 @@ interface S {
   phase: Phase
   iDoShown: number
   input: string
+  /** The unit chip picked for the current typed answer (null: none). */
+  unitPick: string | null
   feedback: Feedback | null
   locked: boolean
   activeStep: string | null
@@ -159,6 +165,8 @@ interface S {
   confirmVia: 'check' | 'weDo'
   /** Why-line shown on the "Correct" sheet after a right You do check. */
   confirmWhy?: string
+  /** Unit reminder flag shown on the "Correct" screen after a right You do check with no unit chip. */
+  confirmUnit?: string | null
   cursors: Cursors
   prereqId: string | null
   practice: WeDoItem[] | null
@@ -187,6 +195,10 @@ interface PendingYouDo {
   activeStep: string | null
   prereqId: string | null
   stepMisses: Record<string, number>
+  /** Right answer with no unit chip picked: keep the reminder for the Correct screen. */
+  unitNote?: string
+  /** The unit chip that was picked when Check was pressed, for the answer log. */
+  unitPick?: string | null
 }
 
 // ---- Resume after refresh: this device only, never sent anywhere ----
@@ -220,6 +232,8 @@ function writeResume(node: PlayerNode, s: S) {
         phase: s.phase,
         iDoShown: s.iDoShown,
         input: s.input,
+        unitPick: s.unitPick,
+        confirmUnit: s.confirmUnit ?? null,
         feedback: s.feedback,
         locked: s.locked,
         activeStep: s.activeStep,
@@ -334,6 +348,8 @@ function readResume(node: PlayerNode): Partial<S> | null {
       phase,
       iDoShown: x.iDoShown,
       input: x.input,
+      unitPick: strOrNull(x.unitPick) ? (x.unitPick as string) : null,
+      confirmUnit: strOrNull(x.confirmUnit) ? (x.confirmUnit as string) : null,
       feedback: fb,
       locked: x.locked,
       activeStep: x.activeStep as string | null,
@@ -386,6 +402,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       phase: 'intro',
       iDoShown: 1,
       input: '',
+      unitPick: null,
+      confirmUnit: null,
       feedback: null,
       locked: false,
       activeStep: null,
@@ -678,6 +696,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     typedAnswer: string
     result: 'correct' | 'wrong' | 'wrong_form' | 'close'
     slip?: string | null
+    unitPick?: string | null
     mistakeId: string | null
     failingStepId: string | null
     roundNumber: number | null
@@ -715,6 +734,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       typed_answer: opts.typedAnswer,
       result: opts.result,
       slip: opts.result === 'close' ? opts.slip ?? null : null,
+      unit_pick: opts.unitPick ?? null,
       attempt_number: attempt,
       hint_used: attempt > 1,
       mistake_id: opts.mistakeId,
@@ -740,6 +760,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   ) => {
     recordTyped({
       slip,
+      unitPick: s.unitPick ?? null,
       questionId: q.id,
       prompt: q.prompt,
       phase: 'round',
@@ -776,6 +797,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       is_word_question: null,
       typed_answer: info.typedAnswer,
       result: info.result,
+      unit_pick: null,
       attempt_number: info.attemptNumber,
       hint_used: info.attemptNumber > 1,
       mistake_id: null,
@@ -952,7 +974,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     })
     const pick = serveNodeSlot({ node, plan: resolvedPlan, extraPicks, idx: 0, band, asked: [], qs: [], missedStep: null, cursors: base.cursors })
     if (!pick) {
-      return { ...base, phase: 'summary', round: null, feedback: null, input: '', locked: false, activeStep: null }
+      return { ...base, phase: 'summary', round: null, feedback: null, input: '', unitPick: null, confirmUnit: null, locked: false, activeStep: null }
     }
     const round: RoundState = {
       idx: 0,
@@ -987,6 +1009,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       cursors: pick.cursors,
       feedback: null,
       input: '',
+      unitPick: null,
+      confirmUnit: null,
       locked: false,
       activeStep: null,
     }
@@ -1002,6 +1026,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       lastBand: r.band,
       feedback: null,
       input: '',
+      unitPick: null,
+      confirmUnit: null,
       locked: false,
       activeStep: null,
     }
@@ -1038,7 +1064,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   function proceed(base: S, r: RoundState): S {
     const nextIdx = r.idx + 1
     if (nextIdx >= ROUND_SIZE) return finish(base, r)
-    const clean = { phase: 'round' as Phase, feedback: null, input: '', locked: false, activeStep: null }
+    const clean = { phase: 'round' as Phase, feedback: null, input: '', unitPick: null, confirmUnit: null, locked: false, activeStep: null }
     // The next part of the same question comes first. The plan already holds a lesson slot for it.
     const follow = r.current && r.plan[r.idx].kind === 'node' ? nextPart(node, r.qBand, r.current) : null
     if (follow) {
@@ -1086,7 +1112,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   }
   const nextIDo = () => {
     if (s.iDoShown < iDoTotal) set({ iDoShown: advanceIDo(s.iDoShown) })
-    else set({ phase: 'hardestLine', auto: false, input: '', feedback: null, locked: false, activeStep: null })
+    else set({ phase: 'hardestLine', auto: false, input: '', unitPick: null, feedback: null, locked: false, activeStep: null })
   }
   const prevIDo = () => set({ iDoShown: Math.max(1, s.iDoShown - 1) })
   /** Dev-only review: jump straight to I do screen n (1-based). Never wired to learner controls. */
@@ -1097,7 +1123,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   // ---- Check-in answers ----
   const tapHardestLine = (stepId: string | null) => {
     // stepId is a node.steps id, or null for "All clear".
-    set({ tappedLine: stepId ?? 'all_clear', phase: 'youDo', auto: false, input: '', feedback: null, locked: false, activeStep: null })
+    set({ tappedLine: stepId ?? 'all_clear', phase: 'youDo', auto: false, input: '', unitPick: null, confirmUnit: null, feedback: null, locked: false, activeStep: null })
   }
   const finishYouDo = (pending: PendingYouDo, confidenceStars: number | null) => {
     recordTyped({
@@ -1110,6 +1136,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       typedAnswer: pending.typed,
       result: pending.result,
       slip: pending.slip ?? null,
+      unitPick: pending.unitPick ?? null,
       mistakeId: pending.mistakeId,
       failingStepId: pending.failingStepId,
       roundNumber: null,
@@ -1119,9 +1146,9 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     })
     const clearTapped = s.tappedLine ? { tappedLine: null as string | null } : {}
     if (pending.result === 'correct') {
-      set({ phase: 'confirm', confirmVia: 'check', confirmWhy: whyLine(whyStepOf(`${node.nodeId}/check`, node.youDoCheck.distractors), { answer: node.youDoCheck.answer }), checked: true, input: '', feedback: null, locked: false, activeStep: null, pendingYouDo: null, confidencePending: false, ...clearTapped })
+      set({ phase: 'confirm', confirmVia: 'check', confirmWhy: whyLine(whyStepOf(`${node.nodeId}/check`, node.youDoCheck.distractors), { answer: node.youDoCheck.answer }), confirmUnit: pending.unitNote ?? null, checked: true, input: '', unitPick: null, feedback: null, locked: false, activeStep: null, pendingYouDo: null, confidencePending: false, ...clearTapped })
     } else {
-      set({ feedback: pending.feedback, locked: true, activeStep: pending.activeStep, stepMisses: pending.stepMisses, prereqId: pending.prereqId, pendingYouDo: null, confidencePending: false, ...clearTapped })
+      set({ feedback: pending.feedback, locked: true, activeStep: pending.activeStep, stepMisses: pending.stepMisses, prereqId: pending.prereqId, pendingYouDo: null, confidencePending: false, confirmUnit: null, ...clearTapped })
     }
   }
   const submitConfidence = (stars: number) => {
@@ -1148,9 +1175,11 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   }, [s.phase, s.auto, s.iDoShown, iDoTotal])
 
   const setInput = (v: string) => setS((p) => ({ ...p, input: v, feedback: p.feedback?.kind === 'nudge' || p.feedback?.kind === 'wrong' ? null : p.feedback }))
+  /** Tap a unit chip (tap again to clear it). A nudge hint clears as soon as the unit changes. */
+  const setUnitPick = (u: string | null) => setS((p) => ({ ...p, unitPick: p.unitPick === u ? null : u, feedback: p.feedback?.kind === 'nudge' || p.feedback?.kind === 'wrong' ? null : p.feedback }))
 
   /** "Have another go" / "Fix it": an empty box and no verdict. A locked answer stays as it is. */
-  const retry = () => setS((p) => (p.locked ? p : { ...p, input: '', feedback: null }))
+  const retry = () => setS((p) => (p.locked ? p : { ...p, input: '', unitPick: null, feedback: null }))
 
   function submit() {
     if (s.locked) return
@@ -1159,7 +1188,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const res = markAnswer(s.input, c, node.nudges)
       if (res.status === 'empty') return set({ feedback: { kind: 'nudge', text: 'Type an answer first.' } })
       if (res.status === 'nudge') {
-        recordTyped({ questionId: `${node.nodeId}/check`, prompt: c.prompt, phase: 'you_do_check', slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', mistakeId: null, failingStepId: null, roundNumber: null, positionInRound: null })
+        recordTyped({ questionId: `${node.nodeId}/check`, prompt: c.prompt, phase: 'you_do_check', slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', unitPick: s.unitPick, mistakeId: null, failingStepId: null, roundNumber: null, positionInRound: null })
         return set({ feedback: { kind: 'nudge', text: res.text ?? '' } })
       }
       const first = node.mistakes[0]
@@ -1174,10 +1203,16 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const fb = res.close ? closeFeedback(res.close, s.input) : missFeedback(c, s.input, miss, stepId)
       // Right value, wrong form: a format nudge, not a mark — behaves as today, no check-in.
       if (res.status === 'wrong' && fb.lead?.kind === 'sameValue') {
-        recordTyped({ questionId: `${node.nodeId}/check`, prompt: c.prompt, phase: 'you_do_check', slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', mistakeId: d?.mistakeId ?? null, failingStepId: d?.failingStep ?? null, roundNumber: null, positionInRound: null })
+        recordTyped({ questionId: `${node.nodeId}/check`, prompt: c.prompt, phase: 'you_do_check', slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', unitPick: s.unitPick, mistakeId: d?.mistakeId ?? null, failingStepId: d?.failingStep ?? null, roundNumber: null, positionInRound: null })
         return set({ feedback: fb, locked: true, activeStep: stepId, stepMisses: bumpStep(stepId, s.stepMisses) })
       }
       const placed = res.status !== 'correct' && !res.close && !d ? placeWrong(s.input, c, node) : null
+      const uv = res.status === 'correct' ? unitVerdict(s.unitPick, c.unit) : 'none'
+      // Right number, wrong unit chip: a gentle nudge, never a wrong answer.
+      if (uv === 'wrong') {
+        recordTyped({ questionId: `${node.nodeId}/check`, prompt: c.prompt, phase: 'you_do_check', slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', unitPick: s.unitPick, mistakeId: null, failingStepId: null, roundNumber: null, positionInRound: null })
+        return set({ feedback: { kind: 'nudge', text: UNIT_NUDGE } })
+      }
       const pending: PendingYouDo = {
         typed: s.input,
         result: res.status === 'correct' ? 'correct' : res.close ? 'close' : 'wrong',
@@ -1188,6 +1223,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
         activeStep: res.status === 'correct' ? null : stepId,
         prereqId: res.status === 'correct' ? null : miss?.prereq ?? node.prereqNodeId,
         stepMisses: res.status === 'correct' ? s.stepMisses : bumpStep(stepId, s.stepMisses),
+        unitPick: s.unitPick,
+        ...(uv === 'missed' && c.unit ? { unitNote: unitReminder(c.unit) } : {}),
       }
       if (!s.confidenceAsked) {
         return set({ confidencePending: true, confidenceAsked: true, pendingYouDo: pending, feedback: null })
@@ -1204,12 +1241,19 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const res = markAnswer(s.input, { answer: item.answer, accepted: item.accepted, round: item.round, exact: item.exact }, node.nudges)
       if (res.status === 'empty') return set({ feedback: { kind: 'nudge', text: 'Type an answer first.' } })
       if (res.status === 'nudge') {
-        recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', mistakeId: null, failingStepId: item.stepId, roundNumber: null, positionInRound: null })
+        recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', unitPick: s.unitPick, mistakeId: null, failingStepId: item.stepId, roundNumber: null, positionInRound: null })
         return set({ feedback: { kind: 'nudge', text: res.text ?? '' } })
       }
       if (res.status === 'correct') {
-        recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'correct', mistakeId: null, failingStepId: item.stepId, roundNumber: null, positionInRound: null })
-        return set({ feedback: { kind: 'correct', text: 'Yes, that is right.', why: whyLine(item.stepId, item) }, locked: true })
+        const uv = unitVerdict(s.unitPick, item.unit)
+        // Right number, wrong unit chip: a gentle nudge, never a wrong answer.
+        if (uv === 'wrong') {
+          recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', unitPick: s.unitPick, mistakeId: null, failingStepId: item.stepId, roundNumber: null, positionInRound: null })
+          return set({ feedback: { kind: 'nudge', text: UNIT_NUDGE } })
+        }
+        const unitNote = uv === 'missed' && item.unit ? unitReminder(item.unit) : undefined
+        recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'correct', unitPick: s.unitPick, mistakeId: null, failingStepId: item.stepId, roundNumber: null, positionInRound: null })
+        return set({ feedback: { kind: 'correct', text: 'Yes, that is right.', why: whyLine(item.stepId, item), ...(unitNote ? { unitNote } : {}) }, locked: true })
       }
       const misses = s.weMisses + 1
       const stepMisses = counts ? bumpStep(item.stepId, s.stepMisses) : s.stepMisses
@@ -1219,9 +1263,9 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const weMiss = weM ? { text: weM.feedback, did: weM.did, stepId: weM.stepId, prereq: weM.prereqNodeId } : null
       const fb = res.close ? closeFeedback(res.close, s.input) : missFeedback(item, s.input, weMiss, weM?.stepId ?? item.stepId, node, item.stepId)
       const wePlaced = res.close || fb.lead?.kind === 'sameValue' ? null : wePlaced0
-      recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: res.close ? 'close' : fb.lead?.kind === 'sameValue' ? 'wrong_form' : 'wrong', slip: res.close?.slip ?? null, mistakeId: wePlaced?.mistakeId ?? null, failingStepId: wePlaced?.failingStepId ?? item.stepId, roundNumber: null, positionInRound: null })
+      recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: res.close ? 'close' : fb.lead?.kind === 'sameValue' ? 'wrong_form' : 'wrong', slip: res.close?.slip ?? null, unitPick: s.unitPick, mistakeId: wePlaced?.mistakeId ?? null, failingStepId: wePlaced?.failingStepId ?? item.stepId, roundNumber: null, positionInRound: null })
       const weGentle = misses >= 2 ? pointRetry(res.close, qid, item.answer, s.input) : null
-      if (weGentle) return set({ weMisses: 1, feedback: weGentle, activeStep: item.stepId, stepMisses, input: '' })
+      if (weGentle) return set({ weMisses: 1, feedback: weGentle, activeStep: item.stepId, stepMisses, input: '', unitPick: null })
       if (misses >= 2) {
         return set({ weMisses: misses, locked: true, feedback: null, weFix: buildWeFix(item), stepMisses })
       }
@@ -1260,6 +1304,13 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const firstTry = r.attempt === 0
 
       if (res.status === 'correct') {
+        const uv = unitVerdict(s.unitPick, q.unit)
+        // Right number, wrong unit chip: a gentle nudge, never a wrong answer.
+        if (uv === 'wrong') {
+          recordRound(slot.kind, slot.nodeId, q, usedBand, s.input, 'wrong_form', null, null)
+          return set({ feedback: { kind: 'nudge', text: UNIT_NUDGE } })
+        }
+        const unitNote = uv === 'missed' && q.unit ? unitReminder(q.unit) : undefined
         const sc = scoreRoundAnswer(slot.kind, r.attempt, 'correct')
         if (firstTry && isExtra) tally(qNode.nodeId, false)
         if (firstTry && !isExtra) {
@@ -1272,12 +1323,12 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           recordRound('node', slot.nodeId, q, band, s.input, 'correct', null, null)
           return set({
             round: { ...r, status: 'correct', given: settle(s.input.trim()), score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc), band: nb, streak, missStreak: 0 },
-            feedback: { kind: 'correct', text: 'Correct.', why: whyLine(whyStepOf(q.id, q.distractors), q, qNode) },
+            feedback: { kind: 'correct', text: 'Correct.', why: whyLine(whyStepOf(q.id, q.distractors), q, qNode), ...(unitNote ? { unitNote } : {}) },
             locked: true,
           })
         }
         recordRound(slot.kind, slot.nodeId, q, band, s.input, 'correct', null, null)
-        return set({ round: { ...r, status: 'correct', given: settle(s.input.trim()), score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc) }, feedback: { kind: 'correct', text: 'Correct.', why: whyLine(whyStepOf(q.id, q.distractors), q, qNode) }, locked: true })
+        return set({ round: { ...r, status: 'correct', given: settle(s.input.trim()), score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc) }, feedback: { kind: 'correct', text: 'Correct.', why: whyLine(whyStepOf(q.id, q.distractors), q, qNode), ...(unitNote ? { unitNote } : {}) }, locked: true })
       }
 
       const miss = findMiss(s.input, q, qNode)
@@ -1295,14 +1346,14 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           // counts once in the total.
           const scForm = scoreRoundAnswer(slot.kind, r.attempt, 'wrong_form')
           recordRound(slot.kind, slot.nodeId, q, band, s.input, 'wrong_form', d?.mistakeId ?? null, d?.failingStep ?? null)
-          return set({ round: { ...r, attempt: 1, score: r.score + scForm.score, total: r.total + scForm.total, marks: addMark(r.marks, scForm) }, feedback: fb, input: '' })
+          return set({ round: { ...r, attempt: 1, score: r.score + scForm.score, total: r.total + scForm.total, marks: addMark(r.marks, scForm) }, feedback: fb, input: '', unitPick: null })
         }
         if (isExtra) {
           // Extra questions never change the difficulty band, step boxes or stepMisses.
           const scWrong = scoreRoundAnswer(slot.kind, r.attempt, 'wrong')
           tally(qNode.nodeId, true)
           recordRound(slot.kind, slot.nodeId, q, band, s.input, wrongResult, wrongMistakeId, wrongStepId, wrongSlip)
-          return set({ round: { ...r, attempt: 1, score: r.score + scWrong.score, total: r.total + scWrong.total, marks: addMark(r.marks, scWrong, !!res.close) }, feedback: fb, input: '' })
+          return set({ round: { ...r, attempt: 1, score: r.score + scWrong.score, total: r.total + scWrong.total, marks: addMark(r.marks, scWrong, !!res.close) }, feedback: fb, input: '', unitPick: null })
         }
         const scWrong = scoreRoundAnswer(slot.kind, r.attempt, 'wrong')
         const nb = BANDS[Math.max(0, BANDS.indexOf(r.band) - 1)]
@@ -1327,12 +1378,13 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           stepMisses: bumpStep(miss?.stepId ?? null, s.stepMisses),
           prereqId: miss?.prereq ?? node.prereqNodeId,
           input: '',
+          unitPick: null,
         })
       }
       const gentle = pointRetry(res.close, `${slot.nodeId}/${q.id}`, q.answer, s.input)
       if (gentle) {
         recordRound(slot.kind, slot.nodeId, q, band, s.input, wrongResult, wrongMistakeId, wrongStepId, wrongSlip)
-        return set({ feedback: gentle, input: '' })
+        return set({ feedback: gentle, input: '', unitPick: null })
       }
       recordRound(slot.kind, slot.nodeId, q, band, s.input, wrongResult, wrongMistakeId, wrongStepId, wrongSlip)
       return set({
@@ -1346,19 +1398,19 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
 
   function next() {
     if (s.phase === 'youDo') {
-      return setS((p) => ({ ...p, phase: 'weDo', weIdx: 0, weMisses: 0, input: '', feedback: null, locked: false, activeStep: node.weDo[0]?.stepId ?? null }))
+      return setS((p) => ({ ...p, phase: 'weDo', weIdx: 0, weMisses: 0, input: '', unitPick: null, confirmUnit: null, feedback: null, locked: false, activeStep: node.weDo[0]?.stepId ?? null }))
     }
     if (s.phase === 'practice') {
       const i = s.practiceIdx + 1
       if (!s.practice || i >= s.practice.length) return backToRound()
-      return set({ practiceIdx: i, weMisses: 0, input: '', feedback: null, weFix: null, locked: false, activeStep: s.practice[i].stepId })
+      return set({ practiceIdx: i, weMisses: 0, input: '', unitPick: null, feedback: null, weFix: null, locked: false, activeStep: s.practice[i].stepId })
     }
     if (s.phase === 'weDo') {
       const i = s.weIdx + 1
       if (i >= node.weDo.length) {
-        return set({ phase: 'confirm', confirmVia: 'weDo', checked: true, input: '', feedback: null, weFix: null, locked: false, activeStep: null })
+        return set({ phase: 'confirm', confirmVia: 'weDo', checked: true, input: '', unitPick: null, confirmUnit: null, feedback: null, weFix: null, locked: false, activeStep: null })
       }
-      return set({ weIdx: i, weMisses: 0, input: '', feedback: null, weFix: null, locked: false, activeStep: node.weDo[i].stepId })
+      return set({ weIdx: i, weMisses: 0, input: '', unitPick: null, feedback: null, weFix: null, locked: false, activeStep: node.weDo[i].stepId })
     }
     if (s.phase === 'round' && s.round) {
       const r = s.round
@@ -1371,6 +1423,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           round: { ...r, missStreak: 0, stepDownShown: true },
           feedback: null,
           input: '',
+          unitPick: null,
+          confirmUnit: null,
           locked: false,
           activeStep: null,
         })
@@ -1388,7 +1442,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   const startPractice = () => {
     const items = practiceItems()
     if (!items.length) return
-    set({ phase: 'practice', practice: items, practiceIdx: 0, weMisses: 0, input: '', feedback: null, weFix: null, locked: false, activeStep: items[0].stepId })
+    set({ phase: 'practice', practice: items, practiceIdx: 0, weMisses: 0, input: '', unitPick: null, feedback: null, weFix: null, locked: false, activeStep: items[0].stepId })
   }
   function backToRound() {
     const q = s.round?.current
@@ -1398,6 +1452,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       practiceIdx: 0,
       weFix: null,
       input: '',
+      unitPick: null,
       locked: true,
       activeStep: null,
       feedback: null,
@@ -1446,6 +1501,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     jumpIDo,
     showAllIDo,
     setInput,
+    setUnitPick,
     retry,
     recordIDoAnswer,
     submit,

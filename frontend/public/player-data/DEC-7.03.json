@@ -3536,6 +3536,15 @@
           "3.40"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "templateId": "DEC-7.03/t-std-ribbon-word",
         "numbers": [
           "8.50",
@@ -3628,6 +3637,15 @@
           "7.650"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "templateId": "DEC-7.03/t-std-ribbon-word",
         "numbers": [
           "8.50",
@@ -4527,6 +4545,15 @@
           "6.250"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "templateId": "DEC-7.03/t-std-ribbon-word",
         "numbers": [
           "12.50",
@@ -4619,6 +4646,15 @@
           "3.750"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "templateId": "DEC-7.03/t-std-ribbon-word",
         "numbers": [
           "12.50",
@@ -4663,6 +4699,15 @@
           "16.650"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "templateId": "DEC-7.03/t-std-ribbon-word",
         "numbers": [
           "18.50",
@@ -5039,6 +5084,15 @@
           "3.70"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "templateId": "DEC-7.03/t-std-ribbon-word",
         "numbers": [
           "18.50",
@@ -5083,6 +5137,15 @@
           "11.10"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "templateId": "DEC-7.03/t-std-ribbon-word",
         "numbers": [
           "18.50",
@@ -5127,6 +5190,15 @@
           "14.80"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "templateId": "DEC-7.03/t-std-ribbon-word",
         "numbers": [
           "18.50",
@@ -5171,6 +5243,15 @@
           "12.250"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "templateId": "DEC-7.03/t-std-ribbon-word",
         "numbers": [
           "24.50",
@@ -5310,6 +5391,15 @@
           "4.50"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "templateId": "DEC-7.03/t-std-ribbon-word",
         "numbers": [
           "7.50",
@@ -5731,6 +5821,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "templateId": "DEC-7.03/t-std-ribbon-word",
         "numbers": [
           "7.50",
@@ -6160,6 +6259,15 @@
           "0.280"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 35 x 8 = 280.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -6217,6 +6325,15 @@
           "0.0280"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.35",
@@ -6265,6 +6382,15 @@
           "0.090"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 45 x 2 = 90.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -6322,6 +6448,15 @@
           "0.0090"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.45",
@@ -6994,6 +7129,15 @@
           "0.4950"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 55 x 9 = 495.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -7051,6 +7195,15 @@
           "0.04950"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.55",
@@ -7099,6 +7252,15 @@
           "0.220"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 55 x 4 = 220.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -7156,6 +7318,15 @@
           "0.0220"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.55",
@@ -7204,6 +7375,15 @@
           "0.1250"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 25 x 5 = 125.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -7261,6 +7441,15 @@
           "0.01250"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.25",
@@ -7309,6 +7498,15 @@
           "0.1350"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 45 x 3 = 135.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -7366,6 +7564,15 @@
           "0.01350"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.45",
@@ -7414,6 +7621,15 @@
           "0.10"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 25 x 4 = 100.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -7471,6 +7687,15 @@
           "0.010"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.25",
@@ -7519,6 +7744,15 @@
           "0.3250"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 65 x 5 = 325.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -7576,6 +7810,15 @@
           "0.03250"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.65",
@@ -7624,6 +7867,15 @@
           "0.1050"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 35 x 3 = 105.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -7681,6 +7933,15 @@
           "0.01050"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.35",
@@ -7729,6 +7990,15 @@
           "0.1950"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 65 x 3 = 195.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -7786,6 +8056,15 @@
           "0.01950"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.65",
@@ -7834,6 +8113,15 @@
           "0.270"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 45 x 6 = 270.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -7891,6 +8179,15 @@
           "0.0270"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.45",
@@ -8667,6 +8964,15 @@
           "0.0750"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 15 x 5 = 75.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -8724,6 +9030,15 @@
           "0.00750"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.15",
@@ -8980,6 +9295,15 @@
           "0.180"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 45 x 4 = 180.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -9037,6 +9361,15 @@
           "0.0180"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.45",
@@ -9189,6 +9522,15 @@
           "0.050"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "hours"
+          ]
+        },
         "whys": {
           "DEC-7.03/s1": "Without the points: 25 x 2 = 50.",
           "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
@@ -9246,6 +9588,15 @@
           "0.0050"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "hours",
+            "km",
+            "m",
+            "cm"
+          ]
+        },
         "templateId": "DEC-7.03/t-exam-drone-word",
         "numbers": [
           "0.25",

@@ -604,6 +604,15 @@
             "INT-8.04/s3": "You counted 4 jumps along the line.",
             "INT-8.04/s4": "You landed on −2 and read its sign there."
           },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "m",
+              "hours",
+              "°C",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -671,6 +680,15 @@
             "INT-8.04/s2": "You took away a negative, −8, so you moved right.",
             "INT-8.04/s3": "You counted 8 jumps along the line.",
             "INT-8.04/s4": "You landed on 22 and read its sign there."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "cm",
+              "mm",
+              "km"
+            ]
           },
           "answer": {
             "value": {
@@ -743,6 +761,15 @@
             "INT-8.04/s3": "You counted 5 jumps along the line.",
             "INT-8.04/s4": "You landed on −7 and read its sign there."
           },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "°C",
+              "m",
+              "hours",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -808,6 +835,15 @@
             "INT-8.04/s2": "You took away a negative, −7, so you moved right.",
             "INT-8.04/s3": "You counted 7 jumps along the line.",
             "INT-8.04/s4": "You landed on 15 and read its sign there."
+          },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "m",
+              "hours",
+              "KSh",
+              "°C"
+            ]
           },
           "answer": {
             "value": {
@@ -880,6 +916,15 @@
             "INT-8.04/s3": "You counted 3 jumps along the line.",
             "INT-8.04/s4": "You landed on 23 and read its sign there."
           },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "hours",
+              "°C",
+              "KSh",
+              "m"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -933,6 +978,15 @@
             "INT-8.04/s2": "You took away 23, a positive, so you moved left.",
             "INT-8.04/s3": "You counted 23 jumps along the line.",
             "INT-8.04/s4": "You landed on −26 and read its sign there."
+          },
+          "unit": {
+            "want": "°C",
+            "choices": [
+              "m",
+              "KSh",
+              "°C",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -1017,6 +1071,15 @@
             "INT-8.04/s2": "You took away a negative, −5, so you moved right.",
             "INT-8.04/s3": "You counted 5 jumps along the line.",
             "INT-8.04/s4": "You landed on 8 and read its sign there."
+          },
+          "unit": {
+            "want": "floors",
+            "choices": [
+              "floors",
+              "KSh",
+              "hours",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -1144,6 +1207,15 @@
             "INT-8.04/s3": "You counted 50 jumps along the line.",
             "INT-8.04/s4": "You landed on 10 and read its sign there."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "kg",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1210,6 +1282,15 @@
             "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
             "INT-8.04/s3": "You counted 30 jumps along the line.",
             "INT-8.04/s4": "You landed on 40 and read its sign there."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "KSh",
+              "hours",
+              "litres"
+            ]
           },
           "answer": {
             "value": {

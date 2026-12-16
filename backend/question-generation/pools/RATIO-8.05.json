@@ -775,6 +775,15 @@
             "RATIO-8.05/s1": "You added the ratio numbers: 1 + 5 = 6 parts.",
             "RATIO-8.05/s2": "1 + 5 = 6 parts, so one part is 780 ÷ 6 = 130."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "kg",
+              "KSh",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -860,6 +869,15 @@
             "RATIO-8.05/s1": "You added the ratio numbers: 7 + 4 = 11 parts.",
             "RATIO-8.05/s2": "7 + 4 = 11 parts, so one part is 3300 ÷ 11 = 300."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "kg",
+              "litres",
+              "hours",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -942,6 +960,15 @@
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 1 + 6 = 7 parts.",
             "RATIO-8.05/s2": "1 + 6 = 7 parts, so one part is 168 ÷ 7 = 24."
+          },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "ml",
+              "KSh",
+              "litres",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -1409,6 +1436,15 @@
           "label": "(b)",
           "prompt": "20% of the girls play football. How many girls play football?",
           "marks": 2,
+          "unit": {
+            "want": "girls",
+            "choices": [
+              "kg",
+              "KSh",
+              "girls",
+              "%"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1593,6 +1629,15 @@
           "label": "(b)",
           "prompt": "How much more maize does Grace get than David? Leave out the units when you type.",
           "marks": 1,
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "kg",
+              "g",
+              "tonnes",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1679,6 +1724,15 @@
             "RATIO-8.05/s1": "You added the ratio numbers: 5 + 6 = 11 parts.",
             "RATIO-8.05/s2": "5 + 6 = 11 parts, so one part is 176 ÷ 11 = 16."
           },
+          "unit": {
+            "want": "sheep",
+            "choices": [
+              "hours",
+              "sheep",
+              "kg",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1740,6 +1794,15 @@
           "label": "(b)",
           "prompt": "How many more sheep than goats are there?",
           "marks": 2,
+          "unit": {
+            "want": "sheep",
+            "choices": [
+              "sheep",
+              "KSh",
+              "kg",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

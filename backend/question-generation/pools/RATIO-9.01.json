@@ -100,6 +100,15 @@
             "RATIO-9.01/s3": "You wrote one factor for each: workers 5/2 and hours 3/4.",
             "RATIO-9.01/s4": "You multiplied the starting value by both factors: 64 × 5/2 × 3/4 = 120 bricks."
           },
+          "unit": {
+            "want": "bricks",
+            "choices": [
+              "kg",
+              "KSh",
+              "bricks",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -189,6 +198,15 @@
             "RATIO-9.01/s2": "For the days, the men are indirect and the hours a day are indirect.",
             "RATIO-9.01/s3": "You wrote one factor for each: men 5/6 and hours a day 4/10.",
             "RATIO-9.01/s4": "You multiplied the starting value by both factors: 9 × 5/6 × 4/10 = 3 days."
+          },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "days",
+              "hours",
+              "weeks",
+              "months"
+            ]
           },
           "answer": {
             "value": {
@@ -280,6 +298,15 @@
             "RATIO-9.01/s3": "You wrote one factor for each: tractors 7/8 and hours a day 9/6.",
             "RATIO-9.01/s4": "You multiplied the starting value by both factors: 16 × 7/8 × 9/6 = 21 days."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "weeks",
+              "hours",
+              "days",
+              "months"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -369,6 +396,15 @@
             "RATIO-9.01/s2": "For the bags, the lorries are direct and the trips are direct.",
             "RATIO-9.01/s3": "You wrote one factor for each: lorries 5/2 and trips 4/5.",
             "RATIO-9.01/s4": "You multiplied the starting value by both factors: 150 × 5/2 × 4/5 = 300 bags."
+          },
+          "unit": {
+            "want": "bags",
+            "choices": [
+              "bags",
+              "kg",
+              "KSh",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -460,6 +496,15 @@
             "RATIO-9.01/s3": "You wrote one factor for each: men 6/4 and hours a day 8/6.",
             "RATIO-9.01/s4": "You multiplied the starting value by both factors: 14 × 6/4 × 8/6 = 28 days."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "days",
+              "weeks",
+              "months",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -549,6 +594,15 @@
             "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
             "RATIO-9.01/s3": "You wrote one factor for each: workers 11/7 and boxes 280/200.",
             "RATIO-9.01/s4": "You multiplied the starting value by both factors: 5 × 11/7 × 280/200 = 11 days."
+          },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "days",
+              "weeks",
+              "hours",
+              "months"
+            ]
           },
           "answer": {
             "value": {
@@ -640,6 +694,15 @@
             "RATIO-9.01/s3": "You wrote one factor for each: carpenters 3/7 and days 5/3.",
             "RATIO-9.01/s4": "You multiplied the starting value by both factors: 84 × 3/7 × 5/3 = 60 chairs."
           },
+          "unit": {
+            "want": "chairs",
+            "choices": [
+              "kg",
+              "KSh",
+              "days",
+              "chairs"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -730,6 +793,15 @@
             "RATIO-9.01/s3": "You wrote one factor for each: machines 5/4 and hours 6/5.",
             "RATIO-9.01/s4": "You multiplied the starting value by both factors: 600 × 5/4 × 6/5 = 900 newspapers."
           },
+          "unit": {
+            "want": "newspapers",
+            "choices": [
+              "kg",
+              "KSh",
+              "newspapers",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -819,6 +891,15 @@
             "RATIO-9.01/s2": "For the days, the households are indirect and the litres are direct.",
             "RATIO-9.01/s3": "You wrote one factor for each: households 40/20 and litres 500/200.",
             "RATIO-9.01/s4": "You multiplied the starting value by both factors: 10 × 40/20 × 500/200 = 50 days."
+          },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "weeks",
+              "months",
+              "days",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -911,6 +992,15 @@
             "RATIO-9.01/s3": "You wrote the factor 50/30, because direct is new ÷ old.",
             "RATIO-9.01/s4": "You multiplied the starting value by that factor: 90 × 50/30 = 150 kg."
           },
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "kg",
+              "KSh",
+              "tonnes",
+              "g"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -978,6 +1068,15 @@
             "RATIO-9.01/s3": "You wrote the factor 9/6, because direct is new ÷ old.",
             "RATIO-9.01/s4": "You multiplied the starting value by that factor: 150 × 9/6 = 225 kg."
           },
+          "unit": {
+            "want": "kg",
+            "choices": [
+              "g",
+              "tonnes",
+              "KSh",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1044,6 +1143,15 @@
             "RATIO-9.01/s2": "For the days, the learners are indirect and the kg of rice are direct.",
             "RATIO-9.01/s3": "You wrote one factor for each: learners 30/50 and kg of rice 200/90.",
             "RATIO-9.01/s4": "You multiplied the starting value by both factors: 6 × 30/50 × 200/90 = 8 days."
+          },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "days",
+              "weeks",
+              "hours",
+              "months"
+            ]
           },
           "answer": {
             "value": {
@@ -1137,6 +1245,15 @@
             "RATIO-9.01/s3": "You wrote the factor 6/4, because indirect is old ÷ new.",
             "RATIO-9.01/s4": "You multiplied the starting value by that factor: 6 × 6/4 = 9 days."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "days",
+              "hours",
+              "weeks",
+              "months"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1204,6 +1321,15 @@
             "RATIO-9.01/s3": "You wrote the factor 240/80, because direct is new ÷ old.",
             "RATIO-9.01/s4": "You multiplied the starting value by that factor: 6 × 240/80 = 18 days."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "hours",
+              "months",
+              "days",
+              "weeks"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1270,6 +1396,15 @@
             "RATIO-9.01/s2": "For the days, the workers are indirect and the boxes are direct.",
             "RATIO-9.01/s3": "You wrote one factor for each: workers 6/4 and boxes 240/80.",
             "RATIO-9.01/s4": "You multiplied the starting value by both factors: 6 × 6/4 × 240/80 = 27 days."
+          },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "days",
+              "weeks",
+              "months",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -1363,6 +1498,15 @@
             "RATIO-9.01/s3": "You wrote the factor 6/4, because indirect is old ÷ new.",
             "RATIO-9.01/s4": "You multiplied the starting value by that factor: 12 × 6/4 = 18 days."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "hours",
+              "months",
+              "days",
+              "weeks"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1430,6 +1574,15 @@
             "RATIO-9.01/s3": "You wrote the factor 9/6, because indirect is old ÷ new.",
             "RATIO-9.01/s4": "You multiplied the starting value by that factor: 12 × 9/6 = 18 days."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "days",
+              "hours",
+              "weeks",
+              "months"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1496,6 +1649,15 @@
             "RATIO-9.01/s2": "For the days, the tractors are indirect and the hours a day are indirect.",
             "RATIO-9.01/s3": "You wrote one factor for each: tractors 6/4 and hours a day 9/6.",
             "RATIO-9.01/s4": "You multiplied the starting value by both factors: 12 × 6/4 × 9/6 = 27 days."
+          },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "hours",
+              "months",
+              "weeks",
+              "days"
+            ]
           },
           "answer": {
             "value": {
@@ -1589,6 +1751,15 @@
             "RATIO-9.01/s3": "You wrote the factor 10/30, because indirect is old ÷ new.",
             "RATIO-9.01/s4": "You multiplied the starting value by that factor: 12 × 10/30 = 4 days."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "hours",
+              "weeks",
+              "months",
+              "days"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1656,6 +1827,15 @@
             "RATIO-9.01/s3": "You wrote the factor 6/8, because indirect is old ÷ new.",
             "RATIO-9.01/s4": "You multiplied the starting value by that factor: 12 × 6/8 = 9 days."
           },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "days",
+              "months",
+              "weeks",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1722,6 +1902,15 @@
             "RATIO-9.01/s2": "For the days, the workers are indirect and the hours a day are indirect.",
             "RATIO-9.01/s3": "You wrote one factor for each: workers 10/30 and hours a day 6/8.",
             "RATIO-9.01/s4": "You multiplied the starting value by both factors: 12 × 10/30 × 6/8 = 3 days."
+          },
+          "unit": {
+            "want": "days",
+            "choices": [
+              "hours",
+              "days",
+              "months",
+              "weeks"
+            ]
           },
           "answer": {
             "value": {

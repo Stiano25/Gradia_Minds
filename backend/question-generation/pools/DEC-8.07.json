@@ -329,6 +329,15 @@
             "DEC-8.07/s3": "18 x 2 = 36, then 100 - 36 = 64.",
             "DEC-8.07/s4": "Check: the answer is less than 100, as it should be."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "hours",
+              "kg",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -646,6 +655,15 @@
             "DEC-8.07/s3": "27 x 2 = 54, 6 x 5 = 30, and 54 + 30 = 84.",
             "DEC-8.07/s4": "Check: 84 is bigger than 27 x 2 alone, as adding should make it."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "kg",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -814,6 +832,15 @@
             "DEC-8.07/s2": "You multiplied: 1.9 x 13.7 = 26.03.",
             "DEC-8.07/s4": "Check: 13.7 is about 14, and 1.9 x 14 = 26.6, close to 26.03."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "hours",
+              "KSh",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -878,6 +905,15 @@
           "why": {
             "DEC-8.07/s3": "You subtracted: 100 - 26.03 = 73.97.",
             "DEC-8.07/s4": "Check: 73.97 + 26.03 = 100, so the subtraction is right."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "hours",
+              "kg",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -947,6 +983,15 @@
             "nearest": 10
           },
           "exact": "73.97",
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "kg",
+              "litres",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1028,6 +1073,15 @@
             "DEC-8.07/s2": "You multiplied: 0.052 x 60 = 3.12.",
             "DEC-8.07/s4": "Check: 3.12 ÷ 60 gives back 0.052."
           },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "litres",
+              "ml",
+              "kg",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1092,6 +1146,15 @@
           "why": {
             "DEC-8.07/s2": "You multiplied: 3.12 x 24 = 74.88.",
             "DEC-8.07/s4": "Check: 74.88 ÷ 24 gives back 3.12."
+          },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "ml",
+              "KSh",
+              "litres",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -1178,6 +1241,15 @@
             "DEC-8.07/s3": "19 x 3 = 57, 11 x 4 = 44, and 57 + 44 = 101.",
             "DEC-8.07/s4": "Check: 101 is bigger than 19 x 3 alone, as adding should make it."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "hours",
+              "KSh",
+              "kg",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1242,6 +1314,15 @@
           "why": {
             "DEC-8.07/s3": "You subtracted: 500 - 101 = 399.",
             "DEC-8.07/s4": "Check: 399 + 101 = 500, so the subtraction is right."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "kg",
+              "KSh",
+              "hours"
+            ]
           },
           "answer": {
             "value": {

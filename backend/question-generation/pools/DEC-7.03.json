@@ -767,6 +767,15 @@
         {
           "label": null,
           "prompt": "Imagine ribbon costs KSh 12.50 per metre. Ruth buys 0.6 m. Find the cost in KSh. (Leave out the units when you type.)",
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "litres",
+              "kg",
+              "KSh",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1166,6 +1175,15 @@
             "DEC-7.03/s1": "Without the points: 15 x 2 = 30.",
             "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
           },
+          "unit": {
+            "want": "km",
+            "choices": [
+              "cm",
+              "m",
+              "km",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1226,6 +1244,15 @@
           "label": "(b)",
           "prompt": "Hence, find how far it flies in 0.02 of a minute.",
           "marks": 1,
+          "unit": {
+            "want": "km",
+            "choices": [
+              "hours",
+              "km",
+              "m",
+              "cm"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",

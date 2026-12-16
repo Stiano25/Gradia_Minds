@@ -170,6 +170,15 @@
           "14.360"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 718 × 2 = 1436.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.18.",
@@ -420,6 +429,15 @@
           "29.880"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 498 × 6 = 2988.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.98.",
@@ -620,6 +638,15 @@
           "62.960"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 787 × 8 = 6296.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.87.",
@@ -870,6 +897,15 @@
           "25.590"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 853 × 3 = 2559.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.53.",
@@ -1020,6 +1056,15 @@
           "38.850"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 555 × 7 = 3885.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.55.",
@@ -1720,6 +1765,15 @@
           "54.950"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 785 × 7 = 5495.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.85.",
@@ -1770,6 +1824,15 @@
           "31.020"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 517 × 6 = 3102.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.17.",
@@ -1920,6 +1983,15 @@
           "30.960"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 774 × 4 = 3096.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.74.",
@@ -2270,6 +2342,15 @@
           "19.980"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 999 × 2 = 1998.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.99.",
@@ -2320,6 +2401,15 @@
           "55.860"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 798 × 7 = 5586.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.98.",
@@ -2420,6 +2510,15 @@
           "32.970"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 471 × 7 = 3297.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.71.",
@@ -2470,6 +2569,15 @@
           "41.230"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 589 × 7 = 4123.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.89.",
@@ -2720,6 +2828,15 @@
           "38.220"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 546 × 7 = 3822.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.46.",
@@ -2970,6 +3087,15 @@
           "21.150"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 423 × 5 = 2115.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.23.",
@@ -3172,6 +3298,15 @@
           "21.520"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "m",
+            "km",
+            "hours",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 538 × 4 = 2152.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.38.",
@@ -3322,6 +3457,15 @@
           "29.640"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 988 × 3 = 2964.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.88.",
@@ -3374,6 +3518,15 @@
           "44.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 89 × 5 = 445.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.9.",
@@ -3426,6 +3579,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 36 × 5 = 180.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.6.",
@@ -3478,6 +3640,15 @@
           "30.640"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 766 × 4 = 3064.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.66.",
@@ -3528,6 +3699,15 @@
           "19.750"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "m",
+            "km",
+            "hours",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 395 × 5 = 1975.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.95.",
@@ -3728,6 +3908,15 @@
           "66.990"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 957 × 7 = 6699.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.57.",
@@ -3828,6 +4017,15 @@
           "5.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 11 × 5 = 55.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.1.",
@@ -3930,6 +4128,15 @@
           "31.30"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 626 × 5 = 3130.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.26.",
@@ -3980,6 +4187,15 @@
           "36.720"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 918 × 4 = 3672.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.18.",
@@ -4030,6 +4246,15 @@
           "3.660"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "m",
+            "km",
+            "hours",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 122 × 3 = 366.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.22.",
@@ -4130,6 +4355,15 @@
           "13.920"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 464 × 3 = 1392.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.64.",
@@ -4230,6 +4464,15 @@
           "11.640"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "m",
+            "km",
+            "hours",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 291 × 4 = 1164.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.91.",
@@ -4330,6 +4573,15 @@
           "9.480"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 237 × 4 = 948.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.37.",
@@ -4480,6 +4732,15 @@
           "36.840"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 614 × 6 = 3684.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.14.",
@@ -4530,6 +4791,15 @@
           "29.040"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 484 × 6 = 2904.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.84.",
@@ -4582,6 +4852,15 @@
           "20.280"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 676 × 3 = 2028.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.76.",
@@ -4632,6 +4911,15 @@
           "18.20"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 26 × 7 = 182.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.6.",
@@ -4684,6 +4972,15 @@
           "28.70"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 41 × 7 = 287.",
           "DEC-7.02/s2": "You counted 1 decimal place in 4.1.",
@@ -4836,6 +5133,15 @@
           "21.30"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 71 × 3 = 213.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.1.",
@@ -4888,6 +5194,15 @@
           "12.540"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "m",
+            "km",
+            "hours",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 418 × 3 = 1254.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.18.",
@@ -4938,6 +5253,15 @@
           "41.30"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "m",
+            "km",
+            "hours",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 826 × 5 = 4130.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.26.",
@@ -5038,6 +5362,15 @@
           "36.680"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 524 × 7 = 3668.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.24.",
@@ -5088,6 +5421,15 @@
           "4.880"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 122 × 4 = 488.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.22.",
@@ -5238,6 +5580,15 @@
           "7.920"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 198 × 4 = 792.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.98.",
@@ -5290,6 +5641,15 @@
           "9.120"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "m",
+            "km",
+            "hours",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 152 × 6 = 912.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.52.",
@@ -5340,6 +5700,15 @@
           "60.20"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 86 × 7 = 602.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.6.",
@@ -5392,6 +5761,15 @@
           "6.250"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "m",
+            "km",
+            "hours",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 125 × 5 = 625.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.25.",
@@ -5492,6 +5870,15 @@
           "13.140"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "m",
+            "km",
+            "hours",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 219 × 6 = 1314.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.19.",
@@ -5692,6 +6079,15 @@
           "38.750"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "tonnes",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 775 × 5 = 3875.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.75.",
@@ -5742,6 +6138,15 @@
           "11.580"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "m",
+            "km",
+            "hours",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 386 × 3 = 1158.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.86.",
@@ -5892,6 +6297,15 @@
           "13.620"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "m",
+            "km",
+            "hours",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 454 × 3 = 1362.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.54.",
@@ -5942,6 +6356,15 @@
           "15.870"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "m",
+            "km",
+            "hours",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 529 × 3 = 1587.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.29.",
@@ -5992,6 +6415,15 @@
           "65.80"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 94 × 7 = 658.",
           "DEC-7.02/s2": "You counted 1 decimal place in 9.4.",
@@ -6144,6 +6576,15 @@
           "16.350"
         ],
         "form": null,
+        "unit": {
+          "want": "km",
+          "choices": [
+            "m",
+            "km",
+            "hours",
+            "cm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 545 × 3 = 1635.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.45.",
@@ -6200,6 +6641,15 @@
           "26.80"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 67 × 4 = 268.",
           "DEC-7.02/s2": "You counted 1 decimal place in 6.7.",
@@ -6260,6 +6710,15 @@
           "268.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "kg",
+            "ml",
+            "KSh"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
           "6.7",
@@ -6310,6 +6769,15 @@
           "32.820"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 547 × 6 = 3282.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.47.",
@@ -6370,6 +6838,15 @@
           "328.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "5.47",
@@ -6430,6 +6907,15 @@
           "65.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "5.47",
@@ -6480,6 +6966,15 @@
           "41.450"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 829 × 5 = 4145.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.29.",
@@ -6540,6 +7035,15 @@
           "414.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "8.29",
@@ -6600,6 +7104,15 @@
           "82.90"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "8.29",
@@ -6650,6 +7163,15 @@
           "28.90"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 578 × 5 = 2890.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.78.",
@@ -6710,6 +7232,15 @@
           "289.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "5.78",
@@ -6770,6 +7301,15 @@
           "57.80"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "5.78",
@@ -6820,6 +7360,15 @@
           "23.760"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 396 × 6 = 2376.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.96.",
@@ -6880,6 +7429,15 @@
           "237.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "3.96",
@@ -6940,6 +7498,15 @@
           "47.520"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "3.96",
@@ -7100,6 +7667,15 @@
           "11.040"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 276 × 4 = 1104.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.76.",
@@ -7160,6 +7736,15 @@
           "110.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "2.76",
@@ -7220,6 +7805,15 @@
           "22.080"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "2.76",
@@ -7270,6 +7864,15 @@
           "58.170"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 831 × 7 = 5817.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.31.",
@@ -7330,6 +7933,15 @@
           "581.70"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "8.31",
@@ -7390,6 +8002,15 @@
           "116.340"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "8.31",
@@ -7440,6 +8061,15 @@
           "14.040"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 351 × 4 = 1404.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.51.",
@@ -7500,6 +8130,15 @@
           "140.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "3.51",
@@ -7560,6 +8199,15 @@
           "28.080"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "3.51",
@@ -7830,6 +8478,15 @@
           "19.80"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 33 × 6 = 198.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.3.",
@@ -7890,6 +8547,15 @@
           "198.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "kg",
+            "ml",
+            "KSh"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
           "3.3",
@@ -8050,6 +8716,15 @@
           "12.540"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 418 × 3 = 1254.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.18.",
@@ -8110,6 +8785,15 @@
           "125.40"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "kg",
+            "ml",
+            "KSh"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
           "4.18",
@@ -8160,6 +8844,15 @@
           "9.80"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 245 × 4 = 980.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.45.",
@@ -8220,6 +8913,15 @@
           "98.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "2.45",
@@ -8280,6 +8982,15 @@
           "19.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "2.45",
@@ -8440,6 +9151,15 @@
           "39.620"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 566 × 7 = 3962.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.66.",
@@ -8500,6 +9220,15 @@
           "396.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "5.66",
@@ -8560,6 +9289,15 @@
           "79.240"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "5.66",
@@ -8610,6 +9348,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 18 × 5 = 90.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.8.",
@@ -8670,6 +9417,15 @@
           "90.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "kg",
+            "ml",
+            "KSh"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
           "1.8",
@@ -8830,6 +9586,15 @@
           "25.960"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 649 × 4 = 2596.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.49.",
@@ -8890,6 +9655,15 @@
           "259.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "6.49",
@@ -8950,6 +9724,15 @@
           "51.920"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "6.49",
@@ -9110,6 +9893,15 @@
           "17.920"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 448 × 4 = 1792.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.48.",
@@ -9170,6 +9962,15 @@
           "179.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "4.48",
@@ -9230,6 +10031,15 @@
           "35.840"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "4.48",
@@ -9280,6 +10090,15 @@
           "56.820"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 947 × 6 = 5682.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.47.",
@@ -9340,6 +10159,15 @@
           "568.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "9.47",
@@ -9400,6 +10228,15 @@
           "113.640"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "9.47",
@@ -9450,6 +10287,15 @@
           "16.250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "litres",
+            "KSh",
+            "kg"
+          ]
+        },
         "whys": {
           "DEC-7.02/s1": "Without the point: 325 × 5 = 1625.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.25.",
@@ -9510,6 +10356,15 @@
           "162.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "litres",
+            "kg",
+            "ml",
+            "KSh"
+          ]
+        },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
           "3.25",

@@ -390,6 +390,15 @@
             "FRAC-7.10/s3": "You multiplied the tops (5 × 6 = 30) and the bottoms (6 × 1 = 6).",
             "FRAC-7.10/s4": "You simplified to 5."
           },
+          "unit": {
+            "want": "pieces",
+            "choices": [
+              "m",
+              "KSh",
+              "pieces",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -801,6 +810,15 @@
             "FRAC-7.10/s3": "You multiplied the tops (1 × 8 = 8) and the bottoms (3 × 1 = 3).",
             "FRAC-7.10/s4": "You simplified to 8/3, which is 2 2/3 as a mixed number."
           },
+          "unit": {
+            "want": "bags",
+            "choices": [
+              "kg",
+              "hours",
+              "bags",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1011,6 +1029,15 @@
             "FRAC-7.10/s3": "You multiplied the tops (2 × 10 = 20) and the bottoms (3 × 1 = 3).",
             "FRAC-7.10/s4": "You simplified to 20/3, which is 6 2/3 as a mixed number."
           },
+          "unit": {
+            "want": "bags",
+            "choices": [
+              "kg",
+              "bags",
+              "hours",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1088,6 +1115,15 @@
             "FRAC-7.10/s2": "You flipped only 1/5 to 5/1 and changed ÷ to ×.",
             "FRAC-7.10/s3": "You multiplied the tops (2 × 5 = 10) and the bottoms (3 × 1 = 3).",
             "FRAC-7.10/s4": "You simplified to 10/3, which is 3 1/3 as a mixed number."
+          },
+          "unit": {
+            "want": "bags",
+            "choices": [
+              "bags",
+              "KSh",
+              "kg",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -1197,6 +1233,15 @@
             "FRAC-7.10/s3": "You multiplied the tops (3 × 8 = 24) and the bottoms (4 × 3 = 12).",
             "FRAC-7.10/s4": "You simplified to 2."
           },
+          "unit": {
+            "want": "portions",
+            "choices": [
+              "kg",
+              "portions",
+              "hours",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1263,6 +1308,15 @@
             "FRAC-7.10/s2": "You flipped only 1/10 to 10/1 and changed ÷ to ×.",
             "FRAC-7.10/s3": "You multiplied the tops (3 × 10 = 30) and the bottoms (4 × 1 = 4).",
             "FRAC-7.10/s4": "You simplified to 15/2, which is 7 1/2 as a mixed number."
+          },
+          "unit": {
+            "want": "portions",
+            "choices": [
+              "portions",
+              "KSh",
+              "kg",
+              "hours"
+            ]
           },
           "answer": {
             "value": {
@@ -1564,6 +1618,15 @@
             "FRAC-7.10/s3": "You multiplied the tops (5 × 4 = 20) and the bottoms (6 × 3 = 18).",
             "FRAC-7.10/s4": "You simplified to 10/9, which is 1 1/9 as a mixed number."
           },
+          "unit": {
+            "want": "cups",
+            "choices": [
+              "KSh",
+              "cups",
+              "litres",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1641,6 +1704,15 @@
             "FRAC-7.10/s2": "You flipped only 3/10 to 10/3 and changed ÷ to ×.",
             "FRAC-7.10/s3": "You multiplied the tops (5 × 10 = 50) and the bottoms (6 × 3 = 18).",
             "FRAC-7.10/s4": "You simplified to 25/9, which is 2 7/9 as a mixed number."
+          },
+          "unit": {
+            "want": "cups",
+            "choices": [
+              "kg",
+              "litres",
+              "cups",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {

@@ -80,6 +80,15 @@
           "why": {
             "WHL-7.04/s1": "You underlined 5,000 and 18 and multiplied."
           },
+          "unit": {
+            "want": "seats",
+            "choices": [
+              "kg",
+              "hours",
+              "KSh",
+              "seats"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -159,6 +168,15 @@
           "why": {
             "WHL-7.04/s1": "You underlined 216,000 and 9 and divided.",
             "WHL-7.04/s3": "You shared 216,000 into 9 groups: 24,000 in each."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "hours",
+              "kg"
+            ]
           },
           "answer": {
             "value": {
@@ -400,6 +418,15 @@
             "WHL-7.04/s1": "You used all three numbers: 3,600, 13 and 60.",
             "WHL-7.04/s3": "You multiplied 3,600 by 13 and divided by 60: 780."
           },
+          "unit": {
+            "want": "bags",
+            "choices": [
+              "kg",
+              "KSh",
+              "bags",
+              "days"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -481,6 +508,15 @@
             "WHL-7.04/s1": "You multiplied 18,000 by 28, then took away 120,000.",
             "WHL-7.04/s3": "You did not stop at 504,000: the 120,000 for fuel and repairs came off."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "hours",
+              "KSh",
+              "kg",
+              "litres"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -561,6 +597,15 @@
           "why": {
             "WHL-7.04/s1": "You used all three numbers: 16,000, 8 and 500.",
             "WHL-7.04/s3": "You shared 16,000 litres among 8 villages, then by 500: 4 tanks."
+          },
+          "unit": {
+            "want": "tanks",
+            "choices": [
+              "tanks",
+              "KSh",
+              "kg",
+              "litres"
+            ]
           },
           "answer": {
             "value": {
@@ -725,6 +770,15 @@
             "WHL-7.04/s1": "You used the 1,600 learners, 8 books each and 10,300 in the store.",
             "WHL-7.04/s3": "You took 10,300 from 12,800 and divided by 100: 25 cartons."
           },
+          "unit": {
+            "want": "cartons",
+            "choices": [
+              "kg",
+              "KSh",
+              "hours",
+              "cartons"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -806,6 +860,15 @@
           "marks": 1,
           "why": {
             "WHL-7.04/s1": "You underlined 1,500 and 23 and multiplied."
+          },
+          "unit": {
+            "want": "seedlings",
+            "choices": [
+              "kg",
+              "hours",
+              "seedlings",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {
@@ -937,6 +1000,15 @@
             "WHL-7.04/s1": "You underlined 18,200 and rows of 40 and divided.",
             "WHL-7.04/s3": "You shared 18,200 into rows of 40: 455 rows."
           },
+          "unit": {
+            "want": "rows",
+            "choices": [
+              "KSh",
+              "hours",
+              "kg",
+              "rows"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1020,6 +1092,15 @@
           "why": {
             "WHL-7.04/s1": "You underlined 3,100 and 24 and multiplied."
           },
+          "unit": {
+            "want": "passengers",
+            "choices": [
+              "KSh",
+              "days",
+              "kg",
+              "passengers"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1085,6 +1166,15 @@
             "WHL-7.04/s1": "You multiplied 74,400 passengers by KSh 100: KSh 7,440,000.",
             "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 24 days."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "hours",
+              "litres",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1149,6 +1239,15 @@
           "why": {
             "WHL-7.04/s1": "You underlined KSh 7,440,000 and the 6 buses and divided.",
             "WHL-7.04/s3": "You shared KSh 7,440,000 among 6 buses: KSh 1,240,000 each."
+          },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "hours",
+              "KSh",
+              "kg",
+              "litres"
+            ]
           },
           "answer": {
             "value": {
@@ -1234,6 +1333,15 @@
             "WHL-7.04/s1": "You took 200 from 3,000 and multiplied by 24: 67,200.",
             "WHL-7.04/s3": "You did not stop at 72,000 kWh: you took away the village's 200 each day."
           },
+          "unit": {
+            "want": "kWh",
+            "choices": [
+              "kWh",
+              "km",
+              "hours",
+              "KSh"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1298,6 +1406,15 @@
           "why": {
             "WHL-7.04/s1": "You underlined 67,200 kWh and 150 kWh batteries and divided.",
             "WHL-7.04/s3": "You divided 67,200 kWh by 150: 448 batteries."
+          },
+          "unit": {
+            "want": "batteries",
+            "choices": [
+              "days",
+              "kg",
+              "KSh",
+              "batteries"
+            ]
           },
           "answer": {
             "value": {
@@ -1380,6 +1497,15 @@
           "marks": 1,
           "why": {
             "WHL-7.04/s1": "You underlined 150 and 18 and multiplied."
+          },
+          "unit": {
+            "want": "containers",
+            "choices": [
+              "KSh",
+              "hours",
+              "containers",
+              "kg"
+            ]
           },
           "answer": {
             "value": {

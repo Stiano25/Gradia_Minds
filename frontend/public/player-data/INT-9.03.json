@@ -4041,6 +4041,15 @@
           "−8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 32 ÷ 4 = 8.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -4090,6 +4099,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "hours",
+            "days",
+            "seconds"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 48 ÷ 6 = 8.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -4342,6 +4360,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "hours",
+            "days",
+            "seconds"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 24 ÷ 8 = 3.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -4495,6 +4522,15 @@
           "−9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 27 ÷ 3 = 9.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -4701,6 +4737,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 25 ÷ 5 = 5.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -4803,6 +4848,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 24 ÷ 4 = 6.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -4854,6 +4908,15 @@
           "−7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 35 ÷ 5 = 7.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -4903,6 +4966,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "hours",
+            "days",
+            "seconds"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 25 ÷ 5 = 5.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -4954,6 +5026,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "hours",
+            "days",
+            "seconds"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 27 ÷ 3 = 9.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -5007,6 +5088,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 20 ÷ 4 = 5.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -5452,6 +5542,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "hours",
+            "days",
+            "seconds"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 21 ÷ 3 = 7.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -5503,6 +5602,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "hours",
+            "days",
+            "seconds"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 35 ÷ 7 = 5.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -5809,6 +5917,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 24 ÷ 6 = 4.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -5907,6 +6024,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "hours",
+            "days",
+            "seconds"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 54 ÷ 9 = 6.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -6209,6 +6335,15 @@
           "−7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 42 ÷ 6 = 7.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -6260,6 +6395,15 @@
           "−9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 45 ÷ 5 = 9.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -6309,6 +6453,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "hours",
+            "days",
+            "seconds"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 45 ÷ 9 = 5.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -6411,6 +6564,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 12 ÷ 3 = 4.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -6462,6 +6624,15 @@
           "−8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 40 ÷ 5 = 8.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -6617,6 +6788,15 @@
           "−5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 15 ÷ 3 = 5.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -6719,6 +6899,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 36 ÷ 6 = 6.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -6917,6 +7106,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "hours",
+            "days",
+            "seconds"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 36 ÷ 9 = 4.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -6970,6 +7168,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 16 ÷ 4 = 4.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -7255,6 +7462,15 @@
           "−4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C per hour",
+          "choices": [
+            "°C per hour",
+            "hours",
+            "°C",
+            "hours per °C"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 20 ÷ 5 = 4.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -7314,6 +7530,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "seconds",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 12 ÷ 4 = 3.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -7371,6 +7596,15 @@
           "−35.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh per month",
+          "choices": [
+            "KSh",
+            "months",
+            "KSh per month",
+            "months per KSh"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 140 ÷ 4 = 35.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -7430,6 +7664,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "months",
+          "choices": [
+            "weeks",
+            "years",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 140 ÷ 35 = 4.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -7721,6 +7964,15 @@
           "−20.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh per month",
+          "choices": [
+            "KSh",
+            "months",
+            "KSh per month",
+            "months per KSh"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 100 ÷ 5 = 20.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -7780,6 +8032,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "months",
+          "choices": [
+            "weeks",
+            "years",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 60 ÷ 20 = 3.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -7837,6 +8098,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C per hour",
+          "choices": [
+            "°C per hour",
+            "hours",
+            "°C",
+            "hours per °C"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 30 ÷ 5 = 6.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -7896,6 +8166,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "seconds",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 42 ÷ 6 = 7.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -8069,6 +8348,15 @@
           "−40.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh per month",
+          "choices": [
+            "KSh",
+            "months",
+            "KSh per month",
+            "months per KSh"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 160 ÷ 4 = 40.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -8128,6 +8416,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "months",
+          "choices": [
+            "weeks",
+            "years",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 80 ÷ 40 = 2.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -8185,6 +8482,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh per month",
+          "choices": [
+            "KSh",
+            "months",
+            "KSh per month",
+            "months per KSh"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 180 ÷ 6 = 30.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -8244,6 +8550,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "months",
+          "choices": [
+            "weeks",
+            "years",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 240 ÷ 30 = 8.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -8301,6 +8616,15 @@
           "−30.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh per month",
+          "choices": [
+            "KSh",
+            "months",
+            "KSh per month",
+            "months per KSh"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 150 ÷ 5 = 30.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -8360,6 +8684,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "months",
+          "choices": [
+            "weeks",
+            "years",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 60 ÷ 30 = 2.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -8417,6 +8750,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C per hour",
+          "choices": [
+            "°C per hour",
+            "hours",
+            "°C",
+            "hours per °C"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 36 ÷ 6 = 6.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -8476,6 +8818,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "seconds",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 18 ÷ 6 = 3.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -8647,6 +8998,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C per hour",
+          "choices": [
+            "°C per hour",
+            "hours",
+            "°C",
+            "hours per °C"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 18 ÷ 3 = 6.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -8706,6 +9066,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "seconds",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 18 ÷ 6 = 3.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -8995,6 +9364,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "hours",
+          "choices": [
+            "minutes",
+            "seconds",
+            "days",
+            "hours"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 24 ÷ 6 = 4.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -9280,6 +9658,15 @@
           "−45.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh per month",
+          "choices": [
+            "KSh",
+            "months",
+            "KSh per month",
+            "months per KSh"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 135 ÷ 3 = 45.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",
@@ -9339,6 +9726,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "months",
+          "choices": [
+            "weeks",
+            "years",
+            "days",
+            "months"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 360 ÷ 45 = 8.",
           "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
@@ -10582,6 +10978,15 @@
           "−6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "°C per hour",
+          "choices": [
+            "°C per hour",
+            "hours",
+            "°C",
+            "hours per °C"
+          ]
+        },
         "whys": {
           "INT-9.03/s1": "Divide without the signs first: 30 ÷ 5 = 6.",
           "INT-9.03/s2": "One minus sign, so the answer is negative.",

@@ -15,6 +15,7 @@ const ID_MAX = 100;
 const ANSWER_MAX = 200;
 const PROMPT_MAX = 1000;
 const TAPPED_LINE_MAX = 200;
+const UNIT_PICK_MAX = 60;
 const TIME_MS_MAX = 3600000;
 const ATTEMPT_MAX = 32767;
 const ROUND_MAX = 2147483647;
@@ -76,6 +77,7 @@ export function validateAnswer(learnerId, item) {
   if (item.time_ms != null && (!Number.isInteger(item.time_ms) || item.time_ms < 0 || item.time_ms > TIME_MS_MAX)) return bad('invalid time_ms');
   if (item.confidence_stars != null && (!Number.isInteger(item.confidence_stars) || item.confidence_stars < 1 || item.confidence_stars > 3)) return bad('invalid confidence_stars');
   if (item.tapped_line != null && (typeof item.tapped_line !== 'string' || item.tapped_line.length > TAPPED_LINE_MAX || hasNull(item.tapped_line))) return bad('invalid tapped_line');
+  if (item.unit_pick != null && (typeof item.unit_pick !== 'string' || item.unit_pick.length === 0 || item.unit_pick.length > UNIT_PICK_MAX || hasNull(item.unit_pick))) return bad('invalid unit_pick');
   if (item.round_number != null && (!Number.isInteger(item.round_number) || item.round_number < 0 || item.round_number > ROUND_MAX)) return bad('invalid round_number');
   if (item.position_in_round != null && (!Number.isInteger(item.position_in_round) || item.position_in_round < 0 || item.position_in_round > POSITION_MAX)) return bad('invalid position_in_round');
 
@@ -111,6 +113,8 @@ export function validateAnswer(learnerId, item) {
 
   // The slip column exists only after the 'close' migration; plain rows must not mention it.
   if (item.result === 'close') row.slip = item.slip;
+  // The unit_pick column exists only after the 'unit pick' migration; rows must not mention it when no chip was picked.
+  if (item.unit_pick != null) row.unit_pick = item.unit_pick;
 
   return { ok: true, row };
 }

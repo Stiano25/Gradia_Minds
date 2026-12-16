@@ -642,6 +642,15 @@
             "WHL-7.11/s3": "The digits of 8,673 add to 24, which is in the 3 times table.",
             "WHL-7.11/s4": "8,673 = 6 × 1,445 + 3, so the remainder is 3. ✓"
           },
+          "unit": {
+            "want": "mandazi",
+            "choices": [
+              "KSh",
+              "hours",
+              "mandazi",
+              "kg"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1326,6 +1335,15 @@
             "WHL-7.11/s2": "Its digits add to 20.",
             "WHL-7.11/s3": "The digits of 1,478 add to 20, which is not in the 3 times table.",
             "WHL-7.11/s4": "1,478 = 6 × 246 + 2, so the remainder is 2. ✓"
+          },
+          "unit": {
+            "want": "eggs",
+            "choices": [
+              "kg",
+              "hours",
+              "KSh",
+              "eggs"
+            ]
           },
           "answer": {
             "value": {

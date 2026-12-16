@@ -712,6 +712,15 @@
           "5/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 25/81.",
           "POW-7.05/s2": "Root of the top: √25 = 5. Root of the bottom: √81 = 9.",
@@ -999,6 +1008,15 @@
           "6/7"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 36/49.",
           "POW-7.05/s2": "Root of the top: √36 = 6. Root of the bottom: √49 = 7.",
@@ -1143,6 +1161,15 @@
           "0.6250"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 25/64.",
           "POW-7.05/s2": "Root of the top: √25 = 5. Root of the bottom: √64 = 8.",
@@ -1239,6 +1266,15 @@
           "5/7"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 25/49.",
           "POW-7.05/s2": "Root of the top: √25 = 5. Root of the bottom: √49 = 7.",
@@ -1287,6 +1323,15 @@
           "7/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 49/81.",
           "POW-7.05/s2": "Root of the top: √49 = 7. Root of the bottom: √81 = 9.",
@@ -1431,6 +1476,15 @@
           "4/11"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 16/121.",
           "POW-7.05/s2": "Root of the top: √16 = 4. Root of the bottom: √121 = 11.",
@@ -1528,6 +1582,15 @@
           "2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 4/9.",
           "POW-7.05/s2": "Root of the top: √4 = 2. Root of the bottom: √9 = 3.",
@@ -1671,6 +1734,15 @@
           "2/7"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 4/49.",
           "POW-7.05/s2": "Root of the top: √4 = 2. Root of the bottom: √49 = 7.",
@@ -1719,6 +1791,15 @@
           "5/6"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 25/36.",
           "POW-7.05/s2": "Root of the top: √25 = 5. Root of the bottom: √36 = 6.",
@@ -1767,6 +1848,15 @@
           "4/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 16/81.",
           "POW-7.05/s2": "Root of the top: √16 = 4. Root of the bottom: √81 = 9.",
@@ -1817,6 +1907,15 @@
           "0.3750"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 9/64.",
           "POW-7.05/s2": "Root of the top: √9 = 3. Root of the bottom: √64 = 8.",
@@ -1915,6 +2014,15 @@
           "0.80"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 16/25.",
           "POW-7.05/s2": "Root of the top: √16 = 4. Root of the bottom: √25 = 5.",
@@ -1963,6 +2071,15 @@
           "3/7"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 9/49.",
           "POW-7.05/s2": "Root of the top: √9 = 3. Root of the bottom: √49 = 7.",
@@ -2059,6 +2176,15 @@
           "3/11"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a square multiplies by itself to give the area 9/121.",
           "POW-7.05/s2": "Root of the top: √9 = 3. Root of the bottom: √121 = 11.",
@@ -2302,6 +2428,15 @@
           "0.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give the area 0.36 m^2.",
           "POW-7.05/s2": "Root of the digits: √36 = 6.",
@@ -2355,6 +2490,15 @@
           "0.30"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 0.09.",
           "POW-7.05/s2": "Root of the digits: √9 = 3.",
@@ -2415,6 +2559,15 @@
           "1.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The distance round a square is four equal sides.",
           "POW-7.05/s2": "One side is 0.3 m, so the distance round is 4 × 0.3.",
@@ -2565,6 +2718,15 @@
           "0.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 0.16.",
           "POW-7.05/s2": "Root of the digits: √16 = 4.",
@@ -2625,6 +2787,15 @@
           "1.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The distance round a square is four equal sides.",
           "POW-7.05/s2": "One side is 0.4 m, so the distance round is 4 × 0.4.",
@@ -2728,6 +2899,15 @@
           "0.80"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 0.64.",
           "POW-7.05/s2": "Root of the digits: √64 = 8.",
@@ -2788,6 +2968,15 @@
           "3.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The distance round a square is four equal sides.",
           "POW-7.05/s2": "One side is 0.8 m, so the distance round is 4 × 0.8.",
@@ -2885,6 +3074,15 @@
           "0.70"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give the area 0.49 m^2.",
           "POW-7.05/s2": "Root of the digits: √49 = 7.",
@@ -2982,6 +3180,15 @@
           "0.80"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give the area 0.64 m^2.",
           "POW-7.05/s2": "Root of the digits: √64 = 8.",
@@ -3078,6 +3285,15 @@
           "0.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give the area 0.25 m^2.",
           "POW-7.05/s2": "Root of the digits: √25 = 5.",
@@ -3132,6 +3348,15 @@
           "1.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 1.44.",
           "POW-7.05/s2": "Root of the digits: √144 = 12.",
@@ -3192,6 +3417,15 @@
           "4.80"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The distance round a square is four equal sides.",
           "POW-7.05/s2": "One side is 1.2 m, so the distance round is 4 × 1.2.",
@@ -3345,6 +3579,15 @@
           "0.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 0.36.",
           "POW-7.05/s2": "Root of the digits: √36 = 6.",
@@ -3405,6 +3648,15 @@
           "2.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The distance round a square is four equal sides.",
           "POW-7.05/s2": "One side is 0.6 m, so the distance round is 4 × 0.6.",
@@ -3557,6 +3809,15 @@
           "1.10"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 1.21.",
           "POW-7.05/s2": "Root of the digits: √121 = 11.",
@@ -3617,6 +3878,15 @@
           "4.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The distance round a square is four equal sides.",
           "POW-7.05/s2": "One side is 1.1 m, so the distance round is 4 × 1.1.",
@@ -3671,6 +3941,15 @@
           "0.90"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 0.81.",
           "POW-7.05/s2": "Root of the digits: √81 = 9.",
@@ -3731,6 +4010,15 @@
           "3.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The distance round a square is four equal sides.",
           "POW-7.05/s2": "One side is 0.9 m, so the distance round is 4 × 0.9.",
@@ -3781,6 +4069,15 @@
           "0.90"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give the area 0.81 m^2.",
           "POW-7.05/s2": "Root of the digits: √81 = 9.",
@@ -4119,6 +4416,15 @@
           "0.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give the area 0.16 m^2.",
           "POW-7.05/s2": "Root of the digits: √16 = 4.",
@@ -4172,6 +4478,15 @@
           "0.70"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "km",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 0.49.",
           "POW-7.05/s2": "Root of the digits: √49 = 7.",
@@ -4232,6 +4547,15 @@
           "2.80"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "mm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The distance round a square is four equal sides.",
           "POW-7.05/s2": "One side is 0.7 m, so the distance round is 4 × 0.7.",
@@ -4817,6 +5141,15 @@
           "1.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give the area 2.56.",
           "POW-7.05/s2": "Root of the digits: √256 = 16.",
@@ -4878,6 +5211,15 @@
           "6.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The distance round a square is four equal sides.",
           "POW-7.05/s2": "One side is 1.6 m, so the distance round is 4 × 1.6.",
@@ -4944,6 +5286,15 @@
           "1280.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The edging goes all the way round, so it needs the distance round.",
           "POW-7.05/s2": "The distance round is 6.4 m.",
@@ -5000,6 +5351,15 @@
           "0.70"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 0.49.",
           "POW-7.05/s2": "Root of the digits: √49 = 7.",
@@ -5054,6 +5414,15 @@
           "1.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 1.44.",
           "POW-7.05/s2": "Root of the digits: √144 = 12.",
@@ -5112,6 +5481,15 @@
           "0.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The two sides are 0.7 m and 1.2 m.",
           "POW-7.05/s2": "\"How much longer\" asks for the difference of the two sides.",
@@ -5162,6 +5540,15 @@
           "1.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give the area 2.56.",
           "POW-7.05/s2": "Root of the digits: √256 = 16.",
@@ -5223,6 +5610,15 @@
           "6.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The distance round a square is four equal sides.",
           "POW-7.05/s2": "One side is 1.6 m, so the distance round is 4 × 1.6.",
@@ -5289,6 +5685,15 @@
           "960.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The edging goes all the way round, so it needs the distance round.",
           "POW-7.05/s2": "The distance round is 6.4 m.",
@@ -5343,6 +5748,15 @@
           "3/7"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "√ asks for the number that multiplies by itself to give 9/49.",
           "POW-7.05/s2": "Root of the top: √9 = 3. Root of the bottom: √49 = 7.",
@@ -5404,6 +5818,15 @@
           "1/7"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a tile multiplies by itself to give 1/49.",
           "POW-7.05/s2": "Root of the top: √1 = 1. Root of the bottom: √49 = 7.",
@@ -5466,6 +5889,15 @@
           "3.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "m²",
+            "KSh",
+            "kg",
+            "tiles"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The tiles are square, so they line up along the side of the bed.",
           "POW-7.05/s2": "One side of the bed is 3/7 m and one side of a tile is 1/7 m.",
@@ -5534,6 +5966,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "tiles",
+            "KSh",
+            "kg",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "One row of tiles along a side holds 3 tiles.",
           "POW-7.05/s2": "The bed is a square, so it has 3 rows of 3 tiles.",
@@ -5588,6 +6029,15 @@
           "0.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 0.36.",
           "POW-7.05/s2": "Root of the digits: √36 = 6.",
@@ -5642,6 +6092,15 @@
           "1.10"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 1.21.",
           "POW-7.05/s2": "Root of the digits: √121 = 11.",
@@ -5700,6 +6159,15 @@
           "0.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The two sides are 0.6 m and 1.1 m.",
           "POW-7.05/s2": "\"How much longer\" asks for the difference of the two sides.",
@@ -5749,6 +6217,15 @@
           "0.80"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 0.64.",
           "POW-7.05/s2": "Root of the digits: √64 = 8.",
@@ -5803,6 +6280,15 @@
           "1.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 1.44.",
           "POW-7.05/s2": "Root of the digits: √144 = 12.",
@@ -5861,6 +6347,15 @@
           "0.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The two sides are 0.8 m and 1.2 m.",
           "POW-7.05/s2": "\"How much longer\" asks for the difference of the two sides.",
@@ -5908,6 +6403,15 @@
           "8/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "√ asks for the number that multiplies by itself to give 64/81.",
           "POW-7.05/s2": "Root of the top: √64 = 8. Root of the bottom: √81 = 9.",
@@ -5969,6 +6473,15 @@
           "1/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a tile multiplies by itself to give 1/81.",
           "POW-7.05/s2": "Root of the top: √1 = 1. Root of the bottom: √81 = 9.",
@@ -6031,6 +6544,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "m²",
+            "KSh",
+            "kg",
+            "tiles"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The tiles are square, so they line up along the side of the bed.",
           "POW-7.05/s2": "One side of the bed is 8/9 m and one side of a tile is 1/9 m.",
@@ -6099,6 +6621,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "tiles",
+            "KSh",
+            "kg",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "One row of tiles along a side holds 8 tiles.",
           "POW-7.05/s2": "The bed is a square, so it has 8 rows of 8 tiles.",
@@ -6154,6 +6685,15 @@
           "1.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of the bed multiplies by itself to give 1.44.",
           "POW-7.05/s2": "Root of the digits: √144 = 12.",
@@ -6215,6 +6755,15 @@
           "0.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a tile multiplies by itself to give 0.04.",
           "POW-7.05/s2": "Root of the digits: √4 = 2.",
@@ -6282,6 +6831,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "tiles",
+            "kg",
+            "KSh",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The tiles are square, so they line up along the side.",
           "POW-7.05/s2": "I divide one side of the bed by one side of a tile: 1.2 ÷ 0.2.",
@@ -6346,6 +6904,15 @@
           "36.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "m²",
+            "KSh",
+            "kg",
+            "tiles"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "One row of tiles along a side holds 6 tiles.",
           "POW-7.05/s2": "The bed is a square, so it has 6 rows of 6 tiles.",
@@ -6396,6 +6963,15 @@
           "0.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 0.36.",
           "POW-7.05/s2": "Root of the digits: √36 = 6.",
@@ -6450,6 +7026,15 @@
           "1.30"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 1.69.",
           "POW-7.05/s2": "Root of the digits: √169 = 13.",
@@ -6508,6 +7093,15 @@
           "0.70"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The two sides are 0.6 m and 1.3 m.",
           "POW-7.05/s2": "\"How much longer\" asks for the difference of the two sides.",
@@ -6557,6 +7151,15 @@
           "0.80"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 0.64.",
           "POW-7.05/s2": "Root of the digits: √64 = 8.",
@@ -6611,6 +7214,15 @@
           "1.30"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 1.69.",
           "POW-7.05/s2": "Root of the digits: √169 = 13.",
@@ -6669,6 +7281,15 @@
           "0.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The two sides are 0.8 m and 1.3 m.",
           "POW-7.05/s2": "\"How much longer\" asks for the difference of the two sides.",
@@ -6719,6 +7340,15 @@
           "1.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give the area 2.25.",
           "POW-7.05/s2": "Root of the digits: √225 = 15.",
@@ -6780,6 +7410,15 @@
           "6.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The distance round a square is four equal sides.",
           "POW-7.05/s2": "One side is 1.5 m, so the distance round is 4 × 1.5.",
@@ -6846,6 +7485,15 @@
           "1800.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The edging goes all the way round, so it needs the distance round.",
           "POW-7.05/s2": "The distance round is 6.0 m.",
@@ -6903,6 +7551,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of the bed multiplies by itself to give 4.00.",
           "POW-7.05/s2": "Root of the digits: √400 = 20.",
@@ -6964,6 +7621,15 @@
           "0.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a tile multiplies by itself to give 0.04.",
           "POW-7.05/s2": "Root of the digits: √4 = 2.",
@@ -7031,6 +7697,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "tiles",
+            "kg",
+            "KSh",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The tiles are square, so they line up along the side.",
           "POW-7.05/s2": "I divide one side of the bed by one side of a tile: 2.0 ÷ 0.2.",
@@ -7095,6 +7770,15 @@
           "100.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "m²",
+            "KSh",
+            "kg",
+            "tiles"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "One row of tiles along a side holds 10 tiles.",
           "POW-7.05/s2": "The bed is a square, so it has 10 rows of 10 tiles.",
@@ -7146,6 +7830,15 @@
           "1.70"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give the area 2.89.",
           "POW-7.05/s2": "Root of the digits: √289 = 17.",
@@ -7207,6 +7900,15 @@
           "6.80"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The distance round a square is four equal sides.",
           "POW-7.05/s2": "One side is 1.7 m, so the distance round is 4 × 1.7.",
@@ -7273,6 +7975,15 @@
           "2040.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The edging goes all the way round, so it needs the distance round.",
           "POW-7.05/s2": "The distance round is 6.8 m.",
@@ -7330,6 +8041,15 @@
           "1.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of the bed multiplies by itself to give 2.56.",
           "POW-7.05/s2": "Root of the digits: √256 = 16.",
@@ -7391,6 +8111,15 @@
           "0.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a tile multiplies by itself to give 0.04.",
           "POW-7.05/s2": "Root of the digits: √4 = 2.",
@@ -7458,6 +8187,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "tiles",
+            "kg",
+            "KSh",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The tiles are square, so they line up along the side.",
           "POW-7.05/s2": "I divide one side of the bed by one side of a tile: 1.6 ÷ 0.2.",
@@ -7522,6 +8260,15 @@
           "64.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "m²",
+            "KSh",
+            "kg",
+            "tiles"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "One row of tiles along a side holds 8 tiles.",
           "POW-7.05/s2": "The bed is a square, so it has 8 rows of 8 tiles.",
@@ -7573,6 +8320,15 @@
           "1.30"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "km",
+            "mm",
+            "cm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give the area 1.69.",
           "POW-7.05/s2": "Root of the digits: √169 = 13.",
@@ -7634,6 +8390,15 @@
           "5.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "mm",
+            "km",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The distance round a square is four equal sides.",
           "POW-7.05/s2": "One side is 1.3 m, so the distance round is 4 × 1.3.",
@@ -7700,6 +8465,15 @@
           "1560.00"
         ],
         "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "litres",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The edging goes all the way round, so it needs the distance round.",
           "POW-7.05/s2": "The distance round is 5.2 m.",
@@ -7754,6 +8528,15 @@
           "4/7"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "√ asks for the number that multiplies by itself to give 16/49.",
           "POW-7.05/s2": "Root of the top: √16 = 4. Root of the bottom: √49 = 7.",
@@ -7815,6 +8598,15 @@
           "1/7"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a tile multiplies by itself to give 1/49.",
           "POW-7.05/s2": "Root of the top: √1 = 1. Root of the bottom: √49 = 7.",
@@ -7877,6 +8669,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "m²",
+            "KSh",
+            "kg",
+            "tiles"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The tiles are square, so they line up along the side of the bed.",
           "POW-7.05/s2": "One side of the bed is 4/7 m and one side of a tile is 1/7 m.",
@@ -7945,6 +8746,15 @@
           "16.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "tiles",
+            "KSh",
+            "kg",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "One row of tiles along a side holds 4 tiles.",
           "POW-7.05/s2": "The bed is a square, so it has 4 rows of 4 tiles.",
@@ -7999,6 +8809,15 @@
           "0.70"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "km",
+            "m",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 0.49.",
           "POW-7.05/s2": "Root of the digits: √49 = 7.",
@@ -8053,6 +8872,15 @@
           "1.10"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "cm",
+            "mm",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side multiplies by itself to give 1.21.",
           "POW-7.05/s2": "Root of the digits: √121 = 11.",
@@ -8111,6 +8939,15 @@
           "0.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "km",
+            "cm",
+            "m"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The two sides are 0.7 m and 1.1 m.",
           "POW-7.05/s2": "\"How much longer\" asks for the difference of the two sides.",
@@ -8158,6 +8995,15 @@
           "5/6"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "km",
+            "m",
+            "cm",
+            "mm"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "√ asks for the number that multiplies by itself to give 25/36.",
           "POW-7.05/s2": "Root of the top: √25 = 5. Root of the bottom: √36 = 6.",
@@ -8219,6 +9065,15 @@
           "1/6"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "mm",
+            "cm",
+            "m",
+            "km"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The side of a tile multiplies by itself to give 1/36.",
           "POW-7.05/s2": "Root of the top: √1 = 1. Root of the bottom: √36 = 6.",
@@ -8281,6 +9136,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "m²",
+            "KSh",
+            "kg",
+            "tiles"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "The tiles are square, so they line up along the side of the bed.",
           "POW-7.05/s2": "One side of the bed is 5/6 m and one side of a tile is 1/6 m.",
@@ -8355,6 +9219,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "tiles",
+            "KSh",
+            "kg",
+            "m²"
+          ]
+        },
         "whys": {
           "POW-7.05/s1": "One row of tiles along a side holds 5 tiles.",
           "POW-7.05/s2": "The bed is a square, so it has 5 rows of 5 tiles.",

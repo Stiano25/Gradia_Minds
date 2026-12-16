@@ -316,6 +316,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 2/3 to 8/3 and 3 to 3/1.",
           "FRAC-7.06/s2": "You multiplied the tops (8 × 3 = 24) and the bottoms (3 × 1 = 3).",
@@ -412,6 +421,15 @@
           "6.750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/4 to 9/4 and 3 to 3/1.",
           "FRAC-7.06/s2": "You multiplied the tops (9 × 3 = 27) and the bottoms (4 × 1 = 4).",
@@ -764,6 +782,15 @@
           "7.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 3 to 3/1.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 3 = 15) and the bottoms (2 × 1 = 2).",
@@ -1034,6 +1061,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 2 to 2/1.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 2 = 10) and the bottoms (2 × 1 = 2).",
@@ -1176,6 +1212,15 @@
           "3.750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/4 to 5/4 and 3 to 3/1.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 3 = 15) and the bottoms (4 × 1 = 4).",
@@ -1262,6 +1307,15 @@
           "4.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/4 to 9/4 and 2 to 2/1.",
           "FRAC-7.06/s2": "You multiplied the tops (9 × 2 = 18) and the bottoms (4 × 1 = 4).",
@@ -1599,6 +1653,15 @@
           "7.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/3 to 7/3 and 3 to 3/1.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 3 = 21) and the bottoms (3 × 1 = 3).",
@@ -1643,6 +1706,15 @@
           "5.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 3/4 to 11/4 and 2 to 2/1.",
           "FRAC-7.06/s2": "You multiplied the tops (11 × 2 = 22) and the bottoms (4 × 1 = 4).",
@@ -1687,6 +1759,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/3 to 4/3 and 3 to 3/1.",
           "FRAC-7.06/s2": "You multiplied the tops (4 × 3 = 12) and the bottoms (3 × 1 = 3).",
@@ -1955,6 +2036,15 @@
           "2 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/3 to 4/3 and 2 to 2/1.",
           "FRAC-7.06/s2": "You multiplied the tops (4 × 2 = 8) and the bottoms (3 × 1 = 3).",
@@ -1999,6 +2089,15 @@
           "8.250"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 3/4 to 11/4 and 3 to 3/1.",
           "FRAC-7.06/s2": "You multiplied the tops (11 × 3 = 33) and the bottoms (4 × 1 = 4).",
@@ -2041,6 +2140,15 @@
           "5 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 2/3 to 8/3 and 2 to 2/1.",
           "FRAC-7.06/s2": "You multiplied the tops (8 × 2 = 16) and the bottoms (3 × 1 = 3).",
@@ -2085,6 +2193,15 @@
           "2.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/4 to 5/4 and 2 to 2/1.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 2 = 10) and the bottoms (4 × 1 = 4).",
@@ -2217,6 +2334,15 @@
           "5.6250"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/4 to 9/4 and 2 1/2 to 5/2.",
           "FRAC-7.06/s2": "You multiplied the tops (9 × 5 = 45) and the bottoms (4 × 2 = 8).",
@@ -2271,6 +2397,15 @@
           "4.3750"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 3/4 to 7/4 and 2 1/2 to 5/2.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 5 = 35) and the bottoms (4 × 2 = 8).",
@@ -2432,6 +2567,15 @@
           "0.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/2 to 3/2 and 2/5 to 2/5.",
           "FRAC-7.06/s2": "You multiplied the tops (3 × 2 = 6) and the bottoms (2 × 5 = 10).",
@@ -2484,6 +2628,15 @@
           "2 11/12"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/4 to 5/4 and 2 1/3 to 7/3.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 7 = 35) and the bottoms (4 × 3 = 12).",
@@ -2592,6 +2745,15 @@
           "6.1250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 3/4 to 7/4 and 3 1/2 to 7/2.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 7 = 49) and the bottoms (4 × 2 = 8).",
@@ -2644,6 +2806,15 @@
           "3 5/9"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 2/3 to 8/3 and 1 1/3 to 4/3.",
           "FRAC-7.06/s2": "You multiplied the tops (8 × 4 = 32) and the bottoms (3 × 3 = 9).",
@@ -2806,6 +2977,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/2 to 3/2 and 2 2/3 to 8/3.",
           "FRAC-7.06/s2": "You multiplied the tops (3 × 8 = 24) and the bottoms (2 × 3 = 6).",
@@ -2912,6 +3092,15 @@
           "6 5/12"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 3/4 to 11/4 and 2 1/3 to 7/3.",
           "FRAC-7.06/s2": "You multiplied the tops (11 × 7 = 77) and the bottoms (4 × 3 = 12).",
@@ -2966,6 +3155,15 @@
           "8.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/3 to 7/3 and 3 3/5 to 18/5.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 18 = 126) and the bottoms (3 × 5 = 15).",
@@ -3018,6 +3216,15 @@
           "1 5/6"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 3/4 to 11/4 and 2/3 to 2/3.",
           "FRAC-7.06/s2": "You multiplied the tops (11 × 2 = 22) and the bottoms (4 × 3 = 12).",
@@ -3072,6 +3279,15 @@
           "3.750"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/2 to 3/2 and 2 1/2 to 5/2.",
           "FRAC-7.06/s2": "You multiplied the tops (3 × 5 = 15) and the bottoms (2 × 2 = 4).",
@@ -3178,6 +3394,15 @@
           "2.40"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/2 to 3/2 and 1 3/5 to 8/5.",
           "FRAC-7.06/s2": "You multiplied the tops (3 × 8 = 24) and the bottoms (2 × 5 = 10).",
@@ -3230,6 +3455,15 @@
           "4 4/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/3 to 4/3 and 3 1/3 to 10/3.",
           "FRAC-7.06/s2": "You multiplied the tops (4 × 10 = 40) and the bottoms (3 × 3 = 9).",
@@ -3282,6 +3516,15 @@
           "2 11/12"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/4 to 5/4 and 2 1/3 to 7/3.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 7 = 35) and the bottoms (4 × 3 = 12).",
@@ -3336,6 +3579,15 @@
           "1.8750"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 3 = 15) and the bottoms (2 × 4 = 8).",
@@ -3390,6 +3642,15 @@
           "1.68750"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/4 to 9/4 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (9 × 3 = 27) and the bottoms (4 × 4 = 16).",
@@ -3442,6 +3703,15 @@
           "6 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 2 2/3 to 8/3.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 8 = 40) and the bottoms (2 × 3 = 6).",
@@ -3494,6 +3764,15 @@
           "5 5/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 2/3 to 5/3 and 3 1/3 to 10/3.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 10 = 50) and the bottoms (3 × 3 = 9).",
@@ -3547,6 +3826,15 @@
           "0.93750"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/4 to 5/4 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 3 = 15) and the bottoms (4 × 4 = 16).",
@@ -3598,6 +3886,15 @@
           "8/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/3 to 4/3 and 2/3 to 2/3.",
           "FRAC-7.06/s2": "You multiplied the tops (4 × 2 = 8) and the bottoms (3 × 3 = 9).",
@@ -3650,6 +3947,15 @@
           "3 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/4 to 5/4 and 2 2/3 to 8/3.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 8 = 40) and the bottoms (4 × 3 = 12).",
@@ -3858,6 +4164,15 @@
           "6.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 2 3/5 to 13/5.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 13 = 65) and the bottoms (2 × 5 = 10).",
@@ -3962,6 +4277,15 @@
           "3 4/15"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/3 to 7/3 and 1 2/5 to 7/5.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 7 = 49) and the bottoms (3 × 5 = 15).",
@@ -4120,6 +4444,15 @@
           "1.950"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 1/4 to 13/4 and 3/5 to 3/5.",
           "FRAC-7.06/s2": "You multiplied the tops (13 × 3 = 39) and the bottoms (4 × 5 = 20).",
@@ -4172,6 +4505,15 @@
           "1 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 1/3 to 10/3 and 2/5 to 2/5.",
           "FRAC-7.06/s2": "You multiplied the tops (10 × 2 = 20) and the bottoms (3 × 5 = 15).",
@@ -4276,6 +4618,15 @@
           "2.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 1/3 to 10/3 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (10 × 3 = 30) and the bottoms (3 × 4 = 12).",
@@ -4330,6 +4681,15 @@
           "4.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 1 4/5 to 9/5.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 9 = 45) and the bottoms (2 × 5 = 10).",
@@ -4436,6 +4796,15 @@
           "1 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 2/3 to 2/3.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 2 = 10) and the bottoms (2 × 3 = 6).",
@@ -4490,6 +4859,15 @@
           "2.18750"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 3/4 to 7/4 and 1 1/4 to 5/4.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 5 = 35) and the bottoms (4 × 4 = 16).",
@@ -4596,6 +4974,15 @@
           "3.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/4 to 5/4 and 2 4/5 to 14/5.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 14 = 70) and the bottoms (4 × 5 = 20).",
@@ -4704,6 +5091,15 @@
           "1.750"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/3 to 7/3 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 3 = 21) and the bottoms (3 × 4 = 12).",
@@ -4812,6 +5208,15 @@
           "2.20"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 3/4 to 11/4 and 4/5 to 4/5.",
           "FRAC-7.06/s2": "You multiplied the tops (11 × 4 = 44) and the bottoms (4 × 5 = 20).",
@@ -4866,6 +5271,15 @@
           "1.1250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "cm²",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/2 to 3/2 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (3 × 3 = 9) and the bottoms (2 × 4 = 8).",
@@ -4920,6 +5334,15 @@
           "3.60"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/2 to 3/2 and 2 2/5 to 12/5.",
           "FRAC-7.06/s2": "You multiplied the tops (3 × 12 = 36) and the bottoms (2 × 5 = 10).",
@@ -4972,6 +5395,15 @@
           "7 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 3/4 to 11/4 and 2 2/3 to 8/3.",
           "FRAC-7.06/s2": "You multiplied the tops (11 × 8 = 88) and the bottoms (4 × 3 = 12).",
@@ -5024,6 +5456,15 @@
           "6 2/9"
         ],
         "form": null,
+        "unit": {
+          "want": "cups",
+          "choices": [
+            "cups",
+            "kg",
+            "KSh",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/3 to 7/3 and 2 2/3 to 8/3.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 8 = 56) and the bottoms (3 × 3 = 9).",
@@ -5182,6 +5623,15 @@
           "2.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/4 to 5/4 and 1 3/5 to 8/5.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 8 = 40) and the bottoms (4 × 5 = 20).",
@@ -5338,6 +5788,15 @@
           "8 5/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/3 to 7/3 and 3 2/3 to 11/3.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 11 = 77) and the bottoms (3 × 3 = 9).",
@@ -5396,6 +5855,15 @@
           "13 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "g",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 1/3 to 10/3 and 4 to 4/1.",
           "FRAC-7.06/s2": "You multiplied the tops (10 × 4 = 40) and the bottoms (3 × 1 = 3).",
@@ -5448,6 +5916,15 @@
           "36 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 13 1/3 to 40/3 and 2 3/4 to 11/4.",
           "FRAC-7.06/s2": "You multiplied the tops (40 × 11 = 440) and the bottoms (3 × 4 = 12).",
@@ -5510,6 +5987,15 @@
           "1.250"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "acres",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 2/3 to 5/3 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 3 = 15) and the bottoms (3 × 4 = 12).",
@@ -5570,6 +6056,15 @@
           "5/6"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "hours",
+            "acres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/4 to 5/4 and 2/3 to 2/3.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 2 = 10) and the bottoms (4 × 3 = 12).",
@@ -5637,6 +6132,15 @@
           "0.8750"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "hours",
+            "acres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/6 to 7/6 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 3 = 21) and the bottoms (6 × 4 = 24).",
@@ -5699,6 +6203,15 @@
           "1.8750"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "acres",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 3 = 15) and the bottoms (2 × 4 = 8).",
@@ -5762,6 +6275,15 @@
           "1.406250"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "hours",
+            "acres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 7/8 to 15/8 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (15 × 3 = 45) and the bottoms (8 × 4 = 32).",
@@ -5824,6 +6346,15 @@
           "6.750"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "g",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/4 to 9/4 and 3 to 3/1.",
           "FRAC-7.06/s2": "You multiplied the tops (9 × 3 = 27) and the bottoms (4 × 1 = 4).",
@@ -5878,6 +6409,15 @@
           "16.8750"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 6 3/4 to 27/4 and 2 1/2 to 5/2.",
           "FRAC-7.06/s2": "You multiplied the tops (27 × 5 = 135) and the bottoms (4 × 2 = 8).",
@@ -5938,6 +6478,15 @@
           "4 7/12"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 3/4 to 11/4 and 1 2/3 to 5/3.",
           "FRAC-7.06/s2": "You multiplied the tops (11 × 5 = 55) and the bottoms (4 × 3 = 12).",
@@ -6003,6 +6552,15 @@
           "7 23/36"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "KSh",
+            "g"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 4 7/12 to 55/12 and 1 2/3 to 5/3.",
           "FRAC-7.06/s2": "You multiplied the tops (55 × 5 = 275) and the bottoms (12 × 3 = 36).",
@@ -6067,6 +6625,15 @@
           "7.50"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "g",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 3/4 to 15/4 and 2 to 2/1.",
           "FRAC-7.06/s2": "You multiplied the tops (15 × 2 = 30) and the bottoms (4 × 1 = 4).",
@@ -6121,6 +6688,15 @@
           "18.750"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 7 1/2 to 15/2 and 2 1/2 to 5/2.",
           "FRAC-7.06/s2": "You multiplied the tops (15 × 5 = 75) and the bottoms (2 × 2 = 4).",
@@ -6183,6 +6759,15 @@
           "5.250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 1/2 to 7/2 and 1 1/2 to 3/2.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 3 = 21) and the bottoms (2 × 2 = 4).",
@@ -6250,6 +6835,15 @@
           "6.56250"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "KSh",
+            "g"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 5 1/4 to 21/4 and 1 1/4 to 5/4.",
           "FRAC-7.06/s2": "You multiplied the tops (21 × 5 = 105) and the bottoms (4 × 4 = 16).",
@@ -6312,6 +6906,15 @@
           "3 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/4 to 5/4 and 2 2/3 to 8/3.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 8 = 40) and the bottoms (4 × 3 = 12).",
@@ -6378,6 +6981,15 @@
           "2.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 1/3 to 10/3 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (10 × 3 = 30) and the bottoms (3 × 4 = 12).",
@@ -6447,6 +7059,15 @@
           "18.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 6 3/4 to 27/4 and 2 2/3 to 8/3.",
           "FRAC-7.06/s2": "You multiplied the tops (27 × 8 = 216) and the bottoms (4 × 3 = 12).",
@@ -6509,6 +7130,15 @@
           "2.81250"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "acres",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 3/4 to 15/4 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (15 × 3 = 45) and the bottoms (4 × 4 = 16).",
@@ -6572,6 +7202,15 @@
           "1.8750"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "hours",
+            "acres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 13/16 to 45/16 and 2/3 to 2/3.",
           "FRAC-7.06/s2": "You multiplied the tops (45 × 2 = 90) and the bottoms (16 × 3 = 48).",
@@ -6634,6 +7273,15 @@
           "11.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "g",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 3/4 to 11/4 and 4 to 4/1.",
           "FRAC-7.06/s2": "You multiplied the tops (11 × 4 = 44) and the bottoms (4 × 1 = 4).",
@@ -6688,6 +7336,15 @@
           "30.250"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 11 to 11/1 and 2 3/4 to 11/4.",
           "FRAC-7.06/s2": "You multiplied the tops (11 × 11 = 121) and the bottoms (1 × 4 = 4).",
@@ -6746,6 +7403,15 @@
           "4 7/12"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 3/4 to 11/4 and 1 2/3 to 5/3.",
           "FRAC-7.06/s2": "You multiplied the tops (11 × 5 = 55) and the bottoms (4 × 3 = 12).",
@@ -6813,6 +7479,15 @@
           "6.8750"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "KSh",
+            "g"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 4 7/12 to 55/12 and 1 1/2 to 3/2.",
           "FRAC-7.06/s2": "You multiplied the tops (55 × 3 = 165) and the bottoms (12 × 2 = 24).",
@@ -6875,6 +7550,15 @@
           "9 7/9"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 2/3 to 11/3 and 2 2/3 to 8/3.",
           "FRAC-7.06/s2": "You multiplied the tops (11 × 8 = 88) and the bottoms (3 × 3 = 9).",
@@ -6940,6 +7624,15 @@
           "14 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "KSh",
+            "g"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 9 7/9 to 88/9 and 1 1/2 to 3/2.",
           "FRAC-7.06/s2": "You multiplied the tops (88 × 3 = 264) and the bottoms (9 × 2 = 18).",
@@ -7004,6 +7697,15 @@
           "9.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "g",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/4 to 9/4 and 4 to 4/1.",
           "FRAC-7.06/s2": "You multiplied the tops (9 × 4 = 36) and the bottoms (4 × 1 = 4).",
@@ -7058,6 +7760,15 @@
           "22.50"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 9 to 9/1 and 2 1/2 to 5/2.",
           "FRAC-7.06/s2": "You multiplied the tops (9 × 5 = 45) and the bottoms (1 × 2 = 2).",
@@ -7118,6 +7829,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 1/3 to 10/3 and 1 1/2 to 3/2.",
           "FRAC-7.06/s2": "You multiplied the tops (10 × 3 = 30) and the bottoms (3 × 2 = 6).",
@@ -7185,6 +7905,15 @@
           "8.750"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "KSh",
+            "g"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 5 to 5/1 and 1 3/4 to 7/4.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 7 = 35) and the bottoms (1 × 4 = 4).",
@@ -7251,6 +7980,15 @@
           "7 7/24"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "KSh",
+            "g"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 4 1/6 to 25/6 and 1 3/4 to 7/4.",
           "FRAC-7.06/s2": "You multiplied the tops (25 × 7 = 175) and the bottoms (6 × 4 = 24).",
@@ -7315,6 +8053,15 @@
           "3.750"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 1 1/2 to 3/2.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 3 = 15) and the bottoms (2 × 2 = 4).",
@@ -7380,6 +8127,15 @@
           "0.93750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 3/4 to 15/4 and 1/4 to 1/4.",
           "FRAC-7.06/s2": "You multiplied the tops (15 × 1 = 15) and the bottoms (4 × 4 = 16).",
@@ -7441,6 +8197,15 @@
           "5 5/6"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 2 1/3 to 7/3.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 7 = 35) and the bottoms (2 × 3 = 6).",
@@ -7505,6 +8270,15 @@
           "1 17/18"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 5 5/6 to 35/6 and 1/3 to 1/3.",
           "FRAC-7.06/s2": "You multiplied the tops (35 × 1 = 35) and the bottoms (6 × 3 = 18).",
@@ -7568,6 +8342,15 @@
           "6.250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 2 1/2 to 5/2.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 5 = 25) and the bottoms (2 × 2 = 4).",
@@ -7635,6 +8418,15 @@
           "9.3750"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "KSh",
+            "g"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 6 1/4 to 25/4 and 1 1/2 to 3/2.",
           "FRAC-7.06/s2": "You multiplied the tops (25 × 3 = 75) and the bottoms (4 × 2 = 8).",
@@ -7699,6 +8491,15 @@
           "4.68750"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 3/4 to 15/4 and 1 1/4 to 5/4.",
           "FRAC-7.06/s2": "You multiplied the tops (15 × 5 = 75) and the bottoms (4 × 4 = 16).",
@@ -7766,6 +8567,15 @@
           "7.031250"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "KSh",
+            "g"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 4 11/16 to 75/16 and 1 1/2 to 3/2.",
           "FRAC-7.06/s2": "You multiplied the tops (75 × 3 = 225) and the bottoms (16 × 2 = 32).",
@@ -7828,6 +8638,15 @@
           "1 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "acres",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 2/3 to 2/3.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 2 = 10) and the bottoms (2 × 3 = 6).",
@@ -7889,6 +8708,15 @@
           "1 1/9"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "hours",
+            "acres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 2/3 to 5/3 and 2/3 to 2/3.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 2 = 10) and the bottoms (3 × 3 = 9).",
@@ -7951,6 +8779,15 @@
           "3.750"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 1 1/2 to 3/2.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 3 = 15) and the bottoms (2 × 2 = 4).",
@@ -8017,6 +8854,15 @@
           "2.50"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 3/4 to 15/4 and 2/3 to 2/3.",
           "FRAC-7.06/s2": "You multiplied the tops (15 × 2 = 30) and the bottoms (4 × 3 = 12).",
@@ -8086,6 +8932,15 @@
           "11.3750"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 6 1/2 to 13/2 and 1 3/4 to 7/4.",
           "FRAC-7.06/s2": "You multiplied the tops (13 × 7 = 91) and the bottoms (2 × 4 = 8).",
@@ -8148,6 +9003,15 @@
           "8.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "g",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 2/3 to 8/3 and 3 to 3/1.",
           "FRAC-7.06/s2": "You multiplied the tops (8 × 3 = 24) and the bottoms (3 × 1 = 3).",
@@ -8200,6 +9064,15 @@
           "21 1/3"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 8 to 8/1 and 2 2/3 to 8/3.",
           "FRAC-7.06/s2": "You multiplied the tops (8 × 8 = 64) and the bottoms (1 × 3 = 3).",
@@ -8260,6 +9133,15 @@
           "2.50"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 2/3 to 5/3 and 1 1/2 to 3/2.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 3 = 15) and the bottoms (3 × 2 = 6).",
@@ -8326,6 +9208,15 @@
           "1.8750"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 3 = 15) and the bottoms (2 × 4 = 8).",
@@ -8389,6 +9280,15 @@
           "3.1250"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 1 1/4 to 5/4.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 5 = 25) and the bottoms (2 × 4 = 8).",
@@ -8453,6 +9353,15 @@
           "2 1/12"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 1/8 to 25/8 and 2/3 to 2/3.",
           "FRAC-7.06/s2": "You multiplied the tops (25 × 2 = 50) and the bottoms (8 × 3 = 24).",
@@ -8516,6 +9425,15 @@
           "7.50"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "g",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 3 to 3/1.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 3 = 15) and the bottoms (2 × 1 = 2).",
@@ -8564,6 +9482,15 @@
           "4.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "g",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/3 to 4/3 and 3 to 3/1.",
           "FRAC-7.06/s2": "You multiplied the tops (4 × 3 = 12) and the bottoms (3 × 1 = 3).",
@@ -8616,6 +9543,15 @@
           "10 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 4 to 4/1 and 2 2/3 to 8/3.",
           "FRAC-7.06/s2": "You multiplied the tops (4 × 8 = 32) and the bottoms (1 × 3 = 3).",
@@ -8680,6 +9616,15 @@
           "8 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 6 1/2 to 13/2 and 1 1/3 to 4/3.",
           "FRAC-7.06/s2": "You multiplied the tops (13 × 4 = 52) and the bottoms (2 × 3 = 6).",
@@ -8745,6 +9690,15 @@
           "7/9"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "hours",
+            "acres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 1/6 to 7/6 and 2/3 to 2/3.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 2 = 14) and the bottoms (6 × 3 = 18).",
@@ -8807,6 +9761,15 @@
           "10.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "g",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 4 to 4/1.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 4 = 20) and the bottoms (2 × 1 = 2).",
@@ -8861,6 +9824,15 @@
           "25.00"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 10 to 10/1 and 2 1/2 to 5/2.",
           "FRAC-7.06/s2": "You multiplied the tops (10 × 5 = 50) and the bottoms (1 × 2 = 2).",
@@ -8919,6 +9891,15 @@
           "6 2/3"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "m²",
+            "cm",
+            "m",
+            "cm²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 2/3 to 8/3 and 2 1/2 to 5/2.",
           "FRAC-7.06/s2": "You multiplied the tops (8 × 5 = 40) and the bottoms (3 × 2 = 6).",
@@ -8985,6 +9966,15 @@
           "5.00"
         ],
         "form": null,
+        "unit": {
+          "want": "litres",
+          "choices": [
+            "ml",
+            "KSh",
+            "kg",
+            "litres"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 6 2/3 to 20/3 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (20 × 3 = 60) and the bottoms (3 × 4 = 12).",
@@ -9048,6 +10038,15 @@
           "2.43750"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "acres",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 1/4 to 13/4 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (13 × 3 = 39) and the bottoms (4 × 4 = 16).",
@@ -9109,6 +10108,15 @@
           "1 1/6"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "acres",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 3/4 to 7/4 and 2/3 to 2/3.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 2 = 14) and the bottoms (4 × 3 = 12).",
@@ -9166,6 +10174,15 @@
           "6.750"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "g",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/4 to 9/4 and 3 to 3/1.",
           "FRAC-7.06/s2": "You multiplied the tops (9 × 3 = 27) and the bottoms (4 × 1 = 4).",
@@ -9212,6 +10229,15 @@
           "4 1/6"
         ],
         "form": null,
+        "unit": {
+          "want": "m²",
+          "choices": [
+            "cm²",
+            "cm",
+            "m",
+            "m²"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 1/2 to 5/2 and 1 2/3 to 5/3.",
           "FRAC-7.06/s2": "You multiplied the tops (5 × 5 = 25) and the bottoms (2 × 3 = 6).",
@@ -9273,6 +10299,15 @@
           "6.50"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "g",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 1/4 to 13/4 and 2 to 2/1.",
           "FRAC-7.06/s2": "You multiplied the tops (13 × 2 = 26) and the bottoms (4 × 1 = 4).",
@@ -9327,6 +10362,15 @@
           "20.6250"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "g",
+            "kg",
+            "KSh",
+            "tonnes"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 7 1/2 to 15/2 and 2 3/4 to 11/4.",
           "FRAC-7.06/s2": "You multiplied the tops (15 × 11 = 165) and the bottoms (2 × 4 = 8).",
@@ -9389,6 +10433,15 @@
           "6.50"
         ],
         "form": null,
+        "unit": {
+          "want": "kg",
+          "choices": [
+            "kg",
+            "tonnes",
+            "g",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 3 1/4 to 13/4 and 2 to 2/1.",
           "FRAC-7.06/s2": "You multiplied the tops (13 × 2 = 26) and the bottoms (4 × 1 = 4).",
@@ -9435,6 +10488,15 @@
           "1 1/6"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "acres",
+            "KSh",
+            "kg",
+            "hours"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 1 3/4 to 7/4 and 2/3 to 2/3.",
           "FRAC-7.06/s2": "You multiplied the tops (7 × 2 = 14) and the bottoms (4 × 3 = 12).",
@@ -9498,6 +10560,15 @@
           "1.8281250"
         ],
         "form": null,
+        "unit": {
+          "want": "acres",
+          "choices": [
+            "hours",
+            "acres",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "FRAC-7.06/s1": "You changed 2 7/16 to 39/16 and 3/4 to 3/4.",
           "FRAC-7.06/s2": "You multiplied the tops (39 × 3 = 117) and the bottoms (16 × 4 = 64).",

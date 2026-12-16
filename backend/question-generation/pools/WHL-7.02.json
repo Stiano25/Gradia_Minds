@@ -1241,6 +1241,15 @@
             "WHL-7.02/s1": "You kept the groups in place and added 100,000: 80,160,026.",
             "WHL-7.02/s2": "You added 100,000 to 80,060,026: 80,160,026."
           },
+          "unit": {
+            "want": "KSh",
+            "choices": [
+              "KSh",
+              "litres",
+              "kg",
+              "hours"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
