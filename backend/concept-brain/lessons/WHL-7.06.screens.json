@@ -66,6 +66,7 @@
   },
   {
    "instruction": "Check. Use the sum rule.",
+   "rule": {"text":"Only the ones digit decides even or odd.\nEven + odd = odd.\nOdd + odd = even.","say":"Only the ones digit decides even or odd."},
    "check": {
     "question": "1,248 is even and 1,375 is odd. Their sum is?",
     "choices": [
@@ -119,6 +120,8 @@
     ]
    }
   }
+,
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"6,513"},{"t":" ends in 3: odd","id":"r1"}],[{"t":"1,248 + 1,375"},{"t":" = 2,623: odd","id":"r2"}]],"recap":[{"text":"only the ones digit decides","targets":["r1"],"side":"above","tilt":-3},{"text":"even + odd = odd","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"from an odd number, add 1 for the next even","targets":["r1"],"tone":"green","side":"below","tilt":-2,"show":1}]}
  ],
  "youDoInstruction": "Write the next even number.",
  "weDoInstructions": [

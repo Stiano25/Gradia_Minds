@@ -370,8 +370,10 @@
     ]
    }
   },
+  {"instruction":"[[Build]] 4 below zero with minus counters.","counters":{"mode":"build","groups":1,"size":4,"sign":"neg","done":"−4 is 4 below zero."}},
   {
    "instruction": "Here is the rule. Press the buttons.",
+   "rule": {"text":"Below zero or owing: minus sign.\nSize = the gap between the numbers.\nWent past zero? Minus.","say":"Below zero or owing gives a minus sign."},
    "reveal": [
     {
      "button": "The size",
@@ -476,6 +478,8 @@
     ]
    }
   }
+,
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"4 degrees below zero"},{"t":" = −4","id":"r1"}],[{"t":"2 − 5"},{"t":" = −3","id":"r2"}]],"recap":[{"text":"below zero and owing get a minus sign","targets":["r1"],"side":"above","tilt":-3},{"text":"size = the gap between the numbers","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"went past zero: the answer is negative","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
  ],
  "youDoInstruction": "Write it as an integer. Use a minus sign for below zero.",
  "weDoInstructions": [

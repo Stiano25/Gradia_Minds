@@ -204,7 +204,7 @@
       }
     },
     {
-      "instruction": "Listing is slow for big numbers. There is a smarter way: break each number into primes. Press the buttons.",
+      "instruction": "Breaking into primes is quicker. Press the buttons.",
       "reveal": [
         {
           "button": "Break 12 into primes",
@@ -275,6 +275,10 @@
     },
     {
       "instruction": "Put the rule together. Press the buttons.",
+      "rule": {
+        "text": "Write each number as primes.\nKeep the highest power of each prime.\nMultiply them.",
+        "say": "LCM: highest powers of every prime."
+      },
       "reveal": [
         {
           "button": "Take the highest power of each prime",
@@ -397,6 +401,59 @@
             "t": "Find the LCM of 20, 30 and 45."
           }
         ]
+      ]
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "12 = 2^2 × 3, 18 = 2 × 3^2"
+          },
+          {
+            "t": " : LCM 36",
+            "id": "r1"
+          }
+        ],
+        [
+          {
+            "t": "20, 30, 45"
+          },
+          {
+            "t": " : LCM 180",
+            "id": "r2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "write each number as primes",
+          "targets": [
+            "r1"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "highest power of every prime",
+          "targets": [
+            "r1",
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "multiply to get the LCM",
+          "targets": [
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
       ]
     }
   ],

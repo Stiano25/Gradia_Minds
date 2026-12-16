@@ -323,6 +323,10 @@
     },
     {
       "instruction": "Now find the reciprocal. Press the buttons.",
+      "rule": {
+        "text": "Swap top and bottom.\nWhole numbers: write over 1 first.\nMixed numbers: make improper first.",
+        "say": "Swap top and bottom; the product is 1."
+      },
       "reveal": [
         {
           "button": "Write one fraction",
@@ -441,6 +445,62 @@
           }
         ]
       }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "3/4"
+          },
+          {
+            "t": " ↔ 4/3",
+            "id": "r1"
+          },
+          {
+            "t": " : product 1"
+          }
+        ],
+        [
+          {
+            "t": "3 1/2 = 7/2",
+            "id": "r2"
+          },
+          {
+            "t": " : reciprocal 2/7"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "swap the top and the bottom",
+          "targets": [
+            "r1"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "whole numbers go over 1 first",
+          "targets": [
+            "r1",
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "mixed numbers become improper before flipping",
+          "targets": [
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
     }
   ],
   "youDoCheck": {

@@ -352,6 +352,10 @@
     },
     {
       "instruction": "Here is the rule. Press the buttons.",
+      "rule": {
+        "text": "Same bottoms: add the tops, keep the bottom.\nDifferent bottoms: find the LCM and rewrite.\nMixed numbers: wholes, then fractions.",
+        "say": "Same bottoms: add the tops and keep the bottom."
+      },
       "reveal": [
         {
           "button": "The rule",
@@ -432,6 +436,59 @@
         "wrong": "3/4 + 2/3 = 5/7",
         "note": "Quarters and thirds are different sizes. First cut both into twelfths."
       }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "1/2 + 1/3"
+          },
+          {
+            "t": " = 3/6 + 2/6 = 5/6",
+            "id": "r1"
+          }
+        ],
+        [
+          {
+            "t": "2 3/4 + 1 5/6"
+          },
+          {
+            "t": " = 4 7/12",
+            "id": "r2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "different bottoms: find a common bottom first",
+          "targets": [
+            "r1"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "add the tops; the bottom stays",
+          "targets": [
+            "r1",
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "mixed numbers: add wholes, then fractions",
+          "targets": [
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
     }
   ],
   "youDoCheck": {

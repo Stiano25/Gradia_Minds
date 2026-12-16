@@ -91,6 +91,7 @@
   },
   {
    "instruction": "State the rule of a sequence.",
+   "rule": {"text":"Find the gap between neighbours.\nAdd the same gap each time.\nCount steps: term 10 is 9 steps on.","say":"Add the same gap to the last term."},
    "check": {
     "question": "To find the next term, what do you do?",
     "choices": [
@@ -112,6 +113,8 @@
     ]
    }
   }
+,
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"5, 9, 13, 17"},{"t":" : gap 4, next 21, 25","id":"r1"}],[{"t":"100, 94, 88, 82"},{"t":" : gap −6, 10th term 46","id":"r2"}]],"recap":[{"text":"find the gap between neighbours","targets":["r1"],"side":"above","tilt":-3},{"text":"add the same gap each time","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"term 10 is 9 steps from term 1","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
  ],
  "youDoInstruction": "Write the next two terms.",
  "weDoInstructions": [

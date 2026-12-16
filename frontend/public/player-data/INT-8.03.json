@@ -256,7 +256,21 @@
       }
     },
     {
+      "instruction": "[[Make]] 2 plus and 5 minus counters. Then Done.",
+      "counters": {
+        "mode": "check",
+        "groups": 3,
+        "size": 1,
+        "sign": "neg",
+        "done": "2 + (−5) = −3."
+      }
+    },
+    {
       "instruction": "Here is the rule. Press the buttons.",
+      "rule": {
+        "text": "Start on the first number.\nPlus a positive: move right.\nAdd a negative: move left.",
+        "say": "Adding a negative moves you left."
+      },
       "reveal": [
         {
           "button": "Step 1",
@@ -436,6 +450,59 @@
           }
         ]
       }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "2 + (−5)"
+          },
+          {
+            "t": " = −3",
+            "id": "r1"
+          }
+        ],
+        [
+          {
+            "t": "(−5) + 3"
+          },
+          {
+            "t": " = −2",
+            "id": "r2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "start on the first number",
+          "targets": [
+            "r1"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "add a negative: move left",
+          "targets": [
+            "r1",
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "read where you land",
+          "targets": [
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
     }
   ],
   "youDoCheck": {

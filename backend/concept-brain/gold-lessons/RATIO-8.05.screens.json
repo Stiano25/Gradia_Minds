@@ -200,6 +200,7 @@
   },
   {
    "instruction": "Here is the method. Press the buttons.",
+   "rule": {"text":"Add the ratio numbers: total parts.\nDivide the total by the parts: one part.\nMultiply one part by each ratio number.","say":"One part first, then multiply by each ratio number."},
    "reveal": [
     {
      "button": "The three steps",
@@ -227,7 +228,7 @@
    ]
   },
   {
-   "instruction": "Try it. A farmer plants maize, beans and sukuma wiki on 360 m² in the ratio 1 : 2 : 3.",
+   "instruction": "Share 360 m² in the ratio 1 : 2 : 3.",
    "check": {
     "question": "How many equal parts are there?",
     "choices": [
@@ -264,6 +265,8 @@
     ]
    }
   }
+,
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"KSh 500 in 2 : 3"},{"t":" = KSh 200 and KSh 300","id":"r1"}],[{"t":"360 m² in 1 : 2 : 3"},{"t":" = 60, 120 and 180 m²","id":"r2"}]],"recap":[{"text":"add the ratio numbers: total parts","targets":["r1"],"side":"above","tilt":-3},{"text":"total ÷ parts gives one part","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"multiply one part by each ratio number","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
  ],
  "youDoInstruction": "Share the amount. Type your answers with a comma between them.",
  "weDoInstructions": [

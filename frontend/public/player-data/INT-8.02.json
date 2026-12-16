@@ -310,7 +310,21 @@
       ]
     },
     {
+      "instruction": "[[Build]] −3 with three minus counters.",
+      "counters": {
+        "mode": "build",
+        "groups": 1,
+        "size": 3,
+        "sign": "neg",
+        "done": "−3 sits between −4 and −2."
+      }
+    },
+    {
       "instruction": "Here is the rule. Press the buttons.",
+      "rule": {
+        "text": "Further left is smaller.\nFurther right is bigger.\nCompare sizes: −3 is further left than −1.",
+        "say": "Further left is smaller; further right is bigger."
+      },
       "reveal": [
         {
           "button": "The rule",
@@ -484,6 +498,59 @@
           }
         ]
       }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "−3, −2, −1, 0, 1, 2, 3"
+          },
+          {
+            "t": " : left is smaller",
+            "id": "r1"
+          }
+        ],
+        [
+          {
+            "t": "−3, −1, 0, 2"
+          },
+          {
+            "t": " in order",
+            "id": "r2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "further left is smaller",
+          "targets": [
+            "r1"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "compare −8 and −2: −2 is greater",
+          "targets": [
+            "r1",
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "order them by position on the line",
+          "targets": [
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
     }
   ],
   "youDoCheck": {

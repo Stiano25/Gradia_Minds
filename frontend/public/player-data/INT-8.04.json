@@ -341,7 +341,21 @@
       }
     },
     {
+      "instruction": "[[Make]] 2 plus and 6 minus counters. Then Done.",
+      "counters": {
+        "mode": "check",
+        "groups": 4,
+        "size": 1,
+        "sign": "neg",
+        "done": "2 − 6 = −4."
+      }
+    },
+    {
       "instruction": "Here is the rule. Press the buttons.",
+      "rule": {
+        "text": "Start on the first number.\nTake away a positive: move left.\nTake away a negative: move right.",
+        "say": "Taking away a negative moves you right."
+      },
       "reveal": [
         {
           "button": "Step 1",
@@ -450,6 +464,59 @@
           }
         ]
       }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "2 − 6"
+          },
+          {
+            "t": " = −4",
+            "id": "r1"
+          }
+        ],
+        [
+          {
+            "t": "3 − (−4)"
+          },
+          {
+            "t": " = 7",
+            "id": "r2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "take away a positive: move left",
+          "targets": [
+            "r1"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "take away a negative: move right",
+          "targets": [
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "start on the first number and count jumps",
+          "targets": [
+            "r1",
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
     }
   ],
   "youDoCheck": {

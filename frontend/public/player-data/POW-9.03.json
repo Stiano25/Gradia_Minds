@@ -379,7 +379,35 @@
       }
     },
     {
+      "instruction": "[[Build]] 3^5 by tapping the 3 tile.",
+      "big": [
+        [
+          {
+            "t": "3",
+            "role": "base",
+            "id": "hb"
+          },
+          {
+            "t": "^5",
+            "role": "index",
+            "id": "hi"
+          }
+        ]
+      ],
+      "build": {
+        "base": "3",
+        "count": 5,
+        "slots": true,
+        "counter": true,
+        "done": "Five 3s: 3^5."
+      }
+    },
+    {
       "instruction": "You found the rule. Press the buttons.",
+      "rule": {
+        "text": "Base: the number that repeats.\nIndex: how many times it is written.\nWrite the base once, the index raised.",
+        "say": "Count the repeats: that number is the index."
+      },
       "reveal": [
         {
           "button": "Base",
@@ -714,6 +742,59 @@
           }
         ]
       }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "3 × 3 × 3 × 3 × 3"
+          },
+          {
+            "t": " = 3^5",
+            "id": "r1"
+          }
+        ],
+        [
+          {
+            "t": "2 × 2 × 3 × 3 × 3"
+          },
+          {
+            "t": " = 2^2 × 3^3",
+            "id": "r2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "base: the number that repeats",
+          "targets": [
+            "r1"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "index: how many copies are written",
+          "targets": [
+            "r1",
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "letters work the same way: m^3n^2",
+          "targets": [
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
     }
   ],
   "youDoCheck": {

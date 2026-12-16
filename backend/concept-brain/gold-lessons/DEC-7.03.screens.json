@@ -186,6 +186,7 @@
   },
   {
    "instruction": "Here is the rule. Press the buttons.",
+   "rule": {"text":"Ignore the points and multiply.\nCount the places in both numbers.\nPut in that many places.","say":"Multiply as whole numbers, then count the places."},
    "reveal": [
     {
      "button": "The rule",
@@ -337,6 +338,8 @@
     ]
    }
   }
+,
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"0.4 × 0.3"},{"t":" = 0.12","id":"r1"}],[{"t":"0.6 × 0.07"},{"t":" = 0.042","id":"r2"}]],"recap":[{"text":"multiply the digits as whole numbers","targets":["r1"],"side":"above","tilt":-3},{"text":"count the places in both: 1 + 1 = 2","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"the answer is smaller than either number","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
  ],
  "youDoInstruction": "Multiply. Type your answer as a decimal.",
  "weDoInstructions": [

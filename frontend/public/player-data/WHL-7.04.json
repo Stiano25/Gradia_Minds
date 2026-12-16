@@ -266,6 +266,10 @@
     },
     {
       "instruction": "Not every question multiplies.",
+      "rule": {
+        "text": "Read the story for the operation.\nMultiply for equal groups. Divide for sharing.\nThen add or subtract in order.",
+        "say": "Multiply for equal groups, divide for sharing."
+      },
       "check": {
         "question": "A question says \"shared equally among 8\". Which operation?",
         "choices": [
@@ -337,6 +341,59 @@
           }
         ]
       }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "2,350 × 30"
+          },
+          {
+            "t": " = 70,500",
+            "id": "r1"
+          }
+        ],
+        [
+          {
+            "t": "(1,250 × 8 − 3,400) ÷ 100"
+          },
+          {
+            "t": " = 66 cartons",
+            "id": "r2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "equal groups: multiply. sharing: divide",
+          "targets": [
+            "r1"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "work it out step by step",
+          "targets": [
+            "r1",
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "check the size by rounding first",
+          "targets": [
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
     }
   ],
   "youDoCheck": {

@@ -288,6 +288,10 @@
     },
     {
       "instruction": "State the rule.",
+      "rule": {
+        "text": "Group the digits in threes from the right.\nTotal value = digit × place value.\nThe digit says how many; the place says how much.",
+        "say": "Total value is the digit times its place value."
+      },
       "check": {
         "question": "How do you find the total value of a digit?",
         "choices": [
@@ -356,6 +360,59 @@
           }
         ]
       }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "3,274,189"
+          },
+          {
+            "t": " : 7 × 10,000 = 70,000",
+            "id": "r1"
+          }
+        ],
+        [
+          {
+            "t": "9,162,045"
+          },
+          {
+            "t": " : 6 × 10,000 = 60,000",
+            "id": "r2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "group the digits in threes from the right",
+          "targets": [
+            "r1"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "total value = digit × place value",
+          "targets": [
+            "r1",
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "the place changes a digit's worth",
+          "targets": [
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
     }
   ],
   "youDoCheck": {

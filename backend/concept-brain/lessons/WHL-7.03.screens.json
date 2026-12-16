@@ -95,6 +95,7 @@
   },
   {
    "instruction": "State the rule.",
+   "rule": {"text":"Underline the place to round.\nThe next digit decides: 5 or more rounds up.\nFill the rest with zeros.","say":"The next digit decides: five or more rounds up."},
    "check": {
     "question": "When do you round a digit up?",
     "choices": [
@@ -115,6 +116,8 @@
     ]
    }
   }
+,
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"4,350 to the nearest hundred"},{"t":" = 4,400","id":"r1"}],[{"t":"36,950 to the nearest hundred"},{"t":" = 37,000","id":"r2"}]],"recap":[{"text":"underline the place you are rounding to","targets":["r1"],"side":"above","tilt":-3},{"text":"the next digit decides: 5 or more up","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"carry when a 9 rounds up","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
  ],
  "youDoInstruction": "Round to the nearest hundred thousand.",
  "weDoInstructions": [

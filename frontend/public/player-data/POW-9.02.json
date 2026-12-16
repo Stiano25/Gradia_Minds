@@ -360,7 +360,35 @@
       }
     },
     {
+      "instruction": "[[Build]] 2^3 to check the cube root of 8.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "hb"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "hi"
+          }
+        ]
+      ],
+      "build": {
+        "base": "2",
+        "count": 3,
+        "slots": true,
+        "counter": true,
+        "done": "Three 2s: 8, so ∛8 = 2."
+      }
+    },
+    {
       "instruction": "You found the rule. Press the buttons.",
+      "rule": {
+        "text": "Write the number as primes.\nCube root: divide each index by 3.\nMultiply what is left.",
+        "say": "Cube root: divide each index by 3."
+      },
       "big": [
         [
           {
@@ -676,6 +704,59 @@
           }
         ]
       }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "∛216"
+          },
+          {
+            "t": " = ∛(2^3 × 3^3) = 6",
+            "id": "r1"
+          }
+        ],
+        [
+          {
+            "t": "∛1728"
+          },
+          {
+            "t": " = 2^2 × 3 = 12",
+            "id": "r2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "write the number as primes",
+          "targets": [
+            "r1"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "divide each index by 3",
+          "targets": [
+            "r1",
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "multiply what is left",
+          "targets": [
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
     }
   ],
   "youDoCheck": {
