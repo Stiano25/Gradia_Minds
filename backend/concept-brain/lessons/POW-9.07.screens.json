@@ -1,0 +1,157 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the zero index.",
+      "big": [[{"t":"7","role":"base","id":"a-base"},{"t":"^0","role":"index","id":"a-idx"}]],
+      "tap": {"role":"index","done":"The index is 0.","notes":["zero index!"],"say":"The index is zero.","wrong":"That is the base. Tap the index."}
+    },
+    {
+      "instruction": "Which sum gives 7^0?",
+      "big": [[{"t":"7","role":"base","id":"a-base"},{"t":"^0","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"7^3 ÷ 7^3","ok":true,"why":"Yes. Subtract: 3 − 3 = 0."},
+        {"t":"7^3 × 7^3","why":"Multiplying adds: 3 + 3 = 6."},
+        {"t":"7^3 − 7^3","why":"We divide powers; we do not subtract them."}
+      ]}
+    },
+    {
+      "instruction": "[[Build]] 7^3. Tap the 7 tile.",
+      "big": [[{"t":"7","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"}]],
+      "build": {"base":"7","count":3,"slots":true,"counter":true,"color":"green","done":"Three 7s: 343.","note":{"text":"three 7s","targets":["a-idx"],"side":"right","tone":"green","tilt":4,"dist":34},"full":"Full! Three 7s make 343."}
+    },
+    {
+      "instruction": "343 ÷ 343 = ?",
+      "big": [[{"t":"7","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":" ÷ "},{"t":"7","role":"base","id":"b-base"},{"t":"^3","role":"index","id":"b-idx"}]],
+      "check": {"choices": [
+        {"t":"1","ok":true,"why":"Yes. Anything divided by itself is 1."},
+        {"t":"0","why":"Not 0. 343 shared into 343 parts is 1 each."},
+        {"t":"343","why":"Dividing by 343 leaves 1, not 343."}
+      ]}
+    },
+    {
+      "instruction": "Use the divide law. [[Press]] the buttons.",
+      "big": [[{"t":"7","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":" ÷ "},{"t":"7","role":"base","id":"b-base"},{"t":"^3","role":"index","id":"b-idx"}]],
+      "reveal": [
+        {"button":"Subtract the indices","rows":[[{"t":"7^(3-3) = 7^0"}]]},
+        {"button":"Match the two answers","rows":[[{"t":"7^0 = 1"}]],"lines":["343 ÷ 343 = 1 and the law gives 7^0."]}
+      ]
+    },
+    {
+      "instruction": "So what is 7^0?",
+      "big": [[{"t":"7","role":"base","id":"a-base"},{"t":"^0","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"1","ok":true,"why":"Yes. 7^3 ÷ 7^3 = 1 and the law gives 7^0."},
+        {"t":"0","why":"Dividing by itself gives 1, not 0."},
+        {"t":"7","why":"The 0 is not ignored. 7^0 = 1."}
+      ]},
+      "rule": {"text":"Any non-zero base\nto the 0 is 1.\na^0 = 1","say":"Not 0. One."}
+    },
+    {
+      "instruction": "Which part does the 0 touch in 4x^0?",
+      "big": [[{"t":"4","id":"n1"},{"t":"x","role":"base","id":"a-base"},{"t":"^0","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"only the x","ok":true,"why":"Yes. 4x^0 = 4 × 1 = 4."},
+        {"t":"the 4 and the x","why":"No bracket, so the 0 touches only x."},
+        {"t":"the whole 4x","why":"No bracket around 4x. The 0 touches only x."}
+      ]}
+    },
+    {
+      "instruction": "What is (4x)^0?",
+      "big": [[{"t":"("},{"t":"4","id":"n1"},{"t":"x","role":"base","id":"a-base"},{"t":")"},{"t":"^0","role":"index","id":"b-idx"}]],
+      "check": {"choices": [
+        {"t":"1","ok":true,"why":"Yes. The bracket is one thing, so it is 1."},
+        {"t":"4","why":"The 0 touches the whole bracket: 1."},
+        {"t":"0","why":"A bracket to the 0 is 1, not 0."}
+      ]}
+    },
+    {
+      "instruction": "Bracket or no bracket? [[Press]] the buttons.",
+      "big": [[{"t":"4","id":"n1"},{"t":"x","role":"base","id":"a-base"},{"t":"^0","role":"index","id":"a-idx"},{"t":" + "},{"t":"("},{"t":"4","id":"n2"},{"t":"x","role":"base","id":"b-base"},{"t":")"},{"t":"^0","role":"index","id":"b-idx"}]],
+      "reveal": [
+        {"button":"4x^0: only x gets the 0","rows":[[{"t":"4 × x^0 = 4 × 1 = 4"}]]},
+        {"button":"(4x)^0: the bracket is one thing","rows":[[{"t":"(4x)^0 = 1"}]]},
+        {"button":"Add","rows":[[{"t":"4 + 1 = 5"}]]}
+      ]
+    },
+    {
+      "instruction": "Work out 4 × 6^0 + (4 × 6)^0.",
+      "big": [[{"t":"4 × 6^0 + (4 × 6)^0"}]],
+      "check": {"choices": [
+        {"t":"5","ok":true,"why":"Yes. 4 × 1 + 1 = 5."},
+        {"t":"2","why":"The 0 touches only 6 in 4 × 6^0, so 4 stays."},
+        {"t":"10","why":"6^0 is 1, not 6. So 4 × 1 + 1."}
+      ]}
+    },
+    {
+      "instruction": "Work out 2^0 + 3^0.",
+      "big": [[{"t":"2^0 + 3^0"}]],
+      "check": {"choices": [
+        {"t":"2","ok":true,"why":"Yes. 1 + 1 = 2."},
+        {"t":"0","why":"Each 0-power is 1, not 0."},
+        {"t":"5","why":"2^0 and 3^0 are both 1. Add: 1 + 1."}
+      ]}
+    },
+    {
+      "instruction": "Work out 5a^0.",
+      "big": [[{"t":"5","id":"n1"},{"t":"a","role":"base","id":"a-base"},{"t":"^0","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"5","ok":true,"why":"Yes. The 0 touches only a: 5 × 1 = 5."},
+        {"t":"1","why":"The 0 touches only a, so the 5 stays."},
+        {"t":"0","why":"a^0 = 1, so 5 × 1 = 5."}
+      ]}
+    },
+    {
+      "instruction": "Work out (5a)^0.",
+      "big": [[{"t":"("},{"t":"5","id":"n1"},{"t":"a","role":"base","id":"a-base"},{"t":")"},{"t":"^0","role":"index","id":"b-idx"}]],
+      "check": {"choices": [
+        {"t":"1","ok":true,"why":"Yes. The bracket is one thing: 1."},
+        {"t":"5","why":"The whole bracket is to the 0: 1."},
+        {"t":"0","why":"A bracket to the 0 is 1, not 0."}
+      ]}
+    },
+    {
+      "instruction": "Careful. Which one is NOT 1?",
+      "check": {"choices": [
+        {"t":"0^5","ok":true,"why":"Yes. 0 × 0 × 0 × 0 × 0 = 0, not 1."},
+        {"t":"9^0","why":"9^0 = 1."},
+        {"t":"(2x)^0","why":"The bracket is one thing: 1."}
+      ],"say":"The base cannot be 0: 0^5 = 0."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama wrote 7^0 = 0. What did she think?","choices": [
+        {"t":"zero copies of 7 means nothing","ok":true,"why":"Yes. Dividing by itself gives 1, not 0."},
+        {"t":"she multiplied 7 × 0","why":"7 × 0 = 0 is a different sum. 7^0 is not 7 × 0."},
+        {"t":"she ignored the 0","why":"Ignoring the 0 gives 7, not 0."}
+      ]},
+      "mistake": {"wrong":"7^0 = 0","note":"7^3 ÷ 7^3 = 1, and the law says 7^0. So 7^0 = 1."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben wrote 3 × 2^0 + 4^0 = 10. What did he do?","choices": [
+        {"t":"kept 2^0 as 2 and 4^0 as 4","ok":true,"why":"Yes. 2^0 and 4^0 are both 1."},
+        {"t":"spread the 0 over 3 × 2","why":"That gives 2, not 10. He used 2 and 4."},
+        {"t":"dropped + 4^0","why":"Dropping it gives 3, not 10."}
+      ]},
+      "mistake": {"wrong":"3 × 2^0 + 4^0 = 10","note":"2^0 = 1 and 4^0 = 1, so 3 × 1 + 1 = 4."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"7","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":" ÷ "},{"t":"7","role":"base","id":"b-base"},{"t":"^3","role":"index","id":"b-idx"},{"t":" = "},{"t":"7","role":"base","id":"r-base"},{"t":"^0","role":"index","id":"r-idx"},{"t":" = 1"}],
+        [{"t":"4","id":"n1"},{"t":"x","role":"base","id":"c-base"},{"t":"^0","role":"index","id":"c-idx"},{"t":" + "},{"t":"("},{"t":"4","id":"n2"},{"t":"x","role":"base","id":"d-base"},{"t":")"},{"t":"^0","role":"index","id":"d-idx"},{"t":" = 4 + 1"}]
+      ],
+      "recap": [
+        {"text":"divide by itself: index 0, and the value is 1","targets":["a-idx","b-idx","r-idx"],"side":"above","tilt":-3},
+        {"text":"the 0 touches only the thing before it","targets":["c-idx"],"highlight":["c-base","c-idx"],"tone":"green","side":"below","tilt":2},
+        {"text":"a bracket to the 0 is 1","targets":["d-idx"],"highlight":["d-base","d-idx"],"tone":"green","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "Work out 3 × 2^0 + 4^0. Type the number only.",
+  "weDoInstructions": [
+    "Work out 2^0 + 3^0. Type the number only.",
+    "Work out 5a^0. Type the number only.",
+    "Work out (5a)^0. Type the number only."
+  ]
+}

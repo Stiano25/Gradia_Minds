@@ -1,0 +1,144 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] both indices.",
+      "big": [[{"t":"("},{"t":"2","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":")"},{"t":"^2","role":"index","id":"b-idx"}]],
+      "tap": {"role":"index","done":"Two indices: 3 inside, 2 outside.","notes":["inside","outside"],"say":"Inside 3, outside 2.","wrong":"That is the base. Tap the indices."}
+    },
+    {
+      "instruction": "What does the outside 2 mean?",
+      "big": [[{"t":"("},{"t":"2","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":")"},{"t":"^2","role":"index","id":"b-idx"}]],
+      "check": {"choices": [
+        {"t":"two copies of 2^3","ok":true,"why":"Yes. (2^3)^2 = 2^3 × 2^3."},
+        {"t":"multiply 2 by 3","why":"The outside 2 counts copies of 2^3."},
+        {"t":"add 2 three times","why":"The outside 2 means two copies, not adding."}
+      ]}
+    },
+    {
+      "instruction": "[[Press]] to unfold (2^3)^2.",
+      "big": [[{"t":"("},{"t":"2","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":")"},{"t":"^2","role":"index","id":"b-idx"}]],
+      "reveal": [
+        {"button":"Write two copies","rows":[[{"t":"2^3 × 2^3"}]]},
+        {"button":"Add the indices","rows":[[{"t":"2^(3+3) = 2^6"}]]},
+        {"button":"Check the value","rows":[[{"t":"8 × 8 = 64"}]],"lines":["2^3 = 8, and 8 squared is 64."]}
+      ]
+    },
+    {
+      "instruction": "[[Build]] (p^2)^5 as p's. How many?",
+      "big": [[{"t":"("},{"t":"p","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"},{"t":")"},{"t":"^5","role":"index","id":"b-idx"}]],
+      "build": {"base":"p","count":10,"slots":true,"counter":false,"color":"green","done":"Ten p's: five groups of two.","note":{"text":"five groups of two","targets":["tiles"],"side":"above","tone":"green","tilt":-3,"dist":40}}
+    },
+    {
+      "instruction": "For (a^3)^2, what happened to 3 and 2?",
+      "big": [[{"t":"("},{"t":"a","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":")"},{"t":"^2","role":"index","id":"b-idx"}]],
+      "check": {"choices": [
+        {"t":"multiplied: 3 × 2 = 6","ok":true,"why":"Yes. (a^3)^2 = a^6."},
+        {"t":"added: 3 + 2 = 5","why":"Adding is for a^3 × a^2, not a power of a power."},
+        {"t":"subtracted: 3 − 2 = 1","why":"Dividing subtracts. Here we multiply the indices."}
+      ]},
+      "rule": {"text":"Power of a power?\nMultiply the indices.\n(a^m)^n = a^(m × n)","say":"Multiply the indices, do not add them."}
+    },
+    {
+      "instruction": "Simplify (p^2)^5.",
+      "big": [[{"t":"("},{"t":"p","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"},{"t":")"},{"t":"^5","role":"index","id":"b-idx"}]],
+      "check": {"choices": [
+        {"t":"p^10","ok":true,"why":"Yes. Multiply the indices: 2 × 5 = 10."},
+        {"t":"p^7","why":"Adding gives 2 + 5 = 7. Multiply: 2 × 5 = 10."},
+        {"t":"p^32","why":"2^5 = 32 is a slip. The indices multiply: 2 × 5."},
+        {"t":"10p","why":"The 10 is an index. Write it above p."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama wrote (p^2)^5 = p^25. What did she do?","choices": [
+        {"t":"worked out 5^2 instead of 2 × 5","ok":true,"why":"Yes. Two groups of five? No: 2 × 5 = 10."},
+        {"t":"added 2 + 5","why":"Adding gives 7, not 25."},
+        {"t":"worked out 2^5","why":"2^5 = 32, not 25."}
+      ]},
+      "mistake": {"wrong":"(p^2)^5 = p^25","note":"Do not raise one index to the other. Multiply: 2 × 5 = 10."}
+    },
+    {
+      "instruction": "Numbers and letters. [[Press]] each button.",
+      "big": [[{"t":"("},{"t":"2","role":"base","id":"n-base"},{"t":"a","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":")"},{"t":"^2","role":"index","id":"b-idx"}]],
+      "reveal": [
+        {"button":"Give 2 to both parts","rows":[[{"t":"2^2 × (a^3)^2"}]]},
+        {"button":"Work out the number","rows":[[{"t":"2^2 = 4"}]]},
+        {"button":"Multiply the indices","rows":[[{"t":"3 × 2 = 6, so a^6"}]]},
+        {"button":"Put them together","rows":[[{"t":"4a^6"}]]}
+      ]
+    },
+    {
+      "instruction": "Simplify (2a^3)^2.",
+      "big": [[{"t":"("},{"t":"2","role":"base","id":"n-base"},{"t":"a","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":")"},{"t":"^2","role":"index","id":"b-idx"}]],
+      "check": {"choices": [
+        {"t":"4a^6","ok":true,"why":"Yes. 2^2 = 4 and a^(3×2) = a^6."},
+        {"t":"2a^6","why":"2^2 = 4, not 2. Give the 2 to the number too."},
+        {"t":"2a^5","why":"Multiply the indices: 3 × 2 = 6, not 3 + 2."},
+        {"t":"4a^5","why":"Adding 3 + 2 is the slip. Multiply: 3 × 2 = 6."}
+      ]}
+    },
+    {
+      "instruction": "Same base, two situations. [[Pick]] the one that adds.",
+      "big": [[{"t":"a^3 × a^2"},{"t":"   vs   "},{"t":"(a^3)^2"}]],
+      "check": {"choices": [
+        {"t":"a^3 × a^2","ok":true,"why":"Yes. Side by side: 3 + 2 = 5."},
+        {"t":"(a^3)^2","why":"One power raised again: multiply 3 × 2 = 6."},
+        {"t":"a^4 ÷ a^2","why":"Dividing subtracts: 4 − 2 = 2."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Grace wrote a^3 × a^2 = a^6. What did she do?","choices": [
+        {"t":"multiplied the indices","ok":true,"why":"Yes. Side by side, add: 3 + 2 = 5."},
+        {"t":"added the indices","why":"Adding gives a^5; she wrote a^6. She multiplied."},
+        {"t":"subtracted the indices","why":"Subtracting gives a^1. She multiplied."}
+      ]},
+      "mistake": {"wrong":"a^3 × a^2 = a^6","note":"Side by side: add. Power of a power: multiply."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben wrote (p^2)^5 = p^7. What did he do?","choices": [
+        {"t":"added 2 + 5","ok":true,"why":"Yes. Multiply: 2 × 5 = 10."},
+        {"t":"multiplied 2 × 5","why":"2 × 5 = 10, not 7. He added."},
+        {"t":"worked out 2^5","why":"2^5 = 32, not 7. He added."}
+      ]},
+      "mistake": {"wrong":"(p^2)^5 = p^7","note":"Five groups of two p's: ten p's. Multiply the indices."}
+    },
+    {
+      "instruction": "Evaluate (2^3)^2.",
+      "big": [[{"t":"("},{"t":"2","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":")"},{"t":"^2","role":"index","id":"b-idx"}]],
+      "check": {"choices": [
+        {"t":"64","ok":true,"why":"Yes. 2^6 = 64, and 8^2 = 64."},
+        {"t":"32","why":"2^5 = 32 is the adding slip. 2^6 = 64."},
+        {"t":"16","why":"2^4 = 16 is too small. 2^6 = 64."}
+      ]}
+    },
+    {
+      "instruction": "Simplify (a^2)^3 × a^2.",
+      "big": [[{"t":"("},{"t":"a","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"},{"t":")"},{"t":"^3","role":"index","id":"b-idx"},{"t":" × "},{"t":"a","role":"base","id":"c-base"},{"t":"^2","role":"index","id":"c-idx"}]],
+      "check": {"choices": [
+        {"t":"a^8","ok":true,"why":"Yes. (a^2)^3 = a^6, then a^6 × a^2 = a^8."},
+        {"t":"a^7","why":"Add carefully: 6 + 2 = 8."},
+        {"t":"a^12","why":"Multiply the bracket, then add: a^6 × a^2 = a^8."}
+      ]}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"("},{"t":"p","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"},{"t":")"},{"t":"^5","role":"index","id":"b-idx"},{"t":" = "},{"t":"p","role":"base","id":"r-base"},{"t":"^10","role":"index","id":"r-idx"}],
+        [{"t":"a","role":"base","id":"c-base"},{"t":"^3","role":"index","id":"c-idx"},{"t":" × "},{"t":"a","role":"base","id":"d-base"},{"t":"^2","role":"index","id":"d-idx"}]
+      ],
+      "recap": [
+        {"text":"multiply the indices: 2 × 5 = 10","targets":["a-idx","b-idx"],"side":"above","tilt":-3},
+        {"text":"give the outside index to the number too","targets":["a-base"],"highlight":["a-base","a-idx","b-idx","r-idx"],"tone":"green","side":"below","tilt":2},
+        {"text":"side by side? add instead","targets":["c-idx","d-idx"],"tone":"red","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "Simplify. Write the answer as one power of p.",
+  "weDoInstructions": [
+    "Simplify. Write the answer as one power of a.",
+    "Simplify. Give the outside index to the number and the letter.",
+    "Simplify. Do the power of a power first."
+  ]
+}

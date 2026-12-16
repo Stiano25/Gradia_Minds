@@ -51,6 +51,536 @@
       "note": "Half of 16 is 8, but the index 1/2 is not 'half of'. Square your answer: 8² = 64, not 16."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the fraction index.",
+      "big": [
+        [
+          {
+            "t": "16",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^(1/2)",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "index",
+        "done": "The index is 1/2.",
+        "notes": [
+          "fraction index!"
+        ],
+        "say": "The index is one half.",
+        "wrong": "That is the base. Tap the index."
+      }
+    },
+    {
+      "instruction": "The bottom 2 of 1/2 means?",
+      "big": [
+        [
+          {
+            "t": "16",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^(1/2)",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "square root",
+            "ok": true,
+            "why": "Yes. 2 on the bottom is the square root."
+          },
+          {
+            "t": "divide by 2",
+            "why": "The index is not half the number. The bottom is a root."
+          },
+          {
+            "t": "multiply by 2",
+            "why": "The index tells a root, not multiplying."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "The top 1 of 1/2 means?",
+      "big": [
+        [
+          {
+            "t": "16",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^(1/2)",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "power 1: nothing more",
+            "ok": true,
+            "why": "Yes. Top 1 is power 1, which changes nothing."
+          },
+          {
+            "t": "square it",
+            "why": "The top of 2/3 is the power. Top 1 does nothing."
+          },
+          {
+            "t": "divide by 1",
+            "why": "The top is a power, not a division."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "[[Build]] 49 as two 7s. Tap the 7 tile.",
+      "big": [
+        [
+          {
+            "t": "49",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^(1/2)",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "build": {
+        "base": "7",
+        "count": 2,
+        "slots": true,
+        "counter": false,
+        "color": "green",
+        "done": "Two 7s make 49. So 49^(1/2) = 7.",
+        "note": {
+          "text": "√49 = 7",
+          "targets": [
+            "a-idx"
+          ],
+          "side": "right",
+          "tone": "green",
+          "tilt": 4,
+          "dist": 30
+        }
+      }
+    },
+    {
+      "instruction": "Why is 16^(1/2) a square root? [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "16",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^(1/2)",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Square the index",
+          "rows": [
+            [
+              {
+                "t": "(16^(1/2))^2 = 16^(1/2 × 2) = 16^1"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "So it is the number whose square is 16",
+          "rows": [
+            [
+              {
+                "t": "16^(1/2) = √16"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Work it out",
+          "rows": [
+            [
+              {
+                "t": "√16 = 4"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "What does 16^(1/2) equal?",
+      "big": [
+        [
+          {
+            "t": "16",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^(1/2)",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "4",
+            "ok": true,
+            "why": "Yes. 4² = 16."
+          },
+          {
+            "t": "8",
+            "why": "Half of 16 is 8, but 8² = 64. The index is not half."
+          },
+          {
+            "t": "32",
+            "why": "That is 16 × 2. Square it: not 16."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Fraction index?\nBottom is the root,\ntop is the power.",
+        "say": "Root first, then the power."
+      }
+    },
+    {
+      "instruction": "Root first, then the power. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "27",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^(2/3)",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Bottom 3: cube root",
+          "rows": [
+            [
+              {
+                "t": "∛27 = 3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Top 2: square",
+          "rows": [
+            [
+              {
+                "t": "3^2 = 9"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "So",
+          "rows": [
+            [
+              {
+                "t": "27^(2/3) = 9"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Work out 27^(2/3).",
+      "big": [
+        [
+          {
+            "t": "27",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^(2/3)",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "9",
+            "ok": true,
+            "why": "Yes. ∛27 = 3, then 3² = 9."
+          },
+          {
+            "t": "18",
+            "why": "2/3 is not two thirds of 27. Bottom 3 means cube root."
+          },
+          {
+            "t": "3",
+            "why": "That is the root only. The top 2 then squares it."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 64^(2/3).",
+      "big": [
+        [
+          {
+            "t": "64",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^(2/3)",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "16",
+            "ok": true,
+            "why": "Yes. ∛64 = 4, then 4² = 16."
+          },
+          {
+            "t": "4",
+            "why": "That is the cube root only. The top 2 squares it."
+          },
+          {
+            "t": "4096",
+            "why": "64² is a huge square. Take the cube root first."
+          },
+          {
+            "t": "512",
+            "why": "Swapped: √64 = 8, then 8³ = 512. Bottom 3 is the root."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 100^(3/2).",
+      "big": [
+        [
+          {
+            "t": "100",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^(3/2)",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "1000",
+            "ok": true,
+            "why": "Yes. √100 = 10, then 10³ = 1000."
+          },
+          {
+            "t": "150",
+            "why": "3/2 is not 1.5 times 100. Root first: 10."
+          },
+          {
+            "t": "10",
+            "why": "That is the root only. The top 3 then cubes it."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Does √ split over a sum?",
+      "big": [
+        [
+          {
+            "t": "√(9 + 16)"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "No: 5, not 7",
+            "ok": true,
+            "why": "Yes. √25 = 5, but √9 + √16 = 3 + 4 = 7."
+          },
+          {
+            "t": "Yes: 3 + 4 = 7",
+            "why": "Check: 7² = 49, not 25."
+          },
+          {
+            "t": "No: 25",
+            "why": "√25 is 5, not 25."
+          }
+        ],
+        "say": "Root the whole sum, not each part."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote 64^(2/3) = 128/3. What did she do?",
+        "choices": [
+          {
+            "t": "multiplied 64 by 2/3",
+            "ok": true,
+            "why": "Yes. An index is not a multiplier. Root then power."
+          },
+          {
+            "t": "took the square root then cubed",
+            "why": "That gives 512, not 128/3. She multiplied."
+          },
+          {
+            "t": "took the cube root only",
+            "why": "That gives 4. She multiplied 64 by 2/3."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "64^(2/3) = 128/3",
+        "note": "The index says root then power. 64^(2/3) = 16."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote 16^(1/2) = 8. What did he think?",
+        "choices": [
+          {
+            "t": "half of 16",
+            "ok": true,
+            "why": "Yes. 8² = 64, not 16. The index is not half."
+          },
+          {
+            "t": "square root of 16",
+            "why": "The square root of 16 is 4, not 8."
+          },
+          {
+            "t": "16 squared",
+            "why": "That is 256. He halved 16."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "16^(1/2) = 8",
+        "note": "The index is not half. 16^(1/2) = √16 = 4."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "64",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^(2/3)",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "16",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "16",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^(1/2)",
+            "role": "index",
+            "id": "b-idx"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "4",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "bottom is the root, top is the power",
+          "targets": [
+            "a-idx",
+            "b-idx"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "root first, then the power",
+          "targets": [
+            "a-base",
+            "res"
+          ],
+          "highlight": [
+            "a-idx",
+            "res"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "an index is not a multiplier",
+          "targets": [
+            "b-base",
+            "b-idx"
+          ],
+          "tone": "red",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Work out 64^(2/3).",
     "answer": "16",
@@ -82,7 +612,8 @@
         "mistakeId": "POW-9.09/m4",
         "failingStep": "POW-9.09/s1"
       }
-    ]
+    ],
+    "instruction": "Work out 64^(2/3). Type the number only."
   },
   "weDo": [
     {
@@ -94,7 +625,8 @@
         "7.0",
         "+7",
         "7.00"
-      ]
+      ],
+      "instruction": "Work out 49^(1/2). Type the number only."
     },
     {
       "prompt": "8^(2/3)",
@@ -105,7 +637,8 @@
         "4.0",
         "+4",
         "4.00"
-      ]
+      ],
+      "instruction": "Work out 8^(2/3). Type the number only."
     },
     {
       "prompt": "100^(3/2)",
@@ -116,7 +649,8 @@
         "1000.0",
         "+1000",
         "1000.00"
-      ]
+      ],
+      "instruction": "Work out 100^(3/2). Type the number only."
     }
   ],
   "mistakes": [

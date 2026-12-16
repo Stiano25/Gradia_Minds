@@ -57,6 +57,612 @@
       "note": "The minus is on the index, not on the answer. 2⁻³ is 1 shared into 8 parts, a small positive number."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the index.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^−3",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "index",
+        "done": "The index is −3.",
+        "notes": [
+          "negative index!"
+        ],
+        "say": "The index is negative three.",
+        "wrong": "That is the base. Tap the index."
+      }
+    },
+    {
+      "instruction": "Where did 2^-3 come from?",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^−3",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "2^2 ÷ 2^5",
+            "ok": true,
+            "why": "Yes. Subtract: 2 − 5 = −3."
+          },
+          {
+            "t": "2^5 ÷ 2^2",
+            "why": "That is 2^3, not 2^-3."
+          },
+          {
+            "t": "2^2 × 2^5",
+            "why": "Multiplying adds to 2^7."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "[[Build]] the bottom: 2^3. Tap the 2 tile.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^−3",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "build": {
+        "base": "2",
+        "count": 3,
+        "slots": true,
+        "counter": false,
+        "color": "plum",
+        "done": "Three 2s on the bottom: 8.",
+        "note": {
+          "text": "1 over 2^3",
+          "targets": [
+            "a-idx"
+          ],
+          "side": "right",
+          "tone": "plum",
+          "tilt": 4,
+          "dist": 30
+        }
+      }
+    },
+    {
+      "instruction": "2^-3 means 1 over what?",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^−3",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "1 over 2^3",
+            "ok": true,
+            "why": "Yes. Flip: 1 over 2^3, and 8 on the bottom."
+          },
+          {
+            "t": "2^3",
+            "why": "The minus says flip. 2^-3 is not 2^3."
+          },
+          {
+            "t": "1 over 3^2",
+            "why": "The base stays 2. The index 3 counts 2s."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "[[Press]] the buttons to work out 2^-3.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^−3",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Write 1 over 2^3",
+          "rows": [
+            [
+              {
+                "t": "2^-3 = 1/2^3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Work out the bottom",
+          "rows": [
+            [
+              {
+                "t": "2^3 = 8"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "So",
+          "rows": [
+            [
+              {
+                "t": "2^-3 = 1/8"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "For 2^-3, what does the minus do?",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^−3",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "flips it: 1 over 2^3",
+            "ok": true,
+            "why": "Yes. The index turns back to positive."
+          },
+          {
+            "t": "makes the answer negative",
+            "why": "The minus is on the index. The answer stays positive."
+          },
+          {
+            "t": "does nothing",
+            "why": "It changes 8 into 1/8."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Negative index?\nFlip: a^-n = 1/a^n.\nThe answer stays positive.",
+        "say": "Flip, then make the index positive."
+      }
+    },
+    {
+      "instruction": "Work out 5^-2.",
+      "big": [
+        [
+          {
+            "t": "5",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^−2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "1/25",
+            "ok": true,
+            "why": "Yes. Flip to 1/5^2 = 1/25."
+          },
+          {
+            "t": "25",
+            "why": "The minus says flip. 1/25, not 25."
+          },
+          {
+            "t": "−25",
+            "why": "The answer is above 0. The minus flips the base."
+          },
+          {
+            "t": "1/10",
+            "why": "5^2 = 25, not 10. Two 5s multiply."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 3 × 2^-2.",
+      "big": [
+        [
+          {
+            "t": "3",
+            "id": "n1"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^−2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "3/4",
+            "ok": true,
+            "why": "Yes. 2^-2 = 1/4, so 3 × 1/4 = 3/4."
+          },
+          {
+            "t": "12",
+            "why": "That is 3 × 4, ignoring the flip."
+          },
+          {
+            "t": "1/4",
+            "why": "That is 2^-2 alone. Multiply the 3 as well."
+          },
+          {
+            "t": "−3/4",
+            "why": "The minus flipped the power; the answer is positive."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 2^-4.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^−4",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "1/16",
+            "ok": true,
+            "why": "Yes. Flip to 1/2^4 = 1/16."
+          },
+          {
+            "t": "16",
+            "why": "The minus says flip. 1/16, not 16."
+          },
+          {
+            "t": "−16",
+            "why": "The answer stays positive. The minus flips the base."
+          },
+          {
+            "t": "−8",
+            "why": "The index counts copies: four 2s, so 16 below."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 6 × 3^-2.",
+      "big": [
+        [
+          {
+            "t": "6",
+            "id": "n1"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "3",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^−2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "2/3",
+            "ok": true,
+            "why": "Yes. 6 × 1/9 = 6/9 = 2/3."
+          },
+          {
+            "t": "2",
+            "why": "6 × 1/9 is 6/9, not 2."
+          },
+          {
+            "t": "1/3",
+            "why": "6/9 simplifies to 2/3."
+          },
+          {
+            "t": "54",
+            "why": "3^-2 = 1/9, not 9. Multiply by 1/9."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out (1/2)^-3.",
+      "big": [
+        [
+          {
+            "t": "(1/2)^-3"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "8",
+            "ok": true,
+            "why": "Yes. Flip 1/2 to 2, then 2^3 = 8."
+          },
+          {
+            "t": "1/8",
+            "why": "Flipping 1/2 gives 2, then 2^3 = 8."
+          },
+          {
+            "t": "−8",
+            "why": "The answer stays positive."
+          },
+          {
+            "t": "1/6",
+            "why": "Three copies of 2 multiply to 8."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Careful. Which one has no answer?",
+      "check": {
+        "choices": [
+          {
+            "t": "0^-2",
+            "ok": true,
+            "why": "Yes. Flip: 1/0^2, and 0^2 = 0. We cannot divide by 0."
+          },
+          {
+            "t": "2^-2",
+            "why": "2^-2 = 1/4."
+          },
+          {
+            "t": "5^-1",
+            "why": "5^-1 = 1/5."
+          }
+        ],
+        "say": "Never flip a 0. 1 over 0 has no answer."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote 2^-4 = −16. What went wrong?",
+        "choices": [
+          {
+            "t": "put the minus on the answer",
+            "ok": true,
+            "why": "Yes. The minus is on the index and means flip."
+          },
+          {
+            "t": "worked out 2^4",
+            "why": "2^4 is 16, but the minus must flip it to 1/16."
+          },
+          {
+            "t": "multiplied 2 × −4",
+            "why": "−8 is 2 × −4; the index counts copies."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "2^-4 = −16",
+        "note": "The minus is on the index. It flips to 1/16."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote 2^-4 = 16. What did he forget?",
+        "choices": [
+          {
+            "t": "to flip",
+            "ok": true,
+            "why": "Yes. He ignored the minus. 2^-4 = 1/16."
+          },
+          {
+            "t": "to work out 2^4",
+            "why": "He did work out 16. He missed the flip."
+          },
+          {
+            "t": "to make the answer negative",
+            "why": "The answer stays positive; the minus means flip."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "2^-4 = 16",
+        "note": "A negative index means flip. 2^-4 = 1/2^4 = 1/16."
+      }
+    },
+    {
+      "instruction": "Write a^-3 with a positive index.",
+      "big": [
+        [
+          {
+            "t": "a",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^−3",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "1/a^3",
+            "ok": true,
+            "why": "Yes. Flip: 1 over a^3."
+          },
+          {
+            "t": "a^3",
+            "why": "The minus says flip. 1/a^3, not a^3."
+          },
+          {
+            "t": "−a^3",
+            "why": "The answer is positive; the minus flips it."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^−3",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "1/8",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "3",
+            "id": "n3"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^−2",
+            "role": "index",
+            "id": "b-idx"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "3/4",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "the minus means flip",
+          "targets": [
+            "a-idx",
+            "b-idx"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "the answer stays positive",
+          "targets": [
+            "a-base",
+            "res"
+          ],
+          "highlight": [
+            "a-idx",
+            "res"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "work out the bottom, then multiply",
+          "targets": [
+            "b-idx",
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Work out 2⁻⁴.",
     "answer": "1/16",
@@ -92,7 +698,8 @@
         "mistakeId": "POW-9.08/m5",
         "failingStep": "POW-9.08/s2"
       }
-    ]
+    ],
+    "instruction": "Work out 2^-4. Type a fraction like 1/16."
   },
   "weDo": [
     {
@@ -103,7 +710,8 @@
         "1/25",
         "0.04",
         "0.040"
-      ]
+      ],
+      "instruction": "Work out 5^-2. Type a fraction like 1/25."
     },
     {
       "prompt": "6 × 3⁻²",
@@ -111,7 +719,8 @@
       "answer": "2/3",
       "accepted": [
         "2/3"
-      ]
+      ],
+      "instruction": "Work out 6 × 3^-2. Give a fraction in simplest form."
     },
     {
       "prompt": "(1/2)⁻³",
@@ -122,7 +731,8 @@
         "8.0",
         "+8",
         "8.00"
-      ]
+      ],
+      "instruction": "Work out (1/2)^-3. Type the number only."
     }
   ],
   "mistakes": [

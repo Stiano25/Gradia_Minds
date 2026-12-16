@@ -47,6 +47,561 @@
       "note": "1000 has four digits, but 10⁴ = 10 000 is too big. Count the 10s that multiply, not the digits. 1000 has three zeros."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the number.",
+      "big": [
+        [
+          {
+            "t": "log "
+          },
+          {
+            "t": "1000",
+            "role": "number",
+            "id": "n"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "number",
+        "done": "The number is 1000.",
+        "notes": [
+          "the number"
+        ],
+        "say": "Find the log of 1000.",
+        "wrong": "That is the word log. Tap the number."
+      }
+    },
+    {
+      "instruction": "What is a logarithm asking?",
+      "big": [
+        [
+          {
+            "t": "log "
+          },
+          {
+            "t": "1000",
+            "id": "n"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "10 to what power gives 1000?",
+            "ok": true,
+            "why": "Yes. log 1000 asks: 10^? = 1000."
+          },
+          {
+            "t": "10 times what gives 1000?",
+            "why": "Not times. A log is an index: 10^? = 1000."
+          },
+          {
+            "t": "how many digits has 1000?",
+            "why": "Digits are not the log; log 1000 = 3."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "[[Build]] 1000 as three 10s. Tap the 10 tile.",
+      "big": [
+        [
+          {
+            "t": "10",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "build": {
+        "base": "10",
+        "count": 3,
+        "slots": true,
+        "counter": true,
+        "color": "green",
+        "done": "Three 10s make 1000. So log 1000 = 3.",
+        "note": {
+          "text": "log 1000 = 3",
+          "targets": [
+            "a-idx"
+          ],
+          "side": "right",
+          "tone": "green",
+          "tilt": 4,
+          "dist": 34
+        },
+        "full": "Full! 10^3 = 1000."
+      }
+    },
+    {
+      "instruction": "Since 1000 = 10^3, what is log 1000?",
+      "big": [
+        [
+          {
+            "t": "log "
+          },
+          {
+            "t": "1000",
+            "id": "n"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "3",
+            "ok": true,
+            "why": "Yes. The log is the index."
+          },
+          {
+            "t": "1000",
+            "why": "1000 is the number, not its log."
+          },
+          {
+            "t": "4",
+            "why": "Four digits? 10^4 = 10 000 is too big."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Write the number as a power. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "log "
+          },
+          {
+            "t": "1000",
+            "id": "n"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Write 1000 as a power of 10",
+          "rows": [
+            [
+              {
+                "t": "1000 = 10^3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Read the index",
+          "rows": [
+            [
+              {
+                "t": "log 1000 = 3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Check back",
+          "rows": [
+            [
+              {
+                "t": "10^3 = 1000"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Work out log 0.01.",
+      "big": [
+        [
+          {
+            "t": "log "
+          },
+          {
+            "t": "0.01",
+            "id": "n"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "−2",
+            "ok": true,
+            "why": "Yes. 0.01 = 1/100 = 10^-2."
+          },
+          {
+            "t": "2",
+            "why": "10^2 = 100 is too big. 0.01 needs a minus index."
+          },
+          {
+            "t": "−1",
+            "why": "10^-1 = 0.1 is too big. 10^-2 = 0.01."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "For log 10^n, what is the log?",
+      "big": [
+        [
+          {
+            "t": "log 10^n"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "n, the index",
+            "ok": true,
+            "why": "Yes. The log is the index of 10."
+          },
+          {
+            "t": "10n",
+            "why": "Multiply? No: log 10^3 = 3."
+          },
+          {
+            "t": "n + 10",
+            "why": "Just the index: n."
+          }
+        ]
+      },
+      "rule": {
+        "text": "log of 10^n\nis the index n.",
+        "say": "Write as 10^n; read the index."
+      }
+    },
+    {
+      "instruction": "Work out log 100 000.",
+      "big": [
+        [
+          {
+            "t": "log "
+          },
+          {
+            "t": "100 000",
+            "id": "n"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "5",
+            "ok": true,
+            "why": "Yes. 100 000 = 10^5."
+          },
+          {
+            "t": "4",
+            "why": "Four zeros? 10^4 = 10 000, not 100 000."
+          },
+          {
+            "t": "6",
+            "why": "10^6 = 1 000 000 is too big."
+          },
+          {
+            "t": "100 000",
+            "why": "The log is the index, not the number."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out log 0.1.",
+      "big": [
+        [
+          {
+            "t": "log "
+          },
+          {
+            "t": "0.1",
+            "id": "n"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "−1",
+            "ok": true,
+            "why": "Yes. 0.1 = 1/10 = 10^-1."
+          },
+          {
+            "t": "1",
+            "why": "10^1 = 10, not 0.1. It needs a minus index."
+          },
+          {
+            "t": "−2",
+            "why": "10^-2 = 0.01 is too small. 10^-1 = 0.1."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Find x if 10^x = 0.00001.",
+      "big": [
+        [
+          {
+            "t": "10^x = 0.00001"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "−5",
+            "ok": true,
+            "why": "Yes. 0.00001 = 1/100 000 = 10^-5."
+          },
+          {
+            "t": "5",
+            "why": "10^5 = 100 000 is too big."
+          },
+          {
+            "t": "−4",
+            "why": "10^-4 = 0.0001 is too big. Count five zeros."
+          },
+          {
+            "t": "−6",
+            "why": "10^-6 = 0.000001 is too small."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Careful. Which one has no log value?",
+      "check": {
+        "choices": [
+          {
+            "t": "log 0",
+            "ok": true,
+            "why": "Yes. 10^n is never 0, so log 0 does not exist."
+          },
+          {
+            "t": "log 1",
+            "why": "log 1 = 0 because 10^0 = 1."
+          },
+          {
+            "t": "log 10",
+            "why": "log 10 = 1."
+          }
+        ],
+        "say": "The log needs a positive number."
+      }
+    },
+    {
+      "instruction": "Work out log 1 000 000 − log 100.",
+      "big": [
+        [
+          {
+            "t": "log 1 000 000 − log 100"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "4",
+            "ok": true,
+            "why": "Yes. 6 − 2 = 4."
+          },
+          {
+            "t": "8",
+            "why": "Subtract: 6 − 2 = 4."
+          },
+          {
+            "t": "10^4",
+            "why": "10^4 is the number. Its log is 4."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out log 1000 + log 0.0001.",
+      "big": [
+        [
+          {
+            "t": "log 1000 + log 0.0001"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "−1",
+            "ok": true,
+            "why": "Yes. 3 + (−4) = −1."
+          },
+          {
+            "t": "7",
+            "why": "Add with the minus: 3 + (−4) = −1."
+          },
+          {
+            "t": "−7",
+            "why": "Check signs: 3 and −4. 3 − 4 = −1."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote log 1000 = 4. What did she do?",
+        "choices": [
+          {
+            "t": "counted the four digits",
+            "ok": true,
+            "why": "Yes. Count the 10s: 1000 = 10^3."
+          },
+          {
+            "t": "counted the zeros",
+            "why": "1000 has three zeros, and log 1000 = 3. She got 4."
+          },
+          {
+            "t": "lost the minus",
+            "why": "log 1000 is positive. She has 4 from the digits."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "log 1000 = 4",
+        "note": "10^4 = 10 000. 1000 = 10^3, so log 1000 = 3."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote log 0.001 = 3. What did he forget?",
+        "choices": [
+          {
+            "t": "the minus sign",
+            "ok": true,
+            "why": "Yes. 0.001 = 10^-3, so the log is −3."
+          },
+          {
+            "t": "the digits",
+            "why": "He counted something; the minus is missing."
+          },
+          {
+            "t": "to count the zeros",
+            "why": "Three zeros gives −3, not 3. The sign is missing."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "log 0.001 = 3",
+        "note": "0.001 is below 1, so its log is below 0: −3."
+      }
+    },
+    {
+      "instruction": "Write 0.0001 as a power of 10.",
+      "big": [
+        [
+          {
+            "t": "0.0001"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "10^-4",
+            "ok": true,
+            "why": "Yes. 0.0001 = 1/10^4."
+          },
+          {
+            "t": "10^4",
+            "why": "10^4 is 10 000, bigger than 1."
+          },
+          {
+            "t": "10^-3",
+            "why": "10^-3 = 0.001 is too big."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "log "
+          },
+          {
+            "t": "1000",
+            "id": "n1"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "3",
+            "id": "r"
+          }
+        ],
+        [
+          {
+            "t": "log "
+          },
+          {
+            "t": "0.001",
+            "id": "n2"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "−3",
+            "id": "r2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "write the number as 10^n first",
+          "targets": [
+            "n1"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "the log is the index n",
+          "targets": [
+            "r"
+          ],
+          "highlight": [
+            "n1",
+            "r"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "below 1 gives a minus log",
+          "targets": [
+            "r2"
+          ],
+          "highlight": [
+            "n2",
+            "r2"
+          ],
+          "tone": "red",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Find log 0.001.",
     "answer": "-3",
@@ -80,7 +635,8 @@
         "mistakeId": "POW-9.10/m4",
         "failingStep": "POW-9.10/s2"
       }
-    ]
+    ],
+    "instruction": "Find log 0.001. Type the number only."
   },
   "weDo": [
     {
@@ -92,7 +648,8 @@
         "5.0",
         "+5",
         "5.00"
-      ]
+      ],
+      "instruction": "Find log 100 000. Type the number only."
     },
     {
       "prompt": "log 0.1",
@@ -105,7 +662,8 @@
         "−1.0",
         "-1.00",
         "−1.00"
-      ]
+      ],
+      "instruction": "Find log 0.1. Type the number only."
     },
     {
       "prompt": "Find x if 10ˣ = 0.00001",
@@ -118,7 +676,8 @@
         "−5.0",
         "-5.00",
         "−5.00"
-      ]
+      ],
+      "instruction": "Find x if 10^x = 0.00001. Type the number only."
     }
   ],
   "mistakes": [

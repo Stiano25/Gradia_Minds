@@ -51,6 +51,761 @@
       "note": "a⁶ is six a's. Dividing by a² cancels two of them, so four a's are left. You take away, you do not share out."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] both bases.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^7",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " ÷ "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "base",
+        "done": "Both bases are 2.",
+        "notes": [
+          "same base!"
+        ],
+        "say": "Both bases are 2. Same base!",
+        "wrong": "That one is small. Tap the bases."
+      }
+    },
+    {
+      "instruction": "What does 2^7 mean?",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^7",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "seven 2s multiplied",
+            "ok": true,
+            "why": "Yes. 2^7 is seven 2s multiplied."
+          },
+          {
+            "t": "2 × 7",
+            "why": "2 × 7 = 14. The index counts copies."
+          },
+          {
+            "t": "seven 2s added",
+            "why": "Powers multiply copies, they do not add them."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "[[Build]] 2^7. Tap the 2 tile.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^7",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "build": {
+        "base": "2",
+        "count": 7,
+        "slots": true,
+        "counter": true,
+        "color": "green",
+        "done": "Seven 2s on top.",
+        "note": {
+          "text": "seven 2s",
+          "targets": [
+            "a-idx"
+          ],
+          "side": "right",
+          "tone": "green",
+          "tilt": 4,
+          "dist": 34
+        },
+        "full": "Full! 2^7 means seven 2s."
+      }
+    },
+    {
+      "instruction": "[[Build]] 2^3. The bottom number.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^7",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " ÷ "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "build": {
+        "base": "2",
+        "count": 3,
+        "slots": false,
+        "counter": false,
+        "color": "plum",
+        "done": "Three 2s on the bottom.",
+        "note": {
+          "text": "three 2s",
+          "targets": [
+            "b-idx"
+          ],
+          "side": "right",
+          "tone": "plum",
+          "tilt": 4,
+          "dist": 34
+        }
+      }
+    },
+    {
+      "instruction": "Three 2s cancel top and bottom. What is left?",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^7",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " ÷ "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "four 2s",
+            "ok": true,
+            "why": "Yes. 7 take away 3 leaves 4."
+          },
+          {
+            "t": "ten 2s",
+            "why": "Adding gives 7 + 3 = 10. Dividing cancels."
+          },
+          {
+            "t": "two 2s",
+            "why": "7 − 3 = 4, not 2."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "What did we do to the indices?",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^7",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " ÷ "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "subtracted: 7 − 3 = 4",
+            "ok": true,
+            "why": "Yes. Top index minus bottom index."
+          },
+          {
+            "t": "added: 7 + 3 = 10",
+            "why": "Adding is the multiply law. Cancelling takes away."
+          },
+          {
+            "t": "divided: 7 ÷ 3",
+            "why": "Cancelling takes 3 away; it does not share out."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Same base?\nSubtract the indices.\nTop minus bottom.",
+        "say": "Divide: subtract the bottom index from the top."
+      }
+    },
+    {
+      "instruction": "Letters and numbers. [[Press]] each button.",
+      "big": [
+        [
+          {
+            "t": "12",
+            "id": "n1"
+          },
+          {
+            "t": "a",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^8",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " ÷ "
+          },
+          {
+            "t": "4",
+            "id": "n2"
+          },
+          {
+            "t": "a",
+            "role": "base",
+            "id": "b-base"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Divide the numbers",
+          "rows": [
+            [
+              {
+                "t": "12 ÷ 4 = 3"
+              }
+            ]
+          ],
+          "lines": [
+            "Divide the numbers in front first."
+          ]
+        },
+        {
+          "button": "Subtract the indices",
+          "rows": [
+            [
+              {
+                "t": "a^8 ÷ a = a^(8-1) = a^7"
+              }
+            ]
+          ],
+          "lines": [
+            "A letter on its own is a^1."
+          ]
+        },
+        {
+          "button": "Put them together",
+          "rows": [
+            [
+              {
+                "t": "3a^7"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "What is a^8 ÷ a?",
+      "big": [
+        [
+          {
+            "t": "a",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^8",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " ÷ "
+          },
+          {
+            "t": "a",
+            "role": "base",
+            "id": "b-base"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "a^7",
+            "ok": true,
+            "why": "Yes. a is a^1, so 8 − 1 = 7."
+          },
+          {
+            "t": "a^8",
+            "why": "Dividing by a cancels one a, so a^7."
+          },
+          {
+            "t": "a^9",
+            "why": "That would be multiplying by a: add 1."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Simplify 18x^6 ÷ 6x^2.",
+      "big": [
+        [
+          {
+            "t": "18",
+            "id": "n1"
+          },
+          {
+            "t": "x",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^6",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " ÷ "
+          },
+          {
+            "t": "6",
+            "id": "n2"
+          },
+          {
+            "t": "x",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "3x^4",
+            "ok": true,
+            "why": "Yes. 18 ÷ 6 = 3 and 6 − 2 = 4."
+          },
+          {
+            "t": "3x^3",
+            "why": "6 ÷ 2 = 3 is a slip. Subtract: 6 − 2 = 4."
+          },
+          {
+            "t": "12x^4",
+            "why": "18 − 6 = 12 is a slip. Divide: 18 ÷ 6 = 3."
+          },
+          {
+            "t": "3x^8",
+            "why": "Adding gives 6 + 2 = 8. Here we subtract."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Bases differ. Work out 2^5 ÷ 3^2.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^5",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " ÷ "
+          },
+          {
+            "t": "3",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "32/9",
+            "ok": true,
+            "why": "Yes. 2^5 = 32 and 3^2 = 9."
+          },
+          {
+            "t": "2^3",
+            "why": "Different bases: you cannot subtract the indices."
+          },
+          {
+            "t": "32/3",
+            "why": "3^2 is 9, not 3. So 32 ÷ 9."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote p^7 ÷ p^3 = p^10. What did she do?",
+        "choices": [
+          {
+            "t": "added the indices",
+            "ok": true,
+            "why": "Yes. She used the multiply law. Here 7 − 3 = 4."
+          },
+          {
+            "t": "divided the indices",
+            "why": "7 ÷ 3 is not 10. She added: 7 + 3 = 10."
+          },
+          {
+            "t": "subtracted the other way",
+            "why": "3 − 7 gives −4, not 10. She added."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "p^7 ÷ p^3 = p^10",
+        "note": "Dividing cancels p's. Adding is for multiplying."
+      }
+    },
+    {
+      "instruction": "Simplify p^7 ÷ p^3.",
+      "big": [
+        [
+          {
+            "t": "p",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^7",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " ÷ "
+          },
+          {
+            "t": "p",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "p^4",
+            "ok": true,
+            "why": "Yes. Keep the base. 7 − 3 = 4."
+          },
+          {
+            "t": "p^10",
+            "why": "Adding is the multiply law. Cancel three p's."
+          },
+          {
+            "t": "p^(7/3)",
+            "why": "Subtract, do not divide: 7 − 3 = 4."
+          },
+          {
+            "t": "4",
+            "why": "The 4 counts the p's. Write p^4."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Evaluate 2^7 ÷ 2^3.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^7",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " ÷ "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "16",
+            "ok": true,
+            "why": "Yes. 2^4 = 16, and 128 ÷ 8 = 16."
+          },
+          {
+            "t": "10",
+            "why": "128 ÷ 8 = 16, not 10."
+          },
+          {
+            "t": "4",
+            "why": "4 is the index, not the value. 2^4 = 16."
+          },
+          {
+            "t": "128",
+            "why": "That is 2^7 alone. Divide by 8: 16."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Which subtraction is right for p^7 ÷ p^3?",
+      "big": [
+        [
+          {
+            "t": "p",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^7",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " ÷ "
+          },
+          {
+            "t": "p",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "7 − 3 = 4",
+            "ok": true,
+            "why": "Yes. Top index minus bottom index."
+          },
+          {
+            "t": "3 − 7 = −4",
+            "why": "More p's are on top. Take top minus bottom."
+          },
+          {
+            "t": "7 + 3 = 10",
+            "why": "Dividing subtracts, it does not add."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "p",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^7",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " ÷ "
+          },
+          {
+            "t": "p",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "b-idx"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "p",
+            "role": "base",
+            "id": "r-base"
+          },
+          {
+            "t": "^4",
+            "role": "index",
+            "id": "r-idx"
+          }
+        ],
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "c-base"
+          },
+          {
+            "t": "^5",
+            "role": "index",
+            "id": "c-idx"
+          },
+          {
+            "t": " ÷ "
+          },
+          {
+            "t": "3",
+            "role": "base",
+            "id": "d-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "d-idx"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "divide: subtract top minus bottom",
+          "targets": [
+            "a-idx",
+            "b-idx"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "keep the base; divide the numbers in front",
+          "targets": [
+            "a-base",
+            "b-base"
+          ],
+          "highlight": [
+            "a-base",
+            "b-base",
+            "r-idx"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "different bases: the rule stops",
+          "targets": [
+            "c-base",
+            "d-base"
+          ],
+          "tone": "red",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "p⁷ ÷ p³",
     "answer": "p^4",
@@ -80,7 +835,8 @@
         "mistakeId": "POW-9.05/m4",
         "failingStep": "POW-9.05/s3"
       }
-    ]
+    ],
+    "instruction": "Simplify. Write the answer as one power of p."
   },
   "weDo": [
     {
@@ -90,7 +846,8 @@
       "accepted": [
         "a^5",
         "a⁵"
-      ]
+      ],
+      "instruction": "Simplify. Write the answer as one power of a."
     },
     {
       "prompt": "18x⁶ ÷ 6x²",
@@ -99,7 +856,8 @@
       "accepted": [
         "3x^4",
         "3x⁴"
-      ]
+      ],
+      "instruction": "Simplify. Divide the numbers in front, then subtract the indices."
     },
     {
       "prompt": "2⁵ ÷ 3²",
@@ -108,7 +866,8 @@
       "accepted": [
         "32/9",
         "3 5/9"
-      ]
+      ],
+      "instruction": "Work out 2^5 ÷ 3^2. Check the bases first."
     }
   ],
   "mistakes": [
