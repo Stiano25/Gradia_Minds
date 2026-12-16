@@ -10,6 +10,10 @@ import { loadLearnerAnswers } from '../../learner/services/masteryService.js';
 import { buildNodeReportRows } from '../../learner/services/nodeReportRows.js';
 import { buildNodeParentReport } from './nodeParentReportLogic.js';
 import { allNodes } from '../../concept-brain/index.js';
+import {
+  evaluateChildCreationAccess,
+  getFamilyAccessSummary
+} from '../../middleware/subscriptionGate.js';
 
 const LINKS = 'parent_child_links';
 
@@ -65,7 +69,11 @@ export const listLinkedChildren = async (parentId) => {
     .filter(Boolean);
 };
 
-export const linkChild = async (parentId, { childEmail, childCode } = {}) => {
+export const linkChild = async (
+  parentId,
+  { childEmail, childCode } = {},
+  { getFamilyAccessSummaryFn = getFamilyAccessSummary } = {}
+) => {
   const identifier = String(childEmail || childCode || '').trim();
   if (!identifier) {
     throw Object.assign(new Error('childEmail or childCode is required'), { status: 400 });
@@ -81,7 +89,34 @@ export const linkChild = async (parentId, { childEmail, childCode } = {}) => {
     throw Object.assign(new Error('A parent cannot link their own account'), { status: 400 });
   }
 
-  const { data, error } = await getDbClient()
+  const db = getDbClient();
+  const { data: existingLink, error: existingLinkError } = await db
+    .from(LINKS)
+    .select('child_id')
+    .eq('parent_id', parentId)
+    .eq('child_id', child.id)
+    .maybeSingle();
+  if (existingLinkError) throw existingLinkError;
+
+  if (!existingLink) {
+    const [{ count: linkedCount, error: linkedCountError }, ownedCount, access] = await Promise.all([
+      db.from(LINKS).select('child_id', { count: 'exact', head: true }).eq('parent_id', parentId),
+      User.countChildrenByParentId(parentId),
+      getFamilyAccessSummaryFn(parentId)
+    ]);
+    if (linkedCountError) throw linkedCountError;
+
+    const currentCount = Math.max(linkedCount || 0, ownedCount || 0);
+    const childGate = evaluateChildCreationAccess(access, currentCount);
+    if (!childGate.allowed) {
+      throw Object.assign(new Error(childGate.message), {
+        status: childGate.status || 402,
+        code: childGate.code || 'SUBSCRIPTION_REQUIRED'
+      });
+    }
+  }
+
+  const { data, error } = await db
     .from(LINKS)
     .upsert(
       { parent_id: parentId, child_id: child.id },

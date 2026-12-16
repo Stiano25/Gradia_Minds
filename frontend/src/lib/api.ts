@@ -65,7 +65,28 @@ export interface SubscriptionStatus {
   ends_at: string;
   children_count: number;
   is_trial: boolean;
-  plan: { name: string } | null;
+  plan: { id?: string; code?: string; name: string; per_child?: boolean } | null;
+}
+
+export interface ChildCreationAccess {
+  allowed: boolean;
+  status?: number;
+  code?: string;
+  reason: string;
+  paidSlots?: number;
+  message?: string;
+}
+
+export interface FamilyAccessSummary {
+  allowed: boolean;
+  reason: string;
+  inGracePeriod: boolean;
+  graceEndsAt: string | null;
+  isPilot: boolean;
+  pilotUntil: string | null;
+  hasUsedTrial: boolean;
+  canAddChild?: ChildCreationAccess;
+  subscription?: SubscriptionStatus | null;
 }
 
 export interface LearnerLessonChoice {
@@ -299,6 +320,7 @@ class ApiClient {
         status?: number;
         problems?: string[];
         retryAfterSeconds?: number;
+        subscriptionRequired?: boolean;
       };
       if (error.details) errorObj.details = error.details;
       if (error.hint) errorObj.hint = error.hint;
@@ -306,6 +328,7 @@ class ApiClient {
       if (error.error) errorObj.error = error.error;
       if (Array.isArray(error.problems)) errorObj.problems = error.problems;
       if (typeof error.retryAfterSeconds === 'number') errorObj.retryAfterSeconds = error.retryAfterSeconds;
+      if (response.status === 402 || error.subscriptionRequired) errorObj.subscriptionRequired = true;
       errorObj.status = response.status;
       throw errorObj;
     }
@@ -500,6 +523,14 @@ class ApiClient {
     getUsers: () => this.request<User[]>('/admin/users'),
     getUser: (id: string) => this.request<User>(`/admin/users/${id}`),
     getActiveLearners: () => this.request<User[]>('/admin/users/active-learners'),
+    updateUserPilot: (id: string, data: { is_pilot?: boolean; pilot_until?: string | null }) =>
+      this.request<{ id: string; name: string; email: string; is_pilot: boolean; pilot_until: string | null; isPilot: boolean; pilotUntil: string | null }>(
+        `/admin/users/${encodeURIComponent(id)}/pilot`,
+        {
+          method: 'PATCH',
+          body: JSON.stringify(data),
+        }
+      ),
 
     generateLearnerReports: (userIds: string[]) =>
       this.request<unknown>('/admin/reports/learners', {
@@ -647,6 +678,7 @@ class ApiClient {
         parent: FamilyProfile;
         children: FamilyProfile[];
         profiles: FamilyProfile[];
+        access?: FamilyAccessSummary;
       }>('/profiles'),
 
     setupParentPin: (pin: string) =>
@@ -733,7 +765,7 @@ class ApiClient {
 
   payments = {
     getPlans: () => this.request<PaymentPlan[]>('/plans'),
-    startStk: (data: { plan_id: string; phone: string }) =>
+    startStk: (data: { plan_id: string; phone: string; children_count?: number }) =>
       this.request<{ payment_id: string; status: 'pending' }>('/payments/stk', {
         method: 'POST',
         body: JSON.stringify(data),
@@ -742,7 +774,7 @@ class ApiClient {
       this.request<PaymentRecord>(`/payments/status/${encodeURIComponent(id)}`),
     getHistory: () => this.request<PaymentRecord[]>('/payments/history'),
     getSubscription: () =>
-      this.request<{ subscription: SubscriptionStatus | null }>('/payments/subscription'),
+      this.request<{ subscription: SubscriptionStatus | null; access?: FamilyAccessSummary }>('/payments/subscription'),
     activateTrial: () =>
       this.request<{ subscription_id: string; ends_at: string }>('/payments/trial', {
         method: 'POST',

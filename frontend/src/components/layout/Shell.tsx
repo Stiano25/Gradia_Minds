@@ -7,6 +7,7 @@ import { LearnerFrame } from './LearnerFrame'
 import { Logo } from '@/components/brand/Logo'
 import { BandActionsSlot, BandTitleSlot, ParentBandProvider } from '@/components/parent/BandSlots'
 import { ParentModal } from '@/components/parent/ParentModal'
+import { SubscriptionBanner } from '@/components/parent/SubscriptionBanner'
 import { useReportLanguage, type ReportLanguage } from '@/components/parent/useReportLanguage'
 import '@/styles/parent.css'
 
@@ -138,7 +139,10 @@ const ParentFrame = ({ children }: ShellProps) => {
         </div>
       </header>
 
-      <main className="gp-sheet">{children}</main>
+      <main className="gp-sheet">
+        <SubscriptionBanner />
+        {children}
+      </main>
 
       <footer className="gp-foot print:hidden">
         © {new Date().getFullYear()} Gradia Minds

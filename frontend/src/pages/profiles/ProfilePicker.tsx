@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { Plus, Lock, AlertCircle } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
-import { api } from '@/lib/api'
+import { api, type FamilyAccessSummary } from '@/lib/api'
 import type { FamilyProfile } from '@/types'
 import { PinPad } from '@/components/auth/PinPad'
 import { LoginPinPad, type LoginPinResult } from '@/components/auth/LoginPinPad'
@@ -20,6 +20,8 @@ export const ProfilePicker = () => {
 
   const [profiles, setProfiles] = useState<FamilyProfile[]>([])
   const [parentProfile, setParentProfile] = useState<FamilyProfile | null>(null)
+  const [familyAccess, setFamilyAccess] = useState<FamilyAccessSummary | null>(null)
+  const [addBlockedMessage, setAddBlockedMessage] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -51,6 +53,7 @@ export const ProfilePicker = () => {
       const all = data.profiles || [data.parent, ...(data.children || [])]
       setParentProfile(data.parent)
       setProfiles(all)
+      setFamilyAccess(data.access ?? null)
       parentIdRef.current = data.parent?.id ?? null
 
       // First visit after signup: walk the parent through PIN, then the first learner, one step at a time.
@@ -83,6 +86,10 @@ export const ProfilePicker = () => {
       setShowSetupParentPinModal(true)
       return
     }
+    if (profile.role === 'learner' && familyAccess && !familyAccess.allowed) {
+      navigate('/subscription-required', { replace: true })
+      return
+    }
     setSelectedProfile(profile)
   }
 
@@ -102,6 +109,12 @@ export const ProfilePicker = () => {
 
     if (res.success) {
       return { success: true }
+    }
+
+    if (res.subscriptionRequired) {
+      setSelectedProfile(null)
+      navigate('/subscription-required', { replace: true })
+      return { success: false }
     }
 
     return {
@@ -151,6 +164,12 @@ export const ProfilePicker = () => {
 
   // Adding a child needs the parent PIN first (backend requires a parent profile token)
   const handleAddChildClick = () => {
+    const childAddGate = familyAccess?.canAddChild
+    if (childAddGate && !childAddGate.allowed) {
+      setAddBlockedMessage(childAddGate.message || 'Your family plan has ended. Open Parent area to renew.')
+      return
+    }
+    setAddBlockedMessage(null)
     if (!parentProfile || !parentProfile.hasPin) {
       setShowSetupParentPinModal(true)
       return
@@ -227,13 +246,17 @@ export const ProfilePicker = () => {
 
   const learners = profiles.filter((p) => p.role !== 'parent' && !isAdminProfile(p))
   const noLearners = !loading && !error && learners.length === 0
+  const childAddGate = familyAccess?.canAddChild
+  const addChildLocked = Boolean(childAddGate && !childAddGate.allowed && childAddGate.code !== 'MAX_CHILDREN_REACHED')
   const canAddChild = profiles.filter((p) => p.role === 'learner').length < 6
   const adminProfile = isAdminProfile(parentProfile) ? parentProfile : null
+  const learnersLocked = Boolean(!adminProfile && familyAccess && !familyAccess.allowed)
   // Learners type their PIN on the new pad; parent and admin keep the PIN modal
   const learnerPinProfile = selectedProfile && !isAdminProfile(selectedProfile) && selectedProfile.role !== 'parent' ? selectedProfile : null
 
   const renderTile = (profile: FamilyProfile) => {
     const isAdmin = isAdminProfile(profile)
+    const showPlanLock = profile.role === 'learner' && learnersLocked
     return (
       <button key={profile.id} type="button" onClick={() => handleProfileClick(profile)} className="lg-pc">
         <span className="lg-init" aria-hidden="true">
@@ -241,7 +264,8 @@ export const ProfilePicker = () => {
         </span>
         <span className="nm">{profile.name}</span>
         {isAdmin && <small>Admin</small>}
-        {profile.isLocked && (
+        {showPlanLock && <small>Plan ended</small>}
+        {(profile.isLocked || showPlanLock) && (
           <span className="lock" aria-label="Locked">
             <Lock className="w-3.5 h-3.5" />
           </span>
@@ -303,6 +327,30 @@ export const ProfilePicker = () => {
           </h1>
           <p className="lg-sub">{noLearners ? 'Add a child to get started.' : 'Choose your face.'}</p>
 
+          {learnersLocked && (
+            <div className="lg-err flex items-center gap-2" role="status">
+              <Lock className="w-5 h-5 shrink-0" aria-hidden />
+              <span className="flex-1">Your family plan has ended. Open Parent area to renew and unlock learning.</span>
+              {parentProfile && (
+                <button type="button" className="lg-chip" onClick={() => handleProfileClick(parentProfile)}>
+                  Renew
+                </button>
+              )}
+            </div>
+          )}
+
+          {addBlockedMessage && (
+            <div className="lg-err flex items-center gap-2" role="alert">
+              <AlertCircle className="w-5 h-5 shrink-0" aria-hidden />
+              <span className="flex-1">{addBlockedMessage}</span>
+              {parentProfile && (
+                <button type="button" className="lg-chip" onClick={() => handleProfileClick(parentProfile)}>
+                  Parent area
+                </button>
+              )}
+            </div>
+          )}
+
           {error && (
             <div className="lg-err flex items-center gap-2" role="alert">
               <AlertCircle className="w-5 h-5 shrink-0" />
@@ -330,9 +378,15 @@ export const ProfilePicker = () => {
                     style={{ width: 76, height: 76, background: '#F1F0F5', color: '#5a566a' }}
                     aria-hidden="true"
                   >
-                    <Plus className="w-8 h-8" />
+                    {addChildLocked ? <Lock className="w-7 h-7" /> : <Plus className="w-8 h-8" />}
                   </span>
-                  <span style={{ font: "400 15px 'Lexend', sans-serif", color: '#5a566a' }}>Add a child</span>
+                  <span style={{ font: "400 15px 'Lexend', sans-serif", color: '#5a566a' }}>
+                    {addChildLocked
+                      ? childAddGate?.code === 'CHILD_SLOT_LIMIT_REACHED'
+                        ? 'Upgrade to add'
+                        : 'Renew to add'
+                      : 'Add a child'}
+                  </span>
                 </button>
               )}
             </div>

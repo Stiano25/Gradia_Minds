@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, BadgeCheck, Check, CircleAlert, Clock3, LoaderCircle, Smartphone } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Check, CircleAlert, Clock3, LoaderCircle, Minus, Plus, Smartphone } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { api, type PaymentPlan, type SubscriptionStatus } from '@/lib/api'
+import { api, type FamilyAccessSummary, type PaymentPlan, type SubscriptionStatus } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { BandTitle } from '@/components/parent/BandSlots'
 
@@ -27,7 +27,9 @@ export const Plans = () => {
   const [paymentId, setPaymentId] = useState<string | null>(null)
   const [paymentState, setPaymentState] = useState<PaymentState>('selecting')
   const [subscription, setSubscription] = useState<SubscriptionStatus | null>(null)
+  const [access, setAccess] = useState<FamilyAccessSummary | null>(null)
   const [childrenCount, setChildrenCount] = useState(0)
+  const [slotCount, setSlotCount] = useState(1)
   const [loadingPlans, setLoadingPlans] = useState(true)
   const [startingPayment, setStartingPayment] = useState(false)
   const [activatingTrial, setActivatingTrial] = useState(false)
@@ -46,7 +48,9 @@ export const Plans = () => {
         if (!active) return
         setPlans(availablePlans)
         setSubscription(current.subscription)
+        setAccess(current.access ?? null)
         setChildrenCount(family.children.length)
+        setSlotCount(Math.max(1, family.children.length))
       } catch (loadError) {
         if (active) {
           setError(loadError instanceof Error ? loadError.message : 'Unable to load payment plans.')
@@ -70,7 +74,10 @@ export const Plans = () => {
         if (result.status === 'success') {
           setPaymentState('success')
           const current = await api.payments.getSubscription()
-          if (active) setSubscription(current.subscription)
+          if (active) {
+            setSubscription(current.subscription)
+            setAccess(current.access ?? null)
+          }
         } else if (['failed', 'cancelled', 'timeout'].includes(result.status)) {
           setPaymentState('failed')
           setPollMessage(
@@ -139,6 +146,7 @@ export const Plans = () => {
       const result = await api.payments.startStk({
         plan_id: selectedPlan.id,
         phone: phone.trim(),
+        ...(selectedPlan.per_child ? { children_count: slotCount } : {}),
       })
       setPaymentId(result.payment_id)
       setPaymentState('waiting')
@@ -163,6 +171,7 @@ export const Plans = () => {
       await api.payments.activateTrial()
       const current = await api.payments.getSubscription()
       setSubscription(current.subscription)
+      setAccess(current.access ?? null)
       setPaymentState('success')
       setSelectedPlan(null)
     } catch (trialError) {
@@ -180,17 +189,34 @@ export const Plans = () => {
         <p className="text-[15px] text-[#4A465C]">Pay securely with M-Pesa to keep learning.</p>
 
         {subscription && (
-          <section className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] bg-[#E7F9EE] p-5 shadow-[0_16px_30px_-18px_rgba(5,190,85,0.55)]">
+          <section
+            className={`flex flex-wrap items-center justify-between gap-3 rounded-[22px] p-5 ${
+              access?.inGracePeriod
+                ? 'border border-[#FFC81E] bg-[#FFF8DB]'
+                : subscription.status === 'active'
+                  ? 'bg-[#E7F9EE] shadow-[0_16px_30px_-18px_rgba(5,190,85,0.55)]'
+                  : 'border border-[#F3B8BF] bg-[#FDE8EA]'
+            }`}
+          >
             <div>
               <p className="font-semibold">
-                Current access: {subscription.status === 'active' ? 'Active' : subscription.status}
+                Current access:{' '}
+                {access?.inGracePeriod
+                  ? '1-hour grace period'
+                  : subscription.status === 'active'
+                    ? 'Active'
+                    : subscription.status}
                 {subscription.plan?.name ? ` · ${subscription.plan.name}` : subscription.is_trial ? ' · Free trial' : ''}
               </p>
               <p className="text-[14px] text-[#4A465C]">
-                {subscription.status === 'active' ? 'Expires' : 'Ended'} {formatDate(subscription.ends_at)}
+                {access?.inGracePeriod && access.graceEndsAt
+                  ? `Grace ends ${formatDate(access.graceEndsAt)} — renew now to keep learning unlocked`
+                  : `${subscription.status === 'active' ? 'Expires' : 'Ended'} ${formatDate(subscription.ends_at)}`}
               </p>
             </div>
-            {subscription.status === 'active' && <BadgeCheck className="h-7 w-7 text-[#038A43]" aria-hidden />}
+            {subscription.status === 'active' && !access?.inGracePeriod && (
+              <BadgeCheck className="h-7 w-7 text-[#038A43]" aria-hidden />
+            )}
           </section>
         )}
 
@@ -312,7 +338,10 @@ export const Plans = () => {
                       </ul>
                       <button
                         type="button"
-                        onClick={() => setSelectedPlan(plan)}
+                        onClick={() => {
+                          setSelectedPlan(plan)
+                          setSlotCount(Math.max(1, childrenCount))
+                        }}
                         aria-pressed={isSelected}
                         disabled={unavailable}
                         className="gp-btn gp-btn-ink gp-btn-go mt-auto w-full"
@@ -335,11 +364,44 @@ export const Plans = () => {
                   <h2 className="gp-h text-xl">Pay with M-Pesa</h2>
                   <p className="mt-1 text-[15px] text-[#4A465C]">
                     {selectedPlan.name} · KSh {
-                      (selectedPlan.amount_kes * (selectedPlan.per_child ? childrenCount : 1)).toLocaleString('en-KE')
+                      (selectedPlan.amount_kes * (selectedPlan.per_child ? slotCount : 1)).toLocaleString('en-KE')
                     } total
-                    {selectedPlan.per_child ? ` (${selectedPlan.amount_kes.toLocaleString('en-KE')} per child)` : ''}
+                    {selectedPlan.per_child
+                      ? ` (${selectedPlan.amount_kes.toLocaleString('en-KE')} × ${slotCount} ${slotCount === 1 ? 'child' : 'children'})`
+                      : ''}
                   </p>
                 </div>
+                {selectedPlan.per_child && (
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#F2F1F6] p-3.5">
+                    <div>
+                      <p className="text-[14px] font-semibold">Children covered</p>
+                      <p className="text-[12px] text-[#4A465C]">
+                        Increase slots if you want to add another child profile after paying.
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label="Decrease children covered"
+                        disabled={slotCount <= Math.max(1, childrenCount)}
+                        onClick={() => setSlotCount((c) => Math.max(Math.max(1, childrenCount), c - 1))}
+                        className="gp-btn gp-btn-outline !min-h-[38px] !px-2.5"
+                      >
+                        <Minus className="h-4 w-4" aria-hidden />
+                      </button>
+                      <span className="w-8 text-center font-semibold">{slotCount}</span>
+                      <button
+                        type="button"
+                        aria-label="Increase children covered"
+                        disabled={slotCount >= 6}
+                        onClick={() => setSlotCount((c) => Math.min(6, c + 1))}
+                        className="gp-btn gp-btn-outline !min-h-[38px] !px-2.5"
+                      >
+                        <Plus className="h-4 w-4" aria-hidden />
+                      </button>
+                    </div>
+                  </div>
+                )}
                 <div>
                   <label htmlFor="mpesa-phone" className="gp-label">M-Pesa phone number</label>
                   <input
@@ -370,17 +432,27 @@ export const Plans = () => {
                 <div className="min-w-0">
                   <h2 className="gp-h text-xl">One-day free trial</h2>
                   <p className="mt-1 text-[14px] text-[#4A465C]">
-                    Try Gradia for a day. You can use it once. It is separate from pilot access.
+                    {access?.hasUsedTrial
+                      ? 'You have already used your one-day free trial.'
+                      : access?.allowed && !access.isPilot
+                        ? 'Your family already has an active subscription.'
+                        : 'Try Gradia for a day. You can use it once. It is separate from pilot access.'}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => void activateTrial()}
-                disabled={activatingTrial}
+                disabled={activatingTrial || Boolean(access?.hasUsedTrial) || Boolean(access?.allowed && !access?.isPilot)}
                 className="gp-btn gp-btn-white"
               >
-                {activatingTrial ? 'Activating…' : 'Activate free trial'}
+                {access?.hasUsedTrial
+                  ? 'Free trial used'
+                  : access?.allowed && !access.isPilot
+                    ? 'Plan active'
+                    : activatingTrial
+                      ? 'Activating…'
+                      : 'Activate free trial'}
               </button>
             </section>
           </>

@@ -11,6 +11,11 @@ export interface User {
   grade?: Grade
   phone?: string
   hasPin?: boolean
+  isPilot?: boolean
+  pilotUntil?: string | null
+  subscriptionStatus?: 'pilot' | 'active' | 'trial' | 'grace' | 'expired' | 'none'
+  subscriptionEndsAt?: string | null
+  subscriptionPlanName?: string | null
 }
 
 export interface FamilyProfile {

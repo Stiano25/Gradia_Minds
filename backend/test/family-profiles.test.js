@@ -100,6 +100,7 @@ test('Middleware: account token cannot reach learner or parent routes without pr
 });
 
 test('Profile Service: PIN verification and growing cooldown security', async () => {
+  const previousSubscriptionGate = process.env.SUBSCRIPTION_GATE_ENABLED;
   const parentId = 'parent-lockout-test';
   const childId = 'child-lockout-test';
   const correctPin = '1234';
@@ -133,6 +134,7 @@ test('Profile Service: PIN verification and growing cooldown security', async ()
     return User.mapToModel(mockUser, { includePinHash: true });
   };
 
+  process.env.SUBSCRIPTION_GATE_ENABLED = 'true';
   try {
     // 1. First three wrong PINs are free
     const res1 = await enterProfile(parentId, childId, '0000');
@@ -159,17 +161,52 @@ test('Profile Service: PIN verification and growing cooldown security', async ()
     // 4. Unlock time expires -> Correct PIN unlocks and resets failed counter
     mockUser.profileLockedUntil = new Date(Date.now() - 1000).toISOString(); // Expired lock
     mockUser.profile_locked_until = mockUser.profileLockedUntil;
-    const resSuccess = await enterProfile(parentId, childId, correctPin);
+    const resSuccess = await enterProfile(parentId, childId, correctPin, {
+      hasFamilyAccessFn: async () => true
+    });
     assert.equal(resSuccess.success, true);
     assert.ok(resSuccess.profileToken);
     assert.equal(mockUser.profile_failed_pins, 0);
+
+    // 5. Expired family subscription blocks child profile entry (no token issued)
+    const resExpired = await enterProfile(parentId, childId, correctPin, {
+      hasFamilyAccessFn: async () => false
+    });
+    assert.equal(resExpired.success, false);
+    assert.equal(resExpired.subscriptionRequired, true);
+    assert.equal(resExpired.code, 'SUBSCRIPTION_REQUIRED');
+    assert.equal(resExpired.profileToken, undefined);
+
+    // 6. Parent profile entry stays unlocked even when subscription is expired
+    const parentUser = {
+      id: parentId,
+      name: 'Parent User',
+      role: 'parent',
+      pinHash,
+      hasPin: true,
+      profileFailedPins: 0,
+      profileLockedUntil: null
+    };
+    User.findById = async (id) => {
+      if (id === parentId) return User.mapToModel(parentUser, { includePinHash: true });
+      if (id === childId) return User.mapToModel(mockUser, { includePinHash: true });
+      return null;
+    };
+    const resParentExpired = await enterProfile(parentId, parentId, correctPin, {
+      hasFamilyAccessFn: async () => false
+    });
+    assert.equal(resParentExpired.success, true);
+    assert.ok(resParentExpired.profileToken);
   } finally {
     User.findById = originalFindById;
     User.updateById = originalUpdateById;
+    if (previousSubscriptionGate === undefined) delete process.env.SUBSCRIPTION_GATE_ENABLED;
+    else process.env.SUBSCRIPTION_GATE_ENABLED = previousSubscriptionGate;
   }
 });
 
 test('Profile Service: child creation enforces KDPA consent and pilot grade restriction', async () => {
+  const previousSubscriptionGate = process.env.SUBSCRIPTION_GATE_ENABLED;
   const parentId = 'parent-create-test';
 
   const originalCount = User.countChildrenByParentId;
@@ -188,6 +225,12 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
   User.deleteById = async () => true;
   const deps = {
     recordConsentFn: async () => ({ id: 'consent-child' }),
+    getFamilyAccessSummaryFn: async () => ({
+      allowed: true,
+      reason: 'active',
+      isPilot: false,
+      subscription: { is_trial: false, children_count: 3, plan: { per_child: false } }
+    }),
     db: {
       from: () => ({
         upsert: async () => ({ error: null })
@@ -195,6 +238,7 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
     }
   };
 
+  process.env.SUBSCRIPTION_GATE_ENABLED = 'true';
   try {
     // 1. Rejects if consent not granted
     await assert.rejects(
@@ -227,11 +271,51 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
     assert.equal(child.role, 'learner');
     assert.equal(child.hasPin, true);
     assert.match(child.gradiaId, /^bob\d$/);
+
+    // 5. Rejects adding a child when subscription is expired
+    await assert.rejects(
+      () => createChildProfile(
+        parentId,
+        { name: 'Carol', grade: 7, pin: '1234', consent: true },
+        {},
+        {
+          ...deps,
+          getFamilyAccessSummaryFn: async () => ({
+            allowed: false,
+            reason: 'expired',
+            isPilot: false,
+            subscription: { status: 'expired' }
+          })
+        }
+      ),
+      (err) => err.status === 402 && err.code === 'SUBSCRIPTION_REQUIRED'
+    );
+
+    // 6. Rejects adding an extra child on an active per-child plan at slot capacity
+    await assert.rejects(
+      () => createChildProfile(
+        parentId,
+        { name: 'Carol', grade: 7, pin: '1234', consent: true },
+        {},
+        {
+          ...deps,
+          getFamilyAccessSummaryFn: async () => ({
+            allowed: true,
+            reason: 'active',
+            isPilot: false,
+            subscription: { is_trial: false, children_count: 2, plan: { per_child: true } }
+          })
+        }
+      ),
+      (err) => err.status === 402 && err.code === 'CHILD_SLOT_LIMIT_REACHED'
+    );
   } finally {
     User.countChildrenByParentId = originalCount;
     User.create = originalCreate;
     User.deleteById = originalDelete;
     User.findByGradiaId = originalFindByGradiaId;
+    if (previousSubscriptionGate === undefined) delete process.env.SUBSCRIPTION_GATE_ENABLED;
+    else process.env.SUBSCRIPTION_GATE_ENABLED = previousSubscriptionGate;
   }
 });
 
@@ -280,6 +364,12 @@ test('Gradia ID: validation, uniqueness and auto-generation on child creation', 
   User.deleteById = async () => true;
   const deps = {
     recordConsentFn: async () => ({ id: 'c' }),
+    getFamilyAccessSummaryFn: async () => ({
+      allowed: false,
+      reason: 'none',
+      isPilot: false,
+      subscription: null
+    }),
     db: { from: () => ({ upsert: async () => ({ error: null }) }) }
   };
   const base = { name: 'Amani Otieno', grade: 7, pin: '1234', consent: true };
@@ -333,6 +423,7 @@ test('Gradia ID: growing cooldown math', () => {
 });
 
 test('Gradia ID: lookup returns only the first name; login success, failure and cooldown', async () => {
+  const previousSubscriptionGate = process.env.SUBSCRIPTION_GATE_ENABLED;
   const pinHash = await bcrypt.hash('4321', 10);
   let row = {
     id: 'kid-1',
@@ -354,6 +445,7 @@ test('Gradia ID: lookup returns only the first name; login success, failure and 
     return User.mapToModel(row);
   };
 
+  process.env.SUBSCRIPTION_GATE_ENABLED = 'true';
   try {
     // Lookup: first name only, nothing else
     const found = await lookupGradiaId('Amani7');
@@ -396,7 +488,9 @@ test('Gradia ID: lookup returns only the first name; login success, failure and 
 
     // Cooldown expires; correct PIN succeeds, resets counters, issues profile token
     row = { ...row, profile_locked_until: new Date(Date.now() - 1000).toISOString() };
-    const ok = await loginWithGradiaId('AMANI7', '4321');
+    const ok = await loginWithGradiaId('AMANI7', '4321', {
+      hasFamilyAccessFn: async () => true
+    });
     assert.equal(ok.success, true);
     assert.equal(row.profile_failed_pins, 0);
     assert.equal(row.profile_locked_until, null);
@@ -405,6 +499,15 @@ test('Gradia ID: lookup returns only the first name; login success, failure and 
     assert.equal(decoded.parentId, 'parent-1');
     assert.equal(ok.token, ok.profileToken);
     assert.equal(ok.user.gradiaId, 'amani7');
+
+    // Expired subscription blocks Gradia ID login after valid PIN
+    const expiredLogin = await loginWithGradiaId('AMANI7', '4321', {
+      hasFamilyAccessFn: async () => false
+    });
+    assert.equal(expiredLogin.success, false);
+    assert.equal(expiredLogin.subscriptionRequired, true);
+    assert.equal(expiredLogin.code, 'SUBSCRIPTION_REQUIRED');
+    assert.equal(expiredLogin.profileToken, undefined);
 
     // No hash leak anywhere in responses
     for (const payload of [found, unknown, locked, blocked, ok]) {
@@ -417,5 +520,7 @@ test('Gradia ID: lookup returns only the first name; login success, failure and 
   } finally {
     User.findByGradiaId = originalFind;
     User.updateById = originalUpdate;
+    if (previousSubscriptionGate === undefined) delete process.env.SUBSCRIPTION_GATE_ENABLED;
+    else process.env.SUBSCRIPTION_GATE_ENABLED = previousSubscriptionGate;
   }
 });

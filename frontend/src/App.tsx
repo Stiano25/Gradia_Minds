@@ -459,9 +459,9 @@ function App() {
         <Route
           path="/subscription-required"
           element={
-            <ProtectedRoute requiredRole="learner">
+            <LazyPage>
               <SubscriptionRequired />
-            </ProtectedRoute>
+            </LazyPage>
           }
         />
         <Route path="/learner/player" element={<Navigate to="/learner/learn" replace />} />

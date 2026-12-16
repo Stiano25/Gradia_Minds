@@ -86,9 +86,14 @@ Set the Daraja sandbox credentials in `backend/.env` using the
 with ngrok and set `MPESA_CALLBACK_URL` to the public HTTPS callback endpoint:
 `/api/payments/mpesa/callback`.
 
-The learner subscription gate is off by default. Enable it by setting
-`SUBSCRIPTION_GATE_ENABLED=true` only when payment enforcement should begin;
-pilot families continue to be allowed according to `is_pilot` and `pilot_until`.
+Learner subscription enforcement remains off unless the backend environment sets
+`SUBSCRIPTION_GATE_ENABLED=true`. When enabled, it includes a 1-hour post-expiry
+grace period; pilot families continue to be allowed according to `is_pilot` and
+`pilot_until`.
+
+Apply `migration_subscription_reminders.sql` after `migration_payments.sql` to
+add WhatsApp reminder tracking columns and the `expire_elapsed_subscriptions`
+cleanup function.
 
 
 
