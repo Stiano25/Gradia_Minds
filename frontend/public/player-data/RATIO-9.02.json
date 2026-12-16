@@ -57,6 +57,543 @@
       "note": "32 400 days is about 90 years to plant 360 trees. Days = trees ÷ trees per day, so divide."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Here is today's question. Don't solve it yet. Just look.",
+      "lines": [
+        "What is the job, the workers and the days?"
+      ],
+      "big": [
+        [
+          {
+            "t": "3 workers plant 180 trees in 4 days."
+          }
+        ],
+        [
+          {
+            "t": "How many days do 6 workers need for 360 trees?"
+          }
+        ]
+      ]
+    },
+    {
+      "instruction": "@tap [[Tap]] the size of the job.",
+      "big": [
+        [
+          {
+            "t": "3 workers plant "
+          },
+          {
+            "t": "180 trees",
+            "role": "job",
+            "id": "j"
+          },
+          {
+            "t": " in "
+          },
+          {
+            "t": "4 days",
+            "role": "time",
+            "id": "t"
+          },
+          {
+            "t": "."
+          }
+        ]
+      ],
+      "tap": {
+        "role": "job",
+        "say": "180 trees is the job size.",
+        "done": "One worker does 180 ÷ (3 × 4) trees a day."
+      }
+    },
+    {
+      "instruction": "@tap [[Tap]] the workers and the days.",
+      "big": [
+        [
+          {
+            "t": "3 workers",
+            "role": "given",
+            "id": "w"
+          },
+          {
+            "t": " plant "
+          },
+          {
+            "t": "180 trees"
+          },
+          {
+            "t": " in "
+          },
+          {
+            "t": "4 days",
+            "role": "given",
+            "id": "d"
+          },
+          {
+            "t": "."
+          }
+        ]
+      ],
+      "tap": {
+        "role": "given",
+        "say": "Workers and days together.",
+        "done": "Divide the job by both: 180 ÷ (3 × 4)."
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "3 workers plant 180 trees in 4 days. What is one worker's work in one day?",
+        "choices": [
+          {
+            "t": "15 trees",
+            "ok": true,
+            "why": "180 ÷ (3 × 4) = 15 trees."
+          },
+          {
+            "t": "60 trees",
+            "why": "180 ÷ 3 = 60 is one worker in 4 days. Divide by 4 too."
+          },
+          {
+            "t": "45 trees",
+            "why": "180 ÷ 4 = 45 is all 3 workers in a day. Divide by 3 too."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@tap [[Press]] the button to find the rate.",
+      "reveal": [
+        {
+          "button": "One worker, one day",
+          "rows": [
+            [
+              {
+                "t": "180 ÷ (3 × 4) = 15 trees"
+              }
+            ]
+          ],
+          "lines": [
+            "3 × 4 = 12 worker-days."
+          ]
+        },
+        {
+          "button": "6 workers, one day",
+          "rows": [
+            [
+              {
+                "t": "6 × 15 = 90 trees"
+              }
+            ]
+          ],
+          "lines": [
+            "The new group plants 90 trees each day."
+          ]
+        },
+        {
+          "button": "Days for 360 trees",
+          "rows": [
+            [
+              {
+                "t": "360 ÷ 90 = 4 days"
+              }
+            ]
+          ],
+          "lines": [
+            "Check: 6 × 4 × 15 = 360 ✓"
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "big": [
+        [
+          {
+            "t": "one worker, one day = "
+          },
+          {
+            "t": "job ÷ (workers × days)",
+            "id": "rate"
+          }
+        ]
+      ],
+      "check": {
+        "question": "What is the first step for any rate-of-work question?",
+        "choices": [
+          {
+            "t": "Find one worker's work in one day",
+            "ok": true,
+            "why": "180 ÷ (3 × 4) = 15 trees. Every answer is built from this rate."
+          },
+          {
+            "t": "Multiply workers by days",
+            "why": "3 × 4 = 12 worker-days is the total work, not each worker's day."
+          },
+          {
+            "t": "Divide the job by the workers only",
+            "why": "180 ÷ 3 = 60 is one worker in 4 days. Divide by the days too."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Rate of work:\none worker, one day = job ÷ (workers × days).\nMultiply by the new group, then divide the job.",
+        "say": "Find one worker's work in one day."
+      }
+    },
+    {
+      "instruction": "@tap [[Press]] the buttons for the tree planting.",
+      "reveal": [
+        {
+          "button": "One worker, one day",
+          "rows": [
+            [
+              {
+                "t": "180 ÷ (3 × 4) = 15 trees"
+              }
+            ]
+          ],
+          "lines": [
+            "3 × 4 = 12 worker-days."
+          ]
+        },
+        {
+          "button": "6 workers, one day",
+          "rows": [
+            [
+              {
+                "t": "6 × 15 = 90 trees"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Days",
+          "rows": [
+            [
+              {
+                "t": "360 ÷ 90 = 4 days"
+              }
+            ]
+          ],
+          "lines": [
+            "Check: 6 × 4 × 15 = 360 ✓"
+          ]
+        },
+        {
+          "button": "Mistake",
+          "rows": [
+            [
+              {
+                "t": "360 × 90 = 32 400 days"
+              }
+            ]
+          ],
+          "lines": [
+            "Days = trees ÷ trees per day, so divide."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "@tap [[Press]] the buttons for the road workers.",
+      "reveal": [
+        {
+          "button": "One worker, one day",
+          "rows": [
+            [
+              {
+                "t": "900 ÷ (12 × 15) = 5 m"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Done in 5 days",
+          "rows": [
+            [
+              {
+                "t": "12 × 5 × 5 = 300 m"
+              }
+            ]
+          ],
+          "lines": [
+            "Still to do: 900 − 300 = 600 m."
+          ]
+        },
+        {
+          "button": "6 workers",
+          "rows": [
+            [
+              {
+                "t": "6 × 5 = 30 m a day"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Days",
+          "rows": [
+            [
+              {
+                "t": "600 ÷ 30 = 20 more days"
+              }
+            ]
+          ],
+          "lines": [
+            "Check: 6 × 20 × 5 = 600 m ✓"
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "4 workers weed a farm in 6 days. How long do 3 workers take?",
+        "choices": [
+          {
+            "t": "8 days",
+            "ok": true,
+            "why": "The job is 24 worker-days, 24 ÷ 3 = 8 days."
+          },
+          {
+            "t": "4.5 days",
+            "why": "3 workers take longer than 4, not shorter."
+          },
+          {
+            "t": "24 days",
+            "why": "24 is the total worker-days. Divide by 3 workers."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@point [[Think]]: what work is left after 4 days?",
+      "check": {
+        "question": "10 workers, 12 days. After 4 days, 5 join. What work is left?",
+        "choices": [
+          {
+            "t": "80 worker-days",
+            "ok": true,
+            "why": "10 workers × 4 days = 40 done, 120 − 40 = 80 left."
+          },
+          {
+            "t": "120 worker-days",
+            "why": "40 worker-days are already done in the first 4 days."
+          },
+          {
+            "t": "40 worker-days",
+            "why": "40 is the work done, not the work left."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "A learner wrote 960 ÷ 15 = 64 days for the trench. What went wrong?",
+        "choices": [
+          {
+            "t": "Forgot the 8 workers",
+            "ok": true,
+            "why": "15 m is one worker's day. 8 workers dig 120 m a day, so 960 ÷ 120 = 8 days."
+          },
+          {
+            "t": "Used the wrong job size",
+            "why": "960 m is the new job size. The error is the missing 8 workers."
+          },
+          {
+            "t": "Multiplied instead of dividing",
+            "why": "The learner divided. The worker rate needed multiplying by 8."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "960 ÷ 15 = 64 days",
+        "note": "15 m is what ONE worker digs in a day. 8 workers dig 120 m a day, so 960 ÷ 120 = 8 days."
+      }
+    },
+    {
+      "instruction": "@tap [[Tap]] the size of the new job.",
+      "big": [
+        [
+          {
+            "t": "5 workers dig 300 m in 4 days."
+          }
+        ],
+        [
+          {
+            "t": "8 workers must dig "
+          },
+          {
+            "t": "960 m",
+            "role": "job",
+            "id": "j"
+          },
+          {
+            "t": "."
+          }
+        ]
+      ],
+      "tap": {
+        "role": "job",
+        "say": "960 m is the new job.",
+        "done": "One worker digs 300 ÷ (5 × 4) = 15 m a day."
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "8 workers dig 120 m a day. Is 960 m more or fewer days than 4?",
+        "choices": [
+          {
+            "t": "More",
+            "ok": true,
+            "why": "960 is more than 300, so it takes 8 days."
+          },
+          {
+            "t": "Fewer",
+            "why": "A longer trench takes more days, not fewer."
+          },
+          {
+            "t": "Still 4 days",
+            "why": "4 days only dug 300 m with 5 workers."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "5 workers dig 300 m in 4 days. How many days do 8 workers dig 960 m?",
+        "say": "960 ÷ 120 = 8 days.",
+        "choices": [
+          {
+            "t": "8",
+            "ok": true,
+            "why": "300 ÷ (5 × 4) = 15, 8 × 15 = 120, 960 ÷ 120 = 8 days."
+          },
+          {
+            "t": "64",
+            "why": "960 ÷ 15 skips the 8 workers."
+          },
+          {
+            "t": "2",
+            "why": "That ignores that the job is now 960 m."
+          },
+          {
+            "t": "12.8",
+            "why": "That scales the 4 days by the job only, ignoring the 8 workers."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@tap [[Press]] the buttons for the full working.",
+      "reveal": [
+        {
+          "button": "One worker, one day",
+          "rows": [
+            [
+              {
+                "t": "300 ÷ (5 × 4) = 15 m"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "8 workers, one day",
+          "rows": [
+            [
+              {
+                "t": "8 × 15 = 120 m"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Days",
+          "rows": [
+            [
+              {
+                "t": "960 ÷ 120 = 8 days"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Check",
+          "rows": [
+            [
+              {
+                "t": "8 × 8 × 15 = 960 ✓"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "one worker, one day = "
+          },
+          {
+            "t": "300 ÷ (5 × 4) = 15 m",
+            "id": "rate",
+            "tone": "green"
+          }
+        ],
+        [
+          {
+            "t": "8 workers: "
+          },
+          {
+            "t": "8 × 15 = 120 m",
+            "id": "group"
+          },
+          {
+            "t": " → "
+          },
+          {
+            "t": "960 ÷ 120 = 8",
+            "id": "ans",
+            "tone": "green"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "find one worker's work in one day",
+          "targets": [
+            "rate"
+          ],
+          "tone": "green",
+          "side": "above",
+          "tilt": -2
+        },
+        {
+          "text": "multiply by the new group",
+          "targets": [
+            "group"
+          ],
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "divide the job by their daily work",
+          "targets": [
+            "ans"
+          ],
+          "side": "above",
+          "tilt": -2
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "5 workers dig 300 m of trench in 4 days. How many days do 8 workers need to dig 960 m?",
     "answer": "8",
@@ -107,7 +644,8 @@
         "mistakeId": "RATIO-9.02/m6",
         "failingStep": "RATIO-9.02/s2"
       }
-    ]
+    ],
+    "instruction": "Work out the days. Type the number only."
   },
   "weDo": [
     {
@@ -120,7 +658,8 @@
         "+8",
         "8.00",
         "8 days"
-      ]
+      ],
+      "instruction": "4 workers, 6 days. Type the number only."
     },
     {
       "prompt": "2 pumps lift 400 litres in 5 hours. How many litres do 5 pumps lift in 4 hours?",
@@ -132,7 +671,8 @@
         "+800",
         "800.00",
         "800 litres"
-      ]
+      ],
+      "instruction": "5 pumps for 4 hours. Type the number only."
     },
     {
       "prompt": "10 workers finish a job in 12 days. After 4 days, 5 more workers join. How many more days to finish?",
@@ -142,7 +682,8 @@
         "5 1/3",
         "16/3",
         "5 1/3 days"
-      ]
+      ],
+      "instruction": "After 4 days, 5 join. Type a fraction or mixed number."
     }
   ],
   "mistakes": [

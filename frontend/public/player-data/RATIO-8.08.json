@@ -57,6 +57,529 @@
       "note": "One book costs 60, so 4 more books cost 4 × 60 = 240 more, not 4 more. Work with the price of one book, do not add the difference in books."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Here is today's question. Don't solve it yet. Just look.",
+      "lines": [
+        "Find the cost of 7 books."
+      ],
+      "big": [
+        [
+          {
+            "t": "Imagine 3 exercise books cost KSh 180."
+          }
+        ]
+      ]
+    },
+    {
+      "instruction": "@tap [[Tap]] the known pair of amounts.",
+      "big": [
+        [
+          {
+            "t": "3 books",
+            "role": "pair",
+            "id": "b3"
+          },
+          {
+            "t": " ↔ "
+          },
+          {
+            "t": "KSh 180",
+            "role": "pair",
+            "id": "c"
+          },
+          {
+            "t": "      7 books ↔ ?"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "pair",
+        "say": "3 books cost KSh 180.",
+        "done": "One book's cost links 3 books to 7 books."
+      }
+    },
+    {
+      "instruction": "@tap [[Tap]] the amount we want the cost of.",
+      "big": [
+        [
+          {
+            "t": "Find the cost of "
+          },
+          {
+            "t": "7 books",
+            "role": "want",
+            "id": "w"
+          },
+          {
+            "t": "."
+          }
+        ]
+      ],
+      "tap": {
+        "role": "want",
+        "say": "We want the cost of 7 books.",
+        "done": "Find the cost of 1 book first."
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "3 books cost KSh 180. What is the cost of 1 book?",
+        "choices": [
+          {
+            "t": "KSh 60",
+            "ok": true,
+            "why": "180 ÷ 3 = 60."
+          },
+          {
+            "t": "KSh 177",
+            "why": "That subtracts 3 from 180. Share 180 among 3 books."
+          },
+          {
+            "t": "KSh 540",
+            "why": "That multiplies 180 by 3. One book costs less than 3 books."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@tap [[Press]] the button to find one book.",
+      "reveal": [
+        {
+          "button": "One book",
+          "rows": [
+            [
+              {
+                "t": "180 ÷ 3 = KSh 60"
+              }
+            ]
+          ],
+          "lines": [
+            "One book costs KSh 60."
+          ]
+        },
+        {
+          "button": "7 books",
+          "rows": [
+            [
+              {
+                "t": "60 × 7 = KSh 420"
+              }
+            ]
+          ],
+          "lines": [
+            "7 is more than 3, so the cost is more than 180 ✓"
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "big": [
+        [
+          {
+            "t": "one book = "
+          },
+          {
+            "t": "180 ÷ 3",
+            "id": "unit"
+          },
+          {
+            "t": " = 60"
+          }
+        ]
+      ],
+      "check": {
+        "question": "How do you find the cost of 7 books from 3 books at KSh 180?",
+        "choices": [
+          {
+            "t": "Find one book, then multiply by 7",
+            "ok": true,
+            "why": "180 ÷ 3 = 60, then 60 × 7 = KSh 420."
+          },
+          {
+            "t": "Add 7 − 3 = 4 shillings",
+            "why": "4 more books cost 4 × 60 = 240 more, not 4 more."
+          },
+          {
+            "t": "Multiply 180 by 7",
+            "why": "180 × 7 = 1260 uses the 3-book price for each book."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Direct proportion:\nmore in gives more out.\nFind one unit, then multiply.",
+        "say": "Find one unit, then multiply."
+      }
+    },
+    {
+      "instruction": "@tap [[Press]] the buttons for the books.",
+      "reveal": [
+        {
+          "button": "Known pair",
+          "rows": [
+            [
+              {
+                "t": "3 books ↔ KSh 180"
+              }
+            ]
+          ],
+          "lines": [
+            "Write both amounts with labels."
+          ]
+        },
+        {
+          "button": "One book",
+          "rows": [
+            [
+              {
+                "t": "180 ÷ 3 = KSh 60"
+              }
+            ]
+          ],
+          "lines": [
+            "Share KSh 180 among 3 books."
+          ]
+        },
+        {
+          "button": "7 books",
+          "rows": [
+            [
+              {
+                "t": "60 × 7 = KSh 420"
+              }
+            ]
+          ],
+          "lines": [
+            "Check: 7 books cost more than 3 books ✓"
+          ]
+        },
+        {
+          "button": "Mistake",
+          "rows": [
+            [
+              {
+                "t": "7 − 3 = 4, so 180 + 4 = 184"
+              }
+            ]
+          ],
+          "lines": [
+            "Each extra book costs 60, not 1."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "@tap [[Press]] the buttons for the packing machine.",
+      "reveal": [
+        {
+          "button": "One minute",
+          "rows": [
+            [
+              {
+                "t": "240 ÷ 8 = 30 packets"
+              }
+            ]
+          ],
+          "lines": [
+            "In one minute the machine packs 30 packets."
+          ]
+        },
+        {
+          "button": "(a) 30 minutes",
+          "rows": [
+            [
+              {
+                "t": "30 × 30 = 900 packets"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "(b) 1,500 packets",
+          "rows": [
+            [
+              {
+                "t": "1,500 ÷ 30 = 50 minutes"
+              }
+            ]
+          ],
+          "lines": [
+            "Divide by the rate when you want the time."
+          ]
+        },
+        {
+          "button": "Check",
+          "rows": [
+            [
+              {
+                "t": "50 minutes is more than 8 minutes ✓"
+              }
+            ]
+          ],
+          "lines": [
+            "And 1,500 is more than 240 ✓"
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "A bus goes 180 km in 3 hours at a steady speed. How far in 5 hours?",
+        "choices": [
+          {
+            "t": "300 km",
+            "ok": true,
+            "why": "180 ÷ 3 = 60 km per hour, 60 × 5 = 300 km."
+          },
+          {
+            "t": "900 km",
+            "why": "That multiplies by 5 without finding one hour first."
+          },
+          {
+            "t": "240 km",
+            "why": "180 + 60 = 240 is 4 hours, not 5."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@point [[Think]]: is more sugar direct or indirect?",
+      "check": {
+        "question": "More sugar costs more money. Is this direct or indirect?",
+        "choices": [
+          {
+            "t": "Direct: both grow together",
+            "ok": true,
+            "why": "More kg costs more KSh. Find one kg, then multiply."
+          },
+          {
+            "t": "Indirect: one goes up, one goes down",
+            "why": "More sugar does not cost less. Both grow together."
+          },
+          {
+            "t": "Neither: add the difference",
+            "why": "Adding 8 − 5 = 3 shillings ignores the price of 1 kg."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "A learner wrote 8 − 5 = 3, so KSh 603 for 8 kg. What went wrong?",
+        "choices": [
+          {
+            "t": "Added the difference in kg as shillings",
+            "ok": true,
+            "why": "3 more kg costs 3 × 120 = KSh 360 more, so KSh 960."
+          },
+          {
+            "t": "Stopped at one kg",
+            "why": "The learner did not find one kg at all."
+          },
+          {
+            "t": "Used indirect proportion",
+            "why": "The learner added, not flipped. One kg costs KSh 120."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "8 − 5 = 3, so KSh 600 + 3 = KSh 603",
+        "note": "3 more kg does not cost 3 more shillings. 1 kg costs 600 ÷ 5 = KSh 120."
+      }
+    },
+    {
+      "instruction": "@tap [[Tap]] the known pair of amounts.",
+      "big": [
+        [
+          {
+            "t": "5 kg of sugar",
+            "role": "pair",
+            "id": "kg"
+          },
+          {
+            "t": " costs "
+          },
+          {
+            "t": "KSh 600",
+            "role": "pair",
+            "id": "c"
+          },
+          {
+            "t": "."
+          }
+        ]
+      ],
+      "tap": {
+        "role": "pair",
+        "say": "5 kg cost KSh 600.",
+        "done": "Find the cost of one kg first."
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "8 kg is more than 5 kg. Should the cost be more or less than KSh 600?",
+        "choices": [
+          {
+            "t": "More",
+            "ok": true,
+            "why": "More sugar costs more. 8 kg costs KSh 960."
+          },
+          {
+            "t": "Less",
+            "why": "More sugar cannot cost less than 5 kg."
+          },
+          {
+            "t": "Same",
+            "why": "8 kg is a different amount from 5 kg."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "5 kg of sugar costs KSh 600. How much do 8 kg cost?",
+        "say": "120 × 8 = KSh 960.",
+        "choices": [
+          {
+            "t": "960",
+            "ok": true,
+            "why": "600 ÷ 5 = 120, then 120 × 8 = KSh 960."
+          },
+          {
+            "t": "375",
+            "why": "That multiplies by 5/8, as if it were indirect."
+          },
+          {
+            "t": "120",
+            "why": "120 is the cost of 1 kg. You want 8 kg."
+          },
+          {
+            "t": "603",
+            "why": "3 more kg costs 3 × 120, not 3 shillings."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@tap [[Press]] the buttons for the full working.",
+      "reveal": [
+        {
+          "button": "Known pair",
+          "rows": [
+            [
+              {
+                "t": "5 kg ↔ KSh 600"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "One kg",
+          "rows": [
+            [
+              {
+                "t": "600 ÷ 5 = KSh 120"
+              }
+            ]
+          ],
+          "lines": [
+            "Check: 5 × 120 = 600 ✓"
+          ]
+        },
+        {
+          "button": "8 kg",
+          "rows": [
+            [
+              {
+                "t": "120 × 8 = KSh 960"
+              }
+            ]
+          ],
+          "lines": [
+            "8 is more than 5, so the cost is more than 600 ✓"
+          ]
+        },
+        {
+          "button": "Mistake",
+          "rows": [
+            [
+              {
+                "t": "600 × 5/8 = 375"
+              }
+            ]
+          ],
+          "lines": [
+            "That flips the fraction, as if more sugar cost less."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "5 kg ↔ "
+          },
+          {
+            "t": "KSh 600",
+            "id": "pair"
+          },
+          {
+            "t": "  →  1 kg = "
+          },
+          {
+            "t": "KSh 120",
+            "id": "one",
+            "tone": "green"
+          }
+        ],
+        [
+          {
+            "t": "8 kg: "
+          },
+          {
+            "t": "120 × 8 = 960",
+            "id": "ans",
+            "tone": "green"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "write the known pair with labels",
+          "targets": [
+            "pair"
+          ],
+          "side": "above",
+          "tilt": -2
+        },
+        {
+          "text": "find one unit: divide",
+          "targets": [
+            "one"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "more in gives more out",
+          "targets": [
+            "ans"
+          ],
+          "side": "above",
+          "tilt": -2
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Imagine 5 kg of sugar costs KSh 600. How much do 8 kg cost?",
     "answer": "960",
@@ -97,7 +620,8 @@
         "mistakeId": "RATIO-8.08/m4",
         "failingStep": "RATIO-8.08/s2"
       }
-    ]
+    ],
+    "instruction": "Work out the cost. Type the number only."
   },
   "weDo": [
     {
@@ -118,7 +642,8 @@
           "litres",
           "hours"
         ]
-      }
+      },
+      "instruction": "6 pens cost KSh 90. Type the number only."
     },
     {
       "prompt": "A bus travels 180 km in 3 hours at a steady speed. How far in 5 hours?",
@@ -130,7 +655,8 @@
         "+300",
         "300.00",
         "300 km"
-      ]
+      ],
+      "instruction": "180 km in 3 hours. Type the number only."
     },
     {
       "prompt": "Imagine 9 oranges cost KSh 135. How many oranges can Grace buy with KSh 300?",
@@ -142,7 +668,8 @@
         "+20",
         "20.00",
         "20 oranges"
-      ]
+      ],
+      "instruction": "KSh 300 buys how many oranges? Type the number only."
     }
   ],
   "mistakes": [

@@ -1,7 +1,7 @@
 # Understand-first I do: screen format and rules for the generator (28 Nov 2026)
 
 Decision: handover/decision-g9-11-node-generation.md ("teach for understanding"). Model: handover/player-test/understand-first-storyboard.md.
-Each lesson has `<NODE>.screens.json` beside its `<NODE>.md`. `npm run player:export` (backend/) copies it into the player bundle and **fails the export** if the rules below are broken. A lesson with a template and a pool also **fails the export** when it has no screens file at all, unless its id is still on the rebuild list `LEGACY_TEXT_ONLY` in `export-player.js` (57 ids left on 16 Dec 2026, after RATIO-9.01; only shrinks). Delete the id from that list in the same change that adds its screens file. `test/playerScreens.test.js` fails if a listed id has screens, or if an exported lesson without screens is not listed.
+Each lesson has `<NODE>.screens.json` beside its `<NODE>.md`. `npm run player:export` (backend/) copies it into the player bundle and **fails the export** if the rules below are broken. A lesson with a template and a pool also **fails the export** when it has no screens file at all, unless its id is still on the rebuild list `LEGACY_TEXT_ONLY` in `export-player.js` (46 ids left on 16 Dec 2026, after the RATIO batch; only shrinks). Delete the id from that list in the same change that adds its screens file. `test/playerScreens.test.js` fails if a listed id has screens, or if an exported lesson without screens is not listed.
 
 ## File
 ```
