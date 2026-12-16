@@ -1,6 +1,12 @@
 import { getDbClient } from '../../config/supabase.js';
 import logger from '../../utils/logger.js';
 import { initiateSTKPush, normalizeMpesaPhone, querySTKStatus } from '../services/mpesaService.js';
+import {
+  evaluateChildCreationAccess,
+  getFamilyAccessSummary,
+  MAX_CHILDREN_PER_FAMILY
+} from '../../middleware/subscriptionGate.js';
+import { User } from '../../models/User.js';
 
 const PAYMENT_FIELDS = 'id, parent_id, subscription_id, phone, amount_kes, checkout_request_id, merchant_request_id, mpesa_receipt, status, result_code, result_desc, created_at, updated_at';
 const CALLBACK_RESULT_FIELDS = 'Amount, MpesaReceiptNumber';
@@ -107,7 +113,7 @@ export const startStkPayment = async (req, res) => {
   let acceptedStk;
 
   try {
-    const { plan_id: planId, phone: requestedPhone } = req.body || {};
+    const { plan_id: planId, phone: requestedPhone, children_count: requestedChildrenCount } = req.body || {};
     if (typeof planId !== 'string' || !planId) {
       return res.status(400).json({ error: 'An active plan is required' });
     }
@@ -137,7 +143,22 @@ export const startStkPayment = async (req, res) => {
     if (!parent) return res.status(404).json({ error: 'Parent profile not found' });
 
     const childrenCount = count || 0;
-    if (plan.per_child && childrenCount < 1) {
+    let effectiveChildrenCount = childrenCount;
+    if (plan.per_child && requestedChildrenCount !== undefined) {
+      const parsedCount = Number(requestedChildrenCount);
+      if (
+        !Number.isInteger(parsedCount) ||
+        parsedCount < Math.max(1, childrenCount) ||
+        parsedCount > MAX_CHILDREN_PER_FAMILY
+      ) {
+        return res.status(400).json({
+          error: `Choose between ${Math.max(1, childrenCount)} and ${MAX_CHILDREN_PER_FAMILY} children for this plan`
+        });
+      }
+      effectiveChildrenCount = parsedCount;
+    }
+
+    if (plan.per_child && effectiveChildrenCount < 1) {
       return res.status(400).json({ error: 'Add a child profile before choosing a per-child plan' });
     }
 
@@ -148,7 +169,7 @@ export const startStkPayment = async (req, res) => {
       return res.status(400).json({ error: error.message });
     }
 
-    const amount = plan.amount_kes * (plan.per_child ? childrenCount : 1);
+    const amount = plan.amount_kes * (plan.per_child ? effectiveChildrenCount : 1);
     if (!Number.isSafeInteger(amount) || amount < 1) {
       return res.status(400).json({ error: 'Plan amount is invalid' });
     }
@@ -158,7 +179,7 @@ export const startStkPayment = async (req, res) => {
       .insert({
         parent_id: parent.id,
         plan_id: plan.id,
-        children_count: childrenCount,
+        children_count: effectiveChildrenCount,
         period_days: plan.period_days,
         phone,
         amount_kes: amount,
@@ -331,21 +352,35 @@ export const getCurrentSubscription = async (req, res) => {
   if (!parentId) return res.status(404).json({ subscription: null });
 
   try {
-    const { data, error } = await getDbClient()
-      .from('subscriptions')
-      .select('id, status, starts_at, ends_at, children_count, is_trial, plan:plans(name)')
-      .eq('parent_id', parentId)
-      .order('ends_at', { ascending: false })
-      .limit(1)
-      .maybeSingle();
+    const [access, childrenCount] = await Promise.all([
+      getFamilyAccessSummary(parentId),
+      User.countChildrenByParentId(parentId)
+    ]);
+    const canAddChild = evaluateChildCreationAccess(access, childrenCount);
+    const data = access.subscription;
+    const subscription = data
+      ? {
+          ...data,
+          status:
+            data.status === 'active' && new Date(data.ends_at) <= new Date()
+              ? 'expired'
+              : data.status
+        }
+      : null;
 
-    if (error) throw error;
-    if (!data) return res.json({ subscription: null });
-
-    const status = data.status === 'active' && new Date(data.ends_at) <= new Date()
-      ? 'expired'
-      : data.status;
-    return res.json({ subscription: { ...data, status } });
+    return res.json({
+      subscription,
+      access: {
+        allowed: access.allowed,
+        reason: access.reason,
+        inGracePeriod: access.inGracePeriod,
+        graceEndsAt: access.graceEndsAt,
+        isPilot: access.isPilot,
+        pilotUntil: access.pilotUntil,
+        hasUsedTrial: access.hasUsedTrial,
+        canAddChild
+      }
+    });
   } catch (error) {
     return sendError(res, error, 'Unable to load subscription status');
   }
@@ -353,6 +388,14 @@ export const getCurrentSubscription = async (req, res) => {
 
 export const activateFreeTrial = async (req, res) => {
   try {
+    const access = await getFamilyAccessSummary(req.user.id);
+    if (access.hasUsedTrial) {
+      return res.status(409).json({ error: 'Free trial has already been used' });
+    }
+    if (access.allowed && !access.isPilot) {
+      return res.status(409).json({ error: 'You already have an active subscription' });
+    }
+
     const { data, error } = await getDbClient().rpc('activate_family_free_trial', {
       p_parent_id: req.user.id
     });

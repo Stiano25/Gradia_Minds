@@ -220,6 +220,12 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
   User.deleteById = async () => true;
   const deps = {
     recordConsentFn: async () => ({ id: 'consent-child' }),
+    getFamilyAccessSummaryFn: async () => ({
+      allowed: true,
+      reason: 'active',
+      isPilot: false,
+      subscription: { is_trial: false, children_count: 3, plan: { per_child: false } }
+    }),
     db: {
       from: () => ({
         upsert: async () => ({ error: null })
@@ -259,6 +265,44 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
     assert.equal(child.role, 'learner');
     assert.equal(child.hasPin, true);
     assert.match(child.gradiaId, /^bob\d$/);
+
+    // 5. Rejects adding a child when subscription is expired
+    await assert.rejects(
+      () => createChildProfile(
+        parentId,
+        { name: 'Carol', grade: 7, pin: '1234', consent: true },
+        {},
+        {
+          ...deps,
+          getFamilyAccessSummaryFn: async () => ({
+            allowed: false,
+            reason: 'expired',
+            isPilot: false,
+            subscription: { status: 'expired' }
+          })
+        }
+      ),
+      (err) => err.status === 402 && err.code === 'SUBSCRIPTION_REQUIRED'
+    );
+
+    // 6. Rejects adding an extra child on an active per-child plan at slot capacity
+    await assert.rejects(
+      () => createChildProfile(
+        parentId,
+        { name: 'Carol', grade: 7, pin: '1234', consent: true },
+        {},
+        {
+          ...deps,
+          getFamilyAccessSummaryFn: async () => ({
+            allowed: true,
+            reason: 'active',
+            isPilot: false,
+            subscription: { is_trial: false, children_count: 2, plan: { per_child: true } }
+          })
+        }
+      ),
+      (err) => err.status === 402 && err.code === 'CHILD_SLOT_LIMIT_REACHED'
+    );
   } finally {
     User.countChildrenByParentId = originalCount;
     User.create = originalCreate;
@@ -312,6 +356,12 @@ test('Gradia ID: validation, uniqueness and auto-generation on child creation', 
   User.deleteById = async () => true;
   const deps = {
     recordConsentFn: async () => ({ id: 'c' }),
+    getFamilyAccessSummaryFn: async () => ({
+      allowed: false,
+      reason: 'none',
+      isPilot: false,
+      subscription: null
+    }),
     db: { from: () => ({ upsert: async () => ({ error: null }) }) }
   };
   const base = { name: 'Amani Otieno', grade: 7, pin: '1234', consent: true };

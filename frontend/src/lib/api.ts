@@ -65,7 +65,28 @@ export interface SubscriptionStatus {
   ends_at: string;
   children_count: number;
   is_trial: boolean;
-  plan: { name: string } | null;
+  plan: { id?: string; code?: string; name: string; per_child?: boolean } | null;
+}
+
+export interface ChildCreationAccess {
+  allowed: boolean;
+  status?: number;
+  code?: string;
+  reason: string;
+  paidSlots?: number;
+  message?: string;
+}
+
+export interface FamilyAccessSummary {
+  allowed: boolean;
+  reason: string;
+  inGracePeriod: boolean;
+  graceEndsAt: string | null;
+  isPilot: boolean;
+  pilotUntil: string | null;
+  hasUsedTrial: boolean;
+  canAddChild?: ChildCreationAccess;
+  subscription?: SubscriptionStatus | null;
 }
 
 export interface LearnerLessonChoice {
@@ -649,16 +670,7 @@ class ApiClient {
         parent: FamilyProfile;
         children: FamilyProfile[];
         profiles: FamilyProfile[];
-        access?: {
-          allowed: boolean;
-          reason: string;
-          inGracePeriod?: boolean;
-          graceEndsAt?: string | null;
-          isPilot?: boolean;
-          pilotUntil?: string | null;
-          hasUsedTrial?: boolean;
-          subscription?: SubscriptionStatus | null;
-        };
+        access?: FamilyAccessSummary;
       }>('/profiles'),
 
     setupParentPin: (pin: string) =>
@@ -745,7 +757,7 @@ class ApiClient {
 
   payments = {
     getPlans: () => this.request<PaymentPlan[]>('/plans'),
-    startStk: (data: { plan_id: string; phone: string }) =>
+    startStk: (data: { plan_id: string; phone: string; children_count?: number }) =>
       this.request<{ payment_id: string; status: 'pending' }>('/payments/stk', {
         method: 'POST',
         body: JSON.stringify(data),
@@ -754,7 +766,7 @@ class ApiClient {
       this.request<PaymentRecord>(`/payments/status/${encodeURIComponent(id)}`),
     getHistory: () => this.request<PaymentRecord[]>('/payments/history'),
     getSubscription: () =>
-      this.request<{ subscription: SubscriptionStatus | null }>('/payments/subscription'),
+      this.request<{ subscription: SubscriptionStatus | null; access?: FamilyAccessSummary }>('/payments/subscription'),
     activateTrial: () =>
       this.request<{ subscription_id: string; ends_at: string }>('/payments/trial', {
         method: 'POST',

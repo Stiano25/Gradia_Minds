@@ -17,7 +17,10 @@ export const linkParentChild = async (req, res) => {
     res.status(201).json(child);
   } catch (error) {
     console.error('Error linking parent child:', error);
-    res.status(error.status || 500).json({ error: error.message || 'Failed to link child' });
+    res.status(error.status || 500).json({
+      error: error.message || 'Failed to link child',
+      ...(error.code ? { code: error.code } : {})
+    });
   }
 };
 

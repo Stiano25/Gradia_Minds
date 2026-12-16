@@ -14,6 +14,7 @@ import {
 } from '../payments/services/mpesaService.js';
 import { parseStkCallback } from '../payments/controllers/paymentController.js';
 import {
+  evaluateChildCreationAccess,
   getFamilyAccessSummary,
   hasFamilyAccess,
   SUBSCRIPTION_GRACE_PERIOD_MS,
@@ -201,6 +202,42 @@ test('subscription gate applies a 1-hour grace period after ends_at', async () =
   assert.equal(expiredSummary.allowed, false);
   assert.equal(expiredSummary.reason, 'expired');
   assert.equal(expiredSummary.inGracePeriod, false);
+});
+
+test('child creation gate allows onboarding first child, enforces expired lock and per-child slots', () => {
+  // Brand-new parent with 0 children -> first child allowed, 2nd blocked
+  assert.equal(evaluateChildCreationAccess({ allowed: false, reason: 'none' }, 0).allowed, true);
+  assert.equal(evaluateChildCreationAccess({ allowed: false, reason: 'none' }, 1).code, 'SUBSCRIPTION_REQUIRED');
+
+  // Expired parent -> blocked even with 0 children
+  assert.equal(evaluateChildCreationAccess({ allowed: false, reason: 'expired' }, 0).code, 'SUBSCRIPTION_REQUIRED');
+  assert.equal(evaluateChildCreationAccess({ allowed: false, reason: 'expired' }, 1).code, 'SUBSCRIPTION_REQUIRED');
+
+  // Active per-child plan for 1 child -> blocks 2nd, allows after paying for 2 slots
+  const oneChildPerChild = {
+    allowed: true,
+    reason: 'active',
+    isPilot: false,
+    subscription: { is_trial: false, children_count: 1, plan: { per_child: true } }
+  };
+  assert.equal(evaluateChildCreationAccess(oneChildPerChild, 1).code, 'CHILD_SLOT_LIMIT_REACHED');
+  assert.equal(
+    evaluateChildCreationAccess({
+      ...oneChildPerChild,
+      subscription: { is_trial: false, children_count: 2, plan: { per_child: true } }
+    }, 1).allowed,
+    true
+  );
+
+  // Active family plan or free trial -> allows up to 6 children
+  const familyPlan = {
+    allowed: true,
+    reason: 'active',
+    isPilot: false,
+    subscription: { is_trial: false, children_count: 1, plan: { per_child: false } }
+  };
+  assert.equal(evaluateChildCreationAccess(familyPlan, 5).allowed, true);
+  assert.equal(evaluateChildCreationAccess(familyPlan, 6).code, 'MAX_CHILDREN_REACHED');
 });
 
 test('subscription gate remains disabled unless explicitly enabled', async () => {

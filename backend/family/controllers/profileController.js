@@ -108,7 +108,10 @@ export const createChildHandler = async (req, res) => {
     });
   } catch (error) {
     logger.error('Error creating child profile:', error.message || error);
-    res.status(error.status || 500).json({ error: error.message || 'Failed to create child profile' });
+    res.status(error.status || 500).json({
+      error: error.message || 'Failed to create child profile',
+      ...(error.code ? { code: error.code } : {})
+    });
   }
 };
 

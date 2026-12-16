@@ -4,13 +4,14 @@ import { getDbClient } from '../../config/supabase.js';
 import { signProfileToken } from '../../utils/jwt.js';
 import { recordConsent } from './consentService.js';
 import {
+  evaluateChildCreationAccess,
   getFamilyAccessSummary,
   hasFamilyAccess,
-  isSubscriptionGateEnabled
+  isSubscriptionGateEnabled,
+  MAX_CHILDREN_PER_FAMILY
 } from '../../middleware/subscriptionGate.js';
 
 const PIN_REGEX = /^\d{4}$/;
-const MAX_CHILDREN_PER_FAMILY = 6;
 const ALLOWED_PILOT_GRADES = [7, 8, 9];
 const BCRYPT_SALT_ROUNDS = 10;
 const GRADIA_ID_REGEX = /^[a-z][a-z0-9]{2,19}$/;
@@ -147,12 +148,16 @@ export const listFamilyProfiles = async (
 
   const formattedParent = publicProfileUser(parent);
   const formattedChildren = children.map(publicProfileUser);
+  const canAddChild = evaluateChildCreationAccess(access, children.length);
 
   return {
     parent: formattedParent,
     children: formattedChildren,
     profiles: [formattedParent, ...formattedChildren],
-    access
+    access: {
+      ...access,
+      canAddChild
+    }
   };
 };
 
@@ -333,7 +338,11 @@ export const createChildProfile = async (
   parentId,
   { name, grade, birthMonth, birthYear, avatar, pin, consent, gradiaId },
   reqContext = {},
-  { recordConsentFn = recordConsent, db = getDbClient() } = {}
+  {
+    recordConsentFn = recordConsent,
+    db = getDbClient(),
+    getFamilyAccessSummaryFn = getFamilyAccessSummary
+  } = {}
 ) => {
   if (!consent) {
     const error = new Error('Parental consent is required to create a child profile under the Data Protection Act');
@@ -364,6 +373,16 @@ export const createChildProfile = async (
   if (currentCount >= MAX_CHILDREN_PER_FAMILY) {
     const error = new Error(`Maximum of ${MAX_CHILDREN_PER_FAMILY} children per family account`);
     error.status = 400;
+    error.code = 'MAX_CHILDREN_REACHED';
+    throw error;
+  }
+
+  const access = await getFamilyAccessSummaryFn(parentId);
+  const childGate = evaluateChildCreationAccess(access, currentCount);
+  if (!childGate.allowed) {
+    const error = new Error(childGate.message);
+    error.status = childGate.status || 402;
+    error.code = childGate.code || 'SUBSCRIPTION_REQUIRED';
     throw error;
   }
 

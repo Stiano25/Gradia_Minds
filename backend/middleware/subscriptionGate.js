@@ -1,6 +1,7 @@
 import { getDbClient } from '../config/supabase.js';
 
 export const SUBSCRIPTION_GRACE_PERIOD_MS = 60 * 60 * 1000;
+export const MAX_CHILDREN_PER_FAMILY = 6;
 
 export const isSubscriptionGateEnabled = () => process.env.SUBSCRIPTION_GATE_ENABLED === 'true';
 
@@ -123,6 +124,56 @@ export const getFamilyAccessSummary = async (parentId, client = getDbClient(), n
     reason: subscription.status === 'cancelled' ? 'cancelled' : 'expired',
     inGracePeriod: false,
     graceEndsAt: null
+  };
+};
+
+export const evaluateChildCreationAccess = (access, currentChildCount) => {
+  if (currentChildCount >= MAX_CHILDREN_PER_FAMILY) {
+    return {
+      allowed: false,
+      status: 400,
+      code: 'MAX_CHILDREN_REACHED',
+      reason: 'max_children',
+      message: `Maximum of ${MAX_CHILDREN_PER_FAMILY} children per family account`
+    };
+  }
+
+  if (!isSubscriptionGateEnabled()) {
+    return { allowed: true, reason: 'gate_disabled' };
+  }
+
+  if (access?.allowed) {
+    const sub = access.subscription;
+    const isPerChildPlan = Boolean(
+      !access.isPilot && sub && !sub.is_trial && sub.plan?.per_child
+    );
+    if (isPerChildPlan) {
+      const paidSlots = Number(sub.children_count || 0);
+      if (currentChildCount >= paidSlots) {
+        return {
+          allowed: false,
+          status: 402,
+          code: 'CHILD_SLOT_LIMIT_REACHED',
+          reason: 'slot_limit',
+          paidSlots,
+          message: `Your per-child plan covers ${paidSlots} ${paidSlots === 1 ? 'child' : 'children'}. Pay for an extra child slot or upgrade to a Family plan to add more.`
+        };
+      }
+    }
+    return { allowed: true, reason: access.reason };
+  }
+
+  // Option A: Brand-new parent with 0 children and no prior subscription may add their first child before paying.
+  if (access?.reason === 'none' && currentChildCount === 0) {
+    return { allowed: true, reason: 'onboarding_first_child' };
+  }
+
+  return {
+    allowed: false,
+    status: 402,
+    code: 'SUBSCRIPTION_REQUIRED',
+    reason: access?.reason || 'expired',
+    message: 'Your family plan has ended. Renew your plan to add a child.'
   };
 };
 
