@@ -31,6 +31,7 @@ interface AuthState {
     lockedUntil?: string
     remainingAttempts?: number
     retryAfterSeconds?: number
+    subscriptionRequired?: boolean
     message?: string
   }>
   loginWithGradiaId: (
@@ -41,6 +42,7 @@ interface AuthState {
     user?: User
     cooldown?: boolean
     retryAfterSeconds?: number
+    subscriptionRequired?: boolean
     message?: string
   }>
   logout: () => void
@@ -226,6 +228,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         locked: error.status === 423 || error.locked,
         lockedUntil: error.lockedUntil,
         retryAfterSeconds: error.retryAfterSeconds,
+        subscriptionRequired: error.status === 402 || Boolean(error.subscriptionRequired),
       }
     }
   },
@@ -251,6 +254,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         message: error.message,
         cooldown: error.status === 423,
         retryAfterSeconds: error.retryAfterSeconds,
+        subscriptionRequired: error.status === 402 || Boolean(error.subscriptionRequired),
       }
     }
   },

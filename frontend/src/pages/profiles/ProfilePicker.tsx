@@ -20,6 +20,7 @@ export const ProfilePicker = () => {
 
   const [profiles, setProfiles] = useState<FamilyProfile[]>([])
   const [parentProfile, setParentProfile] = useState<FamilyProfile | null>(null)
+  const [familyAccess, setFamilyAccess] = useState<{ allowed: boolean; reason?: string } | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -51,6 +52,7 @@ export const ProfilePicker = () => {
       const all = data.profiles || [data.parent, ...(data.children || [])]
       setParentProfile(data.parent)
       setProfiles(all)
+      setFamilyAccess(data.access ?? null)
       parentIdRef.current = data.parent?.id ?? null
 
       // First visit after signup: walk the parent through PIN, then the first learner, one step at a time.
@@ -83,6 +85,10 @@ export const ProfilePicker = () => {
       setShowSetupParentPinModal(true)
       return
     }
+    if (profile.role === 'learner' && familyAccess && !familyAccess.allowed) {
+      navigate('/subscription-required', { replace: true })
+      return
+    }
     setSelectedProfile(profile)
   }
 
@@ -102,6 +108,12 @@ export const ProfilePicker = () => {
 
     if (res.success) {
       return { success: true }
+    }
+
+    if (res.subscriptionRequired) {
+      setSelectedProfile(null)
+      navigate('/subscription-required', { replace: true })
+      return { success: false }
     }
 
     return {

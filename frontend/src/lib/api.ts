@@ -299,6 +299,7 @@ class ApiClient {
         status?: number;
         problems?: string[];
         retryAfterSeconds?: number;
+        subscriptionRequired?: boolean;
       };
       if (error.details) errorObj.details = error.details;
       if (error.hint) errorObj.hint = error.hint;
@@ -306,6 +307,7 @@ class ApiClient {
       if (error.error) errorObj.error = error.error;
       if (Array.isArray(error.problems)) errorObj.problems = error.problems;
       if (typeof error.retryAfterSeconds === 'number') errorObj.retryAfterSeconds = error.retryAfterSeconds;
+      if (response.status === 402 || error.subscriptionRequired) errorObj.subscriptionRequired = true;
       errorObj.status = response.status;
       throw errorObj;
     }
@@ -647,6 +649,16 @@ class ApiClient {
         parent: FamilyProfile;
         children: FamilyProfile[];
         profiles: FamilyProfile[];
+        access?: {
+          allowed: boolean;
+          reason: string;
+          inGracePeriod?: boolean;
+          graceEndsAt?: string | null;
+          isPilot?: boolean;
+          pilotUntil?: string | null;
+          hasUsedTrial?: boolean;
+          subscription?: SubscriptionStatus | null;
+        };
       }>('/profiles'),
 
     setupParentPin: (pin: string) =>

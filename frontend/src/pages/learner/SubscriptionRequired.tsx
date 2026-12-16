@@ -7,10 +7,11 @@ import { GreenStage } from '@/components/learner/progress/GreenStage'
 
 export const SubscriptionRequired = () => {
   const navigate = useNavigate()
-  const { logout } = useAuthStore()
+  const { logout, notMe, hasAccountSession, profileToken } = useAuthStore()
   const [subscription, setSubscription] = useState<SubscriptionStatus | null>(null)
 
   useEffect(() => {
+    if (!profileToken) return
     let active = true
     api.payments.getSubscription()
       .then(({ subscription: current }) => {
@@ -20,9 +21,14 @@ export const SubscriptionRequired = () => {
         console.error('Unable to load subscription status:', error)
       })
     return () => { active = false }
-  }, [])
+  }, [profileToken])
 
   const switchToParent = () => {
+    if (hasAccountSession) {
+      notMe()
+      navigate('/profiles', { replace: true })
+      return
+    }
     logout()
     navigate('/login', { replace: true })
   }
@@ -40,12 +46,14 @@ export const SubscriptionRequired = () => {
       <div className="ls-stage-acts">
         <button type="button" onClick={switchToParent} className="ls-yb">
           <LogIn strokeWidth={2.25} aria-hidden />
-          Switch to parent
+          {hasAccountSession ? 'Back to profiles' : 'Switch to parent'}
         </button>
-        <button type="button" onClick={() => navigate(-1)} className="ls-ob">
-          <ArrowLeft strokeWidth={2.25} aria-hidden />
-          Back
-        </button>
+        {!hasAccountSession && (
+          <button type="button" onClick={() => navigate('/login', { replace: true })} className="ls-ob">
+            <ArrowLeft strokeWidth={2.25} aria-hidden />
+            Back to login
+          </button>
+        )}
       </div>
     </GreenStage>
   )

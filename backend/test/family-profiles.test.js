@@ -159,10 +159,42 @@ test('Profile Service: PIN verification and growing cooldown security', async ()
     // 4. Unlock time expires -> Correct PIN unlocks and resets failed counter
     mockUser.profileLockedUntil = new Date(Date.now() - 1000).toISOString(); // Expired lock
     mockUser.profile_locked_until = mockUser.profileLockedUntil;
-    const resSuccess = await enterProfile(parentId, childId, correctPin);
+    const resSuccess = await enterProfile(parentId, childId, correctPin, {
+      hasFamilyAccessFn: async () => true
+    });
     assert.equal(resSuccess.success, true);
     assert.ok(resSuccess.profileToken);
     assert.equal(mockUser.profile_failed_pins, 0);
+
+    // 5. Expired family subscription blocks child profile entry (no token issued)
+    const resExpired = await enterProfile(parentId, childId, correctPin, {
+      hasFamilyAccessFn: async () => false
+    });
+    assert.equal(resExpired.success, false);
+    assert.equal(resExpired.subscriptionRequired, true);
+    assert.equal(resExpired.code, 'SUBSCRIPTION_REQUIRED');
+    assert.equal(resExpired.profileToken, undefined);
+
+    // 6. Parent profile entry stays unlocked even when subscription is expired
+    const parentUser = {
+      id: parentId,
+      name: 'Parent User',
+      role: 'parent',
+      pinHash,
+      hasPin: true,
+      profileFailedPins: 0,
+      profileLockedUntil: null
+    };
+    User.findById = async (id) => {
+      if (id === parentId) return User.mapToModel(parentUser, { includePinHash: true });
+      if (id === childId) return User.mapToModel(mockUser, { includePinHash: true });
+      return null;
+    };
+    const resParentExpired = await enterProfile(parentId, parentId, correctPin, {
+      hasFamilyAccessFn: async () => false
+    });
+    assert.equal(resParentExpired.success, true);
+    assert.ok(resParentExpired.profileToken);
   } finally {
     User.findById = originalFindById;
     User.updateById = originalUpdateById;
@@ -396,7 +428,9 @@ test('Gradia ID: lookup returns only the first name; login success, failure and 
 
     // Cooldown expires; correct PIN succeeds, resets counters, issues profile token
     row = { ...row, profile_locked_until: new Date(Date.now() - 1000).toISOString() };
-    const ok = await loginWithGradiaId('AMANI7', '4321');
+    const ok = await loginWithGradiaId('AMANI7', '4321', {
+      hasFamilyAccessFn: async () => true
+    });
     assert.equal(ok.success, true);
     assert.equal(row.profile_failed_pins, 0);
     assert.equal(row.profile_locked_until, null);
@@ -405,6 +439,15 @@ test('Gradia ID: lookup returns only the first name; login success, failure and 
     assert.equal(decoded.parentId, 'parent-1');
     assert.equal(ok.token, ok.profileToken);
     assert.equal(ok.user.gradiaId, 'amani7');
+
+    // Expired subscription blocks Gradia ID login after valid PIN
+    const expiredLogin = await loginWithGradiaId('AMANI7', '4321', {
+      hasFamilyAccessFn: async () => false
+    });
+    assert.equal(expiredLogin.success, false);
+    assert.equal(expiredLogin.subscriptionRequired, true);
+    assert.equal(expiredLogin.code, 'SUBSCRIPTION_REQUIRED');
+    assert.equal(expiredLogin.profileToken, undefined);
 
     // No hash leak anywhere in responses
     for (const payload of [found, unknown, locked, blocked, ok]) {

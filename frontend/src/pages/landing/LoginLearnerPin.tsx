@@ -19,11 +19,15 @@ export const LoginLearnerPin = () => {
     async (pin: string): Promise<LoginPinResult> => {
       const res = await loginWithGradiaId(gradiaId || '', pin)
       if (res.success) return { success: true }
+      if (res.subscriptionRequired) {
+        navigate('/subscription-required', { replace: true })
+        return { success: false }
+      }
       if (res.cooldown) return { success: false, retryAfterSeconds: res.retryAfterSeconds ?? 30 }
       // Wrong PIN (401): the pad shows its default text, clears and shakes
       return { success: false }
     },
-    [gradiaId, loginWithGradiaId],
+    [gradiaId, loginWithGradiaId, navigate],
   )
 
   const done = useCallback(() => navigate('/learner', { replace: true }), [navigate])

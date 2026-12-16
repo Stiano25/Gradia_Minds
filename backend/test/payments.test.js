@@ -13,7 +13,12 @@ import {
   normalizeMpesaPhone
 } from '../payments/services/mpesaService.js';
 import { parseStkCallback } from '../payments/controllers/paymentController.js';
-import { hasFamilyAccess, subscriptionGate } from '../middleware/subscriptionGate.js';
+import {
+  getFamilyAccessSummary,
+  hasFamilyAccess,
+  SUBSCRIPTION_GRACE_PERIOD_MS,
+  subscriptionGate
+} from '../middleware/subscriptionGate.js';
 
 test('M-Pesa service normalizes Kenyan numbers and rejects unsupported formats', () => {
   assert.equal(normalizeMpesaPhone('0712 345 678'), '254712345678');
@@ -144,6 +149,58 @@ test('subscription gate allows pilot access or an unexpired subscription', async
     await hasFamilyAccess('parent-1', fakeDb({ is_pilot: false }, null), now),
     false
   );
+});
+
+test('subscription gate applies a 1-hour grace period after ends_at', async () => {
+  const now = new Date('2026-12-01T12:00:00.000Z');
+  const makeDb = (subscription) => ({
+    from(table) {
+      return {
+        filters: {},
+        select() { return this; },
+        eq(key, value) { this.filters[key] = value; return this; },
+        lte(key, value) { this.filters[key] = value; return this; },
+        gt(key, value) { this.filters[`gt_${key}`] = value; return this; },
+        order() { return this; },
+        limit() { return this; },
+        async maybeSingle() {
+          if (table === 'users') return { data: { is_pilot: false, pilot_until: null, has_used_trial: false }, error: null };
+          if (this.filters.gt_ends_at) {
+            const cutoff = Date.parse(this.filters.gt_ends_at);
+            const endsAt = Date.parse(subscription.ends_at);
+            return { data: endsAt > cutoff ? subscription : null, error: null };
+          }
+          return { data: subscription, error: null };
+        }
+      };
+    }
+  });
+
+  // 30 minutes past ends_at -> still within 1-hour grace period
+  const thirtyMinPast = {
+    id: 'sub-grace',
+    status: 'active',
+    starts_at: '2026-11-01T12:00:00.000Z',
+    ends_at: new Date(now.getTime() - 30 * 60 * 1000).toISOString(),
+    is_trial: false
+  };
+  assert.equal(SUBSCRIPTION_GRACE_PERIOD_MS, 60 * 60 * 1000);
+  assert.equal(await hasFamilyAccess('parent-1', makeDb(thirtyMinPast), now), true);
+  const graceSummary = await getFamilyAccessSummary('parent-1', makeDb(thirtyMinPast), now);
+  assert.equal(graceSummary.allowed, true);
+  assert.equal(graceSummary.reason, 'grace');
+  assert.equal(graceSummary.inGracePeriod, true);
+
+  // 61 minutes past ends_at -> grace period ended, blocked
+  const sixtyOneMinPast = {
+    ...thirtyMinPast,
+    ends_at: new Date(now.getTime() - 61 * 60 * 1000).toISOString()
+  };
+  assert.equal(await hasFamilyAccess('parent-1', makeDb(sixtyOneMinPast), now), false);
+  const expiredSummary = await getFamilyAccessSummary('parent-1', makeDb(sixtyOneMinPast), now);
+  assert.equal(expiredSummary.allowed, false);
+  assert.equal(expiredSummary.reason, 'expired');
+  assert.equal(expiredSummary.inGracePeriod, false);
 });
 
 test('subscription gate remains disabled unless explicitly enabled', async () => {

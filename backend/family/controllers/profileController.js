@@ -52,6 +52,10 @@ export const enterProfileHandler = async (req, res) => {
       return res.status(423).json(result); // 423 Locked
     }
 
+    if (result.subscriptionRequired) {
+      return res.status(402).json(result); // 402 Payment Required
+    }
+
     if (!result.success) {
       return res.status(401).json(result); // 401 Unauthorized / wrong PIN
     }
@@ -79,6 +83,7 @@ export const gradiaLoginHandler = async (req, res) => {
     const { gradiaId, pin } = req.body || {};
     const result = await loginWithGradiaId(gradiaId, pin);
     if (result.locked) return res.status(423).json(result);
+    if (result.subscriptionRequired) return res.status(402).json(result);
     if (!result.success) return res.status(401).json(result);
     res.json(result);
   } catch (error) {

@@ -3,6 +3,11 @@ import { User } from '../../models/User.js';
 import { getDbClient } from '../../config/supabase.js';
 import { signProfileToken } from '../../utils/jwt.js';
 import { recordConsent } from './consentService.js';
+import {
+  getFamilyAccessSummary,
+  hasFamilyAccess,
+  isSubscriptionGateEnabled
+} from '../../middleware/subscriptionGate.js';
 
 const PIN_REGEX = /^\d{4}$/;
 const MAX_CHILDREN_PER_FAMILY = 6;
@@ -124,7 +129,10 @@ export const publicProfileUser = (user) => {
 /**
  * List all family profiles (parent + children).
  */
-export const listFamilyProfiles = async (parentId) => {
+export const listFamilyProfiles = async (
+  parentId,
+  { getFamilyAccessSummaryFn = getFamilyAccessSummary } = {}
+) => {
   const parent = await User.findById(parentId);
   if (!parent) {
     const error = new Error('Parent account not found');
@@ -132,7 +140,10 @@ export const listFamilyProfiles = async (parentId) => {
     throw error;
   }
 
-  const children = await User.findChildrenByParentId(parentId);
+  const [children, access] = await Promise.all([
+    User.findChildrenByParentId(parentId),
+    getFamilyAccessSummaryFn(parentId)
+  ]);
 
   const formattedParent = publicProfileUser(parent);
   const formattedChildren = children.map(publicProfileUser);
@@ -140,7 +151,8 @@ export const listFamilyProfiles = async (parentId) => {
   return {
     parent: formattedParent,
     children: formattedChildren,
-    profiles: [formattedParent, ...formattedChildren]
+    profiles: [formattedParent, ...formattedChildren],
+    access
   };
 };
 
@@ -167,7 +179,12 @@ export const setupParentPin = async (parentId, pin) => {
 /**
  * Enter a profile with 4-digit PIN.
  */
-export const enterProfile = async (accountId, targetProfileId, pin) => {
+export const enterProfile = async (
+  accountId,
+  targetProfileId,
+  pin,
+  { hasFamilyAccessFn = hasFamilyAccess } = {}
+) => {
   if (!pin || !PIN_REGEX.test(String(pin))) {
     const error = new Error('4-digit PIN is required');
     error.status = 400;
@@ -223,6 +240,19 @@ export const enterProfile = async (accountId, targetProfileId, pin) => {
   const attempt = await verifyPinAttempt(target, pin);
   if (!attempt.success) return attempt;
 
+  // Learners cannot enter when family subscription is expired (parent profile stays open to renew)
+  if (!isParent && isSubscriptionGateEnabled()) {
+    const allowed = await hasFamilyAccessFn(target.parentId || accountId);
+    if (!allowed) {
+      return {
+        success: false,
+        subscriptionRequired: true,
+        code: 'SUBSCRIPTION_REQUIRED',
+        message: 'Your family plan has ended. Ask a parent to renew.'
+      };
+    }
+  }
+
   const profileToken = signProfileToken(target, target.parentId || accountId);
 
   return {
@@ -250,7 +280,11 @@ export const lookupGradiaId = async (gradiaId) => {
 /**
  * Public: log a child in with Gradia ID + 4-digit PIN.
  */
-export const loginWithGradiaId = async (gradiaId, pin) => {
+export const loginWithGradiaId = async (
+  gradiaId,
+  pin,
+  { hasFamilyAccessFn = hasFamilyAccess } = {}
+) => {
   const genericFailure = { success: false, locked: false, message: 'Incorrect Gradia ID or PIN.' };
   const id = String(gradiaId ?? '').trim().toLowerCase();
 
@@ -270,6 +304,18 @@ export const loginWithGradiaId = async (gradiaId, pin) => {
 
   const attempt = await verifyPinAttempt(target, pin);
   if (!attempt.success) return attempt;
+
+  if (isSubscriptionGateEnabled()) {
+    const allowed = await hasFamilyAccessFn(target.parentId);
+    if (!allowed) {
+      return {
+        success: false,
+        subscriptionRequired: true,
+        code: 'SUBSCRIPTION_REQUIRED',
+        message: 'Your family plan has ended. Ask a parent to renew.'
+      };
+    }
+  }
 
   const profileToken = signProfileToken(target, target.parentId);
   return {
