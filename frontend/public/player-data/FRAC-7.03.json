@@ -53,6 +53,404 @@
       "note": "2/1 is 2 whole ones. You started with less than 1 and took something away, so the answer must be smaller than 3/4."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] the two denominators.",
+      "big": [
+        [
+          {
+            "t": "5/"
+          },
+          {
+            "t": "6",
+            "role": "bottom",
+            "id": "a-b1"
+          },
+          {
+            "t": " − 1/"
+          },
+          {
+            "t": "4",
+            "role": "bottom",
+            "id": "a-b2"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "bottom",
+        "done": "6 and 4 are the bottoms. Make them match first.",
+        "notes": [
+          "6 and 4"
+        ],
+        "say": "Subtract the tops only after the bottoms match.",
+        "wrong": "Tap the 6 and the 4 below the lines."
+      }
+    },
+    {
+      "instruction": "What is the LCM of 6 and 4?",
+      "check": {
+        "choices": [
+          {
+            "t": "12",
+            "ok": true,
+            "why": "Yes. Sixes and fours both go into 12."
+          },
+          {
+            "t": "10",
+            "why": "10 is 6 + 4, and 6 does not divide it."
+          },
+          {
+            "t": "24",
+            "why": "24 works, but 12 is the smallest common bottom."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 3/4 − 1/3. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "3/4 − 1/3"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Common bottom",
+          "rows": [
+            [
+              {
+                "t": "LCM of 4 and 3 is 12"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Rewrite both",
+          "rows": [
+            [
+              {
+                "t": "3/4 = 9/12 and 1/3 = 4/12"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Subtract the tops",
+          "rows": [
+            [
+              {
+                "t": "9/12 − 4/12 = 5/12"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Why is 5/6 − 1/4 not 4/2?",
+      "check": {
+        "choices": [
+          {
+            "t": "bottoms are not subtracted",
+            "ok": true,
+            "why": "Yes. 4/2 came from 6 − 4. Keep the bottom."
+          },
+          {
+            "t": "the tops are not subtracted",
+            "why": "5 − 1 is right. The bottoms made it 4/2."
+          },
+          {
+            "t": "2 is too small",
+            "why": "4/2 is 2, which is bigger than 5/6."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Common bottom first.\nSubtract the tops. Keep the bottom.\nBorrow a whole if the top is too small.",
+        "say": "Subtract the tops and keep the bottom."
+      }
+    },
+    {
+      "instruction": "Work out 7/10 − 2/5.",
+      "big": [
+        [
+          {
+            "t": "7/10 − 2/5"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "3/10",
+            "ok": true,
+            "why": "Yes. 2/5 = 4/10, then 7 − 4 = 3."
+          },
+          {
+            "t": "5/5",
+            "why": "Rewrite 2/5 as 4/10, then subtract the tops."
+          },
+          {
+            "t": "3/5",
+            "why": "The bottom stays 10: 3/10."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 5/6 − 3/8.",
+      "big": [
+        [
+          {
+            "t": "5/6 − 3/8"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "11/24",
+            "ok": true,
+            "why": "Yes. 20/24 − 9/24 = 11/24."
+          },
+          {
+            "t": "17/24",
+            "why": "3/8 is 9/24, not 3/24."
+          },
+          {
+            "t": "2/24",
+            "why": "Rewrite both in 24ths: 20 − 9."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work 3 1/4 − 1 2/3. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "3 1/4 − 1 2/3"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Common bottom 12",
+          "rows": [
+            [
+              {
+                "t": "1/4 = 3/12 and 2/3 = 8/12"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "3/12 is too small",
+          "rows": [
+            [
+              {
+                "t": "borrow: 3 3/12 = 2 15/12"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Wholes and fractions",
+          "rows": [
+            [
+              {
+                "t": "2 − 1 = 1 and 15/12 − 8/12 = 7/12"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "3 1/4 − 1 2/3 = 1 7/12"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Work out 5 1/4 − 2 5/6.",
+      "big": [
+        [
+          {
+            "t": "5 1/4 − 2 5/6"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "2 5/12",
+            "ok": true,
+            "why": "Yes. Borrow: 4 15/12 − 2 10/12."
+          },
+          {
+            "t": "3 5/12",
+            "why": "Borrow first: 4 15/12 − 2 10/12 = 2 5/12."
+          },
+          {
+            "t": "2 1/12",
+            "why": "1/4 = 3/12 and 5/6 = 10/12. 15 − 10 = 5."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 5/6 − 1/4.",
+      "big": [
+        [
+          {
+            "t": "5/6 − 1/4"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "7/12",
+            "ok": true,
+            "why": "Yes. 10/12 − 3/12 = 7/12."
+          },
+          {
+            "t": "4/2",
+            "why": "Bottoms are not subtracted. Use 12ths."
+          },
+          {
+            "t": "4/12",
+            "why": "Rewrite both tops in 12ths: 10 − 3."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote 5/6 − 1/4 = 4/2. What did she do?",
+        "choices": [
+          {
+            "t": "subtracted the bottoms too",
+            "ok": true,
+            "why": "Yes. 5 − 1 over 6 − 4. Keep the bottom."
+          },
+          {
+            "t": "did not rescale",
+            "why": "That gives 4/12, not 4/2."
+          },
+          {
+            "t": "added instead",
+            "why": "That gives 13/12, not 4/2."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "5/6 − 1/4 = 4/2",
+        "note": "Rewrite in 12ths: 10/12 − 3/12 = 7/12."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote 5/6 − 1/4 = 4/12. What did he do?",
+        "choices": [
+          {
+            "t": "did not rescale the tops",
+            "ok": true,
+            "why": "Yes. 5/6 is 10/12, not 5/12."
+          },
+          {
+            "t": "subtracted bottoms",
+            "why": "That gives 4/2, not 4/12."
+          },
+          {
+            "t": "added instead",
+            "why": "That gives 13/12, not 4/12."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "5/6 − 1/4 = 4/12",
+        "note": "5/6 is 10/12 and 1/4 is 3/12, so the answer is 7/12."
+      }
+    },
+    {
+      "instruction": "Careful. What if the fraction part is too small?",
+      "check": {
+        "choices": [
+          {
+            "t": "borrow one whole, then subtract",
+            "ok": true,
+            "why": "Yes. 3 3/12 becomes 2 15/12."
+          },
+          {
+            "t": "swap the fractions round",
+            "why": "Swapping changes the question. Borrow instead."
+          },
+          {
+            "t": "add the missing piece",
+            "why": "Borrow: 3 3/12 becomes 2 15/12."
+          }
+        ],
+        "say": "Borrow one whole: 3 1/4 = 2 15/12."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "3/4 − 1/3 = 9/12 − 4/12 = 5/12",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "3 1/4 − 1 2/3 = 1 7/12",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "common bottom first",
+          "targets": [
+            "res"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "subtract the tops and keep the bottom",
+          "targets": [
+            "res",
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "too small? borrow one whole",
+          "targets": [
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "5/6 − 1/4",
     "answer": "7/12",
@@ -81,7 +479,8 @@
         "mistakeId": "FRAC-7.03/m4",
         "failingStep": "FRAC-7.03/s3"
       }
-    ]
+    ],
+    "instruction": "Work out 5/6 − 1/4. Type the fraction."
   },
   "weDo": [
     {
@@ -92,7 +491,8 @@
         "3/10",
         "0.3",
         "0.30"
-      ]
+      ],
+      "instruction": "Work out 7/10 − 2/5. Type the fraction."
     },
     {
       "prompt": "5/6 − 3/8",
@@ -100,7 +500,8 @@
       "answer": "11/24",
       "accepted": [
         "11/24"
-      ]
+      ],
+      "instruction": "Work out 5/6 − 3/8. Type the fraction."
     },
     {
       "prompt": "5 1/4 − 2 5/6",
@@ -109,7 +510,8 @@
       "accepted": [
         "29/12",
         "2 5/12"
-      ]
+      ],
+      "instruction": "Work out 5 1/4 − 2 5/6. Type the mixed number."
     }
   ],
   "mistakes": [

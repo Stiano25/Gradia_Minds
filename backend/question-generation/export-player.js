@@ -609,7 +609,6 @@ export function validateBundle(b, warnings = []) {
 // is not on this list. The list only shrinks: delete the id in the same commit that adds its screens file.
 // test/playerScreens.test.js holds the list to the lessons on disk.
 export const LEGACY_TEXT_ONLY = [
-  'FRAC-7.01', 'FRAC-7.03', 'FRAC-7.04', 'FRAC-7.05', 'FRAC-7.06', 'FRAC-7.07', 'FRAC-7.08', 'FRAC-7.09', 'FRAC-7.10', 'FRAC-7.11', 'FRAC-7.12', 'FRAC-8.03',
   'WHL-7.07', 'WHL-7.08', 'WHL-7.09', 'WHL-7.10', 'WHL-7.11', 'WHL-7.12', 'WHL-7.13', 'WHL-7.14', 'WHL-7.16',
 ];
 

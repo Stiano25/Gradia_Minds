@@ -53,6 +53,400 @@
       "note": "3/6 is 1/2. Half of a number less than 1 must be less than 1/2. The bottoms are multiplied, not added."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] both tops.",
+      "big": [
+        [
+          {
+            "t": "3",
+            "role": "top",
+            "id": "a-t1"
+          },
+          {
+            "t": "/4 × "
+          },
+          {
+            "t": "2",
+            "role": "top",
+            "id": "a-t2"
+          },
+          {
+            "t": "/5"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "top",
+        "done": "Tops 3 and 2 multiply. Bottoms 4 and 5 too.",
+        "notes": [
+          "tops: 3 and 2"
+        ],
+        "say": "Multiply the tops and multiply the bottoms.",
+        "wrong": "Tap the 3 and the 2 above the lines."
+      }
+    },
+    {
+      "instruction": "3/4 × 2/5: what do you do with the bottoms?",
+      "check": {
+        "choices": [
+          {
+            "t": "multiply 4 × 5",
+            "ok": true,
+            "why": "Yes. Both bottoms multiply to make 20."
+          },
+          {
+            "t": "add 4 + 5",
+            "why": "Adding bottoms is for adding fractions, not times."
+          },
+          {
+            "t": "keep the 5",
+            "why": "Both bottoms multiply: 4 × 5 = 20."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work 1/2 × 3/4. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "1/2 × 3/4"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Read it",
+          "rows": [
+            [
+              {
+                "t": "half of 3/4"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Multiply the tops",
+          "rows": [
+            [
+              {
+                "t": "1 × 3 = 3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Multiply the bottoms",
+          "rows": [
+            [
+              {
+                "t": "2 × 4 = 8"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "1/2 × 3/4 = 3/8"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Why is 1/2 × 3/4 not 3/6?",
+      "check": {
+        "choices": [
+          {
+            "t": "both bottoms multiply",
+            "ok": true,
+            "why": "Yes. 2 × 4 = 8, so 3/8."
+          },
+          {
+            "t": "3/6 came from 2 + 4",
+            "why": "True. Bottoms multiply, they do not add."
+          },
+          {
+            "t": "half of 3/4 is bigger",
+            "why": "Half of 3/4 is smaller than 3/4."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Multiply the tops.\nMultiply the bottoms.\nSimplify. The answer gets smaller.",
+        "say": "Multiply tops and bottoms. No common bottom needed."
+      }
+    },
+    {
+      "instruction": "Work out 2/5 × 5/6.",
+      "big": [
+        [
+          {
+            "t": "2/5 × 5/6"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "1/3",
+            "ok": true,
+            "why": "Yes. 10/30 = 1/3, or cancel the 5s first."
+          },
+          {
+            "t": "10/11",
+            "why": "Bottoms multiply: 5 × 6 = 30."
+          },
+          {
+            "t": "7/30",
+            "why": "Tops multiply too: 2 × 5 = 10."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 3/8 × 4/9.",
+      "big": [
+        [
+          {
+            "t": "3/8 × 4/9"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "1/6",
+            "ok": true,
+            "why": "Yes. 12/72 = 1/6."
+          },
+          {
+            "t": "12/17",
+            "why": "Bottoms multiply: 8 × 9 = 72."
+          },
+          {
+            "t": "7/72",
+            "why": "Tops multiply: 3 × 4 = 12."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "3/5 of a class are girls; 2/3 walk. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "3/5 × 2/3"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Write the product",
+          "rows": [
+            [
+              {
+                "t": "3/5 × 2/3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Cancel the 3s",
+          "rows": [
+            [
+              {
+                "t": "leaving 1/5 × 2/1"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Multiply",
+          "rows": [
+            [
+              {
+                "t": "1 × 2 over 5 × 1"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "2/5 of the class"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "3/5 are girls and 2/3 of them walk. Which fraction?",
+      "check": {
+        "choices": [
+          {
+            "t": "2/5",
+            "ok": true,
+            "why": "Yes. 6/15 = 2/5."
+          },
+          {
+            "t": "5/8",
+            "why": "Adding gives 3/5 + 2/3. Multiply instead."
+          },
+          {
+            "t": "2/15",
+            "why": "Multiply the tops and the bottoms: 3 × 2 over 5 × 3."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "What is 2/3 of 3/4 of a field?",
+      "check": {
+        "choices": [
+          {
+            "t": "1/2",
+            "ok": true,
+            "why": "Yes. 6/12 = 1/2."
+          },
+          {
+            "t": "5/7",
+            "why": "Adding gives 5/7. Multiply instead."
+          },
+          {
+            "t": "6/7",
+            "why": "Bottoms multiply: 3 × 4 = 12, so 6/12 = 1/2."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote 3/4 × 2/5 = 23/20. What did she do?",
+        "choices": [
+          {
+            "t": "made a common bottom and added",
+            "ok": true,
+            "why": "Yes. 15/20 + 8/20 is 23/20."
+          },
+          {
+            "t": "kept one bottom",
+            "why": "That gives 3/2, not 23/20."
+          },
+          {
+            "t": "flipped the second fraction",
+            "why": "That gives 15/8, not 23/20."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "3/4 × 2/5 = 23/20",
+        "note": "23/20 is more than 1. A part of 3/4 must be smaller."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote 3/4 × 2/5 = 3/2. What did he do?",
+        "choices": [
+          {
+            "t": "multiplied tops, kept one bottom",
+            "ok": true,
+            "why": "Yes. He wrote 6/4 instead of 6/20."
+          },
+          {
+            "t": "added instead",
+            "why": "That gives 23/20, not 3/2."
+          },
+          {
+            "t": "added the bottoms",
+            "why": "That gives 2/3, not 3/2."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "3/4 × 2/5 = 3/2",
+        "note": "6/4 is more than 1. Multiply both bottoms: 6/20 = 3/10."
+      }
+    },
+    {
+      "instruction": "Careful. Is 3/4 × 2/5 smaller than 3/4?",
+      "check": {
+        "choices": [
+          {
+            "t": "Yes: 3/10 is smaller",
+            "ok": true,
+            "why": "Yes. A part of 3/4 is less than 3/4."
+          },
+          {
+            "t": "No: multiplying makes it bigger",
+            "why": "A part of 3/4 is less than 3/4."
+          },
+          {
+            "t": "Same: 3/4",
+            "why": "2/5 is less than 1, so the answer is smaller."
+          }
+        ],
+        "say": "A part of a fraction is smaller than it."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "1/2 × 3/4 = 3/8",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "3/4 × 2/5 = 6/20 = 3/10",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "multiply the tops",
+          "targets": [
+            "res"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "multiply the bottoms too",
+          "targets": [
+            "res",
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "no common bottom needed; simplify",
+          "targets": [
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "3/4 × 2/5",
     "answer": "3/10",
@@ -83,7 +477,8 @@
         "mistakeId": "FRAC-7.05/m4",
         "failingStep": "FRAC-7.05/s1"
       }
-    ]
+    ],
+    "instruction": "Work out 3/4 × 2/5. Type the simplest fraction."
   },
   "weDo": [
     {
@@ -92,7 +487,8 @@
       "answer": "1/3",
       "accepted": [
         "1/3"
-      ]
+      ],
+      "instruction": "Work out 2/5 × 5/6. Type the simplest fraction."
     },
     {
       "prompt": "3/8 × 4/9",
@@ -100,7 +496,8 @@
       "answer": "1/6",
       "accepted": [
         "1/6"
-      ]
+      ],
+      "instruction": "Work out 3/8 × 4/9. Type the simplest fraction."
     },
     {
       "prompt": "2/3 of 3/4 of a field. What fraction of the field is that?",
@@ -110,7 +507,8 @@
         "1/2",
         "0.5",
         "0.50"
-      ]
+      ],
+      "instruction": "Work out 2/3 × 3/4. Type the simplest fraction."
     }
   ],
   "mistakes": [

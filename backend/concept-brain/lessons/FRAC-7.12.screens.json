@@ -1,0 +1,125 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] the first two terms.",
+      "big": [[{"t":"1/2","role":"term","id":"t1"},{"t":" , "},{"t":"5/6","role":"term","id":"t2"},{"t":" , 7/6, ..."}]],
+      "tap": {"role":"term","done":"The jump is 5/6 − 1/2. Find the difference.","notes":["later minus earlier"],"say":"Later term minus earlier term gives the jump.","wrong":"Tap the first two terms, 1/2 and 5/6."}
+    },
+    {
+      "instruction": "Common difference of 1/2, 5/6, 7/6?",
+      "check": {"choices": [
+        {"t":"1/3","ok":true,"why":"Yes. 5/6 − 3/6 = 2/6 = 1/3."},
+        {"t":"1/2","why":"Rewrite 1/2 as 3/6 first: 5/6 − 3/6 = 2/6."},
+        {"t":"1","why":"That is (5 − 1)/(6 − 2). Rewrite with one bottom."}
+      ]}
+    },
+    {
+      "instruction": "Next term of 1/3, 5/6, 4/3. [[Press]] the buttons.",
+      "big": [[{"t":"1/3, 5/6, 4/3, ..."}]],
+      "reveal": [
+        {"button":"Find the jump","rows":[[{"t":"5/6 − 1/3 = 3/6 = 1/2"}]]},
+        {"button":"Check the next pair","rows":[[{"t":"4/3 − 5/6 = 1/2: the same"}]]},
+        {"button":"Add the jump","rows":[[{"t":"4/3 + 1/2 = 11/6"}]]},
+        {"button":"Answer","rows":[[{"t":"1 5/6"}]]}
+      ]
+    },
+    {
+      "instruction": "Why is 5/6 − 1/3 not 4/3?",
+      "check": {"choices": [
+        {"t":"tops and bottoms were subtracted","ok":true,"why":"Yes. Rewrite 1/3 as 2/6 first."},
+        {"t":"the jump is 1/2","why":"True. 3/6 = 1/2, not 4/3."},
+        {"t":"1/3 + 4/3 is 5/3","why":"True: that jump would give 5/3, not 5/6."}
+      ]},
+      "rule": {"text":"Later term minus earlier term.\nCheck the same jump on the next pair.\nAdd the jump for the next term.","say":"Find the jump, then add it to the last term."}
+    },
+    {
+      "instruction": "Next term of 2/5, 7/10, 1?",
+      "big": [[{"t":"2/5, 7/10, 1, ..."}]],
+      "check": {"choices": [
+        {"t":"1 3/10","ok":true,"why":"Yes. The jump is 3/10: 1 + 3/10."},
+        {"t":"1 1/10","why":"7/10 − 4/10 = 3/10, then 1 + 3/10."},
+        {"t":"1 3/5","why":"The jump is 3/10, not 3/5."}
+      ]}
+    },
+    {
+      "instruction": "Next term of 2 1/2, 1 5/6, 1 1/6?",
+      "big": [[{"t":"2 1/2, 1 5/6, 1 1/6, ..."}]],
+      "check": {"choices": [
+        {"t":"1/2","ok":true,"why":"Yes. The terms go down by 2/3: 7/6 − 4/6."},
+        {"t":"2 1/2","why":"The terms go down. Subtract the jump of 2/3."},
+        {"t":"2/3","why":"That is the jump. Subtract it from 1 1/6."}
+      ]}
+    },
+    {
+      "instruction": "3/4, 1 1/6, 1 7/12: find the 6th term. [[Press]].",
+      "big": [[{"t":"3/4, 1 1/6, 1 7/12, ..."}]],
+      "reveal": [
+        {"button":"Find the jump","rows":[[{"t":"14/12 − 9/12 = 5/12"}]]},
+        {"button":"Check the next pair","rows":[[{"t":"1 7/12 − 1 1/6 = 5/12"}]]},
+        {"button":"Add on","rows":[[{"t":"2, then 2 5/12, then 2 10/12"}]]},
+        {"button":"6th term","rows":[[{"t":"2 5/6"}]]}
+      ]
+    },
+    {
+      "instruction": "First term 1/2, jump 1/6. What is the 5th term?",
+      "check": {"choices": [
+        {"t":"1 1/6","ok":true,"why":"Yes. 1/2 + 4/6 = 3/6 + 4/6 = 7/6."},
+        {"t":"2/3","why":"That is the 2nd term. Add four jumps for the 5th."},
+        {"t":"1 1/2","why":"7/6 is 1 1/6, not 1 1/2."}
+      ]}
+    },
+    {
+      "instruction": "Find the 4th term of 1/2, 5/6, 7/6.",
+      "big": [[{"t":"1/2, 5/6, 7/6, ..."}]],
+      "check": {"choices": [
+        {"t":"3/2","ok":true,"why":"Yes. 7/6 + 2/6 = 9/6 = 3/2."},
+        {"t":"13/6","why":"That jumps 1. The jump is 1/3."},
+        {"t":"5/3","why":"That adds 1/2 again. The jump is 1/3."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama wrote the next term as 13/6. What did she do?","choices": [
+        {"t":"subtracted tops and bottoms: jumped 1","ok":true,"why":"Yes. She did (5 − 1)/(6 − 2) = 1."},
+        {"t":"added the first term","why":"That gives 5/3, not 13/6."},
+        {"t":"subtracted the jump","why":"That gives 5/6, not 13/6."}
+      ]},
+      "mistake": {"wrong":"1/2, 5/6, 7/6: next term 13/6","note":"The terms are near 1. Adding 1 jumps too far: the jump is 1/3."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben wrote the next term as 5/3. What did he do?","choices": [
+        {"t":"added the first term, not the jump","ok":true,"why":"Yes. He added 1/2 instead of 1/3."},
+        {"t":"subtracted the jump","why":"That gives 5/6, not 5/3."},
+        {"t":"multiplied","why":"That gives 35/18, not 5/3."}
+      ]},
+      "mistake": {"wrong":"1/2, 5/6, 7/6: next term 5/3","note":"Add the jump each time: 7/6 + 2/6 = 9/6 = 3/2."}
+    },
+    {
+      "instruction": "Careful. Do the terms always go up?",
+      "check": {"choices": [
+        {"t":"No: if the jump is negative, subtract","ok":true,"why":"Yes. 2 1/2, 1 5/6 goes down."},
+        {"t":"Yes: always add the jump","why":"When terms go down, the jump is negative."},
+        {"t":"Only whole numbers go down","why":"Fractions go down too, like 2 1/2, 1 5/6."}
+      ],"say":"Terms going down: subtract the jump."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"1/3, 5/6, 4/3: jump 1/2, next 1 5/6","id":"res"}],
+        [{"t":"3/4, 1 1/6, 1 7/12: jump 5/12","id":"res2"}]
+      ],
+      "recap": [
+        {"text":"later term minus earlier term","targets":["res"],"side":"above","tilt":-3},
+        {"text":"check the same jump on the next pair","targets":["res","res2"],"tone":"green","side":"below","tilt":2},
+        {"text":"add the jump, or subtract if going down","targets":["res2"],"tone":"green","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "Find the 4th term of 1/2, 5/6, 7/6. Type the answer.",
+  "weDoInstructions": [
+    "Next term of 2/5, 7/10, 1. Type the answer.",
+    "Next term of 2 1/2, 1 5/6, 1 1/6. Type the fraction.",
+    "First term 1/2, jump 1/6. Type the 5th term."
+  ]
+}

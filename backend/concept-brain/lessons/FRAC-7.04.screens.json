@@ -1,0 +1,125 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] the bottom number.",
+      "big": [[{"t":"4 × 3/"},{"t":"8","role":"bottom","id":"a-b"}]],
+      "tap": {"role":"bottom","done":"8 names the size of the pieces. It stays.","notes":["pieces: eighths"],"say":"The bottom names the piece size, so it stays.","wrong":"That is the top. Tap the 8."}
+    },
+    {
+      "instruction": "4 × 3/8 means how many lots?",
+      "check": {"choices": [
+        {"t":"4 lots of 3/8","ok":true,"why":"Yes. The whole number counts the lots."},
+        {"t":"3 lots of 4/8","why":"The whole number is the number of lots."},
+        {"t":"3/8 of 4/8","why":"Read it as 4 lots of 3/8."}
+      ]}
+    },
+    {
+      "instruction": "Work 3 × 1/4. [[Press]] the buttons.",
+      "big": [[{"t":"3 × 1/4"}]],
+      "reveal": [
+        {"button":"3 lots of a quarter","rows":[[{"t":"1/4 + 1/4 + 1/4"}]]},
+        {"button":"Multiply the top","rows":[[{"t":"3 × 1 = 3"}]]},
+        {"button":"The bottom stays","rows":[[{"t":"the pieces are still quarters"}]]},
+        {"button":"Answer","rows":[[{"t":"3 × 1/4 = 3/4"}]]}
+      ]
+    },
+    {
+      "instruction": "Why is 3 × 1/4 not 3/12?",
+      "check": {"choices": [
+        {"t":"the bottom names the piece size, it stays","ok":true,"why":"Yes. The pieces are still quarters."},
+        {"t":"3 × 1 is 3","why":"The top is right. 3/12 is only 1/4, too small."},
+        {"t":"12 is 3 × 4","why":"True, but the pieces are still quarters."}
+      ]},
+      "rule": {"text":"Whole × top.\nThe bottom stays the same.\nSimplify or write a mixed number.","say":"Multiply the top and keep the bottom."}
+    },
+    {
+      "instruction": "Work out 5 × 2/9.",
+      "big": [[{"t":"5 × 2/9"}]],
+      "check": {"choices": [
+        {"t":"1 1/9","ok":true,"why":"Yes. 10/9 = 1 1/9."},
+        {"t":"10/45","why":"That multiplies the bottom too. It stays 9."},
+        {"t":"1 2/9","why":"5 × 2 = 10, so 10/9 = 1 1/9."}
+      ]}
+    },
+    {
+      "instruction": "Work out 6 × 5/12.",
+      "big": [[{"t":"6 × 5/12"}]],
+      "check": {"choices": [
+        {"t":"2 1/2","ok":true,"why":"Yes. 30/12 simplifies to 5/2."},
+        {"t":"1 1/4","why":"30/12 = 2 1/2. Simplify by 6."},
+        {"t":"30/72","why":"The bottom stays 12: 30/12 = 2 1/2."}
+      ]}
+    },
+    {
+      "instruction": "6 jugs of 3/4 L. [[Press]] the buttons.",
+      "big": [[{"t":"6 × 3/4"}]],
+      "reveal": [
+        {"button":"Multiply the top","rows":[[{"t":"6 × 3 = 18"}]]},
+        {"button":"Keep the bottom","rows":[[{"t":"18/4"}]]},
+        {"button":"Simplify","rows":[[{"t":"18/4 = 9/2"}]]},
+        {"button":"Answer","rows":[[{"t":"4 1/2 litres"}]]}
+      ]
+    },
+    {
+      "instruction": "6 jugs of 3/4 litre. How many litres?",
+      "check": {"choices": [
+        {"t":"4 1/2 litres","ok":true,"why":"Yes. 18/4 = 4 2/4 = 4 1/2."},
+        {"t":"4 1/4 litres","why":"18/4 = 4 2/4 = 4 1/2."},
+        {"t":"9 litres","why":"9/2 is 4 1/2, not 9."}
+      ]}
+    },
+    {
+      "instruction": "Work out 8 × 5/6.",
+      "big": [[{"t":"8 × 5/6"}]],
+      "check": {"choices": [
+        {"t":"6 2/3","ok":true,"why":"Yes. 40/6 = 20/3 = 6 2/3."},
+        {"t":"40/48","why":"The bottom stays 6. 40/6 = 6 2/3."},
+        {"t":"6 1/3","why":"40/6 = 20/3 = 6 2/3."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama wrote 4 × 3/8 = 12/32. What did she do?","choices": [
+        {"t":"multiplied the bottom too","ok":true,"why":"Yes. 12/32 is just 3/8 again."},
+        {"t":"added the whole number","why":"That gives 7/8, not 12/32."},
+        {"t":"put the 4 beside it","why":"That gives 4 3/8, not 12/32."}
+      ]},
+      "mistake": {"wrong":"4 × 3/8 = 12/32","note":"12/32 is just 3/8. Four lots must be bigger."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben wrote 4 × 3/8 = 7/8. What did he do?","choices": [
+        {"t":"added the whole number","ok":true,"why":"Yes. He did 3 + 4. Multiply instead."},
+        {"t":"multiplied the bottom","why":"That gives 12/32, not 7/8."},
+        {"t":"kept the 3/8","why":"That gives 4 3/8, not 7/8."}
+      ]},
+      "mistake": {"wrong":"4 × 3/8 = 7/8","note":"4 lots of 3/8 is 12/8 = 1 1/2."}
+    },
+    {
+      "instruction": "Careful. Is 4 × 3/8 bigger than 3/8?",
+      "check": {"choices": [
+        {"t":"bigger: 12/8 = 1 1/2","ok":true,"why":"Yes. Four lots add up."},
+        {"t":"same: 12/32","why":"12/32 is 3/8, no bigger at all."},
+        {"t":"smaller: 3/32","why":"3/32 is smaller. Four lots add up."}
+      ],"say":"Four lots of 3/8 is 1 1/2."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"3 × 1/4 = 3/4","id":"res"}],
+        [{"t":"6 × 3/4 = 18/4 = 4 1/2","id":"res2"}]
+      ],
+      "recap": [
+        {"text":"multiply the top by the whole number","targets":["res"],"side":"above","tilt":-3},
+        {"text":"the bottom stays the same","targets":["res","res2"],"tone":"green","side":"below","tilt":2},
+        {"text":"simplify, or write a mixed number","targets":["res2"],"tone":"green","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "Work out 4 × 3/8. Type the answer.",
+  "weDoInstructions": [
+    "Work out 5 × 2/9. Type the answer.",
+    "Work out 6 × 5/12. Type the answer.",
+    "Work out 8 × 5/6. Type the answer."
+  ]
+}

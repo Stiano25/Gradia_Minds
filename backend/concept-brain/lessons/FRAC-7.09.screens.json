@@ -1,0 +1,125 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] the fraction you divide by.",
+      "big": [[{"t":"6 ÷ "},{"t":"2/3","role":"divisor","id":"a-d"}]],
+      "tap": {"role":"divisor","done":"2/3 is the fraction. Flip it to 3/2.","notes":["flip 2/3"],"say":"Ask: how many 2/3 fit into 6?","wrong":"Tap the 2/3 after the ÷ sign."}
+    },
+    {
+      "instruction": "6 ÷ 2/3 asks what?",
+      "check": {"choices": [
+        {"t":"how many 2/3 fit in 6","ok":true,"why":"Yes. Small pieces fit many times."},
+        {"t":"2/3 of 6","why":"That is 6 × 2/3 = 4. Here we divide."},
+        {"t":"6 shared into 2/3","why":"Ask how many pieces of 2/3 fit into 6."}
+      ]}
+    },
+    {
+      "instruction": "Work 3 ÷ 1/2. [[Press]] the buttons.",
+      "big": [[{"t":"3 ÷ 1/2"}]],
+      "reveal": [
+        {"button":"Ask how many fit","rows":[[{"t":"how many halves fit in 3?"}]]},
+        {"button":"Count one whole","rows":[[{"t":"each whole holds 2 halves"}]]},
+        {"button":"Count three wholes","rows":[[{"t":"3 wholes hold 6 halves"}]]},
+        {"button":"As a rule","rows":[[{"t":"flip and multiply: 3 × 2 = 6"}]]}
+      ]
+    },
+    {
+      "instruction": "3 ÷ 1/2 = 6. Why is it bigger than 3?",
+      "check": {"choices": [
+        {"t":"halves are small, many fit","ok":true,"why":"Yes. Six halves fit into 3 wholes."},
+        {"t":"dividing always makes it bigger","why":"6 ÷ 2 = 3 is smaller. Small pieces make it bigger."},
+        {"t":"the 3 was flipped","why":"Flip the fraction, not the 3."}
+      ]},
+      "rule": {"text":"Ask: how many pieces fit?\nFlip the fraction. Change ÷ to ×.\nThe answer gets bigger.","say":"Flip the fraction, then multiply. Many small pieces fit."}
+    },
+    {
+      "instruction": "Work out 2 ÷ 1/4.",
+      "big": [[{"t":"2 ÷ 1/4"}]],
+      "check": {"choices": [
+        {"t":"8","ok":true,"why":"Yes. Each whole holds 4 quarters: 8 in all."},
+        {"t":"1/2","why":"4 quarters fit in each whole, so 8 in two."},
+        {"t":"2/4","why":"Flip the 1/4 to 4, then 2 × 4 = 8."}
+      ]}
+    },
+    {
+      "instruction": "Work out 5 ÷ 2/5.",
+      "big": [[{"t":"5 ÷ 2/5"}]],
+      "check": {"choices": [
+        {"t":"12 1/2","ok":true,"why":"Yes. 5 × 5/2 = 25/2 = 12 1/2."},
+        {"t":"2","why":"That is 5 × 2/5. Flip to 5/2 instead."},
+        {"t":"5/2","why":"5/2 is the flipped fraction. Multiply 5 by it."}
+      ]}
+    },
+    {
+      "instruction": "4 L into 2/3 L cups. [[Press]] the buttons.",
+      "big": [[{"t":"4 ÷ 2/3"}]],
+      "reveal": [
+        {"button":"Write the sum","rows":[[{"t":"4 ÷ 2/3"}]]},
+        {"button":"Flip the fraction","rows":[[{"t":"2/3 becomes 3/2"}]]},
+        {"button":"Multiply","rows":[[{"t":"4 × 3/2 = 12/2"}]]},
+        {"button":"Answer","rows":[[{"t":"6 cups"}]]}
+      ]
+    },
+    {
+      "instruction": "How many 2/3 L cups fill 4 litres?",
+      "check": {"choices": [
+        {"t":"6 cups","ok":true,"why":"Yes. 6 × 2/3 = 4."},
+        {"t":"2 2/3 cups","why":"That is 4 × 2/3, with no flip."},
+        {"t":"8 cups","why":"8 × 2/3 = 5 1/3, too much for 4 litres."}
+      ]}
+    },
+    {
+      "instruction": "Work out 6 ÷ 2/3.",
+      "big": [[{"t":"6 ÷ 2/3"}]],
+      "check": {"choices": [
+        {"t":"9","ok":true,"why":"Yes. 6 × 3/2 = 18/2 = 9."},
+        {"t":"4","why":"That is 6 × 2/3. Flip the 2/3 first."},
+        {"t":"1/9","why":"That flips the 6 too. Only the 2/3 flips."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama wrote 6 ÷ 2/3 = 4. What did she do?","choices": [
+        {"t":"did not flip","ok":true,"why":"Yes. She did 6 × 2/3."},
+        {"t":"flipped the 6","why":"That gives 1/9, not 4."},
+        {"t":"flipped both","why":"That gives 1/4, not 4."}
+      ]},
+      "mistake": {"wrong":"6 ÷ 2/3 = 4","note":"4 is smaller than 6. Pieces of 2/3 fit more than 6 times."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben wrote 6 ÷ 2/3 = 3. What did he do?","choices": [
+        {"t":"divided 6 by the top only","ok":true,"why":"Yes. 6 ÷ 2 = 3, ignoring the 3."},
+        {"t":"flipped both","why":"That gives 1/4, not 3."},
+        {"t":"did not flip","why":"That gives 4, not 3."}
+      ]},
+      "mistake": {"wrong":"6 ÷ 2/3 = 3","note":"6 ÷ 2 ignores the 3. Each whole holds 3 thirds."}
+    },
+    {
+      "instruction": "Careful. Should the answer be bigger than 6?",
+      "check": {"choices": [
+        {"t":"yes: 2/3 is less than 1","ok":true,"why":"Yes. Small pieces fit more than 6 times."},
+        {"t":"no: dividing makes it smaller","why":"Dividing by a small piece fits many, so bigger."},
+        {"t":"same: 6","why":"Small pieces fit more than 6 times."}
+      ],"say":"Dividing by less than 1 gives a bigger answer."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"3 ÷ 1/2 = 3 × 2 = 6","id":"res"}],
+        [{"t":"6 ÷ 2/3 = 6 × 3/2 = 9","id":"res2"}]
+      ],
+      "recap": [
+        {"text":"ask how many pieces fit","targets":["res"],"side":"above","tilt":-3},
+        {"text":"flip the fraction, change to times","targets":["res","res2"],"tone":"green","side":"below","tilt":2},
+        {"text":"the answer is bigger than the whole number","targets":["res2"],"tone":"green","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "Work out 6 ÷ 2/3. Type the answer.",
+  "weDoInstructions": [
+    "Work out 2 ÷ 1/4. Type the answer.",
+    "Work out 5 ÷ 2/5. Type the answer.",
+    "A 3 m rope is cut into 3/4 m pieces. How many pieces?"
+  ]
+}

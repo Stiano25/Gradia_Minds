@@ -53,6 +53,414 @@
       "note": "Two lots of 3/4 make 3/4 + 3/4 = 1 1/2, so 3/4 fits into 1 1/2 twice. The answer must be 2, not 1 1/8. Flip the second fraction."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] both whole numbers.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "whole",
+            "id": "a-w1"
+          },
+          {
+            "t": " 1/3 ÷ "
+          },
+          {
+            "t": "1",
+            "role": "whole",
+            "id": "a-w2"
+          },
+          {
+            "t": " 3/4"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "whole",
+        "done": "Change both mixed numbers to improper fractions first.",
+        "notes": [
+          "change both"
+        ],
+        "say": "Turn every mixed number into an improper fraction.",
+        "wrong": "Tap the 2 and the 1 that stand alone."
+      }
+    },
+    {
+      "instruction": "1 3/4 as an improper fraction is?",
+      "check": {
+        "choices": [
+          {
+            "t": "7/4",
+            "ok": true,
+            "why": "Yes. 1 whole holds 4 quarters, plus 3."
+          },
+          {
+            "t": "4/4",
+            "why": "That is just 1. Add the 3 quarters: 7/4."
+          },
+          {
+            "t": "3/4",
+            "why": "Include the whole 1: 7/4."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work 1 1/2 ÷ 3/4. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "1 1/2 ÷ 3/4"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Change the mixed number",
+          "rows": [
+            [
+              {
+                "t": "1 1/2 = 3/2"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Keep and flip",
+          "rows": [
+            [
+              {
+                "t": "3/2 × 4/3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Multiply",
+          "rows": [
+            [
+              {
+                "t": "12/6"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "1 1/2 ÷ 3/4 = 2"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Why is 1 1/2 ÷ 3/4 not 1 1/8?",
+      "check": {
+        "choices": [
+          {
+            "t": "the second fraction was not flipped",
+            "ok": true,
+            "why": "Yes. 3/2 × 3/4 = 9/8, with no flip."
+          },
+          {
+            "t": "1 1/8 is too big",
+            "why": "1 1/8 is smaller than 1 1/2. Two lots of 3/4 make 1 1/2."
+          },
+          {
+            "t": "the whole was dropped",
+            "why": "Dropping the whole gives 1/2 × 3/4 = 3/8."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Change every mixed number.\nKeep, flip the second, change to ×.\nCancel, multiply, write a mixed number.",
+        "say": "Change to improper fractions, then keep, flip, times."
+      }
+    },
+    {
+      "instruction": "Work out 3 1/3 ÷ 5.",
+      "big": [
+        [
+          {
+            "t": "3 1/3 ÷ 5"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "2/3",
+            "ok": true,
+            "why": "Yes. 10/3 × 1/5 = 10/15 = 2/3."
+          },
+          {
+            "t": "16 2/3",
+            "why": "That is 5 × 3 1/3, with no flip."
+          },
+          {
+            "t": "1/3",
+            "why": "10/3 × 1/5 = 10/15 = 2/3."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 1 1/5 ÷ 2/5.",
+      "big": [
+        [
+          {
+            "t": "1 1/5 ÷ 2/5"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "3",
+            "ok": true,
+            "why": "Yes. 6/5 × 5/2 = 30/10 = 3."
+          },
+          {
+            "t": "12/25",
+            "why": "That is 6/5 × 2/5, with no flip."
+          },
+          {
+            "t": "1/3",
+            "why": "Flip 2/5 to 5/2: 6/5 × 5/2 = 3."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work 2 1/4 ÷ 1 1/2. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "2 1/4 ÷ 1 1/2"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Change both",
+          "rows": [
+            [
+              {
+                "t": "2 1/4 = 9/4 and 1 1/2 = 3/2"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Keep and flip",
+          "rows": [
+            [
+              {
+                "t": "9/4 × 2/3 = 18/12"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Simplify",
+          "rows": [
+            [
+              {
+                "t": "18/12 = 3/2"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "1 1/2"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Work out 3 3/4 ÷ 2 1/2.",
+      "big": [
+        [
+          {
+            "t": "3 3/4 ÷ 2 1/2"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "1 1/2",
+            "ok": true,
+            "why": "Yes. 15/4 × 2/5 = 30/20 = 3/2."
+          },
+          {
+            "t": "9 3/8",
+            "why": "That is 15/4 × 5/2, with no flip."
+          },
+          {
+            "t": "1 1/4",
+            "why": "30/20 = 3/2 = 1 1/2."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 2 1/3 ÷ 1 3/4.",
+      "big": [
+        [
+          {
+            "t": "2 1/3 ÷ 1 3/4"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "1 1/3",
+            "ok": true,
+            "why": "Yes. 7/3 × 4/7 = 28/21 = 4/3."
+          },
+          {
+            "t": "4 1/12",
+            "why": "That is 7/3 × 7/4, with no flip."
+          },
+          {
+            "t": "3/4",
+            "why": "That flips 7/3. Keep 7/3."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote 2 1/3 ÷ 1 3/4 = 2 4/9. What did she do?",
+        "choices": [
+          {
+            "t": "divided wholes and fractions apart",
+            "ok": true,
+            "why": "Yes. She did 2 ÷ 1 and 1/3 ÷ 3/4."
+          },
+          {
+            "t": "did not flip",
+            "why": "That gives 4 1/12."
+          },
+          {
+            "t": "flipped both",
+            "why": "That gives 12/49."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "2 1/3 ÷ 1 3/4 = 2 4/9",
+        "note": "1 3/4 fits into 2 1/3 about once: 4/3 = 1 1/3."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote 2 1/3 ÷ 1 3/4 = 4 1/12. What did he do?",
+        "choices": [
+          {
+            "t": "did not flip the second fraction",
+            "ok": true,
+            "why": "Yes. 7/3 × 7/4 = 49/12."
+          },
+          {
+            "t": "divided wholes and parts apart",
+            "why": "That gives 2 4/9."
+          },
+          {
+            "t": "flipped only the first",
+            "why": "That gives 3/4."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "2 1/3 ÷ 1 3/4 = 4 1/12",
+        "note": "49/12 is more than 4. The answer is 1 1/3."
+      }
+    },
+    {
+      "instruction": "Careful. Is 3 3/4 ÷ 2 1/2 smaller than 3 3/4?",
+      "check": {
+        "choices": [
+          {
+            "t": "yes: 2 1/2 is more than 1",
+            "ok": true,
+            "why": "Yes. Dividing by more than 1 gives 1 1/2."
+          },
+          {
+            "t": "no: dividing always gives more",
+            "why": "Dividing by more than 1 gives less: 1 1/2."
+          },
+          {
+            "t": "same: 3 3/4",
+            "why": "15/4 ÷ 5/2 = 3/2, which is smaller."
+          }
+        ],
+        "say": "Dividing by more than 1 makes the answer smaller."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "1 1/2 ÷ 3/4 = 3/2 × 4/3 = 2",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "2 1/4 ÷ 1 1/2 = 9/4 × 2/3 = 1 1/2",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "change every mixed number first",
+          "targets": [
+            "res"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "keep, flip the second, change to times",
+          "targets": [
+            "res",
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "simplify and write a mixed number",
+          "targets": [
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "2 1/3 ÷ 1 3/4",
     "answer": "4/3",
@@ -72,7 +480,8 @@
         "mistakeId": "FRAC-7.11/m4",
         "failingStep": "FRAC-7.11/s2"
       }
-    ]
+    ],
+    "instruction": "Work out 2 1/3 ÷ 1 3/4. Type the answer."
   },
   "weDo": [
     {
@@ -81,7 +490,8 @@
       "answer": "2/3",
       "accepted": [
         "2/3"
-      ]
+      ],
+      "instruction": "Work out 3 1/3 ÷ 5. Type the fraction."
     },
     {
       "prompt": "1 1/5 ÷ 2/5",
@@ -92,7 +502,8 @@
         "3.0",
         "+3",
         "3.00"
-      ]
+      ],
+      "instruction": "Work out 1 1/5 ÷ 2/5. Type the answer."
     },
     {
       "prompt": "3 3/4 ÷ 2 1/2",
@@ -103,7 +514,8 @@
         "1 1/2",
         "1.5",
         "1.50"
-      ]
+      ],
+      "instruction": "Work out 3 3/4 ÷ 2 1/2. Type the answer."
     }
   ],
   "mistakes": [
