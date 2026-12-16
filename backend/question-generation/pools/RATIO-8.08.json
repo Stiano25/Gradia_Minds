@@ -18,7 +18,7 @@
       "did": "turned the pair the wrong way round (divided by the wrong number, as if more of one meant less of the other)",
       "step": "RATIO-8.08/s1",
       "reveals": [
-        "RATIO-8.09"
+        "RATIO-8.04"
       ],
       "feedback": "Here both quantities grow together: more of one means more of the other, so the answer must be bigger than the known amount."
     },
@@ -136,7 +136,7 @@
               "display": "180",
               "mistakeId": "RATIO-8.08/m1",
               "reveals": [
-                "RATIO-8.09"
+                "RATIO-8.04"
               ],
               "failingStep": "RATIO-8.08/s1"
             }
@@ -216,7 +216,7 @@
               "display": "250",
               "mistakeId": "RATIO-8.08/m1",
               "reveals": [
-                "RATIO-8.09"
+                "RATIO-8.04"
               ],
               "failingStep": "RATIO-8.08/s1"
             },
@@ -309,7 +309,7 @@
               "display": "60",
               "mistakeId": "RATIO-8.08/m1",
               "reveals": [
-                "RATIO-8.09"
+                "RATIO-8.04"
               ],
               "failingStep": "RATIO-8.08/s1"
             },
@@ -415,7 +415,7 @@
               "display": "60",
               "mistakeId": "RATIO-8.08/m1",
               "reveals": [
-                "RATIO-8.09"
+                "RATIO-8.04"
               ],
               "failingStep": "RATIO-8.08/s1"
             }
@@ -508,7 +508,7 @@
               "display": "1440",
               "mistakeId": "RATIO-8.08/m1",
               "reveals": [
-                "RATIO-8.09"
+                "RATIO-8.04"
               ],
               "failingStep": "RATIO-8.08/s1"
             }
@@ -575,7 +575,7 @@
               "display": "160",
               "mistakeId": "RATIO-8.08/m1",
               "reveals": [
-                "RATIO-8.09"
+                "RATIO-8.04"
               ],
               "failingStep": "RATIO-8.08/s1"
             },
@@ -694,7 +694,7 @@
               "display": "50",
               "mistakeId": "RATIO-8.08/m1",
               "reveals": [
-                "RATIO-8.09"
+                "RATIO-8.04"
               ],
               "failingStep": "RATIO-8.08/s1"
             }
@@ -854,7 +854,7 @@
               "display": "48",
               "mistakeId": "RATIO-8.08/m1",
               "reveals": [
-                "RATIO-8.09"
+                "RATIO-8.04"
               ],
               "failingStep": "RATIO-8.08/s1"
             },
@@ -1100,7 +1100,7 @@
               "display": "120",
               "mistakeId": "RATIO-8.08/m1",
               "reveals": [
-                "RATIO-8.09"
+                "RATIO-8.04"
               ],
               "failingStep": "RATIO-8.08/s1"
             },
@@ -1258,7 +1258,7 @@
               "display": "32",
               "mistakeId": "RATIO-8.08/m1",
               "reveals": [
-                "RATIO-8.09"
+                "RATIO-8.04"
               ],
               "failingStep": "RATIO-8.08/s1"
             },
@@ -1347,7 +1347,7 @@
               "display": "30",
               "mistakeId": "RATIO-8.08/m1",
               "reveals": [
-                "RATIO-8.09"
+                "RATIO-8.04"
               ],
               "failingStep": "RATIO-8.08/s1"
             }
@@ -1568,7 +1568,7 @@
               "display": "90",
               "mistakeId": "RATIO-8.08/m1",
               "reveals": [
-                "RATIO-8.09"
+                "RATIO-8.04"
               ],
               "failingStep": "RATIO-8.08/s1"
             },
@@ -1815,7 +1815,7 @@
               "display": "40",
               "mistakeId": "RATIO-8.08/m1",
               "reveals": [
-                "RATIO-8.09"
+                "RATIO-8.04"
               ],
               "failingStep": "RATIO-8.08/s1"
             }

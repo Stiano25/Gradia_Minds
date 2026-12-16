@@ -17,7 +17,7 @@
       "did": "multiplied the base by the index (7 × 3)",
       "step": "POW-9.01/s1",
       "reveals": [
-        "POW-9.03"
+        "POW-7.01"
       ],
       "feedback": "7³ means three 7s multiplied together, not 7 times 3. Write 7 × 7 × 7."
     },
@@ -35,7 +35,7 @@
       "did": "multiplied the square by itself (49 × 49)",
       "step": "POW-9.01/s3",
       "reveals": [
-        "POW-9.03"
+        "POW-7.01"
       ],
       "feedback": "7³ has three 7s. 49 × 49 uses four. Multiply 49 by just one more 7."
     },
@@ -44,7 +44,7 @@
       "did": "added the base and the index (7 + 3)",
       "step": "POW-9.01/s1",
       "reveals": [
-        "POW-9.03"
+        "POW-7.01"
       ],
       "feedback": "The small 3 counts how many 7s to multiply. Write them out."
     },
@@ -150,7 +150,7 @@
               "display": "24",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -176,7 +176,7 @@
               "display": "4096",
               "mistakeId": "POW-9.01/m3",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s3"
             },
@@ -189,7 +189,7 @@
               "display": "11",
               "mistakeId": "POW-9.01/m4",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             }
@@ -243,7 +243,7 @@
               "display": "18",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -269,7 +269,7 @@
               "display": "9",
               "mistakeId": "POW-9.01/m4",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -282,7 +282,7 @@
               "display": "1296",
               "mistakeId": "POW-9.01/m3",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s3"
             }
@@ -336,7 +336,7 @@
               "display": "15",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -362,7 +362,7 @@
               "display": "8",
               "mistakeId": "POW-9.01/m4",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -375,7 +375,7 @@
               "display": "625",
               "mistakeId": "POW-9.01/m3",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s3"
             }
@@ -438,7 +438,7 @@
               "display": "12",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -464,7 +464,7 @@
               "display": "7",
               "mistakeId": "POW-9.01/m4",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             }
@@ -518,7 +518,7 @@
               "display": "33",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -544,7 +544,7 @@
               "display": "14641",
               "mistakeId": "POW-9.01/m3",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s3"
             },
@@ -557,7 +557,7 @@
               "display": "14",
               "mistakeId": "POW-9.01/m4",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             }
@@ -610,7 +610,7 @@
               "display": "1.5",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -636,7 +636,7 @@
               "display": "0.0625",
               "mistakeId": "POW-9.01/m3",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s3"
             },
@@ -649,7 +649,7 @@
               "display": "3.5",
               "mistakeId": "POW-9.01/m4",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -716,7 +716,7 @@
               "display": "12",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -742,7 +742,7 @@
               "display": "7",
               "mistakeId": "POW-9.01/m4",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -755,7 +755,7 @@
               "display": "256",
               "mistakeId": "POW-9.01/m3",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s3"
             }
@@ -818,7 +818,7 @@
               "display": "12",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -844,7 +844,7 @@
               "display": "256",
               "mistakeId": "POW-9.01/m3",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s3"
             }
@@ -898,7 +898,7 @@
               "display": "9",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -911,7 +911,7 @@
               "display": "6",
               "mistakeId": "POW-9.01/m4",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -924,7 +924,7 @@
               "display": "81",
               "mistakeId": "POW-9.01/m3",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s3"
             }
@@ -989,7 +989,7 @@
               "display": "12",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -1015,7 +1015,7 @@
               "display": "7",
               "mistakeId": "POW-9.01/m4",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             }
@@ -1089,7 +1089,7 @@
               "display": "60",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             }
@@ -1153,7 +1153,7 @@
               "display": "10",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -1166,7 +1166,7 @@
               "display": "7",
               "mistakeId": "POW-9.01/m4",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             }
@@ -1214,7 +1214,7 @@
               "display": "625",
               "mistakeId": "POW-9.01/m3",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s3"
             },
@@ -1240,7 +1240,7 @@
               "display": "15",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             }
@@ -1306,7 +1306,7 @@
               "display": "15",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -1332,7 +1332,7 @@
               "display": "8",
               "mistakeId": "POW-9.01/m4",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             }
@@ -1397,7 +1397,7 @@
               "display": "3",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             }
@@ -1454,7 +1454,7 @@
               "display": "12",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },
@@ -1480,7 +1480,7 @@
               "display": "7",
               "mistakeId": "POW-9.01/m4",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             }
@@ -1532,7 +1532,7 @@
               "display": "24",
               "mistakeId": "POW-9.01/m1",
               "reveals": [
-                "POW-9.03"
+                "POW-7.01"
               ],
               "failingStep": "POW-9.01/s1"
             },

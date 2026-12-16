@@ -48,7 +48,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 5 kg cost 600, find 8 kg) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| RATIO-8.08/m1 | 375 | multiplied by 5/8 (treated it as indirect, flipped the fraction) | s1 | RATIO-8.09 | "More sugar costs more. Is 375 more than 600?" |
+| RATIO-8.08/m1 | 375 | multiplied by 5/8 (treated it as indirect, flipped the fraction) | s1 | RATIO-8.04 | "More sugar costs more. Is 375 more than 600?" |
 | RATIO-8.08/m2 | 120 | stopped after finding one kg | s3 | RATIO-8.08 | "120 is the cost of 1 kg. You want 8 kg." |
 | RATIO-8.08/m3 | 603 | added the difference in kg (8 − 5 = 3) to the cost | s3 | RATIO-8.04 | "3 more kg does not cost 3 more shillings. What does 1 kg cost?" |
 | RATIO-8.08/m4 | 4800 | multiplied the total cost by 8 | s2 | RATIO-8.08 | "5 kg cost 600, so 8 kg cannot cost 4,800. Find the cost of 1 kg first." |

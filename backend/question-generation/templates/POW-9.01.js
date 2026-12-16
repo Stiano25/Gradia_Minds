@@ -42,10 +42,10 @@ export default {
   displayStyle: 'decimal',
   steps: [`${N}/s1`, `${N}/s2`, `${N}/s3`],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'multiplied the base by the index (7 × 3)', step: `${N}/s1`, reveals: ['POW-9.03'], feedback: '7³ means three 7s multiplied together, not 7 times 3. Write 7 × 7 × 7.' },
+    [M(1)]: { id: M(1), did: 'multiplied the base by the index (7 × 3)', step: `${N}/s1`, reveals: ['POW-7.01'], feedback: '7³ means three 7s multiplied together, not 7 times 3. Write 7 × 7 × 7.' },
     [M(2)]: { id: M(2), did: 'stopped after the square', step: `${N}/s3`, reveals: ['POW-7.01'], feedback: '49 is 7². A cube needs one more 7. Multiply 49 by 7.' },
-    [M(3)]: { id: M(3), did: 'multiplied the square by itself (49 × 49)', step: `${N}/s3`, reveals: ['POW-9.03'], feedback: '7³ has three 7s. 49 × 49 uses four. Multiply 49 by just one more 7.' },
-    [M(4)]: { id: M(4), did: 'added the base and the index (7 + 3)', step: `${N}/s1`, reveals: ['POW-9.03'], feedback: 'The small 3 counts how many 7s to multiply. Write them out.' },
+    [M(3)]: { id: M(3), did: 'multiplied the square by itself (49 × 49)', step: `${N}/s3`, reveals: ['POW-7.01'], feedback: '7³ has three 7s. 49 × 49 uses four. Multiply 49 by just one more 7.' },
+    [M(4)]: { id: M(4), did: 'added the base and the index (7 + 3)', step: `${N}/s1`, reveals: ['POW-7.01'], feedback: 'The small 3 counts how many 7s to multiply. Write them out.' },
     [M(5)]: { id: M(5), did: 'added the number of boxes instead of multiplying', step: `${N}/s3`, reveals: ['ROOT-multiplication-as-repeated-addition'], feedback: 'Several boxes of the same size means the volume is repeated. Multiply, do not add.' },
     [M(6)]: { id: M(6), did: 'multiplied the edge by the number of boxes before cubing', step: `${N}/s1`, reveals: [N], feedback: 'The edge of each box stays the same. Cube the edge once, then multiply by the number of boxes.' },
     [M(7)]: { id: M(7), did: 'cubed the number in front as well, (2x)³', step: `${N}/s1`, reveals: [N], feedback: 'Only x is cubed. Work out x³ first, then multiply by the number in front.' },

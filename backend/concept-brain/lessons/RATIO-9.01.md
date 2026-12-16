@@ -54,7 +54,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 | RATIO-9.01/m3 | 9.6 | only changed for the hours and ignored the tractors | s1 | RATIO-9.01 | "6 tractors is one more than 5. Did that change the days?" |
 | RATIO-9.01/m4 | 11.52 | flipped the tractors as direct but the hours as indirect | s2 | RATIO-8.09 | "Ask the same question for tractors: more of them, more days or fewer?" |
 | RATIO-9.01/m5 | 12.5 | got the tractors right but treated the hours as direct | s2 | RATIO-8.09 | "Longer hours each day: does the field take more days or fewer?" |
-| RATIO-9.01/m6 | 2/3 | multiplied the two factors and forgot the starting 12 days | s4 | FRAC-7.04 | "2/3 of what? The factors scale the 12 days you started with." |
+| RATIO-9.01/m6 | 2/3 | multiplied the two factors and forgot the starting 12 days | s4 | RATIO-9.01 | "2/3 of what? The factors scale the 12 days you started with." |
 
 ## Wording variations
 "How many days will ... take?", "How long will ... need?", "Working at the same rate", "Find the number of men needed", "A job takes ... if ... work ... hours a day", "wanted vs unwanted": more workers (unwanted, shortens time) paired with more boxes (wanted, lengthens time).

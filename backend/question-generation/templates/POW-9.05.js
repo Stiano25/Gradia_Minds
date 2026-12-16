@@ -46,7 +46,7 @@ const node = {
   ],
   // Mistake map (node level). Every wrong answer below is produced by code from the numbers.
   mistakes: {
-    [M(1)]: { id: M(1), did: 'added the indices (used the multiply law)', step: S(2), reveals: ['POW-9.04'], feedback: "Dividing cancels p's. Should there be more p's than the p⁷ you started with?" },
+    [M(1)]: { id: M(1), did: 'added the indices (used the multiply law)', step: S(2), reveals: ['POW-9.03'], feedback: "Dividing cancels p's. Should there be more p's than the p⁷ you started with?" },
     [M(2)]: { id: M(2), did: 'divided the indices', step: S(2), reveals: ['POW-9.03'], feedback: "Cancel three p's from seven p's. How many are left?" },
     [M(3)]: { id: M(3), did: 'subtracted the other way round (3 − 7)', step: S(2), reveals: ['INT-9.01'], feedback: "There are more p's on top than on the bottom. Top index minus bottom index." },
     [M(4)]: { id: M(4), did: 'subtracted correctly but dropped the base', step: S(3), reveals: [N], feedback: 'The 4 counts how many p\'s are left. Write the p with the 4 above it.' },

@@ -87,7 +87,8 @@ export function validatePool(pool, mod, brain, goldText) {
     if (!m.reveals?.length) err('mistake-reveals', `${m.id} reveals nothing`);
     for (const r of m.reveals || []) {
       if (!ids.has(r)) err('reveal-id', `${m.id} reveals unknown node ${r}`);
-      else if (r !== pool.nodeId && !anc.has(r)) warn('reveal-not-prereq', `${m.id} reveals ${r}, which is neither this node nor one of its prerequisites`);
+      // A ROOT- stub (a Grade 1-6 root) is always an allowed reveal, as in concept-brain/lessons/validate.js and FORMAT.md.
+      else if (r !== pool.nodeId && !r.startsWith('ROOT-') && !anc.has(r)) warn('reveal-not-prereq', `${m.id} reveals ${r}, which is neither this node, a prerequisite, nor a ROOT stub`);
     }
     if (!m.feedback) err('mistake-feedback', `${m.id} has no feedback text`);
   }

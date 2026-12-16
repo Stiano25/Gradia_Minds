@@ -677,7 +677,7 @@
       "id": "RATIO-8.08/m1",
       "did": "turned the pair the wrong way round (divided by the wrong number, as if more of one meant less of the other)",
       "stepId": "RATIO-8.08/s1",
-      "prereqNodeId": "RATIO-8.09",
+      "prereqNodeId": "RATIO-8.04",
       "feedback": "Here both quantities grow together: more of one means more of the other, so the answer must be bigger than the known amount."
     },
     {
@@ -820,7 +820,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -873,7 +873,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -925,7 +925,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -993,7 +993,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -1061,7 +1061,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -1121,7 +1121,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -1173,7 +1173,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -1285,7 +1285,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -1345,7 +1345,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -1421,7 +1421,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -1465,7 +1465,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -1533,7 +1533,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -1713,7 +1713,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -1773,7 +1773,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -1833,7 +1833,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -1953,7 +1953,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -2021,7 +2021,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -2065,7 +2065,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -2201,7 +2201,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -2253,7 +2253,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -2425,7 +2425,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -2501,7 +2501,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -2553,7 +2553,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -2681,7 +2681,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -2733,7 +2733,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -2853,7 +2853,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -3033,7 +3033,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -3161,7 +3161,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -3274,7 +3274,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -3342,7 +3342,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -3402,7 +3402,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -3446,7 +3446,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -3506,7 +3506,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -3635,7 +3635,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -3695,7 +3695,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -3763,7 +3763,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -3807,7 +3807,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -3867,7 +3867,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -3927,7 +3927,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -3995,7 +3995,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -4107,7 +4107,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -4167,7 +4167,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -4227,7 +4227,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -4287,7 +4287,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -4357,7 +4357,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -4477,7 +4477,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -4537,7 +4537,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -4589,7 +4589,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -4762,7 +4762,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -4830,7 +4830,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -4899,7 +4899,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -5064,7 +5064,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -5124,7 +5124,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -5192,7 +5192,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -5252,7 +5252,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -5312,7 +5312,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -5372,7 +5372,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -5440,7 +5440,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -5613,7 +5613,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -5682,7 +5682,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -5734,7 +5734,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -5786,7 +5786,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -5847,7 +5847,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -5915,7 +5915,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -5983,7 +5983,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -6043,7 +6043,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -6147,7 +6147,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -6215,7 +6215,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -6336,7 +6336,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -6388,7 +6388,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -6448,7 +6448,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -6576,7 +6576,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -6825,7 +6825,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -6869,7 +6869,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -6937,7 +6937,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -7058,7 +7058,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -7187,7 +7187,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -7247,7 +7247,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -7300,7 +7300,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -7352,7 +7352,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -7428,7 +7428,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -7602,7 +7602,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -7715,7 +7715,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -7775,7 +7775,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -7843,7 +7843,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -7903,7 +7903,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -8030,7 +8030,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -8240,7 +8240,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -8300,7 +8300,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -8517,7 +8517,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -8634,7 +8634,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -8710,7 +8710,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -9247,7 +9247,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -9316,7 +9316,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -9719,7 +9719,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -9836,7 +9836,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -9912,7 +9912,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -10121,7 +10121,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -10254,7 +10254,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -10439,7 +10439,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -10515,7 +10515,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -10640,7 +10640,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -10717,7 +10717,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -10850,7 +10850,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -10935,7 +10935,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -11044,7 +11044,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -11208,7 +11208,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -11284,7 +11284,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -11469,7 +11469,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -11678,7 +11678,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -11795,7 +11795,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -11871,7 +11871,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {
@@ -11958,7 +11958,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           }
         ]
@@ -12140,7 +12140,7 @@
             "mistakeId": "RATIO-8.08/m1",
             "failingStep": "RATIO-8.08/s1",
             "reveals": [
-              "RATIO-8.09"
+              "RATIO-8.04"
             ]
           },
           {

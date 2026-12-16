@@ -118,7 +118,7 @@ export default {
       id: M(1),
       did: 'turned the pair the wrong way round (divided by the wrong number, as if more of one meant less of the other)',
       step: S(1),
-      reveals: ['RATIO-8.09'],
+      reveals: ['RATIO-8.04'],
       feedback: 'Here both quantities grow together: more of one means more of the other, so the answer must be bigger than the known amount.',
     },
     [M(2)]: {
