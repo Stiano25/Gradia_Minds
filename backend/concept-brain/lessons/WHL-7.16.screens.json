@@ -1,0 +1,122 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] the two amounts.",
+      "big": [[{"t":"72","role":"amt","id":"a1"},{"t":" red, "},{"t":"108","role":"amt","id":"a2"},{"t":" blue"}]],
+      "tap": {"role":"amt","done":"Equal bracelets, none left: this is a GCD story.","notes":["equal groups: GCD"],"say":"Equal groups and no leftovers means GCD.","wrong":"Tap 72 and 108."}
+    },
+    {
+      "instruction": "Identical bracelets, as many as possible. GCD or LCM?",
+      "check": {"choices": [
+        {"t":"GCD","ok":true,"why":"Yes. Split into equal groups, biggest number."},
+        {"t":"LCM","why":"216 bracelets needs 216 red beads. He has 72."},
+        {"t":"Product","why":"72 × 108 is far more bracelets than beads."}
+      ]}
+    },
+    {
+      "instruction": "72 red and 108 blue beads. [[Press]] the buttons.",
+      "big": [[{"t":"72 red, 108 blue"}]],
+      "reveal": [
+        {"button":"Prime factors","rows":[[{"t":"72 = 2³ × 3², 108 = 2² × 3³"}]]},
+        {"button":"Shared, lowest powers","rows":[[{"t":"2² and 3²"}]]},
+        {"button":"GCD","rows":[[{"t":"4 × 9 = 36"}]]},
+        {"button":"Answer","rows":[[{"t":"36 bracelets: 2 red, 3 blue each"}]]}
+      ]
+    },
+    {
+      "instruction": "What does \"together again\" in a story mean?",
+      "check": {"choices": [
+        {"t":"LCM","ok":true,"why":"Yes. Both gaps must fit a common multiple."},
+        {"t":"GCD","why":"GCD is for splitting into equal groups."},
+        {"t":"The bigger of the two numbers","why":"Both gaps must fit, so take the LCM."}
+      ]},
+      "rule": {"text":"Equal groups, cut, largest: GCD.\nTogether again, next time: LCM.\nWork it out with prime factors.","say":"Splitting means GCD. Together again means LCM."}
+    },
+    {
+      "instruction": "40 boys, 56 girls: biggest team size?",
+      "check": {"choices": [
+        {"t":"8","ok":true,"why":"Yes. 40 = 2³ × 5 and 56 = 2³ × 7."},
+        {"t":"280","why":"280 is bigger than 40: that is the LCM."},
+        {"t":"4","why":"4 is shared, but 8 also divides both."}
+      ]}
+    },
+    {
+      "instruction": "Bells every 9 and 12 minutes, both at noon. Next?",
+      "check": {"choices": [
+        {"t":"36 minutes later","ok":true,"why":"Yes. LCM of 9 and 12 is 36."},
+        {"t":"3 minutes later","why":"3 is a shared factor, not a ringing time."},
+        {"t":"21 minutes later","why":"21 is 9 + 12. Find the LCM: 36."}
+      ]}
+    },
+    {
+      "instruction": "Matatu every 15 and 20 min, 6:00 am. [[Press]].",
+      "big": [[{"t":"15 min and 20 min"}]],
+      "reveal": [
+        {"button":"Type of story","rows":[[{"t":"next together: LCM"}]]},
+        {"button":"Prime factors","rows":[[{"t":"15 = 3 × 5, 20 = 2² × 5"}]]},
+        {"button":"Highest powers","rows":[[{"t":"2² × 3 × 5 = 60"}]]},
+        {"button":"Answer","rows":[[{"t":"60 min after 6:00 am: 7:00 am"}]]}
+      ]
+    },
+    {
+      "instruction": "Every 15 and 20 minutes from 6:00 am. Next together?",
+      "check": {"choices": [
+        {"t":"7:00 am","ok":true,"why":"Yes. 60 minutes after 6:00 am."},
+        {"t":"6:35 am","why":"35 is 15 + 20. Find the LCM: 60 minutes."},
+        {"t":"6:06 am","why":"60 minutes later is 7:00 am."}
+      ]}
+    },
+    {
+      "instruction": "72 red, 108 blue beads: how many bracelets?",
+      "check": {"choices": [
+        {"t":"36","ok":true,"why":"Yes. GCD of 72 and 108 is 36."},
+        {"t":"216","why":"216 bracelets needs 216 red beads. GCD is 36."},
+        {"t":"2","why":"2 is the beads in each bracelet, not the count."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama wrote 216 bracelets. What did she do?","choices": [
+        {"t":"used the LCM","ok":true,"why":"Yes. She found the LCM, not the GCD."},
+        {"t":"added the beads","why":"That gives 180, not 216."},
+        {"t":"multiplied the beads","why":"That gives 7776, not 216."}
+      ]},
+      "mistake": {"wrong":"72 red and 108 blue: 216 bracelets","note":"216 bracelets needs 216 red beads. He has 72."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben wrote 12 bracelets. What went wrong?","choices": [
+        {"t":"lost a shared 3","ok":true,"why":"Yes. He kept 2² × 3 only."},
+        {"t":"used the LCM","why":"That gives 216, not 12."},
+        {"t":"gave beads per bracelet","why":"That gives 2, not 12."}
+      ]},
+      "mistake": {"wrong":"72 red and 108 blue: 12 bracelets","note":"Both divide by 3 twice: GCD = 2² × 3² = 36."}
+    },
+    {
+      "instruction": "Careful. Mary 40 s a lap, Ali 50 s. How many laps?",
+      "check": {"choices": [
+        {"t":"5 laps: 200 seconds","ok":true,"why":"Yes. 200 ÷ 40 = 5 laps."},
+        {"t":"9 laps","why":"40 + 50 = 90 seconds is not a meeting time."},
+        {"t":"200 laps","why":"200 is seconds. 200 ÷ 40 = 5 laps."}
+      ],"say":"Read what is asked: laps, not seconds."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"Equal groups: use the GCD. 72, 108: 36","id":"res"}],
+        [{"t":"Next together: use the LCM","id":"res2"}]
+      ],
+      "recap": [
+        {"text":"splitting into equal groups: GCD","targets":["res"],"side":"above","tilt":-3},
+        {"text":"together again, next time: LCM","targets":["res","res2"],"tone":"green","side":"below","tilt":2},
+        {"text":"answer in words with the unit","targets":["res"],"tone":"green","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "72 red and 108 blue beads, identical bracelets. Type the count.",
+  "weDoInstructions": [
+    "40 boys and 56 girls: biggest team size. Type the number.",
+    "Bells every 9 and 12 minutes: minutes until next together?",
+    "Mary 40 s a lap, Ali 50 s: after how many laps of Mary?"
+  ]
+}

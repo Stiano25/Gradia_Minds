@@ -1,0 +1,124 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] the last digit of 462.",
+      "big": [[{"t":"46"},{"t":"2","role":"last","id":"a-l"}]],
+      "tap": {"role":"last","done":"2 is even: the test for 2 passes.","notes":["even: passes 2"],"say":"Divisible by 6 needs 2 and 3 to both pass.","wrong":"Tap the last digit, the 2."}
+    },
+    {
+      "instruction": "Divisible by 6 needs which two tests?",
+      "check": {"choices": [
+        {"t":"2 and 3","ok":true,"why":"Yes. Even, and the digit sum in the 3 table."},
+        {"t":"2 and 5","why":"Ending in 0 or 5 is the test for 5, not 6."},
+        {"t":"3 and 9","why":"3 is part of it. The other part is 2 (even)."}
+      ]}
+    },
+    {
+      "instruction": "Test 462 for 6. [[Press]] the buttons.",
+      "big": [[{"t":"462"}]],
+      "reveal": [
+        {"button":"Test 2","rows":[[{"t":"ends in 2: even, so passes"}]]},
+        {"button":"Test 3","rows":[[{"t":"4 + 6 + 2 = 12"}]]},
+        {"button":"Is 12 in the 3 table?","rows":[[{"t":"yes: 12 = 3 × 4"}]]},
+        {"button":"Answer","rows":[[{"t":"both pass: 462 ÷ 6 = 77"}]]}
+      ]
+    },
+    {
+      "instruction": "Why does 735 fail the test for 6?",
+      "check": {"choices": [
+        {"t":"odd: fails the 2 test","ok":true,"why":"Yes. 735 ends in 5, so it fails 2."},
+        {"t":"digit sum 15 is not in the 3 table","why":"15 = 3 × 5, so it passes 3."},
+        {"t":"neither test passes","why":"Digit sum 15 passes 3. Ending in 5 fails 2."}
+      ]},
+      "rule": {"text":"Pass the test for 2: last digit even.\nPass the test for 3: digit sum in 3 table.\nBoth pass: divisible by 6.","say":"Divisible by 6 means even and the digit sum passes 3."}
+    },
+    {
+      "instruction": "Is 618 divisible by 6?",
+      "big": [[{"t":"618"}]],
+      "check": {"choices": [
+        {"t":"yes: even and sum 15","ok":true,"why":"Yes. 618 ÷ 6 = 103."},
+        {"t":"no: 618 is odd","why":"618 ends in 8, so it is even."},
+        {"t":"yes: it ends in 8","why":"Ending in 8 only passes 2. Sum 15 passes 3."}
+      ]}
+    },
+    {
+      "instruction": "Is 735 divisible by 6?",
+      "big": [[{"t":"735"}]],
+      "check": {"choices": [
+        {"t":"no: ends in 5, so odd","ok":true,"why":"Yes. 735 fails the test for 2."},
+        {"t":"yes: digit sum 15","why":"15 passes 3, but 735 ends in 5: fails 2."},
+        {"t":"no: digit sum 15 fails 3","why":"15 = 3 × 5 passes 3. It fails 2."}
+      ]}
+    },
+    {
+      "instruction": "Sort 534, 2718 and 3915. [[Press]] the buttons.",
+      "big": [[{"t":"534, 2718, 3915"}]],
+      "reveal": [
+        {"button":"534","rows":[[{"t":"even, sum 12: yes"}]]},
+        {"button":"2718","rows":[[{"t":"even, sum 18: yes"}]]},
+        {"button":"3915","rows":[[{"t":"sum 18 but odd: no"}]]},
+        {"button":"Answer","rows":[[{"t":"534 and 2718"}]]}
+      ]
+    },
+    {
+      "instruction": "Which of 534, 2718 and 3915 divide by 6?",
+      "check": {"choices": [
+        {"t":"534 and 2718","ok":true,"why":"Yes. 3915 fails the 2 test."},
+        {"t":"all three","why":"3915 ends in 5: odd, so it fails 2."},
+        {"t":"2718 only","why":"534 is even and 5 + 3 + 4 = 12."}
+      ]}
+    },
+    {
+      "instruction": "Find the digit d so that 74d is divisible by 6.",
+      "check": {"choices": [
+        {"t":"4","ok":true,"why":"Yes. 744 is even and 7 + 4 + 4 = 15."},
+        {"t":"7","why":"747 is odd: it fails the test for 2."},
+        {"t":"8","why":"748 is even, but 7 + 4 + 8 = 19 is not in the 3 table."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama said d = 7, since 7 + 4 + 7 = 18. What did she do?","choices": [
+        {"t":"skipped the even check","ok":true,"why":"Yes. 747 is odd, so it fails 2."},
+        {"t":"added the digits wrongly","why":"18 is right. 747 is odd."},
+        {"t":"picked the biggest even digit","why":"That gives 8, not 7."}
+      ]},
+      "mistake": {"wrong":"74d divisible by 6: d = 7","note":"747 ends in 7: odd. Both tests must pass."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben thinks the last digit must be 6. What does he answer?","choices": [
+        {"t":"6","ok":true,"why":"Yes. But 746 fails the 3 test."},
+        {"t":"4","why":"4 is the right answer, but Ben's rule gives 6."},
+        {"t":"8","why":"748 fails the 3 test. Ben's rule is wrong anyway."}
+      ]},
+      "mistake": {"wrong":"74d divisible by 6: d = 6, the last digit","note":"The 6 table ends 0, 2, 4, 6, 8. Test 2 and 3 instead."}
+    },
+    {
+      "instruction": "Careful. Can an odd number divide by 6?",
+      "check": {"choices": [
+        {"t":"No: 6 is even, so it must be even","ok":true,"why":"Yes. Odd numbers always fail the 2 test."},
+        {"t":"Yes: if the digit sum is in the 3 table","why":"Passing 3 is not enough. It must be even too."},
+        {"t":"Yes: like 33","why":"33 = 3 × 11, not 6. Odd fails the 2 test."}
+      ],"say":"Always test even and digit sum together."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"462: even and sum 12: divisible by 6","id":"res"}],
+        [{"t":"744: even and sum 15: d = 4","id":"res2"}]
+      ],
+      "recap": [
+        {"text":"test 2: the last digit is even","targets":["res"],"side":"above","tilt":-3},
+        {"text":"test 3: the digit sum in the 3 table","targets":["res","res2"],"tone":"green","side":"below","tilt":2},
+        {"text":"both must pass: then it divides by 6","targets":["res2"],"tone":"green","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "74d is divisible by 6. Find the digit d.",
+  "weDoInstructions": [
+    "Is 618 divisible by 6? Type yes or no.",
+    "Is 735 divisible by 6? Type yes or no.",
+    "82d is divisible by 6. Find the smallest digit d."
+  ]
+}

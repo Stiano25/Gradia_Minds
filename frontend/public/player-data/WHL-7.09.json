@@ -57,6 +57,403 @@
       "note": "Tests for 3 and 9 look at ALL the digits, not just the last one. 2 + 3 + 5 + 8 = 18, and 18 is in the 3 table."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] every digit of 2358.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "digit",
+            "id": "d1"
+          },
+          {
+            "t": "3",
+            "role": "digit",
+            "id": "d2"
+          },
+          {
+            "t": "5",
+            "role": "digit",
+            "id": "d3"
+          },
+          {
+            "t": "8",
+            "role": "digit",
+            "id": "d4"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "digit",
+        "done": "Add every digit: 2 + 3 + 5 + 8 = 18.",
+        "notes": [
+          "add all the digits"
+        ],
+        "say": "For 3 and 9, add every digit.",
+        "wrong": "Tap all four digits."
+      }
+    },
+    {
+      "instruction": "2358: what do the tests for 3 and 9 use?",
+      "check": {
+        "choices": [
+          {
+            "t": "the sum of all digits",
+            "ok": true,
+            "why": "Yes. Add every digit to get the digit sum."
+          },
+          {
+            "t": "the last digit only",
+            "why": "That works for 2, 5 and 10, not 3 or 9."
+          },
+          {
+            "t": "the last two digits",
+            "why": "That is the test for 4. 3 and 9 use all digits."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Test 2358 for 3 and 9. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "2358"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Add the digits",
+          "rows": [
+            [
+              {
+                "t": "2 + 3 + 5 + 8 = 18"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Test 3",
+          "rows": [
+            [
+              {
+                "t": "18 = 3 × 6: divisible by 3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Test 9",
+          "rows": [
+            [
+              {
+                "t": "18 = 9 × 2: divisible by 9"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Check",
+          "rows": [
+            [
+              {
+                "t": "2358 ÷ 9 = 262"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "4155 has digit sum 15. Is it divisible by 9?",
+      "check": {
+        "choices": [
+          {
+            "t": "no: 15 is not in the 9 table",
+            "ok": true,
+            "why": "Yes. 15 is only in the 3 table."
+          },
+          {
+            "t": "yes: 15 is in the 3 table",
+            "why": "Passing 3 does not give 9."
+          },
+          {
+            "t": "yes: it ends in 5",
+            "why": "The 9 test uses the digit sum, not the last digit."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Add all the digits.\n3: sum in the 3 table.\n9: sum in the 9 table (9, 18, 27...).",
+        "say": "Add every digit, then check the 3 or 9 table."
+      }
+    },
+    {
+      "instruction": "Is 612 divisible by 3?",
+      "big": [
+        [
+          {
+            "t": "612"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "yes: digit sum 9",
+            "ok": true,
+            "why": "Yes. 9 = 3 × 3, so 3 divides 612."
+          },
+          {
+            "t": "no: 2 is not in the 3 table",
+            "why": "Add all the digits: 6 + 1 + 2 = 9."
+          },
+          {
+            "t": "yes: it is even",
+            "why": "Even is the test for 2. The digit sum 9 does the job."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Is 3726 divisible by 9?",
+      "big": [
+        [
+          {
+            "t": "3726"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "yes: 18 is 9 × 2",
+            "ok": true,
+            "why": "Yes. 3 + 7 + 2 + 6 = 18, in the 9 table."
+          },
+          {
+            "t": "no: 6 is not a multiple of 9",
+            "why": "The 9 test uses the digit sum: 18."
+          },
+          {
+            "t": "no: only numbers ending in 9 divide by 9",
+            "why": "18 is in the 9 table, so 3726 divides by 9."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Sort 5211, 4155 and 7405. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "5211, 4155, 7405"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "5211",
+          "rows": [
+            [
+              {
+                "t": "sum 9: divisible by 9"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "4155",
+          "rows": [
+            [
+              {
+                "t": "sum 15: by 3 only"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "7405",
+          "rows": [
+            [
+              {
+                "t": "sum 16: neither"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Check",
+          "rows": [
+            [
+              {
+                "t": "4155 ÷ 3 = 1385"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "4155: divisible by 3, by 9, or neither?",
+      "check": {
+        "choices": [
+          {
+            "t": "by 3 only",
+            "ok": true,
+            "why": "Yes. Sum 15 is in the 3 table, not the 9 table."
+          },
+          {
+            "t": "by 9",
+            "why": "Sum 15 is not 9, 18 or 27."
+          },
+          {
+            "t": "neither",
+            "why": "15 = 3 × 5, so 3 divides 4155."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "The number 4 7 ■ is divisible by 9. Find ■.",
+      "check": {
+        "choices": [
+          {
+            "t": "7",
+            "ok": true,
+            "why": "Yes. 4 + 7 + 7 = 18, in the 9 table."
+          },
+          {
+            "t": "1",
+            "why": "4 + 7 + 1 = 12: in the 3 table only."
+          },
+          {
+            "t": "18",
+            "why": "18 is the target sum, not a single digit."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama said ■ = 1. What did she use?",
+        "choices": [
+          {
+            "t": "the 3 test for a 9 question",
+            "ok": true,
+            "why": "Yes. Digit sum 12 is in the 3 table."
+          },
+          {
+            "t": "the digit 9 itself",
+            "why": "That gives 9, not 1."
+          },
+          {
+            "t": "took 9 from 11",
+            "why": "That gives 2. Ama's 1 comes from sum 12."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "4 7 ■ divisible by 9: ■ = 1",
+        "note": "12 is in the 3 table only. For 9 you need 18: 18 − 11 = 7."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben said ■ = 18. What did he do?",
+        "choices": [
+          {
+            "t": "typed the sum target, not the digit",
+            "ok": true,
+            "why": "Yes. 18 is the digit sum needed."
+          },
+          {
+            "t": "used the 3 test",
+            "why": "That gives 1, not 18."
+          },
+          {
+            "t": "took 9 from 11",
+            "why": "That gives 2, not 18."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "4 7 ■ divisible by 9: ■ = 18",
+        "note": "18 is the target for all digits. 18 − 11 = 7."
+      }
+    },
+    {
+      "instruction": "Careful. Can a number divide by 9 but not by 3?",
+      "check": {
+        "choices": [
+          {
+            "t": "No: 9 is a multiple of 3",
+            "ok": true,
+            "why": "Yes. Passing 9 always passes 3."
+          },
+          {
+            "t": "Yes: some pass 9 only",
+            "why": "18 is in both tables, so passing 9 passes 3."
+          },
+          {
+            "t": "Yes: 9 is odd",
+            "why": "Divisibility here is not about odd or even."
+          }
+        ],
+        "say": "Passing 9 always passes 3, never the reverse."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "2358: digit sum 18, by 3 and 9",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "4 7 7: sum 18, divisible by 9",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "add all the digits for 3 and 9",
+          "targets": [
+            "res"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "3: sum in the 3 table. 9: sum in 9 table",
+          "targets": [
+            "res"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "missing digit: work out the sum you need",
+          "targets": [
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "The number 4 7 ■ is divisible by 9. Find the smallest digit that ■ can be.",
     "answer": "7",
@@ -88,7 +485,8 @@
         "mistakeId": "WHL-7.09/m4",
         "failingStep": "WHL-7.09/s4"
       }
-    ]
+    ],
+    "instruction": "4 7 ■ is divisible by 9. Find the smallest digit ■."
   },
   "weDo": [
     {
@@ -98,7 +496,8 @@
       "accepted": [
         "esy",
         "yes"
-      ]
+      ],
+      "instruction": "Is 612 divisible by 3? Type yes or no."
     },
     {
       "prompt": "Is 3 726 divisible by 9?",
@@ -107,7 +506,8 @@
       "accepted": [
         "esy",
         "yes"
-      ]
+      ],
+      "instruction": "Is 3726 divisible by 9? Type yes or no."
     },
     {
       "prompt": "The number 6 ■ 4 is divisible by 3. Find the smallest digit ■.",
@@ -118,7 +518,8 @@
         "2.0",
         "+2",
         "2.00"
-      ]
+      ],
+      "instruction": "6 ■ 4 is divisible by 3. Find the smallest digit ■."
     }
   ],
   "mistakes": [

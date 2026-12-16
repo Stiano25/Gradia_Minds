@@ -61,6 +61,396 @@
       "note": "Adding every digit is the test for 3 and 9. For 11 the digits take turns: add one, take away the next. 2,717 ÷ 11 = 247."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] the digits marked plus.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "plus",
+            "id": "p1"
+          },
+          {
+            "t": "7",
+            "role": "minus",
+            "id": "m1"
+          },
+          {
+            "t": "1",
+            "role": "plus",
+            "id": "p2"
+          },
+          {
+            "t": "7",
+            "role": "minus",
+            "id": "m2"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "plus",
+        "done": "Plus digits: 2 and 1. Minus digits: 7 and 7.",
+        "notes": [
+          "plus, minus, plus, minus"
+        ],
+        "say": "The digits take turns: plus, minus, plus, minus.",
+        "wrong": "Tap the 1st and 3rd digits, 2 and 1."
+      }
+    },
+    {
+      "instruction": "2717: which digits are minus in the 11 test?",
+      "check": {
+        "choices": [
+          {
+            "t": "the 2nd and 4th",
+            "ok": true,
+            "why": "Yes. Plus, minus, plus, minus from the left."
+          },
+          {
+            "t": "the 1st and 3rd",
+            "why": "Those are plus. It starts with plus on the left."
+          },
+          {
+            "t": "all of them",
+            "why": "Adding every digit is the test for 3 and 9."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Test 2717 for 11. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "2717"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Add the plus digits",
+          "rows": [
+            [
+              {
+                "t": "2 + 1 = 3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Add the minus digits",
+          "rows": [
+            [
+              {
+                "t": "7 + 7 = 14"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Subtract",
+          "rows": [
+            [
+              {
+                "t": "3 − 14 = −11: a multiple of 11, so yes"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Why is digit sum 17 no use for the 11 test?",
+      "check": {
+        "choices": [
+          {
+            "t": "17 is the test for 3 and 9",
+            "ok": true,
+            "why": "Yes. For 11 the digits take turns."
+          },
+          {
+            "t": "17 is not in the 11 table",
+            "why": "True, but the 11 test is not a digit sum."
+          },
+          {
+            "t": "11 is odd",
+            "why": "For 11 the digits take turns: plus, minus, plus, minus."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Mark plus, minus, plus, minus.\nAdd the plus digits. Add the minus digits.\nSubtract: 0 or a multiple of 11 passes.",
+        "say": "Add the pluses, add the minuses, then subtract."
+      }
+    },
+    {
+      "instruction": "Is 1452 divisible by 11?",
+      "big": [
+        [
+          {
+            "t": "1452"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "yes: 6 − 6 = 0",
+            "ok": true,
+            "why": "Yes. Plus 1 + 5 = 6, minus 4 + 2 = 6."
+          },
+          {
+            "t": "no: 1 + 4 + 5 + 2 = 12",
+            "why": "That is the digit sum test. Take turns instead."
+          },
+          {
+            "t": "no: 12 is not in the 11 table",
+            "why": "That is the digit sum. For 11: 6 − 6 = 0."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Is 3425 divisible by 11?",
+      "big": [
+        [
+          {
+            "t": "3425"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "no: 5 − 9 = −4",
+            "ok": true,
+            "why": "Yes. Plus 3 + 2 = 5, minus 4 + 5 = 9."
+          },
+          {
+            "t": "yes: 3 + 4 + 2 + 5 = 14",
+            "why": "Digit sum is not the test for 11."
+          },
+          {
+            "t": "no: 3 + 2 = 5",
+            "why": "5 is one total. Subtract 9 from it: −4."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "80729 and 52614: which divide by 11? [[Press]].",
+      "big": [
+        [
+          {
+            "t": "80729"
+          },
+          {
+            "t": "  and  "
+          },
+          {
+            "t": "52614"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "80729 totals",
+          "rows": [
+            [
+              {
+                "t": "plus 8 + 7 + 9 = 24, minus 0 + 2 = 2"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "80729 verdict",
+          "rows": [
+            [
+              {
+                "t": "24 − 2 = 22: yes"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "52614 totals",
+          "rows": [
+            [
+              {
+                "t": "plus 5 + 6 + 4 = 15, minus 2 + 1 = 3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "52614 verdict",
+          "rows": [
+            [
+              {
+                "t": "15 − 3 = 12: no"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "52614: 15 − 3 = 12. Is it divisible by 11?",
+      "check": {
+        "choices": [
+          {
+            "t": "no: 12 is not 0 or 22",
+            "ok": true,
+            "why": "Yes. Only 0 or multiples of 11 pass."
+          },
+          {
+            "t": "yes: 12 is even",
+            "why": "These tests are not about even or odd."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Find d so that 7d25 is divisible by 11.",
+      "check": {
+        "choices": [
+          {
+            "t": "4",
+            "ok": true,
+            "why": "Yes. Plus 7 + 2 = 9, minus 4 + 5 = 9: 0."
+          },
+          {
+            "t": "8",
+            "why": "7825: plus 9, minus 13: difference −4."
+          },
+          {
+            "t": "9",
+            "why": "7925: plus 9, minus 14: difference −5."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama said d = 8, since 7 + 8 + 2 + 5 = 22. What did she do?",
+        "choices": [
+          {
+            "t": "added all the digits",
+            "ok": true,
+            "why": "Yes. That is the 3 and 9 test."
+          },
+          {
+            "t": "paired the digits wrongly",
+            "why": "That gives 0, not 8."
+          },
+          {
+            "t": "used the 3 test",
+            "why": "That gives 1, not 8."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "7d25 divisible by 11: d = 8",
+        "note": "The digits take turns: 7 − d + 2 − 5 = 0, so d = 4."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben said d = 9, since 7 + 2 = 9. What did he do?",
+        "choices": [
+          {
+            "t": "stopped after the plus digits",
+            "ok": true,
+            "why": "Yes. 9 is only one total."
+          },
+          {
+            "t": "added all the digits",
+            "why": "That gives 8, not 9."
+          },
+          {
+            "t": "used the 3 test",
+            "why": "That gives 1, not 9."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "7d25 divisible by 11: d = 9",
+        "note": "Subtract the minus digits, d + 5, from 9: d = 4."
+      }
+    },
+    {
+      "instruction": "Careful. Can the alternating sum be negative?",
+      "check": {
+        "choices": [
+          {
+            "t": "Yes: −11 still passes",
+            "ok": true,
+            "why": "Yes. −11 is a multiple of 11."
+          },
+          {
+            "t": "No: sums are always positive",
+            "why": "3 − 14 = −11, and −11 passes the test."
+          },
+          {
+            "t": "No: only 0 passes",
+            "why": "11, 22 and −11 pass too."
+          }
+        ],
+        "say": "0, 11, 22 and −11 all pass."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "2717: 3 − 14 = −11: divisible by 11",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "7 4 2 5: 9 − 9 = 0: yes",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "plus, minus, plus, minus from the left",
+          "targets": [
+            "res"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "add the pluses, add the minuses, subtract",
+          "targets": [
+            "res",
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "0 or a multiple of 11 passes",
+          "targets": [
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Find the digit d so that the number 7d25 is divisible by 11.",
     "answer": "4",
@@ -92,7 +482,8 @@
         "mistakeId": "WHL-7.12/m4",
         "failingStep": "WHL-7.12/s3"
       }
-    ]
+    ],
+    "instruction": "7d25 is divisible by 11. Find the digit d."
   },
   "weDo": [
     {
@@ -102,7 +493,8 @@
       "accepted": [
         "esy",
         "yes"
-      ]
+      ],
+      "instruction": "Is 1452 divisible by 11? Type yes or no."
     },
     {
       "prompt": "Is 3,425 divisible by 11?",
@@ -110,7 +502,8 @@
       "answer": "no",
       "accepted": [
         "no"
-      ]
+      ],
+      "instruction": "Is 3425 divisible by 11? Type yes or no."
     },
     {
       "prompt": "Is 6,193 divisible by 11?",
@@ -119,7 +512,8 @@
       "accepted": [
         "esy",
         "yes"
-      ]
+      ],
+      "instruction": "Is 6193 divisible by 11? Type yes or no."
     }
   ],
   "mistakes": [

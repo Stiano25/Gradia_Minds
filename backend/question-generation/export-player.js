@@ -608,9 +608,7 @@ export function validateBundle(b, warnings = []) {
 // A lesson with a template and a pool must have <NODE>.screens.json; the export fails if it has none and its id
 // is not on this list. The list only shrinks: delete the id in the same commit that adds its screens file.
 // test/playerScreens.test.js holds the list to the lessons on disk.
-export const LEGACY_TEXT_ONLY = [
-  'WHL-7.07', 'WHL-7.08', 'WHL-7.09', 'WHL-7.10', 'WHL-7.11', 'WHL-7.12', 'WHL-7.13', 'WHL-7.14', 'WHL-7.16',
-];
+export const LEGACY_TEXT_ONLY = [];
 
 function findLesson(nodeId) {
   for (const d of ['gold-lessons', 'lessons']) {

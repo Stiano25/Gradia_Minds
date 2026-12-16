@@ -1,0 +1,126 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] the smallest prime that divides 132.",
+      "big": [[{"t":"1"},{"t":"3","role":"digit","id":"d3"},{"t":"2","role":"prime","id":"d2"}]],
+      "tap": {"role":"prime","done":"132 is even, so start by dividing by 2.","notes":["start with 2"],"say":"Start with the smallest prime that divides the number.","wrong":"Tap the 2: 132 is even."}
+    },
+    {
+      "instruction": "Which prime do you try first on 132?",
+      "check": {"choices": [
+        {"t":"2","ok":true,"why":"Yes. 132 is even and 2 is the smallest prime."},
+        {"t":"3","why":"132 is even, so 2 goes first."},
+        {"t":"11","why":"Start from the smallest prime: 2."}
+      ]}
+    },
+    {
+      "instruction": "Write 132 as a product of primes. [[Press]] the buttons.",
+      "big": [[{"t":"132"}]],
+      "reveal": [
+        {"button":"Divide by 2","rows":[[{"t":"132 ÷ 2 = 66"}]]},
+        {"button":"66 is even: divide by 2 again","rows":[[{"t":"66 ÷ 2 = 33"}]]},
+        {"button":"33: divide by 3","rows":[[{"t":"33 ÷ 3 = 11"}]]},
+        {"button":"Answer","rows":[[{"t":"132 = 2^2 × 3 × 11"}]]}
+      ]
+    },
+    {
+      "instruction": "Why is 132 = 2 × 66 not the answer?",
+      "check": {"choices": [
+        {"t":"66 is not prime","ok":true,"why":"Yes. 66 is even: 66 = 2 × 33."},
+        {"t":"2 × 66 is not 132","why":"It is 132, but 66 still splits."},
+        {"t":"66 is prime","why":"66 is even, so it is composite."}
+      ]},
+      "rule": {"text":"Divide by the smallest prime.\nRepeat on the answer until you reach 1.\nEvery factor must be prime.","say":"Keep dividing until every factor is prime."}
+    },
+    {
+      "instruction": "Write 60 as a product of primes.",
+      "big": [[{"t":"60"}]],
+      "check": {"choices": [
+        {"t":"2^2 × 3 × 5","ok":true,"why":"Yes. 60 = 2 × 2 × 3 × 5."},
+        {"t":"2 × 3 × 10","why":"10 is not prime: 10 = 2 × 5."},
+        {"t":"6 × 10","why":"Both are composite. Split them further."}
+      ]}
+    },
+    {
+      "instruction": "Write 98 as a product of primes.",
+      "big": [[{"t":"98"}]],
+      "check": {"choices": [
+        {"t":"2 × 7^2","ok":true,"why":"Yes. 98 = 2 × 7 × 7."},
+        {"t":"2 × 49","why":"49 = 7 × 7, so keep going."},
+        {"t":"7 × 14","why":"14 = 2 × 7 is not prime."}
+      ]}
+    },
+    {
+      "instruction": "Write 3150 in index form. [[Press]] the buttons.",
+      "big": [[{"t":"3150"}]],
+      "reveal": [
+        {"button":"Divide by 2","rows":[[{"t":"3150 ÷ 2 = 1575"}]]},
+        {"button":"Digit sum 18: divide by 3 twice","rows":[[{"t":"1575 ÷ 3 = 525, then 175"}]]},
+        {"button":"Ends in 5: divide by 5 twice","rows":[[{"t":"175 ÷ 5 = 35, then 7"}]]},
+        {"button":"Answer","rows":[[{"t":"3150 = 2 × 3^2 × 5^2 × 7"}]]}
+      ]
+    },
+    {
+      "instruction": "Write 330 as a product of primes.",
+      "big": [[{"t":"330"}]],
+      "check": {"choices": [
+        {"t":"2 × 3 × 5 × 11","ok":true,"why":"Yes. Every prime appears once."},
+        {"t":"2 × 3 × 55","why":"55 = 5 × 11 is not prime."},
+        {"t":"33 × 10","why":"Both are composite. Split them."}
+      ]}
+    },
+    {
+      "instruction": "Write 132 in index form.",
+      "big": [[{"t":"132"}]],
+      "check": {"choices": [
+        {"t":"2^2 × 3 × 11","ok":true,"why":"Yes. 4 × 3 × 11 = 132."},
+        {"t":"4 × 3 × 11","why":"4 is not prime: 4 = 2 × 2."},
+        {"t":"2^2 × 3","why":"Multiply back: 12, not 132. The 11 is missing."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama wrote 132 = 4 × 3 × 11. What went wrong?","choices": [
+        {"t":"left the composite 4","ok":true,"why":"Yes. 4 = 2 × 2 must be split."},
+        {"t":"stopped after one split","why":"That gives 2 × 66, not 4 × 3 × 11."},
+        {"t":"dropped the 11","why":"That gives 2^2 × 3, not 4 × 3 × 11."}
+      ]},
+      "mistake": {"wrong":"132 = 4 × 3 × 11","note":"4 = 2 × 2. Every factor must be a prime."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben wrote 132 = 3 × 44. What did he do?","choices": [
+        {"t":"started at 3 and stopped","ok":true,"why":"Yes. 44 = 4 × 11 still splits."},
+        {"t":"added the primes","why":"That gives 2 + 2 + 3 + 11 = 18."},
+        {"t":"left 4 unsplit","why":"That gives 4 × 3 × 11, not 3 × 44."}
+      ]},
+      "mistake": {"wrong":"132 = 3 × 44","note":"132 is even: start with 2, the smallest prime."}
+    },
+    {
+      "instruction": "Careful. Can 2 + 2 + 3 + 11 be the answer?",
+      "check": {"choices": [
+        {"t":"No: factors are multiplied","ok":true,"why":"Yes. The product must be 132, not a sum."},
+        {"t":"Yes: it totals 18","why":"18 is not 132. Factors are multiplied."},
+        {"t":"Yes: index form adds them","why":"Index form is repeated times: 2^2 = 2 × 2."}
+      ],"say":"Multiply the primes back to check you get 132."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"132 = 2 × 2 × 3 × 11 = 2^2 × 3 × 11","id":"res"}],
+        [{"t":"3150 = 2 × 3^2 × 5^2 × 7","id":"res2"}]
+      ],
+      "recap": [
+        {"text":"start with the smallest prime","targets":["res"],"side":"above","tilt":-3},
+        {"text":"repeat until you reach 1","targets":["res","res2"],"tone":"green","side":"below","tilt":2},
+        {"text":"every factor is prime; multiply back to check","targets":["res2"],"tone":"green","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "Write 132 as a product of prime factors in index form.",
+  "weDoInstructions": [
+    "Write 60 as a product of prime factors.",
+    "Write 98 as a product of prime factors.",
+    "Write 330 as a product of prime factors."
+  ]
+}

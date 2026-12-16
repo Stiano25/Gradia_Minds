@@ -65,6 +65,435 @@
       "note": "36 is bigger than 12. A factor of 12 can never be bigger than 12. Keep the lowest powers, not the highest."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] both numbers.",
+      "big": [
+        [
+          {
+            "t": "12",
+            "role": "num",
+            "id": "n1"
+          },
+          {
+            "t": " and "
+          },
+          {
+            "t": "18",
+            "role": "num",
+            "id": "n2"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "num",
+        "done": "Prime factors first: 12 = 2² × 3, 18 = 2 × 3².",
+        "notes": [
+          "factors first"
+        ],
+        "say": "Write each number as a product of primes first.",
+        "wrong": "Tap 12 and 18."
+      }
+    },
+    {
+      "instruction": "Which primes are in both 12 and 18?",
+      "check": {
+        "choices": [
+          {
+            "t": "2 and 3",
+            "ok": true,
+            "why": "Yes. Each list has a 2 and a 3."
+          },
+          {
+            "t": "2 only",
+            "why": "18 has a 3 too: 18 = 2 × 3²."
+          },
+          {
+            "t": "2, 3 and 6",
+            "why": "6 is not prime. List primes only."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Find the GCD of 12 and 18. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "12"
+          },
+          {
+            "t": " and "
+          },
+          {
+            "t": "18"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Write as primes",
+          "rows": [
+            [
+              {
+                "t": "12 = 2² × 3, 18 = 2 × 3²"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Shared primes",
+          "rows": [
+            [
+              {
+                "t": "2 and 3 are in both"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Lowest powers",
+          "rows": [
+            [
+              {
+                "t": "2 and 3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "GCD = 2 × 3 = 6"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Why is 2² × 3² = 36 not the GCD?",
+      "check": {
+        "choices": [
+          {
+            "t": "it is bigger than 12",
+            "ok": true,
+            "why": "Yes. A factor of 12 is 12 or smaller."
+          },
+          {
+            "t": "it uses the lowest powers",
+            "why": "36 uses the highest powers: that is the LCM."
+          },
+          {
+            "t": "36 is not a factor of 12",
+            "why": "Yes: a factor of 12 cannot be bigger than 12."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Write each number as primes.\nKeep primes in every number.\nTake the lowest power of each, then multiply.",
+        "say": "Common primes only, lowest powers, multiply."
+      }
+    },
+    {
+      "instruction": "Find the GCD of 8 and 12.",
+      "big": [
+        [
+          {
+            "t": "8"
+          },
+          {
+            "t": " and "
+          },
+          {
+            "t": "12"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "4",
+            "ok": true,
+            "why": "Yes. 8 = 2³, 12 = 2² × 3: lowest power 2²."
+          },
+          {
+            "t": "24",
+            "why": "24 is bigger than 8. That is the LCM."
+          },
+          {
+            "t": "96",
+            "why": "96 is 8 × 12. Only 2 is shared."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Find the GCD of 20 and 45.",
+      "big": [
+        [
+          {
+            "t": "20"
+          },
+          {
+            "t": " and "
+          },
+          {
+            "t": "45"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "5",
+            "ok": true,
+            "why": "Yes. Only 5 is shared: 20 = 2² × 5."
+          },
+          {
+            "t": "90",
+            "why": "90 is bigger than 20: that is the LCM."
+          },
+          {
+            "t": "900",
+            "why": "900 is 20 × 45. Only 5 is shared."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "GCD of 60, 90 and 150. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "60, 90, 150"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Write 60 and 90",
+          "rows": [
+            [
+              {
+                "t": "60 = 2² × 3 × 5, 90 = 2 × 3² × 5"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Write 150",
+          "rows": [
+            [
+              {
+                "t": "150 = 2 × 3 × 5²"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Shared, lowest powers",
+          "rows": [
+            [
+              {
+                "t": "2, 3 and 5"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "GCD = 2 × 3 × 5 = 30"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Find the GCD of 18, 24 and 30.",
+      "big": [
+        [
+          {
+            "t": "18, 24, 30"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "6",
+            "ok": true,
+            "why": "Yes. Lowest powers 2 and 3."
+          },
+          {
+            "t": "360",
+            "why": "360 is a common multiple, bigger than 18."
+          },
+          {
+            "t": "3",
+            "why": "3 is in all three, but so is 2: 2 × 3 = 6."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Find the GCD of 24 and 36.",
+      "big": [
+        [
+          {
+            "t": "24"
+          },
+          {
+            "t": " and "
+          },
+          {
+            "t": "36"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "12",
+            "ok": true,
+            "why": "Yes. 2³ × 3 and 2² × 3²: lowest 2² × 3."
+          },
+          {
+            "t": "72",
+            "why": "72 is the LCM, bigger than 24."
+          },
+          {
+            "t": "6",
+            "why": "Compare 2³ and 2²: keep 2², not just one 2."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote GCD(24, 36) = 72. What did she do?",
+        "choices": [
+          {
+            "t": "took the highest powers",
+            "ok": true,
+            "why": "Yes. That is the LCM."
+          },
+          {
+            "t": "multiplied the numbers",
+            "why": "That gives 864, not 72."
+          },
+          {
+            "t": "kept each prime once",
+            "why": "That gives 6, not 72."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "GCD(24, 36) = 72",
+        "note": "72 is bigger than 24. A factor of 24 cannot be bigger than 24."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote GCD(24, 36) = 864. What did he do?",
+        "choices": [
+          {
+            "t": "multiplied the numbers",
+            "ok": true,
+            "why": "Yes. 24 × 36 = 864."
+          },
+          {
+            "t": "took the highest powers",
+            "why": "That gives 72, not 864."
+          },
+          {
+            "t": "lost the shared 3",
+            "why": "That gives 4, not 864."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "GCD(24, 36) = 864",
+        "note": "A factor of 24 is 24 or smaller. Use shared prime factors."
+      }
+    },
+    {
+      "instruction": "Careful. Can a GCD be bigger than both numbers?",
+      "check": {
+        "choices": [
+          {
+            "t": "No: it divides both",
+            "ok": true,
+            "why": "Yes. A factor is the number or smaller."
+          },
+          {
+            "t": "Yes: like 72 for 24 and 36",
+            "why": "72 does not divide 24. It is the LCM."
+          },
+          {
+            "t": "Yes: if the numbers are even",
+            "why": "The GCD must divide both, so it is no bigger."
+          }
+        ],
+        "say": "A factor of a number is that number or smaller."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "12 and 18: shared 2 and 3: GCD 6",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "24 and 36: 2² and 3: GCD 12",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "write both as products of primes",
+          "targets": [
+            "res"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "keep shared primes, lowest powers",
+          "targets": [
+            "res",
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "multiply them: the GCD divides both",
+          "targets": [
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Find the GCD of 24 and 36.",
     "answer": "12",
@@ -101,7 +530,8 @@
         "mistakeId": "WHL-7.14/m5",
         "failingStep": "WHL-7.14/s2"
       }
-    ]
+    ],
+    "instruction": "Find the GCD of 24 and 36. Type the number."
   },
   "weDo": [
     {
@@ -113,7 +543,8 @@
         "4.0",
         "+4",
         "4.00"
-      ]
+      ],
+      "instruction": "Find the GCD of 8 and 12. Type the number."
     },
     {
       "prompt": "GCD of 20 and 45",
@@ -124,7 +555,8 @@
         "5.0",
         "+5",
         "5.00"
-      ]
+      ],
+      "instruction": "Find the GCD of 20 and 45. Type the number."
     },
     {
       "prompt": "GCD of 18, 24 and 30",
@@ -135,7 +567,8 @@
         "6.0",
         "+6",
         "6.00"
-      ]
+      ],
+      "instruction": "Find the GCD of 18, 24 and 30. Type the number."
     }
   ],
   "mistakes": [

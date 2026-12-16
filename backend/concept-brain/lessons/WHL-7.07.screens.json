@@ -1,0 +1,124 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] the ones digit of 91.",
+      "big": [[{"t":"9"},{"t":"1","role":"ones","id":"a-o"}]],
+      "tap": {"role":"ones","done":"Ends in 1: not even, not 5 or 0. Test 3 and 7.","notes":["test 3, then 7"],"say":"Rule out 2 and 5 first, then test primes.","wrong":"Tap the ones digit, the 1."}
+    },
+    {
+      "instruction": "91 is odd. Does that make it prime?",
+      "check": {"choices": [
+        {"t":"No: test 3 and 7","ok":true,"why":"Yes. Odd numbers can still be composite."},
+        {"t":"Yes: odd means prime","why":"9 is odd, but 9 = 3 × 3."},
+        {"t":"No: all odd numbers are composite","why":"17 is odd and prime. Test the primes."}
+      ]}
+    },
+    {
+      "instruction": "Is 29 prime? [[Press]] the buttons.",
+      "big": [[{"t":"29"}]],
+      "reveal": [
+        {"button":"Odd: not ruled out by 2","rows":[[{"t":"29 is odd"}]]},
+        {"button":"Test 3, then 5","rows":[[{"t":"29 leaves a remainder each time"}]]},
+        {"button":"When to stop","rows":[[{"t":"7 × 7 = 49, bigger than 29"}]]},
+        {"button":"Answer","rows":[[{"t":"29 is prime"}]]}
+      ]
+    },
+    {
+      "instruction": "91 = 7 × 13. What does that make 91?",
+      "check": {"choices": [
+        {"t":"composite","ok":true,"why":"Yes. It has more than two factors."},
+        {"t":"prime","why":"Its factors are 1, 7, 13 and 91. Not two."},
+        {"t":"neither","why":"1 is neither. 91 has factors, so composite."}
+      ]},
+      "rule": {"text":"Test small primes: 2, 3, 5, 7...\nStop when prime × prime passes the number.\nExact divide: composite. None: prime.","say":"Test small primes; stop when prime times itself passes."}
+    },
+    {
+      "instruction": "Is 57 prime or composite?",
+      "big": [[{"t":"57"}]],
+      "check": {"choices": [
+        {"t":"composite: 3 × 19","ok":true,"why":"Yes. 5 + 7 = 12, in the 3 table."},
+        {"t":"prime: it is odd","why":"Its digits add to 12, which is in the 3 table."},
+        {"t":"composite: 5 × 11","why":"57 does not end in 0 or 5. It is 3 × 19."}
+      ]}
+    },
+    {
+      "instruction": "Is 101 prime or composite?",
+      "big": [[{"t":"101"}]],
+      "check": {"choices": [
+        {"t":"prime","ok":true,"why":"Yes. 2, 3, 5 and 7 all leave a remainder."},
+        {"t":"composite: 1 × 101","why":"Only two factors, 1 and 101. That is prime."},
+        {"t":"composite: 2 × 50","why":"101 is odd. Test 3, 5, 7, then stop."}
+      ]}
+    },
+    {
+      "instruction": "91 beads in equal rows? [[Press]] the buttons.",
+      "big": [[{"t":"91"}]],
+      "reveal": [
+        {"button":"Rows work only if composite","rows":[[{"t":"test the primes"}]]},
+        {"button":"2, 3 and 5","rows":[[{"t":"odd, digits 10, ends in 1: none fit"}]]},
+        {"button":"Test 7","rows":[[{"t":"7 × 13 = 91: it divides exactly"}]]},
+        {"button":"Answer","rows":[[{"t":"composite: 7 rows of 13"}]]}
+      ]
+    },
+    {
+      "instruction": "Can 91 beads go in equal rows?",
+      "check": {"choices": [
+        {"t":"yes: 7 rows of 13","ok":true,"why":"Yes. 7 × 13 = 91."},
+        {"t":"no: 91 is prime","why":"7 × 13 = 91, so it is composite."},
+        {"t":"yes: 3 rows of 31","why":"3 × 31 is 93. 91 is 7 × 13."}
+      ]}
+    },
+    {
+      "instruction": "Smallest prime bigger than 90?",
+      "check": {"choices": [
+        {"t":"97","ok":true,"why":"Yes. 91, 93 and 95 are composite."},
+        {"t":"91","why":"91 = 7 × 13, so it is composite."},
+        {"t":"93","why":"93 = 3 × 31: its digits add to 12."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama said 91 is prime. What did she miss?","choices": [
+        {"t":"stopped at 2, 3 and 5 only","ok":true,"why":"Yes. 7 divides 91."},
+        {"t":"added 5 to 90","why":"That gives 95, not 91."},
+        {"t":"went below 90","why":"That gives 89, not 91."}
+      ]},
+      "mistake": {"wrong":"91 is prime","note":"Test 7: 7 × 13 = 91. Odd does not mean prime."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben said the smallest prime over 90 is 93. What went wrong?","choices": [
+        {"t":"took the next odd number","ok":true,"why":"Yes. 93 = 3 × 31."},
+        {"t":"forgot 5","why":"95 fails 5. He chose 93, which fails 3."},
+        {"t":"went down, not up","why":"89 is prime but below 90."}
+      ]},
+      "mistake": {"wrong":"the smallest prime over 90 is 93","note":"93 = 3 × 31. Keep going: 97 is the first prime."}
+    },
+    {
+      "instruction": "Careful. Is 1 a prime number?",
+      "check": {"choices": [
+        {"t":"No: it has only one factor","ok":true,"why":"Yes. A prime needs two factors."},
+        {"t":"Yes: 1 only divides by 1","why":"A prime needs two factors: 1 and itself."},
+        {"t":"Yes: 1 is odd","why":"Odd does not mean prime. 1 has one factor."}
+      ],"say":"1 is neither prime nor composite."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"29 is prime: no prime below 7 divides it","id":"res"}],
+        [{"t":"91 = 7 × 13: composite","id":"res2"}]
+      ],
+      "recap": [
+        {"text":"rule out 2, then test 3, 5 and 7","targets":["res"],"side":"above","tilt":-3},
+        {"text":"stop when prime × prime passes the number","targets":["res"],"tone":"green","side":"below","tilt":2},
+        {"text":"divides exactly: composite. None: prime","targets":["res2"],"tone":"green","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "Write the smallest prime number bigger than 90.",
+  "weDoInstructions": [
+    "Is 57 prime or composite? Type prime or composite.",
+    "Is 2 prime or composite? Type prime or composite.",
+    "Is 101 prime or composite? Type prime or composite."
+  ]
+}

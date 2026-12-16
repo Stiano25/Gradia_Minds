@@ -1,0 +1,124 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "Don't solve it yet. [[Tap]] the ones digit of 4725.",
+      "big": [[{"t":"472"},{"t":"5","role":"ones","id":"a-o"}]],
+      "tap": {"role":"ones","done":"Ends in 5: divisible by 5, not 2 or 10.","notes":["look at the ones digit"],"say":"Only the ones digit matters for 2, 5 and 10.","wrong":"Tap the last digit, the 5."}
+    },
+    {
+      "instruction": "4725: which tests does ending in 5 pass?",
+      "check": {"choices": [
+        {"t":"5 only","ok":true,"why":"Yes. Ending in 5 passes the test for 5."},
+        {"t":"5 and 10","why":"10 needs a 0 at the end. 4725 ÷ 10 = 472.5."},
+        {"t":"2 and 5","why":"5 is odd, so 4725 is not divisible by 2."}
+      ]}
+    },
+    {
+      "instruction": "Test 4725. [[Press]] the buttons.",
+      "big": [[{"t":"4725"}]],
+      "reveal": [
+        {"button":"Ones digit","rows":[[{"t":"the ones digit is 5"}]]},
+        {"button":"By 2","rows":[[{"t":"5 is odd: no"}]]},
+        {"button":"By 5","rows":[[{"t":"ends in 5: yes"}]]},
+        {"button":"By 10","rows":[[{"t":"needs a 0: no"}]]}
+      ]
+    },
+    {
+      "instruction": "Why is 4725 not divisible by 10?",
+      "check": {"choices": [
+        {"t":"it ends in 5, not 0","ok":true,"why":"Yes. 10 needs a 0 at the end."},
+        {"t":"it is odd","why":"Odd rules out 2, not 10. 10 needs a 0."},
+        {"t":"4725 ÷ 10 = 472.5","why":"True: that shows it is not divisible by 10."}
+      ]},
+      "rule": {"text":"Just the ones digit:\n2: ends 0, 2, 4, 6, 8.\n5: ends 0 or 5. 10: ends 0.","say":"Look only at the ones digit for 2, 5 and 10."}
+    },
+    {
+      "instruction": "Is 1056 divisible by 5?",
+      "big": [[{"t":"1056"}]],
+      "check": {"choices": [
+        {"t":"no: ends in 6","ok":true,"why":"Yes. 5 needs a 0 or 5 at the end."},
+        {"t":"yes: it is even","why":"Even passes 2, not 5. 5 needs a 0 or 5."},
+        {"t":"yes: 1056 ÷ 5 = 211","why":"1056 ÷ 5 = 211.2. It ends in 6."}
+      ]}
+    },
+    {
+      "instruction": "Is 8905 divisible by 2?",
+      "big": [[{"t":"8905"}]],
+      "check": {"choices": [
+        {"t":"no: ends in 5","ok":true,"why":"Yes. 5 is odd, so 2 does not divide it."},
+        {"t":"yes: it ends in 5","why":"Ending in 5 passes 5 only. 2 needs 0, 2, 4, 6 or 8."},
+        {"t":"yes: 8905 ÷ 2 = 4452","why":"8905 ÷ 2 = 4452.5. Odd numbers fail the test for 2."}
+      ]}
+    },
+    {
+      "instruction": "2580 pencils into boxes. [[Press]] the buttons.",
+      "big": [[{"t":"2580"}]],
+      "reveal": [
+        {"button":"Ones digit","rows":[[{"t":"the ones digit is 0"}]]},
+        {"button":"Which tests pass?","rows":[[{"t":"0 passes 2, 5 and 10"}]]},
+        {"button":"Boxes of 10","rows":[[{"t":"2580 ÷ 10 = 258"}]]},
+        {"button":"Check","rows":[[{"t":"258 × 10 = 2580"}]]}
+      ]
+    },
+    {
+      "instruction": "2580 pencils: which box sizes work?",
+      "check": {"choices": [
+        {"t":"2, 5 and 10","ok":true,"why":"Yes. Ending in 0 passes all three tests."},
+        {"t":"only 10","why":"A 0 at the end passes all three tests."},
+        {"t":"only 2 and 5","why":"0 also passes the test for 10."}
+      ]}
+    },
+    {
+      "instruction": "Smallest number bigger than 3862 divisible by 5?",
+      "check": {"choices": [
+        {"t":"3865","ok":true,"why":"Yes. 3865 ends in 5 and is the first one."},
+        {"t":"3870","why":"3865 ends in 5 and is smaller than 3870."},
+        {"t":"3864","why":"3864 ends in 4. 5 needs 0 or 5."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama wrote 3870. What did she do?","choices": [
+        {"t":"thought 5 must end in 0","ok":true,"why":"Yes. She used the 10 test for a 5 question."},
+        {"t":"used the 2 test","why":"That gives 3864, not 3870."},
+        {"t":"went down, not up","why":"That gives 3860, not 3870."}
+      ]},
+      "mistake": {"wrong":"smallest over 3862 divisible by 5 is 3870","note":"Ending in 5 also passes the 5 test: 3865 is smaller."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben wrote 3867 (added 5). What did he do?","choices": [
+        {"t":"added 5 to 3862","ok":true,"why":"Yes. Adding 5 does not land on a 0 or 5."},
+        {"t":"took the next even number","why":"That gives 3864, not 3867."},
+        {"t":"went down, not up","why":"That gives 3860, not 3867."}
+      ]},
+      "mistake": {"wrong":"smallest over 3862 divisible by 5 is 3867","note":"Look for a 0 or 5 at the end: 3865."}
+    },
+    {
+      "instruction": "Careful. Is 6130 divisible by 10?",
+      "check": {"choices": [
+        {"t":"yes: ends in 0, so 613","ok":true,"why":"Yes. 6130 ÷ 10 = 613."},
+        {"t":"no: it is even","why":"Even passes 2. Ending in 0 passes 10 too."},
+        {"t":"no: only 10 itself divides","why":"Any number ending in 0 is divisible by 10."}
+      ],"say":"Ending in 0 passes 2, 5 and 10."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"4725: by 5 yes, by 2 and 10 no","id":"res"}],
+        [{"t":"3865: ends in 5, divisible by 5","id":"res2"}]
+      ],
+      "recap": [
+        {"text":"look at the ones digit only","targets":["res"],"side":"above","tilt":-3},
+        {"text":"2: even. 5: 0 or 5. 10: 0","targets":["res"],"tone":"green","side":"below","tilt":2},
+        {"text":"move up or down to the first number that passes","targets":["res2"],"tone":"green","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "Find the smallest number bigger than 3862 divisible by 5.",
+  "weDoInstructions": [
+    "Is 1056 divisible by 5? Type yes or no.",
+    "Is 8905 divisible by 2? Type yes or no.",
+    "Is 6130 divisible by 10? Type yes or no."
+  ]
+}
