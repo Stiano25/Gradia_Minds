@@ -1,0 +1,144 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the small 2.",
+      "big": [[{"t":"("},{"t":"3/5"},{"t":")"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "tap": {"role":"index","done":"The small 2 squares both parts.","notes":["both parts!"],"say":"The small 2 squares top and bottom.","wrong":"That is the fraction. Tap the small 2."}
+    },
+    {
+      "instruction": "What does (3/5)² mean?",
+      "big": [[{"t":"("},{"t":"3/5"},{"t":")"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"3/5 × 3/5","ok":true,"why":"Yes. Two copies of 3/5 multiplied."},
+        {"t":"3/5 × 2","why":"The small 2 counts copies, it is not a multiplier."},
+        {"t":"3/5 + 3/5","why":"Powers multiply copies, they do not add them."}
+      ]}
+    },
+    {
+      "instruction": "Which part is squared?",
+      "big": [[{"t":"("},{"t":"3/5"},{"t":")"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"top and bottom","ok":true,"why":"Yes. (3/5)² = 3²/5²."},
+        {"t":"only the top","why":"Both copies multiply top and bottom."},
+        {"t":"only the bottom","why":"The top is squared too."}
+      ]}
+    },
+    {
+      "instruction": "[[Build]] the top: 3². Tap the 3 tile.",
+      "big": [[{"t":"3","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "build": {"base":"3","count":2,"slots":true,"counter":true,"color":"green","done":"Two 3s: 3 × 3 = 9.","note":{"text":"top: 3² = 9","targets":["a-idx"],"side":"right","tone":"green","tilt":4,"dist":34}}
+    },
+    {
+      "instruction": "Square top and bottom. [[Press]] the buttons.",
+      "big": [[{"t":"("},{"t":"3/5"},{"t":")"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "reveal": [
+        {"button":"Write two copies","rows":[[{"t":"3/5 × 3/5"}]]},
+        {"button":"Square top and bottom","rows":[[{"t":"3² = 9 and 5² = 25"}]]},
+        {"button":"Answer","rows":[[{"t":"(3/5)² = 9/25"}]]}
+      ]
+    },
+    {
+      "instruction": "What is (3/5)²?",
+      "big": [[{"t":"("},{"t":"3/5"},{"t":")"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"9/25","ok":true,"why":"Yes. Top 3² = 9, bottom 5² = 25."},
+        {"t":"9/5","why":"The bottom is squared too: 5² = 25."},
+        {"t":"9/10","why":"5² is 25, not 10. The small 2 multiplies."}
+      ]},
+      "rule": {"text":"Square a fraction?\nSquare the top,\nsquare the bottom.","say":"Square top and bottom, never just one."}
+    },
+    {
+      "instruction": "Work out (2/3)².",
+      "big": [[{"t":"("},{"t":"2/3"},{"t":")"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"4/9","ok":true,"why":"Yes. 2² = 4 and 3² = 9."},
+        {"t":"4/3","why":"The bottom is squared too: 3² = 9."},
+        {"t":"2/9","why":"The top is squared too: 2² = 4."},
+        {"t":"4/6","why":"3² = 9, not 3 × 2 = 6."}
+      ]}
+    },
+    {
+      "instruction": "Work out (1½)².",
+      "big": [[{"t":"(1½)²"}]],
+      "check": {"choices": [
+        {"t":"9/4","ok":true,"why":"Yes. 1½ = 3/2, so 3²/2² = 9/4."},
+        {"t":"3/4","why":"Square 3/2: 3² = 9 and 2² = 4."},
+        {"t":"9/2","why":"The bottom is squared too: 2² = 4."},
+        {"t":"3/2","why":"That is 1½ as a fraction. Square both parts."}
+      ]}
+    },
+    {
+      "instruction": "Work out (4/6)². Simplify if you can.",
+      "big": [[{"t":"("},{"t":"4/6"},{"t":")"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"4/9","ok":true,"why":"Yes. 16/36 simplifies to 4/9."},
+        {"t":"16/36","why":"Right before simplifying. Divide top and bottom by 4."},
+        {"t":"8/12","why":"Square top and bottom gives 16/36, which is 4/9."},
+        {"t":"4/6","why":"16/36 = 4/9, not 4/6."}
+      ]}
+    },
+    {
+      "instruction": "Work out (5/6)².",
+      "big": [[{"t":"("},{"t":"5/6"},{"t":")"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"25/36","ok":true,"why":"Yes. 5² = 25 and 6² = 36."},
+        {"t":"10/12","why":"5² = 25 and 6² = 36. Multiply, do not double."},
+        {"t":"25/6","why":"The bottom is squared too: 36."},
+        {"t":"10/36","why":"5² = 25, not 10."}
+      ]}
+    },
+    {
+      "instruction": "A square cloth has sides of 3/4 m. Find its area.",
+      "big": [[{"t":"("},{"t":"3/4"},{"t":")"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"9/16 m²","ok":true,"why":"Yes. (3/4)² = 9/16."},
+        {"t":"6/8 m²","why":"6/8 is 3/4. Area is side × side = 9/16."},
+        {"t":"9/8 m²","why":"4² = 16, not 8. Square the bottom."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama wrote (2/3)² = 6/9. What did she do?","choices": [
+        {"t":"multiplied by 3 top and bottom","ok":true,"why":"Yes. Top times top, bottom times bottom: 4/9."},
+        {"t":"squared both","why":"Squaring both gives 4/9, not 6/9."},
+        {"t":"added 2 + 3","why":"2 + 3 = 5, not 6. She used 2 × 3 over 3 × 3."}
+      ]},
+      "mistake": {"wrong":"(2/3)² = 6/9","note":"Multiply 2/3 by 2/3: 4/9, not 6/9."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben wrote (3/5)² = 6/10. What did he do?","choices": [
+        {"t":"doubled top and bottom","ok":true,"why":"Yes. Squared is 9/25."},
+        {"t":"squared top and bottom","why":"That gives 9/25, not 6/10."},
+        {"t":"added 3 + 3","why":"He doubled both numbers instead of squaring."}
+      ]},
+      "mistake": {"wrong":"(3/5)² = 6/10","note":"The small 2 means 3 × 3 over 5 × 5, not doubling."}
+    },
+    {
+      "instruction": "Careful. Is a square always bigger than the number?",
+      "check": {"choices": [
+        {"t":"No: (2/3)² = 4/9 is smaller","ok":true,"why":"Yes. A fraction below 1 gets smaller when squared."},
+        {"t":"Yes: 3² = 9 is bigger","why":"3² is bigger, but fractions below 1 get smaller."},
+        {"t":"Yes: always","why":"Try (3/5)² = 9/25, which is smaller than 3/5."}
+      ],"say":"Below 1, squaring makes a fraction smaller."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"("},{"t":"3/5","id":"f"},{"t":")"},{"t":"^2","role":"index","id":"a-idx"},{"t":" = 9/25","id":"res"}],
+        [{"t":"("},{"t":"2/3","id":"f2"},{"t":")"},{"t":"^2","role":"index","id":"b-idx"},{"t":" = 4/9","id":"res2"}]
+      ],
+      "recap": [
+        {"text":"square the top","targets":["f"],"side":"above","tilt":-3},
+        {"text":"square the bottom too","targets":["a-idx"],"highlight":["f","a-idx"],"tone":"green","side":"below","tilt":2},
+        {"text":"fractions below 1 get smaller","targets":["res2"],"tone":"red","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "Work out (2/3)². Type a fraction like 4/9.",
+  "weDoInstructions": [
+    "Work out (5/6)². Type a fraction in simplest form.",
+    "Work out (4/6)². Give your answer in simplest form.",
+    "Work out (2½)². Type an improper fraction."
+  ]
+}

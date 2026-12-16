@@ -57,6 +57,515 @@
       "note": "25/6 is 4 and 1/6, but 25/36 is less than 1. The root of a fraction below 1 is also below 1. Root the top and the bottom."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the fraction.",
+      "big": [
+        [
+          {
+            "t": "√("
+          },
+          {
+            "t": "16/49",
+            "role": "number",
+            "id": "a-num"
+          },
+          {
+            "t": ")"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "number",
+        "done": "The fraction under √ is 16/49.",
+        "notes": [
+          "under the root"
+        ],
+        "say": "Root the top and bottom.",
+        "wrong": "That is the root sign. Tap the fraction."
+      }
+    },
+    {
+      "instruction": "What does √(16/49) ask?",
+      "big": [
+        [
+          {
+            "t": "√("
+          },
+          {
+            "t": "16/49",
+            "id": "a-num"
+          },
+          {
+            "t": ")"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "which fraction squared gives 16/49?",
+            "ok": true,
+            "why": "Yes. The root undoes squaring."
+          },
+          {
+            "t": "half of 16/49",
+            "why": "Halving is not a root."
+          },
+          {
+            "t": "16/49 squared",
+            "why": "√ undoes squaring; it does not square."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "[[Build]] 49 as two 7s. Tap the 7 tile.",
+      "big": [
+        [
+          {
+            "t": "√"
+          },
+          {
+            "t": "49",
+            "role": "number",
+            "id": "a-num"
+          }
+        ]
+      ],
+      "build": {
+        "base": "7",
+        "count": 2,
+        "slots": true,
+        "counter": false,
+        "color": "green",
+        "done": "Two 7s make 49. √49 = 7.",
+        "note": {
+          "text": "√49 = 7",
+          "targets": [
+            "a-num"
+          ],
+          "side": "right",
+          "tone": "green",
+          "tilt": 4,
+          "dist": 30
+        }
+      }
+    },
+    {
+      "instruction": "Find √(16/49).",
+      "big": [
+        [
+          {
+            "t": "√("
+          },
+          {
+            "t": "16/49",
+            "role": "number",
+            "id": "a-num"
+          },
+          {
+            "t": ")"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "4/7",
+            "ok": true,
+            "why": "Yes. √16 = 4 over √49 = 7."
+          },
+          {
+            "t": "4/49",
+            "why": "The bottom is a square too: √49 = 7."
+          },
+          {
+            "t": "16/7",
+            "why": "The top is a square too: √16 = 4."
+          },
+          {
+            "t": "7/4",
+            "why": "Top comes from top: √16 = 4 over √49 = 7."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Root the top, root the bottom. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "√("
+          },
+          {
+            "t": "25/36",
+            "id": "a-num"
+          },
+          {
+            "t": ")"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Root the top",
+          "rows": [
+            [
+              {
+                "t": "√25 = 5"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Root the bottom",
+          "rows": [
+            [
+              {
+                "t": "√36 = 6"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer and check",
+          "rows": [
+            [
+              {
+                "t": "√(25/36) = 5/6, and (5/6)² = 25/36"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "To root a fraction, what do we do?",
+      "check": {
+        "choices": [
+          {
+            "t": "root top and bottom",
+            "ok": true,
+            "why": "Yes. √16 over √49 gives 4/7."
+          },
+          {
+            "t": "root top only",
+            "why": "The bottom is a square too: √49 = 7."
+          },
+          {
+            "t": "halve top and bottom",
+            "why": "Halving gives 8 and 24.5; its square is not 16/49."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Root a fraction?\nRoot the top,\nroot the bottom.",
+        "say": "Root top and bottom."
+      }
+    },
+    {
+      "instruction": "Find √0.16.",
+      "big": [
+        [
+          {
+            "t": "√0.16"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "0.4",
+            "ok": true,
+            "why": "Yes. √16 = 4, and 2 places become 1."
+          },
+          {
+            "t": "0.04",
+            "why": "0.04² = 0.0016, not 0.16."
+          },
+          {
+            "t": "4",
+            "why": "The point stays: 0.16 has 2 places, so 1 place."
+          },
+          {
+            "t": "0.8",
+            "why": "0.8² = 0.64, not 0.16."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "A square mat has area 1.44 m². [[Press]] to find the side.",
+      "big": [
+        [
+          {
+            "t": "√1.44"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Root the digits",
+          "rows": [
+            [
+              {
+                "t": "√144 = 12"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Halve the places",
+          "rows": [
+            [
+              {
+                "t": "2 places become 1 place"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "√1.44 = 1.2"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Find √0.0025.",
+      "big": [
+        [
+          {
+            "t": "√0.0025"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "0.05",
+            "ok": true,
+            "why": "Yes. √25 = 5, and 4 places become 2."
+          },
+          {
+            "t": "0.5",
+            "why": "0.5² = 0.25, not 0.0025."
+          },
+          {
+            "t": "0.005",
+            "why": "4 places become 2 places, not 3."
+          },
+          {
+            "t": "0.25",
+            "why": "0.25² = 0.0625. 0.05² = 0.0025."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Find √0.09.",
+      "big": [
+        [
+          {
+            "t": "√0.09"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "0.3",
+            "ok": true,
+            "why": "Yes. √9 = 3, and 2 places become 1."
+          },
+          {
+            "t": "0.03",
+            "why": "0.03² = 0.0009, not 0.09."
+          },
+          {
+            "t": "0.9",
+            "why": "0.9² = 0.81, not 0.09."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Find √(49/81).",
+      "big": [
+        [
+          {
+            "t": "√("
+          },
+          {
+            "t": "49/81",
+            "role": "number",
+            "id": "a-num"
+          },
+          {
+            "t": ")"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "7/9",
+            "ok": true,
+            "why": "Yes. √49 = 7 over √81 = 9."
+          },
+          {
+            "t": "7/81",
+            "why": "Root the bottom too: √81 = 9."
+          },
+          {
+            "t": "49/9",
+            "why": "Root the top too: √49 = 7."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote √(16/49) = 256/2401. What did she do?",
+        "choices": [
+          {
+            "t": "squared instead of rooting",
+            "ok": true,
+            "why": "Yes. (16/49)² = 256/2401."
+          },
+          {
+            "t": "rooted top and bottom",
+            "why": "That gives 4/7, not 256/2401."
+          },
+          {
+            "t": "flipped it",
+            "why": "Flipping gives 49/16. She squared."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "√(16/49) = 256/2401",
+        "note": "√ undoes squaring. √16 over √49 = 4/7."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote √0.09 = 0.03. What did he do?",
+        "choices": [
+          {
+            "t": "rooted the digits, kept 2 places",
+            "ok": true,
+            "why": "Yes. 2 places become 1: 0.3."
+          },
+          {
+            "t": "halved 0.09",
+            "why": "Halving gives 0.045, not 0.03."
+          },
+          {
+            "t": "squared 0.09",
+            "why": "Squaring gives 0.0081. He kept the places."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "√0.09 = 0.03",
+        "note": "Root the digits: √9 = 3. Halve the places: 0.3."
+      }
+    },
+    {
+      "instruction": "Careful. Does √ make a fraction below 1 smaller?",
+      "check": {
+        "choices": [
+          {
+            "t": "No: √(25/36) = 5/6 is bigger",
+            "ok": true,
+            "why": "Yes. 5/6 ≈ 0.83 is bigger than 25/36 ≈ 0.69."
+          },
+          {
+            "t": "Yes: it gets smaller",
+            "why": "Check 25/36 and 5/6: the root is bigger."
+          },
+          {
+            "t": "Only for decimals",
+            "why": "For 0.36 the root 0.6 is bigger too."
+          }
+        ],
+        "say": "A root of a fraction below 1 is bigger."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "√(25/36)",
+            "id": "q"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "5/6",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "√1.44",
+            "id": "q2"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "1.2",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "root the top and the bottom",
+          "targets": [
+            "q"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "√ undoes squaring",
+          "targets": [
+            "res"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "decimal: halve the places",
+          "targets": [
+            "q2",
+            "res2"
+          ],
+          "highlight": [
+            "q2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Find √(16/49).",
     "answer": "4/7",
@@ -85,7 +594,8 @@
         "mistakeId": "POW-7.05/m4",
         "failingStep": "POW-7.05/s3"
       }
-    ]
+    ],
+    "instruction": "Find √(16/49). Type a fraction like 4/7."
   },
   "weDo": [
     {
@@ -94,7 +604,8 @@
       "answer": "7/9",
       "accepted": [
         "7/9"
-      ]
+      ],
+      "instruction": "Find √(49/81). Type a fraction."
     },
     {
       "prompt": "√0.16",
@@ -104,7 +615,8 @@
         "2/5",
         "0.4",
         "0.40"
-      ]
+      ],
+      "instruction": "Find √0.16. Type the decimal answer."
     },
     {
       "prompt": "√0.0025",
@@ -114,7 +626,8 @@
         "1/20",
         "0.05",
         "0.050"
-      ]
+      ],
+      "instruction": "Find √0.0025. Type the decimal answer."
     }
   ],
   "mistakes": [

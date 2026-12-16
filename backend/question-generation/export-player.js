@@ -611,7 +611,6 @@ export function validateBundle(b, warnings = []) {
 export const LEGACY_TEXT_ONLY = [
   'DEC-7.01', 'DEC-7.02', 'DEC-7.04', 'DEC-7.05', 'DEC-8.01', 'DEC-8.02', 'DEC-8.03', 'DEC-8.04', 'DEC-8.05', 'DEC-8.06', 'DEC-8.07', 'DEC-R.01',
   'FRAC-7.01', 'FRAC-7.03', 'FRAC-7.04', 'FRAC-7.05', 'FRAC-7.06', 'FRAC-7.07', 'FRAC-7.08', 'FRAC-7.09', 'FRAC-7.10', 'FRAC-7.11', 'FRAC-7.12', 'FRAC-8.03',
-  'POW-7.01', 'POW-7.02', 'POW-7.03', 'POW-7.04', 'POW-7.05', 'POW-8.01', 'POW-8.02',
   'WHL-7.07', 'WHL-7.08', 'WHL-7.09', 'WHL-7.10', 'WHL-7.11', 'WHL-7.12', 'WHL-7.13', 'WHL-7.14', 'WHL-7.16',
 ];
 

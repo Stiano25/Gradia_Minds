@@ -57,6 +57,520 @@
       "note": "24.5 is 49 ÷ 2. Square it: 24.5 × 24.5 is about 600, not 49. A root is much smaller than the number."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the number under √.",
+      "big": [
+        [
+          {
+            "t": "√"
+          },
+          {
+            "t": "81",
+            "role": "number",
+            "id": "a-num"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "number",
+        "done": "The number under the root is 81.",
+        "notes": [
+          "under the root"
+        ],
+        "say": "Which number multiplies by itself to give 81?",
+        "wrong": "That is the root sign. Tap the number."
+      }
+    },
+    {
+      "instruction": "What does √81 ask?",
+      "big": [
+        [
+          {
+            "t": "√"
+          },
+          {
+            "t": "81",
+            "id": "a-num"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "which number times itself is 81?",
+            "ok": true,
+            "why": "Yes. √ undoes squaring."
+          },
+          {
+            "t": "81 ÷ 2",
+            "why": "Halving is not a root. 40.5² is about 1600."
+          },
+          {
+            "t": "81 × 81",
+            "why": "That is squaring 81, the wrong way."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "[[Build]] 81 as two 9s. Tap the 9 tile.",
+      "big": [
+        [
+          {
+            "t": "√"
+          },
+          {
+            "t": "81",
+            "role": "number",
+            "id": "a-num"
+          }
+        ]
+      ],
+      "build": {
+        "base": "9",
+        "count": 2,
+        "slots": true,
+        "counter": false,
+        "color": "green",
+        "done": "Two 9s make 81. So √81 = 9.",
+        "note": {
+          "text": "9 × 9 = 81",
+          "targets": [
+            "a-num"
+          ],
+          "side": "right",
+          "tone": "green",
+          "tilt": 4,
+          "dist": 30
+        }
+      }
+    },
+    {
+      "instruction": "9 × 9 = 81. So what is √81?",
+      "big": [
+        [
+          {
+            "t": "√"
+          },
+          {
+            "t": "81",
+            "id": "a-num"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "9",
+            "ok": true,
+            "why": "Yes. 9 × 9 = 81."
+          },
+          {
+            "t": "40.5",
+            "why": "40.5 is 81 ÷ 2, and 40.5² is about 1600."
+          },
+          {
+            "t": "6561",
+            "why": "6561 is 81 × 81. A root is smaller than 81."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Ask, root, then check. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "√"
+          },
+          {
+            "t": "49",
+            "id": "a-num"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Ask: what times itself is 49?",
+          "rows": [
+            [
+              {
+                "t": "7 × 7 = 49"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Root",
+          "rows": [
+            [
+              {
+                "t": "√49 = 7"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Check",
+          "rows": [
+            [
+              {
+                "t": "7^2 = 49"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "√ goes which way from squaring?",
+      "big": [
+        [
+          {
+            "t": "√"
+          },
+          {
+            "t": "49",
+            "id": "a-num"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "the opposite way",
+            "ok": true,
+            "why": "Yes. Squaring 7 gives 49; √49 gives 7."
+          },
+          {
+            "t": "the same way",
+            "why": "Squaring 7 gives 49; a root takes it back."
+          },
+          {
+            "t": "divide by 2",
+            "why": "40.5² is not 81. The root multiplies by itself."
+          }
+        ]
+      },
+      "rule": {
+        "text": "√ asks:\nwhich number times itself\ngives this?",
+        "say": "The root undoes the square."
+      }
+    },
+    {
+      "instruction": "What is √(a²)?",
+      "check": {
+        "choices": [
+          {
+            "t": "a",
+            "ok": true,
+            "why": "Yes. a × a = a²."
+          },
+          {
+            "t": "a²",
+            "why": "The root undoes the square."
+          },
+          {
+            "t": "2a",
+            "why": "2a is a + a. The root undoes squaring."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Find √144.",
+      "big": [
+        [
+          {
+            "t": "√"
+          },
+          {
+            "t": "144",
+            "id": "a-num"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "12",
+            "ok": true,
+            "why": "Yes. 12 × 12 = 144."
+          },
+          {
+            "t": "72",
+            "why": "72 is 144 ÷ 2, and 72² is far too big."
+          },
+          {
+            "t": "20",
+            "why": "20² = 400, not 144."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "What is √144 from these prime factors?",
+      "big": [
+        [
+          {
+            "t": "144 = 2 × 2 × 2 × 2 × 3 × 3"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "2 × 2 × 3 = 12",
+            "ok": true,
+            "why": "Yes. Take one number from each pair."
+          },
+          {
+            "t": "2 × 3 = 6",
+            "why": "Two pairs of 2s give 2 × 2, so 12."
+          },
+          {
+            "t": "3",
+            "why": "There are two pairs of 2s too."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Find √64.",
+      "big": [
+        [
+          {
+            "t": "√"
+          },
+          {
+            "t": "64",
+            "id": "a-num"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "8",
+            "ok": true,
+            "why": "Yes. 8 × 8 = 64."
+          },
+          {
+            "t": "32",
+            "why": "32 is 64 ÷ 2, and 32² is too big."
+          },
+          {
+            "t": "4",
+            "why": "4² = 16, not 64. 8² = 64."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Find √225. Use factor pairs.",
+      "big": [
+        [
+          {
+            "t": "√"
+          },
+          {
+            "t": "225",
+            "id": "a-num"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "15",
+            "ok": true,
+            "why": "Yes. 15² = 225."
+          },
+          {
+            "t": "12",
+            "why": "12² = 144. Try 15 × 15."
+          },
+          {
+            "t": "25",
+            "why": "25² = 625 is too big."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Find √900. Use factor pairs.",
+      "big": [
+        [
+          {
+            "t": "√"
+          },
+          {
+            "t": "900",
+            "id": "a-num"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "30",
+            "ok": true,
+            "why": "Yes. 2 × 3 × 5 = 30 and 30² = 900."
+          },
+          {
+            "t": "45",
+            "why": "45² = 2025, too big."
+          },
+          {
+            "t": "3",
+            "why": "That is one from each pair? 2, 3 and 5: 30."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote √49 = 24.5. What did she do?",
+        "choices": [
+          {
+            "t": "halved 49",
+            "ok": true,
+            "why": "Yes. A root multiplies by itself: 7 × 7 = 49."
+          },
+          {
+            "t": "squared 49",
+            "why": "That gives 2401. 24.5 is half of 49."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "√49 = 24.5",
+        "note": "24.5² is about 600. √49 = 7 because 7² = 49."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote √81 = 3. He split 81 into four 3s. What should he do?",
+        "choices": [
+          {
+            "t": "multiply both 3s: 9",
+            "ok": true,
+            "why": "Yes. Two pairs give 3 × 3 = 9."
+          },
+          {
+            "t": "keep one 3",
+            "why": "One 3 was taken from each pair; there are two pairs."
+          },
+          {
+            "t": "square 3",
+            "why": "3² = 9 too, but he should multiply the two 3s."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "√81 = 3",
+        "note": "81 = 3 × 3 × 3 × 3. Two pairs: 3 × 3 = 9."
+      }
+    },
+    {
+      "instruction": "Careful. Which number is NOT a perfect square?",
+      "check": {
+        "choices": [
+          {
+            "t": "50",
+            "ok": true,
+            "why": "Yes. No whole number squares to 50."
+          },
+          {
+            "t": "49",
+            "why": "7² = 49."
+          },
+          {
+            "t": "64",
+            "why": "8² = 64."
+          }
+        ],
+        "say": "A root is whole only for perfect squares."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "√"
+          },
+          {
+            "t": "49",
+            "id": "n1"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "7",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "7",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          },
+          {
+            "t": " = 49",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "which number times itself gives this?",
+          "targets": [
+            "n1"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "√ undoes squaring",
+          "targets": [
+            "res"
+          ],
+          "highlight": [
+            "n1",
+            "res"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "check by squaring your answer",
+          "targets": [
+            "res2"
+          ],
+          "highlight": [
+            "b-idx",
+            "res2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Find √81.",
     "answer": "9",
@@ -88,7 +602,8 @@
         "mistakeId": "POW-7.04/m4",
         "failingStep": "POW-7.04/s4"
       }
-    ]
+    ],
+    "instruction": "Find √81. Type the number only."
   },
   "weDo": [
     {
@@ -100,7 +615,8 @@
         "8.0",
         "+8",
         "8.00"
-      ]
+      ],
+      "instruction": "Find √64. Type the number only."
     },
     {
       "prompt": "√225",
@@ -111,7 +627,8 @@
         "15.0",
         "+15",
         "15.00"
-      ]
+      ],
+      "instruction": "Find √225. Use factor pairs. Type the number only."
     },
     {
       "prompt": "√900",
@@ -122,7 +639,8 @@
         "30.0",
         "+30",
         "30.00"
-      ]
+      ],
+      "instruction": "Find √900 and check by squaring. Type the number only."
     }
   ],
   "mistakes": [

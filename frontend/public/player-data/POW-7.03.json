@@ -55,6 +55,559 @@
       "note": "0.3 is less than 1, so its square must be less than 0.3. 0.9 is bigger than 0.3. Double the places."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the small 2.",
+      "big": [
+        [
+          {
+            "t": "0.3",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "index",
+        "done": "The small 2 means two copies.",
+        "notes": [
+          "two copies!"
+        ],
+        "say": "The small 2 means two copies.",
+        "wrong": "That is the decimal. Tap the small 2."
+      }
+    },
+    {
+      "instruction": "What does 0.3² mean?",
+      "big": [
+        [
+          {
+            "t": "0.3",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "0.3 × 0.3",
+            "ok": true,
+            "why": "Yes. Two copies of 0.3 multiplied."
+          },
+          {
+            "t": "0.3 × 2",
+            "why": "0.6 is double. The small 2 counts copies."
+          },
+          {
+            "t": "0.3 + 2",
+            "why": "The small 2 is not added. It counts copies."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "[[Build]] 4² to get the digits. Tap the 4 tile.",
+      "big": [
+        [
+          {
+            "t": "4",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "build": {
+        "base": "4",
+        "count": 2,
+        "slots": true,
+        "counter": true,
+        "color": "green",
+        "done": "Two 4s: 4² = 16.",
+        "note": {
+          "text": "digits: 16",
+          "targets": [
+            "a-idx"
+          ],
+          "side": "right",
+          "tone": "green",
+          "tilt": 4,
+          "dist": 34
+        },
+        "full": "Full! 4² = 16. Now place the point."
+      }
+    },
+    {
+      "instruction": "Square the digits. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "0.3",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Ignore the point",
+          "rows": [
+            [
+              {
+                "t": "3^2 = 9"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Double the places",
+          "rows": [
+            [
+              {
+                "t": "1 place doubled: 2 places"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Place the point",
+          "rows": [
+            [
+              {
+                "t": "0.3^2 = 0.09"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "0.3²: 1 place doubled gives how many places?",
+      "big": [
+        [
+          {
+            "t": "0.3",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "2 places: 0.09",
+            "ok": true,
+            "why": "Yes. 0.3 × 0.3 has two places."
+          },
+          {
+            "t": "1 place: 0.9",
+            "why": "0.9 is bigger than 0.3. Squaring makes it smaller."
+          },
+          {
+            "t": "3 places: 0.009",
+            "why": "1 place doubled is 2, not 3."
+          }
+        ]
+      },
+      "rule": {
+        "text": "Square a decimal?\nSquare the digits,\nthen double the places.",
+        "say": "Double the decimal places."
+      }
+    },
+    {
+      "instruction": "Work out 0.4².",
+      "big": [
+        [
+          {
+            "t": "0.4",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "0.16",
+            "ok": true,
+            "why": "Yes. 4² = 16, and 2 places gives 0.16."
+          },
+          {
+            "t": "0.8",
+            "why": "0.8 is 0.4 × 2. Square: 0.4 × 0.4."
+          },
+          {
+            "t": "1.6",
+            "why": "1 place? 0.4 is below 1, so the square is smaller."
+          },
+          {
+            "t": "0.016",
+            "why": "1 place doubled is 2 places, not 3."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 0.7².",
+      "big": [
+        [
+          {
+            "t": "0.7",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "0.49",
+            "ok": true,
+            "why": "Yes. 7² = 49, and 2 places gives 0.49."
+          },
+          {
+            "t": "1.4",
+            "why": "1.4 is 0.7 × 2. Square: 0.7 × 0.7."
+          },
+          {
+            "t": "0.049",
+            "why": "1 place doubled is 2 places: 0.49."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 0.05².",
+      "big": [
+        [
+          {
+            "t": "0.05",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "0.0025",
+            "ok": true,
+            "why": "Yes. 5² = 25, and 2 places doubled gives 4."
+          },
+          {
+            "t": "0.25",
+            "why": "0.05 has 2 places, so 4 places in the answer."
+          },
+          {
+            "t": "0.025",
+            "why": "Count places: 2 + 2 = 4, so 0.0025."
+          },
+          {
+            "t": "0.00025",
+            "why": "2 places doubled is 4, not 5."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Work out 2.5².",
+      "big": [
+        [
+          {
+            "t": "2.5",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "6.25",
+            "ok": true,
+            "why": "Yes. 25² = 625, and 1 place doubled gives 2."
+          },
+          {
+            "t": "5",
+            "why": "5 is 2.5 × 2. Square: 2.5 × 2.5."
+          },
+          {
+            "t": "62.5",
+            "why": "1 place doubled is 2 places, not 1."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "A mat has side 1.2 m. [[Press]] to find the area.",
+      "big": [
+        [
+          {
+            "t": "1.2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Ignore the point",
+          "rows": [
+            [
+              {
+                "t": "12^2 = 144"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Double the places",
+          "rows": [
+            [
+              {
+                "t": "1 place doubled: 2 places"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "1.2^2 = 1.44"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "A square mat has side 1.2 m. Find its area.",
+      "big": [
+        [
+          {
+            "t": "1.2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "1.44 m²",
+            "ok": true,
+            "why": "Yes. 1.2² = 1.44."
+          },
+          {
+            "t": "2.4 m²",
+            "why": "2.4 is 1.2 × 2. Area is side × side."
+          },
+          {
+            "t": "14.4 m²",
+            "why": "1 place doubled gives 2 places, so 1.44."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote 0.4² = 16. What did she forget?",
+        "choices": [
+          {
+            "t": "the decimal point",
+            "ok": true,
+            "why": "Yes. 4² = 16, but the answer needs 2 places: 0.16."
+          },
+          {
+            "t": "to square 4",
+            "why": "She did square 4. The point is missing."
+          },
+          {
+            "t": "to double the places",
+            "why": "She forgot the point; two places gives 0.16."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "0.4² = 16",
+        "note": "0.4 × 0.4 is 4 tenths of 4 tenths: 0.16."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote 0.3² = 0.9. What went wrong?",
+        "choices": [
+          {
+            "t": "kept 1 decimal place",
+            "ok": true,
+            "why": "Yes. 1 place doubled is 2: 0.09."
+          },
+          {
+            "t": "multiplied by 2",
+            "why": "0.3 × 2 = 0.6, not 0.9. He kept one place."
+          },
+          {
+            "t": "squared the 3 wrong",
+            "why": "3² = 9 is right. The number of places is wrong."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "0.3² = 0.9",
+        "note": "0.3 is below 1, so its square is below 0.3: 0.09."
+      }
+    },
+    {
+      "instruction": "Careful. Is 0.4² bigger than 0.4?",
+      "check": {
+        "choices": [
+          {
+            "t": "No: 0.16 is smaller",
+            "ok": true,
+            "why": "Yes. A number below 1 gets smaller when squared."
+          },
+          {
+            "t": "Yes: 0.8 is bigger",
+            "why": "0.8 is 0.4 × 2, not 0.4²."
+          },
+          {
+            "t": "They are equal",
+            "why": "0.4² = 0.16, not 0.4."
+          }
+        ],
+        "say": "Numbers below 1 get smaller when squared."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "0.3",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " = 0.09",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "1.2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          },
+          {
+            "t": " = 1.44",
+            "id": "res2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "square the digits as a whole number",
+          "targets": [
+            "a-base"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "double the decimal places",
+          "targets": [
+            "a-idx"
+          ],
+          "highlight": [
+            "a-idx",
+            "res"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "below 1, the square is smaller",
+          "targets": [
+            "res"
+          ],
+          "tone": "red",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Work out 0.4².",
     "answer": "0.16",
@@ -85,7 +638,8 @@
         "mistakeId": "POW-7.03/m4",
         "failingStep": "POW-7.03/s3"
       }
-    ]
+    ],
+    "instruction": "Work out 0.4². Type the decimal answer."
   },
   "weDo": [
     {
@@ -96,7 +650,8 @@
         "49/100",
         "0.49",
         "0.490"
-      ]
+      ],
+      "instruction": "Work out 0.7². Type the decimal answer."
     },
     {
       "prompt": "0.05²",
@@ -106,7 +661,8 @@
         "1/400",
         "0.0025",
         "0.00250"
-      ]
+      ],
+      "instruction": "Work out 0.05². Type the decimal answer."
     },
     {
       "prompt": "2.5²",
@@ -117,7 +673,8 @@
         "6 1/4",
         "6.25",
         "6.250"
-      ]
+      ],
+      "instruction": "Work out 2.5². Type the decimal answer."
     }
   ],
   "mistakes": [

@@ -51,6 +51,550 @@
       "note": "The root only covered 5². The 12² sat outside it. The root of about 170 must be about 13, not 149."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] both bases.",
+      "big": [
+        [
+          {
+            "t": "√("
+          },
+          {
+            "t": "8",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " + "
+          },
+          {
+            "t": "15",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          },
+          {
+            "t": ")"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "base",
+        "done": "Both bases are inside the root.",
+        "notes": [
+          "inside √!"
+        ],
+        "say": "Everything under the root goes in one bracket.",
+        "wrong": "That is an index. Tap the numbers 8 and 15."
+      }
+    },
+    {
+      "instruction": "What does the root sign cover here?",
+      "big": [
+        [
+          {
+            "t": "√("
+          },
+          {
+            "t": "8",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "id": "a-idx"
+          },
+          {
+            "t": " + "
+          },
+          {
+            "t": "15",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "id": "b-idx"
+          },
+          {
+            "t": ")"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "8² + 15²",
+            "ok": true,
+            "why": "Yes. The bracket holds the whole sum."
+          },
+          {
+            "t": "only 8²",
+            "why": "The bracket covers everything under the root."
+          },
+          {
+            "t": "nothing",
+            "why": "The root covers everything inside the bracket."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "[[Build]] 169 as two 13s. Tap the 13 tile.",
+      "big": [
+        [
+          {
+            "t": "√"
+          },
+          {
+            "t": "169",
+            "role": "number",
+            "id": "a-num"
+          }
+        ]
+      ],
+      "build": {
+        "base": "13",
+        "count": 2,
+        "slots": true,
+        "counter": false,
+        "color": "green",
+        "done": "Two 13s make 169. So √169 = 13.",
+        "note": {
+          "text": "13 × 13 = 169",
+          "targets": [
+            "a-num"
+          ],
+          "side": "right",
+          "tone": "green",
+          "tilt": 4,
+          "dist": 30
+        }
+      }
+    },
+    {
+      "instruction": "Key the bracket first. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "√(5^2 + 12^2)"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Keys: √ ( 5 x² + 12 x² ) =",
+          "rows": [
+            [
+              {
+                "t": "5² + 12² = 25 + 144 = 169"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Take the root at the end",
+          "rows": [
+            [
+              {
+                "t": "√169 = 13"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Check by squaring",
+          "rows": [
+            [
+              {
+                "t": "13² = 169"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "√(5² + 12²): what goes under the root?",
+      "big": [
+        [
+          {
+            "t": "√(5^2 + 12^2)"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "the whole sum 169",
+            "ok": true,
+            "why": "Yes. Add first, then take one root."
+          },
+          {
+            "t": "only 5²",
+            "why": "Then 12² is outside: 5 + 144 = 149."
+          },
+          {
+            "t": "each term separately",
+            "why": "√25 + √144 = 5 + 12 = 17, not 13."
+          }
+        ]
+      },
+      "rule": {
+        "text": "One root over the sum:\nkey the bracket first,\nthen press √.",
+        "say": "Everything under the root goes in one bracket."
+      }
+    },
+    {
+      "instruction": "Use a calculator for √(8² + 15²).",
+      "big": [
+        [
+          {
+            "t": "√(8^2 + 15^2)"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "17",
+            "ok": true,
+            "why": "Yes. 64 + 225 = 289 and √289 = 17."
+          },
+          {
+            "t": "233",
+            "why": "233 is 8 + 225. The root must cover 15² too."
+          },
+          {
+            "t": "289",
+            "why": "You added inside, then stopped. Press √: 17."
+          },
+          {
+            "t": "23",
+            "why": "√64 + √225 = 8 + 15 = 23. Add first, then one root."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Which keys find √(6² + 8²)?",
+      "check": {
+        "choices": [
+          {
+            "t": "√ ( 6 x² + 8 x² ) =",
+            "ok": true,
+            "why": "Yes. Everything inside one bracket: √100 = 10."
+          },
+          {
+            "t": "√ 6 x² + 8 x² =",
+            "why": "The root would cover only 6²: 6 + 64 = 70."
+          },
+          {
+            "t": "6 x² + 8 x² √ =",
+            "why": "The root would act on the last part only."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "√(6² + 8²) = ?",
+      "big": [
+        [
+          {
+            "t": "√(6^2 + 8^2)"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "10",
+            "ok": true,
+            "why": "Yes. 36 + 64 = 100 and √100 = 10."
+          },
+          {
+            "t": "70",
+            "why": "70 is 6 + 64. Put 8² inside the root too."
+          },
+          {
+            "t": "100",
+            "why": "100 is before the root. √100 = 10."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Use the x² key: 13.4².",
+      "big": [
+        [
+          {
+            "t": "13.4",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "179.56",
+            "ok": true,
+            "why": "Yes. 13.4² = 179.56; about 170 makes sense."
+          },
+          {
+            "t": "3.7",
+            "why": "3.7 is about √13.4. You pressed √ instead of x²."
+          },
+          {
+            "t": "26.8",
+            "why": "26.8 is 13.4 × 2. x² multiplies 13.4 by itself."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Round only at the end. [[Press]] the buttons.",
+      "big": [
+        [
+          {
+            "t": "√50"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Keys: √ ( 50 ) =",
+          "rows": [
+            [
+              {
+                "t": "√50 = 7.0710678..."
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Round to 2 decimal places",
+          "rows": [
+            [
+              {
+                "t": "third decimal is 1: round down"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Answer",
+          "rows": [
+            [
+              {
+                "t": "√50 ≈ 7.07"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "√50 = 7.0710678. Round to 2 d.p.",
+      "big": [
+        [
+          {
+            "t": "√50"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "7.07",
+            "ok": true,
+            "why": "Yes. The third decimal is 1, so round down."
+          },
+          {
+            "t": "7.08",
+            "why": "7.08² = 50.13 is further away."
+          },
+          {
+            "t": "7.1",
+            "why": "7.1 is only 1 decimal place. Keep 7.07."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "√200 = 14.142.... Round to 1 d.p.",
+      "big": [
+        [
+          {
+            "t": "√200"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "14.1",
+            "ok": true,
+            "why": "Yes. The second decimal is 4, so round down."
+          },
+          {
+            "t": "14.2",
+            "why": "14.2² = 201.64; 14.1² is closer to 200."
+          },
+          {
+            "t": "14",
+            "why": "One decimal place keeps 14.1."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ama wrote √(8² + 15²) = 233. What did she do?",
+        "choices": [
+          {
+            "t": "left 15² outside the root",
+            "ok": true,
+            "why": "Yes. 8 + 225 = 233. Put the sum inside."
+          },
+          {
+            "t": "squared 289",
+            "why": "289² is 83521, not 233."
+          },
+          {
+            "t": "added 15 only",
+            "why": "She added 15² = 225 outside the root."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "√(8² + 15²) = 233",
+        "note": "Put everything under the root: √(64 + 225) = √289 = 17."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Ben wrote √(8² + 15²) = 83521. What key did he press?",
+        "choices": [
+          {
+            "t": "x² on 289",
+            "ok": true,
+            "why": "Yes. 289² = 83521. Press √ to go back to 17."
+          },
+          {
+            "t": "√ on 289",
+            "why": "√289 = 17, not 83521."
+          },
+          {
+            "t": "√ on each part",
+            "why": "That gives 23, not 83521."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "√(8² + 15²) = 83521",
+        "note": "The answer is smaller than 289. Press √: 17."
+      }
+    },
+    {
+      "instruction": "Careful. Does √ split over a plus?",
+      "check": {
+        "choices": [
+          {
+            "t": "No: √(6² + 8²) = 10, not 14",
+            "ok": true,
+            "why": "Yes. √100 = 10, but 6 + 8 = 14."
+          },
+          {
+            "t": "Yes: √ means half",
+            "why": "Half of 100 is 50, not 14."
+          },
+          {
+            "t": "Only for big numbers",
+            "why": "The bracket decides: add first, then one root."
+          }
+        ],
+        "say": "A root does not split over a plus."
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "√(5^2 + 12^2)",
+            "id": "q"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "√169",
+            "id": "r"
+          },
+          {
+            "t": " = 13",
+            "id": "res"
+          }
+        ],
+        [
+          {
+            "t": "√50 = 7.07",
+            "id": "r2"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "choose x² or √ to match the sign",
+          "targets": [
+            "q"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "one bracket under the root",
+          "targets": [
+            "q",
+            "r"
+          ],
+          "highlight": [
+            "q",
+            "r"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "round only at the end",
+          "targets": [
+            "res",
+            "r2"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Use a calculator to find √(8² + 15²).",
     "answer": "17",
@@ -82,7 +626,8 @@
         "mistakeId": "POW-8.02/m4",
         "failingStep": "POW-8.02/s2"
       }
-    ]
+    ],
+    "instruction": "Use a calculator to find √(8² + 15²). Type the number only."
   },
   "weDo": [
     {
@@ -94,7 +639,8 @@
         "10.0",
         "+10",
         "10.00"
-      ]
+      ],
+      "instruction": "Use a calculator to find √(6² + 8²). Type the number only."
     },
     {
       "prompt": "13.4²",
@@ -105,7 +651,8 @@
         "179 14/25",
         "179.56",
         "179.560"
-      ]
+      ],
+      "instruction": "Use the x² key to find 13.4². Type the number only."
     },
     {
       "prompt": "√200 to 1 decimal place",
@@ -116,7 +663,8 @@
         "14 1/10",
         "14.1",
         "14.10"
-      ]
+      ],
+      "instruction": "Find √200 to 1 decimal place. Type the number only."
     }
   ],
   "mistakes": [

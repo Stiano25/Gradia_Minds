@@ -1,0 +1,140 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the small 2.",
+      "big": [[{"t":"6","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "tap": {"role":"index","done":"The small 2 means two copies.","notes":["two copies!"],"say":"The small 2 means two copies.","wrong":"That is the big number. Tap the small 2."}
+    },
+    {
+      "instruction": "What does 6² mean?",
+      "big": [[{"t":"6","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"two 6s multiplied","ok":true,"why":"Yes. 6² = 6 × 6."},
+        {"t":"6 × 2","why":"6 × 2 = 12. The small 2 counts copies."},
+        {"t":"6 + 2","why":"The small 2 is not added. It counts copies."}
+      ]}
+    },
+    {
+      "instruction": "[[Build]] 6². Tap the 6 tile.",
+      "big": [[{"t":"6","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "build": {"base":"6","count":2,"slots":true,"counter":true,"color":"green","done":"Two 6s: 6 × 6 = 36.","note":{"text":"two 6s","targets":["a-idx"],"side":"right","tone":"green","tilt":4,"dist":34},"full":"Full! 6² means two 6s multiplied."}
+    },
+    {
+      "instruction": "6 × 6 = ?",
+      "big": [[{"t":"6 × 6"}]],
+      "check": {"choices": [
+        {"t":"36","ok":true,"why":"Yes. 6 × 6 = 36."},
+        {"t":"12","why":"12 is 6 × 2, not 6 × 6."},
+        {"t":"30","why":"6 × 5 = 30 is the fact before. 6 × 6 = 36."}
+      ]}
+    },
+    {
+      "instruction": "Write two copies, then multiply. [[Press]] the buttons.",
+      "big": [[{"t":"6","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "reveal": [
+        {"button":"Write two copies","rows":[[{"t":"6^2 = 6 × 6"}]]},
+        {"button":"Multiply","rows":[[{"t":"6 × 6 = 36"}]]},
+        {"button":"Check with neighbours","rows":[[{"t":"5^2 = 25 and 7^2 = 49"}]]}
+      ]
+    },
+    {
+      "instruction": "For 7², which number sentence is right?",
+      "big": [[{"t":"7","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"7 × 7 = 49","ok":true,"why":"Yes. Two copies of 7 multiplied."},
+        {"t":"7 × 2 = 14","why":"The small 2 counts copies, it is not a multiplier."},
+        {"t":"7 + 2 = 9","why":"The small 2 is not added. Multiply two copies."}
+      ]},
+      "rule": {"text":"A small 2 says:\nwrite the number twice,\nthen multiply.","say":"Two copies, multiplied. Not times 2."}
+    },
+    {
+      "instruction": "What is a²?",
+      "check": {"choices": [
+        {"t":"a × a","ok":true,"why":"Yes. Two copies of a multiplied."},
+        {"t":"2a","why":"2a is a + a. The small 2 multiplies."},
+        {"t":"a + a","why":"a + a is 2a. a² is a × a."}
+      ]}
+    },
+    {
+      "instruction": "Work out 7².",
+      "big": [[{"t":"7","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"49","ok":true,"why":"Yes. 7 × 7 = 49."},
+        {"t":"14","why":"14 is 7 × 2. The small 2 counts copies."},
+        {"t":"9","why":"9 is 7 + 2. The small 2 multiplies copies."},
+        {"t":"72","why":"72 writes the 2 beside the 7. Write 7 × 7 first."}
+      ]}
+    },
+    {
+      "instruction": "Work out 9².",
+      "big": [[{"t":"9","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"81","ok":true,"why":"Yes. 9 × 9 = 81."},
+        {"t":"18","why":"18 is 9 × 2. 9² is 9 × 9."},
+        {"t":"72","why":"9 × 8 = 72 is one row less. 9 × 9 = 81."}
+      ]}
+    },
+    {
+      "instruction": "Work out 15².",
+      "big": [[{"t":"15","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"225","ok":true,"why":"Yes. 15 × 15 = 225."},
+        {"t":"30","why":"30 is 15 × 2. Square: 15 × 15."},
+        {"t":"150","why":"15 × 10 = 150 is only part. Add 15 × 5 = 75."}
+      ]}
+    },
+    {
+      "instruction": "A square mat has side 12 cm. Find its area.",
+      "big": [[{"t":"12","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "check": {"choices": [
+        {"t":"144 cm²","ok":true,"why":"Yes. 12² = 12 × 12 = 144."},
+        {"t":"24 cm²","why":"24 is 12 × 2. Area is side × side."},
+        {"t":"120 cm²","why":"12 × 10 = 120 is part. Add 12 × 2 = 24."}
+      ]}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ama wrote 6² = 12. What did she do?","choices": [
+        {"t":"multiplied by 2","ok":true,"why":"Yes. 6² is 6 × 6 = 36."},
+        {"t":"added 6 + 6","why":"6 + 6 is 12 too, but that is doubling, not squaring."},
+        {"t":"used 6 × 6","why":"6 × 6 is 36, not 12."}
+      ]},
+      "mistake": {"wrong":"6² = 12","note":"Two copies of 6 multiplied: 6 × 6 = 36."}
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {"question":"Ben wrote 7² = 42. What did he do?","choices": [
+        {"t":"used 7 × 6","ok":true,"why":"Yes. 7 × 6 = 42. 7 × 7 = 49."},
+        {"t":"added 7 + 6","why":"7 + 6 = 13. He used 7 × 6."},
+        {"t":"doubled 21","why":"He used the fact next door: 7 × 6."}
+      ]},
+      "mistake": {"wrong":"7² = 42","note":"7 × 6 = 42 is the fact before. 7 × 7 = 49."}
+    },
+    {
+      "instruction": "Careful. Which one is NOT squaring?",
+      "check": {"choices": [
+        {"t":"7 × 2","ok":true,"why":"Yes. 7 × 2 = 14 is double, not 7 × 7."},
+        {"t":"7²","why":"7² means 7 × 7."},
+        {"t":"5 × 5","why":"5 × 5 is 5²."}
+      ],"say":"Multiplying by 2 is not squaring."}
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [{"t":"6","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"},{"t":" = 6 × 6 = 36"}],
+        [{"t":"7 × 2 = 14","id":"b"}]
+      ],
+      "recap": [
+        {"text":"small 2: two copies, multiplied","targets":["a-idx"],"side":"above","tilt":-3},
+        {"text":"not times 2, not add 2","targets":["b"],"tone":"red","side":"below","tilt":2},
+        {"text":"6 × 6 = 36 sits between 25 and 49","targets":["a-base"],"tone":"green","side":"below","tilt":-2,"show":1}
+      ]
+    }
+  ],
+  "youDoInstruction": "Work out 7². Type the number only.",
+  "weDoInstructions": [
+    "Work out 9². Type the number only.",
+    "Work out 15². Type the number only.",
+    "Grace says 10² is 20. Work out 10². Type the number only."
+  ]
+}
