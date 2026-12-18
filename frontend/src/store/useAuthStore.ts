@@ -16,6 +16,7 @@ interface AuthState {
     email: string
     password: string
     phone?: string
+    whatsapp_opt_in?: boolean
     is_adult?: boolean
     privacy_accepted?: boolean
     privacy_version?: string

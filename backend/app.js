@@ -7,6 +7,7 @@ import profileRoutes from './family/routes/index.js';
 import paymentRoutes from './payments/routes/index.js';
 import { apiLimiter } from './middleware/rateLimiter.js';
 import logger from './utils/logger.js';
+import { runWhatsAppCron as cronWhatsAppHandler, handleReawapWebhook } from './whatsapp/handlers.js';
 
 export function createApp() {
   const app = express();
@@ -49,8 +50,16 @@ export function createApp() {
     return apiLimiter(req, res, next);
   });
 
+  app.post(
+    '/api/webhooks/reawap',
+    express.raw({ type: 'application/json', limit: '64kb' }),
+    handleReawapWebhook
+  );
+
   app.use(express.json({ limit: '10mb' }));
   app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+  app.get('/api/whatsapp/cron', cronWhatsAppHandler);
 
   // Routes
   app.use('/api/admin', adminRoutes);

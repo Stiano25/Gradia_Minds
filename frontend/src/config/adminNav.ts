@@ -78,6 +78,12 @@ export const adminNavGroups: AdminNavGroup[] = [
         description: 'Learners, parents and admins',
       },
       {
+        label: 'WhatsApp',
+        path: '/admin/whatsapp',
+        icon: ChatText,
+        description: 'Send a message to selected opted-in parents',
+      },
+      {
         label: 'Reports',
         path: '/admin/reports',
         icon: ClipboardText,

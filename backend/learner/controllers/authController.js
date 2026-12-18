@@ -7,6 +7,8 @@ import {
   verifyRefreshToken
 } from '../../utils/jwt.js';
 import { recordConsent } from '../../family/services/consentService.js';
+import { normalizeWhatsAppPhone } from '../../whatsapp/reawapClient.js';
+import { setParentWhatsAppPreference } from '../../whatsapp/messageService.js';
 import logger from '../../utils/logger.js';
 
 // Pre-computed bcrypt hash of a random string used to prevent timing enumeration attacks
@@ -37,9 +39,17 @@ const authResponse = (user, message) => {
 };
 
 // Register a new parent (public registration ALWAYS creates a parent account; roles in body are ignored)
-export const registerParent = async (req, res, { recordConsentFn = recordConsent } = {}) => {
+export const registerParent = async (
+  req,
+  res,
+  {
+    recordConsentFn = recordConsent,
+    setWhatsAppPreferenceFn = setParentWhatsAppPreference
+  } = {}
+) => {
   try {
     const { name, email, password, grade, phone } = req.body;
+    const whatsappOptIn = req.body?.whatsapp_opt_in === true || req.body?.whatsapp_opt_in === 'true';
     const isAdult = req.body?.is_adult ?? req.body?.isAdult;
     const privacyAccepted = req.body?.privacy_accepted ?? req.body?.privacyAccepted;
     const privacyVersion = req.body?.privacy_version || req.body?.privacyVersion || '2026-11-27';
@@ -54,6 +64,10 @@ export const registerParent = async (req, res, { recordConsentFn = recordConsent
 
     if (privacyAccepted !== true && privacyAccepted !== 'true') {
       return res.status(400).json({ error: 'Acceptance of the Privacy Notice is required to register' });
+    }
+
+    if (whatsappOptIn && !normalizeWhatsAppPhone(phone)) {
+      return res.status(400).json({ error: 'A valid international phone number is required to enable WhatsApp updates' });
     }
 
     if (password.length < 6) {
@@ -96,6 +110,21 @@ export const registerParent = async (req, res, { recordConsentFn = recordConsent
       const error = new Error('Unable to record required consent. Registration was not completed.');
       error.status = 500;
       throw error;
+    }
+
+    if (whatsappOptIn) {
+      try {
+        await setWhatsAppPreferenceFn(user.id, true, 'signup');
+      } catch (consentErr) {
+        try {
+          await User.deleteById(user.id);
+        } catch (rollbackError) {
+          logger.error(`Failed to remove account after WhatsApp consent recording failed: ${rollbackError.message}`);
+        }
+        const error = new Error('Unable to record WhatsApp consent. Registration was not completed.');
+        error.status = 500;
+        throw error;
+      }
     }
 
     logger.info(`Parent registered successfully: ${user.id} (${user.email}) [role: parent]`);
