@@ -35,6 +35,9 @@ const OldPlayerGate = lazy(() =>
 const AdminUsers = lazy(() =>
   import('@/pages/admin/Users').then((m) => ({ default: m.AdminUsers }))
 )
+const AdminWhatsApp = lazy(() =>
+  import('@/pages/admin/WhatsApp').then((m) => ({ default: m.AdminWhatsApp }))
+)
 const AdminPlans = lazy(() =>
   import('@/pages/admin/Plans').then((m) => ({ default: m.AdminPlans }))
 )
@@ -272,6 +275,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole="admin">
               <AdminUsers />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/whatsapp"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminWhatsApp />
             </ProtectedRoute>
           }
         />

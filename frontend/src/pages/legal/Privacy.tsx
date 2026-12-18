@@ -56,8 +56,9 @@ export function Privacy() {
           <div className="prose">
             <h2 id="keep">What we keep</h2>
             <p>
-              <b>About you:</b> your name, email and phone number. The phone number is only for M-Pesa payments. Your
-              password is stored scrambled, so nobody can read it.
+              <b>About you:</b> your name, email and phone number. We use your phone number for M-Pesa payments and,
+              only if you opt in, WhatsApp learning updates, subscription reminders and important platform messages.
+              Your password is stored scrambled, so nobody can read it.
             </p>
             <p>
               <b>About your child:</b> a nickname, their grade (7, 8 or 9), birth month and year, an avatar from our set,
@@ -75,8 +76,14 @@ export function Privacy() {
               <li>To match the questions to what your child already knows.</li>
               <li>To send you a weekly summary of how they are doing.</li>
               <li>To check your subscription or pilot access.</li>
+              <li>To send optional WhatsApp notifications if you enable them in sign-up or Parent Settings.</li>
             </ul>
-            <p>We use it for nothing else.</p>
+            <p>
+              WhatsApp notifications contain a short message and a link to the signed-in parent area, not your child's
+              detailed learning data. ReaWap, our WhatsApp messaging provider, processes the phone number, message and
+              delivery status to send and track the notification. We redact message content and recipient numbers in our
+              delivery records after 90 days. Turn messages off in Parent Settings or reply STOP.
+            </p>
 
             <h2 id="pins">PINs</h2>
             <p>
@@ -110,7 +117,7 @@ export function Privacy() {
               <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
             </p>
             <p className="ref">Kenya Data Protection Act 2019, Part IV: your rights over your data.</p>
-            <p className="ref">Notice version 2026-11-27.</p>
+            <p className="ref">Notice version 2026-12-18.</p>
           </div>
         </article>
         <section className="pg-end">

@@ -1,4 +1,5 @@
 import express from 'express';
+import { parentWhatsAppRouter } from '../../whatsapp/routes.js';
 import { authenticate, requireRole } from '../../middleware/auth.js';
 import {
   getParentChildLessonCatalog,
@@ -17,5 +18,6 @@ router.get('/child/:id/progress', getParentChildProgress);
 router.get('/child/:id/lesson-catalog', getParentChildLessonCatalog);
 router.get('/child/:id/weekly-report', getParentChildWeeklyReport);
 router.post('/child/:id/weekly-action', postParentWeeklyActionResponse);
+router.use('/whatsapp', parentWhatsAppRouter);
 
 export default router;

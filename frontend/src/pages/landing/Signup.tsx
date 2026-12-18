@@ -32,6 +32,7 @@ export const Signup = () => {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [isAdult, setIsAdult] = useState(false)
   const [acceptedPrivacy, setAcceptedPrivacy] = useState(false)
+  const [whatsappOptIn, setWhatsappOptIn] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
@@ -99,9 +100,10 @@ export const Signup = () => {
         email: email.trim().toLowerCase(),
         password,
         phone: phone.trim(),
+        whatsapp_opt_in: whatsappOptIn,
         is_adult: true,
         privacy_accepted: true,
-        privacy_version: '2026-11-27',
+        privacy_version: '2026-12-18',
       })
 
       if (!result.success) {
@@ -173,10 +175,10 @@ export const Signup = () => {
           <h1 className="ax-h">{STEPS[step].title}</h1>
           {STEPS[step].lead && <p className="ax-lead">{STEPS[step].lead}</p>}
           {step === 0 && (
-            <AxField id="name" label="Full name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Mary Wanjiku" autoComplete="name" autoFocus />
+            <AxField id="name" label="Full name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Edwin Mutisya" autoComplete="name" autoFocus />
           )}
           {step === 1 && (
-            <AxField id="email" label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="e.g. mary@example.com" autoComplete="email" autoFocus />
+            <AxField id="email" label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="e.g. mutisyaedwin@example.com" autoComplete="email" autoFocus />
           )}
           {step === 2 && (
             <AxField id="phone" label="M-Pesa phone number" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 0712 345 678" autoComplete="tel" autoFocus />
@@ -198,6 +200,9 @@ export const Signup = () => {
                   Privacy &amp; Child Data Notice
                 </Link>
                 .
+              </AxTick>
+              <AxTick checked={whatsappOptIn} onChange={setWhatsappOptIn}>
+                Send me weekly family learning updates and subscription reminders on WhatsApp. I can turn this off in settings or reply STOP.
               </AxTick>
             </div>
           )}

@@ -13,6 +13,7 @@ import {
   LogOut,
   Users,
   CreditCard,
+  MessageCircle,
   UserCog,
   type LucideIcon,
 } from 'lucide-react'
@@ -39,6 +40,11 @@ export const ParentSettings = () => {
   const [access, setAccess] = useState<FamilyAccessSummary | null>(null)
   const [billingLoading, setBillingLoading] = useState(true)
   const [billingError, setBillingError] = useState('')
+  const [whatsappPhone, setWhatsappPhone] = useState<string | null>(null)
+  const [whatsappEnabled, setWhatsappEnabled] = useState(false)
+  const [whatsappLoading, setWhatsappLoading] = useState(true)
+  const [whatsappSaving, setWhatsappSaving] = useState(false)
+  const [whatsappError, setWhatsappError] = useState('')
 
   // Edit Child State
   const [editingChild, setEditingChild] = useState<FamilyProfile | null>(null)
@@ -69,6 +75,7 @@ export const ParentSettings = () => {
   useEffect(() => {
     loadFamilyData()
     loadBillingData()
+    loadWhatsAppPreferences()
   }, [])
 
   const loadFamilyData = async () => {
@@ -100,6 +107,38 @@ export const ParentSettings = () => {
       setBillingError(err instanceof Error ? err.message : 'Failed to load payment information')
     } finally {
       setBillingLoading(false)
+    }
+  }
+
+  const loadWhatsAppPreferences = async () => {
+    setWhatsappLoading(true)
+    setWhatsappError('')
+    try {
+      const preferences = await api.parent.getWhatsAppPreferences()
+      setWhatsappPhone(preferences.phone)
+      setWhatsappEnabled(preferences.enabled)
+    } catch (err) {
+      setWhatsappError(err instanceof Error ? err.message : 'Failed to load WhatsApp preferences')
+    } finally {
+      setWhatsappLoading(false)
+    }
+  }
+
+  const updateWhatsAppPreference = async (enabled: boolean) => {
+    setWhatsappSaving(true)
+    setWhatsappError('')
+    try {
+      const preferences = await api.parent.updateWhatsAppPreferences(enabled)
+      setWhatsappPhone(preferences.phone)
+      setWhatsappEnabled(preferences.enabled)
+      setStatusMessage({
+        type: 'success',
+        text: enabled ? 'WhatsApp updates are enabled.' : 'WhatsApp updates are turned off.',
+      })
+    } catch (err) {
+      setWhatsappError(err instanceof Error ? err.message : 'Failed to update WhatsApp preferences')
+    } finally {
+      setWhatsappSaving(false)
     }
   }
 
@@ -193,6 +232,7 @@ export const ParentSettings = () => {
   const railItems: { id: string; label: string; Icon: LucideIcon }[] = [
     { id: 'children', label: 'Children', Icon: Users },
     ...(parent ? [{ id: 'parent-pin', label: 'Parent PIN', Icon: KeyRound }] : []),
+    { id: 'whatsapp', label: 'WhatsApp', Icon: MessageCircle },
     { id: 'plan', label: 'Plan and payments', Icon: CreditCard },
     { id: 'account', label: 'Account', Icon: UserCog },
   ]
@@ -201,7 +241,7 @@ export const ParentSettings = () => {
   const [activeRail, setActiveRail] = useState('children')
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return
-    const sections = ['children', 'parent-pin', 'plan', 'account']
+    const sections = ['children', 'parent-pin', 'whatsapp', 'plan', 'account']
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el))
     const observer = new IntersectionObserver((entries) => {
@@ -362,6 +402,41 @@ export const ParentSettings = () => {
                 </div>
               </section>
             )}
+
+            <section id="whatsapp" className="gp-section" aria-labelledby="whatsapp-title">
+              <h2 id="whatsapp-title" className="gp-h">
+                <span className="gp-hico" aria-hidden="true"><MessageCircle className="h-5 w-5" strokeWidth={2.25} /></span>
+                WhatsApp updates
+              </h2>
+              <p className="mb-4 max-w-2xl text-[15px] text-[#4A465C]">
+                Receive a weekly family learning report and subscription reminders at the phone number on your account.
+                The message links back to your signed-in parent dashboard; it will not include your child’s detailed learning data.
+              </p>
+              {whatsappPhone && (
+                <p className="mb-4 text-[14px] text-[#4A465C]">WhatsApp number: {whatsappPhone}</p>
+              )}
+              {whatsappError && <p role="alert" className="mb-3 text-[14px] text-[#A8232F]">{whatsappError}</p>}
+              <label className="flex max-w-2xl items-start gap-3 text-[15px] text-[#14111F]">
+                <input
+                  type="checkbox"
+                  checked={whatsappEnabled}
+                  disabled={whatsappLoading || whatsappSaving || !whatsappPhone}
+                  onChange={(event) => void updateWhatsAppPreference(event.target.checked)}
+                  className="mt-1 h-4 w-4 accent-[#038A43]"
+                />
+                <span>
+                  {whatsappSaving ? 'Saving…' : 'I agree to receive these WhatsApp messages.'}
+                  <span className="mt-1 block text-[13px] text-[#4A465C]">
+                    This is optional. Turn it off here or reply STOP at any time.
+                  </span>
+                </span>
+              </label>
+              {!whatsappPhone && !whatsappLoading && (
+                <p className="mt-3 text-[13px] text-[#A8232F]">
+                  Add a valid phone number to your account before enabling WhatsApp updates.
+                </p>
+              )}
+            </section>
 
             {/* Plan and payments */}
             <section id="plan" className="gp-section" aria-labelledby="plan-title">

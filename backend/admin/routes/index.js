@@ -15,6 +15,7 @@ import learnerReportRoutes from './learnerReport.js';
 import stepContentRoutes from './stepContent.js';
 import skillMapRoutes from './skillMap.js';
 import { authenticate, requireRole } from '../../middleware/auth.js';
+import { adminWhatsAppRouter } from '../../whatsapp/routes.js';
 import {
   listAllPlans,
   updatePilotAccess,
@@ -33,6 +34,7 @@ router.use('/sub-strands', subStrandRoutes);
 router.use('/notes', noteRoutes);
 router.use('/quizzes', quizRoutes);
 router.use('/users', userRoutes);
+router.use('/whatsapp', adminWhatsAppRouter);
 router.use('/analytics', analyticsRoutes);
 router.use('/upload', uploadRoutes);
 router.use('/knowledge', knowledgeRoutes);

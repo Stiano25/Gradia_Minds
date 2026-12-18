@@ -106,7 +106,8 @@ Open product decisions:
 - Not verified against live Supabase data. English labels and common Kiswahili family/topic labels are provided locally; unrecognized stored skill names may still appear in English.
 
 ## Subscription administration and reminders (16 Dec 2026)
-- Admin Users shows parent access as pilot, active, trial, grace, expired, or no plan; admins can grant/remove pilot access with `PATCH /api/admin/users/:id/pilot`.
-- Learner access, child creation, per-child plan slots, and Gradia ID login are covered by subscription enforcement tests. Set `SUBSCRIPTION_GATE_ENABLED=true` in the backend environment to enforce access.
-- Apply `backend/database/migration_subscription_reminders.sql` manually after `migration_payments.sql`. WhatsApp reminders are opt-in by default and have delivery tracking fields; no reminder sender or scheduled expiry job is configured yet. `expire_elapsed_subscriptions()` must be invoked by a trusted scheduler/service role.
-- Migration has not been applied or verified against live Supabase.
+- Admin Users shows parent access as pilot, active, trial, grace, expired, or no plan; admins can grant/remove pilot access with 
+
+## ReaWap WhatsApp notifications (18 Dec 2026)
+- Parents can opt in at signup or in Parent Settings; WhatsApp messages default to off. Parents can also opt out in settings or reply `STOP`, and `START` re-enables provider opt-in. Consent changes are audit-logged.
+- The Vercel Cron endpoint runs daily at 08:00 Africa/Nairobi. It queues Monday parent learning reports and subscription notices 3 and 1 days before expiry and after the existing one-hour grace period. WhatsApp messages contain secure dashboard links rather than detailed child learning data.
