@@ -15,7 +15,7 @@ import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
 import type { FamilyProfile } from '@/types'
 import type { FamilyAccessSummary, PaymentRecord, SubscriptionStatus } from '@/lib/api'
-import { PinBoxes } from '@/components/auth/PinBoxes'
+import { PinKeypad } from '@/components/auth/PinKeypad'
 import { AvatarPicker } from '@/components/auth/AvatarPicker'
 import { Avatar } from '@/components/avatars'
 import { BandTitle } from '@/components/parent/BandSlots'
@@ -341,8 +341,8 @@ export const ParentSettings = () => {
         </p>
         <form onSubmit={handleDeleteChild}>
           <div className="gs-field">
-            <label htmlFor="delete-pin" className="gs-flabel">Parent 4-digit PIN</label>
-            <PinBoxes id="delete-pin" label="Parent 4-digit PIN" value={parentPinForDelete} onChange={setParentPinForDelete} />
+            <p className="gs-flabel" id="delete-pin">Parent PIN</p>
+            <PinKeypad label="Parent PIN" value={parentPinForDelete} onChange={setParentPinForDelete} />
           </div>
           <div className="gs-actions">
             <button type="submit" disabled={deletingChildLoading || parentPinForDelete.length !== 4} className="gs-main is-yellow">
@@ -375,12 +375,12 @@ export const ParentSettings = () => {
             />
           </div>
           <div className="gs-field">
-            <label htmlFor="reset-pin" className="gs-flabel">New 4-digit PIN</label>
-            <PinBoxes id="reset-pin" label="New 4-digit PIN" value={newPin} onChange={setNewPin} />
+            <p className="gs-flabel" id="reset-pin">{isParentPin ? 'Your new PIN' : `${pinResetTarget.name}'s new PIN`}</p>
+            <PinKeypad label="New 4-digit PIN" value={newPin} onChange={setNewPin} />
           </div>
           <div className="gs-field">
-            <label htmlFor="reset-pin-again" className="gs-flabel">Type the new PIN again</label>
-            <PinBoxes id="reset-pin-again" label="Type the new 4-digit PIN again" value={confirmNewPin} onChange={setConfirmNewPin} />
+            <p className="gs-flabel" id="reset-pin-again">Type the new PIN again</p>
+            <PinKeypad label="Type the new 4-digit PIN again" value={confirmNewPin} onChange={setConfirmNewPin} bad={confirmNewPin.length === 4 && newPin.length === 4 && newPin !== confirmNewPin} />
             {confirmNewPin.length === 4 && newPin.length === 4 && newPin !== confirmNewPin && (
               <p role="alert" className="gs-err" style={{ marginTop: 8 }}>The two PINs do not match. Try again.</p>
             )}

@@ -45,7 +45,7 @@ export type NextNodeTask = {
   stuckTitle?: string | null
 }
 
-/** The laptop layout starts here. Keep in sync with learner-home.css and PinPad.tsx. */
+/** The laptop layout starts here. Keep in sync with learner-home.css. */
 export const LAPTOP_QUERY = '(min-width: 900px)'
 
 /** Welcome conversation timing (ms from the moment the bubble appears). */

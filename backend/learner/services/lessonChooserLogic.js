@@ -20,6 +20,13 @@ export const lessonIsMastered = (learningOutcomeKeys = [], masteryByKey = new Ma
   learningOutcomeKeys.length > 0 &&
   learningOutcomeKeys.every((key) => masteryByKey.get(key)?.status === 'mastered');
 
+// Card level for the finishing moments, derived only from existing data: 0 = not learned yet, 1 = Learned (lesson completed),
+// 5 = Mastered (every outcome mastered). The middle levels (2 to 4) depend on time and are not derived here.
+export const lessonLevel = (completed, learningOutcomeKeys = [], masteryByKey = new Map()) => {
+  if (lessonIsMastered(learningOutcomeKeys, masteryByKey)) return 5;
+  return completed ? 1 : 0;
+};
+
 export const isSupportedLessonQuestion = (question) =>
   Number.isInteger(question?.correctAnswerIndex) ||
   ['string', 'number', 'boolean'].includes(typeof question?.correctAnswer) ||

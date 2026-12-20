@@ -9,6 +9,7 @@ import { Login } from '@/pages/landing/Login'
 import { LoginParent } from '@/pages/landing/LoginParent'
 import { LoginLearnerId } from '@/pages/landing/LoginLearnerId'
 import { LoginLearnerPin } from '@/pages/landing/LoginLearnerPin'
+import { LoginLearnerSetup } from '@/pages/landing/LoginLearnerSetup'
 import { Landing } from '@/pages/landing/Landing'
 import { About } from '@/pages/landing/gradia/About'
 import { Blog } from '@/pages/landing/gradia/Blog'
@@ -246,6 +247,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/login/learner" element={<LoginLearnerId />} />
         <Route path="/login/learner/pin" element={<LoginLearnerPin />} />
+        <Route path="/login/learner/setup" element={<LoginLearnerSetup />} />
         <Route path="/login/parent" element={<LoginParent />} />
         <Route path="/signup" element={<Signup />} />
         <Route

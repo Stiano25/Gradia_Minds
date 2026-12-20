@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api } from '@/lib/api'
+import { useAuthStore } from '@/store/useAuthStore'
 import { useSignedInRedirect } from './LoginParts'
 import { AuthFrame, AxError, AxField } from '../auth-ui/AuthFrame'
 
@@ -11,6 +12,7 @@ export const LoginLearnerId = () => {
   const [loading, setLoading] = useState(false)
   const [ghost, setGhost] = useState(false)
   const navigate = useNavigate()
+  const { loginWithGradiaId } = useAuthStore()
   const redirecting = useSignedInRedirect()
   if (redirecting) return null
 
@@ -22,6 +24,21 @@ export const LoginLearnerId = () => {
     setLoading(true)
     try {
       const res = await api.profiles.gradiaLookup(id)
+      if (res.needsSetup) {
+        // First login: no PIN yet. The server hands back a short-lived setup token; the child picks a picture and PIN.
+        const first = await loginWithGradiaId(id, '')
+        if (first.subscriptionRequired) {
+          navigate('/subscription-required', { replace: true })
+          return
+        }
+        if (first.needsSetup && first.setupToken) {
+          navigate('/login/learner/setup', { state: { setupToken: first.setupToken, displayName: res.displayName, backTo: '/login/learner' } })
+          return
+        }
+        setError('Something went wrong. Please try again.')
+        setLoading(false)
+        return
+      }
       navigate('/login/learner/pin', { state: { gradiaId: id, displayName: res.displayName } })
     } catch (err: any) {
       if (err?.status === 404) setError("We can't find that ID. Check it and try again, or ask your parent.")
@@ -39,7 +56,7 @@ export const LoginLearnerId = () => {
       side={{
         head: 'Log in as a',
         green: 'learner',
-        text: 'Your parent sets your Gradia ID and your PIN. If you forgot either, ask them.',
+        text: 'Your parent gives you your Gradia ID. You choose your own PIN. If you forgot either, ask them.',
         note: 'ID first, then PIN',
       }}
     >

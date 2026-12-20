@@ -4,6 +4,7 @@ import {
   enterProfile,
   lookupGradiaId,
   loginWithGradiaId,
+  setupChildPinAndAvatar,
   createChildProfile,
   updateChildProfile,
   resetProfilePin,
@@ -89,6 +90,20 @@ export const gradiaLoginHandler = async (req, res) => {
   } catch (error) {
     logger.error('Error in Gradia ID login:', error.message || error);
     res.status(error.status || 500).json({ error: error.status && error.status < 500 ? error.message : 'Something went wrong. Please try again.' });
+  }
+};
+
+export const childSetupHandler = async (req, res) => {
+  try {
+    const result = await setupChildPinAndAvatar(req.user.id, req.body || {});
+    if (result.subscriptionRequired) return res.status(402).json(result);
+    res.json(result);
+  } catch (error) {
+    logger.error('Error in child PIN setup:', error.message || error);
+    res.status(error.status || 500).json({
+      error: error.status && error.status < 500 ? error.message : 'Something went wrong. Please try again.',
+      ...(error.code ? { code: error.code } : {})
+    });
   }
 };
 
@@ -183,6 +198,7 @@ export default {
   enterProfileHandler,
   gradiaLookupHandler,
   gradiaLoginHandler,
+  childSetupHandler,
   createChildHandler,
   updateChildHandler,
   resetPinHandler,

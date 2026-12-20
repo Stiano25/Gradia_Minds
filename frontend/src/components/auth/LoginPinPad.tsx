@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { PinBoxes } from './PinBoxes'
+import { PinDots } from './PinKeypad'
 import '@/styles/login-flow.css'
 
 export interface LoginPinResult {
@@ -8,6 +8,8 @@ export interface LoginPinResult {
   /** 423 or lock: seconds the child must wait before another try. */
   retryAfterSeconds?: number
   locked?: boolean
+  /** Free tries left after a wrong PIN (server sends 2, 1, 0). */
+  remainingAttempts?: number
 }
 
 interface LoginPinPadProps {
@@ -16,20 +18,29 @@ interface LoginPinPadProps {
   onSuccess?: () => void
   /** Show the "Forgot?" key (screen 3). Tapping it explains who can reset the PIN. */
   showForgot?: boolean
+  /** A wait that is already running (a profile the server locked earlier), as an ISO time. */
+  lockedUntil?: string | null
   /** Extra line shown above the pad, for example an error from the page. */
   children?: ReactNode
 }
 
 const PIN_LENGTH = 4
 
-/** Dots plus a big custom number pad. Auto-submits on the 4th digit. Used by the learner login and the profile picker. */
-export const LoginPinPad = ({ onSubmit, onSuccess, showForgot = false, children }: LoginPinPadProps) => {
+/** "30 seconds" counting down; from a minute up, "2 min 5 s". */
+const formatWait = (secs: number) =>
+  secs < 60 ? `${secs} ${secs === 1 ? 'second' : 'seconds'}` : `${Math.floor(secs / 60)} min ${secs % 60} s`
+
+/** Dots plus a big custom number pad. Auto-submits on the 4th digit. The one PIN design: learner login, profile picker (learner, parent, admin), parent checks. */
+export const LoginPinPad = ({ onSubmit, onSuccess, showForgot = false, lockedUntil, children }: LoginPinPadProps) => {
   const [pin, setPin] = useState('')
   const [busy, setBusy] = useState(false)
   const [shake, setShake] = useState(false)
   const [message, setMessage] = useState('')
   const [bad, setBad] = useState(false)
-  const [until, setUntil] = useState<number | null>(null)
+  const [until, setUntil] = useState<number | null>(() => {
+    const t = lockedUntil ? Date.parse(lockedUntil) : NaN
+    return Number.isFinite(t) && t > Date.now() ? t : null
+  })
   const [now, setNow] = useState(() => Date.now())
   const [forgotShown, setForgotShown] = useState(false)
   const alive = useRef(true)
@@ -86,11 +97,18 @@ export const LoginPinPad = ({ onSubmit, onSuccess, showForgot = false, children 
       setPin('')
       setBad(true)
       if (res.retryAfterSeconds && res.retryAfterSeconds > 0) {
+        // The wait is drawn from the countdown below ("Wait 30 seconds, then try again")
         setNow(Date.now())
         setUntil(Date.now() + res.retryAfterSeconds * 1000)
-        setMessage('Wait a moment, then try again')
       } else if (res.locked) {
         setMessage(res.message || 'Too many tries. Ask your parent for help.')
+      } else if (typeof res.remainingAttempts === 'number') {
+        // Same counts as the server: 3 free tries, the 4th wrong PIN starts the wait
+        setMessage(
+          res.remainingAttempts > 0
+            ? `That's not it. ${res.remainingAttempts} ${res.remainingAttempts === 1 ? 'try' : 'tries'} left.`
+            : "That's not it. One more miss and you wait 30 seconds.",
+        )
       } else {
         setMessage(res.message || "That's not it. Try again.")
       }
@@ -127,11 +145,11 @@ export const LoginPinPad = ({ onSubmit, onSuccess, showForgot = false, children 
     return () => window.removeEventListener('keydown', onKey)
   }, [press, back])
 
-  const status = cooling ? `${message} (${waitLeft}s)` : forgotShown ? 'Ask your parent to reset your PIN.' : message
+  const status = cooling ? `Wait ${formatWait(waitLeft)}, then try again` : forgotShown ? 'Ask your parent to reset your PIN.' : message
 
   return (
     <div className="lg-pin">
-      <PinBoxes value={pin} shake={shake} length={PIN_LENGTH} />
+      <PinDots value={pin} shake={shake} length={PIN_LENGTH} bad={bad && !forgotShown} />
       <p className={`lg-pin-msg${bad && !forgotShown ? ' bad' : ''}`} role="status" aria-live="polite">
         {status}
       </p>

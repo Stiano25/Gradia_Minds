@@ -42,6 +42,8 @@ export const DatabaseLessonPlayer = () => {
   const [mastered, setMastered] = useState(false)
   const [deck, setDeck] = useState<{ title: string }[] | null>(null)
   const [showDeck, setShowDeck] = useState(false)
+  // The server's level after the answer that finished the lesson (5 = Mastered); used until the catalog lookup answers.
+  const [levelAfter, setLevelAfter] = useState<number | null>(null)
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -87,8 +89,8 @@ export const DatabaseLessonPlayer = () => {
         if (here) {
           setFamily(here.familyName)
           setMastered(!!here.mastered)
-          // Deck complete = every lesson of the family for this grade is done. This reads "completed", the nearest signal the app has to
-          // "learned"; a real learned signal from the server is still to be built.
+          // Deck complete = this lesson just reached Learned (server signal, see celebrate below) and every other lesson of the
+          // family for this grade is already completed.
           const mates = catalog.lessons.filter((l) => l.familyId === here.familyId && l.grade === here.grade).sort((a, b) => a.lessonOrder - b.lessonOrder)
           if (mates.length >= 2 && mates.every((l) => l.lessonId === id || l.completed)) setDeck(mates.map((l) => ({ title: l.title })))
         }
@@ -108,7 +110,11 @@ export const DatabaseLessonPlayer = () => {
       const result = await api.learner.answerLessonQuestion(id, { questionId, response })
       const answeredAt = new Date().toISOString()
       setResults((current) => ({ ...current, [questionId]: result }))
-      if (result.completed && !data.progress.completed) setCelebrate(true)
+      // The moment fires from the server's derived signal (the lesson just reached Learned), not from the client's own flag.
+      if (result.justLearned) {
+        setLevelAfter(result.levelAfter ?? null)
+        setCelebrate(true)
+      }
       setData((current) => current ? {
         ...current,
         state: {
@@ -142,7 +148,7 @@ export const DatabaseLessonPlayer = () => {
     <article className="mx-auto max-w-3xl space-y-6 p-4 pb-12 sm:p-6">
       {celebrate && !showDeck && (
         <BigWinStage
-          kind={mastered ? 'mastered' : 'lesson'}
+          kind={mastered || levelAfter === 5 ? 'mastered' : 'lesson'}
           detail={data.lesson.title}
           card={{ title: data.lesson.title, family, grade: data.lesson.grade, steps: data.lesson.keyConcepts }}
           // The card goes into the deck, then the Lessons tab opens (the whole deck first when it is now complete).

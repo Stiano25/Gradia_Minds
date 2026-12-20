@@ -194,6 +194,27 @@ export class User {
     return data ? this.mapToModel(data) : null;
   }
 
+  /**
+   * Update only while pin_hash is still null (first-login PIN setup).
+   * Returns the updated row, or null when a PIN already exists.
+   */
+  static async updateIfNoPin(id, updates) {
+    const client = getDbClient();
+    const { data, error } = await client
+      .from(this.tableName)
+      .update({
+        ...updates,
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', id)
+      .is('pin_hash', null)
+      .select()
+      .maybeSingle();
+
+    if (error) throw error;
+    return data ? this.mapToModel(data) : null;
+  }
+
   static async deleteById(id) {
     const client = getDbClient();
     const { error } = await client

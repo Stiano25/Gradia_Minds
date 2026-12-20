@@ -56,6 +56,24 @@ export const signProfileToken = (user, parentId = null) => {
 };
 
 /**
+ * Sign a short-lived setup token for a child who has no PIN yet (first login).
+ * Carries `setupOnly`: normal routes reject it; only the child setup route accepts it.
+ */
+export const signSetupToken = (user, parentId = null) => {
+  const payload = {
+    id: user.id,
+    role: user.role,
+    grade: user.grade ?? null,
+    name: user.name,
+    parentId: parentId || user.parentId || user.parent_id || null,
+    tokenType: 'setup',
+    setupOnly: true
+  };
+
+  return jwt.sign(payload, getSecret(), { expiresIn: '15m' });
+};
+
+/**
  * Sign an access token for an authenticated user (legacy / direct access compatibility).
  */
 export const signToken = (user) => {
@@ -130,6 +148,7 @@ export const verifyRefreshToken = (token) => {
 export default {
   signAccountToken,
   signProfileToken,
+  signSetupToken,
   signToken,
   signRefreshToken,
   verifyToken,

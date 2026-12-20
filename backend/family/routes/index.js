@@ -5,6 +5,7 @@ import {
   enterProfileHandler,
   gradiaLookupHandler,
   gradiaLoginHandler,
+  childSetupHandler,
   createChildHandler,
   updateChildHandler,
   resetPinHandler,
@@ -13,6 +14,7 @@ import {
 } from '../controllers/profileController.js';
 import {
   authenticate,
+  authenticateSetup,
   requireAccountToken,
   requireProfileToken,
   requireRole
@@ -25,6 +27,9 @@ const router = express.Router();
 // 0. Public learner login by Gradia ID (no token)
 router.post('/gradia/lookup', gradiaLoginLimiter, gradiaLookupHandler);
 router.post('/gradia/login', gradiaLoginLimiter, gradiaLoginHandler);
+
+// 0b. Child chooses their own PIN and picture on first login (setup token only, only while no PIN is set)
+router.post('/child/setup', gradiaLoginLimiter, authenticateSetup, childSetupHandler);
 
 // 1. Account-level routes (requires Account Token)
 router.get('/', authenticate, requireAccountToken, getProfiles);

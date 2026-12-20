@@ -1,13 +1,12 @@
 import { useState, useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { AnimatePresence } from 'framer-motion'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Plus, Lock } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api, type FamilyAccessSummary } from '@/lib/api'
 import type { FamilyProfile } from '@/types'
-import { PinPad } from '@/components/auth/PinPad'
 import { LoginPinPad, type LoginPinResult } from '@/components/auth/LoginPinPad'
-import { LgBack } from '@/pages/landing/LoginParts'
+import { PinScreen } from '@/components/auth/PinScreen'
+import { PinCreate } from '@/components/auth/PinCreate'
 import { Avatar } from '@/components/avatars'
 import { Logo } from '@/components/brand/Logo'
 import { LearnerWizard, type NewLearner } from '@/pages/auth-ui/LearnerWizard'
@@ -19,6 +18,7 @@ const isAdminProfile = (profile?: FamilyProfile | null) => (profile?.role as str
 
 export const ProfilePicker = () => {
   const navigate = useNavigate()
+  const location = useLocation()
   const { enterProfile, logout, initializeAuth } = useAuthStore()
 
   const [profiles, setProfiles] = useState<FamilyProfile[]>([])
@@ -83,6 +83,34 @@ export const ProfilePicker = () => {
     }
   }
 
+  // A child with no PIN yet chooses their own picture and PIN (first login), not the parent
+  const startChildSetup = async (profile: FamilyProfile) => {
+    try {
+      const res = await api.profiles.enterProfile(profile.id, '')
+      if (res.needsSetup && res.setupToken) {
+        navigate('/login/learner/setup', {
+          replace: true,
+          state: { setupToken: res.setupToken, displayName: profile.name, avatar: profile.avatar, backTo: '/profiles' },
+        })
+      } else {
+        setError('We couldn’t start the first login. Try again.')
+      }
+    } catch (err: any) {
+      if (err?.status === 402 || err?.subscriptionRequired) navigate('/subscription-required', { replace: true })
+      else setError('We couldn’t start the first login. Try again.')
+    }
+  }
+
+  // Came from "Not me" behind a learner's picture with a family member picked: open that profile's PIN straight away
+  const pickedFromNotMe = useRef(false)
+  useEffect(() => {
+    const id = (location.state as { pickProfileId?: string } | null)?.pickProfileId
+    if (!id || loading || pickedFromNotMe.current) return
+    pickedFromNotMe.current = true
+    const profile = profiles.find((p) => p.id === id)
+    if (profile) handleProfileClick(profile)
+  }, [loading, profiles])
+
   const handleProfileClick = (profile: FamilyProfile) => {
     // If parent has no PIN, set it up first
     if ((profile.role === 'parent' || isAdminProfile(profile)) && !profile.hasPin) {
@@ -91,6 +119,10 @@ export const ProfilePicker = () => {
     }
     if (profile.role === 'learner' && familyAccess && !familyAccess.allowed) {
       navigate('/subscription-required', { replace: true })
+      return
+    }
+    if (profile.role === 'learner' && !profile.hasPin) {
+      void startChildSetup(profile)
       return
     }
     setSelectedProfile(profile)
@@ -130,7 +162,8 @@ export const ProfilePicker = () => {
     }
   }
 
-  // Learner PIN pad: same unlock call, mapped to what the pad needs (cooldown seconds on a lock)
+  // PIN pad (learner, parent, admin): same unlock call, mapped to what the pad needs
+  // (tries left, or the wait in seconds on a lock)
   const handleLearnerPin = async (pin: string): Promise<LoginPinResult> => {
     const res = await handlePinSubmit(pin)
     if (res.success) return { success: true }
@@ -138,7 +171,18 @@ export const ProfilePicker = () => {
     const retryAfterSeconds =
       res.retryAfterSeconds ??
       (lockedUntil ? Math.max(1, Math.ceil((Date.parse(lockedUntil) - Date.now()) / 1000)) : undefined)
-    return { success: false, locked: res.locked, retryAfterSeconds }
+    return { success: false, locked: res.locked, retryAfterSeconds, remainingAttempts: res.remainingAttempts }
+  }
+
+  // Parent PIN check before adding a child: same pad
+  const handleParentPinPad = async (pin: string): Promise<LoginPinResult> => {
+    const res = await handleParentPinForChild(pin)
+    if (res.success) return { success: true }
+    const { lockedUntil } = res
+    const retryAfterSeconds =
+      res.retryAfterSeconds ??
+      (lockedUntil ? Math.max(1, Math.ceil((Date.parse(lockedUntil) - Date.now()) / 1000)) : undefined)
+    return { success: false, locked: res.locked, retryAfterSeconds, remainingAttempts: res.remainingAttempts }
   }
 
   // Runs after the PIN success animation; same steps as before, only the timing moved
@@ -154,7 +198,7 @@ export const ProfilePicker = () => {
     }
   }
 
-  const handleSetupParentPin = async (pin: string) => {
+  const handleSetupParentPin = async (pin: string): Promise<{ success: boolean; message?: string }> => {
     try {
       await api.profiles.setupParentPin(pin)
       setShowSetupParentPinModal(false)
@@ -184,7 +228,16 @@ export const ProfilePicker = () => {
     setShowParentPinForChild(true)
   }
 
-  const handleParentPinForChild = async (pin: string) => {
+  const handleParentPinForChild = async (
+    pin: string
+  ): Promise<{
+    success: boolean
+    message?: string
+    locked?: boolean
+    remainingAttempts?: number
+    retryAfterSeconds?: number
+    lockedUntil?: string
+  }> => {
     if (!parentProfile) return { success: false }
     try {
       const res = await api.profiles.enterProfile(parentProfile.id, pin)
@@ -207,6 +260,8 @@ export const ProfilePicker = () => {
         message: err.message || 'Failed to check parent PIN',
         locked: err.status === 423 || err.locked,
         remainingAttempts: err.remainingAttempts,
+        retryAfterSeconds: err.retryAfterSeconds,
+        lockedUntil: err.lockedUntil,
       }
     }
   }
@@ -254,8 +309,6 @@ export const ProfilePicker = () => {
   const canAddChild = profiles.filter((p) => p.role === 'learner').length < 6
   const adminProfile = isAdminProfile(parentProfile) ? parentProfile : null
   const learnersLocked = Boolean(!adminProfile && familyAccess && !familyAccess.allowed)
-  // Learners type their PIN on the new pad; parent and admin keep the PIN modal
-  const learnerPinProfile = selectedProfile && !isAdminProfile(selectedProfile) && selectedProfile.role !== 'parent' ? selectedProfile : null
 
   // The server's real wait for a locked child, from the lockedUntil it sends
   const waitText = (profile: FamilyProfile) => {
@@ -322,22 +375,69 @@ export const ProfilePicker = () => {
     )
   }
 
+  // One PIN design for everyone: avatar, whose PIN, dots, keypad
+  if (selectedProfile) {
+    const isAdminSel = isAdminProfile(selectedProfile)
+    const isParentSel = selectedProfile.role === 'parent'
+    const firstName = selectedProfile.name.trim().split(/\s+/)[0]
+    return (
+      <PinScreen
+        title={isAdminSel ? 'Admin PIN' : isParentSel ? 'Parent PIN' : `${firstName}'s PIN`}
+        lead={isParentSel || isAdminSel ? undefined : 'Type your 4-digit PIN'}
+        avatarId={selectedProfile.avatar}
+        name={selectedProfile.name}
+        showInitial={isAdminSel}
+        backLabel={isParentSel || isAdminSel ? 'Back' : `Not ${firstName}?`}
+        onBack={() => setSelectedProfile(null)}
+      >
+        <LoginPinPad
+          key={selectedProfile.id}
+          onSubmit={handleLearnerPin}
+          onSuccess={handlePinSuccess}
+          showForgot={!isParentSel && !isAdminSel}
+          lockedUntil={selectedProfile.isLocked ? selectedProfile.lockedUntil : null}
+        />
+      </PinScreen>
+    )
+  }
+
+  if (showSetupParentPinModal) {
+    const admin = isAdminProfile(parentProfile)
+    return (
+      <PinCreate
+        title={admin ? 'Create your admin PIN' : 'Create your parent PIN'}
+        lead={admin ? 'You will type it each time you open the admin area.' : 'It keeps payments and child settings for you.'}
+        avatarId={parentProfile?.avatar}
+        name={parentProfile?.name}
+        showInitial={admin}
+        backLabel="Back"
+        onBack={() => setShowSetupParentPinModal(false)}
+        onSave={handleSetupParentPin}
+      />
+    )
+  }
+
+  if (showParentPinForChild && parentProfile) {
+    return (
+      <PinScreen
+        title="Parent PIN"
+        lead="Only a parent can add a child."
+        avatarId={parentProfile.avatar}
+        name={parentProfile.name}
+        backLabel="Cancel"
+        onBack={() => setShowParentPinForChild(false)}
+      >
+        <LoginPinPad
+          onSubmit={handleParentPinPad}
+          lockedUntil={parentProfile.isLocked ? parentProfile.lockedUntil : null}
+        />
+      </PinScreen>
+    )
+  }
+
   return (
-    <div className={learnerPinProfile ? 'lg-root' : 'gs'}>
-      <main className={learnerPinProfile ? 'lg-ph' : 'gs-main wide'}>
-      {learnerPinProfile ? (
-        <>
-          <LgBack label={`Not ${learnerPinProfile.name}?`} onClick={() => setSelectedProfile(null)} />
-          <div className="lg-who">
-            <span className="lg-init" aria-hidden="true">
-              {learnerPinProfile.name.trim().charAt(0).toUpperCase()}
-            </span>
-            <h1 className="lg-h1">Hi {learnerPinProfile.name}</h1>
-            <p className="lg-sub">Type your 4-digit PIN</p>
-          </div>
-          <LoginPinPad key={learnerPinProfile.id} onSubmit={handleLearnerPin} onSuccess={handlePinSuccess} />
-        </>
-      ) : (
+    <div className="gs">
+      <main className="gs-main wide">
         <>
           <div className="gs-bar">
             <Logo variant="mark" tone="dark" alt="Gradia Minds" />
@@ -434,57 +534,6 @@ export const ProfilePicker = () => {
             </button>
           </div>
         </>
-      )}
-
-      {/* MODAL 1: Parent / admin PIN */}
-      <AnimatePresence>
-        {selectedProfile && !learnerPinProfile && (
-          <PinPad
-            title={`Enter PIN for ${selectedProfile.name}`}
-            profileName={isAdminProfile(selectedProfile) ? 'Admin Access' : 'Parent Access'}
-            avatarId={selectedProfile.avatar}
-            name={selectedProfile.name}
-            isParent
-            isLocked={selectedProfile.isLocked}
-            lockedUntil={selectedProfile.lockedUntil}
-            onComplete={handlePinSubmit}
-            onSuccess={handlePinSuccess}
-            onCancel={() => setSelectedProfile(null)}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* MODAL 2: Set Parent PIN Modal (First visit) */}
-      <AnimatePresence>
-        {showSetupParentPinModal && (
-          <PinPad
-            title={isAdminProfile(parentProfile) ? 'Create your 4-digit admin PIN' : 'Create Parent 4-Digit PIN'}
-            subtitle={
-              isAdminProfile(parentProfile)
-                ? 'You will enter this PIN each time you open the admin area'
-                : 'Lock payments & child management settings from your children'
-            }
-            profileName={isAdminProfile(parentProfile) ? 'Admin Security Setup' : 'Parent Security Setup'}
-            onComplete={handleSetupParentPin}
-            onCancel={() => setShowSetupParentPinModal(false)}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* MODAL 2b: Parent PIN check before adding a child */}
-      <AnimatePresence>
-        {showParentPinForChild && parentProfile && (
-          <PinPad
-            title="Enter Parent PIN"
-            subtitle="Only a parent can add a child profile"
-            profileName="Parent Access"
-            isLocked={parentProfile.isLocked}
-            lockedUntil={parentProfile.lockedUntil}
-            onComplete={handleParentPinForChild}
-            onCancel={() => setShowParentPinForChild(false)}
-          />
-        )}
-      </AnimatePresence>
 
       {/* MODAL 3: Add learner, one small step at a time */}
       {showAddChildModal && (

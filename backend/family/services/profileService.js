@@ -1,7 +1,7 @@
 import bcrypt from 'bcrypt';
 import { User } from '../../models/User.js';
 import { getDbClient } from '../../config/supabase.js';
-import { signProfileToken } from '../../utils/jwt.js';
+import { signProfileToken, signSetupToken } from '../../utils/jwt.js';
 import { recordConsent } from './consentService.js';
 import {
   evaluateChildCreationAccess,
@@ -190,7 +190,8 @@ export const enterProfile = async (
   pin,
   { hasFamilyAccessFn = hasFamilyAccess } = {}
 ) => {
-  if (!pin || !PIN_REGEX.test(String(pin))) {
+  const hasPin = pin !== undefined && pin !== null && String(pin) !== '';
+  if (hasPin && !PIN_REGEX.test(String(pin))) {
     const error = new Error('4-digit PIN is required');
     error.status = 400;
     throw error;
@@ -214,6 +215,33 @@ export const enterProfile = async (
   if (!isParent && !isChildOfAccount) {
     const error = new Error('Profile does not belong to this family');
     error.status = 403;
+    throw error;
+  }
+
+  // A child with no PIN yet sets their own (first login): short-lived setup-only token
+  if (!isParent && !target.pinHash) {
+    if (isSubscriptionGateEnabled()) {
+      const allowed = await hasFamilyAccessFn(target.parentId || accountId);
+      if (!allowed) {
+        return {
+          success: false,
+          subscriptionRequired: true,
+          code: 'SUBSCRIPTION_REQUIRED',
+          message: 'Your family plan has ended. Ask your parent to renew.'
+        };
+      }
+    }
+    return {
+      success: true,
+      needsSetup: true,
+      setupToken: signSetupToken(target, target.parentId || accountId),
+      user: publicProfileUser(target)
+    };
+  }
+
+  if (!hasPin) {
+    const error = new Error('4-digit PIN is required');
+    error.status = 400;
     throw error;
   }
 
@@ -268,8 +296,9 @@ export const enterProfile = async (
   };
 };
 
-const isLoggableLearner = (user) =>
-  Boolean(user && user.role === 'learner' && user.parentId && user.pinHash);
+const isChildProfile = (user) => Boolean(user && user.role === 'learner' && user.parentId);
+
+const isLoggableLearner = (user) => Boolean(isChildProfile(user) && user.pinHash);
 
 /**
  * Public: first name only for a Gradia ID, or null when not found/not loggable.
@@ -278,8 +307,10 @@ export const lookupGradiaId = async (gradiaId) => {
   const id = String(gradiaId ?? '').trim().toLowerCase();
   if (!GRADIA_ID_REGEX.test(id)) return null;
   const user = await User.findByGradiaId(id, { includePinHash: true });
-  if (!isLoggableLearner(user)) return null;
-  return { displayName: String(user.name || '').trim().split(/\s+/)[0] };
+  if (!isChildProfile(user)) return null;
+  const displayName = String(user.name || '').trim().split(/\s+/)[0];
+  // A child with no PIN yet sets their own on first login
+  return user.pinHash ? { displayName } : { displayName, needsSetup: true };
 };
 
 /**
@@ -292,8 +323,9 @@ export const loginWithGradiaId = async (
 ) => {
   const genericFailure = { success: false, locked: false, message: 'Incorrect Gradia ID or PIN.' };
   const id = String(gradiaId ?? '').trim().toLowerCase();
+  const hasPin = pin !== undefined && pin !== null && String(pin) !== '';
 
-  if (!pin || !PIN_REGEX.test(String(pin))) {
+  if (hasPin && !PIN_REGEX.test(String(pin))) {
     const error = new Error('4-digit PIN is required');
     error.status = 400;
     throw error;
@@ -301,6 +333,34 @@ export const loginWithGradiaId = async (
   if (!GRADIA_ID_REGEX.test(id)) return genericFailure;
 
   const target = await User.findByGradiaId(id, { includePinHash: true });
+
+  // First login: the child has no PIN yet. Hand back a short-lived setup-only token
+  // (it can only be used to choose a PIN and picture, nothing else).
+  if (isChildProfile(target) && !target.pinHash) {
+    if (isSubscriptionGateEnabled()) {
+      const allowed = await hasFamilyAccessFn(target.parentId);
+      if (!allowed) {
+        return {
+          success: false,
+          subscriptionRequired: true,
+          code: 'SUBSCRIPTION_REQUIRED',
+          message: 'Your family plan has ended. Ask your parent to renew.'
+        };
+      }
+    }
+    return {
+      success: true,
+      needsSetup: true,
+      setupToken: signSetupToken(target, target.parentId),
+      user: publicProfileUser(target)
+    };
+  }
+
+  if (!hasPin) {
+    const error = new Error('4-digit PIN is required');
+    error.status = 400;
+    throw error;
+  }
   if (!isLoggableLearner(target)) return genericFailure;
 
   if (target.profileLockedUntil && new Date(target.profileLockedUntil) > new Date()) {
@@ -331,12 +391,82 @@ export const loginWithGradiaId = async (
   };
 };
 
+const AVATAR_ID_REGEX = /^[a-z0-9][a-z0-9-]{0,39}$/;
+
+/**
+ * A child chooses their own PIN and picture, once. Refuses when a PIN already exists,
+ * so this route can never change or overwrite a PIN (parents use reset-pin for that).
+ */
+export const setupChildPinAndAvatar = async (
+  childId,
+  { pin, avatar },
+  { hasFamilyAccessFn = hasFamilyAccess } = {}
+) => {
+  if (!pin || !PIN_REGEX.test(String(pin))) {
+    const error = new Error('PIN must be exactly 4 digits');
+    error.status = 400;
+    throw error;
+  }
+  const avatarId = String(avatar ?? '').trim();
+  if (!AVATAR_ID_REGEX.test(avatarId)) {
+    const error = new Error('Choose a picture');
+    error.status = 400;
+    throw error;
+  }
+
+  const child = await User.findById(childId, true, { includePinHash: true });
+  if (!isChildProfile(child)) {
+    const error = new Error('Profile not found');
+    error.status = 404;
+    throw error;
+  }
+  if (child.pinHash) {
+    const error = new Error('This profile already has a PIN. Ask your parent to reset it.');
+    error.status = 409;
+    error.code = 'PIN_ALREADY_SET';
+    throw error;
+  }
+
+  if (isSubscriptionGateEnabled()) {
+    const allowed = await hasFamilyAccessFn(child.parentId);
+    if (!allowed) {
+      const error = new Error('Your family plan has ended. Ask your parent to renew.');
+      error.status = 402;
+      error.code = 'SUBSCRIPTION_REQUIRED';
+      throw error;
+    }
+  }
+
+  const pinHash = await bcrypt.hash(String(pin), BCRYPT_SALT_ROUNDS);
+  // Only writes while pin_hash is still null, so two quick requests cannot overwrite each other.
+  const updated = await User.updateIfNoPin(childId, {
+    pin_hash: pinHash,
+    avatar: avatarId,
+    profile_failed_pins: 0,
+    profile_locked_until: null
+  });
+  if (!updated) {
+    const error = new Error('This profile already has a PIN. Ask your parent to reset it.');
+    error.status = 409;
+    error.code = 'PIN_ALREADY_SET';
+    throw error;
+  }
+
+  const profileToken = signProfileToken(updated, updated.parentId);
+  return {
+    success: true,
+    profileToken,
+    token: profileToken,
+    user: publicProfileUser(updated)
+  };
+};
+
 /**
  * Create a child profile under a parent account.
  */
 export const createChildProfile = async (
   parentId,
-  { name, grade, birthMonth, birthYear, avatar, pin, consent, gradiaId },
+  { name, grade, birthMonth, birthYear, avatar, consent, gradiaId },
   reqContext = {},
   {
     recordConsentFn = recordConsent,
@@ -359,12 +489,6 @@ export const createChildProfile = async (
   const gradeNum = Number(grade);
   if (!ALLOWED_PILOT_GRADES.includes(gradeNum)) {
     const error = new Error('Grade must be 7, 8, or 9 for the pilot curriculum');
-    error.status = 400;
-    throw error;
-  }
-
-  if (!pin || !PIN_REGEX.test(String(pin))) {
-    const error = new Error('Child PIN must be a 4-digit code');
     error.status = 400;
     throw error;
   }
@@ -394,8 +518,7 @@ export const createChildProfile = async (
     finalGradiaId = await generateGradiaId(name);
   }
 
-  const pinHash = await bcrypt.hash(String(pin), BCRYPT_SALT_ROUNDS);
-
+  // No PIN or picture from the parent: the child chooses both on their first login.
   const child = await User.create({
     gradiaId: finalGradiaId,
     name: name.trim(),
@@ -403,10 +526,10 @@ export const createChildProfile = async (
     role: 'learner',
     grade: gradeNum,
     parentId,
-    pinHash,
+    pinHash: null,
     birthMonth: birthMonth ? Number(birthMonth) : null,
     birthYear: birthYear ? Number(birthYear) : null,
-    avatar: avatar || 'avatar1',
+    avatar: avatar || 'neutral',
     gradeYear: 2027
   });
 
@@ -664,6 +787,7 @@ export default {
   enterProfile,
   lookupGradiaId,
   loginWithGradiaId,
+  setupChildPinAndAvatar,
   createChildProfile,
   updateChildProfile,
   resetProfilePin,

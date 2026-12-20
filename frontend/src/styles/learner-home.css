@@ -2,7 +2,7 @@
    Learner frame + learner home (Gradia Minds).
    Built from the approved mockups in handover/mockups/home/.
    Phone first; the laptop layout starts at 900px (keep in sync with
-   LAPTOP_QUERY in components/learner/home/homeData.ts and PinPad.tsx).
+   LAPTOP_QUERY in components/learner/home/homeData.ts).
    Fonts: Encode Sans 700 headings, Lexend body and ALL numbers, Caveat notes.
    ========================================================================== */
 
@@ -344,3 +344,9 @@ button.lh-av { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .lh *, .lh *::before, .lh *::after, .lh-sheet-root *, .lh-launch, .lh-launch * { animation: none !important; transition: none !important; }
 }
+
+/* The learner's picture inside the "Not me" buttons */
+.lh-pic { display: block; border-radius: 50%; overflow: hidden; line-height: 0; }
+.lh-pic > span { display: block; }
+.lh-ib .lh-pic svg, .lh-fb2 .lh-pic svg { width: 100%; height: 100%; }
+.lh-ib { overflow: hidden; padding: 0; }

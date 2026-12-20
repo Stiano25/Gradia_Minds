@@ -206,3 +206,24 @@
 @keyframes pbx-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 @media (min-width:900px){.pbx{gap:16px}.pbx-b{width:84px;height:100px;border-radius:24px}.pbx-b.on i{width:20px;height:20px}}
 @media (prefers-reduced-motion:reduce){.pbx.shake,.pbx-b.cur::after{animation:none}}
+
+/* One PIN design: colours are set here too so the pad also works outside .lg-root (Parent settings) */
+.lg-pin { --lg-g: #05BE55; --lg-dg: #038A43; --lg-mint: #E7F9EE; --lg-md: #D2F0DF; --lg-ink: #14111F; --lg-mut: #5a566a; }
+.lg-dots.bad i { border-color: #A8232F; }
+.lg-dots.bad i.on { background: #A8232F; }
+.lg-pin-field { flex: none; outline: none; max-width: 340px; margin: 0 auto; }
+.lg-pin-field .lg-pad { margin-top: 8px; }
+.gp-dark .lg-pin { --lg-mint: rgba(255,255,255,.1); --lg-md: rgba(255,255,255,.18); --lg-ink: #F3F2F7; --lg-mut: #B9B6C6; }
+.gp-dark .lg-dots.bad i { border-color: #FF8B94; }
+.gp-dark .lg-dots.bad i.on { background: #FF8B94; }
+.lg-prog { height: 4px; border-radius: 2px; background: var(--lg-line); overflow: hidden; margin: 6px 0 0; }
+.lg-prog > i { display: block; height: 100%; background: var(--lg-g); border-radius: 2px; transition: width .25s; }
+.lg-avpick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; justify-items: center; margin-top: 20px; }
+.lg-avpick button { border: 3px solid transparent; border-radius: 50%; padding: 2px; background: none; cursor: pointer; line-height: 0; min-width: 48px; min-height: 48px; }
+.lg-avpick button[aria-pressed="true"] { border-color: var(--lg-g); }
+.lg-avbig { display: grid; place-items: center; margin-top: 16px; }
+.lg-avbig span { font: 400 14px 'Lexend', sans-serif; color: var(--lg-mut); margin-top: 8px; }
+.lg-who .lg-avtop { line-height: 0; }
+.lg-first { display: flex; flex-direction: column; flex: 1; }
+.lg-first .lg-btn { margin-top: auto; }
+.lg-ghostbtn { background: none; border: 0; font: 400 15px 'Lexend', sans-serif; color: var(--lg-mut); min-height: 48px; cursor: pointer; text-decoration: underline; }

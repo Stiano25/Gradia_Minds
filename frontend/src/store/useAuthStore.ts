@@ -34,6 +34,8 @@ interface AuthState {
     retryAfterSeconds?: number
     subscriptionRequired?: boolean
     message?: string
+    needsSetup?: boolean
+    setupToken?: string
   }>
   loginWithGradiaId: (
     gradiaId: string,
@@ -43,9 +45,19 @@ interface AuthState {
     user?: User
     cooldown?: boolean
     retryAfterSeconds?: number
+    remainingAttempts?: number
     subscriptionRequired?: boolean
     message?: string
+    /** First login (no PIN yet): carry setupToken to the first-login screen. */
+    needsSetup?: boolean
+    setupToken?: string
   }>
+  /** First login: child picks PIN and picture once, then is signed in. */
+  completeChildSetup: (
+    setupToken: string,
+    pin: string,
+    avatar: string
+  ) => Promise<{ success: boolean; user?: User; message?: string; alreadySet?: boolean }>
   logout: () => void
   notMe: () => void
   switchProfile: () => void
@@ -237,7 +249,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   // Learner signs in with Gradia ID + PIN: profile session only, no account session
   loginWithGradiaId: async (gradiaId: string, pin: string) => {
     try {
-      const result = await api.profiles.gradiaLogin(gradiaId, pin)
+      const result = await api.profiles.gradiaLogin(gradiaId, pin || undefined)
+      if (result.needsSetup && result.setupToken) {
+        return { success: false, needsSetup: true, setupToken: result.setupToken, user: result.user }
+      }
       const token = result.profileToken || result.token
       if (!token || !result.user) return { success: false, message: 'Could not sign in' }
 
@@ -255,8 +270,28 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         message: error.message,
         cooldown: error.status === 423,
         retryAfterSeconds: error.retryAfterSeconds,
+        remainingAttempts: error.remainingAttempts,
         subscriptionRequired: error.status === 402 || Boolean(error.subscriptionRequired),
       }
+    }
+  },
+
+  completeChildSetup: async (setupToken: string, pin: string, avatar: string) => {
+    try {
+      const result = await api.profiles.childSetup(setupToken, pin, avatar)
+      const token = result.profileToken || result.token
+      if (!token || !result.user) return { success: false, message: 'Could not finish setting up' }
+
+      clearLearnerLocalState(localStorage)
+      sessionStorage.setItem(PROFILE_TOKEN_KEY, token)
+      sessionStorage.setItem(USER_KEY, JSON.stringify(result.user))
+      sessionStorage.setItem('userId', result.user.id)
+      sessionStorage.setItem(LEGACY_TOKEN_KEY, token)
+
+      set({ profileToken: token, user: result.user, isAuthenticated: true })
+      return { success: true, user: result.user }
+    } catch (error: any) {
+      return { success: false, message: error.message, alreadySet: error.status === 409 }
     }
   },
 

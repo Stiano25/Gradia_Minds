@@ -17,6 +17,10 @@ export const authenticate = (req, res, next) => {
 
   try {
     const payload = verifyToken(token);
+    // A first-login setup token may only be used on the child setup route
+    if (payload.setupOnly) {
+      return res.status(403).json({ error: 'Finish choosing your PIN first' });
+    }
     req.user = {
       id: payload.id,
       role: payload.role,
@@ -29,6 +33,36 @@ export const authenticate = (req, res, next) => {
     next();
   } catch {
     return res.status(401).json({ error: 'Invalid or expired token' });
+  }
+};
+
+/**
+ * Accept ONLY a first-login setup token (issued to a child with no PIN yet).
+ * Used by the child PIN and picture setup route and nothing else.
+ */
+export const authenticateSetup = (req, res, next) => {
+  const header = req.headers.authorization;
+  if (!header?.startsWith('Bearer ')) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
+
+  try {
+    const payload = verifyToken(header.slice(7).trim());
+    if (!payload.setupOnly || payload.role !== 'learner') {
+      return res.status(403).json({ error: 'Setup token required' });
+    }
+    req.user = {
+      id: payload.id,
+      role: payload.role,
+      grade: payload.grade ?? null,
+      email: null,
+      name: payload.name || null,
+      parentId: payload.parentId || null
+    };
+    req.tokenType = 'setup';
+    next();
+  } catch {
+    return res.status(401).json({ error: 'Your setup time ran out. Log in again.' });
   }
 };
 
@@ -88,6 +122,7 @@ export const requireRole = (...roles) => (req, res, next) => {
 
 export default {
   authenticate,
+  authenticateSetup,
   requireAccountToken,
   requireProfileToken,
   requireRole

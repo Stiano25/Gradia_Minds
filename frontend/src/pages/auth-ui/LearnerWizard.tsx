@@ -1,19 +1,16 @@
 import { useState } from 'react'
-import { PinBoxes } from '../../components/auth/PinBoxes'
+import { PinKeypad } from '../../components/auth/PinKeypad'
 import { Link } from 'react-router-dom'
-import { AVATARS, Avatar, DEFAULT_AVATAR_ID } from '@/components/avatars'
 import { api } from '@/lib/api'
 import { AuthFrame, AxError, AxField, AxTick, type SideStep } from './AuthFrame'
 
-type Step = 'pin' | 'name' | 'gid' | 'lpin' | 'grade' | 'confirm' | 'done'
+type Step = 'pin' | 'name' | 'gid' | 'grade' | 'confirm' | 'done'
 
 export interface NewLearner {
   name: string
   grade: number
   birthMonth: number
   birthYear: number
-  avatar: string
-  pin: string
   consent: boolean
   gradiaId?: string
 }
@@ -46,11 +43,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   const [confirming, setConfirming] = useState(false)
   const [name, setName] = useState('')
   const [gid, setGid] = useState('')
-  const [lpin, setLpin] = useState('')
   const [grade, setGrade] = useState(7)
   const [month, setMonth] = useState(1)
   const [year, setYear] = useState(2012)
-  const [avatar, setAvatar] = useState<string>(DEFAULT_AVATAR_ID)
   const [consent, setConsent] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -63,7 +58,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     setStep(s)
   }
 
-  const order: Step[] = [...(unlocked && !relock ? [] : (['pin'] as Step[])), 'name', 'gid', 'lpin', 'grade', 'confirm']
+  const order: Step[] = [...(unlocked && !relock ? [] : (['pin'] as Step[])), 'name', 'gid', 'grade', 'confirm']
   const at = order.indexOf(step)
   const dots = order.length
 
@@ -75,7 +70,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           text:
             step === 'pin'
               ? 'Your PIN stops learners changing settings or payments. You use it to add learners.'
-              : 'You choose the learner’s Gradia ID and PIN. They type both to log in.',
+              : 'You choose the learner’s Gradia ID. They pick their own picture and PIN the first time they log in.',
           steps: [
             { label: 'Create your account', state: 'done' },
             { label: needsPin ? 'Set your PIN' : 'Enter your PIN', state: step === 'pin' ? 'now' : 'done' },
@@ -85,11 +80,11 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       : {
           head: 'Add a',
           green: 'learner',
-          text: 'You choose the learner’s Gradia ID and PIN. They type both to log in.',
+          text: 'You choose the learner’s Gradia ID. They pick their own picture and PIN the first time they log in.',
           note: 'takes about a minute',
         }
 
-  const prev: Partial<Record<Step, Step>> = { gid: 'name', lpin: 'gid', grade: 'lpin', confirm: 'grade' }
+  const prev: Partial<Record<Step, Step>> = { gid: 'name', grade: 'gid', confirm: 'grade' }
   const back =
     step === 'done'
       ? undefined
@@ -139,7 +134,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   const submitGid = async (e: React.FormEvent) => {
     e.preventDefault()
     const id = gid.trim().toLowerCase()
-    if (!id) return go('lpin')
+    if (!id) return go('grade')
     if (!/^[a-z][a-z0-9]{2,19}$/.test(id)) {
       return setError('Gradia ID must be 3 to 20 characters. Start with a letter, then use only letters or numbers (no dots or spaces).')
     }
@@ -150,23 +145,16 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       setError('That Gradia ID is already taken. Please choose another.')
     } catch {
       // 404 means the ID is free. Any other failure: carry on; the final step still checks.
-      go('lpin')
+      go('grade')
     } finally {
       setBusy(false)
     }
-  }
-
-  const submitLpin = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!/^\d{4}$/.test(lpin)) return setError('PIN must be exactly 4 digits')
-    go('grade')
   }
 
   const submitCreate = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
     if (!first) return setError('Child name is required')
-    if (!/^\d{4}$/.test(lpin)) return setError('PIN must be exactly 4 digits')
     if (!consent) return setError('Parental consent is required to create a profile')
     setBusy(true)
     try {
@@ -175,8 +163,6 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
         grade,
         birthMonth: month,
         birthYear: year,
-        avatar,
-        pin: lpin,
         consent: true,
         ...(gid.trim() ? { gradiaId: gid.trim().toLowerCase() } : {}),
       })
@@ -224,9 +210,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       children: (
         <form onSubmit={submitPin} className="ax-form" noValidate>
           {!pinSaved && confirming ? (
-            <PinBoxes key="c" id="ob-pin-2" label="Type your PIN again" value={parentPin2} onChange={(v) => { setParentPin2(v); setError('') }} autoFocus />
+            <PinKeypad key="c" label="Type your PIN again" value={parentPin2} onChange={(v) => { setParentPin2(v); setError('') }} />
           ) : (
-            <PinBoxes key="a" id="ob-pin" label="Your 4-digit PIN" value={parentPin} onChange={(v) => { setParentPin(v); setError('') }} autoFocus />
+            <PinKeypad key="a" label="Your 4-digit PIN" value={parentPin} onChange={(v) => { setParentPin(v); setError('') }} />
           )}
           <AxError message={error} />
           <div className="ax-btns">
@@ -306,24 +292,6 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     })
   }
 
-  if (step === 'lpin') {
-    return frame({
-      title: `Set ${first || 'the learner'}’s PIN`,
-      lead: `4 digits. You choose it, and ${first || 'your learner'} types it every time they log in.`,
-      children: (
-        <form onSubmit={submitLpin} className="ax-form" noValidate>
-          <PinBoxes id="cl-pin" label="Learner's 4-digit PIN" value={lpin} onChange={(v) => { setLpin(v); setError('') }} autoFocus />
-          <AxError message={error} />
-          <div className="ax-btns">
-            <button type="submit" className="ax-btn">
-              Next
-            </button>
-          </div>
-        </form>
-      ),
-    })
-  }
-
   if (step === 'grade') {
     return frame({
       title: 'Which grade?',
@@ -386,23 +354,10 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
             <dd>{first}</dd>
             <dt>Gradia ID</dt>
             <dd>{gid.trim() || 'We will make one for you'}</dd>
-            <dt>PIN</dt>
-            <dd>You set it</dd>
             <dt>Grade</dt>
             <dd>{grade}</dd>
           </dl>
-          <div>
-            <span className="ax-label" id="cl-av">
-              Picture (optional)
-            </span>
-            <div className="ax-strip" role="group" aria-labelledby="cl-av">
-              {AVATARS.map((a) => (
-                <button key={a.id} type="button" aria-label={`${a.label}, ${a.id.endsWith('-f') ? 'girl' : 'boy'}`} aria-pressed={avatar === a.id} onClick={() => setAvatar(a.id)}>
-                  <Avatar id={a.id} size={44} />
-                </button>
-              ))}
-            </div>
-          </div>
+          <p className="ax-note">{first || 'Your learner'} picks their own picture and PIN the first time they log in.</p>
           <AxTick checked={consent} onChange={setConsent}>
             I agree that Gradia Minds records {first || 'my child'}’s learning progress, as set out in the{' '}
             <Link to="/privacy" target="_blank" rel="noreferrer">
@@ -427,7 +382,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       title={`${first} is added`}
       lead={
         createdId
-          ? `Gradia ID: ${createdId}. This is how ${first} signs in, with the PIN you set. Write it down.`
+          ? `Gradia ID: ${createdId}. ${first} types it to log in, then picks a picture and a PIN. Write it down.`
           : `You'll see ${first} on the next screen. Tap their picture to start.`
       }
       icon={null}

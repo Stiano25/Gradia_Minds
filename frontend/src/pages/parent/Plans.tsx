@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, BadgeCheck, Check, CircleAlert, Clock3, LoaderCircle, Minus, Plus, Smartphone } from 'lucide-react'
+import { BadgeCheck, CircleAlert, Clock3, LoaderCircle, Minus, Plus, Smartphone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { api, type FamilyAccessSummary, type PaymentPlan, type SubscriptionStatus } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
@@ -35,6 +35,7 @@ export const Plans = () => {
   const [activatingTrial, setActivatingTrial] = useState(false)
   const [error, setError] = useState('')
   const [pollMessage, setPollMessage] = useState('')
+  const [failure, setFailure] = useState<'cancelled' | 'timeout' | 'failed'>('failed')
 
   useEffect(() => {
     let active = true
@@ -80,6 +81,7 @@ export const Plans = () => {
           }
         } else if (['failed', 'cancelled', 'timeout'].includes(result.status)) {
           setPaymentState('failed')
+          setFailure(result.status as 'cancelled' | 'timeout' | 'failed')
           setPollMessage(
             result.status === 'cancelled'
               ? 'The payment was cancelled on your phone.'
@@ -228,9 +230,9 @@ export const Plans = () => {
         )}
 
         {paymentState === 'success' ? (
-          <section className="gp-panel relative overflow-hidden p-8 text-center">
+          <section className="pl-full" role="status">
             {!reduceMotion && (
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-28 overflow-hidden" aria-hidden="true">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-40 overflow-hidden" aria-hidden="true">
                 {confettiPieces.map(([left, color], index) => (
                   <motion.span
                     key={`${left}-${color}-${index}`}
@@ -243,56 +245,34 @@ export const Plans = () => {
                 ))}
               </div>
             )}
-            <BadgeCheck className="relative mx-auto h-14 w-14 text-[#05BE55]" aria-hidden />
-            <h2 className="gp-h mt-4 text-2xl">Payment confirmed</h2>
-            <p className="mt-2 text-[15px] text-[#B9B6C6]">
+            <BadgeCheck className="relative mx-auto h-16 w-16 pl-ok" aria-hidden />
+            <h1>Payment confirmed</h1>
+            <p>
               {subscription?.plan?.name || selectedPlan?.name || 'Your plan'} is ready.
             </p>
             {subscription && (
-              <p className="mt-1 text-[15px] font-semibold">
+              <p className="!text-[#F3F2F7] font-semibold">
                 Access until {formatDate(subscription.ends_at)}
               </p>
             )}
-            <Link to="/parent/settings" className="gp-btn gp-btn-ink mt-6">
-              Back to family settings
-            </Link>
-          </section>
-        ) : paymentState === 'waiting' ? (
-          <section className="gp-panel p-7 text-center sm:p-10">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[30%] bg-[rgba(5,190,85,0.16)] text-[#05BE55]">
-              <Smartphone className="h-8 w-8" aria-hidden />
+            <div className="pl-foot">
+              <Link to="/parent/settings" className="pl-pay">
+                Back to family settings
+              </Link>
             </div>
-            <h2 className="gp-h mt-5 text-2xl">Check your phone</h2>
-            <p className="mt-2 text-[15px] text-[#B9B6C6]">
-              Enter your M-Pesa PIN on the prompt sent to <strong className="text-[#F3F2F7]">{phone}</strong>.
-            </p>
-            <div className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-[#05BE55]">
-              <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden /> Waiting for confirmation
-            </div>
-            {pollMessage && <p role="status" className="mt-3 text-[14px] text-[#FFC81E]">{pollMessage}</p>}
-            <button type="button" onClick={retryPayment} className="gp-btn gp-btn-quiet mx-auto mt-6">
-              Back to plan selection
-            </button>
           </section>
-        ) : paymentState === 'failed' ? (
-          <section className="gp-panel p-7 text-center">
-            <Clock3 className="mx-auto h-12 w-12 text-[#FF6B73]" aria-hidden />
-            <h2 className="gp-h mt-4 text-xl">Payment not completed</h2>
-            <p role="alert" className="mt-2 text-[15px] text-[#FF6B73]">{pollMessage}</p>
-            <button type="button" onClick={retryPayment} className="gp-btn gp-btn-ink mt-5">
-              Try again
-            </button>
-          </section>
-        ) : (
+        ) : null}
+
+        {paymentState === 'selecting' && (
           <>
             {loadingPlans ? (
-              <div className="gp-plans" aria-busy="true">
-                {[0, 1, 2].map((key) => <div key={key} className="gp-pulse h-64 !rounded-[26px]" />)}
+              <div className="pl-rows" aria-busy="true">
+                {[0, 1, 2].map((key) => <div key={key} className="gp-pulse h-[84px] !rounded-[22px]" />)}
               </div>
             ) : plans.length === 0 ? (
-              <p className="gp-panel p-6 text-[15px] text-[#B9B6C6]">No plans are available right now.</p>
+              <p className="text-[16px] text-[#B9B6C6]">No plans are available right now.</p>
             ) : (
-              <div className="gp-plans">
+              <div className="pl-rows" role="radiogroup" aria-label="Plans">
                 {plans.map((plan) => {
                   const saving = monthlySavings.get(plan.id)
                   const isSelected = selectedPlan?.id === plan.id
@@ -300,82 +280,50 @@ export const Plans = () => {
                   const unavailable = plan.per_child && childrenCount < 1
                   const totalPrice = plan.amount_kes * (plan.per_child ? childrenCount : 1)
                   return (
-                    <article
+                    <button
                       key={plan.id}
-                      className={`gp-plan ${isRecommended ? 'is-rec' : ''} ${isSelected ? 'is-picked' : ''}`}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSelected}
+                      disabled={unavailable}
+                      onClick={() => {
+                        setSelectedPlan(plan)
+                        setSlotCount(Math.max(1, childrenCount))
+                      }}
+                      className={`pl-row ${isSelected ? 'is-picked' : ''}`}
                     >
-                      {isRecommended && (
-                        <p className="gp-recchip">
-                          <BadgeCheck className="h-4 w-4" strokeWidth={2.5} aria-hidden /> Best value
+                      {isRecommended && <p className="pl-best">Best value</p>}
+                      <span className="min-w-0">
+                        <p className="pl-name">{plan.name}</p>
+                        <p className="pl-sub">
+                          {plan.period_days} days
+                          {saving ? ` · save ${saving}% vs weekly` : ''}
                         </p>
-                      )}
-                      <h2 className="gp-h gp-planname" style={{ '--n': Math.max(8, plan.name.length) } as CSSProperties}>{plan.name}</h2>
-                      <p className="mt-1.5 text-[14px] font-medium text-[#B9B6C6]">{plan.period_days} days</p>
-                      <p className="gp-price">
-                        <span className="mr-1.5 text-lg font-semibold text-[#B9B6C6]">KSh</span>
-                        {plan.amount_kes.toLocaleString('en-KE')}
-                        <span className="ml-1.5 text-sm font-normal text-[#B9B6C6]">
-                          / {plan.per_child ? 'child' : 'family'}
-                        </span>
-                      </p>
-                      <ul className="gp-feat">
-                        <li><Check className="h-4 w-4" strokeWidth={3} aria-hidden />{plan.period_days} days of access</li>
-                        <li>
-                          <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
-                          {plan.per_child ? 'Priced for each child' : 'One price for the whole family'}
-                        </li>
-                        {saving && (
-                          <li><Check className="h-4 w-4" strokeWidth={3} aria-hidden />Save {saving}% vs weekly</li>
-                        )}
                         {plan.per_child && (
-                          <li>
-                            <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
+                          <p className="pl-sub">
                             {unavailable
                               ? 'Add a child profile to choose this plan.'
                               : `KSh ${totalPrice.toLocaleString('en-KE')} total for ${childrenCount} ${childrenCount === 1 ? 'child' : 'children'}`}
-                          </li>
+                          </p>
                         )}
-                      </ul>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedPlan(plan)
-                          setSlotCount(Math.max(1, childrenCount))
-                        }}
-                        aria-pressed={isSelected}
-                        disabled={unavailable}
-                        className="gp-btn gp-btn-ink gp-btn-go mt-auto w-full"
-                      >
-                        <span>
-                          {isSelected ? 'Chosen' : 'Choose'}
-                          <span className="sr-only"> {plan.name}</span>
-                        </span>
-                        <span className="gp-go" aria-hidden="true"><ArrowRight className="h-5 w-5" strokeWidth={2.5} /></span>
-                      </button>
-                    </article>
+                      </span>
+                      <p className="pl-price">
+                        <span className="sr-only">KSh </span>{plan.amount_kes.toLocaleString('en-KE')}
+                        <small>KSh / {plan.per_child ? 'child' : 'family'}</small>
+                      </p>
+                    </button>
                   )
                 })}
               </div>
             )}
 
             {selectedPlan && (
-              <form ref={payFormRef} onSubmit={beginPayment} className="gp-panel space-y-4 p-5 sm:p-6">
-                <div>
-                  <h2 className="gp-h text-xl">Pay with M-Pesa</h2>
-                  <p className="mt-1 text-[15px] text-[#B9B6C6]">
-                    {selectedPlan.name} · KSh {
-                      (selectedPlan.amount_kes * (selectedPlan.per_child ? slotCount : 1)).toLocaleString('en-KE')
-                    } total
-                    {selectedPlan.per_child
-                      ? ` (${selectedPlan.amount_kes.toLocaleString('en-KE')} × ${slotCount} ${slotCount === 1 ? 'child' : 'children'})`
-                      : ''}
-                  </p>
-                </div>
+              <form id="pay-form" ref={payFormRef} onSubmit={beginPayment} className="space-y-4 pb-24">
                 {selectedPlan.per_child && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[rgba(255,255,255,0.06)] p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="text-[14px] font-semibold">Children covered</p>
-                      <p className="text-[12px] text-[#B9B6C6]">
+                      <p className="text-[16px] font-semibold">Children covered</p>
+                      <p className="text-[14px] text-[#B9B6C6]">
                         Increase slots if you want to add another child profile after paying.
                       </p>
                     </div>
@@ -385,7 +333,7 @@ export const Plans = () => {
                         aria-label="Decrease children covered"
                         disabled={slotCount <= Math.max(1, childrenCount)}
                         onClick={() => setSlotCount((c) => Math.max(Math.max(1, childrenCount), c - 1))}
-                        className="gp-btn gp-btn-outline !min-h-[38px] !px-2.5"
+                        className="gp-btn gp-btn-outline !min-h-[44px] !px-2.5"
                       >
                         <Minus className="h-4 w-4" aria-hidden />
                       </button>
@@ -395,7 +343,7 @@ export const Plans = () => {
                         aria-label="Increase children covered"
                         disabled={slotCount >= 6}
                         onClick={() => setSlotCount((c) => Math.min(6, c + 1))}
-                        className="gp-btn gp-btn-outline !min-h-[38px] !px-2.5"
+                        className="gp-btn gp-btn-outline !min-h-[44px] !px-2.5"
                       >
                         <Plus className="h-4 w-4" aria-hidden />
                       </button>
@@ -415,15 +363,23 @@ export const Plans = () => {
                     className="gp-input"
                   />
                 </div>
+              </form>
+            )}
+
+            {selectedPlan && (
+              <div className="pl-bar">
                 <button
                   type="submit"
+                  form="pay-form"
                   disabled={startingPayment || !phone.trim()}
-                  className="gp-btn gp-btn-green w-full"
+                  className="pl-pay"
                 >
-                  {startingPayment ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden /> : <Smartphone className="h-4 w-4" aria-hidden />}
-                  {startingPayment ? 'Sending request…' : 'Pay with M-Pesa'}
+                  {startingPayment ? <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden /> : <Smartphone className="h-5 w-5" aria-hidden />}
+                  {startingPayment
+                    ? 'Sending request…'
+                    : `Pay KSh ${(selectedPlan.amount_kes * (selectedPlan.per_child ? slotCount : 1)).toLocaleString('en-KE')} with M-Pesa`}
                 </button>
-              </form>
+              </div>
             )}
 
             <section className="gp-trial">
@@ -458,6 +414,40 @@ export const Plans = () => {
           </>
         )}
       </div>
+
+      {paymentState === 'waiting' && (
+        <div className="pl-full" role="dialog" aria-modal="true" aria-label="Check your phone">
+          <div className="pl-phone" aria-hidden="true">
+            <div className="pl-notif">M-Pesa<span>Enter your PIN to pay</span></div>
+          </div>
+          <h1>Check your phone</h1>
+          <p>
+            Enter your M-Pesa PIN on the prompt sent to <strong className="text-[#F3F2F7]">{phone}</strong>.
+          </p>
+          <div className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#14D466]">
+            <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden /> Waiting for confirmation
+          </div>
+          {pollMessage && <p role="status" className="pl-warn !text-[14px]">{pollMessage}</p>}
+          <div className="pl-foot">
+            <button type="button" onClick={retryPayment} className="gp-btn gp-btn-quiet">
+              Back to plan selection
+            </button>
+          </div>
+        </div>
+      )}
+
+      {paymentState === 'failed' && (
+        <div className="pl-full" role="alert">
+          <Clock3 className={`h-14 w-14 ${failure === 'failed' ? 'pl-err' : 'pl-warn'}`} aria-hidden />
+          <h1>{failure === 'cancelled' ? 'Payment cancelled' : failure === 'timeout' ? 'Payment timed out' : 'Payment not completed'}</h1>
+          <p className={failure === 'failed' ? 'pl-err' : 'pl-warn'}>{pollMessage}</p>
+          <div className="pl-foot">
+            <button type="button" onClick={retryPayment} className="pl-pay">
+              Try again
+            </button>
+          </div>
+        </div>
+      )}
     </>
   )
 }

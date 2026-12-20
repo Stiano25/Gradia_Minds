@@ -3,7 +3,9 @@ import { Lesson } from '../../models/Lesson.js';
 import { SkillAttempt, SkillMastery } from '../../models/SkillAttempt.js';
 import {
   isSupportedLessonQuestion,
-  lessonAnswerIsCorrect
+  lessonAnswerIsCorrect,
+  lessonLevel,
+  outcomeKeysForLesson
 } from './lessonChooserLogic.js';
 
 const STATE_TABLE = 'learner_lesson_state';
@@ -280,9 +282,21 @@ export const submitLearnerLessonAnswer = async (learnerId, lessonId, questionId,
       explanation: question.explanation || '',
       correctAnswer: answerLabel(question),
       completed: progress?.completed === true,
+      justLearned: false,
+      levelRose: false,
       progress: Number(progress?.progress) || 0,
       duplicate: true
     };
+  }
+
+  // Read-only signal for the finishing moments: mastery before this answer (null if it cannot be read).
+  const masteryMap = (rows) => new Map(rows.map((row) => [row.learningOutcomeKey, row]));
+  const outcomeKeys = outcomeKeysForLesson(lesson);
+  let masteryBefore = null;
+  try {
+    masteryBefore = masteryMap(await SkillMastery.findByUser(learnerId));
+  } catch {
+    masteryBefore = null;
   }
 
   const correct = lessonAnswerIsCorrect(question, response);
@@ -349,10 +363,24 @@ export const submitLearnerLessonAnswer = async (learnerId, lessonId, questionId,
   await saveLessonState(learnerId, lesson.id, answers);
   await touchProgress(learnerId, lesson.id, nextProgress, !!previousProgress);
 
+  let masteryAfter = null;
+  try {
+    masteryAfter = masteryMap(await SkillMastery.findByUser(learnerId));
+  } catch {
+    masteryAfter = null;
+  }
+  const wasCompleted = previousProgress?.completed === true;
+  const levelBefore = masteryBefore ? lessonLevel(wasCompleted, outcomeKeys, masteryBefore) : null;
+  const levelAfter = masteryAfter ? lessonLevel(completed, outcomeKeys, masteryAfter) : null;
+
   return {
     correct,
     explanation: question.explanation || '',
     correctAnswer: answerLabel(question),
+    justLearned: completed && !wasCompleted,
+    levelBefore,
+    levelAfter,
+    levelRose: levelBefore !== null && levelAfter !== null && levelAfter > levelBefore,
     score,
     answeredCount: savedAnswers.length,
     totalQuestions: questionIds.length,

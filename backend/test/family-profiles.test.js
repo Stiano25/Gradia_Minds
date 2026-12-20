@@ -5,11 +5,13 @@ import bcrypt from 'bcrypt';
 import {
   signAccountToken,
   signProfileToken,
+  signSetupToken,
   verifyAccountToken,
   verifyProfileToken
 } from '../utils/jwt.js';
 import {
   authenticate,
+  authenticateSetup,
   requireAccountToken,
   requireProfileToken,
   requireRole
@@ -21,7 +23,8 @@ import {
   deleteChildProfile,
   cooldownSecondsForFailures,
   lookupGradiaId,
-  loginWithGradiaId
+  loginWithGradiaId,
+  setupChildPinAndAvatar
 } from '../family/services/profileService.js';
 import { User } from '../models/User.js';
 import * as consentService from '../family/services/consentService.js';
@@ -252,12 +255,6 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
       /grade must be 7, 8, or 9/i
     );
 
-    // 3. Rejects if PIN is not 4 digits
-    await assert.rejects(
-      () => createChildProfile(parentId, { name: 'Bob', grade: 7, pin: '12', consent: true }, {}, deps),
-      /4-digit code/i
-    );
-
     // 4. Successfully creates child profile when valid
     const child = await createChildProfile(
       parentId,
@@ -269,7 +266,9 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
     assert.equal(child.name, 'Bob');
     assert.equal(child.grade, 8);
     assert.equal(child.role, 'learner');
-    assert.equal(child.hasPin, true);
+    // The parent sets no PIN or picture: the child chooses both on first login
+    assert.equal(child.hasPin, false);
+    assert.equal(child.avatar, 'neutral');
     assert.match(child.gradiaId, /^bob\d$/);
 
     // 5. Rejects adding a child when subscription is expired
@@ -453,12 +452,12 @@ test('Gradia ID: lookup returns only the first name; login success, failure and 
     assert.equal(await lookupGradiaId('nobody1'), null);
     assert.equal(await lookupGradiaId('x'), null);
 
-    // Not loggable: parent role, or no PIN
+    // Not loggable: parent role. A child with no PIN yet is looked up with needsSetup
     const savedRow = row;
     row = { ...savedRow, role: 'parent' };
     assert.equal(await lookupGradiaId('amani7'), null);
     row = { ...savedRow, pin_hash: null };
-    assert.equal(await lookupGradiaId('amani7'), null);
+    assert.deepEqual(await lookupGradiaId('amani7'), { displayName: 'Amani', needsSetup: true });
     row = savedRow;
 
     // Unknown ID gives the same generic failure as a wrong PIN would not reveal
@@ -522,5 +521,136 @@ test('Gradia ID: lookup returns only the first name; login success, failure and 
     User.updateById = originalUpdate;
     if (previousSubscriptionGate === undefined) delete process.env.SUBSCRIPTION_GATE_ENABLED;
     else process.env.SUBSCRIPTION_GATE_ENABLED = previousSubscriptionGate;
+  }
+});
+
+test('Child first login: needsSetup, setup-only token, one-time PIN and avatar, no overwrite', async () => {
+  const previousSubscriptionGate = process.env.SUBSCRIPTION_GATE_ENABLED;
+  delete process.env.SUBSCRIPTION_GATE_ENABLED;
+  let row = {
+    id: 'kid-new',
+    name: 'Zuri Achieng',
+    role: 'learner',
+    grade: 7,
+    parentId: 'parent-1',
+    pin_hash: null,
+    avatar: 'neutral',
+    gradia_id: 'zuri5',
+    profile_failed_pins: 0,
+    profile_locked_until: null
+  };
+  const originalFindByGradiaId = User.findByGradiaId;
+  const originalFindById = User.findById;
+  const originalUpdateIfNoPin = User.updateIfNoPin;
+  const originalUpdateById = User.updateById;
+  User.updateById = async (id, updates) => {
+    row = { ...row, ...updates };
+    return User.mapToModel(row);
+  };
+  User.findByGradiaId = async (id, opts = {}) =>
+    String(id).toLowerCase() === 'zuri5' ? User.mapToModel(row, { includePinHash: opts.includePinHash }) : null;
+  User.findById = async (id, _admin, opts = {}) =>
+    id === row.id ? User.mapToModel(row, { includePinHash: opts.includePinHash }) : null;
+  User.updateIfNoPin = async (id, updates) => {
+    if (id !== row.id || row.pin_hash) return null;
+    row = { ...row, ...updates };
+    return User.mapToModel(row, { includePinHash: true });
+  };
+
+  try {
+    // /gradia/login with no PIN on a child with no PIN: needsSetup and a setup token, no normal token
+    const first = await loginWithGradiaId('zuri5');
+    assert.equal(first.success, true);
+    assert.equal(first.needsSetup, true);
+    assert.ok(first.setupToken);
+    assert.equal(first.profileToken, undefined);
+    assert.equal(first.token, undefined);
+    assert.equal(first.user.hasPin, false);
+
+    // The setup token is rejected by normal routes and accepted only by the setup middleware
+    const bearer = { authorization: `Bearer ${first.setupToken}` };
+    let status = null;
+    const res = { status(c) { status = c; return this; }, json() { return this; } };
+    let reached = false;
+    authenticate({ headers: bearer }, res, () => { reached = true; });
+    assert.equal(reached, false);
+    assert.equal(status, 403);
+    const setupReq = { headers: bearer };
+    authenticateSetup(setupReq, res, () => { reached = true; });
+    assert.equal(reached, true);
+    assert.equal(setupReq.user.id, 'kid-new');
+    // A normal profile token does not pass the setup middleware
+    status = null;
+    reached = false;
+    authenticateSetup(
+      { headers: { authorization: `Bearer ${signProfileToken({ id: 'kid-new', role: 'learner', name: 'Zuri' }, 'parent-1')}` } },
+      res,
+      () => { reached = true; }
+    );
+    assert.equal(reached, false);
+    assert.equal(status, 403);
+
+    // Bad input is rejected before anything is written
+    await assert.rejects(() => setupChildPinAndAvatar('kid-new', { pin: '12', avatar: 'engineer-m' }), (e) => e.status === 400);
+    await assert.rejects(() => setupChildPinAndAvatar('kid-new', { pin: '1234', avatar: '' }), (e) => e.status === 400);
+    assert.equal(row.pin_hash, null);
+
+    // Sets PIN and avatar once; returns a normal profile token
+    const done = await setupChildPinAndAvatar('kid-new', { pin: '4321', avatar: 'engineer-m' });
+    assert.equal(done.success, true);
+    assert.ok(done.profileToken);
+    assert.equal(verifyProfileToken(done.profileToken).id, 'kid-new');
+    assert.equal(done.user.avatar, 'engineer-m');
+    assert.equal(done.user.hasPin, true);
+    assert.ok(await bcrypt.compare('4321', row.pin_hash));
+    assert.ok(!/pin_?hash|\$2[aby]\$/i.test(JSON.stringify(done)));
+
+    // Never overwrites an existing PIN
+    const savedHash = row.pin_hash;
+    await assert.rejects(
+      () => setupChildPinAndAvatar('kid-new', { pin: '9999', avatar: 'doctor-f' }),
+      (e) => e.status === 409 && e.code === 'PIN_ALREADY_SET'
+    );
+    assert.equal(row.pin_hash, savedHash);
+    assert.equal(row.avatar, 'engineer-m');
+
+    // After setup, login without a PIN is refused (400) and with the PIN works
+    await assert.rejects(() => loginWithGradiaId('zuri5'), (e) => e.status === 400);
+    const ok = await loginWithGradiaId('zuri5', '4321');
+    assert.equal(ok.success, true);
+    assert.equal(ok.needsSetup, undefined);
+
+    // Expired family plan blocks setup
+    row = { ...row, pin_hash: null };
+    process.env.SUBSCRIPTION_GATE_ENABLED = 'true';
+    const blocked = await loginWithGradiaId('zuri5', undefined, { hasFamilyAccessFn: async () => false });
+    assert.equal(blocked.success, false);
+    assert.equal(blocked.subscriptionRequired, true);
+    assert.equal(blocked.setupToken, undefined);
+  } finally {
+    User.findByGradiaId = originalFindByGradiaId;
+    User.findById = originalFindById;
+    User.updateIfNoPin = originalUpdateIfNoPin;
+    User.updateById = originalUpdateById;
+    if (previousSubscriptionGate === undefined) delete process.env.SUBSCRIPTION_GATE_ENABLED;
+    else process.env.SUBSCRIPTION_GATE_ENABLED = previousSubscriptionGate;
+  }
+});
+
+test('Profile picker: a child with no PIN enters via needsSetup, not a PIN guess', async () => {
+  const row = {
+    id: 'kid-nopin', name: 'Neo', role: 'learner', grade: 7, parentId: 'parent-9',
+    pin_hash: null, profile_failed_pins: 0, profile_locked_until: null
+  };
+  const originalFindById = User.findById;
+  User.findById = async () => User.mapToModel(row, { includePinHash: true });
+  try {
+    const res = await enterProfile('parent-9', 'kid-nopin', undefined);
+    assert.equal(res.success, true);
+    assert.equal(res.needsSetup, true);
+    assert.ok(res.setupToken);
+    assert.equal(res.profileToken, undefined);
+  } finally {
+    User.findById = originalFindById;
   }
 });

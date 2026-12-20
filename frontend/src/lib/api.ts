@@ -177,6 +177,12 @@ export interface LearnerLessonAnswerResult {
   completed: boolean
   progress: number
   duplicate?: boolean
+  /** Derived on the server from existing data: this answer finished the lesson for the first time. */
+  justLearned?: boolean
+  /** Card level before and after this answer (0 not learned, 1 Learned, 5 Mastered); null if it could not be read. */
+  levelBefore?: number | null
+  levelAfter?: number | null
+  levelRose?: boolean
 }
 
 export interface FamilyCertificate {
@@ -354,6 +360,9 @@ class ApiClient {
         status?: number;
         problems?: string[];
         retryAfterSeconds?: number;
+        remainingAttempts?: number;
+        locked?: boolean;
+        lockedUntil?: string;
         subscriptionRequired?: boolean;
       };
       if (error.details) errorObj.details = error.details;
@@ -362,6 +371,9 @@ class ApiClient {
       if (error.error) errorObj.error = error.error;
       if (Array.isArray(error.problems)) errorObj.problems = error.problems;
       if (typeof error.retryAfterSeconds === 'number') errorObj.retryAfterSeconds = error.retryAfterSeconds;
+      if (typeof error.remainingAttempts === 'number') errorObj.remainingAttempts = error.remainingAttempts;
+      if (error.locked) errorObj.locked = true;
+      if (typeof error.lockedUntil === 'string') errorObj.lockedUntil = error.lockedUntil;
       if (response.status === 402 || error.subscriptionRequired) errorObj.subscriptionRequired = true;
       errorObj.status = response.status;
       throw errorObj;
@@ -748,26 +760,45 @@ class ApiClient {
         lockedUntil?: string;
         remainingAttempts?: number;
         message?: string;
+        /** Child with no PIN yet: use setupToken on /profiles/child/setup. */
+        needsSetup?: boolean;
+        setupToken?: string;
       }>(`/profiles/${profileId}/enter`, {
         method: 'POST',
         body: JSON.stringify({ pin }),
       }),
 
     gradiaLookup: (gradiaId: string) =>
-      this.request<{ displayName: string }>('/profiles/gradia/lookup', {
+      this.request<{ displayName: string; needsSetup?: boolean }>('/profiles/gradia/lookup', {
         method: 'POST',
         body: JSON.stringify({ gradiaId }),
       }),
 
-    gradiaLogin: (gradiaId: string, pin: string) =>
+    gradiaLogin: (gradiaId: string, pin?: string) =>
       this.request<{
         success?: boolean;
         profileToken?: string;
         token?: string;
         user?: User;
+        /** First login: the child has no PIN yet. Use setupToken on childSetup. */
+        needsSetup?: boolean;
+        setupToken?: string;
       }>('/profiles/gradia/login', {
         method: 'POST',
-        body: JSON.stringify({ gradiaId, pin }),
+        body: JSON.stringify(pin ? { gradiaId, pin } : { gradiaId }),
+      }),
+
+    /** First login: the child chooses their own PIN and picture, once. Sends the short-lived setup token. */
+    childSetup: (setupToken: string, pin: string, avatar: string) =>
+      this.request<{
+        success?: boolean;
+        profileToken?: string;
+        token?: string;
+        user?: User;
+      }>('/profiles/child/setup', {
+        method: 'POST',
+        body: JSON.stringify({ pin, avatar }),
+        headers: { Authorization: `Bearer ${setupToken}` },
       }),
 
     createChild: (data: {
@@ -776,7 +807,6 @@ class ApiClient {
       birthMonth?: number;
       birthYear?: number;
       avatar?: string;
-      pin: string;
       consent: boolean;
       gradiaId?: string;
     }, parentProfileToken?: string) =>

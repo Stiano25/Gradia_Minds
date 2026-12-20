@@ -1,6 +1,6 @@
 import { ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Brain, Star, Users } from 'lucide-react'
+import { Brain, Star } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useRewardsStore } from '@/store/useRewardsStore'
 import { api as apiClient } from '@/lib/api'
@@ -9,6 +9,8 @@ import { isGrade1to3, isGrade7to9, parseGradeNumber } from '@/lib/complexityBand
 import { LearnerFrameContext, prefersReducedMotion, type LearnerFrameApi } from '@/components/learner/home/FrameContext'
 import { SharedPhoneGuard } from '@/components/layout/SharedPhoneGuard'
 import { NotMeSheet } from '@/components/layout/NotMeSheet'
+import { Avatar } from '@/components/avatars'
+import type { FamilyProfile } from '@/types'
 import { SolidHouse } from '@/components/learner/home/icons'
 import '@/styles/learner-home.css'
 
@@ -133,6 +135,7 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
 
   const [folded, setFolded] = useState(false)
   const [notMeOpen, setNotMeOpen] = useState(false)
+  const [otherProfiles, setOtherProfiles] = useState<FamilyProfile[]>([])
   const [slot, setSlot] = useState<HTMLElement | null>(null)
   const [arrive, setArrive] = useState(() => isHome && !homeArrived && !prefersReducedMotion())
   const avatarTap = useRef<(() => void) | null>(null)
@@ -172,6 +175,35 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
   const active = activeIndexFor(pathname)
   useLiquid(lapRef, active, 'bar')
   useLiquid(phRef, active, 'chip')
+
+  // The sheet behind the learner's picture lists the family's other learners (existing profiles API; needs the parent's account session)
+  useEffect(() => {
+    if (!notMeOpen || !hasAccountSession) {
+      setOtherProfiles([])
+      return
+    }
+    let live = true
+    apiClient.profiles
+      .getProfiles()
+      .then((data) => {
+        if (!live) return
+        const all = data.profiles || [data.parent, ...(data.children || [])]
+        setOtherProfiles(all.filter((p) => p && p.role === 'learner' && p.id !== user?.id))
+      })
+      .catch(() => {
+        if (live) setOtherProfiles([])
+      })
+    return () => {
+      live = false
+    }
+  }, [notMeOpen, hasAccountSession, user?.id])
+
+  // Picked someone else: same switch the profile picker does (their PIN pad), so go there with them selected
+  const handlePick = (profile: FamilyProfile) => {
+    setNotMeOpen(false)
+    notMe()
+    navigate('/profiles', { replace: true, state: { pickProfileId: profile.id } })
+  }
 
   // "Not me": parent phone keeps the account and goes back to the picker; a Gradia ID session signs out fully
   const handleNotMe = () => {
@@ -260,8 +292,10 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
                 </span>
                 {totalStars}
               </span>
-              <button type="button" className="lh-ib" onClick={() => setNotMeOpen(true)} aria-label="Not me" title="Not me">
-                <Users strokeWidth={2} aria-hidden />
+              <button type="button" className="lh-ib" onClick={() => setNotMeOpen(true)} aria-label={`${name || 'Your'} picture. Tap if this is not you`} title="Not me?">
+                <span className="lh-pic">
+                  <Avatar id={user?.avatar} name={user?.name} size={40} />
+                </span>
               </button>
             </div>
 
@@ -285,13 +319,24 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
           <span className="lh-vr" />
           <button type="button" className="lh-so" onClick={() => setNotMeOpen(true)}>
             <span className="lh-ic2">
-              <Users strokeWidth={2} aria-hidden />
+              <span className="lh-pic">
+                <Avatar id={user?.avatar} name={user?.name} size={30} />
+              </span>
             </span>
-            <span>Not me</span>
+            <span>Me</span>
           </button>
         </nav>
         {!hasAccountSession && <SharedPhoneGuard name={name} onSignOut={handleDone} />}
-        {notMeOpen && <NotMeSheet name={name} onConfirm={handleNotMe} onCancel={() => setNotMeOpen(false)} />}
+        {notMeOpen && (
+          <NotMeSheet
+            name={name}
+            others={otherProfiles}
+            onPick={handlePick}
+            onConfirm={handleNotMe}
+            onCancel={() => setNotMeOpen(false)}
+            leaveLabel={hasAccountSession ? 'Back to who’s learning' : 'Sign out'}
+          />
+        )}
       </div>
     </LearnerFrameContext.Provider>
   )

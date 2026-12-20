@@ -43,3 +43,12 @@ test('lessonAnswerIsCorrect checks answer keys on the server-supported formats',
   assert.equal(isSupportedLessonQuestion({ correctAnswer: false }), true);
   assert.equal(isSupportedLessonQuestion({ question: 'unkeyed question' }), false);
 });
+
+test('lessonLevel: 0 before completion, 1 when learned, 5 when every outcome is mastered', async () => {
+  const { lessonLevel } = await import('../learner/services/lessonChooserLogic.js');
+  const mastered = new Map([['a', { status: 'mastered' }]]);
+  assert.equal(lessonLevel(false, ['a'], new Map()), 0);
+  assert.equal(lessonLevel(true, ['a'], new Map([['a', { status: 'developing' }]])), 1);
+  assert.equal(lessonLevel(true, ['a'], mastered), 5);
+  assert.equal(lessonLevel(true, [], mastered), 1);
+});

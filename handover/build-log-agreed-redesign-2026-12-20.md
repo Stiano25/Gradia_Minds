@@ -67,3 +67,40 @@ Real parents still get the 2-step walk-through. A read-only GET under `backend/p
 5. Shared phone "Still there?", "Not me", offline strip, 404, loading.
 6. Shantell Sans sizes (cut ~25-30% from Caveat sizes): check every handwritten note and arrow.
 7. Waiting for OK: handover/pending-critical-changes-2026-12-20.md.
+
+## Plans and M-Pesa look, Learned signal
+
+Frontend build passes. Not seen in a browser.
+- `frontend/src/pages/parent/Plans.tsx`: plans are large selectable rows (price big, period under, green ring when chosen, yellow "Best value" note on its row); price still from the API. Phone field below; fixed bottom button "Pay KSh X with M-Pesa" (X = plan price times children covered). Waiting is a full-screen "Check your phone" with a drawn phone and a notification that pulses twice. Outcomes: confirmed (confetti, green), cancelled and timeout (yellow), failed (red) with "Try again". Payment calls and state flow unchanged; one added state `failure` only picks the wording. Free-trial block kept.
+- `frontend/src/components/parent/SubscriptionBanner.tsx`: one thin tappable strip to /parent/plans; yellow for grace and ended, ink for no plan and renew early.
+- `frontend/src/styles/parent.css` (end of file): `pl-` styles.
+- Learned signal: `backend/learner/services/lessonChooserLogic.js` `lessonLevel` (0 not learned, 1 Learned = lesson completed, 5 Mastered = every outcome mastered; levels 2-4 are time based and not derived). `lessonPlayerService.js` answer response now adds `justLearned`, `levelBefore`, `levelAfter`, `levelRose` from lesson progress and skill_mastery read before and after the answer. No schema change. Test added in `backend/test/lessonChooserLogic.test.js`.
+- `frontend/src/lib/api.ts` types; `DatabaseLessonPlayer.tsx` card moment and deck-complete now fire from `result.justLearned`; Mastered kind also from `levelAfter === 5`. Deck-complete still needs the other lessons of the family completed from the catalog.
+- Backend `npm test`: 13 failures, same 13 with and without my change (auth, consent, payments, whatsapp, node tests, question pools); lessonChooserLogic tests pass.
+
+## Auth: child PIN and avatar, one PIN design, Not me
+
+Approved by Stiano. No database migration (users.pin_hash is already nullable TEXT: migration_family_profiles.sql:4; User.js maps null). Backend tests could NOT be run here (backend/node_modules is missing, so bcrypt cannot load); `node --check` passes on every changed backend file. Frontend `npm run build` passes.
+
+Backend
+- `backend/family/services/profileService.js`: createChildProfile no longer needs or stores a PIN (pinHash null) and defaults the picture to `neutral`. New `setupChildPinAndAvatar` (child sets PIN + picture once; 409 PIN_ALREADY_SET if a PIN exists; hashed with the same bcrypt rounds; resets failed-PIN counters). `loginWithGradiaId` with no PIN on a child with no PIN returns `needsSetup: true` plus a setup token (no normal token), still honouring the plan gate. `lookupGradiaId` now also finds children with no PIN and says `needsSetup: true`. `enterProfile` (profile picker) does the same for a child with no PIN, instead of failing "Profile has no PIN set". Lockout rules, passwords, parent_id links unchanged.
+- `backend/models/User.js`: new `updateIfNoPin` (update only `where pin_hash is null`) so two quick requests can never overwrite a PIN.
+- `backend/utils/jwt.js`: `signSetupToken` (15 minutes, claim `setupOnly`).
+- `backend/middleware/auth.js`: `authenticate` now rejects setup-only tokens everywhere (403); new `authenticateSetup` accepts only them.
+- `backend/family/routes/index.js`, `controllers/profileController.js`: `POST /api/profiles/child/setup` (rate limited with the Gradia login limiter, setup token only).
+- `backend/test/family-profiles.test.js`: removed the "PIN must be 4 digits" create check, create now expects hasPin false and avatar neutral, lookup of a no-PIN child expects needsSetup; new tests for needsSetup, setup-token isolation, one-time set, no overwrite (409, hash unchanged), plan gate, and picker needsSetup.
+
+Frontend
+- `components/auth/PinKeypad.tsx` (new): `PinDots` (true dots) and `PinKeypad` (controlled dots + keypad for forms). `LoginPinPad.tsx`: dots instead of boxes, "That's not it. 2 tries left." from the server's remainingAttempts, "Wait 30 seconds, then try again" counting down, optional `lockedUntil` for an already-locked profile. `PinScreen.tsx` and `PinCreate.tsx` (new): avatar above dots, heading says whose PIN, type-twice flow.
+- `pages/profiles/ProfilePicker.tsx`: learner, parent and admin PINs, "create parent PIN" and the add-child parent PIN check all use the one design (full screen, no more modals). A child with no PIN is sent to first login. Reads `location.state.pickProfileId` (from Not me).
+- `pages/parent/ParentSettings.tsx`: reset PIN (twice) and remove-child PIN use `PinKeypad`.
+- `pages/auth-ui/LearnerWizard.tsx`: removed the learner PIN step and the picture pick; parent PIN steps use `PinKeypad`; copy says the child picks their own picture and PIN. `NewLearner` no longer has pin or avatar.
+- `pages/landing/LoginLearnerSetup.tsx` (new) and route `/login/learner/setup` in `App.tsx`: first login, picture (12 picks, v2-13), then PIN twice (v2-14), with a thin progress bar. The "first card" screen (v2-15) is not built; the child lands on the learner home. `LoginLearnerId.tsx`: when lookup says needsSetup it gets the setup token and goes there. `LoginLearnerPin.tsx`: heading "<Name>'s PIN", passes tries left.
+- `store/useAuthStore.ts`, `lib/api.ts`: `completeChildSetup`, `childSetup`, `needsSetup`/`setupToken` types, createChild no longer sends pin; api errors now carry `remainingAttempts`, `locked`, `lockedUntil` (before, the wrong-PIN count never reached the screen).
+- `components/layout/LearnerFrame.tsx`, `NotMeSheet.tsx`, `styles/learner-home.css`: the learner's picture is now the "Not me" button (header on laptop; "Me" in the phone bar). The sheet lists the family's other learners (existing profiles API, only when the parent's account session exists) and lets the child pick one (goes to /profiles with that profile's PIN pad open) or leave (back to who's learning, or sign out on a Gradia ID session).
+- Deleted `components/auth/PinPad.tsx` and `PinBoxes.tsx` (nothing imports them now). `styles/login-flow.css`: dots, keypad-in-forms, progress bar, picture grid.
+
+Risks and open points
+- A child with no PIN can be started by anyone who knows their Gradia ID (they get a 15-minute setup-only token and can choose the PIN). Same exposure the ID lookup already had, but now it grants the first PIN. Mitigation idea: parent confirms first login, or a one-time code.
+- Setup is not rate limited per child beyond the IP limiter.
+- Existing children keep their PINs and pictures. Parents who forget to let the child finish setup see a child with a neutral picture.

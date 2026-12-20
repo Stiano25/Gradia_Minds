@@ -24,8 +24,8 @@ export const LoginLearnerPin = () => {
         return { success: false }
       }
       if (res.cooldown) return { success: false, retryAfterSeconds: res.retryAfterSeconds ?? 30 }
-      // Wrong PIN (401): the pad shows its default text, clears and shakes
-      return { success: false }
+      // Wrong PIN (401): the pad clears, shakes and says how many tries are left
+      return { success: false, remainingAttempts: res.remainingAttempts }
     },
     [gradiaId, loginWithGradiaId, navigate],
   )
@@ -42,7 +42,7 @@ export const LoginLearnerPin = () => {
       side={{
         head: 'Hi',
         green: displayName,
-        text: 'Type the 4-digit PIN your parent set for you. If you forgot it, ask them.',
+        text: 'Type your 4-digit PIN. If you forgot it, ask your parent.',
         note: 'almost in',
       }}
       heading={
@@ -50,8 +50,8 @@ export const LoginLearnerPin = () => {
           <div className="ax-av" aria-hidden="true">
             {displayName.charAt(0).toUpperCase()}
           </div>
-          <h1 className="ax-h">Hi {displayName}</h1>
-          <p className="ax-lead">Type your 4-digit PIN. Your parent set it.</p>
+          <h1 className="ax-h">{displayName}'s PIN</h1>
+          <p className="ax-lead">Type your 4-digit PIN.</p>
         </div>
       }
     >
