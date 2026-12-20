@@ -227,3 +227,30 @@
 .lg-first { display: flex; flex-direction: column; flex: 1; }
 .lg-first .lg-btn { margin-top: auto; }
 .lg-ghostbtn { background: none; border: 0; font: 400 15px 'Lexend', sans-serif; color: var(--lg-mut); min-height: 48px; cursor: pointer; text-decoration: underline; }
+
+/* Dark stage version (design system section 0) for the child first-login screens. Opt in with .lg-dark on .lg-root. */
+.lg-root.lg-dark {
+  --lg-g: #14D466; --lg-dg: #04AE4D; --lg-mint: rgba(255,255,255,.1); --lg-md: rgba(255,255,255,.18);
+  --lg-ink: #F3F2F7; --lg-mut: #B9B6C6; --lg-line: #4a4659;
+  background: radial-gradient(120% 70% at 20% 0%, #2A2540 0%, #18151F 55%, #100E16 100%);
+  color: #F3F2F7;
+}
+@media (min-width: 560px) {
+  .lg-root.lg-dark { background: radial-gradient(120% 70% at 20% 0%, #2A2540 0%, #18151F 55%, #100E16 100%); padding: 0; }
+  .lg-dark .lg-ph { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; min-height: 100dvh; }
+}
+.lg-dark .lg-h1 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; color: #F3F2F7; text-align: center; }
+.lg-dark .lg-sub { text-align: center; }
+.lg-dark .lg-back { align-self: flex-start; }
+.lg-dark .lg-dots.bad i { border-color: #FF6B73; }
+.lg-dark .lg-dots.bad i.on { background: #FF6B73; }
+.lg-dark .lg-pin-msg.bad { color: #FF6B73; }
+.lg-dark .lg-btn {
+  min-height: 58px; border-radius: 999px; background: linear-gradient(to bottom, #14D466, #04AE4D); color: #14111F; box-shadow: none;
+}
+.lg-dark .lg-first { flex: 1; }
+.lg-dark .lg-first .lg-btn {
+  position: sticky; bottom: calc(16px + env(safe-area-inset-bottom)); margin-top: auto; max-width: 440px; align-self: center;
+}
+.lg-dark .lg-avpick button[aria-pressed="true"] { border-color: #14D466; }
+.lg-dark button:focus-visible { outline: 3px solid #FFC81E; outline-offset: 3px; }

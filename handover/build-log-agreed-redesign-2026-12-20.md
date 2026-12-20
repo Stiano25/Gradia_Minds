@@ -104,3 +104,5 @@ Risks and open points
 - A child with no PIN can be started by anyone who knows their Gradia ID (they get a 15-minute setup-only token and can choose the PIN). Same exposure the ID lookup already had, but now it grants the first PIN. Mitigation idea: parent confirms first login, or a one-time code.
 - Setup is not rate limited per child beyond the IP limiter.
 - Existing children keep their PINs and pictures. Parents who forget to let the child finish setup see a child with a neutral picture.
+
+- Child first-login setup (`LoginLearnerSetup.tsx`, `PinCreate`, `PinScreen`) moved to the dark stage via an opt-in `dark` prop and `.lg-dark` in `styles/login-flow.css` (gradient, centred 28px heading, thin progress bar, green pill Next fixed at bottom, red errors). Other PIN uses (ProfilePicker, ParentSettings, LearnerWizard) unchanged. Build passes.

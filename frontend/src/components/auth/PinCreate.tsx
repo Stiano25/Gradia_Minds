@@ -16,6 +16,8 @@ interface PinCreateProps {
   onDone?: () => void
   /** For multi-step flows: progress to show while the first / second PIN entry is on screen. */
   progress?: [number, number]
+  /** Dark stage look. */
+  dark?: boolean
 }
 
 /** Set a new PIN: type it, type it again, save. Same dots and keypad as every other PIN screen. */
@@ -30,6 +32,7 @@ export const PinCreate = ({
   onSave,
   onDone,
   progress,
+  dark,
 }: PinCreateProps) => {
   const [step, setStep] = useState<1 | 2>(1)
   const first = useRef('')
@@ -62,6 +65,7 @@ export const PinCreate = ({
       backLabel={step === 2 ? 'Start over' : backLabel}
       onBack={step === 2 ? () => { first.current = ''; setStep(1) } : onBack}
       progress={progress ? progress[step - 1] : undefined}
+      dark={dark}
     >
       <LoginPinPad key={step} onSubmit={submit} onSuccess={next} />
     </PinScreen>

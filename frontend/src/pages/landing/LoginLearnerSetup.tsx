@@ -63,12 +63,13 @@ export const LoginLearnerSetup = () => {
         onSave={save}
         onDone={() => navigate('/learner', { replace: true })}
         progress={[0.66, 1]}
+        dark
       />
     )
   }
 
   return (
-    <div className="lg-root">
+    <div className="lg-root lg-dark">
       <main className="lg-ph">
         <div className="lg-prog" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={33}>
           <i style={{ width: '33%' }} />
