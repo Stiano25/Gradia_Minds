@@ -38,7 +38,8 @@ function frac(rng, ds, w = 0) {
   return { w, n: 1, d };
 }
 
-// the sum with its three wrong answers (add tops and bottoms, tops not rescaled, only one fraction rescaled)
+// the sum with its wrong answers (add tops and bottoms, tops not rescaled, only one fraction rescaled;
+// plus the whole not carried when the fractions make a whole or more)
 function sumPart(items, prompt, extra = {}) {
   const L = items.reduce((l, i) => lcm2(l, i.d), 1);
   const W = items.reduce((s, i) => s + i.w, 0);
@@ -48,15 +49,19 @@ function sumPart(items, prompt, extra = {}) {
   const T = items.reduce((s, i) => s + (i.w * i.d + i.n) * (D / i.d), 0);
   const check = rat(T, D);
   const sumN = items.reduce((s, i) => s + i.n, 0), sumD = items.reduce((s, i) => s + i.d, 0);
+  // The fraction parts make a whole or more: a learner who forgets to carry writes the whole part without
+  // the extra whole (2 5/6 + 4 3/8 -> 6 5/24). Only then is there a fourth wrong answer.
+  const carry = tops >= L;
   const cands = [
     { value: rat(W * sumD + sumN, sumD), mistake: M(1) },
     { value: rat(W * L + sumN, L), mistake: M(2) },
+    ...(carry ? [{ value: rat(W * L + tops - L, L), mistake: M(4) }] : []),
     ...items.map((_, k) => ({
       value: rat(W * L + items.reduce((s, i, j) => s + (j === k ? i.n * (L / i.d) : i.n), 0), L),
       mistake: M(3),
     })),
   ];
-  return { ...extra, prompt, answer: ans, check, why: denomWhy(items), distractors: take(ans, cands) };
+  return { ...extra, prompt, answer: ans, check, why: denomWhy(items), distractors: take(ans, cands, carry ? 4 : 3) };
 }
 const total = (items) => items.reduce((s, i) => s + (i.w * i.d + i.n) / i.d, 0);
 

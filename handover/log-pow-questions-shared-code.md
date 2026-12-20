@@ -12,5 +12,5 @@ Branch `feat/feedback-data-gaps`. Question pools for POW-7.01 to 7.05, 8.01, 8.0
 All 667 POW story questions open with "Imagine". Stiano later decided "Imagine" is only for a made-up price or fact, or a scene that truly needs imagining. The word-stories rewrite thread should strip it from the ordinary ones (square plots, tiles, fields) in POW as well as in the other families.
 
 ## Minor
-- Two new validator warnings: POW-8.02 m6 and m7 reveal DEC-8.04 (deliberate).
+- POW-8.02 m6 and m7 revealed DEC-8.04 (deliberate). The ladder row for POW 8.2 now also carries the same link as a soft prerequisite (`Decimals: rounding to decimal places (S)` in `concept-brain/source/draft-g7-9-families.md`), so the edge DEC-8.04 -> POW-8.02 exists in `edges.json` and no validator warning is left.
 - POW-9.09 exam "field and tank": the tank volume varies over 27, 125, 216, 343, so part (b) has four distinct answers; narrow but not repeated (checked in the built pool).

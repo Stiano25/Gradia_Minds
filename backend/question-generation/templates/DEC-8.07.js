@@ -16,7 +16,9 @@ function take(answer, cands, n = 3) {
   for (const c of cands) {
     if (!c) continue;
     if (same(c.value, answer)) continue;
-    if (answer.n > 0 && c.value.n <= 0) continue;          // never offer a zero or a negative as a wrong answer
+    // Never a zero or a negative as a wrong answer - except the wrong-way-round answer (m4): a negative
+    // is exactly what a learner who took the second number from the first would type.
+    if (c.mistake !== M(4) && answer.n > 0 && c.value.n <= 0) continue;
     if (out.some((o) => same(o.value, c.value))) continue;
     out.push(c);
     if (out.length === n) break;
@@ -86,7 +88,10 @@ function divPair(rng, { lo = 3, hi = 40 } = {}) {
 function part(ansK, chk, wrong, prompt, order, why, extra = {}) {
   const answer = ratOf(ansK);
   if (!equal(answer, chk)) throw new Error(`check disagreed for "${prompt}"`);
-  return { ...extra, prompt, answer, check: chk, why, distractors: take(answer, order.map((id) => wrong[id])) };
+  // A part that lists the wrong-way-round answer (m4) takes a fourth wrong answer, so an answer listed
+  // before it is never lost.
+  const cap = order.includes(4) && wrong[4]?.mistake === M(4) ? 4 : 3;
+  return { ...extra, prompt, answer, check: chk, why, distractors: take(answer, order.map((id) => wrong[id]), cap) };
 }
 
 // ---- part builders: answer, an independent check, and number-filled why lines ----
@@ -368,7 +373,7 @@ export default {
       build({ a, b, c }) {
         return {
           wording: 'Subtract a product',
-          parts: [addProdPart(a, -1, b, c, `Work out ${show(a)} - ${show(b)} x ${show(c)}.`, [1, 5, 3, 2])],
+          parts: [addProdPart(a, -1, b, c, `Work out ${show(a)} - ${show(b)} x ${show(c)}.`, [1, 5, 3, 2, 4])],
         };
       },
     },
@@ -397,7 +402,7 @@ export default {
         return {
           wording: 'Change from a note', context: 'pencil',
           stem: `Imagine a pencil costs KSh ${show(b)} and Amina buys ${show(c)} pencils.`,
-          parts: [addProdPart(a, -1, b, c, `She pays with a KSh ${show(a)} note. How much change does she get?`, [5, 2, 3])],
+          parts: [addProdPart(a, -1, b, c, `She pays with a KSh ${show(a)} note. How much change does she get?`, [5, 2, 3, 4])],
         };
       },
     },
@@ -411,7 +416,7 @@ export default {
       build({ a, b, c, e }) {
         return {
           wording: 'Divide, then take a product away',
-          parts: [divPart(a, b, c, e, `Work out ${show(a)} ÷ ${show(b)} - ${show(c)} x ${show(e)}.`, [1, 5, 3, 2, 4])],
+          parts: [divPart(a, b, c, e, `Work out ${show(a)} ÷ ${show(b)} - ${show(c)} x ${show(e)}.`, [1, 5, 3, 4, 2])],
         };
       },
     },

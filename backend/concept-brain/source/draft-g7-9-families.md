@@ -49,7 +49,7 @@ Level = grade + order. Links: H = hard (must have), S = soft (helps).
 | 7.4 | Square root of a perfect square (whole) | 7.1 (H); Factors: prime factorisation (S) |
 | 7.5 | Square root of a fraction or decimal perfect square | 7.2, 7.3, 7.4 (H) |
 | 8.1 | Squares and square roots from tables | 7.4 (H); Decimals: rounding, standard form (S) |
-| 8.2 | Squares and square roots by calculator | 7.4 (H) |
+| 8.2 | Squares and square roots by calculator | 7.4 (H); Decimals: rounding to decimal places (S) |
 | 9.1 | Cubes | 7.1 (H) |
 | 9.2 | Cube root by factor method | 9.1 (H); Factors: prime factorisation (H) |
 | 9.3 | Write repeated multiplication as a power | 7.1, 9.1 (H) |

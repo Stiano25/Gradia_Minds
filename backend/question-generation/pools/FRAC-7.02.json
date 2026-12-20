@@ -118,6 +118,19 @@
                 "FRAC-7.01"
               ],
               "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.02/m4",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.02/s4"
             }
           ]
         }
@@ -354,6 +367,19 @@
             {
               "value": {
                 "t": "rat",
+                "n": 11,
+                "d": 20
+              },
+              "display": "11/20",
+              "mistakeId": "FRAC-7.02/m4",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.02/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
                 "n": 19,
                 "d": 20
               },
@@ -525,6 +551,19 @@
             {
               "value": {
                 "t": "rat",
+                "n": 5,
+                "d": 24
+              },
+              "display": "5/24",
+              "mistakeId": "FRAC-7.02/m4",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.02/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
                 "n": 11,
                 "d": 12
               },
@@ -607,6 +646,19 @@
                 "FRAC-7.01"
               ],
               "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 15
+              },
+              "display": "2/15",
+              "mistakeId": "FRAC-7.02/m4",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.02/s4"
             },
             {
               "value": {
@@ -771,6 +823,19 @@
             {
               "value": {
                 "t": "rat",
+                "n": 149,
+                "d": 24
+              },
+              "display": "6 5/24",
+              "mistakeId": "FRAC-7.02/m4",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.02/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
                 "n": 167,
                 "d": 24
               },
@@ -859,6 +924,19 @@
                 "FRAC-7.01"
               ],
               "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 43,
+                "d": 12
+              },
+              "display": "3 7/12",
+              "mistakeId": "FRAC-7.02/m4",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.02/s4"
             },
             {
               "value": {
@@ -1051,6 +1129,19 @@
                 "FRAC-7.01"
               ],
               "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 43,
+                "d": 8
+              },
+              "display": "5 3/8",
+              "mistakeId": "FRAC-7.02/m4",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.02/s4"
             }
           ]
         },
@@ -1102,6 +1193,19 @@
                 "FRAC-7.01"
               ],
               "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 47,
+                "d": 8
+              },
+              "display": "5 7/8",
+              "mistakeId": "FRAC-7.02/m4",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.02/s4"
             },
             {
               "value": {
@@ -1195,6 +1299,19 @@
                 "FRAC-7.01"
               ],
               "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 3
+              },
+              "display": "2/3",
+              "mistakeId": "FRAC-7.02/m4",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.02/s4"
             },
             {
               "value": {

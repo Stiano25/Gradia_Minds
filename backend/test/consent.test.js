@@ -80,12 +80,22 @@ test('child profile creation rolls back if required consent cannot be recorded',
   const originals = {
     count: User.countChildrenByParentId,
     create: User.create,
-    deleteById: User.deleteById
+    deleteById: User.deleteById,
+    findByGradiaId: User.findByGradiaId
   };
   const deletedIds = [];
   User.countChildrenByParentId = async () => 0;
+  User.findByGradiaId = async () => null;
   User.create = async (payload) => ({ id: 'consent-child', ...payload });
   User.deleteById = async (id) => { deletedIds.push(id); };
+  // Stand-in family access: an active flat-plan family, so the run gets past the subscription check
+  // and reaches the consent step this test is about. No database is touched.
+  const access = {
+    allowed: true,
+    reason: 'active',
+    isPilot: false,
+    subscription: { is_trial: false, children_count: 5, plan: { per_child: false } }
+  };
 
   try {
     await assert.rejects(
@@ -95,6 +105,7 @@ test('child profile creation rolls back if required consent cannot be recorded',
         {},
         {
           recordConsentFn: async () => { throw new Error('consent store unavailable'); },
+          getFamilyAccessSummaryFn: async () => access,
           db: { from: () => ({ upsert: async () => ({ error: null }) }) }
         }
       ),
@@ -103,6 +114,7 @@ test('child profile creation rolls back if required consent cannot be recorded',
     assert.deepEqual(deletedIds, ['consent-child']);
   } finally {
     User.countChildrenByParentId = originals.count;
+    User.findByGradiaId = originals.findByGradiaId;
     User.create = originals.create;
     User.deleteById = originals.deleteById;
   }

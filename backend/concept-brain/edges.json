@@ -2478,6 +2478,12 @@
     "note": null
   },
   {
+    "from": "DEC-8.04",
+    "to": "POW-8.02",
+    "type": "soft",
+    "note": null
+  },
+  {
     "from": "POW-7.04",
     "to": "POW-8.02",
     "type": "hard",
