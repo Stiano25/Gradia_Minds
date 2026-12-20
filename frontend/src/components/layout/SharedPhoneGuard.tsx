@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { Avatar } from '@/components/avatars'
+import { useAuthStore } from '@/store/useAuthStore'
 import '@/styles/login-flow.css'
+import '@/styles/stage.css'
 
 const IDLE_MS = 5 * 60 * 1000
 const WARN_SECONDS = 30
@@ -10,6 +13,7 @@ const WARN_SECONDS = 30
  * 30 second countdown, then signs out. Timing uses the clock, so a throttled background tab still signs out.
  */
 export const SharedPhoneGuard = ({ name, onSignOut }: { name: string; onSignOut: () => void }) => {
+  const user = useAuthStore((st) => st.user)
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null)
   const lastActive = useRef(Date.now())
   const deadline = useRef<number | null>(null)
@@ -60,21 +64,38 @@ export const SharedPhoneGuard = ({ name, onSignOut }: { name: string; onSignOut:
         Done
       </button>
       {secondsLeft !== null && (
-        <>
-          <div className="lg-scrim" />
-          <div className="lg-sheet" role="alertdialog" aria-labelledby="lg-idle-title">
-            <div className="lg-warn" style={{ marginTop: 0 }}>
-              <span aria-hidden="true">&#9201;</span>
-              <div>
-                <b id="lg-idle-title">Still there{name ? `, ${name}` : ''}?</b>
-                We'll sign you out in {secondsLeft} {secondsLeft === 1 ? 'second' : 'seconds'} so nobody else uses your lessons.
-              </div>
+        <div className="gs-ov full" role="alertdialog" aria-modal="true" aria-labelledby="lg-idle-title">
+          <div className="gs-ring">
+            <svg className="r" viewBox="0 0 148 148" aria-hidden="true">
+              <circle className="t" cx="74" cy="74" r="68" />
+              <circle
+                className="v"
+                cx="74"
+                cy="74"
+                r="68"
+                strokeDasharray={2 * Math.PI * 68}
+                strokeDashoffset={2 * Math.PI * 68 * (1 - Math.max(0, Math.min(1, secondsLeft / WARN_SECONDS)))}
+              />
+            </svg>
+            <div className="a">
+              <Avatar id={user?.avatar} name={user?.name || name} size={112} />
             </div>
-            <button type="button" className="lg-btn" onClick={stay}>
-              I'm still here
+          </div>
+          <h2 id="lg-idle-title" className="gs-h">
+            Still there{name ? `, ${name}` : ''}?
+          </h2>
+          <p className="gs-p">
+            We'll sign you out in {secondsLeft} {secondsLeft === 1 ? 'second' : 'seconds'} so nobody else uses your lessons.
+          </p>
+          <div className="gs-foot">
+            <button type="button" className="gs-btn" onClick={stay}>
+              I'm here
+            </button>
+            <button type="button" className="gs-ghost" onClick={() => signOut.current()}>
+              Not me
             </button>
           </div>
-        </>
+        </div>
       )}
     </div>
   )

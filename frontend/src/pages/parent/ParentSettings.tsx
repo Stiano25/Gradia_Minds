@@ -1,21 +1,15 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
-  KeyRound,
   Lock,
-  Trash2,
   Plus,
-  Pencil,
   CircleAlert,
   CircleCheck,
   TriangleAlert,
-  LogOut,
-  Users,
-  CreditCard,
-  MessageCircle,
-  UserCog,
-  type LucideIcon,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Check,
 } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
@@ -23,13 +17,16 @@ import type { FamilyProfile } from '@/types'
 import type { FamilyAccessSummary, PaymentRecord, SubscriptionStatus } from '@/lib/api'
 import { PinBoxes } from '@/components/auth/PinBoxes'
 import { AvatarPicker } from '@/components/auth/AvatarPicker'
+import { Avatar } from '@/components/avatars'
 import { BandTitle } from '@/components/parent/BandSlots'
-import { ParentModal } from '@/components/parent/ParentModal'
+import '@/styles/parent-settings.css'
+
+// WhatsApp is parked (2026-12-20). The code stays; flip this to show the section again.
+const SHOW_WHATSAPP = false
 
 export const ParentSettings = () => {
   const navigate = useNavigate()
   const { logout } = useAuthStore()
-  const reduceMotion = useReducedMotion()
 
   const [children, setChildren] = useState<FamilyProfile[]>([])
   const [parent, setParent] = useState<FamilyProfile | null>(null)
@@ -228,232 +225,299 @@ export const ParentSettings = () => {
       setDeletingAccountLoading(false)
     }
   }
+  // Which short screen is open. Pure navigation: the handlers above are unchanged.
+  type View = 'list' | 'child' | 'plan'
+  const [view, setView] = useState<View>('list')
+  const [selectedChildId, setSelectedChildId] = useState<string | null>(null)
+  const [copied, setCopied] = useState(false)
 
-  const railItems: { id: string; label: string; Icon: LucideIcon }[] = [
-    { id: 'children', label: 'Children', Icon: Users },
-    ...(parent ? [{ id: 'parent-pin', label: 'Parent PIN', Icon: KeyRound }] : []),
-    { id: 'whatsapp', label: 'WhatsApp', Icon: MessageCircle },
-    { id: 'plan', label: 'Plan and payments', Icon: CreditCard },
-    { id: 'account', label: 'Account', Icon: UserCog },
-  ]
+  const activeChild = children.find((c) => c.id === selectedChildId) || null
 
-  // Highlight the rail item for the section that is on screen (look only).
-  const [activeRail, setActiveRail] = useState('children')
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return
-    const sections = ['children', 'parent-pin', 'whatsapp', 'plan', 'account']
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el))
-    const observer = new IntersectionObserver((entries) => {
-      const hit = entries.filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
-      if (hit) setActiveRail(hit.target.id)
-    }, { rootMargin: '-25% 0px -60% 0px' })
-    sections.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [parent])
-
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+  const go = (next: View, childId: string | null = null) => {
+    setStatusMessage(null)
+    setSelectedChildId(childId)
+    setView(next)
   }
 
-  return (
-    <>
-      <BandTitle eyebrow="Parent">Family settings</BandTitle>
+  const copyGradiaId = async (id: string) => {
+    try {
+      await navigator.clipboard.writeText(id)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setStatusMessage({ type: 'error', text: 'Could not copy. Select the ID and copy it by hand.' })
+    }
+  }
 
-      <div className="gp-page">
-        <div className="gp-settings">
-          <nav aria-label="Settings sections" className="gp-rail">
-            {railItems.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`gp-railbtn ${activeRail === item.id ? 'is-on' : ''}`}
-                aria-current={activeRail === item.id ? 'true' : undefined}
-                onClick={() => { setActiveRail(item.id); scrollTo(item.id) }}
-              >
-                <span className="gp-railbtn-ico"><item.Icon className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden /></span>
-                {item.label}
-              </button>
-            ))}
-          </nav>
+  const openEdit = (child: FamilyProfile) => {
+    setStatusMessage(null)
+    setEditingChild(child)
+    setEditName(child.name)
+    setEditAvatar(child.avatar || '')
+    setEditGrade(Number(child.grade) || 7)
+    setEditGradiaId(child.gradiaId || '')
+    setEditError('')
+  }
 
-          <div className="min-w-0">
-            {statusMessage && (
-              <div
-                role={statusMessage.type === 'error' ? 'alert' : 'status'}
-                className={`mb-6 flex items-center gap-3 rounded-[14px] p-4 text-[15px] font-medium ${
-                  statusMessage.type === 'success' ? 'bg-[#E7F9EE] text-[#026B34]' : 'bg-[#FDE8EA] text-[#A8232F]'
-                }`}
-              >
-                {statusMessage.type === 'success'
-                  ? <CircleCheck className="h-5 w-5 shrink-0" aria-hidden />
-                  : <CircleAlert className="h-5 w-5 shrink-0" aria-hidden />}
-                <span>{statusMessage.text}</span>
-              </div>
+  const closeReset = () => {
+    setPinResetTarget(null)
+    setAccountPassword('')
+    setNewPin('')
+    setConfirmNewPin('')
+  }
+  const closeDeleteChild = () => {
+    setDeletingChild(null)
+    setParentPinForDelete('')
+  }
+  const closeDeleteAccount = () => {
+    setShowDeleteAccountModal(false)
+    setDeleteAccountPassword('')
+  }
+
+  const Back = ({ onClick, label }: { onClick: () => void; label: string }) => (
+    <button type="button" className="gs-back" onClick={onClick}>
+      <ChevronLeft className="h-5 w-5" aria-hidden />
+      {label}
+    </button>
+  )
+
+  const toast = statusMessage && (
+    <div role={statusMessage.type === 'error' ? 'alert' : 'status'} className={`gs-toast is-${statusMessage.type}`}>
+      {statusMessage.type === 'success'
+        ? <CircleCheck className="h-5 w-5" aria-hidden />
+        : <CircleAlert className="h-5 w-5" aria-hidden />}
+      <span>{statusMessage.text}</span>
+    </div>
+  )
+
+  const canAddChildBlocked =
+    access?.canAddChild && !access.canAddChild.allowed && access.canAddChild.code !== 'MAX_CHILDREN_REACHED'
+
+  let screen: ReactNode
+
+  if (showDeleteAccountModal) {
+    screen = (
+      <>
+        <Back onClick={closeDeleteAccount} label="Settings" />
+        <h2 className="gs-title">Delete family account?</h2>
+        {toast}
+        <p className="gs-warn">
+          <TriangleAlert className="h-5 w-5" aria-hidden />
+          <span>This deletes your family account, all child profiles, learning history and subscriptions. It cannot be undone.</span>
+        </p>
+        <form onSubmit={handleDeleteAccount}>
+          <div className="gs-field">
+            <label htmlFor="delete-account-password">Account password</label>
+            <input
+              id="delete-account-password"
+              type="password"
+              value={deleteAccountPassword}
+              onChange={(e) => setDeleteAccountPassword(e.target.value)}
+              placeholder="Account password"
+              className="gs-input"
+              required
+            />
+          </div>
+          <div className="gs-actions">
+            <button type="submit" disabled={deletingAccountLoading || !deleteAccountPassword} className="gs-main is-yellow">
+              {deletingAccountLoading ? 'Deleting account...' : 'Delete account'}
+            </button>
+            <button type="button" onClick={closeDeleteAccount} className="gs-ghost">Cancel</button>
+          </div>
+        </form>
+      </>
+    )
+  } else if (deletingChild) {
+    screen = (
+      <>
+        <Back onClick={closeDeleteChild} label={deletingChild.name} />
+        <h2 className="gs-title">Remove {deletingChild.name}?</h2>
+        {toast}
+        <p className="gs-warn">
+          <TriangleAlert className="h-5 w-5" aria-hidden />
+          <span>
+            All lesson progress and answers will be <strong>deleted for good</strong>, as the Kenya Data Protection Act requires.
+          </span>
+        </p>
+        <form onSubmit={handleDeleteChild}>
+          <div className="gs-field">
+            <label htmlFor="delete-pin" className="gs-flabel">Parent 4-digit PIN</label>
+            <PinBoxes id="delete-pin" label="Parent 4-digit PIN" value={parentPinForDelete} onChange={setParentPinForDelete} />
+          </div>
+          <div className="gs-actions">
+            <button type="submit" disabled={deletingChildLoading || parentPinForDelete.length !== 4} className="gs-main is-yellow">
+              {deletingChildLoading ? 'Removing...' : 'Remove forever'}
+            </button>
+            <button type="button" onClick={closeDeleteChild} className="gs-ghost">Cancel</button>
+          </div>
+        </form>
+      </>
+    )
+  } else if (pinResetTarget) {
+    const isParentPin = parent?.id === pinResetTarget.id
+    screen = (
+      <>
+        <Back onClick={closeReset} label={isParentPin ? 'Settings' : pinResetTarget.name} />
+        <h2 className="gs-title">{isParentPin ? 'Change your PIN' : `Reset PIN for ${pinResetTarget.name}`}</h2>
+        <p className="gs-sub">Enter your account password to set a new 4-digit PIN.</p>
+        {toast}
+        <form onSubmit={handleResetPin}>
+          <div className="gs-field">
+            <label htmlFor="reset-password">Account password</label>
+            <input
+              id="reset-password"
+              type="password"
+              value={accountPassword}
+              onChange={(e) => setAccountPassword(e.target.value)}
+              placeholder="Enter your account password"
+              className="gs-input"
+              required
+            />
+          </div>
+          <div className="gs-field">
+            <label htmlFor="reset-pin" className="gs-flabel">New 4-digit PIN</label>
+            <PinBoxes id="reset-pin" label="New 4-digit PIN" value={newPin} onChange={setNewPin} />
+          </div>
+          <div className="gs-field">
+            <label htmlFor="reset-pin-again" className="gs-flabel">Type the new PIN again</label>
+            <PinBoxes id="reset-pin-again" label="Type the new 4-digit PIN again" value={confirmNewPin} onChange={setConfirmNewPin} />
+            {confirmNewPin.length === 4 && newPin.length === 4 && newPin !== confirmNewPin && (
+              <p role="alert" className="gs-err" style={{ marginTop: 8 }}>The two PINs do not match. Try again.</p>
             )}
+          </div>
+          <div className="gs-actions">
+            <button
+              type="submit"
+              disabled={savingPin || newPin.length !== 4 || newPin !== confirmNewPin || !accountPassword}
+              className="gs-main"
+            >
+              {savingPin ? 'Resetting...' : isParentPin ? 'Save new PIN' : 'Reset PIN'}
+            </button>
+            <button type="button" onClick={closeReset} className="gs-ghost">Cancel</button>
+          </div>
+        </form>
+      </>
+    )
+  } else if (editingChild) {
+    screen = (
+      <>
+        <Back onClick={() => setEditingChild(null)} label={editingChild.name} />
+        <h2 className="gs-title">Edit {editingChild.name}</h2>
+        {toast}
+        <form onSubmit={handleSaveEdit}>
+          <div className="gs-field">
+            <label htmlFor="edit-name">Display name</label>
+            <input id="edit-name" type="text" value={editName} onChange={(e) => setEditName(e.target.value)} className="gs-input" required />
+          </div>
 
-            {/* Children */}
-            <section id="children" className="gp-section" aria-labelledby="children-title">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                <h2 id="children-title" className="gp-h">
-                  <span className="gp-hico" aria-hidden="true"><Users className="h-5 w-5" strokeWidth={2.25} /></span>
-                  <span>Children <span className="font-normal text-[#4A465C]">({children.length} of 6)</span></span>
-                </h2>
-              </div>
+          <div className="gs-field">
+            <span className="gs-flabel">Grade (joining Jan 2027)</span>
+            <div className="gs-grades">
+              {[7, 8, 9].map((g) => (
+                <button key={g} type="button" aria-pressed={editGrade === g} onClick={() => setEditGrade(g)} className="gs-grade">
+                  Grade {g}
+                </button>
+              ))}
+            </div>
+          </div>
 
-              {loading ? (
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2" aria-busy="true">
-                  {[0, 1].map((key) => <div key={key} className="gp-pulse h-[104px]" />)}
-                </div>
-              ) : (
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-6">
-                  {children.map((child) => (
-                    <div key={child.id} className="gp-childtile gp-lift-sm">
-                      <div className="min-w-0 flex-1">
-                        <p className="gp-h break-words text-lg leading-tight">{child.name}</p>
-                        <p className="gp-pill mt-1">Grade {child.grade || 7}</p>
-                        <p className="mt-1 text-xs text-[#4A465C]">
-                          Gradia ID:{' '}
-                          {child.gradiaId ? (
-                            <b className="font-brand text-sm text-[#14111F]">{child.gradiaId}</b>
-                          ) : (
-                            <span>none yet. Tap edit to add one.</span>
-                          )}
-                        </p>
-                      </div>
-                      <div className="flex shrink-0 items-center">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setEditingChild(child)
-                            setEditName(child.name)
-                            setEditAvatar(child.avatar || '')
-                            setEditGrade(Number(child.grade) || 7)
-                            setEditGradiaId(child.gradiaId || '')
-                            setEditError('')
-                          }}
-                          className="gp-tilebtn"
-                          title="Edit profile"
-                          aria-label={`Edit ${child.name}`}
-                        >
-                          <Pencil className="h-5 w-5" aria-hidden />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setPinResetTarget(child)}
-                          className="gp-tilebtn"
-                          title="Reset PIN"
-                          aria-label={`Reset PIN for ${child.name}`}
-                        >
-                          <KeyRound className="h-5 w-5" aria-hidden />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeletingChild(child)}
-                          className="gp-tilebtn is-danger"
-                          title="Delete child profile"
-                          aria-label={`Delete ${child.name}`}
-                        >
-                          <Trash2 className="h-5 w-5" aria-hidden />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+          <div className="gs-field">
+            <label htmlFor="edit-gradia-id">{editingChild.gradiaId ? 'Change Gradia ID' : 'Add Gradia ID'}</label>
+            <input
+              id="edit-gradia-id"
+              type="text"
+              value={editGradiaId}
+              onChange={(e) => setEditGradiaId(e.target.value.replace(/\s/g, '').toLowerCase())}
+              className="gs-input"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              placeholder={editingChild.gradiaId ? undefined : 'Leave empty and we will make one'}
+            />
+            <p className="gs-hint">
+              3 to 20 characters. Start with a letter, then letters or numbers only. {editingChild.name} types it to sign in.
+            </p>
+          </div>
 
-                  {children.length < 6 && (
-                    access?.canAddChild && !access.canAddChild.allowed && access.canAddChild.code !== 'MAX_CHILDREN_REACHED' ? (
-                      <div className="gp-addtile !cursor-default flex-col items-start gap-2 text-left">
-                        <div className="flex items-center gap-3">
-                          <span className="gp-addtile-plus"><Lock className="h-5 w-5" aria-hidden /></span>
-                          <span className="gp-h text-lg">Adding children locked</span>
-                        </div>
-                        <p className="text-[14px] text-[#4A465C]">{access.canAddChild.message}</p>
-                        <button type="button" onClick={() => navigate('/parent/plans')} className="gp-btn gp-btn-ink mt-1">
-                          {access.canAddChild.code === 'CHILD_SLOT_LIMIT_REACHED' ? 'Upgrade or add child slot' : 'Resubscribe to add child'}
-                        </button>
-                      </div>
-                    ) : (
-                      <button type="button" onClick={() => navigate('/profiles')} className="gp-addtile">
-                        <span className="gp-addtile-plus"><Plus className="h-6 w-6" aria-hidden /></span>
-                        <span className="gp-h text-lg">{children.length === 0 ? 'Add your first child' : 'Add child'}</span>
-                      </button>
-                    )
-                  )}
-                </div>
+          <div className="gs-avatars">
+            <AvatarPicker selectedAvatar={editAvatar} onSelect={setEditAvatar} />
+          </div>
+
+          {editError && <p role="alert" className="gs-err" style={{ marginTop: 16 }}>{editError}</p>}
+
+          <div className="gs-actions">
+            <button type="submit" disabled={savingEdit} className="gs-main">
+              {savingEdit ? 'Saving...' : 'Save changes'}
+            </button>
+            <button type="button" onClick={() => setEditingChild(null)} className="gs-ghost">Cancel</button>
+          </div>
+        </form>
+      </>
+    )
+  } else if (view === 'child' && activeChild) {
+    screen = (
+      <>
+        <Back onClick={() => go('list')} label="Settings" />
+        <h2 className="gs-title">{activeChild.name}</h2>
+        <p className="gs-sub">Grade {activeChild.grade || 7}</p>
+        {toast}
+        <ul className="gs-rows">
+          <li>
+            <button type="button" className="gs-row" onClick={() => openEdit(activeChild)}>
+              <span className="gs-row-main"><span className="gs-row-name">Edit name and grade</span></span>
+              <ChevronRight className="h-5 w-5 text-[#B9B6C6]" aria-hidden />
+            </button>
+          </li>
+          <li>
+            <button type="button" className="gs-row" onClick={() => { setStatusMessage(null); setPinResetTarget(activeChild) }}>
+              <span className="gs-row-main"><span className="gs-row-name">Reset PIN</span></span>
+              <ChevronRight className="h-5 w-5 text-[#B9B6C6]" aria-hidden />
+            </button>
+          </li>
+          <li>
+            <div className="gs-row gs-static">
+              <span className="gs-row-main">
+                <span className="gs-row-meta block">Gradia ID</span>
+                {activeChild.gradiaId ? (
+                  <span className="gs-row-name gs-id">{activeChild.gradiaId}</span>
+                ) : (
+                  <span className="gs-row-meta">None yet. Use Edit name and grade to add one.</span>
+                )}
+              </span>
+              {activeChild.gradiaId && (
+                <button type="button" className="gs-copy" onClick={() => void copyGradiaId(activeChild.gradiaId as string)}>
+                  {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
+                  {copied ? 'Copied' : 'Copy'}
+                </button>
               )}
-            </section>
-
-            {/* Parent PIN */}
-            {parent && (
-              <section id="parent-pin" className="gp-section" aria-labelledby="pin-title">
-                <h2 id="pin-title" className="gp-h">
-                  <span className="gp-hico" aria-hidden="true"><KeyRound className="h-5 w-5" strokeWidth={2.25} /></span>
-                  Parent PIN
-                </h2>
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <p className="max-w-xl text-[15px] text-[#4A465C]">
-                    Your 4-digit PIN protects reports, child profiles and billing.
-                  </p>
-                  <button type="button" onClick={() => setPinResetTarget(parent)} className="gp-btn gp-btn-outline">
-                    <KeyRound className="h-4 w-4" aria-hidden />
-                    Change PIN
-                  </button>
-                </div>
-              </section>
-            )}
-
-            <section id="whatsapp" className="gp-section" aria-labelledby="whatsapp-title">
-              <h2 id="whatsapp-title" className="gp-h">
-                <span className="gp-hico" aria-hidden="true"><MessageCircle className="h-5 w-5" strokeWidth={2.25} /></span>
-                WhatsApp updates
-              </h2>
-              <p className="mb-4 max-w-2xl text-[15px] text-[#4A465C]">
-                Receive a weekly family learning report and subscription reminders at the phone number on your account.
-                The message links back to your signed-in parent dashboard; it will not include your child’s detailed learning data.
-              </p>
-              {whatsappPhone && (
-                <p className="mb-4 text-[14px] text-[#4A465C]">WhatsApp number: {whatsappPhone}</p>
-              )}
-              {whatsappError && <p role="alert" className="mb-3 text-[14px] text-[#A8232F]">{whatsappError}</p>}
-              <label className="flex max-w-2xl items-start gap-3 text-[15px] text-[#14111F]">
-                <input
-                  type="checkbox"
-                  checked={whatsappEnabled}
-                  disabled={whatsappLoading || whatsappSaving || !whatsappPhone}
-                  onChange={(event) => void updateWhatsAppPreference(event.target.checked)}
-                  className="mt-1 h-4 w-4 accent-[#038A43]"
-                />
-                <span>
-                  {whatsappSaving ? 'Saving…' : 'I agree to receive these WhatsApp messages.'}
-                  <span className="mt-1 block text-[13px] text-[#4A465C]">
-                    This is optional. Turn it off here or reply STOP at any time.
-                  </span>
-                </span>
-              </label>
-              {!whatsappPhone && !whatsappLoading && (
-                <p className="mt-3 text-[13px] text-[#A8232F]">
-                  Add a valid phone number to your account before enabling WhatsApp updates.
-                </p>
-              )}
-            </section>
-
-            {/* Plan and payments */}
-            <section id="plan" className="gp-section" aria-labelledby="plan-title">
-              <h2 id="plan-title" className="gp-h">
-                <span className="gp-hico" aria-hidden="true"><CreditCard className="h-5 w-5" strokeWidth={2.25} /></span>
-                Plan and payments
-              </h2>
-
-              <div className="gp-planpanel">
-                <div className="min-w-0">
-                  <p className="text-[13px] font-semibold uppercase tracking-wider text-white/70">Your plan</p>
+            </div>
+          </li>
+          <li>
+            <button type="button" className="gs-row is-yellow" onClick={() => { setStatusMessage(null); setDeletingChild(activeChild) }}>
+              <span className="gs-row-main"><span className="gs-row-name">Remove child</span></span>
+            </button>
+          </li>
+        </ul>
+      </>
+    )
+  } else if (view === 'plan') {
+    screen = (
+      <>
+        <Back onClick={() => go('list')} label="Settings" />
+        <h2 className="gs-title">Plan and payments</h2>
+        {toast}
+        <div className="gs-group">
+          <p className="gs-label">Your plan</p>
+          <ul className="gs-rows">
+            <li>
+              <div className="gs-row gs-static">
+                <span className="gs-row-main">
                   {subscription ? (
                     <>
-                      <p className="gp-h mt-1 text-2xl text-white">
+                      <span className="gs-row-name block">
                         {subscription.plan?.name || (subscription.is_trial ? 'Free trial' : 'Family plan')}
-                      </p>
-                      <p className="mt-1 text-[15px] text-white/80">
+                      </span>
+                      <span className="gs-row-meta block">
                         {access?.inGracePeriod && access.graceEndsAt ? (
                           <>Grace period · ends {new Date(access.graceEndsAt).toLocaleTimeString('en-KE', { timeStyle: 'short' })}</>
                         ) : (
@@ -463,330 +527,215 @@ export const ParentSettings = () => {
                             {new Date(subscription.ends_at).toLocaleDateString('en-KE')}
                           </>
                         )}
-                      </p>
+                      </span>
                     </>
                   ) : (
-                    <p className="gp-h mt-1 text-xl text-white">No plan yet</p>
+                    <span className="gs-row-name">No plan yet</span>
                   )}
-                </div>
-                <button type="button" onClick={() => navigate('/parent/plans')} className="gp-btn gp-btn-yellow">
-                  {subscription?.status === 'active' ? 'Manage plan' : subscription ? 'Resubscribe' : 'Choose a plan'}
-                </button>
+                </span>
               </div>
-
-              <h3 className="gp-h mt-10">Payment history</h3>
-              {billingError && <p role="alert" className="mt-3 text-[15px] text-[#A8232F]">{billingError}</p>}
-              {billingLoading ? (
-                <div className="mt-4 space-y-3" aria-busy="true">
-                  <div className="gp-pulse h-12" />
-                  <div className="gp-pulse h-12" />
-                </div>
-              ) : paymentHistory.length === 0 ? (
-                <p className="mt-3 text-[15px] text-[#4A465C]">No payments yet.</p>
-              ) : (
-                <ul className="gp-paylist">
-                  {paymentHistory.map((payment) => (
-                    <li key={payment.id}>
-                      <div>
-                        <p className="font-semibold">KSh {payment.amount_kes.toLocaleString('en-KE')}</p>
-                        <p className="text-[13px] text-[#4A465C]">
-                          {new Date(payment.created_at).toLocaleString('en-KE')}
-                          {payment.mpesa_receipt ? ` · Receipt ${payment.mpesa_receipt}` : ''}
-                        </p>
-                      </div>
-                      <span className={`gp-badge ${
-                        payment.status === 'success' ? 'is-ok' : payment.status === 'pending' ? 'is-wait' : 'is-bad'
-                      }`}>
-                        {payment.status}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-
-            {/* Account */}
-            <section id="account" className="gp-section" aria-labelledby="account-title">
-              <h2 id="account-title" className="gp-h">
-                <span className="gp-hico" aria-hidden="true"><UserCog className="h-5 w-5" strokeWidth={2.25} /></span>
-                Account
-              </h2>
-
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-[15px] text-[#4A465C]">Sign out of this device.</p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    logout()
-                    navigate('/login')
-                  }}
-                  className="gp-btn gp-btn-outline"
-                >
-                  <LogOut className="h-4 w-4" aria-hidden />
-                  Log out
-                </button>
-              </div>
-
-              <div className="gp-danger">
-                <div className="min-w-0 max-w-xl">
-                  <p className="gp-h text-lg">Delete family account</p>
-                  <p className="mt-1 text-[14px] text-[#4A465C]">
-                    This permanently deletes you, your children, their quiz history, subscriptions and consents.
-                  </p>
-                </div>
-                <button type="button" onClick={() => setShowDeleteAccountModal(true)} className="gp-btn gp-btn-outline-danger">
-                  Delete account
-                </button>
-              </div>
-            </section>
-          </div>
+            </li>
+            <li>
+              <button type="button" className="gs-row is-green" onClick={() => navigate('/parent/plans')}>
+                <span className="gs-row-main">
+                  <span className="gs-row-name">
+                    {subscription?.status === 'active' ? 'Manage plan' : subscription ? 'Resubscribe' : 'Choose a plan'}
+                  </span>
+                </span>
+                <ChevronRight className="h-5 w-5" aria-hidden />
+              </button>
+            </li>
+          </ul>
         </div>
-      </div>
 
-      {/* MODAL: Edit Child */}
-      <AnimatePresence>
-        {editingChild && (
-          <ParentModal key="edit-child" title={`Edit ${editingChild.name}'s profile`} onClose={() => setEditingChild(null)}>
-            <form onSubmit={handleSaveEdit} className="space-y-5">
-              <div>
-                <label htmlFor="edit-name" className="gp-label">Display name</label>
-                <input
-                  id="edit-name"
-                  type="text"
-                  value={editName}
-                  onChange={(e) => setEditName(e.target.value)}
-                  className="gp-input"
-                  required
-                />
-              </div>
+        <div className="gs-group">
+          <p className="gs-label">Payment history</p>
+          {billingError && <p role="alert" className="gs-err">{billingError}</p>}
+          {billingLoading ? (
+            <div aria-busy="true"><div className="gs-pulse" /><div className="gs-pulse" /></div>
+          ) : paymentHistory.length === 0 ? (
+            <p className="gs-note">No payments yet.</p>
+          ) : (
+            <ul className="gs-rows">
+              {paymentHistory.map((payment) => (
+                <li key={payment.id}>
+                  <div className="gs-pay">
+                    <div className="min-w-0">
+                      <p className="gs-row-name">KSh {payment.amount_kes.toLocaleString('en-KE')}</p>
+                      <p className="gs-row-meta">
+                        {new Date(payment.created_at).toLocaleString('en-KE')}
+                        {payment.mpesa_receipt ? ` · Receipt ${payment.mpesa_receipt}` : ''}
+                      </p>
+                    </div>
+                    <span className={`gs-status ${
+                      payment.status === 'success' ? 'is-ok' : payment.status === 'pending' ? 'is-wait' : 'is-bad'
+                    }`}>
+                      {payment.status}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </>
+    )
+  } else {
+    screen = (
+      <>
+        {toast}
 
-              <div>
-                <span className="gp-label">Grade (joining Jan 2027)</span>
-                <div className="grid grid-cols-3 gap-2">
-                  {[7, 8, 9].map((g) => (
-                    <button
-                      key={g}
-                      type="button"
-                      aria-pressed={editGrade === g}
-                      onClick={() => setEditGrade(g)}
-                      className={`gp-btn ${editGrade === g ? 'gp-btn-ink' : 'gp-btn-outline'}`}
-                    >
-                      Grade {g}
+        {/* Children */}
+        <section className="gs-group" aria-labelledby="children-title">
+          <p id="children-title" className="gs-label">Children</p>
+          {loading ? (
+            <div aria-busy="true"><div className="gs-pulse" /><div className="gs-pulse" /></div>
+          ) : (
+            <ul className="gs-rows">
+              {children.map((child) => (
+                <li key={child.id}>
+                  <button type="button" className="gs-row" onClick={() => go('child', child.id)}>
+                    <Avatar id={child.avatar || ''} size={44} />
+                    <span className="gs-row-main">
+                      <span className="gs-row-name block">{child.name}</span>
+                      <span className="gs-row-meta block">Grade {child.grade || 7}</span>
+                    </span>
+                    <ChevronRight className="h-5 w-5 text-[#B9B6C6]" aria-hidden />
+                  </button>
+                </li>
+              ))}
+              {children.length < 6 && (
+                <li>
+                  {canAddChildBlocked && access?.canAddChild ? (
+                    <div className="gs-row gs-static" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4, padding: '14px 2px' }}>
+                      <span className="gs-row-name inline-flex items-center gap-2"><Lock className="h-4 w-4" aria-hidden /> Adding children locked</span>
+                      <span className="gs-row-meta">{access.canAddChild.message}</span>
+                      <button type="button" onClick={() => navigate('/parent/plans')} className="gs-row is-yellow" style={{ minHeight: 44 }}>
+                        <span className="gs-row-name">
+                          {access.canAddChild.code === 'CHILD_SLOT_LIMIT_REACHED' ? 'Upgrade or add child slot' : 'Resubscribe to add child'}
+                        </span>
+                      </button>
+                    </div>
+                  ) : (
+                    <button type="button" onClick={() => navigate('/profiles')} className="gs-row is-green">
+                      <Plus className="h-5 w-5" aria-hidden />
+                      <span className="gs-row-main">
+                        <span className="gs-row-name">{children.length === 0 ? 'Add your first child' : 'Add child'}</span>
+                      </span>
                     </button>
-                  ))}
-                </div>
-              </div>
+                  )}
+                </li>
+              )}
+            </ul>
+          )}
+        </section>
 
-              <div>
-                <label htmlFor="edit-gradia-id" className="gp-label">
-                  {editingChild.gradiaId ? 'Change Gradia ID' : 'Add Gradia ID'}
-                </label>
-                <input
-                  id="edit-gradia-id"
-                  type="text"
-                  value={editGradiaId}
-                  onChange={(e) => setEditGradiaId(e.target.value.replace(/\s/g, '').toLowerCase())}
-                  className="gp-input"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  placeholder={editingChild.gradiaId ? undefined : 'Leave empty and we will make one'}
-                />
-                <p className="mt-1 text-xs text-[#4A465C]">
-                  3 to 20 characters. Start with a letter, then letters or numbers only. {editingChild.name} types it to sign in.
-                </p>
-              </div>
-
-              <AvatarPicker selectedAvatar={editAvatar} onSelect={setEditAvatar} />
-
-              {editError && <p role="alert" className="text-[15px] text-[#A8232F]">{editError}</p>}
-
-              <div className="gp-modal-actions">
-                <button type="button" onClick={() => setEditingChild(null)} className="gp-btn gp-btn-quiet">
-                  Cancel
+        {/* Parent PIN */}
+        {parent && (
+          <section className="gs-group" aria-labelledby="pin-title">
+            <p id="pin-title" className="gs-label">Parent PIN</p>
+            <ul className="gs-rows">
+              <li>
+                <button type="button" className="gs-row" onClick={() => { setStatusMessage(null); setPinResetTarget(parent) }}>
+                  <span className="gs-row-main">
+                    <span className="gs-row-name block">Change PIN</span>
+                    <span className="gs-row-meta block">Your 4-digit PIN protects reports, child profiles and billing.</span>
+                  </span>
+                  <ChevronRight className="h-5 w-5 text-[#B9B6C6]" aria-hidden />
                 </button>
-                <button type="submit" disabled={savingEdit} className="gp-btn gp-btn-ink">
-                  {savingEdit ? 'Saving...' : 'Save changes'}
-                </button>
-              </div>
-            </form>
-          </ParentModal>
+              </li>
+            </ul>
+          </section>
         )}
-      </AnimatePresence>
 
-      {/* MODAL: Reset PIN */}
-      <AnimatePresence>
-        {pinResetTarget && (
-          <ParentModal
-            key="reset-pin"
-            title={`Reset PIN for ${pinResetTarget.name}`}
-            subtitle="Enter your account password to set a new 4-digit PIN."
-            onClose={() => {
-              setPinResetTarget(null)
-              setAccountPassword('')
-              setNewPin('')
-              setConfirmNewPin('')
-            }}
-          >
-            <form onSubmit={handleResetPin} className="space-y-5">
-              <div>
-                <label htmlFor="reset-password" className="gp-label">Account password</label>
-                <input
-                  id="reset-password"
-                  type="password"
-                  value={accountPassword}
-                  onChange={(e) => setAccountPassword(e.target.value)}
-                  placeholder="Enter your account password"
-                  className="gp-input"
-                  required
-                />
-              </div>
-
-              <div>
-                <label htmlFor="reset-pin" className="gp-label">New 4-digit PIN</label>
-                <PinBoxes id="reset-pin" label="New 4-digit PIN" value={newPin} onChange={setNewPin} />
-              </div>
-
-              <div>
-                <label htmlFor="reset-pin-again" className="gp-label">Type the new PIN again</label>
-                <PinBoxes id="reset-pin-again" label="Type the new 4-digit PIN again" value={confirmNewPin} onChange={setConfirmNewPin} />
-                {confirmNewPin.length === 4 && newPin.length === 4 && newPin !== confirmNewPin && (
-                  <p role="alert" className="mt-2 text-[14px] font-semibold text-[#B42318]">The two PINs do not match. Try again.</p>
-                )}
-              </div>
-
-              <div className="gp-modal-actions">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPinResetTarget(null)
-                    setAccountPassword('')
-                    setNewPin('')
-                    setConfirmNewPin('')
-                  }}
-                  className="gp-btn gp-btn-quiet"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={savingPin || newPin.length !== 4 || newPin !== confirmNewPin || !accountPassword}
-                  className="gp-btn gp-btn-ink"
-                >
-                  {savingPin ? 'Resetting...' : 'Reset PIN'}
-                </button>
-              </div>
-            </form>
-          </ParentModal>
-        )}
-      </AnimatePresence>
-
-      {/* MODAL: Delete Child Profile */}
-      <AnimatePresence>
-        {deletingChild && (
-          <ParentModal
-            key="delete-child"
-            tone="danger"
-            title={`Delete ${deletingChild.name}'s profile?`}
-            onClose={() => {
-              setDeletingChild(null)
-              setParentPinForDelete('')
-            }}
-          >
-            <p className="mb-5 flex items-start gap-3 rounded-[10px] bg-[#FDE8EA] p-3.5 text-[14px] leading-relaxed text-[#A8232F]">
-              <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
-              <span>
-                All lesson progress and answers will be <strong>deleted for good</strong>, as the Kenya Data Protection Act
-                requires.
-              </span>
+        {/* WhatsApp is parked (Stiano, 2026-12-20): code kept, section hidden. Set SHOW_WHATSAPP to true to bring it back. */}
+        {SHOW_WHATSAPP && (
+          <section className="gs-group" aria-labelledby="whatsapp-title">
+            <p id="whatsapp-title" className="gs-label">WhatsApp updates</p>
+            <p className="gs-note">
+              Receive a weekly family learning report and subscription reminders at the phone number on your account.
+              The message links back to your signed-in parent dashboard; it will not include your child’s detailed learning data.
             </p>
-
-            <form onSubmit={handleDeleteChild} className="space-y-5">
-              <div>
-                <label htmlFor="delete-pin" className="gp-label">Parent 4-digit PIN</label>
-                <PinBoxes id="delete-pin" label="Parent 4-digit PIN" value={parentPinForDelete} onChange={setParentPinForDelete} danger />
-              </div>
-
-              <div className="gp-modal-actions">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDeletingChild(null)
-                    setParentPinForDelete('')
-                  }}
-                  className="gp-btn gp-btn-quiet"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={deletingChildLoading || parentPinForDelete.length !== 4}
-                  className="gp-btn gp-btn-danger"
-                >
-                  {deletingChildLoading ? 'Deleting...' : 'Delete forever'}
-                </button>
-              </div>
-            </form>
-          </ParentModal>
-        )}
-      </AnimatePresence>
-
-      {/* MODAL: Delete Account */}
-      <AnimatePresence>
-        {showDeleteAccountModal && (
-          <ParentModal
-            key="delete-account"
-            tone="danger"
-            title="Delete family account?"
-            onClose={() => {
-              setShowDeleteAccountModal(false)
-              setDeleteAccountPassword('')
-            }}
-          >
-            <p className="mb-5 flex items-start gap-3 rounded-[10px] bg-[#FDE8EA] p-3.5 text-[14px] leading-relaxed text-[#A8232F]">
-              <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+            {whatsappPhone && <p className="gs-note">WhatsApp number: {whatsappPhone}</p>}
+            {whatsappError && <p role="alert" className="gs-err">{whatsappError}</p>}
+            <label className="flex items-start gap-3 text-[15px]">
+              <input
+                type="checkbox"
+                checked={whatsappEnabled}
+                disabled={whatsappLoading || whatsappSaving || !whatsappPhone}
+                onChange={(event) => void updateWhatsAppPreference(event.target.checked)}
+                className="mt-1 h-4 w-4 accent-[#14D466]"
+              />
               <span>
-                This deletes your family account, all child profiles, learning history and subscriptions. It cannot be undone.
+                {whatsappSaving ? 'Saving…' : 'I agree to receive these WhatsApp messages.'}
+                <span className="gs-hint block">This is optional. Turn it off here or reply STOP at any time.</span>
               </span>
-            </p>
-
-            <form onSubmit={handleDeleteAccount} className="space-y-5">
-              <div>
-                <label htmlFor="delete-account-password" className="gp-label">Account password</label>
-                <input
-                  id="delete-account-password"
-                  type="password"
-                  value={deleteAccountPassword}
-                  onChange={(e) => setDeleteAccountPassword(e.target.value)}
-                  placeholder="Account password"
-                  className="gp-input is-danger"
-                  required
-                />
-              </div>
-
-              <div className="gp-modal-actions">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowDeleteAccountModal(false)
-                    setDeleteAccountPassword('')
-                  }}
-                  className="gp-btn gp-btn-quiet"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={deletingAccountLoading || !deleteAccountPassword}
-                  className="gp-btn gp-btn-danger"
-                >
-                  {deletingAccountLoading ? 'Deleting account...' : 'Delete account'}
-                </button>
-              </div>
-            </form>
-          </ParentModal>
+            </label>
+            {!whatsappPhone && !whatsappLoading && (
+              <p className="gs-hint">Add a valid phone number to your account before enabling WhatsApp updates.</p>
+            )}
+          </section>
         )}
-      </AnimatePresence>
+
+        {/* Plan */}
+        <section className="gs-group" aria-labelledby="plan-title">
+          <p id="plan-title" className="gs-label">Plan</p>
+          <ul className="gs-rows">
+            <li>
+              <button type="button" className="gs-row" onClick={() => go('plan')}>
+                <span className="gs-row-main">
+                  <span className="gs-row-name block">Plan and payments</span>
+                  <span className="gs-row-meta block">
+                    {billingLoading
+                      ? 'Loading...'
+                      : subscription
+                        ? `${subscription.plan?.name || (subscription.is_trial ? 'Free trial' : 'Family plan')} · ${subscription.status}`
+                        : 'No plan yet'}
+                  </span>
+                </span>
+                <ChevronRight className="h-5 w-5 text-[#B9B6C6]" aria-hidden />
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        {/* Account */}
+        <section className="gs-group" aria-labelledby="account-title">
+          <p id="account-title" className="gs-label">Account</p>
+          <ul className="gs-rows">
+            <li>
+              <button
+                type="button"
+                className="gs-row"
+                onClick={() => {
+                  logout()
+                  navigate('/login')
+                }}
+              >
+                <span className="gs-row-main"><span className="gs-row-name">Log out</span></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" className="gs-row is-yellow" onClick={() => { setStatusMessage(null); setShowDeleteAccountModal(true) }}>
+                <span className="gs-row-main">
+                  <span className="gs-row-name block">Delete account</span>
+                  <span className="gs-row-meta block">Permanently deletes you, your children, their quiz history, subscriptions and consents.</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+        </section>
+      </>
+    )
+  }
+
+  return (
+    <>
+      <BandTitle eyebrow="Parent">Family settings</BandTitle>
+
+      <div className="gp-page">
+        <div className="gs-stage">{screen}</div>
+      </div>
     </>
   )
 }

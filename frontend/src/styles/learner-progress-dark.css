@@ -1,0 +1,108 @@
+/* My progress and Recommendations in the new system (design-instructions 2026-12-20, section 0).
+   Overrides for .ls.ls-dark only, so the shared state pieces elsewhere keep their own look.
+   Dark stage, flat rows on 1px lines, no cards, no red. */
+
+.ls.ls-dark {
+  --t: #F3F2F7; --t2: #B9B6C6; --line: rgba(255, 255, 255, .12);
+  max-width: 720px;
+  padding: 24px 20px 32px;
+  border-radius: 24px;
+  color: var(--t);
+  background: radial-gradient(120% 70% at 20% 0%, #2A2540 0%, #18151F 55%, #100E16 100%);
+}
+.ls.ls-dark h1, .ls.ls-dark h2, .ls.ls-dark h3 { font-weight: 600; color: var(--t); }
+
+/* title row */
+.ls-dark .ls-top { justify-content: center; margin-bottom: 20px; }
+.ls-dark .ls-who { flex-direction: column; justify-content: center; text-align: center; gap: 6px; }
+.ls-dark .ls-who h2 { font-size: 28px; line-height: 1.15; }
+.ls-dark .ls-grade { background: transparent; color: var(--t2); font-size: 14px; padding: 0; }
+.ls-dark .ls-ghost { min-height: 44px; border-radius: 999px; background: transparent; color: var(--t); border: 1.5px solid rgba(255, 255, 255, .4); font-size: 14px; }
+.ls-dark .ls-ghost:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .6); }
+.ls-dark .ls-ghost[aria-pressed='true'] { border-color: #14D466; color: #14D466; background: rgba(20, 212, 102, .12); }
+
+/* section headings */
+.ls-dark .ls-h { margin: 32px 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.ls-dark .ls-h h2 { font-size: 14px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--t2); }
+.ls-dark .ls-h span { font-size: 14px; color: var(--t2); }
+
+/* the three numbers: flat, divided by 1px lines */
+.ls-dark .ls-stats { gap: 0; padding-bottom: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ls-dark .ls-stat, .ls-dark .ls-stat.y, .ls-dark .ls-stat.g, .ls-dark .ls-stat.k {
+  background: transparent; color: var(--t); box-shadow: none; border-radius: 0; padding: 16px 10px; align-items: flex-start;
+  --ic-bg: transparent; --ic: #14D466;
+}
+.ls-dark .ls-stat + .ls-stat { border-left: 1px solid var(--line); }
+.ls-dark .ls-stat.y { --ic: #FFC81E; }
+.ls-dark .ls-stat.k { --ic: var(--t2); }
+.ls-dark .ls-stat-ic { width: 28px; height: 28px; }
+.ls-dark .ls-stat-n { font-size: 32px; color: var(--t); }
+.ls-dark .ls-stat-l { font-size: 14px; color: var(--t2); }
+@media (min-width: 700px) {
+  .ls-dark .ls-stat { padding: 20px 16px; }
+  .ls-dark .ls-stat-ic { width: 36px; height: 36px; }
+  .ls-dark .ls-stat-n { font-size: 40px; }
+}
+
+/* topic families as rows */
+.ls-dark .ls-fams { display: block; padding-bottom: 0; }
+.ls-dark .ls-fam, .ls-dark .ls-fam.is-done, .ls-dark .ls-fam.is-next {
+  background: transparent; box-shadow: none; border-radius: 0; padding: 16px 2px; border-bottom: 1px solid var(--line);
+}
+.ls-dark .ls-fam-h h3 { font-size: 17px; }
+.ls-dark .ls-fam-n { color: var(--t2); font-size: 14px; }
+.ls-dark .ls-fam-n b { color: var(--t); }
+.ls-dark .ls-chip { padding: 0; border-radius: 0; background: transparent; font-size: 14px; font-weight: 500; }
+.ls-dark .ls-chip.is-done { color: #14D466; }
+.ls-dark .ls-chip.is-learn { color: #FFC81E; }
+.ls-dark .ls-chip.is-new { color: var(--t2); }
+.ls-dark .ls-g0 { --pc: #FFC81E; --pl: rgba(255, 255, 255, .14); }
+.ls-dark .ls-g1 { --pc: #14D466; --pl: rgba(255, 255, 255, .14); }
+.ls-dark .ls-g2 { --pc: #F3F2F7; --pl: rgba(255, 255, 255, .14); }
+.ls-dark .ls-sgp i.c { background: transparent; }
+.ls-dark .ls-link { color: #14D466; font-size: 14px; }
+
+/* lists */
+.ls-dark .ls-list { gap: 0; }
+.ls-dark .ls-row { background: transparent; box-shadow: none; border-radius: 0; padding: 14px 2px; border-bottom: 1px solid var(--line); }
+.ls-dark .ls-row-ic, .ls-dark .ls-row-ic.y { background: transparent; color: #FFC81E; width: 28px; height: 28px; }
+.ls-dark .ls-row-t { font-weight: 500; font-size: 16px; }
+.ls-dark .ls-row-s { font-size: 14px; color: var(--t2); }
+
+/* chart, flat */
+.ls-dark .ls-chart { background: transparent; box-shadow: none; border-radius: 0; padding: 12px 0 0; }
+.ls-dark .ls-chart-h, .ls-dark .ls-chart-key, .ls-dark .ls-bar-t { color: var(--t2); font-size: 14px; }
+.ls-dark .ls-bar-plot b { color: var(--t); font-size: 14px; }
+
+/* recommendations as rows */
+.ls-dark .ls-recs { gap: 0; padding: 0; border-top: 1px solid var(--line); }
+.ls-dark .ls-rec, .ls-dark .ls-rec.is-first {
+  background: transparent; box-shadow: none; border-radius: 0; transform: none; padding: 18px 2px; border-bottom: 1px solid var(--line);
+}
+.ls-dark .ls-rec-ic, .ls-dark .ls-rec-ic.k, .ls-dark .ls-rec.is-first .ls-rec-ic { background: transparent; color: var(--t2); width: 36px; height: 36px; }
+.ls-dark .ls-rec.is-first .ls-rec-ic { color: #FFC81E; }
+.ls-dark .ls-rec-k { font-size: 14px; color: var(--t2); }
+.ls-dark .ls-rec.is-first .ls-rec-k { color: #FFC81E; }
+.ls-dark .ls-rec-t { font-family: 'Lexend', sans-serif; font-weight: 500; font-size: 18px; color: var(--t); }
+.ls-dark .ls-go { min-height: 48px; border-radius: 999px; background: transparent; color: var(--t); border: 1.5px solid rgba(255, 255, 255, .4); box-shadow: none; padding: 0 8px 0 22px; }
+.ls-dark .ls-rec.is-first .ls-go { border: 0; background: linear-gradient(180deg, #14D466, #04AE4D); color: #14111F; min-height: 58px; }
+.ls-dark .ls-go i { background: transparent; color: inherit; }
+.ls-dark .ls-sunny { background: transparent; color: var(--t2); padding: 16px 2px; margin-top: 12px; }
+.ls-dark .ls-sunny::after { display: none; }
+.ls-dark .ls-sunny svg { color: #FFC81E; }
+.ls-dark .ls-sunny p { font: 500 16px/1.5 'Lexend', sans-serif; }
+
+/* empty and failed states: plain, no card */
+.ls-dark .ls-state { background: transparent; box-shadow: none; border-radius: 0; padding: 28px 0; }
+.ls-dark .ls-state-ic { background: transparent; color: #14D466; }
+.ls-dark .ls-state-ic.warn { background: transparent; color: #FFC81E; }
+.ls-dark .ls-state h3 { font-size: 20px; color: var(--t); }
+.ls-dark .ls-state p { font-size: 15px; color: var(--t2); }
+
+/* loading */
+.ls-dark .ls-sk { background: rgba(255, 255, 255, .1); }
+.ls-dark .ls-sk-card { background: transparent; box-shadow: none; border-radius: 0; border-bottom: 1px solid var(--line); }
+
+@media print {
+  .ls.ls-dark { --t: #14111F; --t2: #4A465C; --line: rgba(20, 17, 31, .2); background: #fff; border-radius: 0; }
+}

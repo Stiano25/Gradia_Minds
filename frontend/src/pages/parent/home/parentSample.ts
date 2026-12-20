@@ -1,0 +1,134 @@
+import type { ParentWeeklyReport } from '@/lib/api'
+import type { ParentChild } from '@/types'
+import type { SubjectSummary } from './parentHomeData'
+
+/**
+ * Made-up data for the dev-only preview (`/parent?sample=1`, development builds only),
+ * so Stiano can see every state on localhost. None of this is real and none of it ships.
+ */
+
+export interface WalkthroughData {
+  lessonTitle: string
+  needFor?: string
+  question: string
+  tries?: { wrong: number; total: number }
+  /** The child's working, rebuilt from the known mistake pattern (not the child's own writing). */
+  wrongLines: string[]
+  wrongMark: number
+  wrongNote: string
+  rule: string
+  check: { prompt: string; options: { label: string; correct: boolean }[] }
+  fixLines: string[]
+  ask: string
+  nextLessonTitle?: string
+  practice: { q: string; a: string }[]
+}
+
+export const SAMPLE_WALKTHROUGH: WalkthroughData = {
+  lessonTitle: 'Combined operations on fractions with brackets',
+  needFor: 'Needed for the next lesson, brackets with fractions.',
+  question: '2/3 + 1/2 × 3/4',
+  tries: { wrong: 6, total: 9 },
+  wrongLines: ['2/3 + 1/2 = 7/6', '7/6 × 3/4 = 7/8'],
+  wrongMark: 0,
+  wrongNote: 'added first',
+  rule: '× comes before +.',
+  check: {
+    prompt: 'Which part comes first?',
+    options: [
+      { label: '2/3 + 1/2', correct: false },
+      { label: '1/2 × 3/4', correct: true },
+    ],
+  },
+  fixLines: ['1/2 × 3/4 = 3/8', '2/3 + 3/8 = 1 1/24'],
+  ask: 'Give {name} this question and ask: which part do you do first?',
+  nextLessonTitle: 'Subtracting integers',
+  practice: [
+    { q: '1/2 + 1/3 × 3/4', a: '3/4' },
+    { q: '3/4 − 1/2 × 1/2', a: '1/2' },
+    { q: '1/5 + 2/3 × 3/5', a: '3/5' },
+  ],
+}
+
+export const SAMPLE_CHILDREN: (ParentChild & { avatar?: string | null })[] = [
+  { id: 'sample-amani', name: 'Amani', email: '', grade: '8', avatar: null },
+  { id: 'sample-zuri', name: 'Zuri', email: '', grade: '7', avatar: null },
+  { id: 'sample-baraka', name: 'Baraka', email: '', grade: '9', avatar: null },
+]
+
+const report = (id: string, name: string, practiceDays: number, families: ParentWeeklyReport['families']): ParentWeeklyReport => ({
+  child: { id, name, grade: null },
+  weekStart: '2026-12-14',
+  weekEnd: '2026-12-20',
+  practiceDays,
+  targetDays: 4,
+  families,
+  action: null,
+})
+
+const fam = (
+  familyId: string,
+  familyName: string,
+  status: ParentWeeklyReport['families'][number]['status'],
+  gapSkills: string[] = [],
+): ParentWeeklyReport['families'][number] => ({
+  familyId,
+  familyName,
+  familyNameSw: familyName,
+  status,
+  gapSkills,
+  latestActivityAt: '2026-12-18T10:00:00.000Z',
+})
+
+export const SAMPLE_REPORTS: Record<string, ParentWeeklyReport> = {
+  'sample-amani': report('sample-amani', 'Amani', 3, [
+    fam('FRAC', 'Fractions', 'likely_gap', ['Combined operations on fractions with brackets']),
+    fam('RATIO', 'Ratio', 'on_track'),
+  ]),
+  'sample-zuri': report('sample-zuri', 'Zuri', 1, [fam('INT', 'Integers', 'not_enough_data')]),
+  'sample-baraka': report('sample-baraka', 'Baraka', 0, []),
+}
+
+type Sub = Omit<SubjectSummary, 'topics'> & { topics?: SubjectSummary['topics'] }
+const withTopics = (map: Record<string, Sub[]>): Record<string, SubjectSummary[]> =>
+  Object.fromEntries(Object.entries(map).map(([id, list]) => [id, list.map((s) => ({ ...s, topics: s.topics || [] }))]))
+
+export const SAMPLE_SUBJECTS: Record<string, SubjectSummary[]> = withTopics({
+  'sample-amani': [
+    {
+      key: 'maths', name: 'Maths', total: 94, started: 31, mastered: 9,
+      gaps: ['Combined operations on fractions with brackets'],
+      lessons: [
+        { title: 'Combined operations on fractions with brackets', state: 'help' },
+        { title: 'Ratio and proportion', state: 'way' },
+        { title: 'Equivalent fractions', state: 'way' },
+        { title: 'Adding integers', state: 'mastered' },
+        { title: 'Place value to millions', state: 'mastered' },
+      ],
+      topics: [
+        { name: 'Fractions', status: 'likely_gap', gaps: ['Combined operations on fractions with brackets'] },
+        { name: 'Ratio', status: 'on_track', gaps: [] },
+      ],
+    },
+    {
+      key: 'science', name: 'Science', total: 40, started: 12, mastered: 3, gaps: [],
+      lessons: [{ title: 'States of matter', state: 'mastered' }, { title: 'The water cycle', state: 'way' }],
+    },
+    { key: 'english', name: 'English', total: 30, started: 5, mastered: 0, gaps: [], lessons: [{ title: 'Writing a letter', state: 'way' }] },
+    { key: 'kiswahili', name: 'Kiswahili', total: 28, started: 0, mastered: 0, gaps: [], lessons: [] },
+  ],
+  'sample-zuri': [
+    { key: 'maths', name: 'Maths', total: 134, started: 4, mastered: 0, gaps: [], lessons: [{ title: 'Whole numbers', state: 'way' }] },
+  ],
+  'sample-baraka': [
+    {
+      key: 'maths', name: 'Maths', total: 105, started: 18, mastered: 2,
+      gaps: ['Subtracting integers', 'Decimals on a number line'],
+      lessons: [
+        { title: 'Subtracting integers', state: 'help' },
+        { title: 'Decimals on a number line', state: 'help' },
+        { title: 'Adding integers', state: 'mastered' },
+      ],
+    },
+  ],
+})

@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
-import { GreenStage } from '@/components/learner/progress/GreenStage'
+import { DarkStage } from '@/components/stage/DarkStage'
 
 export const NotFound = () => {
   const navigate = useNavigate()
@@ -14,20 +14,24 @@ export const NotFound = () => {
     : '/'
 
   return (
-    <GreenStage>
-      <span className="ls-stage-tag">404</span>
-      <h1>We can't find that page</h1>
-      <p>The link may have moved. Let us take you somewhere safe.</p>
-      <div className="ls-stage-acts">
-        <Link to={dashboardPath} className="ls-yb">
-          {isAuthenticated ? 'Go to dashboard' : 'Go home'}
-          <ArrowRight strokeWidth={2.25} aria-hidden />
-        </Link>
-        <button type="button" onClick={() => navigate(-1)} className="ls-ob">
-          <ArrowLeft strokeWidth={2.25} aria-hidden />
-          Back
-        </button>
-      </div>
-    </GreenStage>
+    <DarkStage
+      footer={
+        <>
+          <Link to={dashboardPath} className="gs-btn">
+            {isAuthenticated ? 'Go to dashboard' : 'Go home'}
+            <span className="gs-chip">
+              <ArrowRight strokeWidth={2.5} aria-hidden />
+            </span>
+          </Link>
+          <button type="button" onClick={() => navigate(-1)} className="gs-ghost">
+            Back
+          </button>
+        </>
+      }
+    >
+      <span className="gs-tag">404</span>
+      <h1 className="gs-h">We can't find that page</h1>
+      <p className="gs-p">The link may have moved. Let us take you somewhere safe.</p>
+    </DarkStage>
   )
 }

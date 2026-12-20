@@ -30,47 +30,39 @@
 /* ---------- shared text and buttons ---------- */
 .st-root { font-family: Lexend, system-ui, sans-serif; color: #14111F; line-height: 1.55; font-size: 17px; }
 .st-root *, .st-root *::before, .st-root *::after { box-sizing: border-box; }
-.st-gb { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; max-width: 320px; min-height: 58px; margin: 16px auto 0; padding: 0 16px; border: 0; border-radius: 14px; background: #05BE55; box-shadow: 0 5px 0 #038A43; color: #fff; font: 700 22px 'Baloo 2', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
-.st-gb.ink { background: #14111F; box-shadow: 0 5px 0 #000; }
-.st-gb:focus-visible, .st-tb:focus-visible { outline: 3px solid #14111F; outline-offset: 3px; }
-.st-tb { display: flex; justify-content: center; align-items: center; width: 100%; max-width: 320px; min-height: 48px; margin: 4px auto 0; padding: 0; border: 0; background: none; font: 600 17px Lexend, system-ui, sans-serif; color: #14111F; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.st-gb { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; max-width: 440px; min-height: 58px; margin: 16px auto 0; padding: 0 22px; border: 0; border-radius: 999px; background: linear-gradient(to bottom, #14D466, #04AE4D); color: #14111F; font: 600 18px 'Encode Sans', Lexend, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.st-gb.ink { background: linear-gradient(to bottom, #14D466, #04AE4D); }
+.st-gb:focus-visible, .st-tb:focus-visible { outline: 3px solid #FFC81E; outline-offset: 3px; }
+.st-tb { display: flex; justify-content: center; align-items: center; width: 100%; max-width: 440px; min-height: 48px; margin: 4px auto 0; padding: 0; border: 0; background: none; font: 400 16px Lexend, system-ui, sans-serif; color: #B9B6C6; cursor: pointer; }
 
-/* ---------- 9 problems A: big picture, two ways out ---------- */
-.st-pr { text-align: center; padding: 28px 16px calc(96px + env(safe-area-inset-bottom)); }
-.st-mc { width: 210px; height: 210px; border-radius: 50%; background: #E7F9EE; display: grid; place-items: center; margin: 0 auto; animation: st-pop .55s cubic-bezier(.2, 1.5, .4, 1) .15s both; }
-.st-mc .st-dr { width: 160px; height: 160px; }
-.st-pr h2 { margin: 14px 0 0; font: 800 32px/1.1 'Baloo 2', system-ui, sans-serif; text-wrap: balance; }
-.st-pr p { margin: 6px auto 0; max-width: 32ch; }
-.st-pr .st-retry { margin-top: 8px; font: 600 15px Lexend, system-ui, sans-serif; color: #6E6A82; }
-.st-pr .st-retry b { font-weight: 700; color: #14111F; display: inline-block; min-width: .62em; text-align: left; }
-@media (max-width: 520px) {
-  .st-mc { width: 196px; height: 196px; }
-  .st-mc .st-dr { width: 148px; height: 148px; }
-  .st-pr h2 { font-size: 28px; margin-top: 10px; }
-  .st-pr .st-gb { margin-top: 12px; }
-}
+/* ---------- 9 problems: a centred line and one main button, on the dark stage (errors are red) ---------- */
+.st-pr { text-align: center; min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 20px calc(28px + env(safe-area-inset-bottom)); background: radial-gradient(120% 70% at 20% 0%, #2A2540 0%, #18151F 55%, #100E16 100%); color: #F3F2F7; border-radius: 20px; }
+.st-pr h2 { margin: 0; font: 600 28px/1.15 'Encode Sans', Lexend, system-ui, sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+.st-pr h2.bad { color: #FF6B73; }
+.st-pr p { margin: 8px auto 0; max-width: 32ch; font-size: 16px; color: #B9B6C6; }
+.st-pr .st-retry { margin-top: 8px; font: 400 15px Lexend, system-ui, sans-serif; color: #B9B6C6; }
+.st-pr .st-retry b { font-weight: 600; color: #F3F2F7; display: inline-block; min-width: .62em; text-align: left; }
+.st-pr .st-gb { margin-top: 22px; }
 
-/* the slim ink strip at the top of the player (saving and offline problems) */
-.st-strip { position: relative; z-index: 4; display: flex; align-items: center; gap: 14px; width: 100vw; margin: 0 calc(50% - 50vw) 12px; padding: 12px 18px; background: #14111F; color: #fff; animation: st-dropin .45s cubic-bezier(.2, 1.1, .4, 1) .2s both; }
+/* a thin yellow strip at the top of the player (green for "Back online") */
+.st-strip { position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; width: 100vw; margin: 0 calc(50% - 50vw) 12px; padding: 8px 16px; background: #FFC81E; color: #14111F; animation: st-dropin .45s cubic-bezier(.2, 1.1, .4, 1) .2s both; }
 .st-strip.st-top { margin-top: -20px; }
-.st-strip.go { animation: st-dropin .45s cubic-bezier(.2, 1.1, .4, 1) .2s both, st-lift .5s ease-in 3.4s forwards; }
-.st-strip .st-dr { flex: none; width: 46px; height: 46px; background: #fff; border-radius: 12px; padding: 4px; }
-.st-strip .st-pst { flex: 1; min-width: 0; }
-.st-strip b { display: block; font: 700 19px/1.2 'Baloo 2', system-ui, sans-serif; }
-.st-strip span { display: block; font-size: 14px; line-height: 1.35; opacity: .92; }
+.st-strip.go { background: #14D466; animation: st-dropin .45s cubic-bezier(.2, 1.1, .4, 1) .2s both, st-lift .5s ease-in 1.5s forwards; }
+.st-strip .st-pst { min-width: 0; text-align: center; font-size: 14px; line-height: 1.35; }
+.st-strip b { display: inline; font: 600 14px/1.35 Lexend, system-ui, sans-serif; margin-right: 6px; }
+.st-strip span { display: inline; }
 
-/* ---------- 10 empty C: how close you are ---------- */
-.st-em { text-align: center; padding: 28px 16px 24px; }
-.st-em .st-pic { display: flex; justify-content: center; animation: st-pop .55s cubic-bezier(.2, 1.5, .4, 1) .15s both; }
-.st-em .st-pic .st-dr { width: 130px; height: 130px; }
-.st-em h2 { margin: 10px 0 0; font: 800 34px/1.1 'Baloo 2', system-ui, sans-serif; text-wrap: balance; }
-.st-em > p { margin: 6px auto 0; max-width: 32ch; }
-.st-pgr { max-width: 300px; margin: 12px auto 0; }
-.st-pgr .pb { height: 12px; border-radius: 6px; background: #E2E0EC; overflow: hidden; border: 2px solid #14111F; }
-.st-pgr .pb i { display: block; height: 100%; background: #05BE55; transform-origin: 0 50%; transform: scaleX(0); animation: st-swipe 1s .6s both; }
-.st-pgr p { margin: 8px 0 0; font: 500 15px Lexend, system-ui, sans-serif; color: #6E6A82; }
-.st-pgr p b { font-weight: 700; color: #14111F; }
-@media (max-width: 520px) { .st-em h2 { font-size: 28px; } }
+/* ---------- 10 empty: one note and the next action, on the dark stage ---------- */
+.st-em { text-align: center; padding: 32px 20px 28px; background: radial-gradient(120% 70% at 20% 0%, #2A2540 0%, #18151F 55%, #100E16 100%); color: #F3F2F7; border-radius: 20px; }
+.st-em h2 { margin: 0; font: 600 28px/1.15 'Encode Sans', Lexend, system-ui, sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+.st-em > .st-note { margin: 12px auto 0; max-width: 32ch; font: 400 17px/1.4 'Shantell Sans', 'Caveat', cursive; color: #B9B6C6; }
+.st-arrow { display: block; margin: 0 auto 4px; width: 26px; height: 26px; fill: none; stroke: #FFC81E; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.st-pgr { max-width: 300px; margin: 14px auto 0; }
+.st-pgr .pb { height: 10px; border-radius: 6px; background: #221F2C; overflow: hidden; }
+.st-pgr .pb i { display: block; height: 100%; background: #14D466; transform-origin: 0 50%; transform: scaleX(0); animation: st-swipe 1s .6s both; }
+.st-pgr p { margin: 8px 0 0; font: 400 15px Lexend, system-ui, sans-serif; color: #B9B6C6; }
+.st-pgr p b { font-weight: 600; color: #F3F2F7; }
+.st-em .st-gb { margin-top: 22px; }
 
 /* ---------- 8 loading C: pieces arrive ---------- */
 .st-arr > * { --d: .3s; animation: st-pcd .7s var(--d) both; }
@@ -94,6 +86,7 @@
 .st-dim { position: fixed; inset: 0; z-index: 140; background: rgba(20, 17, 31, .55); animation: st-fadeo .4s both; }
 .st-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 141; margin: 0 auto; max-width: 576px; background: #fff; text-align: center; border-radius: 28px 28px 0 0; padding: 62px 22px 22px; animation: st-upm .6s cubic-bezier(.2, 1.1, .4, 1) .2s both; box-shadow: 0 -14px 34px rgba(20, 17, 31, .22); }
 .st-sheet .st-av { position: absolute; left: 50%; top: -48px; margin-left: -48px; width: 96px; height: 96px; border-radius: 26px; background: #fff; box-shadow: 0 0 0 4px #fff, 0 8px 20px rgba(20, 17, 31, .2); overflow: hidden; line-height: 0; }
+.st-sheet .st-tb { color: #14111F; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
 .st-sheet h2 { margin: 0; font: 800 26px/1.15 'Baloo 2', system-ui, sans-serif; }
 .st-sheet p { margin: 4px 0 0; }
 .st-sheet .st-sgt { margin: 6px 0 14px; font: 500 14px Lexend, system-ui, sans-serif; color: #6E6A82; }
@@ -126,7 +119,7 @@
 .st-tile.offline { --bg: #FFC81E; --edge: #C99A06; --fg: #14111F; }
 
 @media (prefers-reduced-motion: reduce) {
-  .st-mc, .st-em .st-pic, .st-strip, .st-strip.go, .st-sheet, .st-dim, .st-slow, .st-svk, .st-arr > *, .st-arr.slow > :last-child, .st-pgr .pb i, .st-sg5 i.on { animation: none !important; }
+  .st-strip, .st-strip.go, .st-sheet, .st-dim, .st-slow, .st-svk, .st-arr > *, .st-arr.slow > :last-child, .st-pgr .pb i, .st-sg5 i.on { animation: none !important; }
   .st-pgr .pb i { transform: none; }
   .st-runb rect { animation: none; stroke-dashoffset: 0; }
 }

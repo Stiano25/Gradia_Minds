@@ -19,7 +19,7 @@ import { LearnerPage } from '@/components/layout/LearnerPage'
 import { ToastContainer } from '@/components/ui/ToastContainer'
 import { Logo } from '@/components/brand/Logo'
 import { startAnswerQueue } from '@/pages/learner/player/answerQueue'
-import { SessionPinSheet } from '@/components/learner/states/States'
+import { SessionPinSheet, useSlow } from '@/components/learner/states/States'
 import { ChunkErrorBoundary } from '@/components/ui/ChunkErrorBoundary'
 
 // Heavy admin/learner pages load only when navigated to
@@ -95,8 +95,17 @@ const LearnPathGate = lazy(() =>
 const LessonPlayerPage = lazy(() =>
   import('@/pages/learner/player/LessonPlayerPage').then((m) => ({ default: m.LessonPlayerPage }))
 )
-const ParentDashboard = lazy(() =>
-  import('@/pages/parent/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
+const ParentHome = lazy(() =>
+  import('@/pages/parent/ParentHome').then((m) => ({ default: m.ParentHome }))
+)
+const ParentSubject = lazy(() =>
+  import('@/pages/parent/ParentSubject').then((m) => ({ default: m.ParentSubject }))
+)
+const ParentStuckWalkthrough = lazy(() =>
+  import('@/pages/parent/ParentStuckWalkthrough').then((m) => ({ default: m.ParentStuckWalkthrough }))
+)
+const ParentSubjectReport = lazy(() =>
+  import('@/pages/parent/ParentSubjectReport').then((m) => ({ default: m.ParentSubjectReport }))
 )
 const ParentSettings = lazy(() =>
   import('@/pages/parent/ParentSettings').then((m) => ({ default: m.ParentSettings }))
@@ -118,11 +127,15 @@ const PlayerPreview = import.meta.env.DEV
   ? lazy(() => import('@/pages/dev/PlayerPreview').then((m) => ({ default: m.PlayerPreview })))
   : null
 
-const PageFallback = () => (
-  <div className="ls-fb" role="status" aria-label="Loading">
-    <Logo variant="mark" tone="light" alt="" />
-  </div>
-)
+const PageFallback = () => {
+  const slow = useSlow()
+  return (
+    <div className="ls-fb" role="status" aria-label="Loading">
+      <Logo variant="mark" tone="dark" alt="" />
+      {slow ? <p className="ls-fb-slow">Still loading...</p> : null}
+    </div>
+  )
+}
 
 // Keyed by path so moving to another page clears a failed-load message.
 const LazyPage = ({ children }: { children: ReactNode }) => {
@@ -447,7 +460,31 @@ function App() {
           path="/parent"
           element={
             <ProtectedRoute requiredRole="parent">
-              <ParentDashboard />
+              <ParentHome />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parent/child/:childId/subject/:subject"
+          element={
+            <ProtectedRoute requiredRole="parent">
+              <ParentSubject />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parent/child/:childId/subject/:subject/stuck"
+          element={
+            <ProtectedRoute requiredRole="parent">
+              <ParentStuckWalkthrough />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parent/child/:childId/subject/:subject/report"
+          element={
+            <ProtectedRoute requiredRole="parent">
+              <ParentSubjectReport />
             </ProtectedRoute>
           }
         />

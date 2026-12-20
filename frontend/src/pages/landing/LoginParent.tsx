@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useSignedInRedirect } from './LoginParts'
-import { AuthFrame, AxError, AxField, AxPassword } from '../auth-ui/AuthFrame'
+import { Logo } from '@/components/brand/Logo'
+import '@/styles/stage.css'
 
 /** Screen 4: parent email + password (same login call as before). */
 export const LoginParent = () => {
@@ -10,6 +11,7 @@ export const LoginParent = () => {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [showPw, setShowPw] = useState(false)
   const holding = useRef(false)
   const { login } = useAuthStore()
   const navigate = useNavigate()
@@ -50,49 +52,65 @@ export const LoginParent = () => {
   }
 
   return (
-    <AuthFrame
-      title="Welcome back"
-      lead="Log in to see how your learners are doing."
-      back={{ label: 'Back', onClick: () => navigate('/login') }}
-      side={{
-        head: 'Log in as a',
-        green: 'parent',
-        text: 'See how each learner is doing, add learners and manage settings.',
-        note: 'good to see you',
-      }}
-    >
-      <form onSubmit={handleSubmit} className="ax-form">
-        <AxField
-          id="lg-email"
-          label="Email"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="your@email.com"
-          autoComplete="email"
-          required
-        />
-        <AxPassword
-          id="lg-password"
-          label="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Enter your password"
-          autoComplete="current-password"
-          required
-        />
-        <AxError message={error} />
-        <div className="ax-btns">
-          <button type="submit" className="ax-btn" disabled={loading}>
-            {loading ? 'Signing you in...' : 'Log in'}
+    <div className="gs">
+      <form onSubmit={handleSubmit} className="gs-main gs-form">
+        <div className="gs-bar">
+          <button type="button" className="gs-back" onClick={() => navigate('/login')}>
+            &lsaquo; Back
           </button>
+          <Logo variant="mark" tone="dark" alt="Gradia Minds" />
         </div>
-        <div className="ax-links">
-          <span>
-            New to Gradia Minds? <Link to="/signup" className="ax-link">Create an account</Link>
-          </span>
+        <div className="gs-body">
+          <h1 className="gs-h">Welcome back</h1>
+          <p className="gs-p">Log in to see how your learners are doing.</p>
+          <div className="gs-fields">
+            <div>
+              <label className="gs-lbl" htmlFor="lg-email">Email</label>
+              <input
+                id="lg-email"
+                className="gs-in"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="your@email.com"
+                autoComplete="email"
+                required
+              />
+            </div>
+            <div>
+              <label className="gs-lbl" htmlFor="lg-password">Password</label>
+              <div className="gs-inw">
+                <input
+                  id="lg-password"
+                  className="gs-in pw"
+                  type={showPw ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  required
+                />
+                <button type="button" className="gs-show" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? 'Hide password' : 'Show password'}>
+                  {showPw ? 'Hide' : 'Show'}
+                </button>
+              </div>
+              {error && (
+                <p className="gs-redline" role="alert" style={{ marginTop: 8, textAlign: 'left' }}>
+                  {error}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+        <div className="gs-foot">
+          <button type="submit" className="gs-btn" disabled={loading}>
+            {loading ? 'Signing you in...' : 'Sign in'}
+          </button>
+          <Link to="/signup" className="gs-ghost">
+            New to Gradia Minds? <b>Create an account</b>
+          </Link>
         </div>
       </form>
-    </AuthFrame>
+    </div>
   )
 }

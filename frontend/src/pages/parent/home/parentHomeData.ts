@@ -1,0 +1,246 @@
+import { api, type ParentWeeklyReport } from '@/lib/api'
+import type { FamilyProfile, ParentChild } from '@/types'
+import { sortChildren } from '@/components/learner/progress/useParentChild'
+import { SAMPLE_CHILDREN, SAMPLE_REPORTS, SAMPLE_SUBJECTS, SAMPLE_WALKTHROUGH, type WalkthroughData } from './parentSample'
+
+export type { WalkthroughData }
+
+export type LessonState = 'help' | 'way' | 'mastered'
+
+export interface SubjectLesson {
+  title: string
+  state: LessonState
+}
+
+export interface SubjectSummary {
+  key: string
+  name: string
+  /** Lessons the child can see in this subject (0 when the lesson list did not load). */
+  total: number
+  started: number
+  mastered: number
+  /** Names of lessons the report says need help (stuck or slipping). */
+  gaps: string[]
+  lessons: SubjectLesson[]
+  /** Topics (lesson families) the weekly report mentions for this subject. */
+  topics: { name: string; status: 'on_track' | 'likely_gap' | 'not_enough_data'; gaps: string[] }[]
+}
+
+export interface HomeChild extends ParentChild {
+  avatar?: string | null
+}
+
+export interface ChildHome {
+  child: HomeChild
+  report: ParentWeeklyReport | null
+  reportFailed: boolean
+  catalogFailed: boolean
+  subjects: SubjectSummary[]
+}
+
+export interface Family {
+  children: HomeChild[]
+}
+
+/** Dev-only preview with made-up data: `?sample=1`. Never active in a production build. */
+export const isSampleMode = (search: string) => import.meta.env.DEV && new URLSearchParams(search).get('sample') === '1'
+
+export const withSample = (path: string, sample: boolean) => (sample ? `${path}${path.includes('?') ? '&' : '?'}sample=1` : path)
+
+export const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'lessons'
+
+const SELECTED_KEY = 'gradia_parent_selected_child'
+export const getSelectedChildId = () => sessionStorage.getItem(SELECTED_KEY)
+export const setSelectedChildId = (id: string) => sessionStorage.setItem(SELECTED_KEY, id)
+
+/** The lesson list comes in two shapes (grades 1 to 6 and grades 7 to 9). Read only the fields both have. */
+interface CatalogLesson {
+  title: string
+  familyId: string
+  subjectName?: string
+  started?: boolean
+  inProgress?: boolean
+  completed?: boolean
+  mastered?: boolean
+}
+
+const buildSubjects = (
+  report: ParentWeeklyReport | null,
+  catalog: CatalogLesson[] | null,
+): SubjectSummary[] => {
+  const map = new Map<string, SubjectSummary>()
+  const familySubject = new Map<string, string>()
+  // Grades 7 to 9 lessons carry no subject name: they are Maths only (the lesson list is Maths-only today).
+  const fallbackName = catalog ? 'Maths' : 'Lessons'
+  const ensure = (name: string) => {
+    const key = slug(name)
+    let entry = map.get(key)
+    if (!entry) {
+      entry = { key, name, total: 0, started: 0, mastered: 0, gaps: [], lessons: [], topics: [] }
+      map.set(key, entry)
+    }
+    return entry
+  }
+  for (const lesson of catalog || []) {
+    const subject = ensure(lesson.subjectName || fallbackName)
+    familySubject.set(lesson.familyId, subject.name)
+    subject.total += 1
+    if (lesson.mastered) {
+      subject.mastered += 1
+      subject.started += 1
+      subject.lessons.push({ title: lesson.title, state: 'mastered' })
+    } else if (lesson.started || lesson.inProgress || lesson.completed) {
+      subject.started += 1
+      subject.lessons.push({ title: lesson.title, state: 'way' })
+    }
+  }
+  for (const family of report?.families || []) {
+    const known = familySubject.get(family.familyId)
+    if (family.status !== 'likely_gap') {
+      // Only attach a calm topic to a subject we already know; the lesson list says which subject it is.
+      const target = known ? ensure(known) : catalog ? null : ensure(fallbackName)
+      target?.topics.push({ name: family.familyName, status: family.status, gaps: [] })
+      continue
+    }
+    const subject = ensure(known || fallbackName)
+    subject.topics.push({ name: family.familyName, status: family.status, gaps: family.gapSkills })
+    const names = family.gapSkills.length ? family.gapSkills : [family.familyName]
+    for (const name of names) {
+      if (subject.gaps.includes(name)) continue
+      subject.gaps.push(name)
+      // A gap lesson is listed once, as needing help, not also as "on its way".
+      const index = subject.lessons.findIndex((lesson) => lesson.title === name)
+      if (index >= 0) {
+        if (subject.lessons[index].state === 'way') subject.lessons.splice(index, 1)
+        else continue
+      }
+      subject.lessons.unshift({ title: name, state: 'help' })
+    }
+  }
+  return [...map.values()].sort(
+    (a, b) => b.gaps.length - a.gaps.length || b.started - a.started || a.name.localeCompare(b.name),
+  )
+}
+
+let familyCache: { at: number; sample: boolean; data: Family } | null = null
+const homeCache = new Map<string, { at: number; data: ChildHome }>()
+const TTL = 60_000
+
+export const loadFamily = async (sample: boolean, force = false): Promise<Family> => {
+  if (sample) return { children: SAMPLE_CHILDREN }
+  if (!force && familyCache && !familyCache.sample && Date.now() - familyCache.at < TTL) return familyCache.data
+  const { children } = await api.parent.getChildren()
+  const avatars = new Map<string, string | null>()
+  try {
+    const profiles = await api.profiles.getProfiles()
+    for (const profile of profiles.children) avatars.set(profile.id, (profile as FamilyProfile).avatar ?? null)
+  } catch (error) {
+    // Avatars are decoration: fall back to the name tile.
+    console.error('Failed to load avatars:', error)
+  }
+  const data = { children: sortChildren(children).map((child) => ({ ...child, avatar: avatars.get(child.id) ?? null })) }
+  familyCache = { at: Date.now(), sample: false, data }
+  return data
+}
+
+export const loadChildHome = async (child: HomeChild, sample: boolean, force = false): Promise<ChildHome> => {
+  if (sample) {
+    return { child, report: SAMPLE_REPORTS[child.id] || null, reportFailed: false, catalogFailed: false, subjects: SAMPLE_SUBJECTS[child.id] || [] }
+  }
+  const cached = homeCache.get(child.id)
+  if (!force && cached && Date.now() - cached.at < TTL) return cached.data
+  const [reportResult, catalogResult] = await Promise.allSettled([
+    api.parent.getChildWeeklyReport(child.id),
+    api.parent.getChildLessonCatalog(child.id),
+  ])
+  const report = reportResult.status === 'fulfilled' ? reportResult.value : null
+  if (reportResult.status === 'rejected') console.error('Failed to load weekly parent report:', reportResult.reason)
+  if (catalogResult.status === 'rejected') console.error('Failed to load lesson list:', catalogResult.reason)
+  const lessons = catalogResult.status === 'fulfilled'
+    ? (catalogResult.value.lessons as unknown as CatalogLesson[])
+    : null
+  const data: ChildHome = {
+    child,
+    report,
+    reportFailed: !report,
+    catalogFailed: !lessons,
+    subjects: buildSubjects(report, lessons),
+  }
+  if (report) homeCache.set(child.id, { at: Date.now(), data })
+  return data
+}
+
+/** STUB: no parent endpoint returns the question, the child's working or the worked fix yet. Returns null outside the dev sample. */
+export const loadWalkthrough = async (childName: string, lessonTitle: string, sample: boolean): Promise<WalkthroughData | null> => {
+  if (!sample) return null
+  return { ...SAMPLE_WALKTHROUGH, lessonTitle, ask: SAMPLE_WALKTHROUGH.ask.replace('{name}', childName) }
+}
+
+/* ---------- The home message (parent-home-lines-v1.md) ---------- */
+
+export type MomentKind = 'away' | 'stuck' | 'quiet' | 'good' | 'none'
+
+export interface Moment {
+  kind: MomentKind
+  heading: string
+  sub: string
+  /** The lesson named by the moment, when there is one. */
+  lesson?: string
+  subjectKey?: string
+}
+
+const weekNumber = (iso?: string) => {
+  const time = iso ? new Date(iso).getTime() : Date.now()
+  return Math.floor(time / (7 * 24 * 3600 * 1000))
+}
+
+const joinList = (items: string[]) =>
+  items.length < 2 ? items[0] || '' : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
+
+/**
+ * Picks the most specific moment the data can prove. Moments that need signals the
+ * report does not have yet (Back, Unstuck, Mastered this week, the count of tries or
+ * new lessons) are left out; see the build log.
+ */
+export const pickMoment = (name: string, home: ChildHome): Moment => {
+  const { report, subjects } = home
+  if (!report) return { kind: 'none', heading: '', sub: '' }
+  const pick = <T,>(list: T[]) => list[weekNumber(report.weekStart) % list.length]
+  const stuckSubject = subjects.find((subject) => subject.gaps.length)
+  const stuckLesson = stuckSubject?.gaps[0]
+
+  if (report.practiceDays === 0) {
+    // STUB: the report has no "days since last practice", so "away" means no practice this week.
+    return {
+      kind: 'away',
+      heading: pick([`${name}'s lessons are waiting.`, `Time to pick up where ${name} left off.`]),
+      sub: 'Learned lessons need a check now and then to stay learned. One short lesson starts them.',
+      lesson: stuckLesson,
+      subjectKey: stuckSubject?.key,
+    }
+  }
+  if (stuckLesson && stuckSubject) {
+    const family = report.families.find((item) => item.status === 'likely_gap')
+    const topic = family?.familyName || stuckSubject.name
+    return {
+      kind: 'stuck',
+      heading: pick([`${name} is working hard on ${topic}.`, `${stuckLesson} is giving ${name} trouble.`]),
+      sub: 'A few minutes together helps.',
+      lesson: stuckLesson,
+      subjectKey: stuckSubject.key,
+    }
+  }
+  if (report.practiceDays <= 2) {
+    return {
+      kind: 'quiet',
+      heading: pick([`A quiet week for ${name}.`, `A lighter week for ${name}.`]),
+      sub: 'A little on most days keeps lessons fresh.',
+    }
+  }
+  const worked = report.families.filter((family) => family.status === 'on_track').map((family) => family.familyName).slice(0, 3)
+  return {
+    kind: 'good',
+    heading: pick([`${name} had a good week.`, `A steady week for ${name}.`]),
+    sub: worked.length ? `Worked on ${joinList(worked)}.` : `Practised on ${report.practiceDays} days this week.`,
+  }
+}

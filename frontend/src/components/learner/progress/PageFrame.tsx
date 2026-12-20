@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { useAuthStore } from '@/store/useAuthStore'
 import '@/styles/learner-states.css'
+import '@/styles/learner-progress-dark.css'
 
 /**
  * Progress and Recommendations are opened inside two frames: the learner frame
@@ -13,13 +14,13 @@ export const PageFrame = ({ children }: { children: ReactNode }) => {
   if (isParent) {
     return (
       <div className="ls-pad">
-        <div className="ls">{children}</div>
+        <div className="ls ls-dark">{children}</div>
       </div>
     )
   }
   return (
     <LearnerPage>
-      <div className="ls">{children}</div>
+      <div className="ls ls-dark">{children}</div>
     </LearnerPage>
   )
 }

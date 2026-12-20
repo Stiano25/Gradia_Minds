@@ -64,8 +64,11 @@ export const Shell = ({ children }: ShellProps) => {
 
 const StaffShell = ({ children }: ShellProps) => {
   const role = useAuthStore((s) => s.user?.role)
+  const location = useLocation()
   // Admins use AdminShell (see App.tsx); this frame is only for parents.
   if (role !== 'parent') return <>{children}</>
+  // The redesigned parent home, subject, walk-through and report screens draw their own dark full-screen page.
+  if (/^\/parent\/?$/.test(location.pathname) || location.pathname.startsWith('/parent/child/')) return <>{children}</>
   return (
     <ParentBandProvider>
       <ParentFrame>{children}</ParentFrame>

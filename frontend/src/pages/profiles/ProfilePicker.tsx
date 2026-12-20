@@ -1,15 +1,18 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
-import { Plus, Lock, AlertCircle } from 'lucide-react'
+import { Plus, Lock } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api, type FamilyAccessSummary } from '@/lib/api'
 import type { FamilyProfile } from '@/types'
 import { PinPad } from '@/components/auth/PinPad'
 import { LoginPinPad, type LoginPinResult } from '@/components/auth/LoginPinPad'
-import { LgBack, LgBrand } from '@/pages/landing/LoginParts'
+import { LgBack } from '@/pages/landing/LoginParts'
+import { Avatar } from '@/components/avatars'
+import { Logo } from '@/components/brand/Logo'
 import { LearnerWizard, type NewLearner } from '@/pages/auth-ui/LearnerWizard'
 import '@/styles/login-flow.css'
+import '@/styles/stage.css'
 
 // Admin accounts have no children: their own card unlocks the admin area
 const isAdminProfile = (profile?: FamilyProfile | null) => (profile?.role as string) === 'admin'
@@ -254,22 +257,45 @@ export const ProfilePicker = () => {
   // Learners type their PIN on the new pad; parent and admin keep the PIN modal
   const learnerPinProfile = selectedProfile && !isAdminProfile(selectedProfile) && selectedProfile.role !== 'parent' ? selectedProfile : null
 
+  // The server's real wait for a locked child, from the lockedUntil it sends
+  const waitText = (profile: FamilyProfile) => {
+    if (!profile.isLocked) return null
+    const ms = profile.lockedUntil ? Date.parse(profile.lockedUntil) - Date.now() : NaN
+    if (!Number.isFinite(ms) || ms <= 0) return 'Locked'
+    const secs = Math.ceil(ms / 1000)
+    if (secs < 60) return `Try again in ${secs} ${secs === 1 ? 'second' : 'seconds'}`
+    const mins = Math.ceil(secs / 60)
+    return `Try again in ${mins} ${mins === 1 ? 'minute' : 'minutes'}`
+  }
+
   const renderTile = (profile: FamilyProfile) => {
     const isAdmin = isAdminProfile(profile)
     const showPlanLock = profile.role === 'learner' && learnersLocked
+    const wait = waitText(profile)
     return (
-      <button key={profile.id} type="button" onClick={() => handleProfileClick(profile)} className="lg-pc">
-        <span className="lg-init" aria-hidden="true">
-          {profile.name.trim().charAt(0).toUpperCase()}
+      <button
+        key={profile.id}
+        type="button"
+        onClick={() => handleProfileClick(profile)}
+        className={`gs-who${showPlanLock || profile.isLocked ? ' dim' : ''}`}
+      >
+        <span className="gs-av">
+          {isAdmin ? (
+            <span className="gs-init" aria-hidden="true">
+              {profile.name.trim().charAt(0).toUpperCase()}
+            </span>
+          ) : (
+            <Avatar id={profile.avatar} name={profile.name} size={96} />
+          )}
+          {(profile.isLocked || showPlanLock) && (
+            <span className="gs-lock" aria-label="Locked">
+              <Lock />
+            </span>
+          )}
         </span>
         <span className="nm">{profile.name}</span>
         {isAdmin && <small>Admin</small>}
-        {showPlanLock && <small>Plan ended</small>}
-        {(profile.isLocked || showPlanLock) && (
-          <span className="lock" aria-label="Locked">
-            <Lock className="w-3.5 h-3.5" />
-          </span>
-        )}
+        {wait && <small>{wait}</small>}
       </button>
     )
   }
@@ -297,8 +323,8 @@ export const ProfilePicker = () => {
   }
 
   return (
-    <div className={`lg-root${learnerPinProfile ? '' : ' lg-pick'}`}>
-      <main className="lg-ph">
+    <div className={learnerPinProfile ? 'lg-root' : 'gs'}>
+      <main className={learnerPinProfile ? 'lg-ph' : 'gs-main wide'}>
       {learnerPinProfile ? (
         <>
           <LgBack label={`Not ${learnerPinProfile.name}?`} onClick={() => setSelectedProfile(null)} />
@@ -313,98 +339,100 @@ export const ProfilePicker = () => {
         </>
       ) : (
         <>
-          <div className="lg-bar">
-            <LgBrand />
+          <div className="gs-bar">
+            <Logo variant="mark" tone="dark" alt="Gradia Minds" />
             {parentProfile && !adminProfile && (
-              <button type="button" className="lg-chip" onClick={() => handleProfileClick(parentProfile)}>
-                Parent area
+              <button
+                type="button"
+                className="gs-parent"
+                aria-label="Parent area"
+                title="Parent area"
+                onClick={() => handleProfileClick(parentProfile)}
+              >
+                {parentProfile.name.trim().charAt(0).toUpperCase()}
               </button>
             )}
           </div>
 
-          <h1 className="lg-h1" style={{ marginTop: 28 }}>
-            {noLearners ? 'Welcome! Add your first learner.' : "Who's learning?"}
-          </h1>
-          <p className="lg-sub">{noLearners ? 'Add a child to get started.' : 'Choose your face.'}</p>
+          <div className="gs-body top">
+            <h1 className="gs-h">{noLearners ? 'Welcome! Add your first learner.' : "Who's learning?"}</h1>
+            <p className="gs-p">{noLearners ? 'Add a child to get started.' : 'Choose your face.'}</p>
 
-          {learnersLocked && (
-            <div className="lg-err flex items-center gap-2" role="status">
-              <Lock className="w-5 h-5 shrink-0" aria-hidden />
-              <span className="flex-1">Your family plan has ended. Open Parent area to renew and unlock learning.</span>
-              {parentProfile && (
-                <button type="button" className="lg-chip" onClick={() => handleProfileClick(parentProfile)}>
-                  Renew
-                </button>
-              )}
-            </div>
-          )}
+            {learnersLocked && (
+              <p className="gs-yline" role="status">
+                Your family plan has ended
+              </p>
+            )}
 
-          {addBlockedMessage && (
-            <div className="lg-err flex items-center gap-2" role="alert">
-              <AlertCircle className="w-5 h-5 shrink-0" aria-hidden />
-              <span className="flex-1">{addBlockedMessage}</span>
-              {parentProfile && (
-                <button type="button" className="lg-chip" onClick={() => handleProfileClick(parentProfile)}>
-                  Parent area
-                </button>
-              )}
-            </div>
-          )}
+            {addBlockedMessage && (
+              <p className="gs-redline" role="alert">
+                {addBlockedMessage}
+                {parentProfile && (
+                  <button type="button" className="gs-show" style={{ position: 'static', height: 'auto', padding: '0 0 0 8px' }} onClick={() => handleProfileClick(parentProfile)}>
+                    Parent area
+                  </button>
+                )}
+              </p>
+            )}
 
-          {error && (
-            <div className="lg-err flex items-center gap-2" role="alert">
-              <AlertCircle className="w-5 h-5 shrink-0" />
-              <span className="flex-1">{error}</span>
-              <button type="button" className="lg-chip" onClick={() => loadProfiles()}>
+            {error && (
+              <p className="gs-redline" role="alert">
+                {error}
+              </p>
+            )}
+
+            {loading ? (
+              <div className="gs-row" aria-busy="true">
+                {[0, 1].map((i) => (
+                  <div key={i} className="gs-who gs-sk">
+                    <span className="gs-av" />
+                  </div>
+                ))}
+              </div>
+            ) : error ? null : (
+              <div className="gs-row">
+                {adminProfile && renderTile(adminProfile)}
+                {learners.map(renderTile)}
+                {canAddChild && !adminProfile && (
+                  <button type="button" onClick={handleAddChildClick} className="gs-who gs-add">
+                    <span className="gs-av" aria-hidden="true">
+                      {addChildLocked ? <Lock /> : <Plus />}
+                    </span>
+                    <span className="nm">
+                      {addChildLocked
+                        ? childAddGate?.code === 'CHILD_SLOT_LIMIT_REACHED'
+                          ? 'Upgrade to add'
+                          : 'Renew to add'
+                        : 'Add a child'}
+                    </span>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="gs-foot">
+            {error ? (
+              <button type="button" className="gs-btn" onClick={() => loadProfiles()}>
                 Try again
               </button>
-            </div>
-          )}
-
-          {loading ? (
-            <div className="lg-pk" aria-busy="true">
-              {[0, 1].map((i) => (
-                <div key={i} className="lg-pc" style={{ background: '#F2F1F6', minHeight: 140 }} />
-              ))}
-            </div>
-          ) : error ? null : (
-            <div className="lg-pk">
-              {adminProfile && renderTile(adminProfile)}
-              {learners.map(renderTile)}
-              {canAddChild && !adminProfile && (
-                <button type="button" onClick={handleAddChildClick} className="lg-pc add">
-                  <span
-                    className="lg-av"
-                    style={{ width: 76, height: 76, background: '#F1F0F5', color: '#5a566a' }}
-                    aria-hidden="true"
-                  >
-                    {addChildLocked ? <Lock className="w-7 h-7" /> : <Plus className="w-8 h-8" />}
-                  </span>
-                  <span style={{ font: "400 15px 'Lexend', sans-serif", color: '#5a566a' }}>
-                    {addChildLocked
-                      ? childAddGate?.code === 'CHILD_SLOT_LIMIT_REACHED'
-                        ? 'Upgrade to add'
-                        : 'Renew to add'
-                      : 'Add a child'}
-                  </span>
-                </button>
-              )}
-            </div>
-          )}
-
-          <div className="lg-sp" />
-          <div className="lg-hand">Gradia remembers you on this device</div>
-          <button
-            type="button"
-            className="lg-ghost mut"
-            style={{ marginTop: 6 }}
-            onClick={() => {
-              logout()
-              navigate('/login')
-            }}
-          >
-            Not your device? Sign out
-          </button>
+            ) : learnersLocked && parentProfile ? (
+              <button type="button" className="gs-btn" onClick={() => handleProfileClick(parentProfile)}>
+                Renew plan
+              </button>
+            ) : null}
+            <div className="gs-note">Gradia remembers you on this device</div>
+            <button
+              type="button"
+              className="gs-ghost"
+              onClick={() => {
+                logout()
+                navigate('/login')
+              }}
+            >
+              Not your device? Sign out
+            </button>
+          </div>
         </>
       )}
 

@@ -149,7 +149,7 @@ export function useSlow(ms = 3000): boolean {
  * The screen builds itself: each child drops in one by one with a soft spring. When it is slow (about 3 s)
  * the last piece wobbles and "Getting your lesson ready…" appears.
  */
-export function Arriving({ children, label = 'Getting your lesson ready…', slowMs = 3000, className = '' }: { children: ReactNode; label?: string; slowMs?: number; className?: string }) {
+export function Arriving({ children, label = 'Still loading...', slowMs = 3000, className = '' }: { children: ReactNode; label?: string; slowMs?: number; className?: string }) {
   const slow = useSlow(slowMs)
   return (
     <div role="status" aria-busy="true" className="st-root">
@@ -253,10 +253,7 @@ export function ProblemPage({ kind = 'load', title, text, onRetry, homeTo = '/le
   const canAuto = auto && autoRetries.n < 3
   return (
     <div className="st-root st-pr" role="alert">
-      <div className="st-mc">
-        <DrawnArt kind={w.art} size={160} />
-      </div>
-      <h2>{showOffline ? "You're offline" : (title ?? w.title)}</h2>
+      <h2 className={kind === 'notfound' ? undefined : 'bad'}>{showOffline ? "You're offline" : (title ?? w.title)}</h2>
       <p>{showOffline ? "You're offline. Check your connection." : (text ?? w.text)}</p>
       {canAuto ? (
         <Countdown
@@ -289,21 +286,21 @@ export function ProblemPage({ kind = 'load', title, text, onRetry, homeTo = '/le
 }
 
 export type StripKind = 'saving' | 'offline' | 'online'
+// Offline claim checked in code: every answer goes into a queue in this browser (answerQueue.ts, localStorage) and is sent when back online.
 const STRIP = {
-  saving: { art: 'paperCloud', title: "Your answer hasn't saved yet", text: "We're keeping it and trying again." },
-  offline: { art: 'plugApart', title: "You're offline", text: "You can finish this screen. We'll save when you're back." },
-  online: { art: 'plugOn', title: 'Back online', text: 'Everything is saved.' },
+  saving: { title: "Your answer hasn't saved yet.", text: "We're keeping it and trying again." },
+  offline: { title: "You're offline.", text: 'Your answers are saved.' },
+  online: { title: 'Back online', text: '' },
 } as const
 
-/** The slim ink strip at the top of the player: saving and offline problems, so the learner can keep working. */
+/** A thin yellow strip at the top of the player (green for "Back online"): saving and offline, so the learner can keep working. */
 export function PlayerStrip({ kind, flush = false }: { kind: StripKind; flush?: boolean }) {
   const s = STRIP[kind]
   return (
     <div className={`st-root st-strip${kind === 'online' ? ' go' : ''}${flush ? '' : ' st-top'}`} role="status">
-      <DrawnArt kind={s.art} size={46} />
       <div className="st-pst">
         <b>{s.title}</b>
-        <span>{s.text}</span>
+        {s.text ? <span>{s.text}</span> : null}
       </div>
     </div>
   )
@@ -366,7 +363,7 @@ function useNetworkStrip(): StripKind | null {
     const on = () => {
       setKind((k) => (k === 'offline' ? 'online' : k))
       window.clearTimeout(timer)
-      timer = window.setTimeout(() => setKind((k) => (k === 'online' ? null : k)), 3900)
+      timer = window.setTimeout(() => setKind((k) => (k === 'online' ? null : k)), 2000)
     }
     window.addEventListener('offline', off)
     window.addEventListener('online', on)
@@ -390,15 +387,19 @@ export interface EmptyProps {
   action?: { label: string; to?: string; onClick?: () => void }
 }
 
-/** Empty C, how close you are: drawing, headline, a small progress row, then the button. */
-export function EmptyPage({ art, title, text, progress, action }: EmptyProps) {
+/** Empty: headline, one hand-written note with an arrow pointing up at where the content will appear, a small progress row, then the main button. */
+export function EmptyPage({ title, text, progress, action }: EmptyProps) {
   return (
     <div className="st-root st-em">
-      <div className="st-pic">
-        <DrawnArt kind={art} size={130} />
-      </div>
       <h2>{title}</h2>
-      {text ? <p>{text}</p> : null}
+      {text ? (
+        <p className="st-note">
+          <svg className="st-arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21V4M5 11l7-7 7 7" />
+          </svg>
+          {text}
+        </p>
+      ) : null}
       {progress ? (
         <div className="st-pgr">
           <div className="pb">

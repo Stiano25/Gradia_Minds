@@ -191,7 +191,8 @@
 .ls-toast-x svg { width: 16px; height: 16px; }
 
 /* ---------- page fallback ---------- */
-.ls-fb { min-height: 40vh; display: grid; place-items: center; }
+.ls-fb { min-height: 60vh; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: radial-gradient(120% 70% at 20% 0%, #2A2540 0%, #18151F 55%, #100E16 100%); color: #B9B6C6; }
+.ls-fb-slow { margin: 0; font: 400 16px 'Lexend', sans-serif; color: #B9B6C6; }
 .ls-fb img { height: 56px; width: auto; animation: ls-breathe 2.2s ease-in-out infinite; }
 @keyframes ls-breathe { 0%, 100% { opacity: .55; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
 

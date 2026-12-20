@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, LogIn } from 'lucide-react'
 import { api, type SubscriptionStatus } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
-import { GreenStage } from '@/components/learner/progress/GreenStage'
+import { Avatar } from '@/components/avatars'
+import { DarkStage } from '@/components/stage/DarkStage'
 
 export const SubscriptionRequired = () => {
   const navigate = useNavigate()
-  const { logout, notMe, hasAccountSession, profileToken } = useAuthStore()
+  const { logout, notMe, hasAccountSession, profileToken, user } = useAuthStore()
   const [subscription, setSubscription] = useState<SubscriptionStatus | null>(null)
 
   useEffect(() => {
@@ -34,28 +34,32 @@ export const SubscriptionRequired = () => {
   }
 
   return (
-    <GreenStage>
-      <h1>Ask your parent to renew</h1>
-      <p>Your family plan has ended. A parent can sign in to choose a plan.</p>
-      {subscription && (
-        <div className="ls-stage-plan">
-          <b>{subscription.plan?.name || (subscription.is_trial ? 'Free trial' : 'Family subscription')}</b>
-          <span>{subscription.status}</span> · ended {new Date(subscription.ends_at).toLocaleDateString('en-KE')}
-        </div>
-      )}
-      <div className="ls-stage-acts">
-        <button type="button" onClick={switchToParent} className="ls-yb">
-          <LogIn strokeWidth={2.25} aria-hidden />
-          {hasAccountSession ? 'Back to profiles' : 'Switch to parent'}
-        </button>
-        {!hasAccountSession && (
-          <button type="button" onClick={() => navigate('/login', { replace: true })} className="ls-ob">
-            <ArrowLeft strokeWidth={2.25} aria-hidden />
-            Back to login
+    <DarkStage
+      footer={
+        <>
+          <button type="button" onClick={switchToParent} className="gs-ghost">
+            {hasAccountSession ? 'Back to profiles' : 'Switch to parent'}
           </button>
-        )}
+          {!hasAccountSession && (
+            <button type="button" onClick={() => navigate('/login', { replace: true })} className="gs-ghost">
+              Back to login
+            </button>
+          )}
+        </>
+      }
+    >
+      <div className="gs-big">
+        <Avatar id={user?.avatar} name={user?.name} size={120} />
       </div>
-    </GreenStage>
+      <h1 className="gs-h">Your lessons are paused</h1>
+      <p className="gs-p">Ask your parent to renew the plan.</p>
+      {subscription && (
+        <p className="gs-note">
+          {subscription.plan?.name || (subscription.is_trial ? 'Free trial' : 'Family subscription')} · {subscription.status} · ended{' '}
+          {new Date(subscription.ends_at).toLocaleDateString('en-KE')}
+        </p>
+      )}
+    </DarkStage>
   )
 }
 
