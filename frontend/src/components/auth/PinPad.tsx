@@ -20,7 +20,7 @@ interface PinPadProps {
   onSuccess?: () => void
 }
 
-const LOCKED_TEXT ='5 consecutive wrong PINs were entered. For security, this profile is locked for 15 minutes.'
+const LOCKED_TEXT = 'Too many wrong PINs. For security, this profile waits 30 seconds, and the wait doubles with each wrong PIN, up to 15 minutes.'
 
 export const PinPad: React.FC<PinPadProps> = ({
   title = 'Enter 4-Digit PIN',
@@ -101,7 +101,7 @@ export const PinPad: React.FC<PinPadProps> = ({
 
         if (res.locked) {
           setLockedState(true)
-          setError(res.message || 'Profile locked for 15 minutes due to too many failed attempts.')
+          setError(res.message || 'Too many wrong PINs. Please wait a little before trying again.')
         } else {
           setError(res.message || 'Incorrect PIN')
           if (res.remainingAttempts !== undefined) {

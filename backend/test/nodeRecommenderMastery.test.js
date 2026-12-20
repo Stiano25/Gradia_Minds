@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { recommendNodeTask } from '../learner/services/nodeRecommenderService.js';
+import { getNode } from '../concept-brain/index.js';
 
 const summary = (level, { stuck = false, needsRefresh = false, nextCheckAt = null, recentMistakes = [] } = {}) => ({
   level,
@@ -25,6 +26,7 @@ test('a stuck node with a target gives fix_gap and the target node', async () =>
   const result = await recommendNodeTask('learner-1', 7, { getSummaries: async () => summaries });
   assert.equal(result.nodeId, 'WHL-7.15');
   assert.equal(result.reason, 'fix_gap');
+  assert.equal(result.stuckTitle, getNode('FRAC-7.02').name);
 });
 
 test('the gap node started and not stuck is picked by Continue', async () => {
@@ -106,7 +108,7 @@ test('no data behaves exactly as before', async () => {
   assert.equal(result.reason, 'next_new');
 });
 
-test('the response has only the existing keys', async () => {
+test('the fix_gap response has the existing keys plus stuckTitle', async () => {
   const summaries = { 'FRAC-7.02': summary(0, { stuck: true }) };
   const result = await recommendNodeTask('learner-1', 7, { getSummaries: async () => summaries });
   assert.equal(result.reason, 'fix_gap');
@@ -119,6 +121,7 @@ test('the response has only the existing keys', async () => {
     'nodeId',
     'reason',
     'step',
+    'stuckTitle',
     'title'
   ]);
 });

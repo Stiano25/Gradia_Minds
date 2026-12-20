@@ -271,4 +271,4 @@ export function firstMissLead(i: LeadInput): Lead {
 }
 
 export const leadText = (l: Lead): string =>
-  [l.saw, l.stepNo !== null ? `Step ${l.stepNo}:` : '', l.nudge, 'Have another go.'].filter(Boolean).join(' ')
+  [l.saw, l.stepNo !== null ? `Step ${l.stepNo}:` : '', l.nudge, 'Try again.'].filter(Boolean).join(' ')

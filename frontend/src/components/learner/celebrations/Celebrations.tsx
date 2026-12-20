@@ -4,6 +4,7 @@ import { BookOpen, Check } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
 import { useAuthStore } from '@/store/useAuthStore'
 import { StatusIcon, type AnswerStatus } from '@/components/learner/lessonplayer/FeedbackSheet'
+import { EarnedCardStage } from './CardMoments'
 import './celebrations.css'
 
 /*
@@ -210,10 +211,32 @@ export interface BigWinProps {
   onPrimary: () => void
   secondaryLabel?: string
   onSecondary?: () => void
+  /**
+   * The lesson's card, for 'lesson' and 'mastered'. These two use the approved finishing moment (the card inked in by a pen,
+   * "Add to my deck"); for 'mastered' the card's level row reaches the top. Without it a 'lesson' win keeps the plain screen,
+   * and 'mastered' makes the card from `detail`. Then `onPrimary` runs after the card has gone into the deck.
+   */
+  card?: { title: string; family?: string; grade?: string; steps?: string[]; context?: string }
 }
 
-export function BigWinStage({ kind, detail, next, primaryLabel, onPrimary, secondaryLabel, onSecondary }: BigWinProps) {
+export function BigWinStage({ kind, detail, next, primaryLabel, onPrimary, secondaryLabel, onSecondary, card }: BigWinProps) {
   const user = useAuthStore((s) => s.user)
+  if ((kind === 'lesson' && card) || kind === 'mastered') {
+    return (
+      <EarnedCardStage
+        kind={kind === 'mastered' ? 'mastered' : 'learned'}
+        title={card?.title ?? detail ?? 'This lesson'}
+        family={card?.family}
+        grade={card?.grade}
+        steps={card?.steps}
+        context={card?.context}
+        onAdd={onPrimary}
+        addLabel={primaryLabel}
+        secondaryLabel={secondaryLabel}
+        onSecondary={onSecondary}
+      />
+    )
+  }
   const head = WIN_HEAD[kind]
   const obj =
     kind === 'lesson' ? (
@@ -226,7 +249,7 @@ export function BigWinStage({ kind, detail, next, primaryLabel, onPrimary, secon
         </i>
       </div>
     ) : (
-      <Drawn kind={kind === 'level' ? 'ladder' : kind === 'mastered' ? 'rosette' : 'badge'} />
+      <Drawn kind={kind === 'level' ? 'ladder' : 'badge'} />
     )
   const content = (
     <div className="cel" role="dialog" aria-modal="true" aria-label={head}>

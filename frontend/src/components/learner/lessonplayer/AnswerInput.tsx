@@ -166,7 +166,7 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
         {collapse && onRetry && !disabled && (
           <button type="button" onClick={onRetry} className="tl-enter green md:hidden">
             <Pencil size={20} strokeWidth={2.6} aria-hidden="true" />
-            Have another go
+            Try again
           </button>
         )}
         {!hideKeys && (

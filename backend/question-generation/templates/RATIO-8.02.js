@@ -8,7 +8,7 @@ import { gcd, reduce, listOf, take, whys, byFactors, pickRatio, pickRatioSorted,
 const N = 'RATIO-8.02';
 const M = (n) => `${N}/m${n}`;
 const S = (n) => `${N}/s${n}`;
-const BOX2 = 'Type the two numbers in order, with a comma between them.';
+const BOX2 = 'Type the two numbers in order, with and between them.';
 const FRAC = 'Type the fraction only, like 5/8.';
 const total = (ns) => ns.reduce((s, n) => s + n, 0);
 const partsOf = (n) => `${n} part${n === 1 ? '' : 's'}`;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { BigWinStage } from '@/components/learner/celebrations/Celebrations'
+import { DeckCompleteStage } from '@/components/learner/celebrations/CardMoments'
 import { api, type LearnerLessonAnswerResult, type LearnerLessonPlayerData } from '@/lib/api'
 
 type AnswerResponse = { optionIndex?: number; value?: string | number | boolean; pairs?: [number, number][] }
@@ -36,6 +37,11 @@ export const DatabaseLessonPlayer = () => {
   const [error, setError] = useState<string | null>(null)
   const [celebrate, setCelebrate] = useState(false)
   const [nextLesson, setNextLesson] = useState<{ id: string; title: string; meta?: string } | null>(null)
+  // From the catalog once the lesson is done: the family's name, whether its level row is at the top, and whether the whole deck is learned.
+  const [family, setFamily] = useState<string | undefined>(undefined)
+  const [mastered, setMastered] = useState(false)
+  const [deck, setDeck] = useState<{ title: string }[] | null>(null)
+  const [showDeck, setShowDeck] = useState(false)
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -78,6 +84,14 @@ export const DatabaseLessonPlayer = () => {
         const pick =
           others.find((l) => l.lessonId === catalog.recommendedLessonId) ??
           others.filter((l) => here && l.familyId === here.familyId && l.lessonOrder > here.lessonOrder).sort((a, b) => a.lessonOrder - b.lessonOrder)[0]
+        if (here) {
+          setFamily(here.familyName)
+          setMastered(!!here.mastered)
+          // Deck complete = every lesson of the family for this grade is done. This reads "completed", the nearest signal the app has to
+          // "learned"; a real learned signal from the server is still to be built.
+          const mates = catalog.lessons.filter((l) => l.familyId === here.familyId && l.grade === here.grade).sort((a, b) => a.lessonOrder - b.lessonOrder)
+          if (mates.length >= 2 && mates.every((l) => l.lessonId === id || l.completed)) setDeck(mates.map((l) => ({ title: l.title })))
+        }
         if (pick) setNextLesson({ id: pick.lessonId, title: pick.title, meta: pick.duration ? `About ${pick.duration} min` : pick.familyName })
       })
       .catch(() => {})
@@ -126,15 +140,19 @@ export const DatabaseLessonPlayer = () => {
 
   return (
     <article className="mx-auto max-w-3xl space-y-6 p-4 pb-12 sm:p-6">
-      {celebrate && (
+      {celebrate && !showDeck && (
         <BigWinStage
-          kind="lesson"
-          next={nextLesson ? { title: nextLesson.title, meta: nextLesson.meta } : null}
-          primaryLabel={nextLesson ? 'Start' : 'Back to lessons'}
-          onPrimary={() => navigate(nextLesson ? `/learner/lessons/${nextLesson.id}` : '/learner/lessons')}
-          secondaryLabel={nextLesson ? 'Back to lessons' : 'Stay here'}
-          onSecondary={() => (nextLesson ? navigate('/learner/lessons') : setCelebrate(false))}
+          kind={mastered ? 'mastered' : 'lesson'}
+          detail={data.lesson.title}
+          card={{ title: data.lesson.title, family, grade: data.lesson.grade, steps: data.lesson.keyConcepts }}
+          // The card goes into the deck, then the Lessons tab opens (the whole deck first when it is now complete).
+          onPrimary={() => (deck ? setShowDeck(true) : navigate('/learner/lessons', { state: { justLearned: id } }))}
+          secondaryLabel={nextLesson ? 'Start the next lesson' : 'Stay here'}
+          onSecondary={() => (nextLesson ? navigate(`/learner/lessons/${nextLesson.id}`) : setCelebrate(false))}
         />
+      )}
+      {celebrate && showDeck && deck && (
+        <DeckCompleteStage family={family ?? 'maths'} grade={data.lesson.grade} lessons={deck} onDone={() => navigate('/learner/lessons', { state: { justLearned: id, deckComplete: true } })} />
       )}
       <Link to="/learner/lessons" className="inline-flex min-h-11 items-center font-semibold text-emerald-800 underline">
         ← All lessons

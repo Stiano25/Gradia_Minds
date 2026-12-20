@@ -84,7 +84,7 @@ const findFixGap = (ordered, summaries, isPlayable) => {
     const targetId = findGapTarget(node.id, { summaries, isPlayable, mistakePrereqs });
     if (targetId) {
       const target = getNode(targetId);
-      if (target) return toResponse(target, 'fix_gap');
+      if (target) return { ...toResponse(target, 'fix_gap'), stuckTitle: node.name };
       // A target id that is not a real node cannot be recommended; fall back.
     }
     return toResponse(node, level0 ? 'continue' : 'refresh');

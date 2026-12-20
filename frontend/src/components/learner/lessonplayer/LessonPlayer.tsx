@@ -3,7 +3,8 @@ import { useAutoFit } from './useAutoFit'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, Play, Star, X } from 'lucide-react'
-import { RoundDoneStage } from '@/components/learner/celebrations/Celebrations'
+import { RoundMomentStage } from '@/components/learner/celebrations/RoundMoments'
+import type { StepBackInfo } from '@/components/learner/celebrations/RoundMoments'
 import { AnswerInput } from './AnswerInput'
 import { CloseSheet, CorrectSheet, SheetNext, answerStatus } from './FeedbackSheet'
 import { QuestionPaper } from './QuestionPaper'
@@ -140,7 +141,7 @@ export function FeedbackBox({ f, cta, answer, onRetry }: { f: Feedback | null; c
           }}
         >
           <Pencil size={22} strokeWidth={2.6} aria-hidden />
-          Have another go
+          Try again
         </button>
       </div>
     )
@@ -261,16 +262,21 @@ function FitTitle({ text }: { text: string }) {
   )
 }
 
-/** The end-of-round screen: the green "score in a star" stage over the dimmed lesson (full screen on a phone). */
+/** The end-of-round screen: the approved round-done finishing moment (thread, voice note or story) on the dark stage. */
 export function SummaryView({
   score,
   total,
   steps,
+  missCounts,
   failedSteps,
   marks,
   askCheckin,
   onRate,
   onAnother,
+  lessonTitle = 'This lesson',
+  round = 1,
+  visitRound = 1,
+  asked = [],
 }: {
   score: number
   total: number
@@ -283,23 +289,72 @@ export function SummaryView({
   askCheckin: boolean
   onRate: (rating: 'too_easy' | 'just_right' | 'too_hard') => void
   onAnother: () => void
+  lessonTitle?: string
+  /** Rounds finished on this lesson, counting this one. */
+  round?: number
+  /** Rounds finished in this visit, counting this one. */
+  visitRound?: number
+  /** The prompts asked this round, in order. */
+  asked?: string[]
 }) {
   const navigate = useNavigate()
-  const firstFailed = failedSteps.map((id) => steps.findIndex((x) => x.id === id)).find((i) => i >= 0)
+  const data = roundMomentData({ score, total, steps, missCounts, failedSteps, marks, lessonTitle, round, visitRound, asked })
   return (
-    <RoundDoneStage
-      score={score}
-      total={total}
-      marks={marks}
-      practiseStepNo={firstFailed !== undefined ? firstFailed + 1 : null}
+    <RoundMomentStage
+      data={data}
       askCheckin={askCheckin}
       onRate={onRate}
-      onPrimary={onAnother}
+      onStartNext={onAnother}
       // The lesson opens at its start again when the page is reloaded after a finished round.
-      onShowAgain={() => window.location.reload()}
+      onShowMe={() => window.location.reload()}
       onBack={() => navigate(learnTabPath())}
     />
   )
+}
+
+/** What the round-done moments need, built from the round's real marks, questions and missed steps. */
+export function roundMomentData({
+  score,
+  total,
+  steps,
+  missCounts,
+  failedSteps,
+  marks,
+  lessonTitle,
+  round,
+  visitRound,
+  asked,
+}: {
+  score: number
+  total: number
+  steps: PlayerStep[]
+  missCounts: Record<string, number>
+  failedSteps: string[]
+  marks?: ('right' | 'wrong' | 'close')[]
+  lessonTitle: string
+  round: number
+  visitRound: number
+  asked: string[]
+}) {
+  const wrong = Math.max(0, total - score)
+  const m: ('right' | 'wrong' | 'close')[] = marks && marks.length === total ? marks : [...Array(Math.min(score, total)).fill('right'), ...Array(wrong).fill('wrong')]
+  const short = (t: string) => {
+    const line = pp((t.split('\n')[0] ?? '').trim())
+    return line.length > 38 ? `${line.slice(0, 36).replace(/\s+\S*$/, '')}…` : line
+  }
+  const questions = asked.length === m.length ? asked.map(short) : []
+  const rows = steps.map((st) => ({ label: st.label, right: Math.max(0, total - (missCounts[st.id] ?? 0)) }))
+  let focus = -1
+  let most = 0
+  steps.forEach((st, i) => {
+    const n = missCounts[st.id] ?? 0
+    if (n > most) {
+      most = n
+      focus = i
+    }
+  })
+  if (focus < 0) focus = failedSteps.map((id) => steps.findIndex((x) => x.id === id)).find((i) => i >= 0) ?? -1
+  return { lessonTitle, round, visitRound, score, total, marks: m, questions, steps: rows, focusStepNo: focus >= 0 ? focus + 1 : null }
 }
 
 export function LessonPlayer({ node, index, loadMs = null }: Props) {
@@ -405,21 +460,22 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         : 'Next'
   const roundNextLabel = p.round && p.round.idx + 1 >= p.roundSize ? 'See results' : 'Next'
 
-  // What the step-back says; used mid-round and on the end-of-round screen.
+  // The step-back: the earlier lesson (only when it can be opened) and the step that tripped the learner on the last miss.
+  // lastMissStep is only set when the wrong answer matched a listed mistake; otherwise there is no step to name.
   const earlierTitle = p.prereqId
     ? friendly(prereqEntry(p.prereqId)?.title ?? (p.prereqId === node.prereqNodeId ? node.prereqTitle : null), null) ?? ''
     : ''
-  const stepBackLine = !p.prereqId ? (
-    'Take a short break from this one and try again later.'
-  ) : prereqEntry(p.prereqId) ? (
-    <>
-      This one builds on <strong>{pp(earlierTitle)}</strong>. A quick look there will help.
-    </>
-  ) : (
-    <>
-      <strong>{pp(earlierTitle.replace(/^./, (c) => c.toUpperCase()))}</strong> is coming soon. Keep practising here for now.
-    </>
-  )
+  const earlierOpen = !!(p.prereqId && prereqEntry(p.prereqId))
+  const missStepIdx = p.round?.lastMissStep ? node.steps.findIndex((x) => x.id === p.round?.lastMissStep) : -1
+  const missStepNo = missStepIdx >= 0 ? missStepIdx + 1 : null
+  const missStepLabel = missStepIdx >= 0 ? pp(node.steps[missStepIdx].label) : null
+  const stepBackInfo: StepBackInfo = {
+    earlierTitle: earlierOpen ? pp(earlierTitle) : undefined,
+    onOpenEarlier: earlierOpen ? () => navigateOut(`/learner/player/${p.prereqId}`) : undefined,
+    stepNo: missStepNo,
+    stepLabel: missStepLabel,
+    onKeep: p.another,
+  }
 
   // Counter lessons work with signed numbers, so their corrections set those in the maths pill too.
   const signedMath = !!node.iDoScreens?.some((sc) => sc.counters)
@@ -761,32 +817,55 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
 
       {p.phase === 'stepDown' && (
         <section className="border-t-4 border-[#14111F] bg-[#FFF4CF] p-4">
-          <h2 className="font-heading text-2xl font-bold leading-snug">Let us go back a step</h2>
-          <p className="mt-2">{stepBackLine}</p>
+          <h2 className="font-heading text-2xl font-bold leading-snug">{earlierOpen ? 'Let us go back a step' : 'Let us keep practising this one'}</h2>
+          {earlierOpen && (
+            <p className="mt-2">
+              This one builds on <strong>{pp(earlierTitle)}</strong>. A quick look there will help.
+            </p>
+          )}
+          {missStepNo && missStepLabel && (
+            <p className="mt-2">
+              The step that tripped you up: step {missStepNo}, <MathText text={missStepLabel.replace(/[.\s]+$/, '')} />.
+            </p>
+          )}
           <Dock el={dockEl}>
-            {p.prereqId && prereqEntry(p.prereqId) && (
-              <Link to={`/learner/player/${p.prereqId}`} className={primary + ' flex items-center justify-center'}>
-                Open that lesson
-              </Link>
+            {earlierOpen ? (
+              <>
+                <Link to={`/learner/player/${p.prereqId}`} className={primary + ' flex items-center justify-center'}>
+                  Open that lesson
+                </Link>
+                <button type="button" className={secondary} onClick={p.continueAfterStepDown}>
+                  Keep practising here
+                </button>
+              </>
+            ) : (
+              <button type="button" className={primary} onClick={p.continueAfterStepDown}>
+                Keep practising here
+              </button>
             )}
-            <button type="button" className={secondary} onClick={p.continueAfterStepDown}>
-              Keep practising here
-            </button>
           </Dock>
         </section>
       )}
 
       {p.phase === 'summary' && p.round?.stepBackAtEnd && (
         <RoundStopStage
-          score={p.round.score}
-          total={p.round.total}
-          marks={p.round.marks}
-          line={stepBackLine}
-          onOpenEarlier={p.prereqId && prereqEntry(p.prereqId) ? () => navigateOut(`/learner/player/${p.prereqId}`) : undefined}
+          data={roundMomentData({
+            score: p.round.score,
+            total: p.round.total,
+            steps: node.steps,
+            missCounts: p.round.missCounts,
+            failedSteps,
+            marks: p.round.marks,
+            lessonTitle: pp(node.title),
+            round: p.roundCount,
+            visitRound: p.visitRoundCount,
+            asked: p.round.asked,
+          })}
+          stepBack={stepBackInfo}
           askCheckin={p.visitRoundCount === 1 && !p.roundCheckinAsked}
           onRate={p.submitRoundCheckin}
-          onKeepPractising={p.another}
-          onShowAgain={() => window.location.reload()}
+          onStartNext={p.another}
+          onShowMe={() => window.location.reload()}
           onBack={() => navigateOut(learnTabPath())}
         />
       )}
@@ -803,6 +882,10 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
           askCheckin={p.visitRoundCount === 1 && !p.roundCheckinAsked}
           onRate={p.submitRoundCheckin}
           onAnother={p.another}
+          lessonTitle={pp(node.title)}
+          round={p.roundCount}
+          visitRound={p.visitRoundCount}
+          asked={p.round?.asked ?? []}
         />
       )}
     </div>

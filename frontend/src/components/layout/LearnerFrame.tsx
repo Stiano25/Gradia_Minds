@@ -9,7 +9,7 @@ import { isGrade1to3, isGrade7to9, parseGradeNumber } from '@/lib/complexityBand
 import { LearnerFrameContext, prefersReducedMotion, type LearnerFrameApi } from '@/components/learner/home/FrameContext'
 import { SharedPhoneGuard } from '@/components/layout/SharedPhoneGuard'
 import { NotMeSheet } from '@/components/layout/NotMeSheet'
-import { SolidBadgeCheck, SolidHouse } from '@/components/learner/home/icons'
+import { SolidHouse } from '@/components/learner/home/icons'
 import '@/styles/learner-home.css'
 
 /**
@@ -29,7 +29,7 @@ const titleFor = (p: string) => {
   return 'Home'
 }
 
-const activeIndexFor = (p: string) => (p === '/learner' ? 0 : isLearnPath(p) ? 1 : p.startsWith('/learner/badges') ? 2 : -1)
+const activeIndexFor = (p: string) => (p === '/learner' ? 0 : isLearnPath(p) ? 1 : -1)
 
 const gradeLabel = (grade?: string | null) => {
   const g = (grade ?? '').toString().trim()
@@ -201,8 +201,7 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
 
   const nav = [
     { label: 'Home', to: '/learner', icon: <SolidHouse /> },
-    { label: 'Learn', to: nodeGrade ? '/learner/lessons' : '/learner/learn', icon: <Brain strokeWidth={2} aria-hidden /> },
-    { label: 'Badges', to: '/learner/badges', icon: <SolidBadgeCheck /> },
+    { label: 'Lessons', to: nodeGrade ? '/learner/lessons' : '/learner/learn', icon: <Brain strokeWidth={2} aria-hidden /> },
   ]
 
   return (

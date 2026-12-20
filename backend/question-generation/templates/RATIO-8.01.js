@@ -8,8 +8,8 @@ const N = 'RATIO-8.01';
 const { M, S, answerOf, checkOf, wrongs, whyTwo, whyThree, pair } = ratioKit(N);
 // A GCD with at least two proper divisors, so "not the GCD" and "stopped early" give different wrong pairs.
 const GSET = [6, 8, 10, 12, 14, 15, 16, 18, 20, 24, 30, 36];
-const BOX2 = 'Type the two numbers in order, with a comma between them.';
-const BOX3 = 'Type the three numbers in order, with a comma between them.';
+const BOX2 = 'Type the two numbers in order, with and between them.';
+const BOX3 = 'Type the three numbers in order, with and between them.';
 
 export default {
   nodeId: N,

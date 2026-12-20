@@ -7,9 +7,9 @@ import { gcd, lcmAll, listOf, take, whys, people } from '../lib/ratioq.js';
 const N = 'RATIO-8.03';
 const M = (n) => `${N}/m${n}`;
 const S = (n) => `${N}/s${n}`;
-const BOX2 = 'Type the two numbers in order, with a comma between them.';
-const BOX4 = 'Type the four numbers in order, with a comma between them.';
-const BOX6 = 'Type the six numbers in order, with a comma between them.';
+const BOX2 = 'Type the two numbers in order, with and between them.';
+const BOX4 = 'Type the four numbers in order, with and between them.';
+const BOX6 = 'Type the six numbers in order, with and between them.';
 const litres = (n) => `${n} litre${n === 1 ? '' : 's'}`;
 
 // A ratio already in its simplest form: two different numbers with no common factor.
@@ -114,8 +114,8 @@ function orderSample(rng, k, max, dir) {
     if (orderKeys(rs, dir).ok) return { rs };
   }
 }
-const BIG2 = 'Type the two numbers of the bigger ratio, with a comma between them.';
-const SMALL2 = 'Type the two numbers of the smaller ratio, with a comma between them.';
+const BIG2 = 'Type the two numbers of the bigger ratio, with and between them.';
+const SMALL2 = 'Type the two numbers of the smaller ratio, with and between them.';
 export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
@@ -179,7 +179,7 @@ export default {
           stem: `${who[0]} mixes white and blue paint in the ratio ${p.join(' : ')}. ${who[1]} mixes them in the ratio ${q.join(' : ')}.`,
           parts: [
             {
-              prompt: `Which mix has more white for its blue? Type the two numbers of that mix's white : blue ratio, with a comma between them.`,
+              prompt: `Which mix has more white for its blue? Type the two numbers of that mix's white : blue ratio, with and between them.`,
               ...pickSide(rs, 'big'),
             },
           ],
@@ -200,7 +200,7 @@ export default {
           stem: `${who[0]}'s team wins ${p[0]} of every ${p[1]} matches. ${who[1]}'s team wins ${q[0]} of every ${q[1]} matches.`,
           parts: [
             {
-              prompt: `Which team wins more often? Type the two numbers of that team's wins : matches ratio, with a comma between them.`,
+              prompt: `Which team wins more often? Type the two numbers of that team's wins : matches ratio, with and between them.`,
               ...pickSide(rs, 'big'),
             },
           ],
@@ -272,7 +272,7 @@ export default {
           stem: `${who[0]} mixes squash and water in the ratio ${p.join(' : ')}. ${who[1]} mixes squash and water in the ratio ${q.join(' : ')}.`,
           parts: [
             {
-              prompt: `Whose drink has more squash for its water? Type the two numbers of that squash : water ratio, with a comma between them.`,
+              prompt: `Whose drink has more squash for its water? Type the two numbers of that squash : water ratio, with and between them.`,
               ...pickSide(rs, 'big'),
             },
           ],
@@ -338,7 +338,7 @@ export default {
             {
               label: '(a)',
               marks: 2,
-              prompt: `Whose mix has more paint for its thinner? Type the two numbers of that paint : thinner ratio, with a comma between them.`,
+              prompt: `Whose mix has more paint for its thinner? Type the two numbers of that paint : thinner ratio, with and between them.`,
               ...pickSide(rs, 'big'),
             },
             {
@@ -367,7 +367,7 @@ export default {
             {
               label: '(a)',
               marks: 1,
-              prompt: `Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, with a comma between them.`,
+              prompt: `Which class has more boys for its girls? Type the two numbers of that boys : girls ratio, with and between them.`,
               ...pickSide(rs, 'big'),
             },
             {
@@ -401,7 +401,7 @@ export default {
             {
               label: '(b)',
               marks: 1,
-              prompt: `Which jug is the strongest? Type the two numbers of its squash : water ratio, with a comma between them.`,
+              prompt: `Which jug is the strongest? Type the two numbers of its squash : water ratio, with and between them.`,
               ...pickSide(rs, 'big'),
             },
           ],
@@ -424,7 +424,7 @@ export default {
             {
               label: '(a)',
               marks: 2,
-              prompt: `Which test stand has more oxygen for its fuel? Type the two numbers of that oxygen : fuel ratio, with a comma between them.`,
+              prompt: `Which test stand has more oxygen for its fuel? Type the two numbers of that oxygen : fuel ratio, with and between them.`,
               ...pickSide(rs, 'big'),
             },
             {

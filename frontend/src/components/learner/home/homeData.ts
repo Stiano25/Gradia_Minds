@@ -41,6 +41,8 @@ export type NextNodeTask = {
   step?: 1 | 2 | 3 | null
   estimatedMinutes?: number | null
   href?: string | null
+  /** For fix_gap: the title of the lesson the learner is stuck on (the card shows the easier lesson). */
+  stuckTitle?: string | null
 }
 
 /** The laptop layout starts here. Keep in sync with learner-home.css and PinPad.tsx. */
@@ -187,6 +189,9 @@ export function toHomeLesson(
       minutes: data.estimatedMinutes ?? null,
       at: local ? (local.step - 1) * 4 : 0,
       ...copyFor(status, title, family),
+      ...(data.reason === 'fix_gap' && data.stuckTitle
+        ? { kicker: `Helps with ${data.stuckTitle}`, ask: `Let's practise ${title} first. It helps with ${data.stuckTitle}.` }
+        : {}),
     }
   }
 
