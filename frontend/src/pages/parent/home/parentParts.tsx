@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { useAuthStore } from '@/store/useAuthStore'
 import { SubscriptionBanner } from '@/components/parent/SubscriptionBanner'
 import '@/styles/parent-home.css'
 import { isSampleMode, loadChildHome, loadFamily, type ChildHome } from './parentHomeData'
@@ -8,10 +9,15 @@ import { isSampleMode, loadChildHome, loadFamily, type ChildHome } from './paren
 /** Dark ink stage used by every parent screen in the redesign. Renders the plan banner on top. */
 export const Stage = ({ children, wide }: { children: ReactNode; wide?: boolean }) => {
   const sample = isSampleMode(useLocation().search)
+  const { logout } = useAuthStore()
+  const navigate = useNavigate()
   return (
     <div className="ph-stage">
       <SubscriptionBanner />
       <div className={wide ? 'ph-report-col' : 'ph-col'}>
+        <div className="ph-logout-row ph-noprint">
+          <button type="button" className="ph-logout" onClick={() => { logout(); navigate('/login') }}>Log out</button>
+        </div>
         {sample && <span className="ph-sample ph-noprint">Sample data (dev preview)</span>}
         {children}
       </div>

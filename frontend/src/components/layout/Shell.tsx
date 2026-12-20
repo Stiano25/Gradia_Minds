@@ -101,7 +101,7 @@ const ParentFrame = ({ children }: ShellProps) => {
       })()
 
   return (
-    <div className="gp-root">
+    <div className="gp-root gp-dark">
       <header className="gp-band print:hidden">
         <div className="gp-band-inner">
           <div className="gp-row1">

@@ -55,9 +55,9 @@
 .ph-body { font-size: 17px; line-height: 1.5; color: var(--ph-text); margin: 0; }
 .ph-note { font-size: 14px; line-height: 1.5; color: var(--ph-text-2); margin: 0; }
 .ph-hand {
-  font-family: var(--font-hand, 'Caveat', cursive);
+  font-family: var(--font-hand, 'Shantell Sans', 'Caveat', cursive);
   font-weight: 700;
-  font-size: 22px;
+  font-size: 16px;
   line-height: 1.2;
   color: var(--ph-yellow);
 }
@@ -226,3 +226,9 @@
   .rp-page:last-child { break-after: auto; page-break-after: auto; }
   .ph-noprint, .ph-dock { display: none !important; }
 }
+
+/* Small ghost Log out at the top right of every full-screen parent page */
+.ph-logout-row { display: flex; justify-content: flex-end; margin: -8px -8px -4px 0; }
+.ph-logout { min-height: 44px; padding: 0 8px; background: none; border: 0; color: var(--ph-text-2); font: inherit; font-size: 15px; cursor: pointer; }
+.ph-logout:hover { color: var(--ph-text); }
+.ph-logout:focus-visible { outline: 2px solid var(--ph-yellow); outline-offset: 2px; border-radius: 8px; }

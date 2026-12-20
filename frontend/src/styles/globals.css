@@ -9,6 +9,10 @@
 @font-face { font-family: 'Caveat'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/caveat-latin-600-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Caveat'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/caveat-latin-700-normal.woff2') format('woff2'); }
 
+@font-face { font-family: 'Shantell Sans'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/shantell-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Shantell Sans'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/shantell-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Shantell Sans'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/shantell-sans-latin-700-normal.woff2') format('woff2'); }
+
 @theme {
   --color-primary-50: #E7F9EE;
   --color-primary-100: #D2F0DF;
@@ -52,7 +56,7 @@
   --font-body: 'Lexend', system-ui, sans-serif;
   --font-heading: 'Encode Sans', 'Lexend', system-ui, sans-serif;
   --font-accent: 'Baloo 2', 'Lexend', system-ui, sans-serif;
-  --font-hand: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
+  --font-hand: 'Shantell Sans', 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
 
   /* Gradia Minds brand tokens (brand guidelines). */
   --color-gradia-green: #05BE55;
@@ -601,6 +605,10 @@
 /* ====================================================================== */
 /* Legacy brand token names (brand-ink etc.) remapped to Gradia Minds. */
 /* ====================================================================== */
+@font-face { font-family: 'Shantell Sans'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/shantell-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Shantell Sans'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/shantell-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Shantell Sans'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/shantell-sans-latin-700-normal.woff2') format('woff2'); }
+
 @theme {
   --color-brand-ink: #14111F;
   --color-brand-mint: #05BE55;

@@ -42,7 +42,7 @@
 }
 .lg-h1 { font: 600 32px/1.08 'Encode Sans', 'Lexend', sans-serif; letter-spacing: -.025em; margin: 0; }
 .lg-sub { font-size: 16px; line-height: 1.45; color: var(--lg-mut); margin: 8px 0 0; }
-.lg-hand { font: 600 22px 'Caveat', cursive; color: var(--lg-ink); text-align: center; transform: rotate(-2deg); }
+.lg-hand { font: 600 16px 'Shantell Sans', 'Caveat', cursive; color: var(--lg-ink); text-align: center; transform: rotate(-2deg); }
 .lg-sp { flex: 1; min-height: 12px; }
 
 .lg-btn {

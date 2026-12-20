@@ -48,3 +48,22 @@ Stubs and data gaps (all labelled in the UI)
 - Which lessons are in "Needs help" comes from the weekly report's gapSkills; "On its way" and "Mastered" come from the lesson list (no dates).
 - "Remind me later" and Together time not built (needs WhatsApp, parked). No WhatsApp entry on these screens.
 - Shantell Sans is not in the app; notes use Caveat (existing hand font).
+
+## Fonts, dark parent shell, log out
+
+Presentation only. Build passes. Not checked in a browser.
+- Shantell Sans: installed `@fontsource/shantell-sans` (frontend/package.json), copied latin 400/600/700 woff2 into `frontend/public/fonts/`, `@font-face` in `src/styles/globals.css`, and `--font-hand` now starts with Shantell Sans (Caveat is fallback). Caveat names switched in learner-home.css, learner-states.css, login-flow.css, parent.css, parent-home.css, celebrations.css, tile.css, player.css, auth-ui.css. Font sizes were lowered (Shantell is wider); eyeball them. Landing/marketing untouched.
+- Dark parent shell: `ParentFrame` root in `components/layout/Shell.tsx` gets `gp-dark`; overrides at the end of `src/styles/parent.css` turn the band, sheet, dock, panels, plan cards, inputs, buttons and notices dark. Settings and Plans now sit on the stage gradient. `Plans.tsx` and `SubscriptionBanner.tsx`: colour classes only (banner yellow for grace/expired/expiring, no red; Plans current-access box yellow when not active; errors stay red).
+- Log out: `Stage` in `pages/parent/home/parentParts.tsx` now shows a small ghost "Log out" at top right (same `logout()` then `/login` as Settings), covering ParentHome, ParentSubject, walk-through and report (hidden when printing). Settings and Plans keep their frame/Settings log out.
+
+## Walk-through endpoint (not built, feasible without schema change)
+Real parents still get the 2-step walk-through. A read-only GET under `backend/parent/routes` can assemble it with no schema change: check `parent_links`; read the latest wrong row from `learner_node_answers` (grades 7-9: question_prompt, typed_answer, mistake_id, failing_step_id; migration_learner_node_answers.sql:3-30) or `skill_attempts` (question_id, selected_option_index, misconception_key); fix lines from the node template mistakes (`question-generation/templates/RATIO-8.01.js:17-40`) and `ratioq.js:86-90`; practice items from the question bank by grade and sub-strand. Not built because still unverified: whether question_id matches question_bank_entries.id for grades 4-6, whether misconception_key/response_value are populated, and where the correct answer sits in the bank JSON. Needs a read of real rows first.
+
+## What to look at on localhost (Stiano)
+1. Start backend :3000 and frontend :5173 (`cd frontend && npm i` if needed). In backend/: `npm run questions:build && npm run questions:validate && npm run player:export` for the "with and" wording.
+2. Lesson: miss several questions (go back a step, names the step); "Try again" label; finish a round (1A/1B/1C rotate by round); earned card then deck-complete; mastered; bottom bar Home and Lessons.
+3. Learner home: stuck card shows "Helps with <stuck lesson>".
+4. Parent: /login/parent, /profiles (locked child, plan ended), /parent home, subject, walk-through (add ?sample=1 in dev for all 5 steps), report (Print > Save as PDF), /parent/settings, /parent/plans, Log out top right.
+5. Shared phone "Still there?", "Not me", offline strip, 404, loading.
+6. Shantell Sans sizes (cut ~25-30% from Caveat sizes): check every handwritten note and arrow.
+7. Waiting for OK: handover/pending-critical-changes-2026-12-20.md.

@@ -9,7 +9,7 @@
   --fun: 'Baloo 2', 'Lexend', system-ui, sans-serif;
   --head: 'Encode Sans', 'Lexend', system-ui, sans-serif;
   --body: 'Lexend', system-ui, sans-serif;
-  --hand: var(--font-hand, 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive);
+  --hand: var(--font-hand, 'Shantell Sans', 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive);
   color: var(--ink);
 }
 .tl-instr { text-align: center; font: 600 1.35rem/1.25 var(--body); letter-spacing: -.01em; text-wrap: balance; min-height: 2.5em; margin: 6px 0 4px; color: var(--ink); }
@@ -95,7 +95,7 @@
 @keyframes tl-draw1 { to { stroke-dashoffset: 0; } }
 @keyframes tl-draw { to { stroke-dashoffset: 0; } }
 
-.tl-anno { position: absolute; z-index: 4; font: 700 1.6rem/1.1 var(--hand); color: var(--plum); width: max-content; text-align: center; text-wrap: balance; pointer-events: none; transform: rotate(var(--r, -4deg)); animation: tl-scribble .5s ease-out both; }
+.tl-anno { position: absolute; z-index: 4; font: 700 1.20rem/1.1 var(--hand); color: var(--plum); width: max-content; text-align: center; text-wrap: balance; pointer-events: none; transform: rotate(var(--r, -4deg)); animation: tl-scribble .5s ease-out both; }
 .tl-anno.green { color: var(--greenEdge); }
 .tl-anno.red { color: var(--red); }
 .tl-annosvg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 4; }
@@ -144,11 +144,11 @@
 .tl-chip.fadeout { opacity: .25; transition: opacity .25s; }
 .tl-chip:disabled { cursor: default; }
 
-.tl-note { font: 600 1.45rem/1.15 var(--hand); color: var(--plum); transform: rotate(-2deg); text-align: center; min-height: 1.3em; }
+.tl-note { font: 600 1.09rem/1.15 var(--hand); color: var(--plum); transform: rotate(-2deg); text-align: center; min-height: 1.3em; }
 .tl-note.green { color: var(--greenEdge); }
 .tl-note.red { color: var(--red); }
 .tl-note.sun { color: var(--plum); }
-.tl-kind { display: block; font: 600 1.15rem/1.15 var(--hand); color: var(--greenEdge); margin-top: 4px; }
+.tl-kind { display: block; font: 600 0.86rem/1.15 var(--hand); color: var(--greenEdge); margin-top: 4px; }
 .tl-note.sun .tl-kind { color: var(--plum); opacity: .8; }
 /* Numbers inside handwriting are Lexend, the same size as the words round them. */
 .tl-dg { font: 600 1em/1 var(--body); letter-spacing: 0; }
@@ -160,8 +160,8 @@
 .tl-card { background: var(--card); border-radius: 18px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(46, 58, 69, .06); width: 100%; box-sizing: border-box; animation: tl-fadeUp .4s both; }
 .tl-card .tl-line { margin: 6px 0 0; }
 .tl-mistake { text-align: center; }
-.tl-mistake .wrongtxt { font: 700 2rem/1.1 var(--hand); color: var(--red); text-decoration: line-through; text-decoration-thickness: 2px; }
-.tl-mistake .why { font: 600 1.4rem/1.15 var(--hand); color: var(--plum); }
+.tl-mistake .wrongtxt { font: 700 1.50rem/1.1 var(--hand); color: var(--red); text-decoration: line-through; text-decoration-thickness: 2px; }
+.tl-mistake .why { font: 600 1.05rem/1.15 var(--hand); color: var(--plum); }
 
 /* Powers inside corrections (MathText): Lexend in a yellow pill. Whole expression in one pill; wraps only if wider than the line. */
 .tl-math { display: inline-block; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; font: 600 1em/1.45 var(--body); color: var(--ink); background: var(--yellowSoft); border: 2px solid var(--yellow); border-radius: .7em; padding: 0 .4em; text-align: center; }
@@ -177,7 +177,7 @@
 .tl-pulse { animation: tl-pulseK .7s ease-in-out 2; }
 @keyframes tl-pulseK { 50% { transform: scale(1.35); color: var(--green); } }
 
-.tl-rule { position: relative; font: 700 2.3rem/1.05 var(--hand); color: var(--greenEdge); padding: 6px 10px 22px; text-align: center; --r: -3deg; animation: tl-scribble .9s ease-out both; transform: rotate(var(--r)); }
+.tl-rule { position: relative; font: 700 1.72rem/1.05 var(--hand); color: var(--greenEdge); padding: 6px 10px 22px; text-align: center; --r: -3deg; animation: tl-scribble .9s ease-out both; transform: rotate(var(--r)); }
 /* The underline hangs 4px below the text box, which ends just under the baseline, so it never touches a glyph. */
 .tl-rule .txt { position: relative; display: inline-block; }
 .tl-rule .ul { position: absolute; left: 0; right: 0; top: calc(100% + 4px); width: 100%; height: 16px; overflow: visible; }
@@ -199,7 +199,7 @@
 .tl-counter.neg { background: var(--plum); color: #fff; box-shadow: 0 3px 0 var(--plumEdge); }
 .tl-cslot { min-height: 52px; border-radius: 16px; border: 2px dashed var(--lineEdge); background: var(--page); }
 .tl-ctotal { font: 800 1.2rem/1 var(--fun); min-height: 1.2rem; color: var(--ink); }
-.tl-cempty { align-self: center; font: 600 1.15rem/1.15 var(--hand); color: var(--muted); }
+.tl-cempty { align-self: center; font: 600 0.86rem/1.15 var(--hand); color: var(--muted); }
 .tl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .tl-csrc:focus-visible, .tl-cg:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
 
@@ -216,7 +216,7 @@
 .tl-hear:focus-visible, .tl-key:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
 .tl-instr .tl-key { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0 0 1px; margin: 0; cursor: pointer; border-bottom: 2px dotted var(--greenEdge); border-radius: 0; }
 .tl-instr .tl-key.open { background: var(--mint); }
-.tl-gloss { font: 600 1.25rem/1.2 var(--hand); color: var(--plum); margin: 0 0 6px; padding: 6px 12px; border-left: 4px solid var(--green); background: var(--mint); border-radius: 0 10px 10px 0; animation: tl-fadeUp .3s both; }
+.tl-gloss { font: 600 0.94rem/1.2 var(--hand); color: var(--plum); margin: 0 0 6px; padding: 6px 12px; border-left: 4px solid var(--green); background: var(--mint); border-radius: 0 10px 10px 0; animation: tl-fadeUp .3s both; }
 .tl-gloss b { font-weight: 800; color: var(--greenEdge); }
 .tl-reread { background: var(--yellowSoft); box-shadow: 0 0 0 6px var(--yellowSoft), 0 0 0 8px var(--yellow); border-radius: 8px; animation: tl-rereadIn .5s ease-out both; }
 @keyframes tl-rereadIn { from { background: transparent; box-shadow: 0 0 0 6px transparent, 0 0 0 8px transparent; } }

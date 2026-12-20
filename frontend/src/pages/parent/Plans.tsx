@@ -186,16 +186,16 @@ export const Plans = () => {
       <BandTitle eyebrow="Gradia payments">Choose a family plan</BandTitle>
 
       <div className="gp-page space-y-6">
-        <p className="text-[15px] text-[#4A465C]">Pay securely with M-Pesa to keep learning.</p>
+        <p className="text-[15px] text-[#B9B6C6]">Pay securely with M-Pesa to keep learning.</p>
 
         {subscription && (
           <section
             className={`flex flex-wrap items-center justify-between gap-3 rounded-[22px] p-5 ${
               access?.inGracePeriod
-                ? 'border border-[#FFC81E] bg-[#FFF8DB]'
+                ? 'border border-[#FFC81E] bg-[rgba(255,200,30,0.12)]'
                 : subscription.status === 'active'
-                  ? 'bg-[#E7F9EE] shadow-[0_16px_30px_-18px_rgba(5,190,85,0.55)]'
-                  : 'border border-[#F3B8BF] bg-[#FDE8EA]'
+                  ? 'border border-[rgba(5,190,85,0.5)] bg-[rgba(5,190,85,0.12)]'
+                  : 'border border-[#FFC81E] bg-[rgba(255,200,30,0.12)]'
             }`}
           >
             <div>
@@ -208,14 +208,14 @@ export const Plans = () => {
                     : subscription.status}
                 {subscription.plan?.name ? ` · ${subscription.plan.name}` : subscription.is_trial ? ' · Free trial' : ''}
               </p>
-              <p className="text-[14px] text-[#4A465C]">
+              <p className="text-[14px] text-[#B9B6C6]">
                 {access?.inGracePeriod && access.graceEndsAt
                   ? `Grace ends ${formatDate(access.graceEndsAt)} — renew now to keep learning unlocked`
                   : `${subscription.status === 'active' ? 'Expires' : 'Ended'} ${formatDate(subscription.ends_at)}`}
               </p>
             </div>
             {subscription.status === 'active' && !access?.inGracePeriod && (
-              <BadgeCheck className="h-7 w-7 text-[#038A43]" aria-hidden />
+              <BadgeCheck className="h-7 w-7 text-[#05BE55]" aria-hidden />
             )}
           </section>
         )}
@@ -245,7 +245,7 @@ export const Plans = () => {
             )}
             <BadgeCheck className="relative mx-auto h-14 w-14 text-[#05BE55]" aria-hidden />
             <h2 className="gp-h mt-4 text-2xl">Payment confirmed</h2>
-            <p className="mt-2 text-[15px] text-[#4A465C]">
+            <p className="mt-2 text-[15px] text-[#B9B6C6]">
               {subscription?.plan?.name || selectedPlan?.name || 'Your plan'} is ready.
             </p>
             {subscription && (
@@ -259,26 +259,26 @@ export const Plans = () => {
           </section>
         ) : paymentState === 'waiting' ? (
           <section className="gp-panel p-7 text-center sm:p-10">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[30%] bg-[#E7F9EE] text-[#038A43]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[30%] bg-[rgba(5,190,85,0.16)] text-[#05BE55]">
               <Smartphone className="h-8 w-8" aria-hidden />
             </div>
             <h2 className="gp-h mt-5 text-2xl">Check your phone</h2>
-            <p className="mt-2 text-[15px] text-[#4A465C]">
-              Enter your M-Pesa PIN on the prompt sent to <strong className="text-[#14111F]">{phone}</strong>.
+            <p className="mt-2 text-[15px] text-[#B9B6C6]">
+              Enter your M-Pesa PIN on the prompt sent to <strong className="text-[#F3F2F7]">{phone}</strong>.
             </p>
-            <div className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-[#038A43]">
+            <div className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-[#05BE55]">
               <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden /> Waiting for confirmation
             </div>
-            {pollMessage && <p role="status" className="mt-3 text-[14px] text-[#7A5C07]">{pollMessage}</p>}
+            {pollMessage && <p role="status" className="mt-3 text-[14px] text-[#FFC81E]">{pollMessage}</p>}
             <button type="button" onClick={retryPayment} className="gp-btn gp-btn-quiet mx-auto mt-6">
               Back to plan selection
             </button>
           </section>
         ) : paymentState === 'failed' ? (
           <section className="gp-panel p-7 text-center">
-            <Clock3 className="mx-auto h-12 w-12 text-[#A8232F]" aria-hidden />
+            <Clock3 className="mx-auto h-12 w-12 text-[#FF6B73]" aria-hidden />
             <h2 className="gp-h mt-4 text-xl">Payment not completed</h2>
-            <p role="alert" className="mt-2 text-[15px] text-[#A8232F]">{pollMessage}</p>
+            <p role="alert" className="mt-2 text-[15px] text-[#FF6B73]">{pollMessage}</p>
             <button type="button" onClick={retryPayment} className="gp-btn gp-btn-ink mt-5">
               Try again
             </button>
@@ -290,7 +290,7 @@ export const Plans = () => {
                 {[0, 1, 2].map((key) => <div key={key} className="gp-pulse h-64 !rounded-[26px]" />)}
               </div>
             ) : plans.length === 0 ? (
-              <p className="gp-panel p-6 text-[15px] text-[#4A465C]">No plans are available right now.</p>
+              <p className="gp-panel p-6 text-[15px] text-[#B9B6C6]">No plans are available right now.</p>
             ) : (
               <div className="gp-plans">
                 {plans.map((plan) => {
@@ -310,11 +310,11 @@ export const Plans = () => {
                         </p>
                       )}
                       <h2 className="gp-h gp-planname" style={{ '--n': Math.max(8, plan.name.length) } as CSSProperties}>{plan.name}</h2>
-                      <p className="mt-1.5 text-[14px] font-medium text-[#4A465C]">{plan.period_days} days</p>
+                      <p className="mt-1.5 text-[14px] font-medium text-[#B9B6C6]">{plan.period_days} days</p>
                       <p className="gp-price">
-                        <span className="mr-1.5 text-lg font-semibold text-[#4A465C]">KSh</span>
+                        <span className="mr-1.5 text-lg font-semibold text-[#B9B6C6]">KSh</span>
                         {plan.amount_kes.toLocaleString('en-KE')}
-                        <span className="ml-1.5 text-sm font-normal text-[#4A465C]">
+                        <span className="ml-1.5 text-sm font-normal text-[#B9B6C6]">
                           / {plan.per_child ? 'child' : 'family'}
                         </span>
                       </p>
@@ -362,7 +362,7 @@ export const Plans = () => {
               <form ref={payFormRef} onSubmit={beginPayment} className="gp-panel space-y-4 p-5 sm:p-6">
                 <div>
                   <h2 className="gp-h text-xl">Pay with M-Pesa</h2>
-                  <p className="mt-1 text-[15px] text-[#4A465C]">
+                  <p className="mt-1 text-[15px] text-[#B9B6C6]">
                     {selectedPlan.name} · KSh {
                       (selectedPlan.amount_kes * (selectedPlan.per_child ? slotCount : 1)).toLocaleString('en-KE')
                     } total
@@ -372,10 +372,10 @@ export const Plans = () => {
                   </p>
                 </div>
                 {selectedPlan.per_child && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#F2F1F6] p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[rgba(255,255,255,0.06)] p-3.5">
                     <div>
                       <p className="text-[14px] font-semibold">Children covered</p>
-                      <p className="text-[12px] text-[#4A465C]">
+                      <p className="text-[12px] text-[#B9B6C6]">
                         Increase slots if you want to add another child profile after paying.
                       </p>
                     </div>
@@ -431,7 +431,7 @@ export const Plans = () => {
                 <span className="gp-calm-ico" aria-hidden="true"><Clock3 className="h-5 w-5" strokeWidth={2.25} /></span>
                 <div className="min-w-0">
                   <h2 className="gp-h text-xl">One-day free trial</h2>
-                  <p className="mt-1 text-[14px] text-[#4A465C]">
+                  <p className="mt-1 text-[14px] text-[#B9B6C6]">
                     {access?.hasUsedTrial
                       ? 'You have already used your one-day free trial.'
                       : access?.allowed && !access.isPilot

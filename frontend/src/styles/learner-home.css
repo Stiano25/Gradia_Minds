@@ -186,7 +186,7 @@ button.lh-av { cursor: pointer; }
 /* mini lesson picture */
 .lh-vis svg { width: 100%; height: auto; display: block; overflow: visible; }
 .lh-vis text { font-family: 'Lexend', sans-serif; }
-.lh-vis .cv { font-family: 'Caveat', cursive; font-weight: 700; }
+.lh-vis .cv { font-family: 'Shantell Sans', 'Caveat', cursive; font-weight: 700; }
 .lh-vis .dr { stroke-dasharray: 1; stroke-dashoffset: 1; animation: lh-dr 6s infinite; }
 .lh-vis .ap { opacity: 0; animation: lh-ap 6s infinite; }
 .lh-vis .bob { animation: lh-bob 2.4s ease-in-out infinite; }
@@ -225,7 +225,7 @@ button.lh-av { cursor: pointer; }
 .lh-qch button.ok { background: var(--green); color: #fff; box-shadow: 0 4px 0 var(--deep); transform: scale(1.06); }
 .lh-qch button.no { border-color: #E5484D; color: #C9353A; background: #FFF1F1; box-shadow: 0 4px 0 #F3C1C2; animation: lh-shk .4s; }
 @keyframes lh-shk { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
-.lh-qn { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; font: 700 18px/1 'Caveat', cursive; color: var(--ink); }
+.lh-qn { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; font: 700 14px/1 'Shantell Sans', 'Caveat', cursive; color: var(--ink); }
 .lh-qn svg { width: 26px; height: 22px; flex: none; }
 .lh-qn.bad { color: #C9353A; }
 .lh-pam.lk { align-items: center; text-align: center; gap: 14px; }
@@ -263,7 +263,7 @@ button.lh-av { cursor: pointer; }
 .lh-launch .lb { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
 .lh-launch .lb small { font-size: 13px; font-weight: 600; opacity: .8; }
 .lh-launch .lb h2 { font: 700 30px/1.05 'Encode Sans', sans-serif; letter-spacing: -.035em; margin: 0; }
-.lh-launch .lb .cav { font: 700 22px 'Caveat', cursive; color: var(--deep); }
+.lh-launch .lb .cav { font: 700 16px 'Shantell Sans', 'Caveat', cursive; color: var(--deep); }
 
 /* ================= laptop ================= */
 @media (min-width: 900px) {

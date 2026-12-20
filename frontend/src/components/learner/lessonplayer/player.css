@@ -135,7 +135,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-uline path { fill: none; stroke: var(--yellow); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 220; animation: tl-draw .45s ease-out .8s forwards; }
 @keyframes tl-draw { to { stroke-dashoffset: 0; } }
 @keyframes tl-headIn { from { opacity: 0; transform: translateY(14px) scale(.9); } }
-.tl-yes-hand { margin: 8px auto 0; max-width: 30ch; font: 700 1.9rem/1.15 var(--hand); color: var(--yellowSoft); text-wrap: balance; animation: tl-fadeUp .45s .75s both; }
+.tl-yes-hand { margin: 8px auto 0; max-width: 30ch; font: 700 1.42rem/1.15 var(--hand); color: var(--yellowSoft); text-wrap: balance; animation: tl-fadeUp .45s .75s both; }
 .tl-yes-hand.sm { font-size: 1.2rem; margin-top: 2px; }
 .tl-unitflag { display: inline-block; margin: 10px auto 0; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); color: var(--ink); font: 700 .92rem/1.2 var(--body); animation: tl-fadeUp .45s .85s both; }
 .tl-yes-hand .tl-dg { color: #fff; }

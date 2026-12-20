@@ -37,20 +37,20 @@ export const SubscriptionBanner = () => {
       <div className="gp-page !pb-0 print:hidden">
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#FFC81E] bg-[#FFF8DB] p-4 text-[#14111F] shadow-sm sm:px-6"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#FFC81E] bg-[rgba(255,200,30,0.12)] p-4 text-[#F3F2F7] sm:px-6"
         >
           <div className="flex min-w-0 flex-1 items-start gap-3">
-            <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-[#946800]" aria-hidden />
+            <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-[#FFC81E]" aria-hidden />
             <div className="min-w-0 text-[14px] leading-relaxed">
               <p className="font-semibold">
                 1-hour grace period active · ends at {formatTime(access.graceEndsAt)}
               </p>
-              <p className="text-[#4A465C]">
+              <p className="text-[#B9B6C6]">
                 Your family plan just ended. Renew now so your children keep learning without interruption.
               </p>
             </div>
           </div>
-          <Link to="/parent/plans" className="gp-btn gp-btn-ink shrink-0">
+          <Link to="/parent/plans" className="gp-btn gp-btn-yellow shrink-0">
             Renew now
           </Link>
         </div>
@@ -63,15 +63,15 @@ export const SubscriptionBanner = () => {
       <div className="gp-page !pb-0 print:hidden">
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#F3B8BF] bg-[#FDE8EA] p-4 text-[#14111F] shadow-sm sm:px-6"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#FFC81E] bg-[rgba(255,200,30,0.12)] p-4 text-[#F3F2F7] sm:px-6"
         >
           <div className="flex min-w-0 flex-1 items-start gap-3">
-            <CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#A8232F]" aria-hidden />
+            <CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#FFC81E]" aria-hidden />
             <div className="min-w-0 text-[14px] leading-relaxed">
-              <p className="font-semibold text-[#A8232F]">
+              <p className="font-semibold text-[#FFC81E]">
                 Family plan ended{subscription?.ends_at ? ` on ${formatDate(subscription.ends_at)}` : ''}
               </p>
-              <p className="text-[#4A465C]">
+              <p className="text-[#B9B6C6]">
                 You can still check past reports here. Child learning and adding new children are paused until you resubscribe with M-Pesa.
               </p>
             </div>
@@ -89,13 +89,13 @@ export const SubscriptionBanner = () => {
       <div className="gp-page !pb-0 print:hidden">
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#BFEBD0] bg-[#E7F9EE] p-4 text-[#14111F] shadow-sm sm:px-6"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.06)] p-4 text-[#F3F2F7] sm:px-6"
         >
           <div className="flex min-w-0 flex-1 items-start gap-3">
-            <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-[#038A43]" aria-hidden />
+            <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-[#05BE55]" aria-hidden />
             <div className="min-w-0 text-[14px] leading-relaxed">
-              <p className="font-semibold text-[#026B34]">Ready to unlock learning?</p>
-              <p className="text-[#4A465C]">
+              <p className="font-semibold text-[#F3F2F7]">Ready to unlock learning?</p>
+              <p className="text-[#B9B6C6]">
                 Choose a family plan or start your 1-day free trial so your children can begin lessons.
               </p>
             </div>
@@ -115,20 +115,20 @@ export const SubscriptionBanner = () => {
         <div className="gp-page !pb-0 print:hidden">
           <div
             role="status"
-            className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#FFC81E] bg-[#FFFDF0] p-4 text-[#14111F] shadow-sm sm:px-6"
+            className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#FFC81E] bg-[rgba(255,200,30,0.12)] p-4 text-[#F3F2F7] sm:px-6"
           >
             <div className="flex min-w-0 flex-1 items-start gap-3">
-              <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-[#946800]" aria-hidden />
+              <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-[#FFC81E]" aria-hidden />
               <div className="min-w-0 text-[14px] leading-relaxed">
                 <p className="font-semibold">
                   Your plan expires on {formatDate(subscription.ends_at)}
                 </p>
-                <p className="text-[#4A465C]">
+                <p className="text-[#B9B6C6]">
                   Renew early with M-Pesa — any extra days are added on top of your current plan.
                 </p>
               </div>
             </div>
-            <Link to="/parent/plans" className="gp-btn gp-btn-outline shrink-0">
+            <Link to="/parent/plans" className="gp-btn gp-btn-yellow shrink-0">
               Renew early
             </Link>
           </div>

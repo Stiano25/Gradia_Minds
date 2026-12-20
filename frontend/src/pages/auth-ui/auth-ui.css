@@ -20,7 +20,7 @@
 .gm-auth .ax-h{font:600 clamp(26px,7.4vw,40px)/1.12 Lexend,sans-serif;letter-spacing:-.045em;display:flex;align-items:center;gap:6px}
 .gm-auth .ax-lead{font:400 16px/1.5 Lexend,sans-serif;margin-top:10px}
 .gm-auth .ax-form{display:flex;flex-direction:column;gap:16px;margin-top:clamp(12px,2.4vh,22px)}
-.gm-auth .ax-note{font:700 21px/1.1 Caveat,cursive;color:var(--deep);transform:rotate(-1.5deg);transform-origin:left}
+.gm-auth .ax-note{font:700 15px/1.2 'Shantell Sans',Caveat,cursive;color:var(--deep);transform:rotate(-1.5deg);transform-origin:left}
 .gm-auth.dark .ax-note{color:var(--acc)}
 .gm-auth .ax-hint{font:400 13.5px/1.4 Lexend,sans-serif}
 
@@ -152,7 +152,7 @@
  .gm-auth .ax-lead,.gm-auth .ax-note{text-align:left}
  .gm-auth .ax-note{transform-origin:left}
  .gm-auth .ax-side>div:last-child{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
- .gm-auth .ax-pile-note{font:700 25px/1 Caveat,cursive;color:var(--acc);text-align:center;margin-top:8px;transform:rotate(-2deg)}
+ .gm-auth .ax-pile-note{font:700 18px/1.1 'Shantell Sans',Caveat,cursive;color:var(--acc);text-align:center;margin-top:8px;transform:rotate(-2deg)}
  .gm-auth .ax-main{padding:0 48px 18px}
  .gm-auth .ax-top .ax-logo{visibility:hidden;pointer-events:none}
  .gm-auth .ax-h{font-size:clamp(34px,3.1vw,46px)}

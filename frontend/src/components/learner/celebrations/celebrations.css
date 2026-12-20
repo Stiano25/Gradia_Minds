@@ -23,7 +23,7 @@
 .cel-calm .cel-rays { animation-duration: 120s; opacity: .6; }
 .cel-in { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
 .cel-wn h2 { margin: 10px 0 0; font: 800 60px/1 'Baloo 2', system-ui, sans-serif; animation: cel-pop .55s cubic-bezier(.2, 1.6, .4, 1) .6s both; }
-.cel-cvw { text-wrap: balance; margin: 0; max-width: 30ch; font: 700 30px/1.15 Caveat, cursive; color: #FFF4CF; animation: cel-fade .45s 1s both; }
+.cel-cvw { text-wrap: balance; margin: 0; max-width: 30ch; font: 700 22px/1.2 'Shantell Sans', Caveat, cursive; color: #FFF4CF; animation: cel-fade .45s 1s both; }
 .cel-gb { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; max-width: 360px; min-height: 58px; margin-top: 20px; padding: 0 16px; border: 0; border-radius: 14px; background: #05BE55; box-shadow: 0 5px 0 #038A43; color: #fff; font: 700 22px 'Baloo 2', system-ui, sans-serif; text-decoration: none; cursor: pointer; animation: cel-fade .4s 1.3s both; }
 .cel-wn.a .cel-gb { background: #FFC81E; color: #14111F; box-shadow: 0 5px 0 #C99A06; }
 .cel-gb:focus-visible, .cel-gh:focus-visible { outline: 3px solid #14111F; outline-offset: 2px; }
