@@ -28,6 +28,7 @@ import { isHelping, setHelping, startSession } from '@/pages/learner/player/read
 import type { PlayerIndexEntry, PlayerNode, PlayerStep } from '@/pages/learner/player/types'
 import { peekResume } from '@/pages/learner/player/resumeStore'
 import { startAnswerQueue } from '@/pages/learner/player/answerQueue'
+import { useLearnedMoment } from '@/pages/learner/player/useLearnedMoment'
 import { startCheckinQueue } from '@/pages/learner/player/checkinQueue'
 import { LeaveSheet, PlayerStrip, useAnswerSaving, usePlayerStrip } from '@/components/learner/states/States'
 import { useAuthStore } from '@/store/useAuthStore'
@@ -277,6 +278,7 @@ export function SummaryView({
   round = 1,
   visitRound = 1,
   asked = [],
+  gate,
 }: {
   score: number
   total: number
@@ -296,18 +298,21 @@ export function SummaryView({
   visitRound?: number
   /** The prompts asked this round, in order. */
   asked?: string[]
+  /** Wraps the exit actions so the Learned moment can come first. */
+  gate?: (run: () => void) => () => void
 }) {
   const navigate = useNavigate()
+  const g = gate ?? ((run: () => void) => run)
   const data = roundMomentData({ score, total, steps, missCounts, failedSteps, marks, lessonTitle, round, visitRound, asked })
   return (
     <RoundMomentStage
       data={data}
       askCheckin={askCheckin}
       onRate={onRate}
-      onStartNext={onAnother}
+      onStartNext={g(onAnother)}
       // The lesson opens at its start again when the page is reloaded after a finished round.
-      onShowMe={() => window.location.reload()}
-      onBack={() => navigate(learnTabPath())}
+      onShowMe={g(() => window.location.reload())}
+      onBack={g(() => navigate(learnTabPath()))}
     />
   )
 }
@@ -359,6 +364,7 @@ export function roundMomentData({
 
 export function LessonPlayer({ node, index, loadMs = null }: Props) {
   const p = useLessonPlayer(node, index)
+  const lm = useLearnedMoment({ nodeId: node.nodeId, title: pp(node.title), steps: node.steps.map((x) => pp(x.label)), roundDone: p.phase === 'summary' })
   const topRef = useRef<HTMLDivElement>(null)
   // Reading-first pilot: lessons with lure screens show the helper note and log per screen (browser only).
   const pilot = !!node.iDoScreens?.some((sc) => sc.lure || sc.twinOf)
@@ -860,9 +866,9 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
           stepBack={stepBackInfo}
           askCheckin={p.visitRoundCount === 1 && !p.roundCheckinAsked}
           onRate={p.submitRoundCheckin}
-          onStartNext={p.another}
-          onShowMe={() => window.location.reload()}
-          onBack={() => navigateOut(learnTabPath())}
+          onStartNext={lm.gate(p.another)}
+          onShowMe={lm.gate(() => window.location.reload())}
+          onBack={lm.gate(() => navigateOut(learnTabPath()))}
         />
       )}
 
@@ -878,6 +884,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
           askCheckin={p.visitRoundCount === 1 && !p.roundCheckinAsked}
           onRate={p.submitRoundCheckin}
           onAnother={p.another}
+          gate={lm.gate}
           lessonTitle={pp(node.title)}
           round={p.roundCount}
           visitRound={p.visitRoundCount}
@@ -899,6 +906,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         onLeave={() => navigateOut(learnTabPath())}
       />
     )}
+      {lm.stage}
     </SignedMath.Provider>,
     document.body,
   )
