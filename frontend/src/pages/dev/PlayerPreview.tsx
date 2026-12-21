@@ -449,18 +449,18 @@ function PageFrame({ children }: { children: ReactNode }) {
 }
 
 const HOME_LESSON: HomeLesson = {
-  status: 'half',
+  status: 'continue',
   title: 'Rounding whole numbers',
   href: '/learner/player/POW-9.04',
-  kicker: 'Lesson 2 of 5 · Whole numbers',
-  tag: 'Where you stopped',
-  minutes: 8,
-  at: 4,
-  btnLong: 'Carry on',
-  btnShort: 'Carry on',
-  arrow: true,
-  note: 'welcome back!',
-  ask: 'Want to finish Rounding whole numbers?',
+  familyId: 'DEC',
+  state: 'ink',
+  meta: 'Grade 9 · Maths',
+  bar: { done: 1, partial: true },
+  note: 'You stopped at step 2',
+  noteTone: 'yellow',
+  button: 'Carry on',
+  restartId: null,
+  route: [],
 }
 
 /** The home lesson card on its own (no band), with the home page's own variables. */
@@ -504,7 +504,7 @@ function GreetState({ mode }: { mode: 'conv' | 'settled' }) {
         <LearnerPage home>
           <div className="lh-cards">
             <div className="lh-lesson">
-              <QuestNextCard view={{ kind: 'lesson', lesson: { ...HOME_LESSON, status: 'next', at: 0, kicker: 'Lesson 2 of 5 · Whole numbers', btnLong: 'Start lesson', btnShort: 'Start lesson', arrow: false } }} onRetry={noop} />
+              <QuestNextCard view={{ kind: 'lesson', lesson: { ...HOME_LESSON, status: 'next', state: 'sketch', bar: { done: 0, partial: false }, note: 'Your next lesson', button: 'Start lesson' } }} onRetry={noop} />
             </div>
           </div>
         </LearnerPage>
@@ -694,7 +694,7 @@ export function PlayerPreview() {
     case 'resume':
       return <HomeCard view={{ kind: 'lesson', lesson: HOME_LESSON }} />
     case 'resume-plain':
-      return <HomeCard view={{ kind: 'lesson', lesson: { ...HOME_LESSON, at: 0 } }} />
+      return <HomeCard view={{ kind: 'lesson', lesson: { ...HOME_LESSON, bar: { done: 0, partial: false } } }} />
     case 'leave':
       return (
         <Typed8 leave width={width} />
