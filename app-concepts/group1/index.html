@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gradia app redesign: group 1</title>
+<meta name="claude:search" content="Review sheet of phone mock-ups for a learning app: the learner home screen in nine states and three ways to show the lessons list. Dark phone screens side by side with captions, a grading table and open questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@600&family=Lexend:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 60% at 20% 0%,#2A2540,#14111F 60%);background-attachment:fixed;color:#E8E6EF;font:16px/1.55 Lexend,system-ui,sans-serif}
+main{max-width:1400px;margin:0 auto;padding:40px 20px 80px}
+h1,h2{font-family:'Encode Sans',Lexend;font-weight:600;letter-spacing:-.015em;color:#fff;line-height:1.1}
+h1{font-size:38px;margin:0 0 10px}h2{font-size:26px;margin:56px 0 8px}
+p{max-width:760px;color:#B9B6C6;margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:28px 22px;padding:18px 0 10px}
+h3{font:600 20px/1.2 'Encode Sans',Lexend;color:#fff;margin:36px 0 0}
+figure{margin:0;flex:none;width:300px;scroll-snap-align:start}
+figure img{width:300px;border-radius:26px;display:block;box-shadow:0 30px 60px -24px #000}
+figcaption{font-size:14px;line-height:1.4;color:#cfcdd9;margin-top:12px}
+table{border-collapse:collapse;margin-top:16px;font-size:15px;max-width:1000px;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #2E2B3A;vertical-align:top}
+th{color:#fff;font-weight:500}
+.y{color:#5BEA9A}.n{color:#FFC81E}
+ol li{margin:8px 0;color:#E8E6EF;max-width:800px}
+small{color:#8b889b}
+</style></head><body><main>
+<h1>Group 1: learner home and the lessons list</h1>
+<p>Same direction as round 5: concept 1, dark stage, Shantell Sans notes. Real lesson names, families, reason codes and copy from the code. The learner's progress (which lessons are learned) is sample data.</p>
+<p><small>For Grades 7 to 9, the old "learn path" opens the lessons list (LearnPathGate.tsx:13), so the two are one screen.</small></p>
+
+<h2>Home: the round 2 screen you approved, in each real state</h2>
+<p>Only change: the note is now Shantell Sans and says the real reason the lesson was picked (continue, fix_gap, refresh, next_new, none in nodeRecommenderService.js).</p>
+<div class="row" id="home"></div>
+
+<h2>Lessons list: three ways to show it</h2>
+<p>Three options below, A, B and C, each with two screens. Each one shows the list and the real "A lesson that may help first" sheet. Grade 8 has 25 lessons in 5 families today.</p>
+<h3>Option A · Shelves: lessons and cards in one tab</h3><div class="row" id="la"></div><h3>Option B · Route: one family at a time</h3><div class="row" id="lb"></div><h3>Option C · Decks: each family is a deck that opens in the sheet (my pick)</h3><div class="row" id="lc"></div>
+
+<h2>Grading</h2>
+<table><thead><tr><th></th><th>A · Shelves</th><th>B · Route</th><th>C · Decks</th></tr></thead><tbody id="grade"></tbody></table>
+<p style="margin-top:14px"><b style="color:#fff">My pick: C.</b> The first screen has the fewest words, the card stays the one object, and the start button sits in the same bottom spot as in a lesson.</p>
+
+<h2>Questions for you</h2>
+<ol>
+<li>Which lessons list: A, B or C?</li>
+<li>Bottom bar: Home, Lessons, Cards (B and C), or Home plus one "Lessons and cards" tab (A)? Today's "Not me" moves behind Amani's picture at the top.</li>
+<li>Fix a gap (Home 5): to say which lesson it helps, the app needs one small new field from the backend. Should we add it?</li>
+</ol>
+</main>
+<script>
+{
+const home=[['h1','First lesson'],['h2','Carry on: the lesson was started'],['h3','Next lesson in the family'],['h4','New topic'],['h5','Fix a gap: a Grade 7 lesson that Compare ratios needs'],['h6','Go again: a learned lesson due for a check'],['h7','Every lesson done'],['h8','Loading: only the card outline moves'],['h9','Did not load']];
+const list=[['a1','A1 · Lessons and cards in one tab. Each family is a shelf you swipe; a card colours in when learned, the bars show its level, yellow ring = up next'],['a2','A2 · Tap a lesson that needs another first: the help-first sheet'],['b1','B1 · One family at a time. Pick it by its drawing; the lessons run down like the route on home'],['b2','B2 · Same help-first sheet'],['c1','C1 · Each family is a deck of its cards. The top card shows how far you are'],['c2','C2 · Tap a deck: its lessons open in the sheet, the next one ready to start']];
+const fig=a=>a.map(([i,c])=>`<figure><img src="i/${i}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+document.getElementById('home').innerHTML=fig(home);
+for(const k of ['a','b','c'])document.getElementById('l'+k).innerHTML=fig(list.filter(x=>x[0][0]===k));
+const g=[['One stage, fixed button (Keiki)','<span class=y>Yes</span>, button in the sheet','<span class=n>No</span>, Start moves with the list','<span class=y>Yes</span>, button in the sheet'],
+['Arrow only on forward actions (Run dude)','<span class=y>Yes</span>','<span class=y>Yes</span>','<span class=y>Yes</span>'],
+['Main action under the thumb (Emil)','<span class=y>Yes</span>','<span class=n>Middle of the screen</span>','<span class=y>Yes</span>'],
+['No box in a box, no checklists (taste-skill, rules 38, 43)','<span class=y>Yes</span>','<span class=y>Yes</span>','<span class=y>Yes</span>'],
+['Lean type on the first screen (rule 12)','<span class=n>Long titles in 3 lines at 13px</span>','<span class=y>Titles read easily</span>','<span class=y>Fewest words</span>'],
+['New way to present (rule 45)','<span class=y>Merges two tabs</span>','<span class=y>The route from home, standing up</span>','<span class=y>Decks plus sheet</span>'],
+['Weak spot','Drawings small, cards cramped','Family drawings small at the top','One more tap to see a lesson']];
+document.getElementById('grade').innerHTML=g.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('');
+}
+</script></body></html>
