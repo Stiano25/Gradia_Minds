@@ -85,11 +85,16 @@ export function buildNodeParentReport(
   // This week: any saved answer counts as a practice day; only node and review
   // answers mark a node as "worked on" (probes never do).
   const practiceDays = new Set();
+  // A round is one sitting of 5 questions: count each (lesson, round number, day) once.
+  const roundKeys = new Set();
   const workedOn = new Map(); // nodeId -> latest effective time (ms) this week
   for (const row of rows || []) {
     const t = effectiveAnswerTime(row);
     if (t < weekStartMs || t > nowMs) continue;
     practiceDays.add(nairobiDateKey(new Date(t)));
+    if (row.slot === 'node' && row.round_number != null) {
+      roundKeys.add(`${row.node_id}|${row.round_number}|${nairobiDateKey(new Date(t))}`);
+    }
     if (row.slot === 'node' || row.slot === 'review') {
       const prev = workedOn.get(row.node_id);
       if (prev === undefined || t > prev) workedOn.set(row.node_id, t);
@@ -229,6 +234,7 @@ export function buildNodeParentReport(
   return {
     hasData,
     practiceDays: practiceDays.size,
+    roundsThisWeek: roundKeys.size,
     families,
     lessons,
     focus

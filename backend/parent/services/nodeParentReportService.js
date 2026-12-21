@@ -27,6 +27,6 @@ export const getNodeParentReport = async (
     console.error(
       `getNodeParentReport: no data for child ${childId}: ${error && error.message ? error.message : error}`
     );
-    return { hasData: false, practiceDays: 0, families: [], lessons: [], focus: null };
+    return { hasData: false, practiceDays: 0, roundsThisWeek: 0, families: [], lessons: [], focus: null };
   }
 };

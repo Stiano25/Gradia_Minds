@@ -178,7 +178,47 @@ export const loadWalkthrough = async (childName: string, lessonTitle: string, sa
 
 /* ---------- The home message (parent-home-lines-v1.md) ---------- */
 
-export type MomentKind = 'away' | 'stuck' | 'quiet' | 'good' | 'none'
+export type MomentKind = 'away' | 'slow' | 'pace' | 'stuck' | 'quiet' | 'good' | 'none'
+
+export interface Pace {
+  rounds: number
+  target: number
+  /** Monday = 1 to Sunday = 7 in Nairobi, to place the "by today" stretch. */
+  dayOfWeek: number
+}
+
+/** The pace track needs this week's rounds, which only reports for Grade 7 to 9 carry. */
+export const paceOf = (report: ParentWeeklyReport | null): Pace | null => {
+  if (!report || report.roundsThisWeek == null || !report.targetRounds) return null
+  const day = new Date().toLocaleDateString('en-US', { weekday: 'short', timeZone: 'Africa/Nairobi' })
+  const dayOfWeek = Math.max(1, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(day) + 1)
+  return { rounds: report.roundsThisWeek, target: report.targetRounds, dayOfWeek }
+}
+
+const gradeLabel = (grade?: string | null) => {
+  const g = (grade || '').trim()
+  if (!g) return null
+  return /^\d+$/.test(g) ? `Grade ${g}` : g
+}
+
+export type PipKind = 'mastered' | 'learned' | 'help'
+
+/** One pip per started lesson, in the order of the approved design: mastered, learned and settling in, needs help. */
+export const pipsOf = (subject: SubjectSummary): PipKind[] => {
+  const help = Math.min(subject.gaps.length, subject.started)
+  const mastered = Math.min(subject.mastered, subject.started - help)
+  const learned = Math.max(0, subject.started - help - mastered)
+  return [...Array(mastered).fill('mastered'), ...Array(learned).fill('learned'), ...Array(help).fill('help')] as PipKind[]
+}
+
+/** The line under a subject name: what the strip means for the child. */
+export const subjectLine = (subject: SubjectSummary): { lead: string; mark?: string; rest?: string } => {
+  if (!subject.started) return { lead: 'Not started yet' }
+  if (subject.gaps.length) {
+    return { lead: 'Stuck on ', mark: subject.gaps[0], rest: subject.gaps.length > 1 ? `, and ${subject.gaps.length - 1} more` : '' }
+  }
+  return { lead: 'On track' }
+}
 
 export interface Moment {
   kind: MomentKind
@@ -187,6 +227,9 @@ export interface Moment {
   /** The lesson named by the moment, when there is one. */
   lesson?: string
   subjectKey?: string
+  /** Bold part of the small line, e.g. "8 rounds". */
+  bold?: string
+  pace?: Pace
 }
 
 const weekNumber = (iso?: string) => {
@@ -213,8 +256,31 @@ export const pickMoment = (name: string, home: ChildHome): Moment => {
     // STUB: the report has no "days since last practice", so "away" means no practice this week.
     return {
       kind: 'away',
-      heading: pick([`${name}'s lessons are waiting.`, `Time to pick up where ${name} left off.`]),
+      heading: `${name}'s lessons are waiting.`,
       sub: 'Learned lessons need a check now and then to stay learned. One short lesson starts them.',
+      lesson: stuckLesson,
+      subjectKey: stuckSubject?.key,
+    }
+  }
+  const pace = paceOf(report)
+  if (pace) {
+    const grade = gradeLabel(home.child.grade)
+    if (pace.rounds < pace.target) {
+      return {
+        kind: 'slow',
+        heading: `${name} is moving slower than ${grade || 'the year'} needs.`,
+        sub: `keeps ${grade ? `${grade} Maths` : 'the year'} on time.`,
+        bold: `${pace.target} rounds`,
+        pace,
+        lesson: stuckLesson,
+        subjectKey: stuckSubject?.key,
+      }
+    }
+    return {
+      kind: 'pace',
+      heading: `${name} is on pace${grade ? ` for ${grade}` : ''}.`,
+      sub: `${pace.rounds} rounds this week. ${pace.target} keeps the year on time.`,
+      pace,
       lesson: stuckLesson,
       subjectKey: stuckSubject?.key,
     }

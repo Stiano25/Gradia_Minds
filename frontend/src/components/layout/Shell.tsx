@@ -106,7 +106,7 @@ const ParentFrame = ({ children }: ShellProps) => {
         <div className="gp-band-inner">
           <div className="gp-row1">
             <Link to="/parent" className="flex shrink-0 items-center rounded-lg" aria-label="Gradia Minds home">
-              <Logo variant="mark" tone="white" alt="" className="h-8 w-auto lg:h-9" />
+              <Logo variant="mark" tone="dark" alt="" className="h-8 w-auto lg:h-9" />
             </Link>
             <div className="gp-who">
               <div className="min-w-0">

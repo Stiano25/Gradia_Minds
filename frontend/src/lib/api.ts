@@ -198,6 +198,9 @@ export interface ParentWeeklyReport {
   weekEnd: string
   practiceDays: number
   targetDays: number
+  /** Maths rounds finished this week and the weekly target (about 8). Absent on older reports. */
+  roundsThisWeek?: number
+  targetRounds?: number
   families: {
     familyId: string
     familyName: string

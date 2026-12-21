@@ -1,7 +1,7 @@
 import { getDbClient } from '../../config/supabase.js';
 import { User } from '../../models/User.js';
 import * as skillMap from '../../engine/skillMap/index.js';
-import { PARENT_WEEKLY_TARGET_DAYS } from '../../config/parentWeeklyReport.js';
+import { PARENT_WEEKLY_TARGET_DAYS, PARENT_WEEKLY_TARGET_ROUNDS } from '../../config/parentWeeklyReport.js';
 import {
   shapeActionForParent,
   swahiliFamilyLabel
@@ -257,6 +257,8 @@ export const getChildWeeklyReport = async (parentId, childId) => {
       weekEnd: week.weekEndDate,
       practiceDays: nodeReport.practiceDays,
       targetDays: PARENT_WEEKLY_TARGET_DAYS,
+      roundsThisWeek: nodeReport.roundsThisWeek ?? 0,
+      targetRounds: PARENT_WEEKLY_TARGET_ROUNDS,
       families: nodeReport.families,
       action
     };

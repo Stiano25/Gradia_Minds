@@ -5,36 +5,9 @@ import { Avatar } from '@/components/avatars'
 import { useAuthStore } from '@/store/useAuthStore'
 import {
   getSelectedChildId, isSampleMode, loadChildHome, loadFamily, pickMoment, setSelectedChildId, withSample,
-  type ChildHome, type Family, type SubjectSummary,
+  type ChildHome, type Family,
 } from './home/parentHomeData'
-import { Dock, LoadError, Skeleton, Stage } from './home/parentParts'
-
-const SubjectBar = ({ subject }: { subject: SubjectSummary }) => {
-  if (!subject.total) return null
-  const way = Math.max(0, subject.started - subject.mastered - subject.gaps.length)
-  const pct = (count: number) => `${Math.min(100, (count / subject.total) * 100)}%`
-  return (
-    <div className="ph-bar" role="img" aria-label={`${subject.started} of ${subject.total} lessons started, ${subject.mastered} mastered`}>
-      <i className="is-done" style={{ width: pct(subject.mastered) }} />
-      <i className="is-help" style={{ width: pct(Math.min(subject.gaps.length, subject.started)) }} />
-      <i className="is-way" style={{ width: pct(way) }} />
-    </div>
-  )
-}
-
-const SubjectRow = ({ subject, to }: { subject: SubjectSummary; to: string }) => (
-  <Link to={to} className="ph-subj">
-    <span className="ph-subj-top">
-      <span className="ph-subj-name">{subject.name}</span>
-      <ChevronRight className="ph-chev" aria-hidden="true" />
-    </span>
-    <p className="ph-subj-line ph-num">
-      {subject.started === 0 ? 'Not started yet' : `${subject.started} started · ${subject.mastered} mastered`}
-    </p>
-    {subject.gaps.length > 0 && <p className="ph-subj-help">Needs help: {subject.gaps.join(', ')}</p>}
-    <SubjectBar subject={subject} />
-  </Link>
-)
+import { Dock, LoadError, PaceTrack, Skeleton, Stage, SubjectRow } from './home/parentParts'
 
 export const ParentHome = () => {
   const sample = isSampleMode(useLocation().search)
@@ -44,7 +17,6 @@ export const ParentHome = () => {
   const [childId, setChildId] = useState<string | null>(null)
   const [home, setHome] = useState<ChildHome | null>(null)
   const [homeLoading, setHomeLoading] = useState(false)
-  const [showAll, setShowAll] = useState(false)
   const [tick, setTick] = useState(0)
   const retry = useCallback(() => setTick((value) => value + 1), [])
 
@@ -73,7 +45,6 @@ export const ParentHome = () => {
     if (!child) return
     let active = true
     setHomeLoading(true)
-    setShowAll(false)
     loadChildHome(child, sample, tick > 0)
       .then((result) => { if (active) setHome(result) })
       .finally(() => { if (active) setHomeLoading(false) })
@@ -126,15 +97,15 @@ export const ParentHome = () => {
   }
 
   const subjects = current?.subjects || []
-  const shown = showAll ? subjects : subjects.slice(0, 3)
+  const shown = subjects.slice(0, 3)
   const childPath = (subjectKey: string) => withSample(`/parent/child/${childId}/subject/${subjectKey}`, sample)
   const name = child?.name || ''
 
   let dock = null
   if (moment?.lesson && moment.subjectKey) {
-    dock = <Dock label={`Walk through ${moment.lesson}`} to={withSample(`/parent/child/${childId}/subject/${moment.subjectKey}/stuck?lesson=0`, sample)} />
+    dock = <Dock label={`Sit with ${name} on ${moment.lesson}`} sub="See how to help" to={withSample(`/parent/child/${childId}/subject/${moment.subjectKey}/stuck?lesson=0`, sample)} />
   } else if (subjects[0]) {
-    dock = <Dock label={`See ${name}'s ${subjects[0].name}`} to={childPath(subjects[0].key)} />
+    dock = <Dock label={`Sit with ${name} for one lesson`} sub="See how to help" to={childPath(subjects[0].key)} />
   }
 
   return (
@@ -146,19 +117,22 @@ export const ParentHome = () => {
         <LoadError message={`We couldn't load ${name}'s report.`} onRetry={retry} />
       ) : moment ? (
         <div className="ph-fade" key={childId}>
-          <h1 className="ph-h" style={{ marginTop: 32 }}>{moment.heading}</h1>
-          <p className="ph-sub">{moment.sub}</p>
+          <h1 className="ph-h ph-h-home">{moment.heading}</h1>
+          <p className="ph-sub">
+            {moment.kind === 'slow' ? <>About <b>{moment.bold}</b> a week {moment.sub}</> : moment.sub}
+          </p>
+          {moment.pace && <PaceTrack pace={moment.pace} avatar={child?.avatar} name={name} to={withSample(`/parent/child/${childId}/pace`, sample)} />}
 
           {subjects.length > 0 && (
             <div className="ph-tray">
               {shown.map((subject) => <SubjectRow key={subject.key} subject={subject} to={childPath(subject.key)} />)}
-              {subjects.length > 3 && !showAll && (
-                <button type="button" className="ph-subj" onClick={() => setShowAll(true)}>
+              {subjects.length > 3 && (
+                <Link to={withSample(`/parent/child/${childId}/subjects`, sample)} className="ph-subj ph-subj-all">
                   <span className="ph-subj-top">
                     <span className="ph-subj-name">All {subjects.length} subjects</span>
                     <ChevronRight className="ph-chev" aria-hidden="true" />
                   </span>
-                </button>
+                </Link>
               )}
             </div>
           )}
@@ -167,11 +141,6 @@ export const ParentHome = () => {
               We couldn't load the lesson list, so subjects are missing.
             </p>
           )}
-          <p style={{ textAlign: 'center', margin: '20px 0 0' }}>
-            <Link to="/profiles" className="ph-note" style={{ textDecoration: 'underline', textUnderlineOffset: 3, display: 'inline-block', padding: '12px 8px' }}>
-              Who&rsquo;s learning?
-            </Link>
-          </p>
         </div>
       ) : null}
       {dock}

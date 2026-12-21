@@ -1,23 +1,18 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { useAuthStore } from '@/store/useAuthStore'
+import { Link, useLocation } from 'react-router-dom'
+import { ArrowLeft, ArrowRight, ChevronRight, Flag } from 'lucide-react'
+import { Avatar } from '@/components/avatars'
 import { SubscriptionBanner } from '@/components/parent/SubscriptionBanner'
 import '@/styles/parent-home.css'
-import { isSampleMode, loadChildHome, loadFamily, type ChildHome } from './parentHomeData'
+import { isSampleMode, loadChildHome, loadFamily, pipsOf, subjectLine, type ChildHome, type Pace, type SubjectSummary } from './parentHomeData'
 
 /** Dark ink stage used by every parent screen in the redesign. Renders the plan banner on top. */
 export const Stage = ({ children, wide }: { children: ReactNode; wide?: boolean }) => {
   const sample = isSampleMode(useLocation().search)
-  const { logout } = useAuthStore()
-  const navigate = useNavigate()
   return (
     <div className="ph-stage">
       <SubscriptionBanner />
       <div className={wide ? 'ph-report-col' : 'ph-col'}>
-        <div className="ph-logout-row ph-noprint">
-          <button type="button" className="ph-logout" onClick={() => { logout(); navigate('/login') }}>Log out</button>
-        </div>
         {sample && <span className="ph-sample ph-noprint">Sample data (dev preview)</span>}
         {children}
       </div>
@@ -27,7 +22,7 @@ export const Stage = ({ children, wide }: { children: ReactNode; wide?: boolean 
 
 /** The one main button, fixed at the bottom. `to` makes it a link. */
 export const Dock = ({
-  label, to, onClick, disabled, arrow = true, ghost,
+  label, to, onClick, disabled, arrow = true, ghost, sub,
 }: {
   label: string
   to?: string
@@ -35,10 +30,12 @@ export const Dock = ({
   disabled?: boolean
   arrow?: boolean
   ghost?: ReactNode
+  /** Small second line inside the button. */
+  sub?: string
 }) => {
   const inner = (
     <>
-      <span className="ph-main-text">{label}</span>
+      <span className="ph-main-text">{label}{sub && <small className="ph-main-sub">{sub}</small>}</span>
       {arrow && !disabled && <span className="ph-chip" aria-hidden="true"><ArrowRight size={18} strokeWidth={2.5} /></span>}
     </>
   )
@@ -109,4 +106,68 @@ export const useChildHome = (childId: string | undefined): [ChildState, () => vo
   }, [childId, sample, tick])
 
   return [state, retry]
+}
+
+/** One small pip per started lesson: bright green mastered, dark green learned and settling in, yellow needs help. */
+export const Pips = ({ subject }: { subject: SubjectSummary }) => {
+  const pips = pipsOf(subject)
+  if (!pips.length) return null
+  const cap = 30
+  // Too many to fit: shorten the dark middle run, keep every mastered and every needs-help pip.
+  let shown = pips
+  if (pips.length > cap) {
+    const keep = pips.filter((p) => p !== 'learned')
+    shown = [...pips.filter((p) => p === 'mastered'), ...Array(Math.max(0, cap - keep.length)).fill('learned'), ...pips.filter((p) => p === 'help')]
+  }
+  return (
+    <span className="ph-pips" role="img" aria-label={`${subject.started} lessons started, ${subject.mastered} mastered`}>
+      {shown.map((kind, index) => <i key={index} className={`ph-pip is-${kind}`} />)}
+    </span>
+  )
+}
+
+/** A subject line: name, what it means for the child, the strip. Used on the home tray and the all-subjects screen. */
+export const SubjectRow = ({ subject, to }: { subject: SubjectSummary; to: string }) => {
+  const line = subjectLine(subject)
+  return (
+    <Link to={to} className="ph-subj">
+      <span className="ph-subj-top">
+        <span className="ph-subj-name">{subject.name}</span>
+        <ChevronRight className="ph-chev" aria-hidden="true" />
+      </span>
+      <p className="ph-subj-line">
+        {line.lead}
+        {line.mark && <span className="ph-yellow">{line.mark}</span>}
+        {line.rest}
+      </p>
+      <Pips subject={subject} />
+    </Link>
+  )
+}
+
+/** The pace track: the child stands where this week's rounds reached; the hatched stretch is where they should be by today. */
+export const PaceTrack = ({ pace, avatar, name, to }: { pace: Pace; avatar?: string | null; name: string; to?: string }) => {
+  const reached = Math.min(1, pace.rounds / pace.target)
+  const dayFrom = (pace.dayOfWeek - 1) / 7
+  const dayTo = pace.dayOfWeek / 7
+  const who = Math.min(0.94, Math.max(0.06, reached))
+  const inner = (
+    <>
+      <div className="ph-pace-track">
+        <i className="ph-pace-fill" style={{ width: `${reached * 100}%` }} />
+        <i className="ph-pace-zone" style={{ left: `${dayFrom * 100}%`, width: `${(dayTo - dayFrom) * 100}%` }} />
+        <span className="ph-pace-who" style={{ left: `${who * 100}%` }}><Avatar id={avatar || undefined} name={name} size={30} /></span>
+        <Flag className="ph-pace-flag" size={18} aria-hidden="true" />
+      </div>
+      <div className="ph-pace-labels">
+        <span>{pace.rounds} this week</span>
+        <span className="ph-pace-by" style={{ left: `${Math.min(0.7, Math.max(0.38, (dayFrom + dayTo) / 2)) * 100}%` }}>by today</span>
+        <span>{pace.target} a week</span>
+      </div>
+    </>
+  )
+  const label = `${name} finished ${pace.rounds} of ${pace.target} rounds this week`
+  return to
+    ? <Link to={to} className="ph-pace" aria-label={`${label}. What this pace means`}>{inner}</Link>
+    : <div className="ph-pace" role="img" aria-label={label}>{inner}</div>
 }

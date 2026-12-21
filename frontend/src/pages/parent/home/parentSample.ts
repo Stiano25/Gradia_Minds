@@ -20,6 +20,11 @@ export interface WalkthroughData {
   check: { prompt: string; options: { label: string; correct: boolean }[] }
   fixLines: string[]
   ask: string
+  topic?: string
+  fixTitle?: string
+  rightWhy?: string
+  listenFor?: string
+  askLine?: string
   nextLessonTitle?: string
   practice: { q: string; a: string }[]
 }
@@ -32,7 +37,7 @@ export const SAMPLE_WALKTHROUGH: WalkthroughData = {
   wrongLines: ['2/3 + 1/2 = 7/6', '7/6 × 3/4 = 7/8'],
   wrongMark: 0,
   wrongNote: 'added first',
-  rule: '× comes before +.',
+  rule: '× and ÷ come before + and −',
   check: {
     prompt: 'Which part comes first?',
     options: [
@@ -41,6 +46,11 @@ export const SAMPLE_WALKTHROUGH: WalkthroughData = {
     ],
   },
   fixLines: ['1/2 × 3/4 = 3/8', '2/3 + 3/8 = 1 1/24'],
+  topic: 'Fractions',
+  fixTitle: 'Do the × part first, then the +',
+  rightWhy: 'Yes. The × part goes first, even though + comes first in the line.',
+  listenFor: 'the × part, 1/2 × 3/4',
+  askLine: 'Which part do you do first?',
   ask: 'Give {name} this question and ask: which part do you do first?',
   nextLessonTitle: 'Subtracting integers',
   practice: [
@@ -51,17 +61,19 @@ export const SAMPLE_WALKTHROUGH: WalkthroughData = {
 }
 
 export const SAMPLE_CHILDREN: (ParentChild & { avatar?: string | null })[] = [
-  { id: 'sample-amani', name: 'Amani', email: '', grade: '8', avatar: null },
-  { id: 'sample-zuri', name: 'Zuri', email: '', grade: '7', avatar: null },
-  { id: 'sample-baraka', name: 'Baraka', email: '', grade: '9', avatar: null },
+  { id: 'sample-amani', name: 'Amani', email: '', grade: '7', avatar: 'scientist' },
+  { id: 'sample-zuri', name: 'Zuri', email: '', grade: '7', avatar: 'ranger' },
+  { id: 'sample-baraka', name: 'Baraka', email: '', grade: '9', avatar: 'astronaut' },
 ]
 
-const report = (id: string, name: string, practiceDays: number, families: ParentWeeklyReport['families']): ParentWeeklyReport => ({
+const report = (id: string, name: string, practiceDays: number, families: ParentWeeklyReport['families'], roundsThisWeek?: number): ParentWeeklyReport => ({
   child: { id, name, grade: null },
   weekStart: '2026-12-14',
   weekEnd: '2026-12-20',
   practiceDays,
   targetDays: 4,
+  roundsThisWeek,
+  targetRounds: roundsThisWeek == null ? undefined : 8,
   families,
   action: null,
 })
@@ -84,8 +96,8 @@ export const SAMPLE_REPORTS: Record<string, ParentWeeklyReport> = {
   'sample-amani': report('sample-amani', 'Amani', 3, [
     fam('FRAC', 'Fractions', 'likely_gap', ['Combined operations on fractions with brackets']),
     fam('RATIO', 'Ratio', 'on_track'),
-  ]),
-  'sample-zuri': report('sample-zuri', 'Zuri', 1, [fam('INT', 'Integers', 'not_enough_data')]),
+  ], 3),
+  'sample-zuri': report('sample-zuri', 'Zuri', 1, [fam('INT', 'Integers', 'not_enough_data')], 1),
   'sample-baraka': report('sample-baraka', 'Baraka', 0, []),
 }
 
@@ -96,26 +108,30 @@ const withTopics = (map: Record<string, Sub[]>): Record<string, SubjectSummary[]
 export const SAMPLE_SUBJECTS: Record<string, SubjectSummary[]> = withTopics({
   'sample-amani': [
     {
-      key: 'maths', name: 'Maths', total: 94, started: 31, mastered: 9,
-      gaps: ['Combined operations on fractions with brackets'],
+      key: 'maths', name: 'Maths', total: 94, started: 26, mastered: 11,
+      gaps: ['Order of steps', 'Subtracting integers'],
       lessons: [
-        { title: 'Combined operations on fractions with brackets', state: 'help' },
+        { title: 'Order of steps', state: 'help' },
+        { title: 'Subtracting integers', state: 'help' },
         { title: 'Ratio and proportion', state: 'way' },
         { title: 'Equivalent fractions', state: 'way' },
         { title: 'Adding integers', state: 'mastered' },
         { title: 'Place value to millions', state: 'mastered' },
       ],
       topics: [
-        { name: 'Fractions', status: 'likely_gap', gaps: ['Combined operations on fractions with brackets'] },
+        { name: 'Fractions', status: 'likely_gap', gaps: ['Order of steps'] },
         { name: 'Ratio', status: 'on_track', gaps: [] },
       ],
     },
     {
-      key: 'science', name: 'Science', total: 40, started: 12, mastered: 3, gaps: [],
-      lessons: [{ title: 'States of matter', state: 'mastered' }, { title: 'The water cycle', state: 'way' }],
+      key: 'english', name: 'English', total: 30, started: 14, mastered: 5, gaps: ['Past tense of irregular verbs'],
+      lessons: [{ title: 'Past tense of irregular verbs', state: 'help' }, { title: 'Writing a letter', state: 'way' }],
     },
-    { key: 'english', name: 'English', total: 30, started: 5, mastered: 0, gaps: [], lessons: [{ title: 'Writing a letter', state: 'way' }] },
-    { key: 'kiswahili', name: 'Kiswahili', total: 28, started: 0, mastered: 0, gaps: [], lessons: [] },
+    {
+      key: 'science', name: 'Integrated Science', total: 40, started: 12, mastered: 5, gaps: [],
+      lessons: [{ title: 'The water cycle', state: 'way' }],
+    },
+    { key: 'kiswahili', name: 'Kiswahili', total: 28, started: 9, mastered: 4, gaps: [], lessons: [{ title: 'Msamiati', state: 'way' }] },
   ],
   'sample-zuri': [
     { key: 'maths', name: 'Maths', total: 134, started: 4, mastered: 0, gaps: [], lessons: [{ title: 'Whole numbers', state: 'way' }] },

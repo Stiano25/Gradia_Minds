@@ -649,3 +649,9 @@
 .pl-strip.is-ink { color: #F3F2F7; background: #14111F; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 .pl-strip:focus-visible { outline: 3px solid #F3F2F7; outline-offset: -3px; }
 .pl-strip b { white-space: nowrap; text-decoration: underline; }
+
+/* The phone menu is fixed at the bottom (69px + safe area). The pay bar must sit above it, never under it. */
+@media (max-width: 1023px) {
+  .gp-dark .pl-bar { bottom: calc(69px + env(safe-area-inset-bottom)); padding-bottom: 12px; z-index: 45; }
+  .gp-dark .pl-bar-fill, .gp-dark form#pay-form { padding-bottom: 150px; }
+}

@@ -102,6 +102,12 @@ const ParentHome = lazy(() =>
 const ParentSubject = lazy(() =>
   import('@/pages/parent/ParentSubject').then((m) => ({ default: m.ParentSubject }))
 )
+const ParentSubjects = lazy(() =>
+  import('@/pages/parent/ParentSubjects').then((m) => ({ default: m.ParentSubjects }))
+)
+const ParentPace = lazy(() =>
+  import('@/pages/parent/ParentPace').then((m) => ({ default: m.ParentPace }))
+)
 const ParentStuckWalkthrough = lazy(() =>
   import('@/pages/parent/ParentStuckWalkthrough').then((m) => ({ default: m.ParentStuckWalkthrough }))
 )
@@ -463,6 +469,22 @@ function App() {
           element={
             <ProtectedRoute requiredRole="parent">
               <ParentHome />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parent/child/:childId/pace"
+          element={
+            <ProtectedRoute requiredRole="parent">
+              <ParentPace />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parent/child/:childId/subjects"
+          element={
+            <ProtectedRoute requiredRole="parent">
+              <ParentSubjects />
             </ProtectedRoute>
           }
         />
