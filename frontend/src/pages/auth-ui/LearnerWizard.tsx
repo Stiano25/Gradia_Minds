@@ -192,7 +192,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   )
 
   const frame = (p: { title: string; lead?: React.ReactNode; children: React.ReactNode }) => (
-    <AuthFrame {...p} forceDark icon={null} side={side} back={back} overlay={mode === 'add'}>
+    <AuthFrame {...p} forceDark className="ax-wiz" icon={null} side={side} back={back} overlay={mode === 'add'}>
       {p.children}
       {dotRow}
     </AuthFrame>
@@ -380,6 +380,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   return (
     <AuthFrame
       forceDark
+      className="ax-wiz"
       title={`${first} is added`}
       lead={
         createdId

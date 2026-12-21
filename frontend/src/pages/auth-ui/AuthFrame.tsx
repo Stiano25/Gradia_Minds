@@ -1,7 +1,6 @@
 import { useState, type InputHTMLAttributes, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { GradiaLogo, logoDarkSvg } from '../landing/gradia/GradiaLogo'
-import { useDark } from './useDark'
 import './auth-ui.css'
 
 export interface SideStep {
@@ -22,15 +21,14 @@ export interface AuthFrameProps {
   className?: string
   /** Replaces the default heading block (used by the PIN screen). */
   heading?: ReactNode
-  /** Always use the dark stage (PIN screens), whatever the system theme. */
+  /** Dark ink stage is the default whatever the system theme; pass false only to opt out. */
   forceDark?: boolean
   children: ReactNode
 }
 
 /** One shared frame: brand panel + form column on laptops, a single centred column on phones and tablets. */
 export function AuthFrame({ title, lead, side, back, overlay, className, heading, forceDark, children }: AuthFrameProps) {
-  const systemDark = useDark()
-  const dark = forceDark || systemDark
+  const dark = forceDark ?? true
   return (
     <div className={`gm-auth${dark ? ' dark' : ''}${overlay ? ' ax-overlay' : ''}${className ? ` ${className}` : ''}`}>
       <aside className="ax-side" aria-hidden={false}>

@@ -257,7 +257,7 @@
 .lg-dark .lg-back { color: #B9B6C6; }
 .lg-dark .lg-in { background: rgba(255,255,255,.08); color: #F3F2F7; border-color: #4a4659; }
 .lg-dark .lg-prog { background: rgba(255,255,255,.14); }
-.st-sheet.lg-root { background: #1d1930; color: #F3F2F7; }
+.st-sheet.lg-root { background: #1d1930; color: #F3F2F7; min-height: 0; display: block; align-items: stretch; padding: 62px 22px 22px; }
 .st-sheet.lg-root h2, .st-sheet.lg-root p { color: #F3F2F7; }
 .st-sheet.lg-root .st-av { background: #1d1930; box-shadow: 0 0 0 4px #1d1930, 0 8px 20px rgba(0,0,0,.4); }
 .lg-dark .lg-btn {
@@ -269,3 +269,6 @@
 }
 .lg-dark .lg-avpick button[aria-pressed="true"] { border-color: #14D466; }
 .lg-dark button:focus-visible { outline: 3px solid #FFC81E; outline-offset: 3px; }
+
+/* Shared-phone Done button: dark stage green gradient pill, ink text (design system section 0) */
+.lg-done { background: linear-gradient(to bottom, #14D466, #04AE4D); color: #14111F; box-shadow: none; border-radius: 999px; }

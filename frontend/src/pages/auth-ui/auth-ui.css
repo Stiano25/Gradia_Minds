@@ -220,3 +220,13 @@
 @keyframes axq{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.gm-auth.ax-signup .ax-q{animation:none}.gm-auth.ax-signup .ax-line i{transition:none}}
 .gm-auth.ax-signup .ax-body{justify-content:flex-start;padding-top:12px}
+
+/* Dark ink stage is always on (design system section 0); the system theme no longer matters here */
+.gm-auth.dark{background:radial-gradient(120% 70% at 20% 0%,#2A2540 0%,#18151F 55%,#100E16 100%);--ink:#F3F2F7;--mut:#B9B6C6}
+/* Learner wizard: the main button is the fixed green gradient pill (58px, ink text) at the bottom */
+.gm-auth.ax-wiz .ax-body{padding-bottom:96px}
+.gm-auth.ax-wiz .ax-btns{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0 auto;width:min(480px,100%);padding:12px 20px calc(14px + env(safe-area-inset-bottom));gap:8px}
+.gm-auth.ax-wiz .ax-btn{height:58px;min-height:58px;border-radius:999px;font-size:17px;background:linear-gradient(to bottom,#14D466,#04AE4D);color:#14111F;box-shadow:none}
+.gm-auth.ax-wiz .ax-btn:active:not(:disabled){box-shadow:none}
+.gm-auth.ax-wiz .ax-btn.s{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+@media (min-width:900px){.gm-auth.ax-wiz .ax-btns{left:auto;right:0;margin:0;width:calc(100% * 6 / 11)}}
