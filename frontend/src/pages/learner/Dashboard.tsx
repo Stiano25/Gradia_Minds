@@ -1,19 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 import { LearnerPage } from '@/components/layout/LearnerPage'
-import { WelcomeBubble, givenName, type BubbleMode } from '@/components/learner/WelcomeHeader'
 import { QuestNextCard } from '@/components/learner/QuestNextCard'
-import { prefersReducedMotion, useLearnerFrame } from '@/components/learner/home/FrameContext'
-import {
-  ASK_ERR,
-  ASK_NONE,
-  WELCOME,
-  toHomeLesson,
-  type HomeFlags,
-  type HomeView,
-  type NextNodeTask,
-  type NextTaskResponse,
-} from '@/components/learner/home/homeData'
+import { toHomeLesson, type HomeFlags, type HomeView, type NextNodeTask, type NextTaskResponse } from '@/components/learner/home/homeData'
+import { groupCards, countEarned, type CardInfo } from '@/components/learner/cards/cardData'
+import { useCatalogStore } from '@/components/learner/cards/catalogStore'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api, type LearnerNodeCatalog } from '@/lib/api'
 import { isGrade7to9 } from '@/lib/complexityBands'
@@ -24,25 +14,20 @@ type Loaded = {
   data: NextTaskResponse | NextNodeTask | null
   flags: HomeFlags
   catalog: LearnerNodeCatalog | null
+  /** Grades 1-6: finished lessons from the progress report, for the fan on the "all done" page. */
+  legacyCards: CardInfo[]
 }
 
-const START: Loaded = { loading: true, error: null, data: null, flags: { finished: null, started: null }, catalog: null }
+const START: Loaded = { loading: true, error: null, data: null, flags: { finished: null, started: null }, catalog: null, legacyCards: [] }
 
 /**
- * Learner home. The avatar welcomes the child from the band (a short
- * conversation), then the band folds and two cards slide up: the next lesson
- * and a quick practice round.
+ * Learner home: "Up next for you". One recommended lesson as a card, why it is next, and one button.
+ * Presentation only: the lesson comes from the same next-task and catalog requests as before.
  */
 export const LearnerDashboard = () => {
   const user = useAuthStore((s) => s.user)
-  const frame = useLearnerFrame()
   const nodeGrade = isGrade7to9(user?.grade)
   const [state, setState] = useState<Loaded>(START)
-  const [bubble, setBubble] = useState<BubbleMode>('load')
-  const [convKey, setConvKey] = useState(0)
-  const bubbleRef = useRef<BubbleMode>('load')
-  const convTimers = useRef<number[]>([])
-  const tapTimer = useRef<number | null>(null)
   const request = useRef(0)
 
   const load = useCallback(async () => {
@@ -50,7 +35,7 @@ export const LearnerDashboard = () => {
     setState((s) => ({ ...s, loading: true, error: null }))
     const [next, extra] = await Promise.allSettled([
       api.learner.getNextTask() as Promise<NextTaskResponse | NextNodeTask>,
-      nodeGrade ? api.learner.getNodeCatalog() : api.learner.getProgressReport(),
+      nodeGrade ? useCatalogStore.getState().load(true) : api.learner.getProgressReport(),
     ])
     if (id !== request.current) return
     if (next.status === 'rejected') {
@@ -59,20 +44,25 @@ export const LearnerDashboard = () => {
     }
     let flags: HomeFlags = { finished: null, started: null }
     let catalog: LearnerNodeCatalog | null = null
+    let legacyCards: CardInfo[] = []
     if (extra.status === 'fulfilled') {
       if (nodeGrade) {
         catalog = extra.value as LearnerNodeCatalog
         const list = catalog.lessons ?? []
         flags = { finished: list.some((l) => l.mastered), started: list.some((l) => l.mastered || l.inProgress || l.started) }
       } else {
-        const sum = (extra.value as { summary?: { completed?: number; stepsFinished?: number; inProgress?: number; lessonsTracked?: number } }).summary
+        const report = extra.value as Awaited<ReturnType<typeof api.learner.getProgressReport>>
+        const sum = report.summary
         if (sum) {
           const finished = (sum.completed ?? 0) > 0 || (sum.stepsFinished ?? 0) > 0
           flags = { finished, started: finished || (sum.inProgress ?? 0) > 0 || (sum.lessonsTracked ?? 0) > 0 }
         }
+        legacyCards = (report.recentLessons ?? [])
+          .filter((l) => l.completed)
+          .map((l) => ({ key: l.lessonId, href: `/learner/lessons/${l.lessonId}`, title: l.title, familyId: null, state: 'earned' as const }))
       }
     }
-    setState({ loading: false, error: null, data: next.value, flags, catalog })
+    setState({ loading: false, error: null, data: next.value, flags, catalog, legacyCards })
   }, [nodeGrade])
 
   useEffect(() => {
@@ -85,84 +75,20 @@ export const LearnerDashboard = () => {
   const view: HomeView = useMemo(() => {
     if (state.loading) return { kind: 'load' }
     if (state.error) return { kind: 'err', message: state.error }
-    const lesson = toHomeLesson(state.data, state.flags, state.catalog)
-    return lesson ? { kind: 'lesson', lesson } : { kind: 'none' }
-  }, [state])
-
-  const name = givenName(user?.name)
-  const first = view.kind === 'lesson' && view.lesson.status === 'first'
-  const line1 = first ? (name ? `Hi ${name}, welcome to Gradia!` : 'Hi, welcome to Gradia!') : name ? `Welcome back, ${name}!` : 'Welcome back!'
-  const line2 = view.kind === 'lesson' ? view.lesson.ask : view.kind === 'err' ? ASK_ERR : ASK_NONE
-
-
-  // The welcome conversation: starts when the lesson is known, folds the band at the end.
-  const clearConv = () => {
-    convTimers.current.forEach(clearTimeout)
-    convTimers.current = []
-  }
-  const { setFolded } = frame
-  useEffect(() => {
-    clearConv()
-    if (view.kind === 'load') {
-      bubbleRef.current = 'load'
-      setBubble('load')
-      setFolded(false)
-      return
+    const lesson = toHomeLesson(state.data, state.flags, state.catalog, user?.grade)
+    if (lesson) return { kind: 'lesson', lesson }
+    if (state.catalog) {
+      const earned = groupCards(state.catalog).earned
+      return { kind: 'none', cards: earned, count: countEarned(state.catalog) }
     }
-    if (prefersReducedMotion()) {
-      bubbleRef.current = 'settled'
-      setBubble('settled')
-      setFolded(true)
-      return
-    }
-    bubbleRef.current = 'conv'
-    setBubble('conv')
-    setConvKey((k) => k + 1)
-    setFolded(false)
-    convTimers.current.push(window.setTimeout(() => setFolded(true), WELCOME.foldAt))
-    convTimers.current.push(
-      window.setTimeout(() => {
-        bubbleRef.current = 'settled'
-        setBubble('settled')
-      }, WELCOME.foldAt + 600),
-    )
-    return clearConv
-  }, [view.kind, setFolded])
-
-  // Tapping the avatar shows the question again for a few seconds.
-  useEffect(() => {
-    frame.avatarTap.current = () => {
-      if (bubbleRef.current !== 'settled') return
-      if (tapTimer.current) clearTimeout(tapTimer.current)
-      setFolded(false)
-      tapTimer.current = window.setTimeout(() => setFolded(true), WELCOME.tapFoldAfter)
-    }
-    const tap = frame.avatarTap
-    return () => {
-      tap.current = null
-    }
-  }, [frame.avatarTap, setFolded])
-
-  useEffect(
-    () => () => {
-      clearConv()
-      if (tapTimer.current) clearTimeout(tapTimer.current)
-      setFolded(false)
-    },
-    [setFolded],
-  )
+    return { kind: 'none', cards: state.legacyCards, count: null }
+  }, [state, user?.grade])
 
   return (
-    <>
-      {frame.slot ? createPortal(<WelcomeBubble mode={bubble} line1={line1} line2={line2} convKey={convKey} />, frame.slot) : null}
-      <LearnerPage home>
-        <div className="lh-cards print:hidden">
-          <div className="lh-lesson">
-            <QuestNextCard view={view} onRetry={() => void load()} />
-          </div>
-          {/* Practice card hidden until a real quick-round endpoint exists. */}
-        </div>
-      </LearnerPage>
-    </>
+    <LearnerPage home>
+      <div className="lh-home lh-dark print:hidden">
+        <QuestNextCard view={view} onRetry={() => void load()} />
+      </div>
+    </LearnerPage>
   )
 }

@@ -1,5 +1,8 @@
 import type { LearnerNodeCatalog } from '@/lib/api'
 import { peekResume } from '@/pages/learner/player/resumeStore'
+import { parseGradeNumber } from '@/lib/complexityBands'
+import { stateOfLesson, cleanTitle, type CardInfo } from '@/components/learner/cards/cardData'
+import type { CardState } from '@/components/learner/cards/FamilyArt'
 
 export type NextTaskPayload = {
   lessonId: string
@@ -45,8 +48,6 @@ export type NextNodeTask = {
   stuckTitle?: string | null
 }
 
-/** The laptop layout starts here. Keep in sync with learner-home.css. */
-export const LAPTOP_QUERY = '(min-width: 900px)'
 
 /** Welcome conversation timing (ms from the moment the bubble appears). */
 export const WELCOME = {
@@ -58,37 +59,48 @@ export const WELCOME = {
   tapFoldAfter: 4500,
 } as const
 
-export type HomeStatus = 'first' | 'next' | 'half' | 'topic'
+export type HomeStatus = 'first' | 'continue' | 'next' | 'topic' | 'fix_gap' | 'refresh'
+
+/** One small card in the route strip under the button. */
+export interface RouteStop {
+  key: string
+  title: string
+  familyId: string | null
+  state: CardState
+  /** 0..1, how much the card is dimmed. */
+  opacity: number
+  current: boolean
+}
 
 export interface HomeLesson {
   status: HomeStatus
   title: string
   href: string
-  /** Small line above the title, e.g. "Lesson 3 of 5 · Whole numbers". */
-  kicker: string
-  /** Chip in the corner of the moving picture. */
-  tag: string
-  minutes: number | null
-  /** 0..11: how many of the 12 pieces of the bar are done. */
-  at: number
-  btnLong: string
-  btnShort: string
-  arrow: boolean
-  /** Handwritten note on the opening screen. */
+  familyId: string | null
+  /** Colour of the card: earned = learned, ink = started, sketch = not started. */
+  state: CardState
+  /** "Grade 8 · Maths" */
+  meta: string
+  /** The three-part bar: parts done, and whether the part the learner is in is half filled. */
+  bar: { done: number; partial: boolean }
+  /** The handwritten line under the card. */
   note: string
-  /** Second line of the avatar's welcome. */
-  ask: string
+  noteTone: 'yellow' | 'green'
+  button: string
+  /** The lesson player id, when a saved place can be cleared with "Start again". */
+  restartId: string | null
+  route: RouteStop[]
 }
 
 export type HomeView =
   | { kind: 'load' }
   | { kind: 'err'; message: string }
-  | { kind: 'none' }
+  | { kind: 'none'; cards: CardInfo[]; count: number | null }
   | { kind: 'lesson'; lesson: HomeLesson }
 
 /** null means "we could not find out". */
 export interface HomeFlags {
-  /** Has finished at least one lesson (practice opens). */
+  /** Has finished at least one lesson. */
   finished: boolean | null
   /** Has started or finished anything at all (first visit when false). */
   started: boolean | null
@@ -96,60 +108,35 @@ export interface HomeFlags {
 
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
 
-/** Map progress 0-100 to the 12-piece bar. */
-export const progressToPieces = (progress: number) => clamp(Math.floor((progress / 100) * 12), 0, 11)
-
 const isNode = (d: NextTaskResponse | NextNodeTask | null): d is NextNodeTask => !!d && 'nodeId' in d
 
-const copyFor = (status: HomeStatus, title: string, family: string | null) => {
-  switch (status) {
-    case 'first':
-      return {
-        btnLong: 'Start my first lesson',
-        btnShort: 'Start',
-        arrow: false,
-        note: 'here we go!',
-        ask: 'Shall we start your first lesson?',
-        tag: 'Screen 1: the first idea',
-      }
-    case 'half':
-      return {
-        btnLong: 'Carry on',
-        btnShort: 'Carry on',
-        arrow: true,
-        note: 'welcome back!',
-        ask: `Want to finish ${title}?`,
-        tag: 'Where you stopped',
-      }
-    case 'topic':
-      return {
-        btnLong: family ? `Start ${family}` : 'Start new topic',
-        btnShort: 'Start',
-        arrow: false,
-        note: 'a new topic!',
-        ask: family ? `New topic! Ready for ${family}?` : `Ready for ${title}?`,
-        tag: family ? `New topic: ${family}` : 'A new topic',
-      }
-    default:
-      return {
-        btnLong: 'Start lesson',
-        btnShort: 'Start lesson',
-        arrow: false,
-        note: 'here we go!',
-        ask: `Ready for ${title}?`,
-        tag: 'Screen 1: the first idea',
-      }
-  }
+const gradeText = (g: unknown): string | null => {
+  const s = g === null || g === undefined ? '' : String(g).trim()
+  if (!s) return null
+  return /^\d+$/.test(s) ? `Grade ${s}` : /^k$/i.test(s) ? 'Kindergarten' : s
 }
 
+/** "Ratio and rates" to "ratio and rates" (but leave names such as "ALGEX" alone). */
+const lowerFirst = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s)
+
+const stopOf = (l: { nodeId: string; title: string; familyId?: string | null; mastered: boolean; inProgress: boolean; started?: boolean }, opacity: number): RouteStop => ({
+  key: l.nodeId,
+  title: cleanTitle(l.title),
+  familyId: l.familyId ?? null,
+  state: stateOfLesson(l),
+  opacity,
+  current: false,
+})
+
 /**
- * One next-task response to what the home card shows.
- * Returns null when there is nothing left to do (the "All caught up!" card).
+ * One next-task response to what the home page shows.
+ * Returns null when there is nothing left to do (the "every lesson done" page).
  */
 export function toHomeLesson(
   data: NextTaskResponse | NextNodeTask | null,
   flags: HomeFlags,
   catalog: LearnerNodeCatalog | null,
+  userGrade?: string | null,
 ): HomeLesson | null {
   if (!data) return null
   const first = flags.started === false
@@ -157,41 +144,94 @@ export function toHomeLesson(
   if (isNode(data)) {
     const href = data.href || (data.nodeId ? `/learner/player/${data.nodeId}` : null)
     if (!href || !data.nodeId) return null
-    const title = data.title || 'Your next lesson'
+    const title = cleanTitle(data.title || 'Your next lesson')
     const family = data.familyName ?? null
-    const siblings = catalog?.lessons.filter((l) => l.familyId === data.familyId) ?? []
-    const idx = siblings.findIndex((l) => l.nodeId === data.nodeId)
-    const position = idx >= 0 ? `Lesson ${idx + 1} of ${siblings.length}` : null
+    const list = catalog?.lessons ?? []
+    const idx = list.findIndex((l) => l.nodeId === data.nodeId)
+    const here = idx >= 0 ? list[idx] : null
+    const siblings = list.filter((l) => l.familyId === data.familyId)
+    const sibIdx = siblings.findIndex((l) => l.nodeId === data.nodeId)
     const topicStart =
-      flags.finished === true &&
-      data.reason === 'next_new' &&
-      idx === 0 &&
-      siblings.length > 0 &&
-      siblings.every((l) => !l.mastered && !l.inProgress && !l.started)
+      flags.finished === true && data.reason === 'next_new' && sibIdx === 0 && siblings.length > 0 && siblings.every((l) => !l.mastered && !l.inProgress && !l.started)
     // A saved stopping point on this phone means the lesson was started: resume it at its real step.
     const local = peekResume(data.nodeId)
-    const saved = local ?? (data.step ? { step: data.step } : null)
+    const step = local?.step ?? data.step ?? null
     // The server knows it was started (another phone), but the exact place is only on that phone.
     const otherPhone = !local && (!!data.step || data.reason === 'continue')
     const status: HomeStatus =
-      data.reason === 'continue' || saved ? 'half' : first ? 'first' : topicStart ? 'topic' : 'next'
-    const kicker =
-      status === 'first'
-        ? ['Your first lesson', family].filter(Boolean).join(' · ')
-        : status === 'topic'
-          ? ['New topic', position].filter(Boolean).join(' · ')
-          : [position, family].filter(Boolean).join(' · ') || 'Next lesson'
+      data.reason === 'continue' || step
+        ? 'continue'
+        : first
+          ? 'first'
+          : data.reason === 'fix_gap'
+            ? 'fix_gap'
+            : data.reason === 'refresh'
+              ? 'refresh'
+              : topicStart
+                ? 'topic'
+                : 'next'
+
+    const state: CardState =
+      status === 'refresh' ? 'earned' : status === 'continue' ? 'ink' : here ? stateOfLesson(here) : 'sketch'
+    const gradeNo = data.grade ?? (here ? parseGradeNumber(here.grade) : NaN)
+    const grade = gradeText(Number.isFinite(Number(gradeNo)) && Number(gradeNo) > 0 ? gradeNo : userGrade)
+
+    // The note under the card says the real reason this lesson is next.
+    let note: string
+    let noteTone: 'yellow' | 'green' = 'yellow'
+    switch (status) {
+      case 'first':
+        note = grade ? `${grade} starts here` : 'Your first lesson'
+        break
+      case 'continue':
+        note = step ? `You stopped at step ${step}` : 'Pick up where you left off'
+        break
+      case 'fix_gap':
+        note = data.stuckTitle ? `This one makes ${cleanTitle(data.stuckTitle)} easier` : 'This one makes your next lesson easier'
+        break
+      case 'refresh':
+        note = 'You learned this before. One more go keeps it.'
+        noteTone = 'green'
+        break
+      case 'topic':
+        note = family ? `A new topic: ${lowerFirst(family)}` : 'A new topic'
+        break
+      default: {
+        const before = idx > 0 ? list.slice(Math.max(0, idx - 2), idx) : []
+        if (before.length === 2 && before.every((l) => l.mastered)) note = 'You learned the two lessons before it'
+        else if (before.length >= 1 && before[before.length - 1].mastered) note = 'You learned the lesson before it'
+        else note = family ? `Next in ${family}` : 'Your next lesson'
+      }
+    }
+
+    const bar =
+      state === 'earned' ? { done: 3, partial: false } : step ? { done: step - 1, partial: true } : state === 'ink' ? { done: 0, partial: true } : { done: 0, partial: false }
+
+    // Route strip: the lesson before, this lesson, the lesson after (or the lesson it makes easier).
+    const cur: RouteStop = { key: data.nodeId, title, familyId: data.familyId ?? null, state, opacity: 1, current: true }
+    let route: RouteStop[] = [cur]
+    if (status === 'fix_gap' && data.stuckTitle) {
+      const stuck = list.find((l) => cleanTitle(l.title) === cleanTitle(data.stuckTitle ?? ''))
+      route.push(stuck ? stopOf(stuck, 0.7) : { key: 'stuck', title: cleanTitle(data.stuckTitle), familyId: null, state: 'ink', opacity: 0.7, current: false })
+    } else if (idx >= 0) {
+      const prev = idx > 0 && list[idx - 1] ? [stopOf(list[idx - 1], 0.75)] : []
+      const next = (idx === 0 ? [1, 2] : [idx + 1]).map((i, n) => (list[i] ? stopOf(list[i], n === 0 ? 0.65 : 0.45) : null)).filter(Boolean) as RouteStop[]
+      route = [...prev, cur, ...next].slice(0, 3)
+    }
+
     return {
       status,
-      title: status === 'topic' && siblings[0] ? siblings[0].title : title,
+      title,
       href: otherPhone ? `${href}${href.includes('?') ? '&' : '?'}other=1` : href,
-      kicker,
-      minutes: data.estimatedMinutes ?? null,
-      at: local ? (local.step - 1) * 4 : 0,
-      ...copyFor(status, title, family),
-      ...(data.reason === 'fix_gap' && data.stuckTitle
-        ? { kicker: `Helps with ${data.stuckTitle}`, ask: `Let's practise ${title} first. It helps with ${data.stuckTitle}.` }
-        : {}),
+      familyId: data.familyId ?? null,
+      state,
+      meta: `${grade ?? 'Your grade'} · Maths`,
+      bar,
+      note,
+      noteTone,
+      button: status === 'first' ? 'Start my first lesson' : status === 'continue' ? 'Carry on' : 'Start lesson',
+      restartId: status === 'continue' ? data.nodeId : null,
+      route,
     }
   }
 
@@ -199,22 +239,34 @@ export function toHomeLesson(
   if (!task) return null
   const progress = clamp(task.progress || 0, 0, 100)
   const href = `/learner/lessons/${task.lessonId}${task.retake ? '?retake=1' : ''}`
-  const status: HomeStatus = task.reason === 'continue' || progress > 0 ? 'half' : first ? 'first' : 'next'
-  const where = [task.subjectName, task.subStrandName || task.strandName].filter(Boolean).join(' · ')
+  const status: HomeStatus = task.reason === 'continue' || progress > 0 ? 'continue' : first ? 'first' : 'next'
+  const grade = gradeText(userGrade)
+  const state: CardState = progress > 0 || status === 'continue' ? 'ink' : 'sketch'
   return {
     status,
     title: task.title,
     href,
-    kicker: status === 'first' ? ['Your first lesson', task.subjectName].filter(Boolean).join(' · ') : where || 'Next lesson',
-    minutes: null,
-    at: status === 'half' ? progressToPieces(progress) : 0,
-    ...copyFor(status, task.title, null),
+    familyId: null,
+    state,
+    meta: `${grade ?? 'Your grade'} · ${task.subjectName || 'Maths'}`,
+    bar: { done: Math.min(2, Math.floor((progress / 100) * 3)), partial: progress > 0 },
+    note:
+      status === 'first'
+        ? grade
+          ? `${grade} starts here`
+          : 'Your first lesson'
+        : status === 'continue'
+          ? progress > 0
+            ? `You are ${Math.round(progress)}% of the way`
+            : 'Pick up where you left off'
+          : 'Your next lesson',
+    noteTone: 'yellow',
+    button: status === 'first' ? 'Start my first lesson' : status === 'continue' ? 'Carry on' : 'Start lesson',
+    restartId: null,
+    route: [{ key: task.lessonId, title: task.title, familyId: null, state, opacity: 1, current: true }],
   }
 }
 
-/** Line 2 of the welcome for the states that have no lesson card. */
-export const ASK_NONE = "You've done every lesson for now!"
-export const ASK_ERR = "I can't reach your lessons right now."
 export const LOCK_FIRST = 'Practice opens after your first lesson.'
 export const LOCK_OFFLINE = 'Practice needs the internet too.'
 

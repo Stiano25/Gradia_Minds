@@ -192,6 +192,13 @@ const ProtectedRoute = ({
   )
 }
 
+// Learners no longer have a badges page: send them home. Parents keep the badges page as before.
+const BadgesOrHome = () => {
+  const role = useAuthStore((s) => s.user?.role)
+  if (role === 'learner') return <Navigate to="/learner" replace />
+  return <LearnerBadges />
+}
+
 const AccountRoute = ({ children }: { children: ReactNode }) => {
   const { hasAccountSession } = useAuthStore()
 
@@ -452,7 +459,7 @@ function App() {
           path="/learner/badges"
           element={
             <ProtectedRoute allowedRoles={['learner', 'parent']}>
-              <LearnerBadges />
+              <BadgesOrHome />
             </ProtectedRoute>
           }
         />
