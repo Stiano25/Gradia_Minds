@@ -111,3 +111,6 @@ Risks and open points
 - We do wrong-answer lines: 10 files in `handover/wedo-lines-out/` (DEC-7.01 to DEC-8.06). Reviewed: every wrong answer and quoted calculation re-checked by hand across all files (e.g. 0.16 x 6 = 0.96, 80 / 11 = 7 r 3, 16 / 9 = 1.78). Not yet wired into the app (no lesson-file field exists); they sit as data. Known gaps are in each file's `problems` list.
 - Missing worked steps: 8 templates changed (FRAC-8.01, INT-8.02, POW-7.01, POW-9.08, WHL-7.04, WHL-7.05, WHL-7.07, WHL-7.16), pools and player-data rebuilt here. Verified: only `why` changed in those pools, no existing why line edited, questionGeneration tests pass (6/6), validator 0 errors. RATIO-8.01/02/03/05 pools also rebuilt (prompt wording "with and", from the earlier template change).
 - Known gaps left on purpose: FRAC-8.01 q09 s4 and q10(b) s4 show improper fractions while the stored answer is mixed; INT-8.02 ordering parts name only smallest and largest; 11 FRAC-8.01, 8 WHL-7.04, 5 WHL-7.07, 1 WHL-7.05 parts skipped by design (no step to explain).
+
+## Branch
+Work is on `feat/agreed-app-redesign` (renamed from the platform-assigned working branch name per the no-"claude"-in-branch-names rule). Open the PR from this branch.
